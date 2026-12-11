@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S ",
+    "AA",
+    "AA"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/copper"
+    },
+    "A": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "result": {
+    "item": "hbm:gas_empty",
+    "count": 2
+  }
+}

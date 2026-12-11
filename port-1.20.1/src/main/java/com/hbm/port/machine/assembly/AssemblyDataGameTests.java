@@ -18,9 +18,10 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Data-side checks for the assembly recipes ported from {@code AssemblyMachineRecipes}: the iron plate
- * and the shredder/assembler machine recipes. The five plate recipes that predate this slice are checked
- * here as well, together with the documented skipped recipes that must stay absent.
+ * Data-side checks for the assembly recipes ported from {@code AssemblyMachineRecipes}: the material
+ * plates (including the gold and bismuth additions) and the shredder/assembler machine recipes. The
+ * six plate recipes that predate this slice are checked here as well, together with the documented
+ * skipped recipes that must stay absent.
  */
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -29,12 +30,12 @@ public class AssemblyDataGameTests {
 
     @GameTest(template = "empty")
     public static void portedRecipesLoadAndCarryOriginalValues(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 8) {
-            helper.fail("Expected eight assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 10) {
+            helper.fail("Expected ten assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 8) {
-            helper.fail("The plate blueprint pool does not expose all eight recipes");
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 10) {
+            helper.fail("The plate blueprint pool does not expose all ten recipes");
             return;
         }
 
@@ -183,13 +184,13 @@ public class AssemblyDataGameTests {
 
     @GameTest(template = "empty")
     public static void documentedSkippedRecipesAreAbsent(GameTestHelper helper) {
-        for (String skipped : new String[]{"plate_gold", "machine_centrifuge", "drillbit_steel", "part_carbon"}) {
+        for (String skipped : new String[]{"machine_pumpjack", "machine_centrifuge", "drillbit_steel", "part_carbon"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/" + skipped)).isPresent()) {
                 helper.fail("Skipped recipe " + skipped + " was added to the assembly recipe type");
                 return;
             }
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 8) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 10) {
             helper.fail("Unexpected assembly recipe count: " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }

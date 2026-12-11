@@ -118,13 +118,13 @@ public class AssemblyGameTests {
         if (ShortSync.join(menu.rawData(0), menu.rawData(1)) != power) { helper.fail("ShortSync join did not restore power"); return; }
         if (menu.progressPermille() != (int) Math.round(entity.progress() * 1000D)) { helper.fail("Progress sync is wrong"); return; }
         if (!menu.didProcess()) { helper.fail("didProcess was not synced"); return; }
-        if (menu.recipeIndex() != 3 || menu.availableCount() != 8) { helper.fail("Recipe index/count is wrong: " + menu.recipeIndex() + "/" + menu.availableCount()); return; }
+        if (menu.recipeIndex() != 4 || menu.availableCount() != 10) { helper.fail("Recipe index/count is wrong: " + menu.recipeIndex() + "/" + menu.availableCount()); return; }
         helper.succeed();
     }
 
     @GameTest(template = "empty")
     public static void recipesMatchPositionallyWithCounts(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 8) { helper.fail("Expected the eight ported assembly recipes"); return; }
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 10) { helper.fail("Expected the ten ported assembly recipes"); return; }
 
         AssemblyRecipe copper = (AssemblyRecipe) helper.getLevel().getRecipeManager()
                 .byKey(new ResourceLocation(RECIPE_COPPER)).orElseThrow(() -> new IllegalStateException("Missing plate_copper recipe"));
@@ -397,12 +397,12 @@ public class AssemblyGameTests {
         tick(helper, entity);
         if (entity.progress() <= 0D) { helper.fail("The cycled recipe did not start"); return; }
         entity.cycleRecipe(-1);
-        if (!entity.getRecipeId().endsWith("plate_aluminium") || entity.progress() != 0D) { helper.fail("Cycling backwards did not reset progress"); return; }
+        if (!entity.getRecipeId().endsWith("plate_bismuth") || entity.progress() != 0D) { helper.fail("Cycling backwards did not reset progress"); return; }
 
         Player player = helper.makeMockPlayer();
         AssemblyMenu menu = new AssemblyMenu(0, player.getInventory(), entity, entity.data());
         if (!menu.clickMenuButton(player, 0)) { helper.fail("The menu selector button was rejected"); return; }
-        if (menu.recipeIndex() != 3) { helper.fail("The menu selector button did not cycle to copper"); return; }
+        if (menu.recipeIndex() != 4) { helper.fail("The menu selector button did not cycle to copper"); return; }
         helper.succeed();
     }
 
