@@ -14,6 +14,9 @@ public class ClientSetup {
         event.register((stack, tint) -> tint == 0 ? 0x554940 : 0xffffff, HbmPort.INGOT_SLAG.get());
     }
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.register(HbmPort.BRICK_FURNACE_MENU.get(), BrickFurnaceScreen::new));
+        event.enqueueWork(() -> {
+            MenuScreens.register(HbmPort.BRICK_FURNACE_MENU.get(), BrickFurnaceScreen::new);
+            MenuScreens.register(HbmPort.BLAST_FURNACE_MENU.get(), BlastFurnaceScreen::new);
+        });
     }
 }

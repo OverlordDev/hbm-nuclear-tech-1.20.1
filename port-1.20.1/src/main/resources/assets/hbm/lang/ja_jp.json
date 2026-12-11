@@ -63,5 +63,7 @@
   "item.hbm.plate_titanium": "チタンプレート",
   "item.hbm.plate_aluminium": "アルミニウムプレート",
   "fluid.hbm.airblast": "熱風空気",
-  "fluid.hbm.flue": "排気ガス"
+  "fluid.hbm.flue": "排気ガス",
+  "block.hbm.machine_blast_furnace": "高炉",
+  "container.hbm.blast_furnace": "高炉"
 }

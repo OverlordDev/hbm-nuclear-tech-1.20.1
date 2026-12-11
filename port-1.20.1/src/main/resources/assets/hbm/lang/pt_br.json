@@ -63,5 +63,7 @@
   "item.hbm.plate_titanium": "Placa de Titânio",
   "item.hbm.plate_aluminium": "Placa de Alumínio",
   "fluid.hbm.airblast": "Sopro de Ar Quente",
-  "fluid.hbm.flue": "Gás de Combustão"
+  "fluid.hbm.flue": "Gás de Combustão",
+  "block.hbm.machine_blast_furnace": "Alto-Forno",
+  "container.hbm.blast_furnace": "Alto-Forno"
 }

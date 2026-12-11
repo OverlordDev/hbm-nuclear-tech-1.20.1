@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_blast_furnace",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_blast_furnace",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_blast_furnace",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_blast_furnace"
+    }
+  }
+}

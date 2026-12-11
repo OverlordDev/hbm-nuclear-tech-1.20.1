@@ -1,6 +1,12 @@
 package com.hbm.port;
 
 import com.hbm.port.fluid.HbmFluids;
+import com.hbm.port.machine.BlastFurnaceBlock;
+import com.hbm.port.machine.BlastFurnacePartBlock;
+import com.hbm.port.machine.BlastFurnaceItem;
+import com.hbm.port.machine.BlastFurnaceEntity;
+import com.hbm.port.machine.BlastFurnacePortEntity;
+import com.hbm.port.machine.BlastFurnaceMenu;
 import com.hbm.port.machine.BrickFurnaceBlock;
 import com.hbm.port.machine.BrickFurnaceEntity;
 import com.hbm.port.machine.BrickFurnaceMenu;
@@ -138,6 +144,13 @@ public class HbmPort {
     public static final RegistryObject<Item> PLATE_TITANIUM = ITEMS.register("plate_titanium", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> PLATE_ALUMINIUM = ITEMS.register("plate_aluminium", () -> new Item(new Item.Properties()));
 
+    public static final RegistryObject<Block> BLAST_FURNACE = BLOCKS.register("machine_blast_furnace", () -> new BlastFurnaceBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F).noOcclusion().requiresCorrectToolForDrops()));
+    public static final RegistryObject<Block> BLAST_FURNACE_PART = BLOCKS.register("blast_furnace_part", () -> new BlastFurnacePartBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
+    public static final RegistryObject<Item> BLAST_FURNACE_ITEM = ITEMS.register("machine_blast_furnace", () -> new BlastFurnaceItem(BLAST_FURNACE.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<BlastFurnaceEntity>> BLAST_FURNACE_ENTITY = BLOCK_ENTITIES.register("blast_furnace", () -> BlockEntityType.Builder.of(BlastFurnaceEntity::new, BLAST_FURNACE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<BlastFurnacePortEntity>> BLAST_FURNACE_PORT_ENTITY = BLOCK_ENTITIES.register("blast_furnace_port", () -> BlockEntityType.Builder.of(BlastFurnacePortEntity::new, BLAST_FURNACE_PART.get()).build(null));
+    public static final RegistryObject<MenuType<BlastFurnaceMenu>> BLAST_FURNACE_MENU = MENUS.register("blast_furnace", () -> new MenuType<>(BlastFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         HbmFluids.register(modBus);
@@ -180,6 +193,7 @@ public class HbmPort {
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(BRICK_FURNACE_ITEM);
+            event.accept(BLAST_FURNACE_ITEM);
             event.accept(BRICK_FIRE_ITEM);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

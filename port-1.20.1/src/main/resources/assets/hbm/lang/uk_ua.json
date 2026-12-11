@@ -63,5 +63,7 @@
   "item.hbm.plate_titanium": "Титанова пластина",
   "item.hbm.plate_aluminium": "Алюмінієва пластина",
   "fluid.hbm.airblast": "Гаряче повітря",
-  "fluid.hbm.flue": "Димовий газ"
+  "fluid.hbm.flue": "Димовий газ",
+  "block.hbm.machine_blast_furnace": "Доменна піч",
+  "container.hbm.blast_furnace": "Доменна піч"
 }

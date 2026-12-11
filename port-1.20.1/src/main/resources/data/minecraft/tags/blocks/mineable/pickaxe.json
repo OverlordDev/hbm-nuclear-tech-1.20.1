@@ -23,6 +23,8 @@
     "hbm:machine_furnace_brick_off",
     "hbm:brick_fire",
     "hbm:ore_beryllium",
-    "hbm:block_beryllium"
+    "hbm:block_beryllium",
+    "hbm:machine_blast_furnace",
+    "hbm:blast_furnace_part"
   ]
 }

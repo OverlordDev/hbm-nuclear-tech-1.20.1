@@ -70,7 +70,7 @@ public class BlastFurnaceProcess {
         if (air > 0) air = (int) (air * 0.95D);
         return overflow;
     }
-    private static int fuelValue(ItemStack stack) {
+    public static int fuelValue(ItemStack stack) {
         if (stack.isEmpty() || stack.hasCraftingRemainingItem() || stack.is(Items.CHARCOAL)) return 0;
         boolean recognized = stack.is(Items.COAL) || stack.is(Items.COAL_BLOCK) || stack.is(ItemTags.LOGS)
                 || stack.is(HbmPort.LIGNITE.get()) || stack.is(HbmPort.POWDER_LIGNITE.get()) || stack.is(HbmPort.POWDER_COAL.get())

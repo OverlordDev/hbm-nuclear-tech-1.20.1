@@ -63,5 +63,7 @@
   "item.hbm.plate_titanium": "Titanium Plate",
   "item.hbm.plate_aluminium": "Aluminium Plate",
   "fluid.hbm.airblast": "Hot Air Blast",
-  "fluid.hbm.flue": "Flue Gas"
+  "fluid.hbm.flue": "Flue Gas",
+  "block.hbm.machine_blast_furnace": "Blast Furnace",
+  "container.hbm.blast_furnace": "Blast Furnace"
 }

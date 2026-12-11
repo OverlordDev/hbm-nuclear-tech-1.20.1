@@ -28,3 +28,4 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - run: ./gradlew build runGameTestServer --no-daemon
+      - run: grep -Eq 'All [1-9][0-9]* required tests passed' run/logs/latest.log

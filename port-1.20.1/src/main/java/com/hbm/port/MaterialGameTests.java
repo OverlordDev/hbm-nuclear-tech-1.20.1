@@ -7,6 +7,13 @@ import com.hbm.port.machine.BrickFurnaceEntity;
 import net.minecraftforge.fluids.FluidStack;
 import com.hbm.port.machine.BlastFurnaceProcess;
 import com.hbm.port.machine.BlastFurnaceLayout;
+import com.hbm.port.machine.BlastFurnaceEntity;
+import com.hbm.port.machine.BlastFurnacePartBlock;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.block.Blocks;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
@@ -324,6 +331,64 @@ public class MaterialGameTests {
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             if (BlastFurnaceLayout.ports(core, facing).stream().anyMatch(pos -> !occupied.contains(pos))) {
                 helper.fail("Blast furnace port extends outside the multiblock"); return;
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "blast_layout")
+    public static void blastMultiblockRunsAndBreaks(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var player = helper.makeMockPlayer();
+        var stack = new ItemStack(HbmPort.BLAST_FURNACE_ITEM.get());
+        var anchor = helper.absolutePos(new BlockPos(2, 1, 1));
+        var context = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, stack,
+                new BlockHitResult(Vec3.atCenterOf(anchor), Direction.UP, anchor, false));
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        var core = BlastFurnaceLayout.coreFromAnchor(anchor, facing);
+        if (!((net.minecraft.world.item.BlockItem) HbmPort.BLAST_FURNACE_ITEM.get()).place(context).consumesAction()
+                || !(level.getBlockEntity(core) instanceof BlastFurnaceEntity furnace)) {
+            helper.fail("Blast furnace item failed to assemble a core"); return;
+        }
+        int parts = 0, ports = 0;
+        for (BlockPos pos : BlastFurnaceLayout.occupiedPositions(core)) {
+            if (pos.equals(core)) continue;
+            var state = level.getBlockState(pos);
+            if (!state.is(HbmPort.BLAST_FURNACE_PART.get()) || !BlastFurnacePartBlock.core(pos, state).equals(core)) {
+                helper.fail("Blast furnace part is missing or points to another core"); return;
+            }
+            parts++;
+            if (state.getValue(BlastFurnacePartBlock.PORT)) ports++;
+        }
+        if (parts != 62 || ports != 7) { helper.fail("Blast furnace assembled an incorrect number of parts or ports"); return; }
+        var port = level.getBlockEntity(core.east());
+        if (port == null || !port.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.EAST).isPresent()
+                || !port.getCapability(ForgeCapabilities.ITEM_HANDLER, Direction.EAST).isPresent()) {
+            helper.fail("Blast furnace port did not expose its core capabilities"); return;
+        }
+        var fluid = port.getCapability(ForgeCapabilities.FLUID_HANDLER, Direction.EAST).orElseThrow(IllegalStateException::new);
+        if (fluid.fill(new FluidStack(HbmFluids.AIRBLAST.get(), 500), IFluidHandler.FluidAction.EXECUTE) != 500) {
+            helper.fail("Blast furnace port did not accept blast air"); return;
+        }
+        furnace.setItem(0, new ItemStack(Items.COAL));
+        furnace.setItem(1, new ItemStack(Items.IRON_INGOT, 2));
+        furnace.setItem(2, new ItemStack(Items.SAND));
+        for (int tick = 0; tick < 900 && furnace.getItem(3).isEmpty(); tick++) {
+            BlastFurnaceEntity.serverTick(level, core, level.getBlockState(core), furnace);
+        }
+        if (!furnace.getItem(3).is(HbmPort.INGOT_STEEL.get()) || furnace.getItem(3).getCount() != 2) {
+            helper.fail("Blast furnace core failed to produce steel"); return;
+        }
+        var saved = furnace.saveWithFullMetadata();
+        var restored = new BlastFurnaceEntity(core, level.getBlockState(core));
+        restored.load(saved);
+        if (!restored.getItem(3).is(HbmPort.INGOT_STEEL.get()) || saved.getCompound("Process").getInt("fuel") != 800) {
+            helper.fail("Blast furnace core did not persist inventory and processing state"); return;
+        }
+        level.destroyBlock(core.above(6), false);
+        for (BlockPos pos : BlastFurnaceLayout.occupiedPositions(core)) {
+            if (level.getBlockState(pos).is(HbmPort.BLAST_FURNACE.get()) || level.getBlockState(pos).is(HbmPort.BLAST_FURNACE_PART.get())) {
+                helper.fail("Breaking a blast furnace part left the structure behind"); return;
             }
         }
         helper.succeed();

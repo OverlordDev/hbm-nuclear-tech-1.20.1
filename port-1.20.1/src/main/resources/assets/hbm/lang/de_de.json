@@ -63,5 +63,7 @@
   "item.hbm.plate_titanium": "Titanplatte",
   "item.hbm.plate_aluminium": "Aluminiumplatte",
   "fluid.hbm.airblast": "Heißluft",
-  "fluid.hbm.flue": "Ofen-Abgas"
+  "fluid.hbm.flue": "Ofen-Abgas",
+  "block.hbm.machine_blast_furnace": "Hochofen",
+  "container.hbm.blast_furnace": "Hochofen"
 }

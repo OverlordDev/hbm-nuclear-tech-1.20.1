@@ -63,5 +63,7 @@
   "item.hbm.plate_titanium": "钛板",
   "item.hbm.plate_aluminium": "铝板",
   "fluid.hbm.airblast": "热空气射流",
-  "fluid.hbm.flue": "烟道气"
+  "fluid.hbm.flue": "烟道气",
+  "block.hbm.machine_blast_furnace": "高炉",
+  "container.hbm.blast_furnace": "高炉"
 }
