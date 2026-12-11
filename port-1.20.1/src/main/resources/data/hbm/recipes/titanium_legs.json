@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "I I",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/titanium"
+    }
+  },
+  "result": {
+    "item": "hbm:titanium_legs",
+    "count": 1
+  }
+}

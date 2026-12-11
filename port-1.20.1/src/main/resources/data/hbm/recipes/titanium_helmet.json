@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "I I"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/titanium"
+    }
+  },
+  "result": {
+    "item": "hbm:titanium_helmet",
+    "count": 1
+  }
+}
