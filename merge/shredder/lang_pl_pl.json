@@ -1,6 +1,0 @@
-{
-  "block.hbm.machine_shredder": "Shredder",
-  "container.hbm.machine_shredder": "Niszczarka",
-  "item.hbm.blades_steel": "Steel Shredder Blades",
-  "item.hbm.blades_titanium": "Titanium Shredder Blades"
-}

@@ -281,5 +281,9 @@
   "hbmfluid.airblast": "Hot Air Blast",
   "hbmfluid.flue": "Flue Gas",
   "item.hbm.gas_empty": "Bonbonne de gaz vide",
-  "item.hbm.gas_full": "Bonbonne de gaz"
+  "item.hbm.gas_full": "Bonbonne de gaz",
+  "block.hbm.machine_shredder": "Broyeur",
+  "container.hbm.machine_shredder": "Broyeur",
+  "item.hbm.blades_steel": "Lames de broyeur en acier",
+  "item.hbm.blades_titanium": "Lames de broyeur en titane"
 }

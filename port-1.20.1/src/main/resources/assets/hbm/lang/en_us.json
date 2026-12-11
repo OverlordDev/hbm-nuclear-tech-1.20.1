@@ -301,5 +301,9 @@
   "hbmfluid.airblast": "Hot Air Blast",
   "hbmfluid.flue": "Flue Gas",
   "item.hbm.gas_empty": "Empty Gas Tank",
-  "item.hbm.gas_full": "Gas Tank:"
+  "item.hbm.gas_full": "Gas Tank:",
+  "block.hbm.machine_shredder": "Shredder",
+  "container.hbm.machine_shredder": "Shredder",
+  "item.hbm.blades_steel": "Steel Shredder Blades",
+  "item.hbm.blades_titanium": "Titanium Shredder Blades"
 }

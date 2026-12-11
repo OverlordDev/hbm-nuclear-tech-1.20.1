@@ -301,5 +301,9 @@
   "hbmfluid.airblast": "热空气射流",
   "hbmfluid.flue": "烟道气",
   "item.hbm.gas_empty": "空气罐",
-  "item.hbm.gas_full": "气体罐："
+  "item.hbm.gas_full": "气体罐：",
+  "block.hbm.machine_shredder": "粉碎机",
+  "container.hbm.machine_shredder": "粉碎机",
+  "item.hbm.blades_steel": "钢制刀片",
+  "item.hbm.blades_titanium": "钛制刀片"
 }

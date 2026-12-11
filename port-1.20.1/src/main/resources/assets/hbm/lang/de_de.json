@@ -301,5 +301,9 @@
   "hbmfluid.airblast": "Heißluft",
   "hbmfluid.flue": "Ofen-Abgas",
   "item.hbm.gas_empty": "Leerer Gastank",
-  "item.hbm.gas_full": "Gastank:"
+  "item.hbm.gas_full": "Gastank:",
+  "block.hbm.machine_shredder": "Brecher",
+  "container.hbm.machine_shredder": "Brecher",
+  "item.hbm.blades_steel": "Stahlsägeblatt",
+  "item.hbm.blades_titanium": "Titansägeblatt"
 }

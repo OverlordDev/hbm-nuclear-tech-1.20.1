@@ -301,5 +301,9 @@
   "hbmfluid.airblast": "Гаряче повітря",
   "hbmfluid.flue": "Димовий газ",
   "item.hbm.gas_empty": "Порожній газовий балон",
-  "item.hbm.gas_full": "Газовий балон:"
+  "item.hbm.gas_full": "Газовий балон:",
+  "block.hbm.machine_shredder": "Подрібнювач",
+  "container.hbm.machine_shredder": "Подрібнювач",
+  "item.hbm.blades_steel": "Стальні леза подрібнювача",
+  "item.hbm.blades_titanium": "Титанові леза подрібнювача"
 }

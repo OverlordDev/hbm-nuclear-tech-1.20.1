@@ -1,6 +1,0 @@
-{
-  "block.hbm.machine_shredder": "Broyeur",
-  "container.hbm.machine_shredder": "Broyeur",
-  "item.hbm.blades_steel": "Lames de broyeur en acier",
-  "item.hbm.blades_titanium": "Lames de broyeur en titane"
-}

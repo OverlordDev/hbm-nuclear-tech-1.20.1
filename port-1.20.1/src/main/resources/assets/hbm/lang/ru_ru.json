@@ -301,5 +301,9 @@
   "hbmfluid.airblast": "Горячий воздух",
   "hbmfluid.flue": "Дымовой газ",
   "item.hbm.gas_empty": "Пустой газовый баллон",
-  "item.hbm.gas_full": "Газовый баллон:"
+  "item.hbm.gas_full": "Газовый баллон:",
+  "block.hbm.machine_shredder": "Измельчитель",
+  "container.hbm.machine_shredder": "Измельчитель",
+  "item.hbm.blades_steel": "Стальные лезвия измельчителя",
+  "item.hbm.blades_titanium": "Титановые лезвия измельчителя"
 }
