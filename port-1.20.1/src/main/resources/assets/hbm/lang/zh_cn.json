@@ -473,5 +473,13 @@
   "flare.valve": "流量阀",
   "block.hbm.machine_diesel": "柴油发电机",
   "container.hbm.machineDiesel": "柴油发电机",
-  "hbmfluid.diesel": "柴油"
+  "hbmfluid.diesel": "柴油",
+  "tile.machine_liquefactor.name": "工业液化机",
+  "tile.machine_solidifier.name": "工业固化机",
+  "container.machineLiquefactor": "液化机",
+  "container.machineSolidifier": "固化机",
+  "block.hbm.machine_liquefactor": "工业液化机",
+  "block.hbm.machine_solidifier": "工业固化机",
+  "container.hbm.machineLiquefactor": "液化机",
+  "container.hbm.machineSolidifier": "固化机"
 }

@@ -14,10 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -27,13 +23,8 @@ import net.minecraftforge.registries.RegistryObject;
  * invisible parts, block entities, menus and the {@code hbm:liquefactor}/{@code hbm:solidifier}
  * recipe types.
  *
- * <p>{@code HbmPort} is owned by the integration branch and is not edited by this slice, so this
- * class wires itself into the mod bus as an automatic event subscriber: Forge loads the class
- * during mod construction, the static initializer registers the deferred registers before the
- * registry events fire, and {@link #register(IEventBus)} stays available as the explicit entry
- * point used by the other port modules.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class LiquefactorRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -93,10 +84,6 @@ public final class LiquefactorRegistration {
 
     private static boolean registered;
 
-    static {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
-
     private LiquefactorRegistration() { }
 
     /** Explicit entry point in the port's {@code *Registration} style; safe to call twice. */
@@ -110,12 +97,6 @@ public final class LiquefactorRegistration {
         RECIPE_SERIALIZERS.register(modBus);
         RECIPE_TYPES.register(modBus);
         modBus.addListener(LiquefactorRegistration::addCreativeItems);
-    }
-
-    /** Automatic subscriber hook; the static initializer already registered the buses. */
-    @SubscribeEvent
-    public static void onConstructMod(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

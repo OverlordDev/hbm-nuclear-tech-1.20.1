@@ -473,5 +473,13 @@
   "flare.valve": "Перепускний клапан",
   "block.hbm.machine_diesel": "Дизельний генератор",
   "container.hbm.machineDiesel": "Дизельний генератор",
-  "hbmfluid.diesel": "Дизель"
+  "hbmfluid.diesel": "Дизель",
+  "tile.machine_liquefactor.name": "Промисловий скраплювач",
+  "tile.machine_solidifier.name": "Промисловий затверджувач",
+  "container.machineLiquefactor": "Скраплювач",
+  "container.machineSolidifier": "Затверджувач",
+  "block.hbm.machine_liquefactor": "Промисловий скраплювач",
+  "block.hbm.machine_solidifier": "Промисловий затверджувач",
+  "container.hbm.machineLiquefactor": "Скраплювач",
+  "container.hbm.machineSolidifier": "Затверджувач"
 }
