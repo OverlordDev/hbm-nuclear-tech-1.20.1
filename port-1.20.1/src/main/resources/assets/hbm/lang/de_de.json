@@ -466,5 +466,9 @@
   "item.hbm.coil_gold_torus": "Goldene Ringspule",
   "item.hbm.crt_display": "Cathode Ray Tube",
   "item.hbm.centrifuge_element": "Zentrifugenelement",
-  "item.hbm.turbine_titanium": "Dampfturbine"
+  "item.hbm.turbine_titanium": "Dampfturbine",
+  "block.hbm.machine_flare": "Abfackelturm",
+  "container.hbm.machineGasFlare": "Abfackelturm",
+  "flare.ignition": "Zündung",
+  "flare.valve": "Flussventil"
 }

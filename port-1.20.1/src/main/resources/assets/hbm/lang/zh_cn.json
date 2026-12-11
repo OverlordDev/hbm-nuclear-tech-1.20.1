@@ -466,5 +466,9 @@
   "item.hbm.coil_gold_torus": "金环形线圈",
   "item.hbm.crt_display": "阴极射线管",
   "item.hbm.centrifuge_element": "离心元件",
-  "item.hbm.turbine_titanium": "钛汽轮转子"
+  "item.hbm.turbine_titanium": "钛汽轮转子",
+  "block.hbm.machine_flare": "高架火炬",
+  "container.hbm.machineGasFlare": "高架火炬",
+  "flare.ignition": "点火装置",
+  "flare.valve": "流量阀"
 }

@@ -466,5 +466,9 @@
   "item.hbm.coil_gold_torus": "Bobina Toroidal de Ouro",
   "item.hbm.crt_display": "Tubo de Raios Catódicos",
   "item.hbm.centrifuge_element": "Elemento de Centrífuga",
-  "item.hbm.turbine_titanium": "Turbina a Vapor de Titânio"
+  "item.hbm.turbine_titanium": "Turbina a Vapor de Titânio",
+  "block.hbm.machine_flare": "Chaminé de Queima",
+  "container.hbm.machineGasFlare": "Tocha de Queima",
+  "flare.ignition": "Ignição",
+  "flare.valve": "Válvula de Fluxo"
 }

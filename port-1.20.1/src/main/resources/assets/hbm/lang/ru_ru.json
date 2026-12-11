@@ -466,5 +466,9 @@
   "item.hbm.coil_gold_torus": "Золотая кольцевая катушка",
   "item.hbm.crt_display": "Электронно-лучевая трубка",
   "item.hbm.centrifuge_element": "Элемент центрифуги",
-  "item.hbm.turbine_titanium": "Титановая паровая турбина"
+  "item.hbm.turbine_titanium": "Титановая паровая турбина",
+  "block.hbm.machine_flare": "Газовый факел",
+  "container.hbm.machineGasFlare": "Газовый факел",
+  "flare.ignition": "Сжигание",
+  "flare.valve": "Пропускной клапан"
 }

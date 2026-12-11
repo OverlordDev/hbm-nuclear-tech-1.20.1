@@ -446,5 +446,9 @@
   "item.hbm.coil_gold_torus": "Bobine d'anneau d'or",
   "item.hbm.crt_display": "Cathode Ray Tube",
   "item.hbm.centrifuge_element": "Élément de centrifugeuse",
-  "item.hbm.turbine_titanium": "Turbine à vapeur en titane"
+  "item.hbm.turbine_titanium": "Turbine à vapeur en titane",
+  "block.hbm.machine_flare": "Bruleur à gaz",
+  "container.hbm.machineGasFlare": "Bruleur à gaz",
+  "flare.ignition": "Ignition",
+  "flare.valve": "Flow Valve"
 }

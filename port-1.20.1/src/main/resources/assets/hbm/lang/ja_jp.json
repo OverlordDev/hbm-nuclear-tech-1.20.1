@@ -466,5 +466,9 @@
   "item.hbm.coil_gold_torus": "輪状金のコイル",
   "item.hbm.crt_display": "ブラウン管",
   "item.hbm.centrifuge_element": "遠心分離素子",
-  "item.hbm.turbine_titanium": "チタンの蒸気タービンブレード"
+  "item.hbm.turbine_titanium": "チタンの蒸気タービンブレード",
+  "block.hbm.machine_flare": "フレアスタック",
+  "container.hbm.machineGasFlare": "フレアスタック",
+  "flare.ignition": "点火",
+  "flare.valve": "流入バルブ"
 }

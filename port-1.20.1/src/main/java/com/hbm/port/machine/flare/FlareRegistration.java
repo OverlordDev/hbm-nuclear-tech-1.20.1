@@ -13,10 +13,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -26,13 +22,8 @@ import net.minecraftforge.registries.RegistryObject;
  * menu. Values from {@code ModBlocks.machine_flare}: Material.iron, hardness 5, resistance 100,
  * {@code block_steel} texture, mineable with a pickaxe.
  *
- * <p>{@code HbmPort} is intentionally not edited by this slice. The class is therefore also a mod
- * bus subscriber and registers itself from {@link FMLConstructModEvent}, which fires after mod
- * construction and before the registry events. {@link #register(IEventBus)} stays the explicit
- * entry point used by the integration commit; the {@code registered} guard makes both paths safe
- * and idempotent.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class FlareRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -69,15 +60,9 @@ public final class FlareRegistration {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
+        modBus.addListener(FlareRegistration::addCreativeItems);
     }
 
-    /** Self-registration while {@code HbmPort} stays untouched; see the class javadoc. */
-    @SubscribeEvent
-    public static void onConstructMod(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
-
-    @SubscribeEvent
     public static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(MACHINE_FLARE_ITEM);
     }

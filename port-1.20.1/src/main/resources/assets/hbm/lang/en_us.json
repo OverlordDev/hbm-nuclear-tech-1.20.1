@@ -466,5 +466,9 @@
   "item.hbm.coil_gold_torus": "Golden Ring Coil",
   "item.hbm.crt_display": "Cathode Ray Tube",
   "item.hbm.centrifuge_element": "Centrifuge Element",
-  "item.hbm.turbine_titanium": "Titanium Steam Turbine"
+  "item.hbm.turbine_titanium": "Titanium Steam Turbine",
+  "block.hbm.machine_flare": "Flare Stack",
+  "container.hbm.machineGasFlare": "Flare Stack",
+  "flare.ignition": "Ignition",
+  "flare.valve": "Flow Valve"
 }
