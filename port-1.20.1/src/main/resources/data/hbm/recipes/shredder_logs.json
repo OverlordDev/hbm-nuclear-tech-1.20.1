@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "minecraft:logs"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_sawdust",
+      "count": 4
+    }
+  ]
+}

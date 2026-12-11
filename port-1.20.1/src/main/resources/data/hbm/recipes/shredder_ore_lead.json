@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ores/lead"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_lead",
+      "count": 2
+    }
+  ]
+}

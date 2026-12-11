@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:plates/steel"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_steel"
+    }
+  ]
+}

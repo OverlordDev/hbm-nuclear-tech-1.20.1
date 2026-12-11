@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:storage_blocks/titanium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_titanium",
+      "count": 9
+    }
+  ]
+}

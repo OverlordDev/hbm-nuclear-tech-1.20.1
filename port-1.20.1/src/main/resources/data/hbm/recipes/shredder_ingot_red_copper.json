@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ingots/mingrade"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_red_copper"
+    }
+  ]
+}

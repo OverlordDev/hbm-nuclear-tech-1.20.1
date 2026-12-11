@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "minecraft:sandstone_stairs"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:sand",
+      "count": 6
+    }
+  ]
+}

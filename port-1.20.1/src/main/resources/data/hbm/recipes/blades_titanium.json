@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "PIP",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/titanium"
+    },
+    "I": {
+      "tag": "forge:ingots/titanium"
+    }
+  },
+  "result": {
+    "item": "hbm:blades_titanium"
+  }
+}

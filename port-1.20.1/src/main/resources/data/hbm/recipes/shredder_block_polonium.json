@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:storage_blocks/polonium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_polonium",
+      "count": 9
+    }
+  ]
+}

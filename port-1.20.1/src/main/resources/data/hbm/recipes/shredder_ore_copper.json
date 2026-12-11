@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ores/copper"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_copper",
+      "count": 2
+    }
+  ]
+}

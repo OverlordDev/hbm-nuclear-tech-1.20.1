@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ores/asbestos"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_asbestos",
+      "count": 2
+    }
+  ]
+}

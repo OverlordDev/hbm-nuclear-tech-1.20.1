@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ingots/tungsten"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_tungsten"
+    }
+  ]
+}

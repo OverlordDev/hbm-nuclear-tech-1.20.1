@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:storage_blocks/tungsten"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_tungsten",
+      "count": 9
+    }
+  ]
+}

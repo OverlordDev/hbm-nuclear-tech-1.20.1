@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_shredder": "粉碎机",
+  "container.hbm.machine_shredder": "粉碎机",
+  "item.hbm.blades_steel": "钢制刀片",
+  "item.hbm.blades_titanium": "钛制刀片"
+}

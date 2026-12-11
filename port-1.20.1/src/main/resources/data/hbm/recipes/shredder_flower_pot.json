@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "minecraft:flower_pot"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:clay_ball",
+      "count": 3
+    }
+  ]
+}

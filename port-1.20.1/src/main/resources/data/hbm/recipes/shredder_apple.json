@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "minecraft:apple"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:sugar"
+    }
+  ]
+}

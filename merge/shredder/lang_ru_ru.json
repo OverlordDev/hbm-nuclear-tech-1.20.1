@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_shredder": "Измельчитель",
+  "container.hbm.machine_shredder": "Измельчитель",
+  "item.hbm.blades_steel": "Стальные лезвия измельчителя",
+  "item.hbm.blades_titanium": "Титановые лезвия измельчителя"
+}

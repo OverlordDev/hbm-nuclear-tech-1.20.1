@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:ore_aluminium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:chunk_cryolite",
+      "count": 2
+    }
+  ]
+}

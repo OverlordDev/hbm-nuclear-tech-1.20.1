@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:plates/aluminum"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_aluminium"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:storage_blocks/saltpeter"
+  },
+  "outputs": [
+    {
+      "item": "hbm:niter",
+      "count": 4
+    }
+  ]
+}

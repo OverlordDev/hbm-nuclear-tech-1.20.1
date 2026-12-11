@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ingots/neptunium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_neptunium"
+    }
+  ]
+}
