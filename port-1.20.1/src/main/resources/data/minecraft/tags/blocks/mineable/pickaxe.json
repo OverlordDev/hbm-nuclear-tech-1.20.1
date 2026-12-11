@@ -169,6 +169,7 @@
     "hbm:machine_pumpjack",
     "hbm:machine_pumpjack_part",
     "hbm:machine_flare",
-    "hbm:machine_flare_part"
+    "hbm:machine_flare_part",
+    "hbm:machine_diesel"
   ]
 }
