@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:shell_titanium",
+    "hbm:shell_copper",
+    "hbm:shell_aluminium",
+    "hbm:shell_steel"
+  ]
+}

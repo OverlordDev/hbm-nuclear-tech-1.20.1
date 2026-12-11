@@ -4,6 +4,7 @@
     "hbm:wire_dense_copper",
     "hbm:wire_dense_red_copper",
     "hbm:wire_dense_tungsten",
-    "hbm:wire_dense_titanium"
+    "hbm:wire_dense_titanium",
+    "hbm:wire_dense_gold"
   ]
 }

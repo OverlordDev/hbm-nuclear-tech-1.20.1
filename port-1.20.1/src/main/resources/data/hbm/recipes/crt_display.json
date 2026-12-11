@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " A ",
+    "SGS",
+    " T "
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:dusts/aluminum"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "T": {
+      "item": "hbm:circuit_vacuum_tube"
+    }
+  },
+  "result": {
+    "item": "hbm:crt_display",
+    "count": 4
+  }
+}

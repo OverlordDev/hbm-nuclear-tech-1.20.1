@@ -14,6 +14,7 @@ import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.circuit.CircuitType;
 import com.hbm.port.material.parts.PartsRegistration;
+import com.hbm.port.material.parts2.Parts2Registration;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.Item;
@@ -133,7 +134,8 @@ public final class AnvilRecipes {
     /**
      * AnvilRecipes lines 143-162: the material driven 1:1 conversions. The ingot-to-plate loop
      * covers every ported material that has both tags; the wire loop covers every ported fine
-     * wire material; only the coal dust entry of the five dust-to-item recipes has its tag.
+     * wire material, including the gold wire added with the parts2 slice; only the coal dust
+     * entry of the five dust-to-item recipes has its tag.
      */
     private static void registerMaterialConstruction() {
         plate("forge:ingots/iron", Components.PLATE_IRON.get());
@@ -150,6 +152,9 @@ public final class AnvilRecipes {
         wire("forge:ingots/lead", "wire_fine_lead");
         wire("forge:ingots/aluminum", "wire_fine_aluminium");
         wire("forge:ingots/tungsten", "wire_fine_tungsten");
+        // Gold fine wires come from the parts2 slice; the shared wire helper only knows the parts chain.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag("forge:ingots/gold", 1),
+                new AnvilOutput(new ItemStack(Parts2Registration.item("wire_fine_gold"), 8))).setTier(4));
 
         CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag("forge:dusts/coal", 1),
                 new AnvilOutput(new ItemStack(Items.COAL))).setTier(3));
