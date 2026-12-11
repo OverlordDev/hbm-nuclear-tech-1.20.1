@@ -219,5 +219,12 @@
   "item.hbm.nugget_mercury": "Quecksilbertropfen",
   "block.hbm.ore_asbestos": "Asbesterz",
   "block.hbm.ore_cinnebar": "Zinnobererz",
-  "block.hbm.block_asbestos": "Asbestblock"
+  "block.hbm.block_asbestos": "Asbestblock",
+  "block.hbm.concrete_smooth_stairs": "Betontreppe",
+  "block.hbm.concrete_stairs": "Betonfliesentreppe",
+  "block.hbm.brick_concrete_stairs": "Concrete Brick Stairs",
+  "block.hbm.brick_concrete_mossy_stairs": "Mossy Concrete Brick Stairs",
+  "block.hbm.brick_concrete_cracked_stairs": "Rissige Betonziegeltreppe",
+  "block.hbm.brick_concrete_broken_stairs": "Gebrochene Betonziegeltreppe",
+  "block.hbm.reinforced_stone_stairs": "Verdichtete Steintreppe"
 }

@@ -219,5 +219,12 @@
   "item.hbm.nugget_mercury": "Капля ртути",
   "block.hbm.ore_asbestos": "Асбестовая руда",
   "block.hbm.ore_cinnebar": "Киноварная руда",
-  "block.hbm.block_asbestos": "Асбест"
+  "block.hbm.block_asbestos": "Асбест",
+  "block.hbm.concrete_smooth_stairs": "Ступеньки из бетона",
+  "block.hbm.concrete_stairs": "Ступеньки из бетонной плитки",
+  "block.hbm.brick_concrete_stairs": "Ступеньки из бетонных кирпичей",
+  "block.hbm.brick_concrete_mossy_stairs": "Cтупени из замшелых бетонных кирпичей",
+  "block.hbm.brick_concrete_cracked_stairs": "Ступеньки из потресканных бетонных кирпичей",
+  "block.hbm.brick_concrete_broken_stairs": "Ступеньки из сломанных бетонных кирпичей",
+  "block.hbm.reinforced_stone_stairs": "Ступеньки из уплотнённого камня"
 }

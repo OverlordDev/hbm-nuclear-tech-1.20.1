@@ -93,6 +93,13 @@
     "hbm:machine_oven_part",
     "hbm:ore_asbestos",
     "hbm:ore_cinnebar",
-    "hbm:block_asbestos"
+    "hbm:block_asbestos",
+    "hbm:concrete_smooth_stairs",
+    "hbm:concrete_stairs",
+    "hbm:brick_concrete_stairs",
+    "hbm:brick_concrete_mossy_stairs",
+    "hbm:brick_concrete_cracked_stairs",
+    "hbm:brick_concrete_broken_stairs",
+    "hbm:reinforced_stone_stairs"
   ]
 }

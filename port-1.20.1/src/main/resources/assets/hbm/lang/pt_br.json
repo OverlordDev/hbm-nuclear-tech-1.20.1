@@ -219,5 +219,12 @@
   "item.hbm.nugget_mercury": "Gota de Mercúrio",
   "block.hbm.ore_asbestos": "Minério de Amianto",
   "block.hbm.ore_cinnebar": "Minério de Cinábrio",
-  "block.hbm.block_asbestos": "Bloco de Amianto"
+  "block.hbm.block_asbestos": "Bloco de Amianto",
+  "block.hbm.concrete_smooth_stairs": "Escadas de Concreto",
+  "block.hbm.concrete_stairs": "Escadas de Azulejo de Concreto",
+  "block.hbm.brick_concrete_stairs": "Escadas de Tijolos de Concreto",
+  "block.hbm.brick_concrete_mossy_stairs": "Escadas de Tijolos de Concreto com Musgo",
+  "block.hbm.brick_concrete_cracked_stairs": "Escadas de Tijolos de Concreto Rachados",
+  "block.hbm.brick_concrete_broken_stairs": "Escadas de Tijolos de Concreto Quebrados",
+  "block.hbm.reinforced_stone_stairs": "Escadas de Pedra Densa"
 }

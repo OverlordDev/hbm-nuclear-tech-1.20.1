@@ -219,5 +219,12 @@
   "item.hbm.nugget_mercury": "Крапля ртуті",
   "block.hbm.ore_asbestos": "Азбестова руда",
   "block.hbm.ore_cinnebar": "Кіноварна руда",
-  "block.hbm.block_asbestos": "Блок азбесту"
+  "block.hbm.block_asbestos": "Блок азбесту",
+  "block.hbm.concrete_smooth_stairs": "Сходи з бетону",
+  "block.hbm.concrete_stairs": "Сходи з бетонної плитки",
+  "block.hbm.brick_concrete_stairs": "Сходи з бетонної цегли",
+  "block.hbm.brick_concrete_mossy_stairs": "Сходи з моховитої бетонної цегли",
+  "block.hbm.brick_concrete_cracked_stairs": "Сходи з тріснутої бетонної цегли",
+  "block.hbm.brick_concrete_broken_stairs": "Сходи з розбитої бетонної цегли",
+  "block.hbm.reinforced_stone_stairs": "Сходи з щільного каменю"
 }

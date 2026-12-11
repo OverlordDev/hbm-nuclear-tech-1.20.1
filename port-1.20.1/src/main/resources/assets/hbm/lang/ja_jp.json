@@ -219,5 +219,12 @@
   "item.hbm.nugget_mercury": "水銀のしずく",
   "block.hbm.ore_asbestos": "アスベスト鉱石",
   "block.hbm.ore_cinnebar": "辰砂鉱石",
-  "block.hbm.block_asbestos": "アスベストブロック"
+  "block.hbm.block_asbestos": "アスベストブロック",
+  "block.hbm.concrete_smooth_stairs": "コンクリートの階段",
+  "block.hbm.concrete_stairs": "コンクリートタイルの階段",
+  "block.hbm.brick_concrete_stairs": "コンクリートレンガの階段",
+  "block.hbm.brick_concrete_mossy_stairs": "苔むしたコンクリートレンガの階段",
+  "block.hbm.brick_concrete_cracked_stairs": "ひび割れたコンクリートレンガの階段",
+  "block.hbm.brick_concrete_broken_stairs": "割れたコンクリートレンガの階段",
+  "block.hbm.reinforced_stone_stairs": "高密度石の階段"
 }

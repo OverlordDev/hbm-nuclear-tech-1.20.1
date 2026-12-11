@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:concrete_smooth"
+    }
+  },
+  "result": {
+    "item": "hbm:concrete_smooth_stairs",
+    "count": 4
+  }
+}

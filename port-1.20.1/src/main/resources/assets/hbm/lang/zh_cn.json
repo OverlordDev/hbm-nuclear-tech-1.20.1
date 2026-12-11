@@ -219,5 +219,12 @@
   "item.hbm.nugget_mercury": "一滴水银",
   "block.hbm.ore_asbestos": "石棉矿",
   "block.hbm.ore_cinnebar": "朱砂矿石",
-  "block.hbm.block_asbestos": "石棉块"
+  "block.hbm.block_asbestos": "石棉块",
+  "block.hbm.concrete_smooth_stairs": "混凝土楼梯",
+  "block.hbm.concrete_stairs": "混凝土瓦块楼梯",
+  "block.hbm.brick_concrete_stairs": "混凝土砖楼梯",
+  "block.hbm.brick_concrete_mossy_stairs": "苔混凝土砖楼梯",
+  "block.hbm.brick_concrete_cracked_stairs": "开裂混凝土砖楼梯",
+  "block.hbm.brick_concrete_broken_stairs": "破碎混凝土砖楼梯",
+  "block.hbm.reinforced_stone_stairs": "致密石头楼梯"
 }

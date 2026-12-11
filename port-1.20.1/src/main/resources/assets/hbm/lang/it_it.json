@@ -213,5 +213,12 @@
   "item.hbm.nugget_mercury": "Drop of Mercury",
   "block.hbm.ore_asbestos": "Asbestos Ore",
   "block.hbm.ore_cinnebar": "Cinnabar Ore",
-  "block.hbm.block_asbestos": "Block of Asbestos"
+  "block.hbm.block_asbestos": "Block of Asbestos",
+  "block.hbm.concrete_smooth_stairs": "Concrete Stairs",
+  "block.hbm.concrete_stairs": "Concrete Tile Stairs",
+  "block.hbm.brick_concrete_stairs": "Concrete Brick Stairs",
+  "block.hbm.brick_concrete_mossy_stairs": "Mossy Concrete Brick Stairs",
+  "block.hbm.brick_concrete_cracked_stairs": "Cracked Concrete Brick Stairs",
+  "block.hbm.brick_concrete_broken_stairs": "Broken Concrete Brick Stairs",
+  "block.hbm.reinforced_stone_stairs": "Dense Stone Stairs"
 }

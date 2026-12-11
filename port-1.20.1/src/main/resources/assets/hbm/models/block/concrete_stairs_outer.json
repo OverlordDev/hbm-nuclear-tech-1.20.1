@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/outer_stairs",
+  "textures": {
+    "bottom": "hbm:concrete_tile",
+    "top": "hbm:concrete_tile",
+    "side": "hbm:concrete_tile"
+  }
+}

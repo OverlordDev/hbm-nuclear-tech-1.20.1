@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#  ",
+    "## ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:brick_concrete_cracked"
+    }
+  },
+  "result": {
+    "item": "hbm:brick_concrete_cracked_stairs",
+    "count": 4
+  }
+}
