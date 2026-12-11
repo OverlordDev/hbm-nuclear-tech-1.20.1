@@ -255,5 +255,8 @@
   "block.hbm.brick_concrete_mossy_slab": "Плита из замшелых бетонных кирпичей",
   "block.hbm.brick_concrete_cracked_slab": "Плита из потресканных бетонных кирпичей",
   "block.hbm.brick_concrete_broken_slab": "Плита из сломанных бетонных кирпичей",
-  "block.hbm.reinforced_stone_slab": "Плита из уплотнённого камня"
+  "block.hbm.reinforced_stone_slab": "Плита из уплотнённого камня",
+  "block.hbm.barrel_steel": "Стальная бочка",
+  "container.hbm.barrel": "Бочка",
+  "item.hbm.fluid_identifier": "Идентификатор жидкости"
 }

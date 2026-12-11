@@ -255,5 +255,8 @@
   "block.hbm.brick_concrete_mossy_slab": "Bemooste Betonziegelstufe",
   "block.hbm.brick_concrete_cracked_slab": "Gebrochene Betonziegelstufe",
   "block.hbm.brick_concrete_broken_slab": "Rissige Betonziegelstufe",
-  "block.hbm.reinforced_stone_slab": "Verdichtete Steinstufe"
+  "block.hbm.reinforced_stone_slab": "Verdichtete Steinstufe",
+  "block.hbm.barrel_steel": "Stahlfass",
+  "container.hbm.barrel": "Fass",
+  "item.hbm.fluid_identifier": "Flüssigkeits-Kennzeichnung"
 }

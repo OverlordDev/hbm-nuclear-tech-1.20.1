@@ -255,5 +255,8 @@
   "block.hbm.brick_concrete_mossy_slab": "苔混凝土砖台阶",
   "block.hbm.brick_concrete_cracked_slab": "开裂混凝土砖台阶",
   "block.hbm.brick_concrete_broken_slab": "破碎混凝土砖台阶",
-  "block.hbm.reinforced_stone_slab": "致密石头台阶"
+  "block.hbm.reinforced_stone_slab": "致密石头台阶",
+  "block.hbm.barrel_steel": "钢桶",
+  "container.hbm.barrel": "桶",
+  "item.hbm.fluid_identifier": "流体识别码"
 }

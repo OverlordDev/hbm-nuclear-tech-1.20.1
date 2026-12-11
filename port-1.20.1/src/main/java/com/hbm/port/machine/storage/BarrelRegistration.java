@@ -12,23 +12,15 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Registration of the steel barrel, the fluid identifier and the barrel menu.
- *
- * <p>{@code HbmPort} cannot be edited in this stage, so the class registers itself through the
- * Forge automatic event subscriber scan: {@code AutomaticEventSubscriber} loads this class during
- * mod construction, the static initialiser attaches the deferred registers to the mod bus before
- * the registry events fire, and the same class supplies the client screen hook. Calling
- * {@link #register(IEventBus)} a second time (for example from a future HbmPort) is a no-op.</p>
+ * HbmPort calls {@link #register(IEventBus)}.
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class BarrelRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -49,10 +41,6 @@ public final class BarrelRegistration {
             () -> new ItemFluidIdentifier(new Item.Properties()));
 
     private static boolean registered;
-
-    static {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     private BarrelRegistration() { }
 

@@ -30,6 +30,7 @@ import com.hbm.port.machine.anvil.AnvilRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.press.PressRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
+import com.hbm.port.machine.storage.BarrelRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import com.hbm.port.machine.woodburner.WoodBurnerRegistration;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
@@ -195,6 +196,7 @@ public class HbmPort {
         ElectricFurnaceRegistration.register(modBus);
         CentrifugeRegistration.register(modBus);
         SteelFurnaceRegistration.register(modBus);
+        BarrelRegistration.register(modBus);
         WoodBurnerRegistration.register(modBus);
         OvenRegistration.register(modBus);
         SawmillRegistration.register(modBus);

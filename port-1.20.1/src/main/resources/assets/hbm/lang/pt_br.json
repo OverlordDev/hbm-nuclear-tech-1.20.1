@@ -255,5 +255,8 @@
   "block.hbm.brick_concrete_mossy_slab": "Laje de Tijolos de Concreto com Musgo",
   "block.hbm.brick_concrete_cracked_slab": "Laje de Tijolos de Concreto Rachados",
   "block.hbm.brick_concrete_broken_slab": "Laje de Tijolos de Concreto Quebrados",
-  "block.hbm.reinforced_stone_slab": "Laje de Pedra Densa"
+  "block.hbm.reinforced_stone_slab": "Laje de Pedra Densa",
+  "block.hbm.barrel_steel": "Barril de Aço",
+  "container.hbm.barrel": "Barril",
+  "item.hbm.fluid_identifier": "Identificador de Fluido"
 }

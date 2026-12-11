@@ -255,5 +255,8 @@
   "block.hbm.brick_concrete_mossy_slab": "Плита з моховитої бетонної цегли",
   "block.hbm.brick_concrete_cracked_slab": "Плита з тріснутої бетонної цегли",
   "block.hbm.brick_concrete_broken_slab": "Плита з розбитої бетонної цегли",
-  "block.hbm.reinforced_stone_slab": "Плита з щільного каменю"
+  "block.hbm.reinforced_stone_slab": "Плита з щільного каменю",
+  "block.hbm.barrel_steel": "Сталева бочка",
+  "container.hbm.barrel": "Бочка",
+  "item.hbm.fluid_identifier": "Ідентифікатор рідини"
 }
