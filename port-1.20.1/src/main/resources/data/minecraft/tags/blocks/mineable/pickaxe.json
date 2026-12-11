@@ -90,6 +90,9 @@
     "hbm:block_mox_fuel",
     "hbm:heater_oven",
     "hbm:machine_ashpit",
-    "hbm:machine_oven_part"
+    "hbm:machine_oven_part",
+    "hbm:ore_asbestos",
+    "hbm:ore_cinnebar",
+    "hbm:block_asbestos"
   ]
 }

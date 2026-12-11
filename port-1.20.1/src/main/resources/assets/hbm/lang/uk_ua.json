@@ -212,5 +212,12 @@
   "block.hbm.machine_ashpit": "Зольник",
   "container.hbm.machine_ashpit": "Зольник",
   "item.hbm.ash_fly": "Летюча зола",
-  "item.hbm.ash_soot": "Дрібна сажа"
+  "item.hbm.ash_soot": "Дрібна сажа",
+  "item.hbm.ingot_asbestos": "Лист азбесту",
+  "item.hbm.powder_asbestos": "Азбестовий порошок",
+  "item.hbm.cinnebar": "Кіновар",
+  "item.hbm.nugget_mercury": "Крапля ртуті",
+  "block.hbm.ore_asbestos": "Азбестова руда",
+  "block.hbm.ore_cinnebar": "Кіноварна руда",
+  "block.hbm.block_asbestos": "Блок азбесту"
 }

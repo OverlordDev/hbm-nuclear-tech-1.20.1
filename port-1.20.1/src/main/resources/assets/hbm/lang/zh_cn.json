@@ -212,5 +212,12 @@
   "block.hbm.machine_ashpit": "储灰槽",
   "container.hbm.machine_ashpit": "储灰槽",
   "item.hbm.ash_fly": "飞尘",
-  "item.hbm.ash_soot": "细烟灰"
+  "item.hbm.ash_soot": "细烟灰",
+  "item.hbm.ingot_asbestos": "石棉板",
+  "item.hbm.powder_asbestos": "石棉粉",
+  "item.hbm.cinnebar": "朱砂",
+  "item.hbm.nugget_mercury": "一滴水银",
+  "block.hbm.ore_asbestos": "石棉矿",
+  "block.hbm.ore_cinnebar": "朱砂矿石",
+  "block.hbm.block_asbestos": "石棉块"
 }

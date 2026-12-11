@@ -14,7 +14,9 @@
     "hbm:ore_beryllium",
     "hbm:ore_uranium",
     "hbm:ore_thorium",
-    "hbm:ore_cobalt"
+    "hbm:ore_cobalt",
+    "hbm:ore_asbestos",
+    "hbm:ore_cinnebar"
   ],
   "step": "underground_ores"
 }

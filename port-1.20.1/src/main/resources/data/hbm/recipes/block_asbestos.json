@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_asbestos"
+    }
+  },
+  "result": {
+    "item": "hbm:block_asbestos",
+    "count": 1
+  }
+}

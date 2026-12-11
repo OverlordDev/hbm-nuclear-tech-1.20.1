@@ -212,5 +212,12 @@
   "block.hbm.machine_ashpit": "Aschekasten",
   "container.hbm.machine_ashpit": "Aschekasten",
   "item.hbm.ash_fly": "Flugasche",
-  "item.hbm.ash_soot": "Feiner Ruß"
+  "item.hbm.ash_soot": "Feiner Ruß",
+  "item.hbm.ingot_asbestos": "Asbestplatte",
+  "item.hbm.powder_asbestos": "Asbeststaub",
+  "item.hbm.cinnebar": "Zinnober",
+  "item.hbm.nugget_mercury": "Quecksilbertropfen",
+  "block.hbm.ore_asbestos": "Asbesterz",
+  "block.hbm.ore_cinnebar": "Zinnobererz",
+  "block.hbm.block_asbestos": "Asbestblock"
 }

@@ -206,5 +206,12 @@
   "block.hbm.machine_ashpit": "Ashpit",
   "container.hbm.machine_ashpit": "Ashpit",
   "item.hbm.ash_fly": "Fly Ash",
-  "item.hbm.ash_soot": "Fine Soot"
+  "item.hbm.ash_soot": "Fine Soot",
+  "item.hbm.ingot_asbestos": "Asbestos Sheet",
+  "item.hbm.powder_asbestos": "Asbestos Powder",
+  "item.hbm.cinnebar": "Cinnabar",
+  "item.hbm.nugget_mercury": "Drop of Mercury",
+  "block.hbm.ore_asbestos": "Asbestos Ore",
+  "block.hbm.ore_cinnebar": "Cinnabar Ore",
+  "block.hbm.block_asbestos": "Block of Asbestos"
 }

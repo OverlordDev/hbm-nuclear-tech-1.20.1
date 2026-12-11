@@ -212,5 +212,12 @@
   "block.hbm.machine_ashpit": "Poço de Cinzas",
   "container.hbm.machine_ashpit": "Poço de Cinzas",
   "item.hbm.ash_fly": "Cinzas Volantes",
-  "item.hbm.ash_soot": "Fuligem Fina"
+  "item.hbm.ash_soot": "Fuligem Fina",
+  "item.hbm.ingot_asbestos": "Placa de Amianto",
+  "item.hbm.powder_asbestos": "Pó de Amianto",
+  "item.hbm.cinnebar": "Cinábrio",
+  "item.hbm.nugget_mercury": "Gota de Mercúrio",
+  "block.hbm.ore_asbestos": "Minério de Amianto",
+  "block.hbm.ore_cinnebar": "Minério de Cinábrio",
+  "block.hbm.block_asbestos": "Bloco de Amianto"
 }

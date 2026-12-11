@@ -212,5 +212,12 @@
   "block.hbm.machine_ashpit": "灰皿",
   "container.hbm.machine_ashpit": "灰皿",
   "item.hbm.ash_fly": "浮遊灰",
-  "item.hbm.ash_soot": "微細な煤"
+  "item.hbm.ash_soot": "微細な煤",
+  "item.hbm.ingot_asbestos": "アスベストシート",
+  "item.hbm.powder_asbestos": "アスベストの粉",
+  "item.hbm.cinnebar": "辰砂",
+  "item.hbm.nugget_mercury": "水銀のしずく",
+  "block.hbm.ore_asbestos": "アスベスト鉱石",
+  "block.hbm.ore_cinnebar": "辰砂鉱石",
+  "block.hbm.block_asbestos": "アスベストブロック"
 }

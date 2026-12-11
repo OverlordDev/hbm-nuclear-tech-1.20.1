@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:nugget_mercury"
+    },
+    {
+      "item": "hbm:nugget_mercury"
+    },
+    {
+      "item": "hbm:nugget_mercury"
+    },
+    {
+      "item": "hbm:nugget_mercury"
+    },
+    {
+      "item": "hbm:nugget_mercury"
+    },
+    {
+      "item": "hbm:nugget_mercury"
+    },
+    {
+      "item": "hbm:nugget_mercury"
+    },
+    {
+      "item": "hbm:nugget_mercury"
+    },
+    {
+      "item": "hbm:nugget_mercury"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_mercury",
+    "count": 1
+  }
+}
