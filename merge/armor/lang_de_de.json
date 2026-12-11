@@ -1,0 +1,14 @@
+{
+  "item.hbm.steel_helmet": "Stahlhelm",
+  "item.hbm.steel_plate": "Stahlbrustpanzer",
+  "item.hbm.steel_legs": "Stahlbeinschutz",
+  "item.hbm.steel_boots": "Stahlstiefel",
+  "item.hbm.titanium_helmet": "Titanhelm",
+  "item.hbm.titanium_plate": "Titanbrustpanzer",
+  "item.hbm.titanium_legs": "Titanbeinschutz",
+  "item.hbm.titanium_boots": "Titanstiefel",
+  "item.hbm.cobalt_helmet": "Kobalthelm",
+  "item.hbm.cobalt_plate": "Kobaltbrustpanzer",
+  "item.hbm.cobalt_legs": "Kobaltbeinschutz",
+  "item.hbm.cobalt_boots": "Kobaltstiefel"
+}
