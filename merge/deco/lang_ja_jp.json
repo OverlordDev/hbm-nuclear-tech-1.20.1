@@ -1,0 +1,15 @@
+{
+  "block.hbm.basalt": "火山性玄武岩",
+  "block.hbm.basalt_smooth": "滑らかな火山性玄武岩",
+  "block.hbm.basalt_brick": "火山性玄武岩のレンガ",
+  "block.hbm.basalt_polished": "磨かれた火山性玄武岩",
+  "block.hbm.basalt_tiles": "火山性玄武岩のタイル",
+  "block.hbm.concrete_smooth": "コンクリート",
+  "block.hbm.concrete": "コンクリートタイル",
+  "block.hbm.concrete_pillar": "鉄筋強化コンクリートの柱",
+  "block.hbm.brick_concrete": "コンクリートレンガ",
+  "block.hbm.brick_concrete_mossy": "苔むしたコンクリートレンガ",
+  "block.hbm.brick_concrete_cracked": "ひび割れたコンクリートレンガ",
+  "block.hbm.brick_concrete_broken": "割れたコンクリートレンガ",
+  "block.hbm.reinforced_stone": "高密度石"
+}

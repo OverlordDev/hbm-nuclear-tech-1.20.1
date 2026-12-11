@@ -1,0 +1,15 @@
+{
+  "block.hbm.basalt": "Basalt",
+  "block.hbm.basalt_smooth": "Smooth Basalt",
+  "block.hbm.basalt_brick": "Basalt Bricks",
+  "block.hbm.basalt_polished": "Polished Basalt",
+  "block.hbm.basalt_tiles": "Basalt Tiles",
+  "block.hbm.concrete_smooth": "Concrete",
+  "block.hbm.concrete": "Concrete Tile",
+  "block.hbm.concrete_pillar": "Rebar Reinforced Concrete Pillar",
+  "block.hbm.brick_concrete": "Briques en béton",
+  "block.hbm.brick_concrete_mossy": "Mossy Concrete Bricks",
+  "block.hbm.brick_concrete_cracked": "Cracked Concrete Bricks",
+  "block.hbm.brick_concrete_broken": "Broken Concrete Bricks",
+  "block.hbm.reinforced_stone": "Dense Stone"
+}

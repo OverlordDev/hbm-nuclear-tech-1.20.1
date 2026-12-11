@@ -1,0 +1,15 @@
+{
+  "block.hbm.basalt": "Basalt",
+  "block.hbm.basalt_smooth": "Glatter Basalt",
+  "block.hbm.basalt_brick": "Basaltziegel",
+  "block.hbm.basalt_polished": "Polierter Basalt",
+  "block.hbm.basalt_tiles": "Basaltfliesen",
+  "block.hbm.concrete_smooth": "Beton",
+  "block.hbm.concrete": "Betonfliese",
+  "block.hbm.concrete_pillar": "Stahlbetonsäule",
+  "block.hbm.brick_concrete": "Betonziegel",
+  "block.hbm.brick_concrete_mossy": "Bemooste Betonziegel",
+  "block.hbm.brick_concrete_cracked": "Rissige Betonziegel",
+  "block.hbm.brick_concrete_broken": "Gebrochene Betonziegel",
+  "block.hbm.reinforced_stone": "Verdichteter Stein"
+}
