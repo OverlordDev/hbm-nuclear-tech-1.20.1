@@ -161,5 +161,11 @@
   "block.hbm.block_polonium": "ポロニウム210ブロック",
   "block.hbm.block_ra226": "ラジウム226ブロック",
   "block.hbm.ore_uranium": "ウラン鉱石",
-  "block.hbm.ore_thorium": "トリウム鉱石"
+  "block.hbm.ore_thorium": "トリウム鉱石",
+  "block.hbm.heater_firebox": "火室",
+  "container.hbm.heater_firebox": "火室",
+  "block.hbm.furnace_steel": "鋼鉄のかまど",
+  "container.hbm.furnace_steel": "鋼鉄のかまど",
+  "block.hbm.steel_beam": "鉄骨の梁",
+  "block.hbm.steel_grate": "鋼鉄格子"
 }

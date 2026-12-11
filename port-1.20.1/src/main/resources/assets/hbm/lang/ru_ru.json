@@ -161,5 +161,11 @@
   "block.hbm.block_polonium": "Блок полония-210",
   "block.hbm.block_ra226": "Блок радия-226",
   "block.hbm.ore_uranium": "Урановая руда",
-  "block.hbm.ore_thorium": "Ториевая руда"
+  "block.hbm.ore_thorium": "Ториевая руда",
+  "block.hbm.heater_firebox": "Топка",
+  "container.hbm.heater_firebox": "Топка",
+  "block.hbm.furnace_steel": "Стальная печь",
+  "container.hbm.furnace_steel": "Стальная печь",
+  "block.hbm.steel_beam": "Стальная балка",
+  "block.hbm.steel_grate": "Стальная решётка"
 }

@@ -1,8 +1,0 @@
-{
-  "block.hbm.heater_firebox": "Firebox",
-  "container.hbm.heater_firebox": "Firebox",
-  "block.hbm.furnace_steel": "Steel Furnace",
-  "container.hbm.furnace_steel": "Steel Furnace",
-  "block.hbm.steel_beam": "Steel Beam",
-  "block.hbm.steel_grate": "Steel Grate"
-}

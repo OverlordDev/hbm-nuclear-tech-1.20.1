@@ -59,6 +59,12 @@
     "hbm:block_polonium",
     "hbm:block_ra226",
     "hbm:ore_uranium",
-    "hbm:ore_thorium"
+    "hbm:ore_thorium",
+    "hbm:heater_firebox",
+    "hbm:heater_firebox_part",
+    "hbm:furnace_steel",
+    "hbm:furnace_steel_part",
+    "hbm:steel_beam",
+    "hbm:steel_grate"
   ]
 }

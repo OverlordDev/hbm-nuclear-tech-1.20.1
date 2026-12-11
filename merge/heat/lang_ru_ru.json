@@ -1,8 +1,0 @@
-{
-  "block.hbm.heater_firebox": "Топка",
-  "container.hbm.heater_firebox": "Топка",
-  "block.hbm.furnace_steel": "Стальная печь",
-  "container.hbm.furnace_steel": "Стальная печь",
-  "block.hbm.steel_beam": "Стальная балка",
-  "block.hbm.steel_grate": "Стальная решётка"
-}

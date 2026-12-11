@@ -161,5 +161,11 @@
   "block.hbm.block_polonium": "Bloco de Polônio-210",
   "block.hbm.block_ra226": "Bloco de Rádio-226",
   "block.hbm.ore_uranium": "Minério de Urânio",
-  "block.hbm.ore_thorium": "Minério de Tório"
+  "block.hbm.ore_thorium": "Minério de Tório",
+  "block.hbm.heater_firebox": "Fornalha",
+  "container.hbm.heater_firebox": "Fornalha de Combustão",
+  "block.hbm.furnace_steel": "Forno de Aço",
+  "container.hbm.furnace_steel": "Forno de Aço",
+  "block.hbm.steel_beam": "Viga de Aço",
+  "block.hbm.steel_grate": "Grade de Aço"
 }

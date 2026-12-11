@@ -1,8 +1,0 @@
-{
-  "block.hbm.heater_firebox": "Feuerbüchse",
-  "container.hbm.heater_firebox": "Feuerbüchse",
-  "block.hbm.furnace_steel": "Stahlofen",
-  "container.hbm.furnace_steel": "Stahlofen",
-  "block.hbm.steel_beam": "Stahlträger",
-  "block.hbm.steel_grate": "Stahlgitter"
-}

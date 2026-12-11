@@ -150,5 +150,11 @@
   "block.hbm.block_polonium": "Block of Polonium-210",
   "block.hbm.block_ra226": "Block of Radium-226",
   "block.hbm.ore_uranium": "Uranium Ore",
-  "block.hbm.ore_thorium": "Thorium Ore"
+  "block.hbm.ore_thorium": "Thorium Ore",
+  "block.hbm.heater_firebox": "Firebox",
+  "container.hbm.heater_firebox": "Palenisko",
+  "block.hbm.furnace_steel": "Steel Furnace",
+  "container.hbm.furnace_steel": "Stalowy piec",
+  "block.hbm.steel_beam": "Steel Beam",
+  "block.hbm.steel_grate": "Steel Grate"
 }

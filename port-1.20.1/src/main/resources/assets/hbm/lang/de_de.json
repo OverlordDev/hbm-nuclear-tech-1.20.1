@@ -161,5 +161,11 @@
   "block.hbm.block_polonium": "Polonium-210-Block",
   "block.hbm.block_ra226": "Block of Radium-226",
   "block.hbm.ore_uranium": "Uranerz",
-  "block.hbm.ore_thorium": "Thoriumerz"
+  "block.hbm.ore_thorium": "Thoriumerz",
+  "block.hbm.heater_firebox": "Feuerbüchse",
+  "container.hbm.heater_firebox": "Feuerbüchse",
+  "block.hbm.furnace_steel": "Stahlofen",
+  "container.hbm.furnace_steel": "Stahlofen",
+  "block.hbm.steel_beam": "Stahlträger",
+  "block.hbm.steel_grate": "Stahlgitter"
 }
