@@ -435,5 +435,14 @@
   "item.hbm.cobalt_shovel": "钴锹",
   "item.hbm.cobalt_hoe": "钴锄",
   "tile.machine_solar_boiler.name": "太阳能锅炉",
-  "tile.solar_mirror.name": "定日镜"
+  "tile.solar_mirror.name": "定日镜",
+  "block.hbm.machine_pumpjack": "石油钻机",
+  "container.hbm.pumpjack": "石油钻机",
+  "block.hbm.ore_oil": "油岩",
+  "block.hbm.ore_oil_empty": "空油岩",
+  "block.hbm.ore_oil_sand": "沥青砂",
+  "block.hbm.oil_pipe": "原油抽取管",
+  "hbmfluid.oil": "原油",
+  "hbmfluid.gas": "天然气",
+  "item.hbm.oil_tar": "焦油"
 }

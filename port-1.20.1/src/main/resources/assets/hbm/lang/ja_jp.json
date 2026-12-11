@@ -435,5 +435,14 @@
   "item.hbm.cobalt_shovel": "コバルトのシャベル",
   "item.hbm.cobalt_hoe": "コバルトのクワ",
   "tile.machine_solar_boiler.name": "ソーラータワーボイラー",
-  "tile.solar_mirror.name": "集光用鏡"
+  "tile.solar_mirror.name": "集光用鏡",
+  "block.hbm.machine_pumpjack": "ポンプジャック",
+  "container.hbm.pumpjack": "ポンプジャック",
+  "block.hbm.ore_oil": "油田ブロック",
+  "block.hbm.ore_oil_empty": "空になった油田ブロック",
+  "block.hbm.ore_oil_sand": "タール含有砂",
+  "block.hbm.oil_pipe": "原油掘削パイプ",
+  "hbmfluid.oil": "原油",
+  "hbmfluid.gas": "天然ガス",
+  "item.hbm.oil_tar": "オイルタール"
 }

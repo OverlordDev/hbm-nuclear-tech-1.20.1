@@ -435,5 +435,14 @@
   "item.hbm.cobalt_shovel": "Pá de Cobalto",
   "item.hbm.cobalt_hoe": "Enxada de Cobalto",
   "tile.machine_solar_boiler.name": "Caldeira da Torre Solar",
-  "tile.solar_mirror.name": "Espelho Heliostato"
+  "tile.solar_mirror.name": "Espelho Heliostato",
+  "block.hbm.machine_pumpjack": "Bomba de Extração de Petróleo",
+  "container.hbm.pumpjack": "Bomba de Extração de Petróleo",
+  "block.hbm.ore_oil": "Depósito de Petróleo",
+  "block.hbm.ore_oil_empty": "Depósito de Petróleo Esgotado",
+  "block.hbm.ore_oil_sand": "Areia Betuminosa",
+  "block.hbm.oil_pipe": "Tubo de Extração de Petróleo Bruto",
+  "hbmfluid.oil": "Petróleo Bruto",
+  "hbmfluid.gas": "Gás Natural",
+  "item.hbm.oil_tar": "Alcatrão de Petróleo"
 }

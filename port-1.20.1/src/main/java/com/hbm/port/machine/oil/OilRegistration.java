@@ -14,11 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLModContainer;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -27,13 +22,8 @@ import net.minecraftforge.registries.RegistryObject;
  * Registration of the oil pumpjack, its invisible parts, the three oil deposit blocks, the
  * extraction pipe and the OIL/GAS producing cluster.
  *
- * <p>The task keeps {@code HbmPort} untouched, so this module subscribes itself to the mod event
- * bus instead of being called from the shared mod constructor. The static initialiser runs when
- * Forge loads the {@code @EventBusSubscriber} class during mod construction, which is before the
- * registry events; {@link #register(IEventBus)} stays available (and idempotent) for the future
- * central wiring.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class OilRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -85,22 +75,6 @@ public final class OilRegistration {
     private static boolean registered;
 
     private OilRegistration() { }
-
-    static {
-        ModList.get().getModContainerById(HbmPort.MOD_ID)
-                .filter(FMLModContainer.class::isInstance)
-                .map(FMLModContainer.class::cast)
-                .ifPresent(container -> register(container.getEventBus()));
-    }
-
-    /** Forge loads this subscriber during construction, before the registry events run. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        ModList.get().getModContainerById(HbmPort.MOD_ID)
-                .filter(FMLModContainer.class::isInstance)
-                .map(FMLModContainer.class::cast)
-                .ifPresent(container -> register(container.getEventBus()));
-    }
 
     /** Explicit entry point in the port's {@code *Registration} style; safe to call twice. */
     public static void register(IEventBus modBus) {

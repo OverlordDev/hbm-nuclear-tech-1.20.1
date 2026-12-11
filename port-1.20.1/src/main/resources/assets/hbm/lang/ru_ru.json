@@ -435,5 +435,14 @@
   "item.hbm.cobalt_shovel": "Кобальтовая лопата",
   "item.hbm.cobalt_hoe": "Кобальтовая мотыга",
   "tile.machine_solar_boiler.name": "Бойлер солнечной башни",
-  "tile.solar_mirror.name": "Зеркало-гелиостат"
+  "tile.solar_mirror.name": "Зеркало-гелиостат",
+  "block.hbm.machine_pumpjack": "Станок-качалка",
+  "container.hbm.pumpjack": "Станок-качалка",
+  "block.hbm.ore_oil": "Нефтяной карман",
+  "block.hbm.ore_oil_empty": "Пустой нефтяной карман",
+  "block.hbm.ore_oil_sand": "Битуминозный песок",
+  "block.hbm.oil_pipe": "Труба для извлечения неочищенной нефти",
+  "hbmfluid.oil": "Сырая нефть",
+  "hbmfluid.gas": "Природный газ",
+  "item.hbm.oil_tar": "Нефтяная смола"
 }

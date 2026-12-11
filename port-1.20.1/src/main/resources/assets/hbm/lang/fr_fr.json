@@ -415,5 +415,14 @@
   "item.hbm.cobalt_shovel": "Cobalt Shovel",
   "item.hbm.cobalt_hoe": "Cobalt Hoe",
   "tile.machine_solar_boiler.name": "Solar Tower Boiler",
-  "tile.solar_mirror.name": "Heliostat Mirror"
+  "tile.solar_mirror.name": "Heliostat Mirror",
+  "block.hbm.machine_pumpjack": "Pumpjack",
+  "container.hbm.pumpjack": "Pumpjack",
+  "block.hbm.ore_oil": "Dépôt pétrolier",
+  "block.hbm.ore_oil_empty": "Dépôt pétrolier vide",
+  "block.hbm.ore_oil_sand": "Sable de goudron",
+  "block.hbm.oil_pipe": "Tuyau d'extraction de pétrole brut",
+  "hbmfluid.oil": "Pétrole brut",
+  "hbmfluid.gas": "Gaz naturel",
+  "item.hbm.oil_tar": "Oil Tar"
 }
