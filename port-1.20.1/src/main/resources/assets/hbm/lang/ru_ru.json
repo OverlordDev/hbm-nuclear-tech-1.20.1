@@ -246,5 +246,7 @@
   "item.hbm.gear_large": "Большая шестерня",
   "item.hbm.gear_large_steel": "Большая шестерня",
   "block.hbm.machine_centrifuge": "Центрифуга",
-  "container.hbm.centrifuge": "Центрифуга"
+  "container.hbm.centrifuge": "Центрифуга",
+  "block.hbm.fluid_duct_neo": "Универсальная жидкостная труба",
+  "item.hbm.fluid_duct": "Жидкостная труба:"
 }

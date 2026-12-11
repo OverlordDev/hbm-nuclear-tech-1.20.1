@@ -246,5 +246,7 @@
   "item.hbm.gear_large": "大型齿轮",
   "item.hbm.gear_large_steel": "大型齿轮",
   "block.hbm.machine_centrifuge": "离心机",
-  "container.hbm.centrifuge": "离心机"
+  "container.hbm.centrifuge": "离心机",
+  "block.hbm.fluid_duct_neo": "通用流体管道",
+  "item.hbm.fluid_duct": "流体管道:"
 }

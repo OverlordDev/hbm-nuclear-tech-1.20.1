@@ -246,5 +246,7 @@
   "item.hbm.gear_large": "Großes Zahnrad",
   "item.hbm.gear_large_steel": "Großes Zahnrad",
   "block.hbm.machine_centrifuge": "Zentrifuge",
-  "container.hbm.centrifuge": "Zentrifuge"
+  "container.hbm.centrifuge": "Zentrifuge",
+  "block.hbm.fluid_duct_neo": "Universelles Flüssigkeitsrohr",
+  "item.hbm.fluid_duct": "Flüssigkeitsrohr:"
 }

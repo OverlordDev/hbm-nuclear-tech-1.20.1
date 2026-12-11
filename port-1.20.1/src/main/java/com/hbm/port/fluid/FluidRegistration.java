@@ -15,10 +15,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Registration of the universal fluid duct, the typed duct item and the game-test scaffolding.
- *
- * <p>The deferred registers are wired from {@link FluidNodeEvents}' static initialiser because
- * stage 1 must not touch {@code HbmPort}; {@link #register(IEventBus)} is idempotent, so the merge
- * can later move the call into {@code HbmPort} without changing anything else.</p>
+ * HbmPort calls {@link #register(IEventBus)}.
  */
 public final class FluidRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);

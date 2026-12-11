@@ -246,5 +246,7 @@
   "item.hbm.gear_large": "大型歯車",
   "item.hbm.gear_large_steel": "大型歯車",
   "block.hbm.machine_centrifuge": "遠心分離機",
-  "container.hbm.centrifuge": "遠心分離機"
+  "container.hbm.centrifuge": "遠心分離機",
+  "block.hbm.fluid_duct_neo": "ユニバーサル流体導管",
+  "item.hbm.fluid_duct": "流体導管："
 }

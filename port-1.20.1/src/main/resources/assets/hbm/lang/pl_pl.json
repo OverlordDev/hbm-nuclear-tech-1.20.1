@@ -235,5 +235,7 @@
   "item.hbm.gear_large": "Large Gear",
   "item.hbm.gear_large_steel": "Large Gear",
   "block.hbm.machine_centrifuge": "Centrifuge",
-  "container.hbm.centrifuge": "Wirówka"
+  "container.hbm.centrifuge": "Wirówka",
+  "block.hbm.fluid_duct_neo": "Universal Fluid Duct",
+  "item.hbm.fluid_duct": "Fluid Duct:"
 }

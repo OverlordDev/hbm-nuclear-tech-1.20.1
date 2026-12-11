@@ -4,6 +4,7 @@ import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.deco.StairsRegistration;
 import com.hbm.port.block.colored.ColoredConcreteRegistration;
 import com.hbm.port.energy.EnergyRegistration;
+import com.hbm.port.fluid.FluidRegistration;
 import com.hbm.port.fluid.HbmFluids;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.material.CobaltMaterials;
@@ -174,6 +175,7 @@ public class HbmPort {
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         HbmFluids.register(modBus);
+        FluidRegistration.register(modBus);
         EnergyRegistration.register(modBus);
         HbmStamps.register(modBus);
         NuclearMaterials.register(modBus);

@@ -246,5 +246,7 @@
   "item.hbm.gear_large": "Engrenagem Grande",
   "item.hbm.gear_large_steel": "Engrenagem Grande",
   "block.hbm.machine_centrifuge": "Centrífuga",
-  "container.hbm.centrifuge": "Centrífuga"
+  "container.hbm.centrifuge": "Centrífuga",
+  "block.hbm.fluid_duct_neo": "Duto Universal de Fluidos",
+  "item.hbm.fluid_duct": "Duto de Fluido:"
 }
