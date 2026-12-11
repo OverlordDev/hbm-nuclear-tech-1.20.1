@@ -1,0 +1,16 @@
+{
+  "item.hbm.wire_fine_copper": "Copper Wire",
+  "item.hbm.wire_dense_copper": "Dense Copper Wire",
+  "item.hbm.wire_fine_red_copper": "Minecraft Grade Copper Wire",
+  "item.hbm.wire_dense_red_copper": "Dense Minecraft Grade Copper Wire",
+  "item.hbm.wire_fine_steel": "Steel Wire",
+  "item.hbm.wire_fine_lead": "Lead Wire",
+  "item.hbm.wire_fine_aluminium": "Aluminium Wire",
+  "item.hbm.wire_fine_tungsten": "Tungsten Wire",
+  "item.hbm.wire_dense_tungsten": "Dense Tungsten Wire",
+  "item.hbm.wire_dense_titanium": "Dense Titanium Wire",
+  "item.hbm.coil_copper": "銅のコイル",
+  "item.hbm.coil_copper_torus": "輪状コイル",
+  "item.hbm.coil_tungsten": "加熱用コイル",
+  "item.hbm.motor": "モーター"
+}

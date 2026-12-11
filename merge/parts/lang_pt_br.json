@@ -1,0 +1,16 @@
+{
+  "item.hbm.wire_fine_copper": "Fio de Cobre",
+  "item.hbm.wire_dense_copper": "Fio de Cobre Denso",
+  "item.hbm.wire_fine_red_copper": "Fio de Cobre Vermelho",
+  "item.hbm.wire_dense_red_copper": "Fio de Cobre Vermelho Denso",
+  "item.hbm.wire_fine_steel": "Fio de Aço",
+  "item.hbm.wire_fine_lead": "Fio de Chumbo",
+  "item.hbm.wire_fine_aluminium": "Fio de Alumínio",
+  "item.hbm.wire_fine_tungsten": "Fio de Tungstênio",
+  "item.hbm.wire_dense_tungsten": "Fio de Tungstênio Denso",
+  "item.hbm.wire_dense_titanium": "Fio de Titânio Denso",
+  "item.hbm.coil_copper": "Bobina de Cobre",
+  "item.hbm.coil_copper_torus": "Bobina Toroidal",
+  "item.hbm.coil_tungsten": "Bobina de Aquecimento",
+  "item.hbm.motor": "Motor"
+}
