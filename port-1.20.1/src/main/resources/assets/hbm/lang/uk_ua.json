@@ -239,5 +239,8 @@
   "block.hbm.red_cable": "Червономідний кабель",
   "item.hbm.tank_steel": "Сталевий бак",
   "block.hbm.machine_electric_furnace": "Електрична піч",
-  "container.hbm.electric_furnace": "Електрична піч"
+  "container.hbm.electric_furnace": "Електрична піч",
+  "block.hbm.machine_wood_burner": "Дров'яна піч",
+  "container.hbm.machine_wood_burner": "Дров'яна піч",
+  "block.hbm.machine_wood_burner.desc": "Генерує 100HE/t при спалюванні предметів\nЗбирає попіл\nМоже спалювати рідини з ефективністю 50% зі швидкістю 40mB/s"
 }

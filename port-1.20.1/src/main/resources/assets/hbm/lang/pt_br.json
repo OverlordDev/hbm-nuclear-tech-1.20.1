@@ -239,5 +239,8 @@
   "block.hbm.red_cable": "Cabo de Cobre Vermelho",
   "item.hbm.tank_steel": "Tanque de Aço",
   "block.hbm.machine_electric_furnace": "Forno Elétrico",
-  "container.hbm.electric_furnace": "Forno Elétrico"
+  "container.hbm.electric_furnace": "Forno Elétrico",
+  "block.hbm.machine_wood_burner": "Gerador a Lenha",
+  "container.hbm.machine_wood_burner": "Queimador de Madeira",
+  "block.hbm.machine_wood_burner.desc": "Gera 100HE/t ao queimar itens\nColeta cinzas\nPode queimar fluidos com 50% de eficiência a 40mB/s"
 }

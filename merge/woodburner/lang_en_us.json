@@ -1,5 +1,0 @@
-{
-  "block.hbm.machine_wood_burner": "Wood-Burning Generator",
-  "container.hbm.machine_wood_burner": "Wood-Burner",
-  "block.hbm.machine_wood_burner.desc": "Generates 100HE/t when burning items\nCollects ashes\nCan burn fluids at 50% efficiency at 40mB/s"
-}

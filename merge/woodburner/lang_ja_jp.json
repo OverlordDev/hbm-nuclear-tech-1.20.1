@@ -1,5 +1,0 @@
-{
-  "block.hbm.machine_wood_burner": "木材燃焼発電機",
-  "container.hbm.machine_wood_burner": "木材燃焼発電機",
-  "block.hbm.machine_wood_burner.desc": "Generates 100HE/t when burning items\nCollects ashes\nCan burn fluids at 50% efficiency at 40mB/s"
-}

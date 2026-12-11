@@ -1,5 +1,0 @@
-{
-  "block.hbm.machine_wood_burner": "Gerador a Lenha",
-  "container.hbm.machine_wood_burner": "Queimador de Madeira",
-  "block.hbm.machine_wood_burner.desc": "Gera 100HE/t ao queimar itens\nColeta cinzas\nPode queimar fluidos com 50% de eficiência a 40mB/s"
-}

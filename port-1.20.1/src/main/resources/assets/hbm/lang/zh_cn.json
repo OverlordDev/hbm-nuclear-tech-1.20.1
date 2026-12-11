@@ -239,5 +239,8 @@
   "block.hbm.red_cable": "紫铜电线",
   "item.hbm.tank_steel": "钢罐",
   "block.hbm.machine_electric_furnace": "电炉",
-  "container.hbm.electric_furnace": "电炉"
+  "container.hbm.electric_furnace": "电炉",
+  "block.hbm.machine_wood_burner": "火力发电机",
+  "container.hbm.machine_wood_burner": "火力发电机",
+  "block.hbm.machine_wood_burner.desc": "燃烧物品时产生100HE/t，\n同时收集灰烬\n可以以40mB/s的速度燃烧流体，效率为50%"
 }

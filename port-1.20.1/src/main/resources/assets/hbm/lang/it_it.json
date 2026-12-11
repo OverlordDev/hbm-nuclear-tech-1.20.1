@@ -233,5 +233,8 @@
   "block.hbm.red_cable": "Red Copper Cable",
   "item.hbm.tank_steel": "Steel Tank",
   "block.hbm.machine_electric_furnace": "Electric Furnace",
-  "container.hbm.electric_furnace": "Electric Furnace"
+  "container.hbm.electric_furnace": "Electric Furnace",
+  "block.hbm.machine_wood_burner": "Wood-Burning Generator",
+  "container.hbm.machine_wood_burner": "Wood-Burner",
+  "block.hbm.machine_wood_burner.desc": "Generates 100HE/t when burning items\nCollects ashes\nCan burn fluids at 50% efficiency at 40mB/s"
 }

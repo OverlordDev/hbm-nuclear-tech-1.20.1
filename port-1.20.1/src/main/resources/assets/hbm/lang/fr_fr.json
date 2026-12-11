@@ -219,5 +219,8 @@
   "block.hbm.red_cable": "Câble en cuivre rouge",
   "item.hbm.tank_steel": "Réservoir en acier",
   "block.hbm.machine_electric_furnace": "Four electrique",
-  "container.hbm.electric_furnace": "Four électrique"
+  "container.hbm.electric_furnace": "Four électrique",
+  "block.hbm.machine_wood_burner": "Wood-Burning Generator",
+  "container.hbm.machine_wood_burner": "Wood-Burner",
+  "block.hbm.machine_wood_burner.desc": "Generates 100HE/t when burning items\nCollects ashes\nCan burn fluids at 50% efficiency at 40mB/s"
 }

@@ -1,5 +1,0 @@
-{
-  "block.hbm.machine_wood_burner": "Brennholzgenerator",
-  "container.hbm.machine_wood_burner": "Brennholzgenerator",
-  "block.hbm.machine_wood_burner.desc": "Erzeugt 100HE/t aus Items\nSammelt Asche\nKann 40mB/s Flüssigkeiten mit 50% Effizienz verbrennen"
-}
