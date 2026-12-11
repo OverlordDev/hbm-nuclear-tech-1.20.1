@@ -34,6 +34,15 @@ public class ComponentsGameTests {
         }
         checkResultItem(helper, "gear_large", Components.GEAR_LARGE.get(), 1);
         checkResultItem(helper, "gear_large_steel", Components.GEAR_LARGE_STEEL.get(), 1);
+        ItemStack ironPlate = new ItemStack(Components.PLATE_IRON.get());
+        TagKey<net.minecraft.world.item.Item> ironTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "plates/iron"));
+        if (!ironPlate.is(ironTag)) {
+            helper.fail("Missing forge:plates/iron tag");
+            return;
+        }
+        checkResultItem(helper, "plate_iron_from_ingots", Components.PLATE_IRON.get(), 4);
+        checkResultItem(helper, "coil_copper_torus_from_iron_plate", com.hbm.port.material.parts.PartsRegistration.item("coil_copper_torus"), 2);
+        checkResultItem(helper, "motor_from_iron_plate", com.hbm.port.material.parts.PartsRegistration.item("motor"), 2);
         helper.succeed();
     }
 

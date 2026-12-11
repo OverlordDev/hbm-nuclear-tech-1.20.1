@@ -13,6 +13,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class Components {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     public static final RegistryObject<Item> PLATE_POLYMER = ITEMS.register("plate_polymer", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PLATE_IRON = ITEMS.register("plate_iron", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> TANK_STEEL = ITEMS.register("tank_steel", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GEAR_LARGE = ITEMS.register("gear_large", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> GEAR_LARGE_STEEL = ITEMS.register("gear_large_steel", () -> new Item(new Item.Properties()));
@@ -26,6 +27,7 @@ public final class Components {
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(PLATE_POLYMER);
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(PLATE_IRON);
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(TANK_STEEL);
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(GEAR_LARGE);
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(GEAR_LARGE_STEEL);

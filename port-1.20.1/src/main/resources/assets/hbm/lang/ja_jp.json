@@ -361,5 +361,6 @@
   "item.hbm.circuit_controller_quantum": "量子コンピュータ",
   "item.hbm.circuit_atomic_clock": "原子時計",
   "item.hbm.circuit_numitron": "白熱電球7セグメントディスプレイ",
-  "item.hbm.circuit_crystal": "Crystal Circuit Board"
+  "item.hbm.circuit_crystal": "Crystal Circuit Board",
+  "item.hbm.plate_iron": "鉄プレート"
 }

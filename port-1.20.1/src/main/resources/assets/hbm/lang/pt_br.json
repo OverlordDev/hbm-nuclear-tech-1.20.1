@@ -361,5 +361,6 @@
   "item.hbm.circuit_controller_quantum": "Computador Quântico",
   "item.hbm.circuit_atomic_clock": "Relógio Atômico",
   "item.hbm.circuit_numitron": "Display Incandescente de Sete Segmentos",
-  "item.hbm.circuit_crystal": "Crystal Circuit Board"
+  "item.hbm.circuit_crystal": "Crystal Circuit Board",
+  "item.hbm.plate_iron": "Placa de Ferro"
 }

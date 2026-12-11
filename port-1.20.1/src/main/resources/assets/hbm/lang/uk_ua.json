@@ -361,5 +361,6 @@
   "item.hbm.circuit_controller_quantum": "Квантовий комп'ютер",
   "item.hbm.circuit_atomic_clock": "Атомний годинник",
   "item.hbm.circuit_numitron": "Семисегментний індикатор з нитками розжарювання",
-  "item.hbm.circuit_crystal": "Кристалічна плата"
+  "item.hbm.circuit_crystal": "Кристалічна плата",
+  "item.hbm.plate_iron": "Залізна пластина"
 }

@@ -361,5 +361,6 @@
   "item.hbm.circuit_controller_quantum": "Квантовый компьютер",
   "item.hbm.circuit_atomic_clock": "Атомные часы",
   "item.hbm.circuit_numitron": "Лампа накаливания c семисегментным индикатором",
-  "item.hbm.circuit_crystal": "Кристаллическая печатная плата"
+  "item.hbm.circuit_crystal": "Кристаллическая печатная плата",
+  "item.hbm.plate_iron": "Железная пластина"
 }

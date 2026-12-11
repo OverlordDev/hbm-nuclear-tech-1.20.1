@@ -361,5 +361,6 @@
   "item.hbm.circuit_controller_quantum": "Quantencomputer",
   "item.hbm.circuit_atomic_clock": "Atomuhr",
   "item.hbm.circuit_numitron": "7-Segment Glühfadenröhre",
-  "item.hbm.circuit_crystal": "Kristall-Schaltkreis"
+  "item.hbm.circuit_crystal": "Kristall-Schaltkreis",
+  "item.hbm.plate_iron": "Eisenplatte"
 }

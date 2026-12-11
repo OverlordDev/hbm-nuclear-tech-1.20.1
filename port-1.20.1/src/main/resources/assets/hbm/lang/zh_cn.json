@@ -361,5 +361,6 @@
   "item.hbm.circuit_controller_quantum": "量子计算机",
   "item.hbm.circuit_atomic_clock": "原子钟",
   "item.hbm.circuit_numitron": "七段式白炽灯显示器",
-  "item.hbm.circuit_crystal": "晶体电路板"
+  "item.hbm.circuit_crystal": "晶体电路板",
+  "item.hbm.plate_iron": "铁板"
 }
