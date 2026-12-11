@@ -433,5 +433,7 @@
   "item.hbm.cobalt_pickaxe": "Кобальтовая кирка",
   "item.hbm.cobalt_axe": "Кобальтовый топор",
   "item.hbm.cobalt_shovel": "Кобальтовая лопата",
-  "item.hbm.cobalt_hoe": "Кобальтовая мотыга"
+  "item.hbm.cobalt_hoe": "Кобальтовая мотыга",
+  "tile.machine_solar_boiler.name": "Бойлер солнечной башни",
+  "tile.solar_mirror.name": "Зеркало-гелиостат"
 }

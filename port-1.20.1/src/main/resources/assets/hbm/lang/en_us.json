@@ -433,5 +433,7 @@
   "item.hbm.cobalt_pickaxe": "Cobalt Pickaxe",
   "item.hbm.cobalt_axe": "Cobalt Axe",
   "item.hbm.cobalt_shovel": "Cobalt Shovel",
-  "item.hbm.cobalt_hoe": "Cobalt Hoe"
+  "item.hbm.cobalt_hoe": "Cobalt Hoe",
+  "tile.machine_solar_boiler.name": "Solar Tower Boiler",
+  "tile.solar_mirror.name": "Heliostat Mirror"
 }

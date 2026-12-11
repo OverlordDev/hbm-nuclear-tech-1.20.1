@@ -433,5 +433,7 @@
   "item.hbm.cobalt_pickaxe": "钴镐",
   "item.hbm.cobalt_axe": "钴斧",
   "item.hbm.cobalt_shovel": "钴锹",
-  "item.hbm.cobalt_hoe": "钴锄"
+  "item.hbm.cobalt_hoe": "钴锄",
+  "tile.machine_solar_boiler.name": "太阳能锅炉",
+  "tile.solar_mirror.name": "定日镜"
 }

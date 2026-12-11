@@ -433,5 +433,7 @@
   "item.hbm.cobalt_pickaxe": "Picareta de Cobalto",
   "item.hbm.cobalt_axe": "Machado de Cobalto",
   "item.hbm.cobalt_shovel": "Pá de Cobalto",
-  "item.hbm.cobalt_hoe": "Enxada de Cobalto"
+  "item.hbm.cobalt_hoe": "Enxada de Cobalto",
+  "tile.machine_solar_boiler.name": "Caldeira da Torre Solar",
+  "tile.solar_mirror.name": "Espelho Heliostato"
 }

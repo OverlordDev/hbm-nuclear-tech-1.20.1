@@ -10,10 +10,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -27,13 +23,8 @@ import net.minecraftforge.registries.RegistryObject;
  * dummy carries the {@code TileEntityProxyCombo(false, false, true)} of the upper fluid port. The
  * mirror is a single non-opaque block whose moving panel is driven by the block entity target.</p>
  *
- * <p>{@code HbmPort} is not touched by this slice. Forge injects this class as an automatic mod
- * event subscriber during mod construction and {@link FMLConstructModEvent} is posted right after
- * that, still before any {@code RegisterEvent}, so the deferred registers are attached to the mod
- * bus in time. {@link #register(IEventBus)} is idempotent and can also be called explicitly later
- * without registering anything twice.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class SolarRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -75,11 +66,6 @@ public final class SolarRegistration {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         modBus.addListener(SolarRegistration::addCreativeItems);
-    }
-
-    /** Attaches the registers before the registry events, without requiring a HbmPort edit. */
-    @SubscribeEvent public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

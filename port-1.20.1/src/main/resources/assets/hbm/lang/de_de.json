@@ -433,5 +433,7 @@
   "item.hbm.cobalt_pickaxe": "Kobaltspitzhacke",
   "item.hbm.cobalt_axe": "Kobaltaxt",
   "item.hbm.cobalt_shovel": "Kobaltschaufel",
-  "item.hbm.cobalt_hoe": "Kobaltfeldhacke"
+  "item.hbm.cobalt_hoe": "Kobaltfeldhacke",
+  "tile.machine_solar_boiler.name": "Solarturmboiler",
+  "tile.solar_mirror.name": "Heliostatspiegel"
 }

@@ -433,5 +433,7 @@
   "item.hbm.cobalt_pickaxe": "コバルトのツルハシ",
   "item.hbm.cobalt_axe": "コバルトの斧",
   "item.hbm.cobalt_shovel": "コバルトのシャベル",
-  "item.hbm.cobalt_hoe": "コバルトのクワ"
+  "item.hbm.cobalt_hoe": "コバルトのクワ",
+  "tile.machine_solar_boiler.name": "ソーラータワーボイラー",
+  "tile.solar_mirror.name": "集光用鏡"
 }
