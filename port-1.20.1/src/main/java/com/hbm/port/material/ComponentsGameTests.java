@@ -32,7 +32,19 @@ public class ComponentsGameTests {
             helper.fail("Incorrect steel tank recipe");
             return;
         }
+        checkResultItem(helper, "gear_large", Components.GEAR_LARGE.get(), 1);
+        checkResultItem(helper, "gear_large_steel", Components.GEAR_LARGE_STEEL.get(), 1);
         helper.succeed();
+    }
+
+    private static void checkResultItem(GameTestHelper helper, String name, net.minecraft.world.item.Item item, int count) {
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name)).orElse(null);
+        if (recipe == null) {
+            helper.fail("Missing recipe " + name);
+            return;
+        }
+        ItemStack result = recipe.getResultItem(helper.getLevel().registryAccess());
+        if (!result.is(item) || result.getCount() != count) helper.fail("Incorrect result for " + name);
     }
 
     private static void checkResult(GameTestHelper helper, String name, int count) {

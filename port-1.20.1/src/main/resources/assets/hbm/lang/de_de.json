@@ -242,5 +242,7 @@
   "container.hbm.electric_furnace": "Elektrischer Ofen",
   "block.hbm.machine_wood_burner": "Brennholzgenerator",
   "container.hbm.machine_wood_burner": "Brennholzgenerator",
-  "block.hbm.machine_wood_burner.desc": "Erzeugt 100HE/t aus Items\nSammelt Asche\nKann 40mB/s Flüssigkeiten mit 50% Effizienz verbrennen"
+  "block.hbm.machine_wood_burner.desc": "Erzeugt 100HE/t aus Items\nSammelt Asche\nKann 40mB/s Flüssigkeiten mit 50% Effizienz verbrennen",
+  "item.hbm.gear_large": "Großes Zahnrad",
+  "item.hbm.gear_large_steel": "Großes Zahnrad"
 }
