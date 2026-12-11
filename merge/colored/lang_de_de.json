@@ -1,0 +1,18 @@
+{
+  "block.hbm.concrete_colored_white": "Weißer Beton",
+  "block.hbm.concrete_colored_orange": "Oranger Beton",
+  "block.hbm.concrete_colored_magenta": "Magenta Beton",
+  "block.hbm.concrete_colored_light_blue": "Hellblauer Beton",
+  "block.hbm.concrete_colored_yellow": "Gelber Beton",
+  "block.hbm.concrete_colored_lime": "Hellgrüner Beton",
+  "block.hbm.concrete_colored_pink": "Rosa Beton",
+  "block.hbm.concrete_colored_gray": "Grauer Beton",
+  "block.hbm.concrete_colored_silver": "Hellgrauer Beton",
+  "block.hbm.concrete_colored_cyan": "Türkiser Beton",
+  "block.hbm.concrete_colored_purple": "Lila Beton",
+  "block.hbm.concrete_colored_blue": "Blauer Beton",
+  "block.hbm.concrete_colored_brown": "Brauner Beton",
+  "block.hbm.concrete_colored_green": "Grüner Beton",
+  "block.hbm.concrete_colored_red": "Roter Beton",
+  "block.hbm.concrete_colored_black": "Schwarzer Beton"
+}
