@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_refinery": "Refinaria de Petróleo",
+  "tile.machine_refinery.name": "Refinaria de Petróleo",
+  "container.machineRefinery": "Refinaria de Petróleo",
+  "hbmfluid.hotoil": "Petróleo Bruto Quente",
+  "hbmfluid.heavyoil": "Óleo Pesado",
+  "hbmfluid.naphtha": "Nafta",
+  "hbmfluid.lightoil": "Óleo Leve",
+  "hbmfluid.petroleum": "Gás de Petróleo",
+  "container.hbm.machineRefinery": "Refinaria de Petróleo"
+}
