@@ -1,5 +1,7 @@
 package com.hbm.port.api.fluid;
 
+import com.hbm.port.api.fluid.trait.FT_Combustible;
+import com.hbm.port.api.fluid.trait.FT_Combustible.FuelGrade;
 import com.hbm.port.api.fluid.trait.FT_Coolable;
 import com.hbm.port.api.fluid.trait.FT_Coolable.CoolingType;
 import com.hbm.port.api.fluid.trait.FT_Flammable;
@@ -24,11 +26,13 @@ import java.util.Map;
  * pass of {@code com.hbm.inventory.fluid.Fluids}, restricted to the fluids stage 1 needs.
  *
  * <p>{@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER}, {@link #STEAM},
- * {@link #SPENTSTEAM}, {@link #OIL} and {@link #GAS} exist. Adding the full 1.7.10 table would
- * register ~150 ids that no ported machine can use yet; further fluids are added together with the
- * machines that consume them. Ids are assigned in declaration order and never reused, so
- * {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE} is 2, {@link #WATER} is 3,
- * {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5, {@link #OIL} is 6 and {@link #GAS} is 7.</p>
+ * {@link #SPENTSTEAM}, {@link #OIL}, {@link #GAS} and {@link #DIESEL} exist. Adding the full 1.7.10
+ * table would register ~150 ids that no ported machine can use yet; further fluids are added
+ * together with the machines that consume them. Ids are assigned in declaration order and never
+ * reused, so {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE} is 2, {@link #WATER} is 3,
+ * {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5, {@link #OIL} is 6, {@link #GAS} is 7 and
+ * {@link #DIESEL} is 8. DIESEL is appended after GAS instead of taking its original table slot so
+ * the ids of the already-ported fluids stay stable.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
@@ -70,6 +74,11 @@ public final class HbmFluids {
     public static final HbmFluid OIL = create("OIL", 0x020202, HbmFluid.ROOM_TEMPERATURE);
     /** {@code Fluids.GAS}: FT_Flammable(10,000), GASEOUS and P_GAS. */
     public static final HbmFluid GAS = create("GAS", 0xFFFEED, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.DIESEL}: colour 0xf2eed5, room temperature, FT_Flammable(200,000),
+     * FT_Combustible(HIGH, 500,000), LIQUID and P_FUEL. Appended after GAS, id 8.
+     */
+    public static final HbmFluid DIESEL = create("DIESEL", 0xF2EED5, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -104,6 +113,7 @@ public final class HbmFluids {
         SPENTSTEAM.addTraits(NOCON, GASEOUS);
         OIL.addTraits(new FT_Flammable(10_000), LIQUID, VISCOUS, P_OIL);
         GAS.addTraits(new FT_Flammable(10_000), GASEOUS, P_GAS);
+        DIESEL.addTraits(new FT_Flammable(200_000), new FT_Combustible(FuelGrade.HIGH, 500_000), LIQUID, P_FUEL);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

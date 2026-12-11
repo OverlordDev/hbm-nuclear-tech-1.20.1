@@ -1,0 +1,5 @@
+{
+  "block.hbm.machine_diesel": "Дизельный генератор",
+  "container.hbm.machineDiesel": "Дизельный генератор",
+  "hbmfluid.diesel": "Дизель"
+}
