@@ -83,5 +83,18 @@
   "block.hbm.anvil_iron": "Залізне ковадло",
   "block.hbm.anvil_lead": "Свинцеве ковадло",
   "block.hbm.anvil_steel": "Сталеве ковадло",
-  "container.hbm.anvil": "Ковадло %s рівня"
+  "container.hbm.anvil": "Ковадло %s рівня",
+  "block.hbm.basalt": "Базальт",
+  "block.hbm.basalt_smooth": "Гладкий базальт",
+  "block.hbm.basalt_brick": "Базальтова цегла",
+  "block.hbm.basalt_polished": "Полірований базальт",
+  "block.hbm.basalt_tiles": "Базальтові кахлі",
+  "block.hbm.concrete_smooth": "Бетон",
+  "block.hbm.concrete": "Бетонна плитка",
+  "block.hbm.concrete_pillar": "Армована залізобетонна колона",
+  "block.hbm.brick_concrete": "Бетонна цегла",
+  "block.hbm.brick_concrete_mossy": "Бетонна цегла з мохом",
+  "block.hbm.brick_concrete_cracked": "Тріснута бетонна цегла",
+  "block.hbm.brick_concrete_broken": "Розбита бетонна цегла",
+  "block.hbm.reinforced_stone": "Щільний камінь"
 }

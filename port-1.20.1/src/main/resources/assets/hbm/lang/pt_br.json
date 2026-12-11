@@ -83,5 +83,18 @@
   "block.hbm.anvil_iron": "Bigorna de Ferro",
   "block.hbm.anvil_lead": "Bigorna de Chumbo",
   "block.hbm.anvil_steel": "Bigorna de Aço",
-  "container.hbm.anvil": "Bigorna Nível %s"
+  "container.hbm.anvil": "Bigorna Nível %s",
+  "block.hbm.basalt": "Basalto",
+  "block.hbm.basalt_smooth": "Basalto Liso",
+  "block.hbm.basalt_brick": "Tijolos de Basalto",
+  "block.hbm.basalt_polished": "Basalto Polido",
+  "block.hbm.basalt_tiles": "Ladrilhos de Basalto",
+  "block.hbm.concrete_smooth": "Concreto",
+  "block.hbm.concrete": "Azulejo de Concreto",
+  "block.hbm.concrete_pillar": "Pilar de Concreto Reforçado com Vergalhões",
+  "block.hbm.brick_concrete": "Tijolos de Concreto",
+  "block.hbm.brick_concrete_mossy": "Tijolos de Concreto com Musgo",
+  "block.hbm.brick_concrete_cracked": "Tijolos de Concreto Rachados",
+  "block.hbm.brick_concrete_broken": "Tijolos de Concreto Quebrados",
+  "block.hbm.reinforced_stone": "Pedra Densa"
 }

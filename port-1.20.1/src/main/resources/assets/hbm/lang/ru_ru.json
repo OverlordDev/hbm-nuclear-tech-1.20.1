@@ -83,5 +83,18 @@
   "block.hbm.anvil_iron": "Железная наковальня",
   "block.hbm.anvil_lead": "Свинцовая наковальня",
   "block.hbm.anvil_steel": "Стальная наковальня",
-  "container.hbm.anvil": "Наковальня %s-го уровня"
+  "container.hbm.anvil": "Наковальня %s-го уровня",
+  "block.hbm.basalt": "Базальт",
+  "block.hbm.basalt_smooth": "Гладкий базальт",
+  "block.hbm.basalt_brick": "Базальтовые кирпичи",
+  "block.hbm.basalt_polished": "Полированный базальт",
+  "block.hbm.basalt_tiles": "Базальтовая плитка",
+  "block.hbm.concrete_smooth": "Бетон",
+  "block.hbm.concrete": "Бетонная плитка",
+  "block.hbm.concrete_pillar": "Арматурный железобетонный столб",
+  "block.hbm.brick_concrete": "Бетонные кирпичи",
+  "block.hbm.brick_concrete_mossy": "Замшелые бетонные кирпичи",
+  "block.hbm.brick_concrete_cracked": "Потресканные бетонные кирпичи",
+  "block.hbm.brick_concrete_broken": "Сломанные бетонные кирпичи",
+  "block.hbm.reinforced_stone": "Уплотненный камень"
 }

@@ -1,5 +1,6 @@
 package com.hbm.port;
 
+import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.fluid.HbmFluids;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.machine.BlastFurnaceBlock;
@@ -162,6 +163,7 @@ public class HbmPort {
         PressRegistration.register(modBus);
         IronFurnaceRegistration.register(modBus);
         AnvilRegistration.register(modBus);
+        DecoRegistration.register(modBus);
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
