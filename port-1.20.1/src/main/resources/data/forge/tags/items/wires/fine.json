@@ -6,6 +6,7 @@
     "hbm:wire_fine_steel",
     "hbm:wire_fine_lead",
     "hbm:wire_fine_aluminium",
-    "hbm:wire_fine_tungsten"
+    "hbm:wire_fine_tungsten",
+    "hbm:wire_fine_gold"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:plate_cast_iron",
+    "hbm:plate_cast_gold",
+    "hbm:plate_cast_titanium",
+    "hbm:plate_cast_copper",
+    "hbm:plate_cast_tungsten",
+    "hbm:plate_cast_aluminium",
+    "hbm:plate_cast_lead",
+    "hbm:plate_cast_steel"
+  ]
+}
