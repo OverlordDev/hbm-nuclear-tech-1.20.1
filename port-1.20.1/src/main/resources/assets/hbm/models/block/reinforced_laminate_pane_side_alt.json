@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_side_alt",
+  "textures": {
+    "particle": "hbm:block/reinforced_laminate_pane",
+    "bars": "hbm:block/reinforced_laminate_pane",
+    "edge": "hbm:block/reinforced_laminate_pane_edge"
+  },
+  "render_type": "minecraft:translucent"
+}
