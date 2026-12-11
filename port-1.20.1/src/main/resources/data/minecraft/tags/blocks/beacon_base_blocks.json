@@ -7,6 +7,9 @@
     "hbm:block_lead",
     "hbm:block_aluminium",
     "hbm:block_titanium",
-    "hbm:block_tungsten"
+    "hbm:block_tungsten",
+    "hbm:block_sulfur",
+    "hbm:block_niter",
+    "hbm:block_fluorite"
   ]
 }

@@ -12,6 +12,12 @@
     "hbm:ore_titanium",
     "hbm:ore_tungsten",
     "hbm:ore_lead",
-    "hbm:ore_aluminium"
+    "hbm:ore_aluminium",
+    "hbm:block_sulfur",
+    "hbm:block_niter",
+    "hbm:block_fluorite",
+    "hbm:ore_sulfur",
+    "hbm:ore_niter",
+    "hbm:ore_fluorite"
   ]
 }

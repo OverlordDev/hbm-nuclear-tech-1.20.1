@@ -1,5 +1,6 @@
 package com.hbm.port;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -8,6 +9,8 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.biome.Biomes;
@@ -57,6 +60,23 @@ public class MaterialGameTests {
         if (plainsBiome.getGenerationSettings().features().stream().flatMap(set -> set.stream())
                 .noneMatch(feature -> feature.value() == aluminiumFeature)) {
             helper.fail("Aluminium ore generation missing from plains biome");
+        }
+        var silkPick = new ItemStack(Items.IRON_PICKAXE);
+        silkPick.enchant(Enchantments.SILK_TOUCH, 1);
+        for (String mineral : new String[] {"sulfur", "niter", "fluorite"}) {
+            var ore = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "ore_" + mineral));
+            var block = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "block_" + mineral));
+            var item = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", mineral));
+            checkRecipe(helper, "block_" + mineral, new ItemStack(item), new ItemStack(block));
+            checkRecipe(helper, mineral + "_from_block", new ItemStack(block), new ItemStack(item, 9));
+            var normal = Block.getDrops(ore.defaultBlockState(), helper.getLevel(), BlockPos.ZERO, null, null, new ItemStack(Items.IRON_PICKAXE));
+            var silk = Block.getDrops(ore.defaultBlockState(), helper.getLevel(), BlockPos.ZERO, null, null, silkPick);
+            if (normal.size() != 1 || !normal.get(0).is(item) || normal.get(0).getCount() < 2 || normal.get(0).getCount() > 4) {
+                helper.fail("Incorrect normal ore drops: " + mineral);
+            }
+            if (silk.size() != 1 || !silk.get(0).is(ore.asItem()) || silk.get(0).getCount() != 1) {
+                helper.fail("Incorrect silk touch ore drops: " + mineral);
+            }
         }
         helper.succeed();
     }

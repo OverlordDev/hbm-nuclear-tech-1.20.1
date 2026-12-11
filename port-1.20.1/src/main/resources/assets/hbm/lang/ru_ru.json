@@ -25,5 +25,14 @@
   "block.hbm.ore_tungsten": "Вольфрамовая руда",
   "block.hbm.ore_lead": "Свинцовая руда",
   "block.hbm.ore_aluminium": "Алюминиевая руда",
-  "item.hbm.chunk_cryolite": "Кусок криолита"
+  "item.hbm.chunk_cryolite": "Кусок криолита",
+  "item.hbm.sulfur": "Сера",
+  "block.hbm.block_sulfur": "Блок серы",
+  "block.hbm.ore_sulfur": "Серная руда",
+  "item.hbm.niter": "Селитра",
+  "block.hbm.block_niter": "Блок селитры",
+  "block.hbm.ore_niter": "Селитровая руда",
+  "item.hbm.fluorite": "Флюорит",
+  "block.hbm.block_fluorite": "Флюоритовый блок",
+  "block.hbm.ore_fluorite": "Флюоритовая руда"
 }

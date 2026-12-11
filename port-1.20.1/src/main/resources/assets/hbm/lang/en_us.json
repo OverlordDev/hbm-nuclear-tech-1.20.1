@@ -25,5 +25,14 @@
   "block.hbm.ore_tungsten": "Tungsten Ore",
   "block.hbm.ore_lead": "Lead Ore",
   "block.hbm.ore_aluminium": "Aluminium-Bearing Ore",
-  "item.hbm.chunk_cryolite": "Cryolite Chunk"
+  "item.hbm.chunk_cryolite": "Cryolite Chunk",
+  "item.hbm.sulfur": "Sulfur",
+  "block.hbm.block_sulfur": "Block of Sulfur",
+  "block.hbm.ore_sulfur": "Sulfur Ore",
+  "item.hbm.niter": "Niter",
+  "block.hbm.block_niter": "Block of Niter",
+  "block.hbm.ore_niter": "Niter Ore",
+  "item.hbm.fluorite": "Fluorite",
+  "block.hbm.block_fluorite": "Block of Fluorite",
+  "block.hbm.ore_fluorite": "Fluorite Ore"
 }

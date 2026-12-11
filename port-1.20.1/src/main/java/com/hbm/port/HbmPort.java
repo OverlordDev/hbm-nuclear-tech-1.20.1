@@ -67,6 +67,16 @@ public class HbmPort {
         return block;
     }
 
+    public static final RegistryObject<Item> SULFUR = ITEMS.register("sulfur", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Block> ORE_SULFUR = registerOre("sulfur");
+    public static final RegistryObject<Block> BLOCK_SULFUR = registerMetalBlock("sulfur", 10.0F);
+    public static final RegistryObject<Item> NITER = ITEMS.register("niter", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Block> ORE_NITER = registerOre("niter");
+    public static final RegistryObject<Block> BLOCK_NITER = registerMetalBlock("niter", 10.0F);
+    public static final RegistryObject<Item> FLUORITE = ITEMS.register("fluorite", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Block> ORE_FLUORITE = registerOre("fluorite");
+    public static final RegistryObject<Block> BLOCK_FLUORITE = registerMetalBlock("fluorite", 10.0F);
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modBus);
@@ -76,6 +86,10 @@ public class HbmPort {
 
     private void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(BLOCK_SULFUR);
+            event.accept(BLOCK_NITER);
+            event.accept(BLOCK_FLUORITE);
+
             event.accept(BLOCK_COPPER);
             event.accept(BLOCK_RED_COPPER);
             event.accept(BLOCK_STEEL);
@@ -85,6 +99,10 @@ public class HbmPort {
             event.accept(BLOCK_TUNGSTEN);
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ORE_SULFUR);
+            event.accept(ORE_NITER);
+            event.accept(ORE_FLUORITE);
+
             event.accept(ORE_ALUMINIUM);
             event.accept(ORE_COPPER);
             event.accept(ORE_TITANIUM);
@@ -92,6 +110,10 @@ public class HbmPort {
             event.accept(ORE_LEAD);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(SULFUR);
+            event.accept(NITER);
+            event.accept(FLUORITE);
+
             event.accept(INGOT_COPPER);
             event.accept(POWDER_COPPER);
             event.accept(INGOT_RED_COPPER);
