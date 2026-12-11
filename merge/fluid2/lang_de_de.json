@@ -1,0 +1,5 @@
+{
+  "block.hbm.barrel_steel": "Stahlfass",
+  "container.hbm.barrel": "Fass",
+  "item.hbm.fluid_identifier": "Flüssigkeits-Kennzeichnung"
+}

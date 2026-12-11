@@ -1,7 +1,10 @@
 package com.hbm.port.machine;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.fluid.BlastFurnaceFluidHandler;
+import com.hbm.port.fluid.HbmFluidTank;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,7 +30,7 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
-public class BlastFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
+public class BlastFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
     private final NonNullList<ItemStack> items = NonNullList.withSize(5, ItemStack.EMPTY);
     private final BlastFurnaceProcess process = new BlastFurnaceProcess();
     private LazyOptional<IItemHandlerModifiable>[] itemHandlers = SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);
@@ -76,4 +79,17 @@ public class BlastFurnaceEntity extends BlockEntity implements WorldlyContainer,
     @Override public void invalidateCaps() {
         super.invalidateCaps(); fluidHandler.invalidate(); for (LazyOptional<IItemHandlerModifiable> handler : itemHandlers) handler.invalidate();
     }
+
+    /// FLUID NETWORK ///
+    public HbmFluidTank airTank() { return process.airTank(); }
+    public HbmFluidTank flueTank() { return process.flueTank(); }
+    @Override public HbmFluidTank[] getAllTanks() { return process.tanks(); }
+    @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[] {process.airTank()}; }
+    @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[] {process.flueTank()}; }
+    /** TileEntityMachineBlastFurnace.getProviderSpeed: flue fill ratio, never below 8 mB/t. */
+    @Override public long getProviderSpeed(HbmFluid type, int pressure) {
+        HbmFluidTank flue = process.flueTank();
+        return Math.max(flue.getFill() * 50L / flue.getMaxFill(), 8L);
+    }
+    @Override public boolean isLoaded() { return !this.isRemoved() && this.level != null; }
 }

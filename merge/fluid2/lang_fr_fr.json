@@ -1,0 +1,5 @@
+{
+  "block.hbm.barrel_steel": "Steel Barrel",
+  "container.hbm.barrel": "Barrel",
+  "item.hbm.fluid_identifier": "Identifiant de fluide"
+}

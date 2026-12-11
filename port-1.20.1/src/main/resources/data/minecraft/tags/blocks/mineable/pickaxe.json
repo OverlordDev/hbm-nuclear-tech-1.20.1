@@ -114,6 +114,7 @@
     "hbm:machine_wood_burner_part",
     "hbm:machine_centrifuge",
     "hbm:machine_centrifuge_part",
-    "hbm:fluid_duct_neo"
+    "hbm:fluid_duct_neo",
+    "hbm:barrel_steel"
   ]
 }
