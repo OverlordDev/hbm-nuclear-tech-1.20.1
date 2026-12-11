@@ -1,0 +1,9 @@
+{
+  "tile.machine_electrolyser.name": "Electrolysegerät",
+  "block.hbm.machine_electrolyser": "Electrolysegerät",
+  "container.machineElectrolyser": "Electrolysegerät",
+  "container.hbm.machineElectrolyser": "Electrolysegerät",
+  "hbmfluid.hydrogen": "Flüssiger Wasserstoff",
+  "hbmfluid.oxygen": "Flüssiger Sauerstoff",
+  "hbmfluid.nitric_acid": "Salpetersäure"
+}

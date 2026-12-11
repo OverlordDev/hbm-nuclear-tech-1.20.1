@@ -1,0 +1,9 @@
+{
+  "tile.machine_electrolyser.name": "Electrolysis Machine",
+  "block.hbm.machine_electrolyser": "Electrolysis Machine",
+  "container.machineElectrolyser": "Maszyna do elektrolizy",
+  "container.hbm.machineElectrolyser": "Maszyna do elektrolizy",
+  "hbmfluid.hydrogen": "Ciekły wodór",
+  "hbmfluid.oxygen": "Ciekły tlen",
+  "hbmfluid.nitric_acid": "Kwas azotowy"
+}

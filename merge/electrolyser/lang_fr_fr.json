@@ -1,0 +1,9 @@
+{
+  "tile.machine_electrolyser.name": "Electrolysis Machine",
+  "block.hbm.machine_electrolyser": "Electrolysis Machine",
+  "container.machineElectrolyser": "Electrolysis Machine",
+  "container.hbm.machineElectrolyser": "Electrolysis Machine",
+  "hbmfluid.hydrogen": "Liquid Hydrogen",
+  "hbmfluid.oxygen": "Liquid Oxygen",
+  "hbmfluid.nitric_acid": "Nitric Acid"
+}
