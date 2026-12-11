@@ -158,6 +158,9 @@
     "hbm:ducrete_smooth",
     "hbm:ducrete",
     "hbm:brick_ducrete",
-    "hbm:reinforced_ducrete"
+    "hbm:reinforced_ducrete",
+    "hbm:machine_solar_boiler",
+    "hbm:machine_solar_boiler_part",
+    "hbm:solar_mirror"
   ]
 }

@@ -1,0 +1,3 @@
+newmtl solar
+Kd 1.0 1.0 1.0
+map_Kd hbm:models/machines/solar_mirror
