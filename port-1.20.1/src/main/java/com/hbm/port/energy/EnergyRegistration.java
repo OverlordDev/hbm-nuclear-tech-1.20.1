@@ -10,24 +10,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Registration of the UNINOS power node network and the red copper cable.
- *
- * <p>{@code HbmPort} does not reference this class (it must not be edited), so this class
- * registers itself as an automatic mod-bus subscriber and attaches its deferred registers from
- * {@link FMLConstructModEvent}, which fires during mod construction, i.e. before the registry
- * events. The mod bus is obtained the same way {@code HbmPort}'s own constructor obtains it. The
- * Forge-bus side (server tick, server stop) lives in {@link EnergyNodeEvents}.</p>
+ * HbmPort calls {@link #register(IEventBus)}; the Forge-bus side lives in {@link EnergyNodeEvents}.
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class EnergyRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -54,13 +44,6 @@ public final class EnergyRegistration {
     private static boolean registered;
 
     private EnergyRegistration() { }
-
-    @SubscribeEvent
-    public static void onConstructMod(FMLConstructModEvent event) {
-        // Same call HbmPort uses in its constructor; this handler is injected during construction,
-        // i.e. before the registry events, which is the only requirement for DeferredRegister.
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     public static void register(IEventBus modBus) {
         if (registered) return;

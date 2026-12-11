@@ -229,5 +229,6 @@
   "block.hbm.machine_sawmill": "Stirling Sawmill",
   "item.hbm.powder_sawdust": "Sawdust",
   "item.hbm.sawblade": "Sawblade",
-  "item.hbm.plate_polymer": "Insulator"
+  "item.hbm.plate_polymer": "Insulator",
+  "block.hbm.red_cable": "Red Copper Cable"
 }

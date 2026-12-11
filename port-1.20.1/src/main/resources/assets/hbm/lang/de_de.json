@@ -235,5 +235,6 @@
   "block.hbm.machine_sawmill": "Stirling-Sägemühle",
   "item.hbm.powder_sawdust": "Sägespäne",
   "item.hbm.sawblade": "Sägeblatt",
-  "item.hbm.plate_polymer": "Isolator"
+  "item.hbm.plate_polymer": "Isolator",
+  "block.hbm.red_cable": "Rotes Kupferkabel"
 }

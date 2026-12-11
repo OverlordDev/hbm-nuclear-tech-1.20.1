@@ -235,5 +235,6 @@
   "block.hbm.machine_sawmill": "スターリング製材機",
   "item.hbm.powder_sawdust": "おがくず",
   "item.hbm.sawblade": "のこぎり刃",
-  "item.hbm.plate_polymer": "絶縁体"
+  "item.hbm.plate_polymer": "絶縁体",
+  "block.hbm.red_cable": "アカ銅のケーブル"
 }
