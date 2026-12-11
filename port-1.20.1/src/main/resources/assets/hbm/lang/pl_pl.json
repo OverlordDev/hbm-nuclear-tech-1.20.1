@@ -294,5 +294,21 @@
   "block.hbm.machine_shredder": "Shredder",
   "container.hbm.machine_shredder": "Niszczarka",
   "item.hbm.blades_steel": "Steel Shredder Blades",
-  "item.hbm.blades_titanium": "Titanium Shredder Blades"
+  "item.hbm.blades_titanium": "Titanium Shredder Blades",
+  "block.hbm.machine_assembly_machine": "Assembly Machine",
+  "container.hbm.machine_assembly_machine": "Assembly Machine",
+  "item.hbm.blueprints": "Blueprints",
+  "item.hbm.upgrade_template": "Machine Upgrade Template",
+  "item.hbm.upgrade_speed_1": "Speed Upgrade Mk.I",
+  "item.hbm.upgrade_speed_2": "Speed Upgrade Mk.II",
+  "item.hbm.upgrade_speed_3": "Speed Upgrade Mk.III",
+  "item.hbm.upgrade_effect_1": "Effectiveness Upgrade Mk.I",
+  "item.hbm.upgrade_effect_2": "Effectiveness Upgrade Mk.II",
+  "item.hbm.upgrade_effect_3": "Effectiveness Upgrade Mk.III",
+  "item.hbm.upgrade_power_1": "Power Saving Upgrade Mk.I",
+  "item.hbm.upgrade_power_2": "Power Saving Upgrade Mk.II",
+  "item.hbm.upgrade_power_3": "Power Saving Upgrade Mk.III",
+  "item.hbm.upgrade_overdrive_1": "Overdrive Upgrade Mk.I",
+  "item.hbm.upgrade_overdrive_2": "Overdrive Upgrade Mk.II",
+  "item.hbm.upgrade_overdrive_3": "Overdrive Upgrade Mk.III"
 }

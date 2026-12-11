@@ -285,5 +285,21 @@
   "block.hbm.machine_shredder": "Broyeur",
   "container.hbm.machine_shredder": "Broyeur",
   "item.hbm.blades_steel": "Lames de broyeur en acier",
-  "item.hbm.blades_titanium": "Lames de broyeur en titane"
+  "item.hbm.blades_titanium": "Lames de broyeur en titane",
+  "block.hbm.machine_assembly_machine": "Assembly Machine",
+  "container.hbm.machine_assembly_machine": "Assembly Machine",
+  "item.hbm.blueprints": "Blueprints",
+  "item.hbm.upgrade_template": "Amélioration de machine",
+  "item.hbm.upgrade_speed_1": "Amélioration rouge Mk.I",
+  "item.hbm.upgrade_speed_2": "Amélioration rouge Mk.II",
+  "item.hbm.upgrade_speed_3": "Amélioration rouge Mk.III",
+  "item.hbm.upgrade_effect_1": "Amélioration verte Mk.I",
+  "item.hbm.upgrade_effect_2": "Amélioration verte Mk.II",
+  "item.hbm.upgrade_effect_3": "Amélioration verte Mk.III",
+  "item.hbm.upgrade_power_1": "Amélioration bleue Mk.I",
+  "item.hbm.upgrade_power_2": "Amélioration bleue Mk.II",
+  "item.hbm.upgrade_power_3": "Amélioration bleue Mk.III",
+  "item.hbm.upgrade_overdrive_1": "Overdrive Upgrade Mk.I",
+  "item.hbm.upgrade_overdrive_2": "Overdrive Upgrade Mk.II",
+  "item.hbm.upgrade_overdrive_3": "Overdrive Upgrade Mk.III"
 }

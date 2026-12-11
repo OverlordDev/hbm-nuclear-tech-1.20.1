@@ -14,21 +14,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Registration of the assembly machine module. HbmPort does not call {@link #register(IEventBus)}
- * in this worktree, so the class also subscribes itself to the mod bus and registers on
- * {@link FMLConstructModEvent}; the guard keeps a future HbmPort call from registering twice.
+ * Registration of the assembly machine module. HbmPort calls {@link #register(IEventBus)}.
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class AssemblyRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -78,11 +71,6 @@ public final class AssemblyRegistration {
 
     private static RegistryObject<Item> upgrade(String name, MachineUpgradeItem.UpgradeType type, int tier) {
         return ITEMS.register(name, () -> new MachineUpgradeItem(new Item.Properties().stacksTo(1), type, tier));
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static void register(IEventBus modBus) {

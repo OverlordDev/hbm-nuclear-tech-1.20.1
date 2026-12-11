@@ -305,5 +305,21 @@
   "block.hbm.machine_shredder": "Brecher",
   "container.hbm.machine_shredder": "Brecher",
   "item.hbm.blades_steel": "Stahlsägeblatt",
-  "item.hbm.blades_titanium": "Titansägeblatt"
+  "item.hbm.blades_titanium": "Titansägeblatt",
+  "block.hbm.machine_assembly_machine": "Montagemaschine",
+  "container.hbm.machine_assembly_machine": "Montagemaschine",
+  "item.hbm.blueprints": "Blaupausen",
+  "item.hbm.upgrade_template": "Maschinenupgrade-Vorlage",
+  "item.hbm.upgrade_speed_1": "Geschwindigkeitsupgrade Mk.I",
+  "item.hbm.upgrade_speed_2": "Geschwindigkeitsupgrade Mk.II",
+  "item.hbm.upgrade_speed_3": "Geschwindigkeitsupgrade Mk.III",
+  "item.hbm.upgrade_effect_1": "Effektupgrade Mk.I",
+  "item.hbm.upgrade_effect_2": "Effektupgrade Mk.II",
+  "item.hbm.upgrade_effect_3": "Effektupgrade Mk.III",
+  "item.hbm.upgrade_power_1": "Stromsparupgrade Mk.I",
+  "item.hbm.upgrade_power_2": "Stromsparupgrade Mk.II",
+  "item.hbm.upgrade_power_3": "Stromsparupgrade Mk.III",
+  "item.hbm.upgrade_overdrive_1": "Overdrive-Upgrade Mk.I",
+  "item.hbm.upgrade_overdrive_2": "Overdrive-Upgrade Mk.II",
+  "item.hbm.upgrade_overdrive_3": "Overdrive-Upgrade Mk.III"
 }
