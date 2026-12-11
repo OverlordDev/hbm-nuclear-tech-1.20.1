@@ -1,0 +1,7 @@
+{
+  "tile.furnace_iron.name": "Forno de Ferro",
+  "tile.furnace_iron.desc": "Forno maior e mais eficiente,\nnão desperdiça combustível quando ocioso.",
+  "container.furnaceIron": "Forno de Ferro",
+  "block.hbm.furnace_iron": "Forno de Ferro",
+  "container.hbm.furnace_iron": "Forno de Ferro"
+}
