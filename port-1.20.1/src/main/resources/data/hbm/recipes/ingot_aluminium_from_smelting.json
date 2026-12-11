@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_aluminium"
+  },
+  "result": "hbm:ingot_aluminium",
+  "experience": 1.0,
+  "cookingtime": 200
+}

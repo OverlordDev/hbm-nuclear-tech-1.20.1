@@ -1,1 +1,16 @@
-{"item.hbm.ingot_copper":"Industrial Grade Copper Ingot"}
+{
+  "item.hbm.ingot_copper": "Industrial Grade Copper Ingot",
+  "item.hbm.powder_copper": "Copper Powder",
+  "item.hbm.ingot_red_copper": "Minecraft Grade Copper Ingot",
+  "item.hbm.powder_red_copper": "Red Copper Powder",
+  "item.hbm.ingot_steel": "Steel Ingot",
+  "item.hbm.powder_steel": "Steel Powder",
+  "item.hbm.ingot_lead": "Lead Ingot",
+  "item.hbm.powder_lead": "Lead Powder",
+  "item.hbm.ingot_aluminium": "Aluminium Ingot",
+  "item.hbm.powder_aluminium": "Aluminium Powder",
+  "item.hbm.ingot_titanium": "Titanium Ingot",
+  "item.hbm.powder_titanium": "Titanium Powder",
+  "item.hbm.ingot_tungsten": "Tungsten Ingot",
+  "item.hbm.powder_tungsten": "Tungsten Powder"
+}

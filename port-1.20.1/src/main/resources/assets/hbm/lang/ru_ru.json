@@ -1,0 +1,16 @@
+{
+  "item.hbm.ingot_copper": "Слиток промышленной меди",
+  "item.hbm.powder_copper": "Медный порошок",
+  "item.hbm.ingot_red_copper": "Слиток красной меди",
+  "item.hbm.powder_red_copper": "Красномедный порошок",
+  "item.hbm.ingot_steel": "Стальной слиток",
+  "item.hbm.powder_steel": "Стальной порошок",
+  "item.hbm.ingot_lead": "Свинцовый слиток",
+  "item.hbm.powder_lead": "Свинцовый порошок",
+  "item.hbm.ingot_aluminium": "Алюминиевый слиток",
+  "item.hbm.powder_aluminium": "Алюминиевый порошок",
+  "item.hbm.ingot_titanium": "Титановый слиток",
+  "item.hbm.powder_titanium": "Титановый порошок",
+  "item.hbm.ingot_tungsten": "Вольфрамовый слиток",
+  "item.hbm.powder_tungsten": "Вольфрамовый порошок"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_steel"
+  },
+  "result": "hbm:ingot_steel",
+  "experience": 1.0,
+  "cookingtime": 200
+}
