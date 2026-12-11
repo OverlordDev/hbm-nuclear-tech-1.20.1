@@ -258,5 +258,7 @@
   "block.hbm.reinforced_stone_slab": "Laje de Pedra Densa",
   "block.hbm.barrel_steel": "Barril de Aço",
   "container.hbm.barrel": "Barril",
-  "item.hbm.fluid_identifier": "Identificador de Fluido"
+  "item.hbm.fluid_identifier": "Identificador de Fluido",
+  "block.hbm.machine_fluidtank": "Tanque",
+  "container.hbm.fluidtank": "Tanque"
 }

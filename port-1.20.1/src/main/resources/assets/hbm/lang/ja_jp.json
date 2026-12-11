@@ -258,5 +258,7 @@
   "block.hbm.reinforced_stone_slab": "高密度石のハーフブロック",
   "block.hbm.barrel_steel": "鋼鉄のバレル",
   "container.hbm.barrel": "バレル",
-  "item.hbm.fluid_identifier": "流体識別ツール"
+  "item.hbm.fluid_identifier": "流体識別ツール",
+  "block.hbm.machine_fluidtank": "流体タンク",
+  "container.hbm.fluidtank": "流体タンク"
 }

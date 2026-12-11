@@ -258,5 +258,7 @@
   "block.hbm.reinforced_stone_slab": "致密石头台阶",
   "block.hbm.barrel_steel": "钢桶",
   "container.hbm.barrel": "桶",
-  "item.hbm.fluid_identifier": "流体识别码"
+  "item.hbm.fluid_identifier": "流体识别码",
+  "block.hbm.machine_fluidtank": "储罐",
+  "container.hbm.fluidtank": "储罐"
 }

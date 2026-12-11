@@ -12,23 +12,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Registration of the machine fluid tank and its invisible shell. {@link HbmPort} predates this
- * module and must not be edited, so the class auto-subscribes to the mod bus and attaches its
- * deferred registers from {@link FMLConstructModEvent}; that event runs after all mods are
- * constructed and before the registry events, which is early enough for the registers to work.
- * The public {@link #register(IEventBus)} entry point is kept for callers that want to wire it
- * manually.
+ * Registration of the machine fluid tank and its invisible shell.
+ * HbmPort calls {@link #register(IEventBus)}.
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TankRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -55,10 +46,6 @@ public final class TankRegistration {
     private static boolean registered;
 
     private TankRegistration() { }
-
-    @SubscribeEvent public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     public static void register(IEventBus modBus) {
         if (registered) return;

@@ -238,5 +238,7 @@
   "block.hbm.reinforced_stone_slab": "Dense Stone Slab",
   "block.hbm.barrel_steel": "Steel Barrel",
   "container.hbm.barrel": "Barrel",
-  "item.hbm.fluid_identifier": "Identifiant de fluide"
+  "item.hbm.fluid_identifier": "Identifiant de fluide",
+  "block.hbm.machine_fluidtank": "Réservoir",
+  "container.hbm.fluidtank": "Réservoir"
 }

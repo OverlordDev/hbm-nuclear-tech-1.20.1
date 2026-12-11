@@ -258,5 +258,7 @@
   "block.hbm.reinforced_stone_slab": "Плита из уплотнённого камня",
   "block.hbm.barrel_steel": "Стальная бочка",
   "container.hbm.barrel": "Бочка",
-  "item.hbm.fluid_identifier": "Идентификатор жидкости"
+  "item.hbm.fluid_identifier": "Идентификатор жидкости",
+  "block.hbm.machine_fluidtank": "Цистерна",
+  "container.hbm.fluidtank": "Цистерна"
 }
