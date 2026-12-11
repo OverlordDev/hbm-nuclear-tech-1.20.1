@@ -4,6 +4,7 @@ import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.colored.ColoredConcreteRegistration;
 import com.hbm.port.fluid.HbmFluids;
 import com.hbm.port.item.HbmStamps;
+import com.hbm.port.material.CobaltMaterials;
 import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.machine.BlastFurnaceBlock;
 import com.hbm.port.machine.BlastFurnacePartBlock;
@@ -165,6 +166,7 @@ public class HbmPort {
         HbmFluids.register(modBus);
         HbmStamps.register(modBus);
         NuclearMaterials.register(modBus);
+        CobaltMaterials.register(modBus);
         PressRegistration.register(modBus);
         IronFurnaceRegistration.register(modBus);
         AnvilRegistration.register(modBus);
