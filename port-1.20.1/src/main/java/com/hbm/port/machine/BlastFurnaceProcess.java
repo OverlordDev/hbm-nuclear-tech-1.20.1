@@ -3,7 +3,6 @@ package com.hbm.port.machine;
 import com.hbm.port.HbmPort;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
@@ -71,14 +70,10 @@ public class BlastFurnaceProcess {
         return overflow;
     }
     public static int fuelValue(ItemStack stack) {
-        if (stack.isEmpty() || stack.hasCraftingRemainingItem() || stack.is(Items.CHARCOAL)) return 0;
-        boolean recognized = stack.is(Items.COAL) || stack.is(Items.COAL_BLOCK) || stack.is(ItemTags.LOGS)
-                || stack.is(HbmPort.LIGNITE.get()) || stack.is(HbmPort.POWDER_LIGNITE.get()) || stack.is(HbmPort.POWDER_COAL.get())
-                || stack.getTags().anyMatch(tag -> {
-                    String path = tag.location().getPath();
-                    return path.contains("coal") || path.contains("coke") || path.contains("lignite");
-                });
-        return recognized ? Math.max(0, ForgeHooks.getBurnTime(stack, RecipeType.SMELTING)) : 0;
+        if (stack.isEmpty()) return 0;
+        // 1.7.10 TileEntityFurnace has a hardcoded 20000 for lava buckets; 1.20 vanilla fuel values do not.
+        if (stack.is(Items.LAVA_BUCKET)) return 20000;
+        return Math.max(0, ForgeHooks.getBurnTime(stack, RecipeType.SMELTING));
     }
     private static boolean canOutput(Container inventory, BlastFurnaceRecipe recipe, Level level) {
         return canFit(inventory.getItem(3), recipe.getResultItem(level.registryAccess())) && canFit(inventory.getItem(4), recipe.byproduct());

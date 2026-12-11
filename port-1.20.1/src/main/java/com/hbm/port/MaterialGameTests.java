@@ -398,6 +398,20 @@ public class MaterialGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void blastFuelValues(GameTestHelper helper) {
+        if (BlastFurnaceProcess.fuelValue(new ItemStack(Items.COAL)) != 1600
+                || BlastFurnaceProcess.fuelValue(new ItemStack(Items.CHARCOAL)) != 1600
+                || BlastFurnaceProcess.fuelValue(new ItemStack(Items.OAK_PLANKS)) != 300
+                || BlastFurnaceProcess.fuelValue(new ItemStack(Items.LAVA_BUCKET)) != 20000
+                || BlastFurnaceProcess.fuelValue(new ItemStack(HbmPort.LIGNITE.get())) != 1200
+                || BlastFurnaceProcess.fuelValue(new ItemStack(Items.DIRT)) != 0) {
+            helper.fail("Blast furnace fuel values do not match the original");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void stampItemsAndRecipes(GameTestHelper helper) {
         Object[][] stamps = {
                 {HbmStamps.STAMP_STONE_FLAT.get(), 32, StampType.FLAT},
