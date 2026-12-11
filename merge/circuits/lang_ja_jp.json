@@ -1,0 +1,23 @@
+{
+  "item.hbm.circuit_vacuum_tube": "真空管",
+  "item.hbm.circuit_capacitor": "コンデンサ",
+  "item.hbm.circuit_capacitor_tantalium": "タンタルのコンデンサ",
+  "item.hbm.circuit_pcb": "プリント回路基板",
+  "item.hbm.circuit_silicon": "刻印されたシリコンウェハー",
+  "item.hbm.circuit_chip": "マイクロチップ",
+  "item.hbm.circuit_chip_bismoid": "多用途集積回路",
+  "item.hbm.circuit_analog": "アナログ回路基盤",
+  "item.hbm.circuit_basic": "集積回路基板",
+  "item.hbm.circuit_advanced": "軍事級回路基板",
+  "item.hbm.circuit_capacitor_board": "コンデンサ基盤",
+  "item.hbm.circuit_bismoid": "多用途回路基板",
+  "item.hbm.circuit_controller_chassis": "制御装置外装",
+  "item.hbm.circuit_controller": "制御装置",
+  "item.hbm.circuit_controller_advanced": "発展型制御装置",
+  "item.hbm.circuit_quantum": "量子処理装置",
+  "item.hbm.circuit_chip_quantum": "ソリッドステート量子処理装置",
+  "item.hbm.circuit_controller_quantum": "量子コンピュータ",
+  "item.hbm.circuit_atomic_clock": "原子時計",
+  "item.hbm.circuit_numitron": "白熱電球7セグメントディスプレイ",
+  "item.hbm.circuit_crystal": "Crystal Circuit Board"
+}

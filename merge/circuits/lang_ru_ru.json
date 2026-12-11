@@ -1,0 +1,23 @@
+{
+  "item.hbm.circuit_vacuum_tube": "Вакуумная трубка",
+  "item.hbm.circuit_capacitor": "Конденсатор",
+  "item.hbm.circuit_capacitor_tantalium": "Танталовый конденсатор",
+  "item.hbm.circuit_pcb": "Печатная плата",
+  "item.hbm.circuit_silicon": "Отпечатанная кремниевая пластина",
+  "item.hbm.circuit_chip": "Микрочип",
+  "item.hbm.circuit_chip_bismoid": "Передовой интегральный микрочип",
+  "item.hbm.circuit_analog": "Аналоговая плата",
+  "item.hbm.circuit_basic": "Интегральная схема",
+  "item.hbm.circuit_advanced": "Военная микросхема",
+  "item.hbm.circuit_capacitor_board": "Конденсаторная плата",
+  "item.hbm.circuit_bismoid": "Передовая микросхема",
+  "item.hbm.circuit_controller_chassis": "Корпус блока управления",
+  "item.hbm.circuit_controller": "Блок управления",
+  "item.hbm.circuit_controller_advanced": "Продвинутый блок управления",
+  "item.hbm.circuit_quantum": "Устройство квантовой обработки",
+  "item.hbm.circuit_chip_quantum": "Твердотельный квантовый процессор",
+  "item.hbm.circuit_controller_quantum": "Квантовый компьютер",
+  "item.hbm.circuit_atomic_clock": "Атомные часы",
+  "item.hbm.circuit_numitron": "Лампа накаливания c семисегментным индикатором",
+  "item.hbm.circuit_crystal": "Кристаллическая печатная плата"
+}

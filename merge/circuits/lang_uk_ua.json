@@ -1,0 +1,23 @@
+{
+  "item.hbm.circuit_vacuum_tube": "Вакуумна трубка",
+  "item.hbm.circuit_capacitor": "Конденсатор",
+  "item.hbm.circuit_capacitor_tantalium": "Танталовий конденсатор",
+  "item.hbm.circuit_pcb": "Друкована плата",
+  "item.hbm.circuit_silicon": "Друкована кремнієва пластина",
+  "item.hbm.circuit_chip": "Мікрочіп",
+  "item.hbm.circuit_chip_bismoid": "Універсальний інтегральний чіп",
+  "item.hbm.circuit_analog": "Аналогова друкована плата",
+  "item.hbm.circuit_basic": "Інтегральна друкована плата",
+  "item.hbm.circuit_advanced": "Військова друкована плата",
+  "item.hbm.circuit_capacitor_board": "Конденсаторна плата",
+  "item.hbm.circuit_bismoid": "Універсальна друкована плата",
+  "item.hbm.circuit_controller_chassis": "Корпус блоку керування",
+  "item.hbm.circuit_controller": "Блок керування",
+  "item.hbm.circuit_controller_advanced": "Удосконалений блок керування",
+  "item.hbm.circuit_quantum": "Квантовий обчислювальний блок",
+  "item.hbm.circuit_chip_quantum": "Твердотільний квантовий процесор",
+  "item.hbm.circuit_controller_quantum": "Квантовий комп'ютер",
+  "item.hbm.circuit_atomic_clock": "Атомний годинник",
+  "item.hbm.circuit_numitron": "Семисегментний індикатор з нитками розжарювання",
+  "item.hbm.circuit_crystal": "Кристалічна плата"
+}
