@@ -108,6 +108,7 @@
     "hbm:ore_nether_cobalt",
     "hbm:machine_sawmill",
     "hbm:machine_sawmill_part",
-    "hbm:red_cable"
+    "hbm:red_cable",
+    "hbm:machine_electric_furnace"
   ]
 }
