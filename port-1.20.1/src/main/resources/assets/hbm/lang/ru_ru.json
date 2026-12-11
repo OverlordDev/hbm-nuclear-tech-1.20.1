@@ -260,5 +260,21 @@
   "container.hbm.barrel": "Бочка",
   "item.hbm.fluid_identifier": "Идентификатор жидкости",
   "block.hbm.machine_fluidtank": "Цистерна",
-  "container.hbm.fluidtank": "Цистерна"
+  "container.hbm.fluidtank": "Цистерна",
+  "item.hbm.ingot_am242": "Слиток америция-242",
+  "item.hbm.nugget_am242": "Самородок америция-242",
+  "item.hbm.billet_am242": "Заготовка америция-242",
+  "item.hbm.ingot_pu_mix": "Слиток плутония реакторного качества",
+  "item.hbm.nugget_pu_mix": "Самородок плутония реакторного качества",
+  "item.hbm.billet_pu_mix": "Заготовка плутония реакторного качества",
+  "item.hbm.ingot_am_mix": "Слиток америция реакторного качества",
+  "item.hbm.nugget_am_mix": "Самородок америция реакторного качества",
+  "item.hbm.billet_am_mix": "Заготовка америция реакторного качества",
+  "item.hbm.ingot_co60": "Слиток кобальта-60",
+  "item.hbm.nugget_co60": "Самородок кобальта-60",
+  "item.hbm.billet_co60": "Заготовка кобальта-60",
+  "item.hbm.ingot_sr90": "Слиток стронция-90",
+  "item.hbm.nugget_sr90": "Самородок стронция-90",
+  "item.hbm.billet_sr90": "Заготовка стронция-90",
+  "block.hbm.block_pu_mix": "Блок плутония реакторного качества"
 }

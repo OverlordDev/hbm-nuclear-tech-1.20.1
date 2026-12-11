@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_pu_mix"
+    }
+  ],
+  "result": {
+    "item": "hbm:nugget_pu_mix",
+    "count": 9
+  }
+}

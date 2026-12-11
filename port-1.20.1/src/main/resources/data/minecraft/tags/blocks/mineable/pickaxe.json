@@ -124,6 +124,7 @@
     "hbm:reinforced_stone_slab",
     "hbm:barrel_steel",
     "hbm:machine_fluidtank",
-    "hbm:machine_fluidtank_part"
+    "hbm:machine_fluidtank_part",
+    "hbm:block_pu_mix"
   ]
 }

@@ -44,6 +44,28 @@ public class NuclearMaterialsGameTests {
                 return;
             }
         }
+        for (String material : NuclearMaterials.EXTENDED) {
+            Item ingot = NuclearMaterials.item("ingot_" + material);
+            Item nugget = NuclearMaterials.item("nugget_" + material);
+            Item billet = NuclearMaterials.item("billet_" + material);
+            if (ingot == null || nugget == null || billet == null) {
+                helper.fail("Missing extended nuclear item for " + material);
+                return;
+            }
+            checkRecipe(helper, "ingot_" + material + "_from_nuggets", new ItemStack(nugget), new ItemStack(ingot));
+            checkRecipe(helper, "nugget_" + material + "_from_ingot", new ItemStack(ingot), new ItemStack(nugget, 9));
+            checkRecipe(helper, "billet_" + material + "_from_nuggets", new ItemStack(nugget), new ItemStack(billet));
+            checkRecipe(helper, "nugget_" + material + "_from_billet", new ItemStack(billet), new ItemStack(nugget, 6));
+            checkRecipe(helper, "billet_" + material + "_from_ingots", new ItemStack(ingot), new ItemStack(billet, 3));
+            checkRecipe(helper, "ingot_" + material + "_from_billets", new ItemStack(billet), new ItemStack(ingot, 2));
+
+            TagKey<Item> ingotTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "ingots/" + material));
+            TagKey<Item> nuggetTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "nuggets/" + material));
+            if (!new ItemStack(ingot).is(ingotTag) || !new ItemStack(nugget).is(nuggetTag)) {
+                helper.fail("Missing forge tags for " + material);
+                return;
+            }
+        }
         for (String material : NuclearMaterials.BLOCKS) {
             Block block = NuclearMaterials.block("block_" + material);
             Item ingot = NuclearMaterials.item("ingot_" + (material.equals("thorium") ? "th232" : material));

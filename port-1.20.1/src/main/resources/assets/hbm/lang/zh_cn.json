@@ -260,5 +260,21 @@
   "container.hbm.barrel": "桶",
   "item.hbm.fluid_identifier": "流体识别码",
   "block.hbm.machine_fluidtank": "储罐",
-  "container.hbm.fluidtank": "储罐"
+  "container.hbm.fluidtank": "储罐",
+  "item.hbm.ingot_am242": "镅-242锭",
+  "item.hbm.nugget_am242": "镅-242粒",
+  "item.hbm.billet_am242": "镅-242坯料",
+  "item.hbm.ingot_pu_mix": "反应堆级钚锭",
+  "item.hbm.nugget_pu_mix": "反应堆级钚粒",
+  "item.hbm.billet_pu_mix": "反应堆级钚坯料",
+  "item.hbm.ingot_am_mix": "反应堆级镅锭",
+  "item.hbm.nugget_am_mix": "反应堆级镅粒",
+  "item.hbm.billet_am_mix": "反应堆级镅坯料",
+  "item.hbm.ingot_co60": "钴-60锭",
+  "item.hbm.nugget_co60": "钴-60粒",
+  "item.hbm.billet_co60": "钴-60坯料",
+  "item.hbm.ingot_sr90": "锶-90锭",
+  "item.hbm.nugget_sr90": "锶-90粒",
+  "item.hbm.billet_sr90": "锶-90坯料",
+  "block.hbm.block_pu_mix": "反应堆级钚块"
 }

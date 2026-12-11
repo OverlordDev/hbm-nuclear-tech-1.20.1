@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:billet_sr90"
+    },
+    {
+      "item": "hbm:billet_sr90"
+    },
+    {
+      "item": "hbm:billet_sr90"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_sr90",
+    "count": 2
+  }
+}

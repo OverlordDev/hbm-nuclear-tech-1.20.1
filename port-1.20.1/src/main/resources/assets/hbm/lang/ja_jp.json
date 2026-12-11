@@ -260,5 +260,21 @@
   "container.hbm.barrel": "バレル",
   "item.hbm.fluid_identifier": "流体識別ツール",
   "block.hbm.machine_fluidtank": "流体タンク",
-  "container.hbm.fluidtank": "流体タンク"
+  "container.hbm.fluidtank": "流体タンク",
+  "item.hbm.ingot_am242": "アメリシウム242インゴット",
+  "item.hbm.nugget_am242": "アメリシウム242塊",
+  "item.hbm.billet_am242": "アメリシウム242ビレット",
+  "item.hbm.ingot_pu_mix": "原子炉級プルトニウムインゴット",
+  "item.hbm.nugget_pu_mix": "原子炉級プルトニウム塊",
+  "item.hbm.billet_pu_mix": "原子炉級プルトニウムビレット",
+  "item.hbm.ingot_am_mix": "原子炉級アメリシウムインゴット",
+  "item.hbm.nugget_am_mix": "原子炉級アメリシウム塊",
+  "item.hbm.billet_am_mix": "原子炉級アメリシウムビレット",
+  "item.hbm.ingot_co60": "コバルト60インゴット",
+  "item.hbm.nugget_co60": "コバルト60塊",
+  "item.hbm.billet_co60": "コバルト60ビレット",
+  "item.hbm.ingot_sr90": "ストロンチウム90インゴット",
+  "item.hbm.nugget_sr90": "ストロンチウム90塊",
+  "item.hbm.billet_sr90": "ストロンチウム90ビレット",
+  "block.hbm.block_pu_mix": "原子炉級プルトニウムブロック"
 }

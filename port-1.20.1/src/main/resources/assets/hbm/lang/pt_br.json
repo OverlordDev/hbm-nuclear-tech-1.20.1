@@ -260,5 +260,21 @@
   "container.hbm.barrel": "Barril",
   "item.hbm.fluid_identifier": "Identificador de Fluido",
   "block.hbm.machine_fluidtank": "Tanque",
-  "container.hbm.fluidtank": "Tanque"
+  "container.hbm.fluidtank": "Tanque",
+  "item.hbm.ingot_am242": "Lingote de Amerício-242",
+  "item.hbm.nugget_am242": "Pepita de Amerício-242",
+  "item.hbm.billet_am242": "Tarugo de Amerício-242",
+  "item.hbm.ingot_pu_mix": "Lingote de Plutônio de Grau de Reator",
+  "item.hbm.nugget_pu_mix": "Pepita de Plutônio Grau Reator",
+  "item.hbm.billet_pu_mix": "Tarugo de Plutônio de Grau de Reator",
+  "item.hbm.ingot_am_mix": "Lingote de Amerício de Grau de Reator",
+  "item.hbm.nugget_am_mix": "Pepita de Amerício Grau Reator",
+  "item.hbm.billet_am_mix": "Tarugo de Amerício de Grau de Reator",
+  "item.hbm.ingot_co60": "Lingote de Cobalto-60",
+  "item.hbm.nugget_co60": "Pepita de Cobalto-60",
+  "item.hbm.billet_co60": "Tarugo de Cobalto-60",
+  "item.hbm.ingot_sr90": "Lingote de Estrôncio-90",
+  "item.hbm.nugget_sr90": "Pepita de Estrôncio-90",
+  "item.hbm.billet_sr90": "Tarugo de Estrôncio-90",
+  "block.hbm.block_pu_mix": "Bloco de Plutônio de Grau de Reator"
 }

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_sr90"
+    }
+  ],
+  "result": {
+    "item": "hbm:nugget_sr90",
+    "count": 9
+  }
+}

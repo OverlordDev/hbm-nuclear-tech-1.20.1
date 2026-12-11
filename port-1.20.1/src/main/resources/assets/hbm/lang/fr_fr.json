@@ -240,5 +240,21 @@
   "container.hbm.barrel": "Barrel",
   "item.hbm.fluid_identifier": "Identifiant de fluide",
   "block.hbm.machine_fluidtank": "Réservoir",
-  "container.hbm.fluidtank": "Réservoir"
+  "container.hbm.fluidtank": "Réservoir",
+  "item.hbm.ingot_am242": "Americium-242 Ingot",
+  "item.hbm.nugget_am242": "Americium-242 Nugget",
+  "item.hbm.billet_am242": "Americium-242 Billet",
+  "item.hbm.ingot_pu_mix": "Reactor Grade Plutonium Ingot",
+  "item.hbm.nugget_pu_mix": "Reactor Grade Plutonium Nugget",
+  "item.hbm.billet_pu_mix": "Reactor Grade Plutonium Billet",
+  "item.hbm.ingot_am_mix": "Reactor Grade Americium Ingot",
+  "item.hbm.nugget_am_mix": "Reactor Grade Americium Nugget",
+  "item.hbm.billet_am_mix": "Reactor Grade Americium Billet",
+  "item.hbm.ingot_co60": "Cobalt-60 Ingot",
+  "item.hbm.nugget_co60": "Cobalt-60 Nugget",
+  "item.hbm.billet_co60": "Cobalt-60 Billet",
+  "item.hbm.ingot_sr90": "Strontium-90 Ingot",
+  "item.hbm.nugget_sr90": "Strontium-90 Nugget",
+  "item.hbm.billet_sr90": "Strontium-90 Billet",
+  "block.hbm.block_pu_mix": "Block of Reactor Grade Plutonium"
 }

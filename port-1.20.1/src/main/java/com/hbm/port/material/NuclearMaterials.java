@@ -26,9 +26,11 @@ public final class NuclearMaterials {
             "am241", "neptunium", "polonium", "ra226", "technetium",
             "uranium_fuel", "thorium_fuel", "plutonium_fuel", "mox_fuel"};
     public static final String[] POWDERS = {"uranium", "thorium", "plutonium", "neptunium", "polonium", "ra226"};
+    /** Isotope and mixed-oxide materials that only have ingot/nugget/billet forms in the original. */
+    public static final String[] EXTENDED = {"am242", "pu_mix", "am_mix", "co60", "sr90"};
     public static final String[] BLOCKS = {
             "uranium", "thorium", "u233", "u235", "u238", "plutonium", "pu238", "pu239", "pu240",
-            "neptunium", "polonium", "ra226",
+            "neptunium", "polonium", "ra226", "pu_mix",
             "uranium_fuel", "thorium_fuel", "plutonium_fuel", "mox_fuel"};
     public static final String[] ORES = {"uranium", "thorium"};
 
@@ -46,6 +48,11 @@ public final class NuclearMaterials {
             ITEM_MAP.put(nugget, ITEMS.register(nugget, () -> new Item(new Item.Properties())));
             String billet = "billet_" + material;
             ITEM_MAP.put(billet, ITEMS.register(billet, () -> new Item(new Item.Properties())));
+        }
+        for (String material : EXTENDED) {
+            ITEM_MAP.put("ingot_" + material, ITEMS.register("ingot_" + material, () -> new Item(new Item.Properties())));
+            ITEM_MAP.put("nugget_" + material, ITEMS.register("nugget_" + material, () -> new Item(new Item.Properties())));
+            ITEM_MAP.put("billet_" + material, ITEMS.register("billet_" + material, () -> new Item(new Item.Properties())));
         }
         for (String material : POWDERS) {
             String name = "powder_" + material;

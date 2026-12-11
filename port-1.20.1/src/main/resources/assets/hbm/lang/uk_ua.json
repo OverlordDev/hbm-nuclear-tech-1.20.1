@@ -260,5 +260,21 @@
   "container.hbm.barrel": "Бочка",
   "item.hbm.fluid_identifier": "Ідентифікатор рідини",
   "block.hbm.machine_fluidtank": "Цистерна",
-  "container.hbm.fluidtank": "Цистерна"
+  "container.hbm.fluidtank": "Цистерна",
+  "item.hbm.ingot_am242": "Зливок америцію-242",
+  "item.hbm.nugget_am242": "Самородок америцію-242",
+  "item.hbm.billet_am242": "Заготовка америцію-242",
+  "item.hbm.ingot_pu_mix": "Зливок реакторного плутонію",
+  "item.hbm.nugget_pu_mix": "Самородок реакторного плутонію",
+  "item.hbm.billet_pu_mix": "Заготовка реакторного плутонію",
+  "item.hbm.ingot_am_mix": "Зливок реакторного америцію",
+  "item.hbm.nugget_am_mix": "Самородок реакторного америцію",
+  "item.hbm.billet_am_mix": "Заготовка реакторного америцію",
+  "item.hbm.ingot_co60": "Зливок кобальту-60",
+  "item.hbm.nugget_co60": "Самородок кобальту-60",
+  "item.hbm.billet_co60": "Заготовка кобальту-60",
+  "item.hbm.ingot_sr90": "Зливок стронцію-90",
+  "item.hbm.nugget_sr90": "Самородок стронцію-90",
+  "item.hbm.billet_sr90": "Заготовка стронцію-90",
+  "block.hbm.block_pu_mix": "Блок реакторного плутонію"
 }

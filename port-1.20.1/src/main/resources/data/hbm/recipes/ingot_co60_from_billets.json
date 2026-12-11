@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:billet_co60"
+    },
+    {
+      "item": "hbm:billet_co60"
+    },
+    {
+      "item": "hbm:billet_co60"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_co60",
+    "count": 2
+  }
+}
