@@ -170,5 +170,21 @@
   "item.hbm.powder_cobalt": "Poudre de cobalt",
   "item.hbm.powder_cobalt_tiny": "Minuscule tas de poudre de cobalt",
   "block.hbm.ore_cobalt": "Cobalt Ore",
-  "block.hbm.block_cobalt": "Block of Cobalt"
+  "block.hbm.block_cobalt": "Block of Cobalt",
+  "item.hbm.ingot_uranium_fuel": "Lingot d'uranium",
+  "item.hbm.nugget_uranium_fuel": "Pépite de combustible d'uranium",
+  "item.hbm.billet_uranium_fuel": "Uranium Fuel Billet",
+  "block.hbm.block_uranium_fuel": "Block of Uranium Fuel",
+  "item.hbm.ingot_thorium_fuel": "Ingot of Thorium Fuel",
+  "item.hbm.nugget_thorium_fuel": "Nugget of Thorium Fuel",
+  "item.hbm.billet_thorium_fuel": "Thorium Fuel Billet",
+  "block.hbm.block_thorium_fuel": "Block of Thorium Fuel",
+  "item.hbm.ingot_plutonium_fuel": "Lingot de carburant du plutonium",
+  "item.hbm.nugget_plutonium_fuel": "Pépite de combustible du plutonium",
+  "item.hbm.billet_plutonium_fuel": "Plutonium Fuel Billet",
+  "block.hbm.block_plutonium_fuel": "Block of Plutonium Fuel",
+  "item.hbm.ingot_mox_fuel": "Lingot de combustible MOX",
+  "item.hbm.nugget_mox_fuel": "Pépite de combustible MOX",
+  "item.hbm.billet_mox_fuel": "MOX Fuel Billet",
+  "block.hbm.block_mox_fuel": "Block of MOX Fuel"
 }

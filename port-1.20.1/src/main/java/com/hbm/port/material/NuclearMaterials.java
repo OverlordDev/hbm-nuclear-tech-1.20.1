@@ -23,11 +23,13 @@ import net.minecraftforge.registries.RegistryObject;
 public final class NuclearMaterials {
     public static final String[] INGOTS = {
             "uranium", "th232", "u233", "u235", "u238", "plutonium", "pu238", "pu239", "pu240", "pu241",
-            "am241", "neptunium", "polonium", "ra226", "technetium"};
+            "am241", "neptunium", "polonium", "ra226", "technetium",
+            "uranium_fuel", "thorium_fuel", "plutonium_fuel", "mox_fuel"};
     public static final String[] POWDERS = {"uranium", "thorium", "plutonium", "neptunium", "polonium", "ra226"};
     public static final String[] BLOCKS = {
             "uranium", "thorium", "u233", "u235", "u238", "plutonium", "pu238", "pu239", "pu240",
-            "neptunium", "polonium", "ra226"};
+            "neptunium", "polonium", "ra226",
+            "uranium_fuel", "thorium_fuel", "plutonium_fuel", "mox_fuel"};
     public static final String[] ORES = {"uranium", "thorium"};
 
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);

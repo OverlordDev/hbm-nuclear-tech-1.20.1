@@ -190,5 +190,21 @@
   "item.hbm.powder_cobalt": "Kobaltstaub",
   "item.hbm.powder_cobalt_tiny": "Kleiner Haufen Cobaltstaub",
   "block.hbm.ore_cobalt": "Kobalterz",
-  "block.hbm.block_cobalt": "Kobaltblock"
+  "block.hbm.block_cobalt": "Kobaltblock",
+  "item.hbm.ingot_uranium_fuel": "Urankernbrennstoffbarren",
+  "item.hbm.nugget_uranium_fuel": "Urankernbrennstoffnugget",
+  "item.hbm.billet_uranium_fuel": "Urankernbrennstoffbillet",
+  "block.hbm.block_uranium_fuel": "Urankernbrennstoffblock",
+  "item.hbm.ingot_thorium_fuel": "Thoriumkernbrennstoffbarren",
+  "item.hbm.nugget_thorium_fuel": "Thoriumkernbrennstoffnugget",
+  "item.hbm.billet_thorium_fuel": "Thoriumkernbrennstoffbillet",
+  "block.hbm.block_thorium_fuel": "Thoriumkernbrennstoffblock",
+  "item.hbm.ingot_plutonium_fuel": "Plutoniumkernbrennstoffbarren",
+  "item.hbm.nugget_plutonium_fuel": "Plutoniumkernbrennstoffnugget",
+  "item.hbm.billet_plutonium_fuel": "Plutoniumkernbrennstoffbillet",
+  "block.hbm.block_plutonium_fuel": "Plutoniumkernbrennstoffblock",
+  "item.hbm.ingot_mox_fuel": "MOX-Kernbrennstoffbarren",
+  "item.hbm.nugget_mox_fuel": "MOX-Kernbrennstoffnugget",
+  "item.hbm.billet_mox_fuel": "MOX-Kernbrennstoffbillet",
+  "block.hbm.block_mox_fuel": "MOX-Kernbrennstoffblock"
 }

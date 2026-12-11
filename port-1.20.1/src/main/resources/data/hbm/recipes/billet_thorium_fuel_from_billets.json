@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:billet_th232"
+    },
+    {
+      "item": "hbm:billet_th232"
+    },
+    {
+      "item": "hbm:billet_th232"
+    },
+    {
+      "item": "hbm:billet_th232"
+    },
+    {
+      "item": "hbm:billet_th232"
+    },
+    {
+      "item": "hbm:billet_u233"
+    }
+  ],
+  "result": {
+    "item": "hbm:billet_thorium_fuel",
+    "count": 6
+  }
+}

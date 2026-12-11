@@ -190,5 +190,21 @@
   "item.hbm.powder_cobalt": "コバルトの粉",
   "item.hbm.powder_cobalt_tiny": "極小のコバルトの粉",
   "block.hbm.ore_cobalt": "コバルト鉱石",
-  "block.hbm.block_cobalt": "コバルトブロック"
+  "block.hbm.block_cobalt": "コバルトブロック",
+  "item.hbm.ingot_uranium_fuel": "ウラン核燃料インゴット",
+  "item.hbm.nugget_uranium_fuel": "ウラン核燃料塊",
+  "item.hbm.billet_uranium_fuel": "ウラン核燃料ビレット",
+  "block.hbm.block_uranium_fuel": "ウラン核燃料ブロック",
+  "item.hbm.ingot_thorium_fuel": "トリウム核燃料インゴット",
+  "item.hbm.nugget_thorium_fuel": "トリウム核燃料塊",
+  "item.hbm.billet_thorium_fuel": "トリウム核燃料ビレット",
+  "block.hbm.block_thorium_fuel": "トリウム核燃料ブロック",
+  "item.hbm.ingot_plutonium_fuel": "プルトニウム核燃料インゴット",
+  "item.hbm.nugget_plutonium_fuel": "プルトニウム核燃料塊",
+  "item.hbm.billet_plutonium_fuel": "プルトニウム核燃料ビレット",
+  "block.hbm.block_plutonium_fuel": "プルトニウム核燃料ブロック",
+  "item.hbm.ingot_mox_fuel": "[MOX]混合酸化物燃料インゴット",
+  "item.hbm.nugget_mox_fuel": "[MOX]混合酸化物燃料塊",
+  "item.hbm.billet_mox_fuel": "[MOX]混合酸化物燃料ビレット",
+  "block.hbm.block_mox_fuel": "MOX燃料ブロック"
 }

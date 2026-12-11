@@ -74,6 +74,9 @@ public class NuclearMaterialsGameTests {
                 new ItemStack(NuclearMaterials.item("ingot_uranium")));
         checkRecipe(helper, "ingot_plutonium_from_powder_plutonium", new ItemStack(NuclearMaterials.item("powder_plutonium")),
                 new ItemStack(NuclearMaterials.item("ingot_plutonium")));
+        checkRecipeResult(helper, "billet_uranium_fuel_from_billets", new ItemStack(NuclearMaterials.item("billet_uranium_fuel"), 6));
+        checkRecipeResult(helper, "billet_thorium_fuel_from_billets", new ItemStack(NuclearMaterials.item("billet_thorium_fuel"), 6));
+        checkRecipeResult(helper, "billet_mox_fuel_from_billets", new ItemStack(NuclearMaterials.item("billet_mox_fuel"), 3));
 
         for (String material : NuclearMaterials.ORES) {
             Block ore = NuclearMaterials.block("ore_" + material);
@@ -116,6 +119,18 @@ public class NuclearMaterialsGameTests {
             }
         }
         helper.succeed();
+    }
+
+    private static void checkRecipeResult(GameTestHelper helper, String name, ItemStack expected) {
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name)).orElse(null);
+        if (recipe == null) {
+            helper.fail("Missing recipe " + name);
+            return;
+        }
+        ItemStack result = recipe.getResultItem(helper.getLevel().registryAccess());
+        if (!ItemStack.isSameItemSameTags(result, expected) || result.getCount() != expected.getCount()) {
+            helper.fail("Incorrect recipe " + name);
+        }
     }
 
     private static void checkRecipe(GameTestHelper helper, String name, ItemStack ingredient, ItemStack expected) {

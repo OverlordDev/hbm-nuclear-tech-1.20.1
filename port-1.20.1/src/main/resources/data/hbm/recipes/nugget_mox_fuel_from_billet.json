@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:billet_mox_fuel"
+    }
+  ],
+  "result": {
+    "item": "hbm:nugget_mox_fuel",
+    "count": 6
+  }
+}

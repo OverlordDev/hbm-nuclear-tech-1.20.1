@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:billet_u238"
+    },
+    {
+      "item": "hbm:billet_u238"
+    },
+    {
+      "item": "hbm:billet_u238"
+    },
+    {
+      "item": "hbm:billet_u238"
+    },
+    {
+      "item": "hbm:billet_u238"
+    },
+    {
+      "item": "hbm:billet_u235"
+    }
+  ],
+  "result": {
+    "item": "hbm:billet_uranium_fuel",
+    "count": 6
+  }
+}

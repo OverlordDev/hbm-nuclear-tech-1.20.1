@@ -190,5 +190,21 @@
   "item.hbm.powder_cobalt": "钴粉",
   "item.hbm.powder_cobalt_tiny": "小撮钴粉",
   "block.hbm.ore_cobalt": "钴矿石",
-  "block.hbm.block_cobalt": "钴块"
+  "block.hbm.block_cobalt": "钴块",
+  "item.hbm.ingot_uranium_fuel": "铀燃料锭",
+  "item.hbm.nugget_uranium_fuel": "铀燃料粒",
+  "item.hbm.billet_uranium_fuel": "铀燃料坯料",
+  "block.hbm.block_uranium_fuel": "铀燃料块",
+  "item.hbm.ingot_thorium_fuel": "钍燃料锭",
+  "item.hbm.nugget_thorium_fuel": "钍燃料粒",
+  "item.hbm.billet_thorium_fuel": "钍燃料坯料",
+  "block.hbm.block_thorium_fuel": "钍燃料块",
+  "item.hbm.ingot_plutonium_fuel": "钚燃料锭",
+  "item.hbm.nugget_plutonium_fuel": "钚燃料粒",
+  "item.hbm.billet_plutonium_fuel": "钚燃料坯料",
+  "block.hbm.block_plutonium_fuel": "钚燃料块",
+  "item.hbm.ingot_mox_fuel": "MOX燃料锭",
+  "item.hbm.nugget_mox_fuel": "MOX燃料粒",
+  "item.hbm.billet_mox_fuel": "MOX燃料坯料",
+  "block.hbm.block_mox_fuel": "MOX燃料块"
 }

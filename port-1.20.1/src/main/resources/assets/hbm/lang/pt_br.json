@@ -190,5 +190,21 @@
   "item.hbm.powder_cobalt": "Pó de Cobalto",
   "item.hbm.powder_cobalt_tiny": "Pequena Porção de Pó de Cobalto",
   "block.hbm.ore_cobalt": "Minério de Cobalto",
-  "block.hbm.block_cobalt": "Bloco de Cobalto"
+  "block.hbm.block_cobalt": "Bloco de Cobalto",
+  "item.hbm.ingot_uranium_fuel": "Lingote de Combustível de Urânio",
+  "item.hbm.nugget_uranium_fuel": "Pepita de Combustível de Urânio",
+  "item.hbm.billet_uranium_fuel": "Tarugo de Combustível de Urânio",
+  "block.hbm.block_uranium_fuel": "Bloco de Combustível de Urânio",
+  "item.hbm.ingot_thorium_fuel": "Lingote de Combustível de Tório",
+  "item.hbm.nugget_thorium_fuel": "Pepita de Combustível de Tório",
+  "item.hbm.billet_thorium_fuel": "Tarugo de Combustível de Tório",
+  "block.hbm.block_thorium_fuel": "Bloco de Combustível de Tório",
+  "item.hbm.ingot_plutonium_fuel": "Lingote de Combustível de Plutônio",
+  "item.hbm.nugget_plutonium_fuel": "Pepita de Combustível de Plutônio",
+  "item.hbm.billet_plutonium_fuel": "Tarugo de Combustível de Plutônio",
+  "block.hbm.block_plutonium_fuel": "Bloco de Combustível de Plutônio",
+  "item.hbm.ingot_mox_fuel": "Lingote de Combustível MOX",
+  "item.hbm.nugget_mox_fuel": "Pepita de Combustível MOX",
+  "item.hbm.billet_mox_fuel": "Tarugo de Combustível MOX",
+  "block.hbm.block_mox_fuel": "Bloco de Combustível MOX"
 }

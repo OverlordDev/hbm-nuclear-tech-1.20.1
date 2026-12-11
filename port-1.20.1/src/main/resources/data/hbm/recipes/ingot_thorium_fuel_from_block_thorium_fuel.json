@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:block_thorium_fuel"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_thorium_fuel",
+    "count": 9
+  }
+}

@@ -190,5 +190,21 @@
   "item.hbm.powder_cobalt": "Кобальтовый порошок",
   "item.hbm.powder_cobalt_tiny": "Кучка кобальтового порошка",
   "block.hbm.ore_cobalt": "Кобальтовая руда",
-  "block.hbm.block_cobalt": "Кобальтовый блок"
+  "block.hbm.block_cobalt": "Кобальтовый блок",
+  "item.hbm.ingot_uranium_fuel": "Слиток уранового топлива",
+  "item.hbm.nugget_uranium_fuel": "Самородок уранового топлива",
+  "item.hbm.billet_uranium_fuel": "Заготовка уранового топлива",
+  "block.hbm.block_uranium_fuel": "Блок уранового топлива",
+  "item.hbm.ingot_thorium_fuel": "Слиток ториевого топлива",
+  "item.hbm.nugget_thorium_fuel": "Самородок ториевого топлива",
+  "item.hbm.billet_thorium_fuel": "Заготовка ториевого топлива",
+  "block.hbm.block_thorium_fuel": "Блок ториевого топлива",
+  "item.hbm.ingot_plutonium_fuel": "Слиток плутониевого топлива",
+  "item.hbm.nugget_plutonium_fuel": "Самородок плутониевого топлива",
+  "item.hbm.billet_plutonium_fuel": "Заготовка плутониевого топлива",
+  "block.hbm.block_plutonium_fuel": "Блок плутониевого топлива",
+  "item.hbm.ingot_mox_fuel": "Слиток МОКС-топлива",
+  "item.hbm.nugget_mox_fuel": "Самородок МОКС топлива",
+  "item.hbm.billet_mox_fuel": "Заготовка МОКС-топлива",
+  "block.hbm.block_mox_fuel": "Блок МОКС топлива"
 }

@@ -83,6 +83,10 @@
     "hbm:steel_beam",
     "hbm:steel_grate",
     "hbm:ore_cobalt",
-    "hbm:block_cobalt"
+    "hbm:block_cobalt",
+    "hbm:block_uranium_fuel",
+    "hbm:block_thorium_fuel",
+    "hbm:block_plutonium_fuel",
+    "hbm:block_mox_fuel"
   ]
 }

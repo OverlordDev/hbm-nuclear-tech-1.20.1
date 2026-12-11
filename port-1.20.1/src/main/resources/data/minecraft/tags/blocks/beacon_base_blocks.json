@@ -24,6 +24,10 @@
     "hbm:block_neptunium",
     "hbm:block_polonium",
     "hbm:block_ra226",
-    "hbm:block_cobalt"
+    "hbm:block_cobalt",
+    "hbm:block_uranium_fuel",
+    "hbm:block_thorium_fuel",
+    "hbm:block_plutonium_fuel",
+    "hbm:block_mox_fuel"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:billet_plutonium_fuel"
+    },
+    {
+      "item": "hbm:billet_plutonium_fuel"
+    },
+    {
+      "item": "hbm:billet_plutonium_fuel"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_plutonium_fuel",
+    "count": 2
+  }
+}
