@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "item": "minecraft:snowball"
+  },
+  "output": {
+    "fluid": "WATER",
+    "amount": 125
+  }
+}

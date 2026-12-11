@@ -170,6 +170,10 @@
     "hbm:machine_pumpjack_part",
     "hbm:machine_flare",
     "hbm:machine_flare_part",
-    "hbm:machine_diesel"
+    "hbm:machine_diesel",
+    "hbm:machine_liquefactor",
+    "hbm:machine_liquefactor_part",
+    "hbm:machine_solidifier",
+    "hbm:machine_solidifier_part"
   ]
 }

@@ -1,0 +1,10 @@
+{
+  "tile.machine_liquefactor.name": "Промышленный разжижитель",
+  "tile.machine_solidifier.name": "Промышленный отвердитель",
+  "container.machineLiquefactor": "Разжижитель",
+  "container.machineSolidifier": "Отвердитель",
+  "block.hbm.machine_liquefactor": "Промышленный разжижитель",
+  "block.hbm.machine_solidifier": "Промышленный отвердитель",
+  "container.hbm.machineLiquefactor": "Разжижитель",
+  "container.hbm.machineSolidifier": "Отвердитель"
+}

@@ -1,0 +1,10 @@
+{
+  "tile.machine_liquefactor.name": "Industrial Liquefaction Machine",
+  "tile.machine_solidifier.name": "Industrial Solidification Machine",
+  "container.machineLiquefactor": "Upłynniacz",
+  "container.machineSolidifier": "Utwardzacz",
+  "block.hbm.machine_liquefactor": "Industrial Liquefaction Machine",
+  "block.hbm.machine_solidifier": "Industrial Solidification Machine",
+  "container.hbm.machineLiquefactor": "Upłynniacz",
+  "container.hbm.machineSolidifier": "Utwardzacz"
+}
