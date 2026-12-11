@@ -27,10 +27,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * so nodes of different fluids or dimensions can never join. Nets are rebuilt whenever the
  * topology changes and are ticked from {@code ServerTickEvent.Start}, before machines.
  *
- * <p>The original subscribes machines through {@code TilePort} proxies. That proxy layer is not
- * ported yet, so {@link #refreshHandlers} scans the six neighbours of every node of a net and
- * subscribes adjacent {@link IFluidProvider}/{@link IFluidReceiver} block entities directly. The
- * subscription bookkeeping mirrors {@code NodeNet#providerEntries} and
+ * <p>The original subscribes machines through {@code TilePort} proxies. A dedicated port node
+ * layer is not ported; the equivalent is made of two pieces: the six neighbours of every node of a
+ * net are scanned for {@link IFluidUser} block entities, and {@link IFluidProxy} part blocks
+ * resolve to their core, so a multiblock port group still subscribes the machine once per net.
+ * The subscription bookkeeping mirrors {@code NodeNet#providerEntries} and
  * {@code NodeNet#receiverEntries}.</p>
  */
 public final class FluidNodespace {
@@ -292,8 +293,10 @@ public final class FluidNodespace {
     /**
      * Replaces the {@code TilePort} subscription pass: every node of the net checks its six
      * neighbours for a loaded {@link IFluidUser} that accepts this net's fluid on the side facing
-     * the duct, and subscribes it as provider and/or receiver. Sets keep a handler in exactly
-     * once; only the difference to the previous scan is handed to {@link FluidNet}, so machines
+     * the duct, and subscribes it as provider and/or receiver. An {@link IFluidProxy} is resolved
+     * to its core first, so the seven port parts of a multiblock all subscribe the same core and
+     * the identity sets keep it in exactly once, just like the original one-node-per-tank port
+     * group. Only the difference to the previous scan is handed to {@link FluidNet}, so machines
      * that disappeared, unloaded or refuse the fluid are removed again.
      */
     private static void refreshHandlers(ServerLevel level, FluidNet net) {
@@ -309,7 +312,8 @@ public final class FluidNodespace {
                 if (!level.hasChunkAt(neighbour)) continue;
                 BlockEntity be = level.getBlockEntity(neighbour);
                 if (be == null || be.isRemoved()) continue;
-                if (!(be instanceof IFluidUser user) || !user.isLoaded()) continue;
+                IFluidUser user = resolveUser(be);
+                if (user == null || !user.isLoaded()) continue;
                 Direction side = connection.dir().getOpposite();
                 if (!user.canConnect(node.fluid, side)) continue;
                 if (user instanceof IFluidProvider provider) providers.add(provider);
@@ -334,6 +338,12 @@ public final class FluidNodespace {
             if (entry.getValue().dimension.equals(level.dimension())) nets.add(entry.getKey());
         }
         for (FluidNet net : nets) refreshHandlers(level, net);
+    }
+
+    /** {@code IEnergyProxy} equivalent: part block entities forward to their core. */
+    private static IFluidUser resolveUser(BlockEntity be) {
+        if (be instanceof IFluidProxy proxy) return proxy.getFluidCore();
+        return be instanceof IFluidUser user ? user : null;
     }
 
     /// MISC ///

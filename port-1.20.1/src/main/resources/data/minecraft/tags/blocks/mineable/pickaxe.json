@@ -121,6 +121,7 @@
     "hbm:brick_concrete_mossy_slab",
     "hbm:brick_concrete_cracked_slab",
     "hbm:brick_concrete_broken_slab",
-    "hbm:reinforced_stone_slab"
+    "hbm:reinforced_stone_slab",
+    "hbm:barrel_steel"
   ]
 }

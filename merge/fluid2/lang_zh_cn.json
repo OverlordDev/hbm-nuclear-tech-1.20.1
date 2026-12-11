@@ -1,0 +1,5 @@
+{
+  "block.hbm.barrel_steel": "钢桶",
+  "container.hbm.barrel": "桶",
+  "item.hbm.fluid_identifier": "流体识别码"
+}
