@@ -321,5 +321,8 @@
   "item.hbm.upgrade_power_3": "三级节能升级",
   "item.hbm.upgrade_overdrive_1": "一级超速传动机器升级",
   "item.hbm.upgrade_overdrive_2": "二级超速传动机器升级",
-  "item.hbm.upgrade_overdrive_3": "三级超速传动机器升级"
+  "item.hbm.upgrade_overdrive_3": "三级超速传动机器升级",
+  "block.hbm.machine_boiler": "大型锅炉",
+  "hbmfluid.water": "水",
+  "hbmfluid.steam": "蒸汽"
 }

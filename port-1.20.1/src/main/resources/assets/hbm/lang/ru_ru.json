@@ -321,5 +321,8 @@
   "item.hbm.upgrade_power_3": "Улучшение механизма \"Энергосбережение\" (ур. III)",
   "item.hbm.upgrade_overdrive_1": "Улучшение механизма \"Перегруз\" (ур. I)",
   "item.hbm.upgrade_overdrive_2": "Улучшение механизма \"Перегруз\" (ур. II)",
-  "item.hbm.upgrade_overdrive_3": "Улучшение механизма \"Перегруз\" (ур. III)"
+  "item.hbm.upgrade_overdrive_3": "Улучшение механизма \"Перегруз\" (ур. III)",
+  "block.hbm.machine_boiler": "Бойлер",
+  "hbmfluid.water": "Вода",
+  "hbmfluid.steam": "Пар"
 }

@@ -321,5 +321,8 @@
   "item.hbm.upgrade_power_3": "電力消費削減アップグレード Mk.III",
   "item.hbm.upgrade_overdrive_1": "オーバードライブアップグレード Mk.I",
   "item.hbm.upgrade_overdrive_2": "オーバードライブアップグレード Mk.II",
-  "item.hbm.upgrade_overdrive_3": "オーバードライブアップグレード Mk.III"
+  "item.hbm.upgrade_overdrive_3": "オーバードライブアップグレード Mk.III",
+  "block.hbm.machine_boiler": "ボイラー",
+  "hbmfluid.water": "Water",
+  "hbmfluid.steam": "蒸気"
 }

@@ -321,5 +321,8 @@
   "item.hbm.upgrade_power_3": "Покращення \"Енергозбереження\" тип №3",
   "item.hbm.upgrade_overdrive_1": "Покращення \"Перевантаження\" тип №1",
   "item.hbm.upgrade_overdrive_2": "Покращення \"Перевантаження\" тип №2",
-  "item.hbm.upgrade_overdrive_3": "Покращення \"Перевантаження\" тип №3"
+  "item.hbm.upgrade_overdrive_3": "Покращення \"Перевантаження\" тип №3",
+  "block.hbm.machine_boiler": "Бойлер",
+  "hbmfluid.water": "Вода",
+  "hbmfluid.steam": "Пара"
 }

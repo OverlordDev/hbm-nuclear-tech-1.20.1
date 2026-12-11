@@ -315,5 +315,8 @@
   "item.hbm.upgrade_power_3": "Power Saving Upgrade Mk.III",
   "item.hbm.upgrade_overdrive_1": "Overdrive Upgrade Mk.I",
   "item.hbm.upgrade_overdrive_2": "Overdrive Upgrade Mk.II",
-  "item.hbm.upgrade_overdrive_3": "Overdrive Upgrade Mk.III"
+  "item.hbm.upgrade_overdrive_3": "Overdrive Upgrade Mk.III",
+  "block.hbm.machine_boiler": "Boiler",
+  "hbmfluid.water": "Water",
+  "hbmfluid.steam": "Steam"
 }

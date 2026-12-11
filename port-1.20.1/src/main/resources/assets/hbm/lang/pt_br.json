@@ -321,5 +321,8 @@
   "item.hbm.upgrade_power_3": "Melhoria de Economia de Energia Mk.III",
   "item.hbm.upgrade_overdrive_1": "Melhoria de Sobrecarga Mk.I",
   "item.hbm.upgrade_overdrive_2": "Melhoria de Sobrecarga Mk.II",
-  "item.hbm.upgrade_overdrive_3": "Melhoria de Sobrecarga Mk.III"
+  "item.hbm.upgrade_overdrive_3": "Melhoria de Sobrecarga Mk.III",
+  "block.hbm.machine_boiler": "Caldeira",
+  "hbmfluid.water": "Água",
+  "hbmfluid.steam": "Vapor"
 }
