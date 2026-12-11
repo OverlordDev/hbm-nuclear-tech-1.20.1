@@ -106,6 +106,12 @@ public class HbmPort {
     public static final RegistryObject<Block> BRICK_FIRE = BLOCKS.register("brick_fire", () -> new Block(BlockBehaviour.Properties.of().strength(5.0F, 35.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> BRICK_FIRE_ITEM = ITEMS.register("brick_fire", () -> new BlockItem(BRICK_FIRE.get(), new Item.Properties()));
 
+    public static final RegistryObject<Item> POWDER_COAL = ITEMS.register("powder_coal", () -> new Item(new Item.Properties()) {
+        @Override public int getBurnTime(net.minecraft.world.item.ItemStack stack, net.minecraft.world.item.crafting.RecipeType<?> type) { return 1600; }
+    });
+    public static final RegistryObject<Item> POWDER_COAL_TINY = ITEMS.register("powder_coal_tiny", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> POWDER_FLUX = ITEMS.register("powder_flux", () -> new Item(new Item.Properties()));
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modBus);
@@ -148,6 +154,9 @@ public class HbmPort {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(BALL_FIRECLAY);
             event.accept(INGOT_FIREBRICK);
+            event.accept(POWDER_COAL);
+            event.accept(POWDER_COAL_TINY);
+            event.accept(POWDER_FLUX);
             event.accept(ASH_WOOD);
             event.accept(ASH_COAL);
             event.accept(ASH_MISC);

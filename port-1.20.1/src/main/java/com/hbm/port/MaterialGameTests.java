@@ -9,6 +9,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.TransientCraftingContainer;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -162,6 +166,35 @@ public class MaterialGameTests {
             if (!furnace.getItem(3).is(HbmPort.ASH_COAL.get())) helper.fail("Coal block produced wrong ash");
             else helper.succeed();
         });
+    }
+
+    @GameTest(template = "empty")
+    public static void powderMixingRecipes(GameTestHelper helper) {
+        var menu = new AbstractContainerMenu(null, 0) {
+            @Override public boolean stillValid(Player player) { return true; }
+            @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
+        };
+        var grid = new TransientCraftingContainer(menu, 3, 3);
+        grid.setItem(0, new ItemStack(HbmPort.SULFUR.get()));
+        grid.setItem(1, new ItemStack(HbmPort.NITER.get()));
+        grid.setItem(2, new ItemStack(Items.COAL));
+        var recipe = (CraftingRecipe) helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "gunpowder_from_coal")).orElseThrow();
+        if (!recipe.matches(grid, helper.getLevel()) || recipe.assemble(grid, helper.getLevel().registryAccess()).getCount() != 3) {
+            helper.fail("Gunpowder mixing recipe is incorrect"); return;
+        }
+        grid.setItem(0, new ItemStack(HbmPort.FLUORITE.get()));
+        grid.setItem(1, new ItemStack(Items.RED_SAND));
+        grid.setItem(2, ItemStack.EMPTY);
+        recipe = (CraftingRecipe) helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "flux_from_fluorite")).orElseThrow();
+        if (!recipe.matches(grid, helper.getLevel()) || recipe.assemble(grid, helper.getLevel().registryAccess()).getCount() != 4) {
+            helper.fail("Flux mixing recipe is incorrect"); return;
+        }
+        grid.setItem(1, new ItemStack(Items.DIRT));
+        if (recipe.matches(grid, helper.getLevel())) { helper.fail("Flux recipe accepted an invalid ingredient"); return; }
+        if (HbmPort.POWDER_COAL.get().getBurnTime(new ItemStack(HbmPort.POWDER_COAL.get()), null) != 1600) {
+            helper.fail("Coal powder fuel time is incorrect"); return;
+        }
+        helper.succeed();
     }
 
     private static void checkRecipe(GameTestHelper helper, String name, ItemStack ingredient, ItemStack expected) {

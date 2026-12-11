@@ -45,5 +45,8 @@
   "item.hbm.ash_misc": "Пепел",
   "item.hbm.ball_fireclay": "Шамотная глина",
   "item.hbm.ingot_firebrick": "Шамотный кирпич",
-  "block.hbm.brick_fire": "Шамотные кирпичи"
+  "block.hbm.brick_fire": "Шамотные кирпичи",
+  "item.hbm.powder_coal": "Угольный порошок",
+  "item.hbm.powder_coal_tiny": "Кучка угольного порошка",
+  "item.hbm.powder_flux": "Флюс"
 }

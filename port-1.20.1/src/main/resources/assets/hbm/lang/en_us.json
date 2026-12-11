@@ -45,5 +45,8 @@
   "item.hbm.ash_misc": "Ash",
   "item.hbm.ball_fireclay": "Fireclay",
   "item.hbm.ingot_firebrick": "Firebrick",
-  "block.hbm.brick_fire": "Firebricks"
+  "block.hbm.brick_fire": "Firebricks",
+  "item.hbm.powder_coal": "Coal Powder",
+  "item.hbm.powder_coal_tiny": "Tiny Pile of Coal Powder",
+  "item.hbm.powder_flux": "Flux"
 }
