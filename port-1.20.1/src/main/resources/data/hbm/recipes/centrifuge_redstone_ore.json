@@ -1,0 +1,29 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": [
+    {
+      "item": "minecraft:redstone_ore"
+    },
+    {
+      "item": "minecraft:deepslate_redstone_ore"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "minecraft:redstone",
+      "count": 3
+    },
+    {
+      "item": "minecraft:redstone",
+      "count": 3
+    },
+    {
+      "item": "hbm:ingot_mercury",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

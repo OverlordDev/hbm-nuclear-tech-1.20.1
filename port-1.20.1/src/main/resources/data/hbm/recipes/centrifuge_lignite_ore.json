@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:ore_lignite"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_lignite",
+      "count": 2
+    },
+    {
+      "item": "hbm:powder_lignite",
+      "count": 2
+    },
+    {
+      "item": "hbm:powder_lignite",
+      "count": 2
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}
