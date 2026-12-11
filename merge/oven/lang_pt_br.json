@@ -1,0 +1,8 @@
+{
+  "block.hbm.heater_oven": "Forno de Aquecimento",
+  "container.hbm.heater_oven": "Forno de Aquecimento",
+  "block.hbm.machine_ashpit": "Poço de Cinzas",
+  "container.hbm.machine_ashpit": "Poço de Cinzas",
+  "item.hbm.ash_fly": "Cinzas Volantes",
+  "item.hbm.ash_soot": "Fuligem Fina"
+}

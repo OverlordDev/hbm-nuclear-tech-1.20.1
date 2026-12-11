@@ -2,6 +2,8 @@ package com.hbm.port.machine.firebox;
 
 import com.hbm.port.api.tile.IHeatSource;
 import com.hbm.port.machine.ShortSync;
+import com.hbm.port.machine.ashpit.AshType;
+import com.hbm.port.machine.ashpit.AshpitEntity;
 import com.hbm.port.module.ModuleBurnTime;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -10,6 +12,8 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
@@ -18,9 +22,12 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ForgeCapabilities;
@@ -30,9 +37,9 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
 /**
  * Port of {@code TileEntityFireboxBase} + {@code TileEntityHeaterFirebox}. The pollution,
- * smoke port, ashpit and muffler/sound parts of the original base class are not ported and
- * are left out here; everything else (burn module, heat production and decay, slots) follows
- * the original code.
+ * smoke port and muffler/sound parts of the original base class are not ported; the ash
+ * transfer to an ash pit below (including {@code getAshFromFuel}) is. Everything else (burn
+ * module, heat production and decay, slots) follows the original code.
  */
 public class FireboxEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IHeatSource {
     public static final int SLOT_FUEL_A = 0;
@@ -75,19 +82,34 @@ public class FireboxEntity extends BlockEntity implements WorldlyContainer, Menu
                 case 6 -> ShortSync.high(heatEnergy);
                 case 7 -> playersUsing;
                 case 8 -> wasOn ? 1 : 0;
+                case 9 -> ShortSync.low(getMaxHeat());
+                case 10 -> ShortSync.high(getMaxHeat());
                 default -> 0;
             };
         }
         @Override public void set(int index, int value) { }
-        @Override public int getCount() { return 9; }
+        @Override public int getCount() { return 11; }
     };
 
-    public FireboxEntity(BlockPos pos, BlockState state) { super(FireboxRegistration.FIREBOX_ENTITY.get(), pos, state); }
+    public FireboxEntity(BlockPos pos, BlockState state) { this(FireboxRegistration.FIREBOX_ENTITY.get(), pos, state); }
+
+    protected FireboxEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FireboxEntity firebox) { firebox.tick(level, pos, state); }
 
+    /** Module of the original subclass; heaters override this together with the values below. */
+    public ModuleBurnTime getModule() { return BURN_MODULE; }
+    public int getBaseHeat() { return BASE_HEAT; }
+    public double getTimeMult() { return TIME_MULT; }
+    public int getMaxHeat() { return MAX_HEAT; }
+
+    /** TileEntityHeaterOven.tryPullHeat runs before the common firebox update; nothing by default. */
+    protected void pullHeat(Level level, BlockPos pos) { }
+
     /** TileEntityFireboxBase.updateEntity, server side. */
     public void tick(Level level, BlockPos pos, BlockState state) {
+        pullHeat(level, pos);
+
         this.wasOn = false;
 
         if (burnTime <= 0) {
@@ -95,11 +117,12 @@ public class FireboxEntity extends BlockEntity implements WorldlyContainer, Menu
                 ItemStack stack = items.get(i);
                 if (stack.isEmpty()) continue;
 
-                int baseTime = BURN_MODULE.getBurnTime(stack);
+                int baseTime = getModule().getBurnTime(stack);
                 if (baseTime <= 0) continue;
 
-                maxBurnTime = burnTime = (int) (baseTime * TIME_MULT);
-                burnHeat = BURN_MODULE.getBurnHeat(BASE_HEAT, stack);
+                feedAshpit(level, pos, stack, baseTime);
+                maxBurnTime = burnTime = (int) (baseTime * getTimeMult());
+                burnHeat = getModule().getBurnHeat(getBaseHeat(), stack);
                 ItemStack remainder = stack.getCraftingRemainingItem();
                 stack.shrink(1);
                 if (stack.isEmpty()) items.set(i, remainder);
@@ -108,12 +131,12 @@ public class FireboxEntity extends BlockEntity implements WorldlyContainer, Menu
                 break;
             }
         } else {
-            if (heatEnergy < MAX_HEAT) burnTime--;
+            if (heatEnergy < getMaxHeat()) burnTime--;
             this.wasOn = true;
         }
 
         if (wasOn) {
-            heatEnergy = Math.min(heatEnergy + burnHeat, MAX_HEAT);
+            heatEnergy = Math.min(heatEnergy + burnHeat, getMaxHeat());
         } else {
             heatEnergy = Math.max(heatEnergy - Math.max(heatEnergy / 1000, 1), 0);
             burnHeat = 0;
@@ -144,6 +167,31 @@ public class FireboxEntity extends BlockEntity implements WorldlyContainer, Menu
         List<Component> list = BURN_MODULE.getTimeDesc();
         list.addAll(BURN_MODULE.getHeatDesc());
         return list;
+    }
+
+    /**
+     * TileEntityFireboxBase.getAshFromFuel: coke/coal/lignite become coal ash, logs/wood/saplings
+     * wood ash, charcoal is the original special case for wood ash, everything else misc ash.
+     */
+    public static AshType getAshFromFuel(ItemStack stack) {
+        if (stack.is(Items.CHARCOAL)) return AshType.WOOD;
+
+        boolean coal = false;
+        boolean wood = stack.is(ItemTags.LOGS) || stack.is(ItemTags.PLANKS) || stack.is(ItemTags.SAPLINGS);
+        for (TagKey<Item> tag : stack.getTags().toList()) {
+            if (!tag.location().getNamespace().equals("forge")) continue;
+            String path = tag.location().getPath();
+            if (path.endsWith("coke") || path.endsWith("coal") || path.endsWith("lignite")) coal = true;
+            else if (path.startsWith("log") || path.contains("wood") || path.contains("planks") || path.contains("sapling")) wood = true;
+        }
+        if (coal) return AshType.COAL;
+        if (wood) return AshType.WOOD;
+        return AshType.MISC;
+    }
+
+    /** Adds the unused base burn time of a consumed fuel item to the ashpit directly below, if any. */
+    protected void feedAshpit(Level level, BlockPos pos, ItemStack fuel, int baseTime) {
+        if (level.getBlockEntity(pos.below()) instanceof AshpitEntity ashpit) ashpit.addAsh(getAshFromFuel(fuel), baseTime);
     }
 
     public ContainerData data() { return data; }
