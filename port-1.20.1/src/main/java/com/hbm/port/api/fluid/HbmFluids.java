@@ -4,6 +4,7 @@ import com.hbm.port.api.fluid.trait.FT_Combustible;
 import com.hbm.port.api.fluid.trait.FT_Combustible.FuelGrade;
 import com.hbm.port.api.fluid.trait.FT_Coolable;
 import com.hbm.port.api.fluid.trait.FT_Coolable.CoolingType;
+import com.hbm.port.api.fluid.trait.FT_Corrosive;
 import com.hbm.port.api.fluid.trait.FT_Flammable;
 import com.hbm.port.api.fluid.trait.FT_Heatable;
 import com.hbm.port.api.fluid.trait.FT_Heatable.HeatingType;
@@ -28,14 +29,16 @@ import java.util.Map;
  * <p>{@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER}, {@link #STEAM},
  * {@link #SPENTSTEAM}, {@link #OIL}, {@link #GAS}, {@link #DIESEL} and the five oil fractions
  * {@link #HOTOIL}, {@link #HEAVYOIL}, {@link #NAPHTHA}, {@link #LIGHTOIL} and {@link #PETROLEUM}
- * exist. Adding the full 1.7.10 table would register ~150 ids that no ported machine can use yet;
- * further fluids are added together with the machines that consume them. Ids are assigned in
- * declaration order and never reused, so {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE}
- * is 2, {@link #WATER} is 3, {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5, {@link #OIL} is 6,
- * {@link #GAS} is 7, {@link #DIESEL} is 8, {@link #HOTOIL} is 9, {@link #HEAVYOIL} is 10,
- * {@link #NAPHTHA} is 11, {@link #LIGHTOIL} is 12 and {@link #PETROLEUM} is 13. DIESEL and the oil
- * fractions are appended instead of taking their original table slots so the ids of the
- * already-ported fluids stay stable.</p>
+ * exist, plus the three electrolyser fluids {@link #HYDROGEN}, {@link #OXYGEN} and
+ * {@link #NITRIC_ACID}. Adding the full 1.7.10 table would register ~150 ids that no ported
+ * machine can use yet; further fluids are added together with the machines that consume them. Ids
+ * are assigned in declaration order and never reused, so {@link #NONE} is 0, {@link #AIRBLAST} is
+ * 1, {@link #FLUE} is 2, {@link #WATER} is 3, {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5,
+ * {@link #OIL} is 6, {@link #GAS} is 7, {@link #DIESEL} is 8, {@link #HOTOIL} is 9,
+ * {@link #HEAVYOIL} is 10, {@link #NAPHTHA} is 11, {@link #LIGHTOIL} is 12, {@link #PETROLEUM} is
+ * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15 and {@link #NITRIC_ACID} is 16. DIESEL, the
+ * oil fractions and the electrolyser fluids are appended instead of taking their original table
+ * slots so the ids of the already-ported fluids stay stable.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
@@ -110,6 +113,20 @@ public final class HbmFluids {
      * and P_GAS. Id 13.
      */
     public static final HbmFluid PETROLEUM = create("PETROLEUM", 0x7CB7C9, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.HYDROGEN}: colour 0x4286f4, temperature -260, FT_Flammable(5,000),
+     * FT_Combustible(HIGH, 10,000), LIQUID and EVAP. Id 14, appended after PETROLEUM.
+     */
+    public static final HbmFluid HYDROGEN = create("HYDROGEN", 0x4286F4, -260);
+    /**
+     * {@code Fluids.OXYGEN}: colour 0x98bdf9, temperature -100, LIQUID and EVAP. Id 15.
+     */
+    public static final HbmFluid OXYGEN = create("OXYGEN", 0x98BDF9, -100);
+    /**
+     * {@code Fluids.NITRIC_ACID}: colour 0xBB7A1E, room temperature, LIQUID, FT_Corrosive(60) and
+     * FT_Polluting().release(POISON, POISON_EXTREME). Id 16.
+     */
+    public static final HbmFluid NITRIC_ACID = create("NITRIC_ACID", 0xBB7A1E, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -126,6 +143,8 @@ public final class HbmFluids {
     private static final float SOOT_REFINED_OIL = SOOT_PER_SECOND * 0.025F;
     private static final float SOOT_GAS = SOOT_PER_SECOND * 0.005F;
     private static final float POISON_OIL = POISON_PER_SECOND * 0.0025F;
+    /** {@code Fluids.POISON_EXTREME}: {@code POISON_PER_SECOND * 0.025F}. */
+    private static final float POISON_EXTREME = POISON_PER_SECOND * 0.025F;
 
     public static final FT_Polluting P_OIL =
             new FT_Polluting().burn(PollutionType.SOOT, SOOT_UNREFINED_OIL).release(PollutionType.POISON, POISON_OIL);
@@ -151,6 +170,11 @@ public final class HbmFluids {
         NAPHTHA.addTraits(new FT_Flammable(125_000), new FT_Combustible(FuelGrade.MEDIUM, 200_000), LIQUID, VISCOUS, P_FUEL);
         LIGHTOIL.addTraits(new FT_Flammable(200_000), new FT_Combustible(FuelGrade.MEDIUM, 500_000), LIQUID, P_FUEL);
         PETROLEUM.addTraits(new FT_Flammable(25_000), GASEOUS, P_GAS);
+
+        // Electrolyser fluids, appended after the oil table.
+        HYDROGEN.addTraits(new FT_Flammable(5_000), new FT_Combustible(FuelGrade.HIGH, 10_000), LIQUID, EVAP);
+        OXYGEN.addTraits(LIQUID, EVAP);
+        NITRIC_ACID.addTraits(LIQUID, new FT_Corrosive(60), new FT_Polluting().release(PollutionType.POISON, POISON_EXTREME));
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

@@ -176,6 +176,8 @@
     "hbm:machine_solidifier",
     "hbm:machine_solidifier_part",
     "hbm:machine_refinery",
-    "hbm:machine_refinery_part"
+    "hbm:machine_refinery_part",
+    "hbm:machine_electrolyser",
+    "hbm:machine_electrolyser_part"
   ]
 }

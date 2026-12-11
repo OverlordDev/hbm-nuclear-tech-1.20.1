@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_electrolyser"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_electrolyser"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_electrolyser"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_electrolyser"
+    }
+  }
+}

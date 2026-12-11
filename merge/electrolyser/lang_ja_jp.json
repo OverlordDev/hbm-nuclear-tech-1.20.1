@@ -1,0 +1,9 @@
+{
+  "tile.machine_electrolyser.name": "電気分解装置",
+  "block.hbm.machine_electrolyser": "電気分解装置",
+  "container.machineElectrolyser": "電気分解装置",
+  "container.hbm.machineElectrolyser": "電気分解装置",
+  "hbmfluid.hydrogen": "液体水素",
+  "hbmfluid.oxygen": "液体酸素",
+  "hbmfluid.nitric_acid": "硝酸"
+}
