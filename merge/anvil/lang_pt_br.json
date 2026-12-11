@@ -1,0 +1,6 @@
+{
+  "block.hbm.anvil_iron": "Bigorna de Ferro",
+  "block.hbm.anvil_lead": "Bigorna de Chumbo",
+  "block.hbm.anvil_steel": "Bigorna de Aço",
+  "container.hbm.anvil": "Bigorna Nível %s"
+}

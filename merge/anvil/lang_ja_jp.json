@@ -1,0 +1,6 @@
+{
+  "block.hbm.anvil_iron": "鉄の加工用金床",
+  "block.hbm.anvil_lead": "鉛の加工用金床",
+  "block.hbm.anvil_steel": "鋼鉄の加工用金床",
+  "container.hbm.anvil": "ティア%sの加工用金床"
+}

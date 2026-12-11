@@ -1,0 +1,6 @@
+{
+  "block.hbm.anvil_iron": "铁砧",
+  "block.hbm.anvil_lead": "铅砧",
+  "block.hbm.anvil_steel": "钢砧",
+  "container.hbm.anvil": "%s级砧"
+}
