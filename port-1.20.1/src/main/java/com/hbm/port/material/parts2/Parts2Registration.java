@@ -31,8 +31,7 @@ import net.minecraftforge.registries.RegistryObject;
  * remap sprite and the gold {@code moltenColor}, exactly like the other dense wires. The bolts, cast plates
  * and shells use one shared grey sprite plus the material tint, as specified for this slice.</p>
  *
- * <p>{@link #register(IEventBus)} stays idempotent because the integrator's {@code HbmPort} wiring is
- * applied on top of {@link Parts2Bootstrap}.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
 public final class Parts2Registration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
