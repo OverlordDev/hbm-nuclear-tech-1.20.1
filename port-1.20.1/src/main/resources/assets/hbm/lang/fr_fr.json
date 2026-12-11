@@ -450,5 +450,8 @@
   "block.hbm.machine_flare": "Bruleur à gaz",
   "container.hbm.machineGasFlare": "Bruleur à gaz",
   "flare.ignition": "Ignition",
-  "flare.valve": "Flow Valve"
+  "flare.valve": "Flow Valve",
+  "block.hbm.machine_diesel": "Générateur diesel",
+  "container.hbm.machineDiesel": "Générateur diesel",
+  "hbmfluid.diesel": "Diesel"
 }

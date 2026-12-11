@@ -470,5 +470,8 @@
   "block.hbm.machine_flare": "高架火炬",
   "container.hbm.machineGasFlare": "高架火炬",
   "flare.ignition": "点火装置",
-  "flare.valve": "流量阀"
+  "flare.valve": "流量阀",
+  "block.hbm.machine_diesel": "柴油发电机",
+  "container.hbm.machineDiesel": "柴油发电机",
+  "hbmfluid.diesel": "柴油"
 }

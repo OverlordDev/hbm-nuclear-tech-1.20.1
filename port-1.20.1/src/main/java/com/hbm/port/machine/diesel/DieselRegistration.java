@@ -20,11 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -34,15 +30,12 @@ import net.minecraftforge.registries.RegistryObject;
  * Values from {@code ModBlocks.machine_diesel}: Material.iron, hardness 5, resistance 10,
  * {@code block_steel} texture, mineable with a pickaxe.
  *
- * <p>{@code HbmPort} is deliberately not edited. This class is its own {@code Mod.EventBusSubscriber}
- * and calls {@link #register(IEventBus)} from {@link #onConstruct(FMLConstructModEvent)}, which
- * runs before the registry events. The guard makes a later explicit integration call harmless.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  *
  * <p>The original DIESEL {@code CD_Canister(0xFF2C2C)} has no per-fluid item in this port; its
  * generic {@code canister_full} item is registered as a DIESEL container in common setup, after
  * {@link FluidContainerRegistry#init()} has built the automatic tank/lead tank/barrel entries.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class DieselRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -63,12 +56,6 @@ public final class DieselRegistration {
     private static boolean registered;
 
     private DieselRegistration() { }
-
-    /** {@code HbmPort} does not call this module; the mod event subscriber above does. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     /** Explicit entry point in the port's {@code *Registration} style; safe to call twice. */
     public static void register(IEventBus modBus) {

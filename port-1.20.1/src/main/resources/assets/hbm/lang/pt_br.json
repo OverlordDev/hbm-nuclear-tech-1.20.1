@@ -470,5 +470,8 @@
   "block.hbm.machine_flare": "Chaminé de Queima",
   "container.hbm.machineGasFlare": "Tocha de Queima",
   "flare.ignition": "Ignição",
-  "flare.valve": "Válvula de Fluxo"
+  "flare.valve": "Válvula de Fluxo",
+  "block.hbm.machine_diesel": "Gerador a Diesel",
+  "container.hbm.machineDiesel": "Gerador a Diesel",
+  "hbmfluid.diesel": "Diesel"
 }

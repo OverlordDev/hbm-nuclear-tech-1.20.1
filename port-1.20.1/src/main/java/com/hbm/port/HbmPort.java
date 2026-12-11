@@ -35,6 +35,7 @@ import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
 import com.hbm.port.machine.centrifuge.CentrifugeRegistration;
 import com.hbm.port.machine.condenser.CondenserRegistration;
+import com.hbm.port.machine.diesel.DieselRegistration;
 import com.hbm.port.machine.electricfurnace.ElectricFurnaceRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.flare.FlareRegistration;
@@ -231,6 +232,7 @@ public class HbmPort {
         SolarRegistration.register(modBus);
         OilRegistration.register(modBus);
         FlareRegistration.register(modBus);
+        DieselRegistration.register(modBus);
         BarrelRegistration.register(modBus);
         WoodBurnerRegistration.register(modBus);
         OvenRegistration.register(modBus);

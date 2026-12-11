@@ -470,5 +470,8 @@
   "block.hbm.machine_flare": "Abfackelturm",
   "container.hbm.machineGasFlare": "Abfackelturm",
   "flare.ignition": "Zündung",
-  "flare.valve": "Flussventil"
+  "flare.valve": "Flussventil",
+  "block.hbm.machine_diesel": "Dieselgenerator",
+  "container.hbm.machineDiesel": "Dieselgenerator",
+  "hbmfluid.diesel": "Diesel"
 }

@@ -459,5 +459,8 @@
   "block.hbm.machine_flare": "Flare Stack",
   "container.hbm.machineGasFlare": "Pochodnia gazowa",
   "flare.ignition": "Zapłon",
-  "flare.valve": "Zawór przepływowy"
+  "flare.valve": "Zawór przepływowy",
+  "block.hbm.machine_diesel": "Diesel Generator",
+  "container.hbm.machineDiesel": "Generator olejowo napędowy",
+  "hbmfluid.diesel": "Diesel"
 }

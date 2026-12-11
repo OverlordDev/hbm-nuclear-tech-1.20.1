@@ -470,5 +470,8 @@
   "block.hbm.machine_flare": "Flare Stack",
   "container.hbm.machineGasFlare": "Flare Stack",
   "flare.ignition": "Ignition",
-  "flare.valve": "Flow Valve"
+  "flare.valve": "Flow Valve",
+  "block.hbm.machine_diesel": "Diesel Generator",
+  "container.hbm.machineDiesel": "Diesel Generator",
+  "hbmfluid.diesel": "Diesel"
 }

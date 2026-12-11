@@ -470,5 +470,8 @@
   "block.hbm.machine_flare": "Газовый факел",
   "container.hbm.machineGasFlare": "Газовый факел",
   "flare.ignition": "Сжигание",
-  "flare.valve": "Пропускной клапан"
+  "flare.valve": "Пропускной клапан",
+  "block.hbm.machine_diesel": "Дизельный генератор",
+  "container.hbm.machineDiesel": "Дизельный генератор",
+  "hbmfluid.diesel": "Дизель"
 }

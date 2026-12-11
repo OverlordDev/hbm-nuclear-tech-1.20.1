@@ -470,5 +470,8 @@
   "block.hbm.machine_flare": "Факельна лінія",
   "container.hbm.machineGasFlare": "Факельна лінія",
   "flare.ignition": "Запалювання",
-  "flare.valve": "Перепускний клапан"
+  "flare.valve": "Перепускний клапан",
+  "block.hbm.machine_diesel": "Дизельний генератор",
+  "container.hbm.machineDiesel": "Дизельний генератор",
+  "hbmfluid.diesel": "Дизель"
 }
