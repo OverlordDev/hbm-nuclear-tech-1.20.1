@@ -55,5 +55,11 @@
   "item.hbm.billet_beryllium": "ベリリウムビレット",
   "block.hbm.ore_beryllium": "ベリリウム鉱石",
   "block.hbm.block_beryllium": "ベリリウムブロック",
-  "item.hbm.ingot_slag": "鉱滓インゴット"
+  "item.hbm.ingot_slag": "鉱滓インゴット",
+  "item.hbm.nugget_lead": "鉛塊",
+  "item.hbm.plate_lead": "鉛プレート",
+  "item.hbm.plate_copper": "銅プレート",
+  "item.hbm.plate_steel": "鋼鉄プレート",
+  "item.hbm.plate_titanium": "チタンプレート",
+  "item.hbm.plate_aluminium": "アルミニウムプレート"
 }

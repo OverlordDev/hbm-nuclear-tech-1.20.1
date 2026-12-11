@@ -55,5 +55,11 @@
   "item.hbm.billet_beryllium": "Berylliumbillet",
   "block.hbm.ore_beryllium": "Berylliumerz",
   "block.hbm.block_beryllium": "Berylliumblock",
-  "item.hbm.ingot_slag": "Schlacke-Barren"
+  "item.hbm.ingot_slag": "Schlacke-Barren",
+  "item.hbm.nugget_lead": "Bleinugget",
+  "item.hbm.plate_lead": "Bleiplatte",
+  "item.hbm.plate_copper": "Kupferplatte",
+  "item.hbm.plate_steel": "Stahlplatte",
+  "item.hbm.plate_titanium": "Titanplatte",
+  "item.hbm.plate_aluminium": "Aluminiumplatte"
 }

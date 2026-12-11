@@ -39,5 +39,11 @@
   "item.hbm.powder_beryllium": "Poudre de beryllium",
   "item.hbm.nugget_beryllium": "Pépite de béryllium",
   "block.hbm.ore_beryllium": "Minerai de beryllium",
-  "block.hbm.block_beryllium": "Bloc de beryllium"
+  "block.hbm.block_beryllium": "Bloc de beryllium",
+  "item.hbm.nugget_lead": "Pépite de plomb",
+  "item.hbm.plate_lead": "Plaque de plomb",
+  "item.hbm.plate_copper": "Plaque de cuivre",
+  "item.hbm.plate_steel": "Plaque d'acier",
+  "item.hbm.plate_titanium": "Plaque en titane",
+  "item.hbm.plate_aluminium": "Plaque d'aluminium"
 }

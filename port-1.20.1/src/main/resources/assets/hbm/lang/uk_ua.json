@@ -55,5 +55,11 @@
   "item.hbm.billet_beryllium": "Заготовка берилію",
   "block.hbm.ore_beryllium": "Берилієва руда",
   "block.hbm.block_beryllium": "Блок берилію",
-  "item.hbm.ingot_slag": "Зливок Шлак"
+  "item.hbm.ingot_slag": "Зливок Шлак",
+  "item.hbm.nugget_lead": "Свинцевий самородок",
+  "item.hbm.plate_lead": "Свинцева пластина",
+  "item.hbm.plate_copper": "Мідна пластина",
+  "item.hbm.plate_steel": "Стальна пластина",
+  "item.hbm.plate_titanium": "Титанова пластина",
+  "item.hbm.plate_aluminium": "Алюмінієва пластина"
 }

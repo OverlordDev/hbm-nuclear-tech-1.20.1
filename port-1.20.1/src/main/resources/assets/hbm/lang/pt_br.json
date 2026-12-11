@@ -55,5 +55,11 @@
   "item.hbm.billet_beryllium": "Tarugo de Berílio",
   "block.hbm.ore_beryllium": "Minério de Berílio",
   "block.hbm.block_beryllium": "Bloco de Berílio",
-  "item.hbm.ingot_slag": "Lingote de Escória"
+  "item.hbm.ingot_slag": "Lingote de Escória",
+  "item.hbm.nugget_lead": "Pepita de Chumbo",
+  "item.hbm.plate_lead": "Placa de Chumbo",
+  "item.hbm.plate_copper": "Placa de Cobre",
+  "item.hbm.plate_steel": "Placa de Aço",
+  "item.hbm.plate_titanium": "Placa de Titânio",
+  "item.hbm.plate_aluminium": "Placa de Alumínio"
 }

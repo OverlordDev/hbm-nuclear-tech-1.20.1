@@ -55,5 +55,11 @@
   "item.hbm.billet_beryllium": "铍坯料",
   "block.hbm.ore_beryllium": "铍矿石",
   "block.hbm.block_beryllium": "铍块",
-  "item.hbm.ingot_slag": "炉渣锭"
+  "item.hbm.ingot_slag": "炉渣锭",
+  "item.hbm.nugget_lead": "铅粒",
+  "item.hbm.plate_lead": "铅板",
+  "item.hbm.plate_copper": "铜板",
+  "item.hbm.plate_steel": "钢板",
+  "item.hbm.plate_titanium": "钛板",
+  "item.hbm.plate_aluminium": "铝板"
 }

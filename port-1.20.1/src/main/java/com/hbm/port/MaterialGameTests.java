@@ -109,6 +109,8 @@ public class MaterialGameTests {
                 || ligniteSilk.size() != 1 || !ligniteSilk.get(0).is(HbmPort.ORE_LIGNITE.get().asItem())) {
             helper.fail("Incorrect lignite ore drops");
         }
+        checkRecipe(helper, "ingot_lead_from_nuggets", new ItemStack(HbmPort.NUGGET_LEAD.get()), new ItemStack(HbmPort.INGOT_LEAD.get()));
+        checkRecipe(helper, "nugget_lead_from_ingot", new ItemStack(HbmPort.INGOT_LEAD.get()), new ItemStack(HbmPort.NUGGET_LEAD.get(), 9));
         helper.succeed();
     }
 

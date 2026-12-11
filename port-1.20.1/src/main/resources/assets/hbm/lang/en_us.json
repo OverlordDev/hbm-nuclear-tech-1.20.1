@@ -55,5 +55,11 @@
   "item.hbm.billet_beryllium": "Beryllium Billet",
   "block.hbm.ore_beryllium": "Beryllium Ore",
   "block.hbm.block_beryllium": "Block of Beryllium",
-  "item.hbm.ingot_slag": "Slag Ingot"
+  "item.hbm.ingot_slag": "Slag Ingot",
+  "item.hbm.nugget_lead": "Lead Nugget",
+  "item.hbm.plate_lead": "Lead Plate",
+  "item.hbm.plate_copper": "Copper Plate",
+  "item.hbm.plate_steel": "Steel Plate",
+  "item.hbm.plate_titanium": "Titanium Plate",
+  "item.hbm.plate_aluminium": "Aluminium Plate"
 }

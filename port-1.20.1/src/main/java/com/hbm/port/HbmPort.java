@@ -130,6 +130,13 @@ public class HbmPort {
         @Override public String toString() { return "hbm:blast_furnace"; }
     });
 
+    public static final RegistryObject<Item> NUGGET_LEAD = ITEMS.register("nugget_lead", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PLATE_LEAD = ITEMS.register("plate_lead", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PLATE_COPPER = ITEMS.register("plate_copper", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PLATE_STEEL = ITEMS.register("plate_steel", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PLATE_TITANIUM = ITEMS.register("plate_titanium", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> PLATE_ALUMINIUM = ITEMS.register("plate_aluminium", () -> new Item(new Item.Properties()));
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modBus);
@@ -181,6 +188,12 @@ public class HbmPort {
 
             event.accept(BALL_FIRECLAY);
             event.accept(INGOT_FIREBRICK);
+            event.accept(NUGGET_LEAD);
+            event.accept(PLATE_LEAD);
+            event.accept(PLATE_COPPER);
+            event.accept(PLATE_STEEL);
+            event.accept(PLATE_TITANIUM);
+            event.accept(PLATE_ALUMINIUM);
             event.accept(INGOT_SLAG);
             event.accept(POWDER_COAL);
             event.accept(POWDER_COAL_TINY);
