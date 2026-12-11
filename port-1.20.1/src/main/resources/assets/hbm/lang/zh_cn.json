@@ -231,5 +231,8 @@
   "block.hbm.ore_nether_plutonium": "下界钚矿石",
   "block.hbm.ore_nether_tungsten": "下界钨矿石",
   "block.hbm.ore_nether_sulfur": "下界硫磺矿石",
-  "block.hbm.ore_nether_cobalt": "下界钴矿石"
+  "block.hbm.ore_nether_cobalt": "下界钴矿石",
+  "block.hbm.machine_sawmill": "斯特林锯木机",
+  "item.hbm.powder_sawdust": "锯末",
+  "item.hbm.sawblade": "锯片"
 }

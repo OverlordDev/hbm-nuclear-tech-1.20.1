@@ -23,6 +23,7 @@ import com.hbm.port.machine.ironfurnace.IronFurnaceRegistration;
 import com.hbm.port.machine.anvil.AnvilRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.press.PressRegistration;
+import com.hbm.port.machine.sawmill.SawmillRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -182,6 +183,7 @@ public class HbmPort {
         FireboxRegistration.register(modBus);
         SteelFurnaceRegistration.register(modBus);
         OvenRegistration.register(modBus);
+        SawmillRegistration.register(modBus);
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);

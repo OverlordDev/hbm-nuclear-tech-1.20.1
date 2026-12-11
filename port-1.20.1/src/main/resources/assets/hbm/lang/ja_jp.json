@@ -231,5 +231,8 @@
   "block.hbm.ore_nether_plutonium": "ネザープルトニウム鉱石",
   "block.hbm.ore_nether_tungsten": "ネザータングステン鉱石",
   "block.hbm.ore_nether_sulfur": "ネザー硫黄鉱石",
-  "block.hbm.ore_nether_cobalt": "ネザーコバルト鉱石"
+  "block.hbm.ore_nether_cobalt": "ネザーコバルト鉱石",
+  "block.hbm.machine_sawmill": "スターリング製材機",
+  "item.hbm.powder_sawdust": "おがくず",
+  "item.hbm.sawblade": "のこぎり刃"
 }

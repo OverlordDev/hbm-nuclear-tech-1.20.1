@@ -211,5 +211,8 @@
   "block.hbm.ore_nether_plutonium": "Minerai de plutonium",
   "block.hbm.ore_nether_tungsten": "Minerai de tungstène du Néant",
   "block.hbm.ore_nether_sulfur": "Minerai de soufre du Néant",
-  "block.hbm.ore_nether_cobalt": "Nether Cobalt Ore"
+  "block.hbm.ore_nether_cobalt": "Nether Cobalt Ore",
+  "block.hbm.machine_sawmill": "Stirling Sawmill",
+  "item.hbm.powder_sawdust": "Sawdust",
+  "item.hbm.sawblade": "Sawblade"
 }

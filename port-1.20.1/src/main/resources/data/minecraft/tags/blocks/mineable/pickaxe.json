@@ -105,6 +105,8 @@
     "hbm:ore_nether_plutonium",
     "hbm:ore_nether_tungsten",
     "hbm:ore_nether_sulfur",
-    "hbm:ore_nether_cobalt"
+    "hbm:ore_nether_cobalt",
+    "hbm:machine_sawmill",
+    "hbm:machine_sawmill_part"
   ]
 }

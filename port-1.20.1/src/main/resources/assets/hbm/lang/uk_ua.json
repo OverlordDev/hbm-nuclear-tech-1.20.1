@@ -231,5 +231,8 @@
   "block.hbm.ore_nether_plutonium": "Пекельна плутонієва руда",
   "block.hbm.ore_nether_tungsten": "Пекельна вольфрамова руда",
   "block.hbm.ore_nether_sulfur": "Пекельна сірчана руда",
-  "block.hbm.ore_nether_cobalt": "Пекельна кобальтова руда"
+  "block.hbm.ore_nether_cobalt": "Пекельна кобальтова руда",
+  "block.hbm.machine_sawmill": "Лісопилка Стірлінга",
+  "item.hbm.powder_sawdust": "Тирса",
+  "item.hbm.sawblade": "Лезо пилорами"
 }
