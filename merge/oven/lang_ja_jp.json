@@ -1,8 +1,0 @@
-{
-  "block.hbm.heater_oven": "加熱オーブン",
-  "container.hbm.heater_oven": "加熱オーブン",
-  "block.hbm.machine_ashpit": "灰皿",
-  "container.hbm.machine_ashpit": "灰皿",
-  "item.hbm.ash_fly": "浮遊灰",
-  "item.hbm.ash_soot": "微細な煤"
-}

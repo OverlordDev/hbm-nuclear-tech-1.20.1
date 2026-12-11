@@ -1,8 +1,0 @@
-{
-  "block.hbm.heater_oven": "Heizofen",
-  "container.hbm.heater_oven": "Heizofen",
-  "block.hbm.machine_ashpit": "Aschekasten",
-  "container.hbm.machine_ashpit": "Aschekasten",
-  "item.hbm.ash_fly": "Flugasche",
-  "item.hbm.ash_soot": "Feiner Ruß"
-}

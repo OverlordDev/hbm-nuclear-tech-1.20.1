@@ -206,5 +206,11 @@
   "item.hbm.ingot_mox_fuel": "Зливок МОКС-палива",
   "item.hbm.nugget_mox_fuel": "Самородок МОКС-палива",
   "item.hbm.billet_mox_fuel": "Заготовка МОКС-палива",
-  "block.hbm.block_mox_fuel": "Блок МОКС-палива"
+  "block.hbm.block_mox_fuel": "Блок МОКС-палива",
+  "block.hbm.heater_oven": "Нагрівальна піч",
+  "container.hbm.heater_oven": "Нагрівальна піч",
+  "block.hbm.machine_ashpit": "Зольник",
+  "container.hbm.machine_ashpit": "Зольник",
+  "item.hbm.ash_fly": "Летюча зола",
+  "item.hbm.ash_soot": "Дрібна сажа"
 }

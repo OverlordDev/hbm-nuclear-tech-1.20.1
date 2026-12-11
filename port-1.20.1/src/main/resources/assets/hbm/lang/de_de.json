@@ -206,5 +206,11 @@
   "item.hbm.ingot_mox_fuel": "MOX-Kernbrennstoffbarren",
   "item.hbm.nugget_mox_fuel": "MOX-Kernbrennstoffnugget",
   "item.hbm.billet_mox_fuel": "MOX-Kernbrennstoffbillet",
-  "block.hbm.block_mox_fuel": "MOX-Kernbrennstoffblock"
+  "block.hbm.block_mox_fuel": "MOX-Kernbrennstoffblock",
+  "block.hbm.heater_oven": "Heizofen",
+  "container.hbm.heater_oven": "Heizofen",
+  "block.hbm.machine_ashpit": "Aschekasten",
+  "container.hbm.machine_ashpit": "Aschekasten",
+  "item.hbm.ash_fly": "Flugasche",
+  "item.hbm.ash_soot": "Feiner Ruß"
 }

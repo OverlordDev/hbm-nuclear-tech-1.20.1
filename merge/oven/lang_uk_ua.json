@@ -1,8 +1,0 @@
-{
-  "block.hbm.heater_oven": "Нагрівальна піч",
-  "container.hbm.heater_oven": "Нагрівальна піч",
-  "block.hbm.machine_ashpit": "Зольник",
-  "container.hbm.machine_ashpit": "Зольник",
-  "item.hbm.ash_fly": "Летюча зола",
-  "item.hbm.ash_soot": "Дрібна сажа"
-}

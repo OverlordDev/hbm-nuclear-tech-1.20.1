@@ -200,5 +200,11 @@
   "item.hbm.ingot_mox_fuel": "Ingot of MOX Fuel",
   "item.hbm.nugget_mox_fuel": "Nugget of MOX Fuel",
   "item.hbm.billet_mox_fuel": "MOX Fuel Billet",
-  "block.hbm.block_mox_fuel": "Block of MOX Fuel"
+  "block.hbm.block_mox_fuel": "Block of MOX Fuel",
+  "block.hbm.heater_oven": "Heating Oven",
+  "container.hbm.heater_oven": "Heating Oven",
+  "block.hbm.machine_ashpit": "Ashpit",
+  "container.hbm.machine_ashpit": "Ashpit",
+  "item.hbm.ash_fly": "Fly Ash",
+  "item.hbm.ash_soot": "Fine Soot"
 }

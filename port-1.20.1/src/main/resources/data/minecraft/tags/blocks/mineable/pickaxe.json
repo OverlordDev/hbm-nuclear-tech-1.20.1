@@ -87,6 +87,9 @@
     "hbm:block_uranium_fuel",
     "hbm:block_thorium_fuel",
     "hbm:block_plutonium_fuel",
-    "hbm:block_mox_fuel"
+    "hbm:block_mox_fuel",
+    "hbm:heater_oven",
+    "hbm:machine_ashpit",
+    "hbm:machine_oven_part"
   ]
 }

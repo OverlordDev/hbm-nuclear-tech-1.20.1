@@ -1,8 +1,0 @@
-{
-  "block.hbm.heater_oven": "加热炉",
-  "container.hbm.heater_oven": "加热炉",
-  "block.hbm.machine_ashpit": "储灰槽",
-  "container.hbm.machine_ashpit": "储灰槽",
-  "item.hbm.ash_fly": "飞尘",
-  "item.hbm.ash_soot": "细烟灰"
-}

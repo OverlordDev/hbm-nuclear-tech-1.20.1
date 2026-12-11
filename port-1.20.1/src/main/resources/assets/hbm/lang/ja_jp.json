@@ -206,5 +206,11 @@
   "item.hbm.ingot_mox_fuel": "[MOX]混合酸化物燃料インゴット",
   "item.hbm.nugget_mox_fuel": "[MOX]混合酸化物燃料塊",
   "item.hbm.billet_mox_fuel": "[MOX]混合酸化物燃料ビレット",
-  "block.hbm.block_mox_fuel": "MOX燃料ブロック"
+  "block.hbm.block_mox_fuel": "MOX燃料ブロック",
+  "block.hbm.heater_oven": "加熱オーブン",
+  "container.hbm.heater_oven": "加熱オーブン",
+  "block.hbm.machine_ashpit": "灰皿",
+  "container.hbm.machine_ashpit": "灰皿",
+  "item.hbm.ash_fly": "浮遊灰",
+  "item.hbm.ash_soot": "微細な煤"
 }
