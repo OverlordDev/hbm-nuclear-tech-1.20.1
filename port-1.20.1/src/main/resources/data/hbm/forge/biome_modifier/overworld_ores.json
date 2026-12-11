@@ -11,7 +11,9 @@
     "hbm:ore_niter",
     "hbm:ore_fluorite",
     "hbm:ore_lignite",
-    "hbm:ore_beryllium"
+    "hbm:ore_beryllium",
+    "hbm:ore_uranium",
+    "hbm:ore_thorium"
   ],
   "step": "underground_ores"
 }

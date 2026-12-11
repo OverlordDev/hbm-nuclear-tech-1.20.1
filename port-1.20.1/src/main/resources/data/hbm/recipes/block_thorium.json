@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_th232"
+    }
+  },
+  "result": {
+    "item": "hbm:block_thorium"
+  }
+}

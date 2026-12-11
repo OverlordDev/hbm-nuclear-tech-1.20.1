@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_polonium"
+    }
+  },
+  "result": {
+    "item": "hbm:billet_polonium",
+    "count": 3
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:billet_uranium"
+    },
+    {
+      "item": "hbm:billet_uranium"
+    },
+    {
+      "item": "hbm:billet_uranium"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_uranium",
+    "count": 2
+  }
+}

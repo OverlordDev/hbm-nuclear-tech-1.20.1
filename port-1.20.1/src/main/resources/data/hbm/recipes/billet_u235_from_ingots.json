@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_u235"
+    }
+  },
+  "result": {
+    "item": "hbm:billet_u235",
+    "count": 3
+  }
+}

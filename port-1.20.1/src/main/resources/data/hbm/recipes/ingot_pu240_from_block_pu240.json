@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:block_pu240"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_pu240",
+    "count": 9
+  }
+}

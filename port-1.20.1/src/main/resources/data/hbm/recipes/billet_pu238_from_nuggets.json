@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:nugget_pu238"
+    }
+  },
+  "result": {
+    "item": "hbm:billet_pu238"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:nugget_u233"
+    }
+  },
+  "result": {
+    "item": "hbm:ingot_u233"
+  }
+}

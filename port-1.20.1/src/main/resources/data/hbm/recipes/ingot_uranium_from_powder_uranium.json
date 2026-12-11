@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_uranium"
+  },
+  "result": "hbm:ingot_uranium",
+  "experience": 1.0,
+  "cookingtime": 200
+}

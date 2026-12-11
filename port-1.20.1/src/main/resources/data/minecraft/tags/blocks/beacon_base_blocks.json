@@ -11,6 +11,18 @@
     "hbm:block_sulfur",
     "hbm:block_niter",
     "hbm:block_fluorite",
-    "hbm:block_beryllium"
+    "hbm:block_beryllium",
+    "hbm:block_uranium",
+    "hbm:block_thorium",
+    "hbm:block_u233",
+    "hbm:block_u235",
+    "hbm:block_u238",
+    "hbm:block_plutonium",
+    "hbm:block_pu238",
+    "hbm:block_pu239",
+    "hbm:block_pu240",
+    "hbm:block_neptunium",
+    "hbm:block_polonium",
+    "hbm:block_ra226"
   ]
 }

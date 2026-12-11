@@ -1,0 +1,102 @@
+package com.hbm.port.material;
+
+import com.hbm.port.HbmPort;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+/**
+ * Uranium, thorium, plutonium and decay-chain materials from ModItems/ModBlocks.
+ * Hazards (radiation, heat, radon from ore_uranium) are not ported yet; the blocks and items
+ * otherwise keep the original ids, textures, hardness, resistance, light level and recipes.
+ */
+public final class NuclearMaterials {
+    public static final String[] INGOTS = {
+            "uranium", "th232", "u233", "u235", "u238", "plutonium", "pu238", "pu239", "pu240", "pu241",
+            "am241", "neptunium", "polonium", "ra226", "technetium"};
+    public static final String[] POWDERS = {"uranium", "thorium", "plutonium", "neptunium", "polonium", "ra226"};
+    public static final String[] BLOCKS = {
+            "uranium", "thorium", "u233", "u235", "u238", "plutonium", "pu238", "pu239", "pu240",
+            "neptunium", "polonium", "ra226"};
+    public static final String[] ORES = {"uranium", "thorium"};
+
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
+    private static final DeferredRegister<Block> BLOCKS_REG = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
+    private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
+    private static final Map<String, RegistryObject<Block>> BLOCK_MAP = new LinkedHashMap<>();
+    private static final Map<String, RegistryObject<Item>> BLOCK_ITEM_MAP = new LinkedHashMap<>();
+
+    static {
+        for (String material : INGOTS) {
+            String name = "ingot_" + material;
+            ITEM_MAP.put(name, ITEMS.register(name, () -> new Item(new Item.Properties())));
+            String nugget = "nugget_" + material;
+            ITEM_MAP.put(nugget, ITEMS.register(nugget, () -> new Item(new Item.Properties())));
+            String billet = "billet_" + material;
+            ITEM_MAP.put(billet, ITEMS.register(billet, () -> new Item(new Item.Properties())));
+        }
+        for (String material : POWDERS) {
+            String name = "powder_" + material;
+            ITEM_MAP.put(name, ITEMS.register(name, () -> new Item(new Item.Properties())));
+        }
+        for (String material : BLOCKS) {
+            String name = "block_" + material;
+            float resistance = material.equals("neptunium") ? 60.0F : material.equals("ra226") ? 10.0F : 50.0F;
+            RegistryObject<Block> block = BLOCKS_REG.register(name, () -> {
+                BlockBehaviour.Properties props = BlockBehaviour.Properties.of().strength(5.0F, resistance)
+                        .sound(SoundType.METAL).requiresCorrectToolForDrops();
+                if (material.equals("pu238")) props.lightLevel(state -> 5);
+                return new Block(props);
+            });
+            BLOCK_MAP.put(name, block);
+            BLOCK_ITEM_MAP.put(name, ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
+        }
+        for (String material : ORES) {
+            String name = "ore_" + material;
+            RegistryObject<Block> block = BLOCKS_REG.register(name, () -> new Block(BlockBehaviour.Properties.of()
+                    .strength(5.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            BLOCK_MAP.put(name, block);
+            BLOCK_ITEM_MAP.put(name, ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
+        }
+    }
+
+    private NuclearMaterials() { }
+
+    public static Item item(String name) {
+        RegistryObject<Item> item = ITEM_MAP.get(name);
+        return item == null ? null : item.get();
+    }
+
+    public static Block block(String name) {
+        RegistryObject<Block> block = BLOCK_MAP.get(name);
+        return block == null ? null : block.get();
+    }
+
+    public static void register(IEventBus modBus) {
+        ITEMS.register(modBus);
+        BLOCKS_REG.register(modBus);
+        modBus.addListener(NuclearMaterials::addCreativeItems);
+    }
+
+    private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            ITEM_MAP.values().forEach(event::accept);
+        }
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            for (String material : BLOCKS) event.accept(BLOCK_ITEM_MAP.get("block_" + material));
+        }
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            for (String material : ORES) event.accept(BLOCK_ITEM_MAP.get("ore_" + material));
+        }
+    }
+}
