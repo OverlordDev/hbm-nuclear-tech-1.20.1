@@ -106,10 +106,20 @@ public class BrickFurnaceEntity extends BlockEntity implements WorldlyContainer,
 
     private void addAsh(ItemStack fuel, int amount) {
         Item ash;
-        if (fuel.is(Items.CHARCOAL) || fuel.is(ItemTags.LOGS) || fuel.is(ItemTags.PLANKS) || fuel.is(ItemTags.SAPLINGS)) {
+        boolean coal = fuel.is(Items.COAL) || fuel.is(Items.COAL_BLOCK) || fuel.is(HbmPort.LIGNITE.get())
+                || fuel.is(HbmPort.POWDER_LIGNITE.get()) || fuel.getTags().anyMatch(tag -> {
+                    String path = tag.location().getPath();
+                    return path.contains("coal") || path.contains("coke") || path.contains("lignite");
+                });
+        boolean wood = fuel.is(Items.CHARCOAL) || fuel.is(ItemTags.LOGS) || fuel.is(ItemTags.PLANKS)
+                || fuel.is(ItemTags.SAPLINGS) || fuel.getTags().anyMatch(tag -> {
+                    String path = tag.location().getPath();
+                    return path.contains("wood") || path.contains("sapling") || path.contains("logs");
+                });
+        if (fuel.is(Items.CHARCOAL) || !coal && wood) {
             woodAsh += amount;
             if (woodAsh >= 2000 && insertAsh(HbmPort.ASH_WOOD.get())) woodAsh -= 2000;
-        } else if (fuel.is(Items.COAL) || fuel.is(HbmPort.LIGNITE.get()) || fuel.is(HbmPort.POWDER_LIGNITE.get())) {
+        } else if (coal) {
             coalAsh += amount;
             if (coalAsh >= 2000 && insertAsh(HbmPort.ASH_COAL.get())) coalAsh -= 2000;
         } else {

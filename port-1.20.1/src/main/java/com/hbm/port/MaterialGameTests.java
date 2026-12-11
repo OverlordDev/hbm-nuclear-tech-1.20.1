@@ -150,6 +150,20 @@ public class MaterialGameTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 40)
+    public static void brickFurnaceCoalBlockAsh(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, HbmPort.BRICK_FURNACE.get());
+        BrickFurnaceEntity furnace = (BrickFurnaceEntity) helper.getBlockEntity(pos);
+        if (furnace == null) { helper.fail("Missing furnace"); return; }
+        furnace.setItem(0, new ItemStack(Items.CLAY_BALL));
+        furnace.setItem(1, new ItemStack(Items.COAL_BLOCK));
+        helper.runAfterDelay(3, () -> {
+            if (!furnace.getItem(3).is(HbmPort.ASH_COAL.get())) helper.fail("Coal block produced wrong ash");
+            else helper.succeed();
+        });
+    }
+
     private static void checkRecipe(GameTestHelper helper, String name, ItemStack ingredient, ItemStack expected) {
         Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name))
                 .orElseThrow(() -> new IllegalStateException("Missing recipe " + name));
