@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:block_cobalt"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_cobalt",
+    "count": 9
+  }
+}

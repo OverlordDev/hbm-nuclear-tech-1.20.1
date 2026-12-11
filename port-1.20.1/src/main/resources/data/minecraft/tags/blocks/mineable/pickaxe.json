@@ -81,6 +81,8 @@
     "hbm:furnace_steel",
     "hbm:furnace_steel_part",
     "hbm:steel_beam",
-    "hbm:steel_grate"
+    "hbm:steel_grate",
+    "hbm:ore_cobalt",
+    "hbm:block_cobalt"
   ]
 }

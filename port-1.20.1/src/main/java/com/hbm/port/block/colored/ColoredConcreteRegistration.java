@@ -12,8 +12,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -24,12 +22,7 @@ import net.minecraftforge.registries.RegistryObject;
  * color, so each metadata value becomes {@code concrete_colored_<color>}. The order is the
  * original metadata order: metadata i used the dye name at {@code ~i & 15}, which starts at
  * white and ends at black. Hardness and blast resistance are copied from the ModBlocks entry.
- *
- * <p>The class subscribes itself to the mod bus so the registration is installed without
- * touching {@code HbmPort}; {@link #register(IEventBus)} stays available for the usual explicit
- * call style used by the other port packages.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ColoredConcreteRegistration {
     /** Original metadata order, metadata 0 (white) through metadata 15 (black). */
     public static final String[] COLORS = {
@@ -55,7 +48,6 @@ public final class ColoredConcreteRegistration {
             ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
             BLOCKS_BY_COLOR.put(color, block);
         }
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private ColoredConcreteRegistration() { }

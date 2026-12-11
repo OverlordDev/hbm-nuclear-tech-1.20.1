@@ -23,6 +23,7 @@
     "hbm:block_pu240",
     "hbm:block_neptunium",
     "hbm:block_polonium",
-    "hbm:block_ra226"
+    "hbm:block_ra226",
+    "hbm:block_cobalt"
   ]
 }

@@ -13,7 +13,8 @@
     "hbm:ore_lignite",
     "hbm:ore_beryllium",
     "hbm:ore_uranium",
-    "hbm:ore_thorium"
+    "hbm:ore_thorium",
+    "hbm:ore_cobalt"
   ],
   "step": "underground_ores"
 }
