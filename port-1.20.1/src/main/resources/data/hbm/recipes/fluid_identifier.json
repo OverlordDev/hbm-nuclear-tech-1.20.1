@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "D",
+    "C",
+    "P"
+  ],
+  "key": {
+    "D": {
+      "tag": "forge:dyes"
+    },
+    "C": {
+      "item": "hbm:circuit_vacuum_tube"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    }
+  },
+  "result": {
+    "item": "hbm:fluid_identifier",
+    "count": 1
+  }
+}

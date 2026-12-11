@@ -142,8 +142,8 @@ public class RecipePortGameTests {
                 ducts++;
             }
         }
-        if (ducts != 2) {
-            helper.fail("Expected the two expressible fluid duct variants, found " + ducts);
+        if (ducts != 3) {
+            helper.fail("Expected the three expressible fluid duct variants, found " + ducts);
             return;
         }
         helper.succeed();

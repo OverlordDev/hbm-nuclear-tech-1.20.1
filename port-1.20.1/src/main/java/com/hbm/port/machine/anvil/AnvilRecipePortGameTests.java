@@ -10,6 +10,8 @@ import com.hbm.port.machine.condenser.CondenserRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.material.Components;
+import com.hbm.port.material.ExtraMaterialsRegistration;
+import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.circuit.CircuitType;
 import com.hbm.port.material.parts.PartsRegistration;
@@ -32,8 +34,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class AnvilRecipePortGameTests {
-    /** 11 pre-existing construction recipes (6 machines and 5 stamps) plus the 21 added by this batch. */
-    private static final int TOTAL_CONSTRUCTION = 32;
+    /** 11 pre-existing construction recipes (6 machines and 5 stamps) plus the 23 added by the two batches. */
+    private static final int TOTAL_CONSTRUCTION = 34;
 
     private static final List<Expected> SINGLE_OUTPUT = List.of(
             // AnvilRecipes 143-150: ingot to plate, tier 3, preferred plate of the tag.
@@ -43,6 +45,8 @@ public class AnvilRecipePortGameTests {
             new Expected(HbmPort.PLATE_LEAD.get(), 1, 3, OverlayType.SMITHING, ing(HbmPort.INGOT_LEAD.get(), 1)),
             new Expected(HbmPort.PLATE_TITANIUM.get(), 1, 3, OverlayType.SMITHING, ing(HbmPort.INGOT_TITANIUM.get(), 1)),
             new Expected(HbmPort.PLATE_ALUMINIUM.get(), 1, 3, OverlayType.SMITHING, ing(HbmPort.INGOT_ALUMINIUM.get(), 1)),
+            // The gold plate joined the original loop as soon as GOLD.plate() had an ore dictionary entry.
+            new Expected(ExtraMaterialsRegistration.item("plate_gold"), 1, 3, OverlayType.SMITHING, ing(Items.GOLD_INGOT, 1)),
             // AnvilRecipes 152-156: one ingot to eight fine wires, tier 4.
             new Expected(PartsRegistration.item("wire_fine_copper"), 8, 4, OverlayType.SMITHING, ing(HbmPort.INGOT_COPPER.get(), 1)),
             new Expected(PartsRegistration.item("wire_fine_red_copper"), 8, 4, OverlayType.SMITHING, ing(HbmPort.INGOT_RED_COPPER.get(), 1)),
@@ -67,7 +71,11 @@ public class AnvilRecipePortGameTests {
             // AnvilRecipes 373-378: heat boiler, tier 2.
             new Expected(BoilerRegistration.MACHINE_BOILER_ITEM.get(), 1, 2, OverlayType.CONSTRUCTION,
                     ing(HbmPort.INGOT_STEEL.get(), 4), ing(HbmPort.PLATE_COPPER.get(), 16),
-                    ing(Components.PLATE_POLYMER.get(), 8))
+                    ing(Components.PLATE_POLYMER.get(), 8)),
+            // AnvilRecipes 530-532: bismuth plate, tier 4.
+            new Expected(ExtraMaterialsRegistration.item("plate_bismuth"), 1, 4, OverlayType.CONSTRUCTION,
+                    ing(ExtraMaterialsRegistration.item("nugget_bismuth"), 2),
+                    ing(NuclearMaterials.item("billet_u238"), 2), ing(ExtraMaterialsRegistration.item("powder_niobium"), 1))
     );
 
     @GameTest(template = "empty")

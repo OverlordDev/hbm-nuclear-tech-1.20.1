@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "121",
+    "1G1",
+    "121"
+  ],
+  "key": {
+    "1": {
+      "tag": "forge:plates/steel"
+    },
+    "2": {
+      "tag": "forge:plates/aluminum"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    }
+  },
+  "result": {
+    "item": "hbm:fluid_barrel_empty",
+    "count": 2
+  }
+}

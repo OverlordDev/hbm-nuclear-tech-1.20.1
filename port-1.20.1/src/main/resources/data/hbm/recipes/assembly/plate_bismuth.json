@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:nugget_bismuth"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:billet_u238"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/niobium"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_bismuth"
+  },
+  "duration": 200,
+  "power": 100
+}

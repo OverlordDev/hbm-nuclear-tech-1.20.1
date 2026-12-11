@@ -9,6 +9,8 @@ import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import com.hbm.port.material.Components;
+import com.hbm.port.material.ExtraMaterialsRegistration;
+import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.circuit.CircuitType;
 import com.hbm.port.material.parts.PartsRegistration;
@@ -140,6 +142,7 @@ public final class AnvilRecipes {
         plate("forge:ingots/lead", HbmPort.PLATE_LEAD.get());
         plate("forge:ingots/titanium", HbmPort.PLATE_TITANIUM.get());
         plate("forge:ingots/aluminum", HbmPort.PLATE_ALUMINIUM.get());
+        plate("forge:ingots/gold", ExtraMaterialsRegistration.item("plate_gold"));
 
         wire("forge:ingots/copper", "wire_fine_copper");
         wire("forge:ingots/mingrade", "wire_fine_red_copper");
@@ -173,6 +176,13 @@ public final class AnvilRecipes {
                 new AnvilIngredient(new ItemStack(PartsRegistration.item("motor")), 2),
                 new AnvilIngredient(new ItemStack(CircuitRegistration.item(CircuitType.VACUUM_TUBE)), 4)
         }, new AnvilOutput(new ItemStack(AssemblyRegistration.ASSEMBLY_MACHINE_ITEM.get()))).setTier(2));
+
+        // AnvilRecipes lines 530-532: 2 bismuth nuggets, 2 U-238 billets, 1 niobium dust.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(ExtraMaterialsRegistration.item("nugget_bismuth")), 2),
+                new AnvilIngredient(new ItemStack(NuclearMaterials.item("billet_u238")), 2),
+                AnvilIngredient.tag("forge:dusts/niobium", 1)
+        }, new AnvilOutput(new ItemStack(ExtraMaterialsRegistration.item("plate_bismuth")))).setTier(4));
 
         CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
                 AnvilIngredient.tag("forge:ingots/steel", 4),
