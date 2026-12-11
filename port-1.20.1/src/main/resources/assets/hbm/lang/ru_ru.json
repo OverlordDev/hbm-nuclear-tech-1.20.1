@@ -244,5 +244,7 @@
   "container.hbm.machine_wood_burner": "Генератор на дровах",
   "block.hbm.machine_wood_burner.desc": "Генерирует 100HE/t при сжигании предметов\nСобирает золу\nМожет сжигать жидкости с эффективностью 50% при расходе 40mB/s",
   "item.hbm.gear_large": "Большая шестерня",
-  "item.hbm.gear_large_steel": "Большая шестерня"
+  "item.hbm.gear_large_steel": "Большая шестерня",
+  "block.hbm.machine_centrifuge": "Центрифуга",
+  "container.hbm.centrifuge": "Центрифуга"
 }

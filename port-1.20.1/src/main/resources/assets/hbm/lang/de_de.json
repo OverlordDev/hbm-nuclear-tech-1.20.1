@@ -244,5 +244,7 @@
   "container.hbm.machine_wood_burner": "Brennholzgenerator",
   "block.hbm.machine_wood_burner.desc": "Erzeugt 100HE/t aus Items\nSammelt Asche\nKann 40mB/s Flüssigkeiten mit 50% Effizienz verbrennen",
   "item.hbm.gear_large": "Großes Zahnrad",
-  "item.hbm.gear_large_steel": "Großes Zahnrad"
+  "item.hbm.gear_large_steel": "Großes Zahnrad",
+  "block.hbm.machine_centrifuge": "Zentrifuge",
+  "container.hbm.centrifuge": "Zentrifuge"
 }

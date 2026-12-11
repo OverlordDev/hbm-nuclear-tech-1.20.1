@@ -111,6 +111,8 @@
     "hbm:red_cable",
     "hbm:machine_electric_furnace",
     "hbm:machine_wood_burner",
-    "hbm:machine_wood_burner_part"
+    "hbm:machine_wood_burner_part",
+    "hbm:machine_centrifuge",
+    "hbm:machine_centrifuge_part"
   ]
 }

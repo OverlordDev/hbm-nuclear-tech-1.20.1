@@ -238,5 +238,7 @@
   "container.hbm.machine_wood_burner": "Wood-Burner",
   "block.hbm.machine_wood_burner.desc": "Generates 100HE/t when burning items\nCollects ashes\nCan burn fluids at 50% efficiency at 40mB/s",
   "item.hbm.gear_large": "Large Gear",
-  "item.hbm.gear_large_steel": "Large Gear"
+  "item.hbm.gear_large_steel": "Large Gear",
+  "block.hbm.machine_centrifuge": "Centrifuge",
+  "container.hbm.centrifuge": "Centrifuge"
 }
