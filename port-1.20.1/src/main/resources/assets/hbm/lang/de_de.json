@@ -234,5 +234,6 @@
   "block.hbm.ore_nether_cobalt": "Nether-Kobalterz",
   "block.hbm.machine_sawmill": "Stirling-Sägemühle",
   "item.hbm.powder_sawdust": "Sägespäne",
-  "item.hbm.sawblade": "Sägeblatt"
+  "item.hbm.sawblade": "Sägeblatt",
+  "item.hbm.plate_polymer": "Isolator"
 }

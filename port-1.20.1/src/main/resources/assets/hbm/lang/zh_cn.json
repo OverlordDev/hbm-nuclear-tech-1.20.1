@@ -234,5 +234,6 @@
   "block.hbm.ore_nether_cobalt": "下界钴矿石",
   "block.hbm.machine_sawmill": "斯特林锯木机",
   "item.hbm.powder_sawdust": "锯末",
-  "item.hbm.sawblade": "锯片"
+  "item.hbm.sawblade": "锯片",
+  "item.hbm.plate_polymer": "绝缘体"
 }

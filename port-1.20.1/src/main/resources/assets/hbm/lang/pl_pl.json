@@ -223,5 +223,6 @@
   "block.hbm.ore_nether_cobalt": "Nether Cobalt Ore",
   "block.hbm.machine_sawmill": "Stirling Sawmill",
   "item.hbm.powder_sawdust": "Sawdust",
-  "item.hbm.sawblade": "Sawblade"
+  "item.hbm.sawblade": "Sawblade",
+  "item.hbm.plate_polymer": "Insulator"
 }

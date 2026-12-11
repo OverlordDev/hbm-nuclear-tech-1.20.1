@@ -234,5 +234,6 @@
   "block.hbm.ore_nether_cobalt": "Minério de Cobalto do Nether",
   "block.hbm.machine_sawmill": "Serra Stirling",
   "item.hbm.powder_sawdust": "Seragem",
-  "item.hbm.sawblade": "Lâmina de Serra"
+  "item.hbm.sawblade": "Lâmina de Serra",
+  "item.hbm.plate_polymer": "Isolante"
 }

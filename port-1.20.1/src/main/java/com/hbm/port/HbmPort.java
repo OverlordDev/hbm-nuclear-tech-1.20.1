@@ -6,6 +6,7 @@ import com.hbm.port.block.colored.ColoredConcreteRegistration;
 import com.hbm.port.fluid.HbmFluids;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.material.CobaltMaterials;
+import com.hbm.port.material.Components;
 import com.hbm.port.material.MiscMaterials;
 import com.hbm.port.material.NetherOres;
 import com.hbm.port.material.NuclearMaterials;
@@ -173,6 +174,7 @@ public class HbmPort {
         NuclearMaterials.register(modBus);
         NetherOres.register(modBus);
         CobaltMaterials.register(modBus);
+        Components.register(modBus);
         MiscMaterials.register(modBus);
         PressRegistration.register(modBus);
         IronFurnaceRegistration.register(modBus);
