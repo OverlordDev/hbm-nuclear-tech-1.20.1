@@ -1,0 +1,7 @@
+newmtl None
+Kd 1.0 1.0 1.0
+map_Kd hbm:models/tank
+
+newmtl None_tank_new_eth.png
+Kd 1.0 1.0 1.0
+map_Kd hbm:models/tank/tank_NONE

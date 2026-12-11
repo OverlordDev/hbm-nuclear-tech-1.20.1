@@ -1,0 +1,4 @@
+{
+  "block.hbm.machine_fluidtank": "Tank",
+  "container.hbm.fluidtank": "Zbiornik"
+}

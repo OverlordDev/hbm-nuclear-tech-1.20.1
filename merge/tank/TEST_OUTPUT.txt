@@ -1,0 +1,17 @@
+[15:05:30] [Server thread/INFO] [minecraft/GameTestServer]: ========= 181 GAME TESTS COMPLETE ======================
+[15:05:30] [Server thread/INFO] [minecraft/GameTestServer]: All 181 required tests passed :)
+[15:05:30] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[15:05:30] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[15:05:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[15:05:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[15:05:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[15:05:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[15:05:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[15:05:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[15:05:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[15:05:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[15:05:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[15:05:32] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+BUILD SUCCESSFUL in 28s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.
