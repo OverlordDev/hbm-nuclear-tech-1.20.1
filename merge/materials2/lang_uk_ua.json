@@ -1,0 +1,23 @@
+{
+  "item.hbm.ingot_niobium": "Ніобієвий зливок",
+  "item.hbm.nugget_niobium": "Ніобієвий самородок",
+  "item.hbm.powder_niobium": "Ніобієвий порошок",
+  "item.hbm.ingot_tantalium": "Танталовий зливок",
+  "item.hbm.nugget_tantalium": "Танталовий самородок",
+  "item.hbm.powder_tantalium": "Танталовий порошок",
+  "item.hbm.ingot_bismuth": "Вісмутовий зливок",
+  "item.hbm.nugget_bismuth": "Вісмутовий самородок",
+  "item.hbm.powder_bismuth": "Вісмутовий порошок",
+  "item.hbm.billet_bismuth": "Заготовка вісмуту",
+  "item.hbm.plate_bismuth": "Вісмутова комбінована пластина",
+  "item.hbm.plate_gold": "Золота пластина",
+  "item.hbm.powder_gold": "Золотий порошок",
+  "block.hbm.block_niobium": "Блок ніобію",
+  "block.hbm.block_tantalium": "Блок танталу",
+  "block.hbm.block_bismuth": "Блок вісмуту",
+  "item.hbm.ingot_tantalium.desc": "'Танталій'",
+  "item.hbm.ingot_tantalium.desc.P11": "AKA Танталій.",
+  "item.hbm.powder_tantalium.desc": "'Танталій'",
+  "item.hbm.powder_tantalium.desc.P11": "AKA Танталій.",
+  "item.hbm.plate_bismuth.desc": "Хлопці, це алхімічний символ вісмуту, клянусь."
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_tantalium"
+    }
+  },
+  "result": {
+    "item": "hbm:nugget_tantalium",
+    "count": 9
+  }
+}

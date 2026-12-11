@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_bismuth"
+    }
+  },
+  "result": {
+    "item": "hbm:nugget_bismuth",
+    "count": 9
+  }
+}

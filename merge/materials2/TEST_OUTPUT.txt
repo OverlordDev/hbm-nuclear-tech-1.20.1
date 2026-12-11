@@ -1,0 +1,22 @@
+﻿Command: .\\gradlew.bat build runGameTestServer --console=plain
+Working directory: port-1.20.1
+
+Output tail:
+[19:28:13] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[19:28:13] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[19:28:14] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
+[19:28:14] [Server thread/INFO] [minecraft/GameTestServer]: 263 tests are now running!
+[19:28:16] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+[19:28:17] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3501ms or 70 ticks behind
+[19:28:17] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                               ]
+[19:28:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                               ]
+[19:28:19] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (63 tests)...
+[19:28:19] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[19:28:19] [Server thread/INFO] [minecraft/GameTestServer]: ========= 263 GAME TESTS COMPLETE ======================
+[19:28:19] [Server thread/INFO] [minecraft/GameTestServer]: All 263 required tests passed :)
+[19:28:19] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+
+
+BUILD SUCCESSFUL in 40s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.

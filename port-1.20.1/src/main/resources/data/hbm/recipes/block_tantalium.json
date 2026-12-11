@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_tantalium"
+    }
+  },
+  "result": {
+    "item": "hbm:block_tantalium",
+    "count": 1
+  }
+}
