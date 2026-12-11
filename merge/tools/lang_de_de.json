@@ -1,0 +1,17 @@
+{
+  "item.hbm.steel_sword": "Stahlschwert",
+  "item.hbm.steel_pickaxe": "Stahlspitzhacke",
+  "item.hbm.steel_axe": "Stahlaxt",
+  "item.hbm.steel_shovel": "Stahlschaufel",
+  "item.hbm.steel_hoe": "Stahlfeldhacke",
+  "item.hbm.titanium_sword": "Titanschwert",
+  "item.hbm.titanium_pickaxe": "Titanspitzhacke",
+  "item.hbm.titanium_axe": "Titanaxt",
+  "item.hbm.titanium_shovel": "Titanschaufel",
+  "item.hbm.titanium_hoe": "Titanfeldhacke",
+  "item.hbm.cobalt_sword": "Kobaltschwert",
+  "item.hbm.cobalt_pickaxe": "Kobaltspitzhacke",
+  "item.hbm.cobalt_axe": "Kobaltaxt",
+  "item.hbm.cobalt_shovel": "Kobaltschaufel",
+  "item.hbm.cobalt_hoe": "Kobaltfeldhacke"
+}
