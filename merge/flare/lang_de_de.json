@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_flare": "Abfackelturm",
+  "container.hbm.machineGasFlare": "Abfackelturm",
+  "flare.ignition": "Zündung",
+  "flare.valve": "Flussventil"
+}

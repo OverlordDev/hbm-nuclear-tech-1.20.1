@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_flare": "フレアスタック",
+  "container.hbm.machineGasFlare": "フレアスタック",
+  "flare.ignition": "点火",
+  "flare.valve": "流入バルブ"
+}

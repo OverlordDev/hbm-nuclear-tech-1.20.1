@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_flare": "Факельна лінія",
+  "container.hbm.machineGasFlare": "Факельна лінія",
+  "flare.ignition": "Запалювання",
+  "flare.valve": "Перепускний клапан"
+}

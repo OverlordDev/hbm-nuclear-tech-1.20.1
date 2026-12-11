@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_flare": "Chaminé de Queima",
+  "container.hbm.machineGasFlare": "Tocha de Queima",
+  "flare.ignition": "Ignição",
+  "flare.valve": "Válvula de Fluxo"
+}

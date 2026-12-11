@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_flare"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_flare"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_flare"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_flare"
+    }
+  }
+}
