@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/iron_bars_side",
+  "textures": {
+    "particle": "hbm:block/reinforced_glass_pane",
+    "bars": "hbm:block/reinforced_glass_pane",
+    "edge": "hbm:block/reinforced_glass_pane_edge"
+  },
+  "render_type": "minecraft:cutout"
+}
