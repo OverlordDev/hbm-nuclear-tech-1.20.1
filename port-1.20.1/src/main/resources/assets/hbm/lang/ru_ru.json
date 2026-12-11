@@ -418,5 +418,20 @@
   "block.hbm.ducrete_smooth": "Дюкрет",
   "block.hbm.ducrete": "Дюкретовая плитка",
   "block.hbm.brick_ducrete": "Дюкретовые кирпичи",
-  "block.hbm.reinforced_ducrete": "Усиленный дюкрет"
+  "block.hbm.reinforced_ducrete": "Усиленный дюкрет",
+  "item.hbm.steel_sword": "Стальной меч",
+  "item.hbm.steel_pickaxe": "Стальная кирка",
+  "item.hbm.steel_axe": "Стальной топор",
+  "item.hbm.steel_shovel": "Стальная лопата",
+  "item.hbm.steel_hoe": "Стальная мотыга",
+  "item.hbm.titanium_sword": "Титановый меч",
+  "item.hbm.titanium_pickaxe": "Титановая кирка",
+  "item.hbm.titanium_axe": "Титановый топор",
+  "item.hbm.titanium_shovel": "Титановая лопата",
+  "item.hbm.titanium_hoe": "Титановая мотыга",
+  "item.hbm.cobalt_sword": "Кобальтовый меч",
+  "item.hbm.cobalt_pickaxe": "Кобальтовая кирка",
+  "item.hbm.cobalt_axe": "Кобальтовый топор",
+  "item.hbm.cobalt_shovel": "Кобальтовая лопата",
+  "item.hbm.cobalt_hoe": "Кобальтовая мотыга"
 }

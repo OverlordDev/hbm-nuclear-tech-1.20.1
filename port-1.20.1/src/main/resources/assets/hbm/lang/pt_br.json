@@ -418,5 +418,20 @@
   "block.hbm.ducrete_smooth": "Ducrete",
   "block.hbm.ducrete": "Azulejo de Ducrete",
   "block.hbm.brick_ducrete": "Tijolos de Ducrete",
-  "block.hbm.reinforced_ducrete": "Ducreto Reforçado"
+  "block.hbm.reinforced_ducrete": "Ducreto Reforçado",
+  "item.hbm.steel_sword": "Espada de Aço",
+  "item.hbm.steel_pickaxe": "Picareta de Aço",
+  "item.hbm.steel_axe": "Machado de Aço",
+  "item.hbm.steel_shovel": "Pá de Aço",
+  "item.hbm.steel_hoe": "Enxada de Aço",
+  "item.hbm.titanium_sword": "Espada de Titânio",
+  "item.hbm.titanium_pickaxe": "Picareta de Titânio",
+  "item.hbm.titanium_axe": "Machado de Titânio",
+  "item.hbm.titanium_shovel": "Pá de Titânio",
+  "item.hbm.titanium_hoe": "Enxada de Titânio",
+  "item.hbm.cobalt_sword": "Espada de Cobalto",
+  "item.hbm.cobalt_pickaxe": "Picareta de Cobalto",
+  "item.hbm.cobalt_axe": "Machado de Cobalto",
+  "item.hbm.cobalt_shovel": "Pá de Cobalto",
+  "item.hbm.cobalt_hoe": "Enxada de Cobalto"
 }

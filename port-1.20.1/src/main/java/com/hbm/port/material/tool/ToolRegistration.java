@@ -13,10 +13,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -41,11 +37,8 @@ import net.minecraftforge.registries.RegistryObject;
  * enchantments still work. The original material/per-block dig-speed override is also omitted in
  * favour of the 1.20.1 block tags; see {@code merge/tools/NOTES.md}.</p>
  *
- * <p>HbmPort is outside this slice, so the class attaches itself to the mod bus through
- * {@link Mod.EventBusSubscriber}. {@link #register(IEventBus)} is idempotent in case the central
- * mod class starts calling it too.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ToolRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
@@ -92,11 +85,6 @@ public final class ToolRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(ToolRegistration::addCreativeItems);
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void sword(String name, HbmToolMaterial material, float totalDamage) {

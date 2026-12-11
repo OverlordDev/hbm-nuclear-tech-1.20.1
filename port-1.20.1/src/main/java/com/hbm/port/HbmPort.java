@@ -19,6 +19,7 @@ import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.material.armor.ArmorRegistration;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
+import com.hbm.port.material.tool.ToolRegistration;
 import com.hbm.port.machine.BlastFurnaceBlock;
 import com.hbm.port.machine.BlastFurnacePartBlock;
 import com.hbm.port.machine.BlastFurnaceItem;
@@ -202,6 +203,7 @@ public class HbmPort {
         CircuitRegistration.register(modBus);
         ExtraMaterialsRegistration.register(modBus);
         ArmorRegistration.register(modBus);
+        ToolRegistration.register(modBus);
         MiscMaterials.register(modBus);
         PressRegistration.register(modBus);
         IronFurnaceRegistration.register(modBus);
