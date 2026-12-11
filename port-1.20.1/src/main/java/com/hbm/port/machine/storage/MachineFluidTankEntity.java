@@ -5,6 +5,7 @@ import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.fluid.HbmFluidTank;
+import com.hbm.port.fluid.container.FluidContainerSlots;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -38,8 +39,10 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>The type is changed by the fluid identifier, either by sneak right-clicking the block or by
  * putting the identifier into slot 0, exactly like {@code FluidTank.setType(0, 1, slots)}. The
- * original {@code FluidContainerRegistry} fill/drain handlers for slots 2..5 are not ported yet;
- * the slots keep their positions and are otherwise inert.</p>
+ * original {@code FluidContainerRegistry} handlers for slots 2..5 are ported in
+ * {@link com.hbm.port.fluid.container.FluidContainerSlots}: filled containers in slot 2 are
+ * drained into the tank and leave their empty container in slot 3, empty containers in slot 4 are
+ * filled and leave the full container in slot 5.</p>
  *
  * <p>The {@code ContainerData} only carries shorts on 1.20.1, so the 256,000 mB values are split
  * into low/high 16-bit words instead of being truncated.</p>
@@ -99,10 +102,12 @@ public class MachineFluidTankEntity extends BlockEntity implements WorldlyContai
         tank.tick();
     }
 
-    /** {@code TileEntityBarrel.updateEntity}, server side, minus the unported container handlers. */
+    /** {@code TileEntityBarrel.updateEntity}, server side. */
     public void tick() {
         this.loaded = true;
         this.applyIdentifierSlot();
+        if (FluidContainerSlots.drainInto(this.tank, this.items, 2, 3)) this.setChanged();
+        if (FluidContainerSlots.fillFrom(this.tank, this.items, 4, 5)) this.setChanged();
         if (this.tank.getFill() != this.lastFill) {
             this.lastFill = this.tank.getFill();
             this.setChanged();

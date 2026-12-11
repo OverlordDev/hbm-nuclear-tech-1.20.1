@@ -16,8 +16,10 @@ import net.minecraft.world.item.ItemStack;
  *
  * <p>1.20.1 syncs {@code ContainerData} entries as shorts, and 256,000 does not fit. The fill and
  * capacity are therefore split into low/high 16-bit words ({@link #fill()} and
- * {@link #capacity()} recombine them) instead of being silently truncated. The fluid-container
- * fill/drain handlers of the original are not ported; slots 2..5 keep their positions.</p>
+ * {@link #capacity()} recombine them) instead of being silently truncated. The original
+ * fluid-container fill/drain handlers are ported in
+ * {@link com.hbm.port.fluid.container.FluidContainerSlots} and run from the block entity tick;
+ * slots 2..5 keep their positions.</p>
  */
 public class MachineFluidTankMenu extends AbstractContainerMenu {
     private final Container container;

@@ -5,6 +5,7 @@ import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.fluid.HbmFluidTank;
+import com.hbm.port.fluid.container.FluidContainerSlots;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,10 +35,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * are identical, and the tank NBT uses the original {@code tank}/{@code tank_max}/
  * {@code tank_type}/{@code tank_p} keys next to the short {@code mode}.</p>
  *
- * <p>{@code FluidContainerRegistry} and the fluid loading handlers are not ported yet, so slots
- * 2..5 keep the original menu positions but no canister fill/drain happens. The type is set by the
- * fluid identifier either directly (sneak right click on the block) or by placing the identifier
- * in slot 0, which is still consumed into slot 1 exactly like {@code FluidTank.setType(0, 1, ...)}.
+ * <p>{@code FluidContainerRegistry} loading handlers are ported in
+ * {@link com.hbm.port.fluid.container.FluidContainerSlots}, so slots 2..5 drain filled
+ * containers into the tank (2 -&gt; 3) and fill empty containers from it (4 -&gt; 5) with the
+ * original one-item-per-tick, capacity and fluid-type rules. The type is set by the fluid
+ * identifier either directly (sneak right click on the block) or by placing the identifier in
+ * slot 0, which is still consumed into slot 1 exactly like {@code FluidTank.setType(0, 1, ...)}.
  * Antimatter/corrosive barrel interactions need the fluid trait system and are not ported.</p>
  */
 public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
@@ -73,9 +76,11 @@ public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuP
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, BarrelEntity barrel) { barrel.tick(); }
 
-    /** {@code TileEntityBarrel.updateEntity}, server side, minus the unported container handlers. */
+    /** {@code TileEntityBarrel.updateEntity}, server side. */
     public void tick() {
         this.applyIdentifierSlot();
+        if (FluidContainerSlots.drainInto(this.tank, this.items, 2, 3)) this.setChanged();
+        if (FluidContainerSlots.fillFrom(this.tank, this.items, 4, 5)) this.setChanged();
         byte comparator = this.getComparatorPower();
         if (comparator != this.lastRedstone) {
             this.lastRedstone = comparator;
