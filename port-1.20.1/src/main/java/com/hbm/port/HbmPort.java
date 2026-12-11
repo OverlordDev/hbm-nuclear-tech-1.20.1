@@ -1,5 +1,6 @@
 package com.hbm.port;
 
+import com.hbm.port.block.deco.Deco2Registration;
 import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.deco.SlabRegistration;
 import com.hbm.port.block.deco.StairsRegistration;
@@ -206,6 +207,7 @@ public class HbmPort {
         IronFurnaceRegistration.register(modBus);
         AnvilRegistration.register(modBus);
         DecoRegistration.register(modBus);
+        Deco2Registration.register(modBus);
         SlabRegistration.register(modBus);
         StairsRegistration.register(modBus);
         ColoredConcreteRegistration.register(modBus);
