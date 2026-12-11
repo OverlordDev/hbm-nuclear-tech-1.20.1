@@ -9,7 +9,8 @@
     "hbm:ore_aluminium",
     "hbm:ore_sulfur",
     "hbm:ore_niter",
-    "hbm:ore_fluorite"
+    "hbm:ore_fluorite",
+    "hbm:ore_lignite"
   ],
   "step": "underground_ores"
 }

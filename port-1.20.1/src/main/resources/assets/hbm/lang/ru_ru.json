@@ -34,5 +34,8 @@
   "block.hbm.ore_niter": "Селитровая руда",
   "item.hbm.fluorite": "Флюорит",
   "block.hbm.block_fluorite": "Флюоритовый блок",
-  "block.hbm.ore_fluorite": "Флюоритовая руда"
+  "block.hbm.ore_fluorite": "Флюоритовая руда",
+  "item.hbm.lignite": "Бурый уголь",
+  "item.hbm.powder_lignite": "Порошок бурого угля",
+  "block.hbm.ore_lignite": "Бурый уголь"
 }

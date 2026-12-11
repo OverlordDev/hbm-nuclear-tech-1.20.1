@@ -90,6 +90,16 @@ public class MaterialGameTests {
                 helper.fail("Incorrect silk touch ore drops: " + mineral);
             }
         }
+        if (HbmPort.LIGNITE.get().getBurnTime(new ItemStack(HbmPort.LIGNITE.get()), null) != 1200
+                || HbmPort.POWDER_LIGNITE.get().getBurnTime(new ItemStack(HbmPort.POWDER_LIGNITE.get()), null) != 1200) {
+            helper.fail("Lignite fuel burn time must be 1200 ticks");
+        }
+        var ligniteDrops = Block.getDrops(HbmPort.ORE_LIGNITE.get().defaultBlockState(), helper.getLevel(), BlockPos.ZERO, null, null, new ItemStack(Items.IRON_PICKAXE));
+        var ligniteSilk = Block.getDrops(HbmPort.ORE_LIGNITE.get().defaultBlockState(), helper.getLevel(), BlockPos.ZERO, null, null, silkPick);
+        if (ligniteDrops.size() != 1 || !ligniteDrops.get(0).is(HbmPort.LIGNITE.get()) || ligniteDrops.get(0).getCount() != 1
+                || ligniteSilk.size() != 1 || !ligniteSilk.get(0).is(HbmPort.ORE_LIGNITE.get().asItem())) {
+            helper.fail("Incorrect lignite ore drops");
+        }
         helper.succeed();
     }
 

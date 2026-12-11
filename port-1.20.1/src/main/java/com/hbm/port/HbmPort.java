@@ -52,9 +52,13 @@ public class HbmPort {
     public static final RegistryObject<Block> ORE_ALUMINIUM = registerOre("aluminium");
 
     private static RegistryObject<Block> registerOre(String metal) {
+        return registerOre(metal, 10.0F);
+    }
+
+    private static RegistryObject<Block> registerOre(String metal, float resistance) {
         String name = "ore_" + metal;
         RegistryObject<Block> block = BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of()
-                .strength(5.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+                .strength(5.0F, resistance).sound(SoundType.STONE).requiresCorrectToolForDrops()));
         ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
@@ -76,6 +80,10 @@ public class HbmPort {
     public static final RegistryObject<Item> FLUORITE = ITEMS.register("fluorite", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Block> ORE_FLUORITE = registerOre("fluorite");
     public static final RegistryObject<Block> BLOCK_FLUORITE = registerMetalBlock("fluorite", 10.0F);
+
+    public static final RegistryObject<Item> LIGNITE = ITEMS.register("lignite", LigniteItem::new);
+    public static final RegistryObject<Item> POWDER_LIGNITE = ITEMS.register("powder_lignite", LigniteItem::new);
+    public static final RegistryObject<Block> ORE_LIGNITE = registerOre("lignite", 15.0F);
 
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -104,12 +112,15 @@ public class HbmPort {
             event.accept(ORE_FLUORITE);
 
             event.accept(ORE_ALUMINIUM);
+            event.accept(ORE_LIGNITE);
             event.accept(ORE_COPPER);
             event.accept(ORE_TITANIUM);
             event.accept(ORE_TUNGSTEN);
             event.accept(ORE_LEAD);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(LIGNITE);
+            event.accept(POWDER_LIGNITE);
             event.accept(SULFUR);
             event.accept(NITER);
             event.accept(FLUORITE);

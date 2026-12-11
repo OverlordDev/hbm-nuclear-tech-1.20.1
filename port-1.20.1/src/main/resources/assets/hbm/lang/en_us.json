@@ -34,5 +34,8 @@
   "block.hbm.ore_niter": "Niter Ore",
   "item.hbm.fluorite": "Fluorite",
   "block.hbm.block_fluorite": "Block of Fluorite",
-  "block.hbm.ore_fluorite": "Fluorite Ore"
+  "block.hbm.ore_fluorite": "Fluorite Ore",
+  "item.hbm.lignite": "Lignite",
+  "item.hbm.powder_lignite": "Lignite Powder",
+  "block.hbm.ore_lignite": "Lignite Ore"
 }

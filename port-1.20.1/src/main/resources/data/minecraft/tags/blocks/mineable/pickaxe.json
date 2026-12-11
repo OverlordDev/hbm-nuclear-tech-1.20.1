@@ -18,6 +18,7 @@
     "hbm:block_fluorite",
     "hbm:ore_sulfur",
     "hbm:ore_niter",
-    "hbm:ore_fluorite"
+    "hbm:ore_fluorite",
+    "hbm:ore_lignite"
   ]
 }
