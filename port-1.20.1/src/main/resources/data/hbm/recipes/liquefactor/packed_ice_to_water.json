@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "item": "minecraft:packed_ice"
+  },
+  "output": {
+    "fluid": "WATER",
+    "amount": 1000
+  }
+}
