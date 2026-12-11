@@ -1,0 +1,18 @@
+﻿{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/titanium"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_titanium"
+  },
+  "duration": 60,
+  "power": 100,
+  "pool": "alt.plates",
+  "group": "autoswitch.plates"
+}
