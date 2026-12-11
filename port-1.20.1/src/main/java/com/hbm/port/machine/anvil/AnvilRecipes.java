@@ -2,10 +2,16 @@ package com.hbm.port.machine.anvil;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.item.HbmStamps;
+import com.hbm.port.machine.assembly.AssemblyRegistration;
+import com.hbm.port.machine.boiler.BoilerRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
+import com.hbm.port.material.Components;
+import com.hbm.port.material.circuit.CircuitRegistration;
+import com.hbm.port.material.circuit.CircuitType;
+import com.hbm.port.material.parts.PartsRegistration;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.Item;
@@ -116,6 +122,104 @@ public final class AnvilRecipes {
         stamp(HbmStamps.STAMP_STEEL_FLAT.get(), HbmStamps.STAMP_STEEL_PLATE.get(), 2);
         stamp(HbmStamps.STAMP_TITANIUM_FLAT.get(), HbmStamps.STAMP_TITANIUM_PLATE.get(), 2);
         stamp(HbmStamps.STAMP_OBSIDIAN_FLAT.get(), HbmStamps.STAMP_OBSIDIAN_PLATE.get(), 2);
+
+        registerMaterialConstruction();
+        registerPortedMachineConstruction();
+        registerPortedRecycling();
+    }
+
+    /**
+     * AnvilRecipes lines 143-162: the material driven 1:1 conversions. The ingot-to-plate loop
+     * covers every ported material that has both tags; the wire loop covers every ported fine
+     * wire material; only the coal dust entry of the five dust-to-item recipes has its tag.
+     */
+    private static void registerMaterialConstruction() {
+        plate("forge:ingots/iron", Components.PLATE_IRON.get());
+        plate("forge:ingots/copper", HbmPort.PLATE_COPPER.get());
+        plate("forge:ingots/steel", HbmPort.PLATE_STEEL.get());
+        plate("forge:ingots/lead", HbmPort.PLATE_LEAD.get());
+        plate("forge:ingots/titanium", HbmPort.PLATE_TITANIUM.get());
+        plate("forge:ingots/aluminum", HbmPort.PLATE_ALUMINIUM.get());
+
+        wire("forge:ingots/copper", "wire_fine_copper");
+        wire("forge:ingots/mingrade", "wire_fine_red_copper");
+        wire("forge:ingots/steel", "wire_fine_steel");
+        wire("forge:ingots/lead", "wire_fine_lead");
+        wire("forge:ingots/aluminum", "wire_fine_aluminium");
+        wire("forge:ingots/tungsten", "wire_fine_tungsten");
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag("forge:dusts/coal", 1),
+                new AnvilOutput(new ItemStack(Items.COAL))).setTier(3));
+    }
+
+    /** AnvilRecipes lines 202-211, 234-240 and 373-378: parts, assembly machine and heat boiler. */
+    private static void registerPortedMachineConstruction() {
+        // The original overrides the single-input smithing overlay with construction here.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(PartsRegistration.item("coil_copper")), 2),
+                new AnvilOutput(new ItemStack(PartsRegistration.item("coil_copper_torus"))))
+                .setTier(1).setOverlay(OverlayType.CONSTRUCTION));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/iron", 2),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("coil_copper")), 1),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("coil_copper_torus")), 1)
+        }, new AnvilOutput(new ItemStack(PartsRegistration.item("motor"), 2))).setTier(1));
+
+        // Default GeneralConfig.enableExpensiveMode is false, so the original picks vacuum tubes.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:ingots/steel", 8),
+                AnvilIngredient.tag("forge:plates/copper", 4),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("motor")), 2),
+                new AnvilIngredient(new ItemStack(CircuitRegistration.item(CircuitType.VACUUM_TUBE)), 4)
+        }, new AnvilOutput(new ItemStack(AssemblyRegistration.ASSEMBLY_MACHINE_ITEM.get()))).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:ingots/steel", 4),
+                AnvilIngredient.tag("forge:plates/copper", 16),
+                new AnvilIngredient(new ItemStack(Components.PLATE_POLYMER.get()), 8)
+        }, new AnvilOutput(new ItemStack(BoilerRegistration.MACHINE_BOILER_ITEM.get()))).setTier(2));
+    }
+
+    /** AnvilRecipes lines 661-675 and 707-722: the recycling entries whose outputs are all ported. */
+    private static void registerPortedRecycling() {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(FireboxRegistration.FIREBOX_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(HbmPort.PLATE_STEEL.get(), 8)),
+                        new AnvilOutput(new ItemStack(HbmPort.INGOT_COPPER.get(), 6))
+                }).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(OvenRegistration.HEATER_OVEN_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(HbmPort.INGOT_FIREBRICK.get(), 16)),
+                        new AnvilOutput(new ItemStack(HbmPort.INGOT_COPPER.get(), 8))
+                }).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(Components.GEAR_LARGE_STEEL.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(HbmPort.PLATE_STEEL.get(), 8)),
+                        new AnvilOutput(new ItemStack(HbmPort.INGOT_TITANIUM.get(), 1))
+                }).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(Components.GEAR_LARGE.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(Components.PLATE_IRON.get(), 8)),
+                        new AnvilOutput(new ItemStack(HbmPort.INGOT_COPPER.get(), 1))
+                }).setTier(2));
+    }
+
+    private static void plate(String ingotTag, Item plate) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag(ingotTag, 1),
+                new AnvilOutput(new ItemStack(plate))).setTier(3));
+    }
+
+    private static void wire(String ingotTag, String wire) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag(ingotTag, 1),
+                new AnvilOutput(new ItemStack(PartsRegistration.item(wire), 8))).setTier(4));
     }
 
     private static void stamp(Item flat, Item plate, int tier) {
