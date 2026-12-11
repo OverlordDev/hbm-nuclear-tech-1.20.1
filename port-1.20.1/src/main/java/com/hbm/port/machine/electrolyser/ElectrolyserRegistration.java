@@ -14,10 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -26,14 +22,8 @@ import net.minecraftforge.registries.RegistryObject;
  * Registration of the electrolyser, its invisible parts, block entities, menu and the
  * {@code hbm:electrolyser_fluid} / {@code hbm:electrolyser_metal} recipe types.
  *
- * <p>{@code HbmPort.java} is outside this slice's write scope, so the class is also a mod-bus
- * subscriber. Forge 1.20.1 has no construct-mod event; the automatic subscriber pass loads this
- * class during {@code FMLModContainer.constructMod} (after the {@code @Mod} constructor, before the
- * registry events), and the static initializer attaches the deferred registers there. The
- * {@link #onCommonSetup(FMLCommonSetupEvent)} handler is an idempotent fallback and keeps a
- * subscribed method on the class.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ElectrolyserRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -79,12 +69,6 @@ public final class ElectrolyserRegistration {
 
     private ElectrolyserRegistration() { }
 
-    static {
-        // The automatic subscriber pass loads this class during mod construction, after HbmPort's
-        // constructor and before RegisterEvent, so the deferred registers are attached in time.
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
-
     /** Explicit entry point in the port's {@code *Registration} style; safe to call twice. */
     public static void register(IEventBus modBus) {
         if (registered) return;
@@ -96,12 +80,6 @@ public final class ElectrolyserRegistration {
         RECIPE_SERIALIZERS.register(modBus);
         RECIPE_TYPES.register(modBus);
         modBus.addListener(ElectrolyserRegistration::addCreativeItems);
-    }
-
-    /** Fallback no-op; the static initializer has already attached the registers by this point. */
-    @SubscribeEvent
-    public static void onCommonSetup(FMLCommonSetupEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

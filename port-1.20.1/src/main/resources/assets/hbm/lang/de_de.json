@@ -490,5 +490,12 @@
   "hbmfluid.naphtha": "Mitteldestillat",
   "hbmfluid.lightoil": "Leichtöl",
   "hbmfluid.petroleum": "Petroleumgas",
-  "container.hbm.machineRefinery": "Ölraffinerie"
+  "container.hbm.machineRefinery": "Ölraffinerie",
+  "tile.machine_electrolyser.name": "Electrolysegerät",
+  "block.hbm.machine_electrolyser": "Electrolysegerät",
+  "container.machineElectrolyser": "Electrolysegerät",
+  "container.hbm.machineElectrolyser": "Electrolysegerät",
+  "hbmfluid.hydrogen": "Flüssiger Wasserstoff",
+  "hbmfluid.oxygen": "Flüssiger Sauerstoff",
+  "hbmfluid.nitric_acid": "Salpetersäure"
 }

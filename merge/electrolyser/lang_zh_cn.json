@@ -1,9 +1,0 @@
-{
-  "tile.machine_electrolyser.name": "电解机",
-  "block.hbm.machine_electrolyser": "电解机",
-  "container.machineElectrolyser": "电解机",
-  "container.hbm.machineElectrolyser": "电解机",
-  "hbmfluid.hydrogen": "液氢",
-  "hbmfluid.oxygen": "液氧",
-  "hbmfluid.nitric_acid": "硝酸"
-}

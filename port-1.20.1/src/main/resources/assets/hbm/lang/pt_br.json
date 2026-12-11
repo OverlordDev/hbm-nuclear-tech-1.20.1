@@ -490,5 +490,12 @@
   "hbmfluid.naphtha": "Nafta",
   "hbmfluid.lightoil": "Óleo Leve",
   "hbmfluid.petroleum": "Gás de Petróleo",
-  "container.hbm.machineRefinery": "Refinaria de Petróleo"
+  "container.hbm.machineRefinery": "Refinaria de Petróleo",
+  "tile.machine_electrolyser.name": "Máquina de Eletrólise",
+  "block.hbm.machine_electrolyser": "Máquina de Eletrólise",
+  "container.machineElectrolyser": "Máquina de Eletrólise",
+  "container.hbm.machineElectrolyser": "Máquina de Eletrólise",
+  "hbmfluid.hydrogen": "Hidrogênio Líquido",
+  "hbmfluid.oxygen": "Oxigênio Líquido",
+  "hbmfluid.nitric_acid": "Ácido Nítrico"
 }

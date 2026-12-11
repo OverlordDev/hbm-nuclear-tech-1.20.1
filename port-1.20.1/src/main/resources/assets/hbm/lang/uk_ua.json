@@ -490,5 +490,12 @@
   "hbmfluid.naphtha": "Лігроїн",
   "hbmfluid.lightoil": "Легка нафта",
   "hbmfluid.petroleum": "Нафтовий газ",
-  "container.hbm.machineRefinery": "Нафтопереробний завод"
+  "container.hbm.machineRefinery": "Нафтопереробний завод",
+  "tile.machine_electrolyser.name": "Електролізер",
+  "block.hbm.machine_electrolyser": "Електролізер",
+  "container.machineElectrolyser": "Електролізер",
+  "container.hbm.machineElectrolyser": "Електролізер",
+  "hbmfluid.hydrogen": "Рідкий водень",
+  "hbmfluid.oxygen": "Рідкий кисень",
+  "hbmfluid.nitric_acid": "Азотна кислота"
 }

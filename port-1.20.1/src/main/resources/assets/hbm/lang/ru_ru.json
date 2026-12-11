@@ -490,5 +490,12 @@
   "hbmfluid.naphtha": "Нафта",
   "hbmfluid.lightoil": "Лёгкая нефть",
   "hbmfluid.petroleum": "Попутный нефтяной газ",
-  "container.hbm.machineRefinery": "Нефтеперерабатывающий завод"
+  "container.hbm.machineRefinery": "Нефтеперерабатывающий завод",
+  "tile.machine_electrolyser.name": "Электролизёр",
+  "block.hbm.machine_electrolyser": "Электролизёр",
+  "container.machineElectrolyser": "Электролизёр",
+  "container.hbm.machineElectrolyser": "Электролизёр",
+  "hbmfluid.hydrogen": "Жидкий водород",
+  "hbmfluid.oxygen": "Жидкий кислород",
+  "hbmfluid.nitric_acid": "Азотная кислота"
 }

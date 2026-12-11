@@ -1,9 +1,0 @@
-{
-  "tile.machine_electrolyser.name": "Електролізер",
-  "block.hbm.machine_electrolyser": "Електролізер",
-  "container.machineElectrolyser": "Електролізер",
-  "container.hbm.machineElectrolyser": "Електролізер",
-  "hbmfluid.hydrogen": "Рідкий водень",
-  "hbmfluid.oxygen": "Рідкий кисень",
-  "hbmfluid.nitric_acid": "Азотна кислота"
-}
