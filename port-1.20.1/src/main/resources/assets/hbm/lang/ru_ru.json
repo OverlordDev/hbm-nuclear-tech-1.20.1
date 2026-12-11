@@ -326,5 +326,19 @@
   "hbmfluid.water": "Вода",
   "hbmfluid.steam": "Пар",
   "block.hbm.machine_industrial_turbine": "Промышленная паровая турбина",
-  "block.hbm.machine_condenser": "Конденсатор пара"
+  "block.hbm.machine_condenser": "Конденсатор пара",
+  "item.hbm.wire_fine_copper": "Провод (Медь)",
+  "item.hbm.wire_dense_copper": "Плотный провод (Медь)",
+  "item.hbm.wire_fine_red_copper": "Провод (Красная медь)",
+  "item.hbm.wire_dense_red_copper": "Плотный провод (Красная медь)",
+  "item.hbm.wire_fine_steel": "Провод (Сталь)",
+  "item.hbm.wire_fine_lead": "Провод (Свинец)",
+  "item.hbm.wire_fine_aluminium": "Провод (Алюминий)",
+  "item.hbm.wire_fine_tungsten": "Провод (Вольфрам)",
+  "item.hbm.wire_dense_tungsten": "Плотный провод (Вольфрам)",
+  "item.hbm.wire_dense_titanium": "Плотный провод (Титан)",
+  "item.hbm.coil_copper": "Медная катушка",
+  "item.hbm.coil_copper_torus": "Кольцевая катушка",
+  "item.hbm.coil_tungsten": "Нагревательный элемент",
+  "item.hbm.motor": "Мотор"
 }

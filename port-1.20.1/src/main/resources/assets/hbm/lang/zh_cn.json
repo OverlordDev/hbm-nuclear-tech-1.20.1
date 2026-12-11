@@ -326,5 +326,19 @@
   "hbmfluid.water": "水",
   "hbmfluid.steam": "蒸汽",
   "block.hbm.machine_industrial_turbine": "工业汽轮机",
-  "block.hbm.machine_condenser": "蒸汽冷凝器"
+  "block.hbm.machine_condenser": "蒸汽冷凝器",
+  "item.hbm.wire_fine_copper": "铜线",
+  "item.hbm.wire_dense_copper": "致密铜线",
+  "item.hbm.wire_fine_red_copper": "紫铜线",
+  "item.hbm.wire_dense_red_copper": "致密紫铜线",
+  "item.hbm.wire_fine_steel": "钢线",
+  "item.hbm.wire_fine_lead": "铅线",
+  "item.hbm.wire_fine_aluminium": "铝线",
+  "item.hbm.wire_fine_tungsten": "钨线",
+  "item.hbm.wire_dense_tungsten": "致密钨线",
+  "item.hbm.wire_dense_titanium": "致密钛线",
+  "item.hbm.coil_copper": "紫铜线圈",
+  "item.hbm.coil_copper_torus": "紫铜环形线圈",
+  "item.hbm.coil_tungsten": "加热线圈",
+  "item.hbm.motor": "马达"
 }

@@ -10,10 +10,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -25,10 +21,8 @@ import net.minecraftforge.registries.RegistryObject;
  * naming and registers one item per material and shape. All items sit in the ingredients tab, the closest
  * equivalent of the original parts tab, and keep the default stack size of 64.</p>
  *
- * <p>The class subscribes to the mod bus so the chain works without editing {@link HbmPort}; adding a
- * {@code PartsRegistration.register(modBus)} call there later is safe because registration is idempotent.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class PartsRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
@@ -54,12 +48,6 @@ public final class PartsRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(PartsRegistration::addCreativeItems);
-    }
-
-    /** Loads the chain when the mod is constructed; {@link FMLJavaModLoadingContext} is bound to this mod here. */
-    @SubscribeEvent
-    public static void onConstructMod(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void registerWire(String name, WireMaterial material, boolean tinted) {
