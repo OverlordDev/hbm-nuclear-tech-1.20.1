@@ -29,6 +29,7 @@ public class HbmPort {
     public static final RegistryObject<Item> POWDER_LEAD = ITEMS.register("powder_lead", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> INGOT_ALUMINIUM = ITEMS.register("ingot_aluminium", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> POWDER_ALUMINIUM = ITEMS.register("powder_aluminium", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> CHUNK_CRYOLITE = ITEMS.register("chunk_cryolite", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> INGOT_TITANIUM = ITEMS.register("ingot_titanium", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> POWDER_TITANIUM = ITEMS.register("powder_titanium", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> INGOT_TUNGSTEN = ITEMS.register("ingot_tungsten", () -> new Item(new Item.Properties()));
@@ -47,6 +48,8 @@ public class HbmPort {
     public static final RegistryObject<Block> ORE_TITANIUM = registerOre("titanium");
     public static final RegistryObject<Block> ORE_TUNGSTEN = registerOre("tungsten");
     public static final RegistryObject<Block> ORE_LEAD = registerOre("lead");
+
+    public static final RegistryObject<Block> ORE_ALUMINIUM = registerOre("aluminium");
 
     private static RegistryObject<Block> registerOre(String metal) {
         String name = "ore_" + metal;
@@ -82,6 +85,7 @@ public class HbmPort {
             event.accept(BLOCK_TUNGSTEN);
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ORE_ALUMINIUM);
             event.accept(ORE_COPPER);
             event.accept(ORE_TITANIUM);
             event.accept(ORE_TUNGSTEN);
@@ -98,6 +102,7 @@ public class HbmPort {
             event.accept(POWDER_LEAD);
             event.accept(INGOT_ALUMINIUM);
             event.accept(POWDER_ALUMINIUM);
+            event.accept(CHUNK_CRYOLITE);
             event.accept(INGOT_TITANIUM);
             event.accept(POWDER_TITANIUM);
             event.accept(INGOT_TUNGSTEN);

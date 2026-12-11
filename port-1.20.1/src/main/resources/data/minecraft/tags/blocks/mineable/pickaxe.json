@@ -11,6 +11,7 @@
     "hbm:ore_copper",
     "hbm:ore_titanium",
     "hbm:ore_tungsten",
-    "hbm:ore_lead"
+    "hbm:ore_lead",
+    "hbm:ore_aluminium"
   ]
 }

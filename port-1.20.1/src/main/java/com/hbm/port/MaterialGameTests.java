@@ -49,6 +49,15 @@ public class MaterialGameTests {
                 helper.fail("Missing mining tag for ore " + metal);
             }
         }
+        checkRecipe(helper, "chunk_cryolite_from_ore", new ItemStack(HbmPort.ORE_ALUMINIUM.get()), new ItemStack(HbmPort.CHUNK_CRYOLITE.get()));
+        var aluminiumFeature = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+                .getOptional(new ResourceLocation("hbm", "ore_aluminium"))
+                .orElseThrow(() -> new IllegalStateException("Missing aluminium ore generation"));
+        var plainsBiome = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
+        if (plainsBiome.getGenerationSettings().features().stream().flatMap(set -> set.stream())
+                .noneMatch(feature -> feature.value() == aluminiumFeature)) {
+            helper.fail("Aluminium ore generation missing from plains biome");
+        }
         helper.succeed();
     }
 

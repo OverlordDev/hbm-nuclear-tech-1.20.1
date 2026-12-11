@@ -23,5 +23,7 @@
   "block.hbm.ore_copper": "Copper Ore",
   "block.hbm.ore_titanium": "Titanium Ore",
   "block.hbm.ore_tungsten": "Tungsten Ore",
-  "block.hbm.ore_lead": "Lead Ore"
+  "block.hbm.ore_lead": "Lead Ore",
+  "block.hbm.ore_aluminium": "Aluminium-Bearing Ore",
+  "item.hbm.chunk_cryolite": "Cryolite Chunk"
 }

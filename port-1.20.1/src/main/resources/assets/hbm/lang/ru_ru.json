@@ -23,5 +23,7 @@
   "block.hbm.ore_copper": "Медная руда",
   "block.hbm.ore_titanium": "Титановая руда",
   "block.hbm.ore_tungsten": "Вольфрамовая руда",
-  "block.hbm.ore_lead": "Свинцовая руда"
+  "block.hbm.ore_lead": "Свинцовая руда",
+  "block.hbm.ore_aluminium": "Алюминиевая руда",
+  "item.hbm.chunk_cryolite": "Кусок криолита"
 }
