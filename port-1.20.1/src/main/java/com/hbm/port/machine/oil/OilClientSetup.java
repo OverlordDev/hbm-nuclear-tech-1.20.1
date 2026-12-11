@@ -14,6 +14,9 @@ public final class OilClientSetup {
 
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.register(OilRegistration.MACHINE_PUMPJACK_MENU.get(), PumpjackScreen::new));
+        event.enqueueWork(() -> {
+            MenuScreens.register(OilRegistration.MACHINE_PUMPJACK_MENU.get(), PumpjackScreen::new);
+            MenuScreens.register(RefineryRegistration.MACHINE_REFINERY_MENU.get(), RefineryScreen::new);
+        });
     }
 }

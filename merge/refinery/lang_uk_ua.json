@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_refinery": "Нафтопереробний завод",
+  "tile.machine_refinery.name": "Нафтопереробний завод",
+  "container.machineRefinery": "Нафтопереробний завод",
+  "hbmfluid.hotoil": "Гаряча сира нафта",
+  "hbmfluid.heavyoil": "Важка нафта",
+  "hbmfluid.naphtha": "Лігроїн",
+  "hbmfluid.lightoil": "Легка нафта",
+  "hbmfluid.petroleum": "Нафтовий газ",
+  "container.hbm.machineRefinery": "Нафтопереробний завод"
+}

@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_refinery": "Ölraffinerie",
+  "tile.machine_refinery.name": "Ölraffinerie",
+  "container.machineRefinery": "Ölraffinerie",
+  "hbmfluid.hotoil": "Heißes Rohöl",
+  "hbmfluid.heavyoil": "Schweröl",
+  "hbmfluid.naphtha": "Mitteldestillat",
+  "hbmfluid.lightoil": "Leichtöl",
+  "hbmfluid.petroleum": "Petroleumgas",
+  "container.hbm.machineRefinery": "Ölraffinerie"
+}

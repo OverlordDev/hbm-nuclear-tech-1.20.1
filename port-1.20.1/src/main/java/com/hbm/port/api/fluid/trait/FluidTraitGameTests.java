@@ -28,8 +28,8 @@ import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Contract tests for the fluid trait framework: the exact original trait table of the eight
- * ported fluids (including the pollution rates and the omitted, not-yet-ported heating steps),
+ * Contract tests for the fluid trait framework: the exact original trait table of the thirteen
+ * ported fluids (including the pollution rates and the heating steps that are still unported),
  * the null/false result for a fluid without a trait, and the boiler/turbine conversions that now
  * read those traits instead of hardcoded constants.
  */
@@ -84,8 +84,13 @@ public class FluidTraitGameTests {
         expectFloat(helper, "OIL release POISON", oil.releaseMap.get(PollutionType.POISON), 0.00005F);
         expectMapSizes(helper, "OIL", oil, 1, 1);
         FT_Heatable oilHeat = HbmFluids.OIL.getTrait(FT_Heatable.class);
-        expectInt(helper, "OIL heating step count", oilHeat.getSteps().size(), 0);
-        if (oilHeat.getFirstStep() != null) { helper.fail("OIL reports a heating step although HOTOIL is not ported"); return; }
+        expectInt(helper, "OIL heating step count", oilHeat.getSteps().size(), 1);
+        HeatingStep oilStep = oilHeat.getFirstStep();
+        if (oilStep == null) { helper.fail("OIL has no first heating step"); return; }
+        expectInt(helper, "OIL step heatReq", oilStep.heatReq, 10);
+        expectInt(helper, "OIL step amountReq", oilStep.amountReq, 1);
+        expectInt(helper, "OIL step amountProduced", oilStep.amountProduced, 1);
+        if (oilStep.typeProduced != HbmFluids.HOTOIL) { helper.fail("OIL does not produce HOTOIL"); return; }
         expectDouble(helper, "OIL BOILER efficiency", oilHeat.getEfficiency(HeatingType.BOILER), 1.0D);
         expectDouble(helper, "OIL HEATEXCHANGER efficiency", oilHeat.getEfficiency(HeatingType.HEATEXCHANGER), 1.0D);
 
@@ -112,7 +117,7 @@ public class FluidTraitGameTests {
     @GameTest(template = "blast_layout")
     public static void boilerStillConverts200TuPerMb(GameTestHelper helper) {
         if (!HeatBoilerEntity.isBoilable(HbmFluids.WATER)) { helper.fail("WATER is no longer boilable"); return; }
-        if (HeatBoilerEntity.isBoilable(HbmFluids.OIL)) { helper.fail("OIL is boilable although HOTOIL is not ported"); return; }
+        if (!HeatBoilerEntity.isBoilable(HbmFluids.OIL)) { helper.fail("OIL is no longer boilable into HOTOIL"); return; }
 
         HeatBoilerEntity boiler = buildBoiler(helper);
         if (boiler == null) { helper.fail("Boiler core was not created"); return; }

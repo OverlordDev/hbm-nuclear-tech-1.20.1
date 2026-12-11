@@ -1,0 +1,311 @@
+package com.hbm.port.machine.oil;
+
+import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.fluid.HbmFluidTank;
+import com.hbm.port.fluid.container.FluidContainerSlots;
+import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Port of {@code com.hbm.tileentity.machine.oil.TileEntityMachineRefinery}.
+ *
+ * <p>Values are the original ones: a 1,000 HE buffer, 5 HE and 100 mB of the input fluid per
+ * operation, one operation per tick, a 64,000 mB HOTOIL input tank, four 24,000 mB fraction tanks
+ * (HEAVYOIL, NAPHTHA, LIGHTOIL, PETROLEUM), 13 slots and one sulfur item per ten operations
+ * ({@code maxSulfur = 10}). Output tank types are forced to the recipe's four fractions every
+ * tick, which also voids them when the input fluid has no recipe, exactly like the original.</p>
+ *
+ * <p>Deviations, all documented in {@code merge/refinery/NOTES.md}:
+ * {@code Library.chargeTEFromItems} is omitted because the port has no {@code IBatteryItem} API, so
+ * the battery slot is inert; {@code TilePort}/{@code setupAllPorts} are replaced by the four
+ * passive corner proxies; the GUI sync uses {@link ContainerData} instead of
+ * {@code networkPackNT}; the overpressure/fire/repair system ({@code IOverpressurable},
+ * {@code IRepairable}), its {@code exploded}/{@code onFire} NBT keys, the pollution emissions, the
+ * tilt check, the boiler audio loop and {@code IFluidCopiable} are not ported because the
+ * corresponding port systems do not exist yet; the original TESR model is replaced by the
+ * {@code machine_refinery} cube.</p>
+ */
+public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+    /** {@code maxPower}. */
+    public static final long MAX_POWER = 1_000L;
+    /** {@code maxSulfur}. */
+    public static final int MAX_SULFUR = 10;
+    /** {@code new FluidTank(Fluids.HOTOIL, 64_000)}. */
+    public static final int INPUT_TANK_CAPACITY = 64_000;
+    /** {@code new FluidTank(Fluids.HEAVYOIL, 24_000)} and the three other fraction tanks. */
+    public static final int OUTPUT_TANK_CAPACITY = 24_000;
+    /** {@code tanks[0].getFill() < 100} in {@code refine()}. */
+    public static final int INPUT_PER_OPERATION = 100;
+    /** {@code power < 5} in {@code refine()}. */
+    public static final int POWER_PER_OPERATION = 5;
+    /** {@code super(13)}. */
+    public static final int INVENTORY_SIZE = 13;
+
+    public static final int SLOT_BATTERY = 0;
+    public static final int SLOT_INPUT_CAN_IN = 1;
+    public static final int SLOT_INPUT_CAN_OUT = 2;
+    public static final int SLOT_HEAVY_IN = 3;
+    public static final int SLOT_HEAVY_OUT = 4;
+    public static final int SLOT_NAPHTHA_IN = 5;
+    public static final int SLOT_NAPHTHA_OUT = 6;
+    public static final int SLOT_LIGHT_IN = 7;
+    public static final int SLOT_LIGHT_OUT = 8;
+    public static final int SLOT_PETROLEUM_IN = 9;
+    public static final int SLOT_PETROLEUM_OUT = 10;
+    public static final int SLOT_SULFUR_OUT = 11;
+    public static final int SLOT_FLUID_ID = 12;
+
+    public static final int DATA_POWER_LOW = 0;
+    public static final int DATA_POWER_HIGH = 1;
+    public static final int DATA_TANK_FILL = 2;
+    public static final int DATA_TANK_TYPE = 12;
+    public static final int DATA_IS_ON = 17;
+    public static final int DATA_COUNT = 18;
+
+    /** {@code tanks}: index 0 HOTOIL, 1 HEAVYOIL, 2 NAPHTHA, 3 LIGHTOIL, 4 PETROLEUM. */
+    public final HbmFluidTank[] tanks = {
+            new HbmFluidTank(HbmFluids.HOTOIL, INPUT_TANK_CAPACITY),
+            new HbmFluidTank(HbmFluids.HEAVYOIL, OUTPUT_TANK_CAPACITY),
+            new HbmFluidTank(HbmFluids.NAPHTHA, OUTPUT_TANK_CAPACITY),
+            new HbmFluidTank(HbmFluids.LIGHTOIL, OUTPUT_TANK_CAPACITY),
+            new HbmFluidTank(HbmFluids.PETROLEUM, OUTPUT_TANK_CAPACITY)
+    };
+
+    public long power;
+    public int sulfur;
+    public boolean isOn;
+
+    private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    private boolean loaded = true;
+
+    private final ContainerData data = new ContainerData() {
+        @Override public int get(int index) {
+            if (index == DATA_POWER_LOW) return (int) (power & 0xFFFFL);
+            if (index == DATA_POWER_HIGH) return (int) (power >>> 16);
+            if (index == DATA_IS_ON) return isOn ? 1 : 0;
+            if (index >= DATA_TANK_FILL && index < DATA_TANK_FILL + tanks.length * 2) {
+                int tank = (index - DATA_TANK_FILL) / 2;
+                return (index - DATA_TANK_FILL) % 2 == 0 ? tanks[tank].getFill() & 0xFFFF : tanks[tank].getFill() >>> 16;
+            }
+            if (index >= DATA_TANK_TYPE && index < DATA_TANK_TYPE + tanks.length) {
+                return tanks[index - DATA_TANK_TYPE].getTankType().getId();
+            }
+            return 0;
+        }
+        @Override public void set(int index, int value) { }
+        @Override public int getCount() { return DATA_COUNT; }
+    };
+
+    public RefineryEntity(BlockPos pos, BlockState state) {
+        super(RefineryRegistration.MACHINE_REFINERY_ENTITY.get(), pos, state);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, RefineryEntity refinery) {
+        refinery.tick();
+    }
+
+    /** {@code TileEntityMachineRefinery.updateEntity}, server side, minus battery/ports/packets. */
+    public void tick() {
+        if (this.level == null || this.level.isClientSide) return;
+        this.loaded = true;
+        this.isOn = false;
+
+        this.applyIdentifierSlot();
+        boolean changed = FluidContainerSlots.drainInto(this.tanks[0], this.items, SLOT_INPUT_CAN_IN, SLOT_INPUT_CAN_OUT);
+
+        changed |= this.refine();
+
+        changed |= FluidContainerSlots.fillFrom(this.tanks[1], this.items, SLOT_HEAVY_IN, SLOT_HEAVY_OUT);
+        changed |= FluidContainerSlots.fillFrom(this.tanks[2], this.items, SLOT_NAPHTHA_IN, SLOT_NAPHTHA_OUT);
+        changed |= FluidContainerSlots.fillFrom(this.tanks[3], this.items, SLOT_LIGHT_IN, SLOT_LIGHT_OUT);
+        changed |= FluidContainerSlots.fillFrom(this.tanks[4], this.items, SLOT_PETROLEUM_IN, SLOT_PETROLEUM_OUT);
+
+        if (changed) this.setChanged();
+    }
+
+    /** {@code tanks[0].setType(12, slots)}: a fluid identifier in slot 12 retypes the input tank. */
+    private void applyIdentifierSlot() {
+        ItemStack stack = this.items.get(SLOT_FLUID_ID);
+        if (stack.isEmpty() || !(stack.getItem() instanceof ItemFluidIdentifier)) return;
+        HbmFluid type = ItemFluidIdentifier.getPrimary(stack);
+        if (this.tanks[0].getTankType() != type) this.tanks[0].setTankType(type);
+    }
+
+    /**
+     * {@code refine()}: look up the recipe for the input tank type, retype the four output tanks,
+     * then run one 100 mB / 5 HE operation if the outputs have room.
+     */
+    private boolean refine() {
+        RefineryRecipe recipe = RefineryRecipes.find(this.level, this.tanks[0].getTankType());
+        if (recipe == null) {
+            boolean changed = false;
+            for (int i = 1; i < this.tanks.length; i++) {
+                changed |= this.tanks[i].getTankType() != HbmFluids.NONE;
+                this.tanks[i].setTankType(HbmFluids.NONE);
+            }
+            return changed;
+        }
+
+        boolean changed = false;
+        for (int i = 0; i < RefineryRecipe.OUTPUT_COUNT; i++) {
+            HbmFluid type = recipe.output(i).fluid();
+            changed |= this.tanks[i + 1].getTankType() != type;
+            this.tanks[i + 1].setTankType(type);
+        }
+
+        if (this.power < POWER_PER_OPERATION || this.tanks[0].getFill() < INPUT_PER_OPERATION) return changed;
+
+        for (int i = 0; i < RefineryRecipe.OUTPUT_COUNT; i++) {
+            if (this.tanks[i + 1].getFill() + recipe.output(i).amount() > this.tanks[i + 1].getMaxFill()) return changed;
+        }
+
+        this.isOn = true;
+        this.tanks[0].setFill(this.tanks[0].getFill() - INPUT_PER_OPERATION);
+        for (int i = 0; i < RefineryRecipe.OUTPUT_COUNT; i++) {
+            this.tanks[i + 1].setFill(this.tanks[i + 1].getFill() + recipe.output(i).amount());
+        }
+
+        this.sulfur++;
+        if (this.sulfur >= MAX_SULFUR) {
+            this.sulfur -= MAX_SULFUR;
+            this.insertSolid(recipe.solid());
+        }
+
+        this.power -= POWER_PER_OPERATION;
+        return true;
+    }
+
+    /** The {@code slots[11]} insertion half of {@code refine()}. */
+    private void insertSolid(ItemStack out) {
+        if (out.isEmpty()) return;
+        ItemStack existing = this.items.get(SLOT_SULFUR_OUT);
+        if (existing.isEmpty()) {
+            this.items.set(SLOT_SULFUR_OUT, out.copy());
+            return;
+        }
+        if (ItemStack.isSameItemSameTags(existing, out) && existing.getCount() + out.getCount() <= existing.getMaxStackSize()) {
+            existing.grow(out.getCount());
+        }
+    }
+
+    public long getPowerScaled(long scale) {
+        return (this.power * scale) / MAX_POWER;
+    }
+
+    public ContainerData data() { return this.data; }
+
+    /// PORTS ///
+
+    /** {@code getPorts()}: the eight {@code TilePortShapes.refinery} definitions. */
+    public List<RefineryLayout.Port> getPorts() {
+        return RefineryLayout.ports(this.worldPosition);
+    }
+
+    /// MENU AND INVENTORY ///
+
+    @Override public Component getDisplayName() { return Component.translatable("container.hbm.machineRefinery"); }
+
+    @Override @Nullable public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new RefineryMenu(id, inventory, this, this.data);
+    }
+
+    @Override public int getContainerSize() { return this.items.size(); }
+    @Override public boolean isEmpty() { return this.items.stream().allMatch(ItemStack::isEmpty); }
+    @Override public ItemStack getItem(int slot) { return this.items.get(slot); }
+
+    @Override public ItemStack removeItem(int slot, int count) {
+        ItemStack result = ContainerHelper.removeItem(this.items, slot, count);
+        if (!result.isEmpty()) this.setChanged();
+        return result;
+    }
+
+    @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(this.items, slot); }
+
+    @Override public void setItem(int slot, ItemStack stack) {
+        this.items.set(slot, stack);
+        if (stack.getCount() > this.getMaxStackSize()) stack.setCount(this.getMaxStackSize());
+        this.setChanged();
+    }
+
+    @Override public boolean stillValid(Player player) { return net.minecraft.world.Container.stillValidBlockEntity(this, player); }
+    @Override public void clearContent() { this.items.clear(); this.setChanged(); }
+
+    /** {@code slot_access}: pipes only reach the sulfur output. */
+    @Override public int[] getSlotsForFace(Direction side) { return new int[]{SLOT_SULFUR_OUT}; }
+    /** {@code isItemValidForSlot} is always false; the original container's plain Slots still accept manual input. */
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) { return false; }
+    /** {@code canInsertItem} delegates to {@code isItemValidForSlot}, which is always false. */
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return false; }
+    @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == SLOT_SULFUR_OUT; }
+
+    /// FLUID AND POWER NETWORKS ///
+
+    @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }
+    @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[]{this.tanks[1], this.tanks[2], this.tanks[3], this.tanks[4]}; }
+    @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[]{this.tanks[0]}; }
+
+    /** {@code canConnect}: every side except the bottom one. */
+    @Override public boolean canConnect(HbmFluid type, Direction side) { return side != null && side != Direction.DOWN; }
+
+    @Override public long getPower() { return this.power; }
+    @Override public void setPower(long power) { this.power = Math.max(0L, Math.min(power, MAX_POWER)); }
+    @Override public long getMaxPower() { return MAX_POWER; }
+
+    @Override public boolean isLoaded() { return this.loaded && !this.isRemoved() && this.level != null; }
+
+    @Override public void onChunkUnloaded() {
+        this.loaded = false;
+        super.onChunkUnloaded();
+    }
+
+    @Override public void setRemoved() {
+        this.loaded = false;
+        super.setRemoved();
+    }
+
+    /// NBT ///
+
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
+        ContainerHelper.loadAllItems(tag, this.items);
+        this.power = tag.getLong("power");
+        this.tanks[0].readFromNBT(tag, "input");
+        this.tanks[1].readFromNBT(tag, "heavy");
+        this.tanks[2].readFromNBT(tag, "naphtha");
+        this.tanks[3].readFromNBT(tag, "light");
+        this.tanks[4].readFromNBT(tag, "petroleum");
+        this.sulfur = tag.getInt("sulfur");
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, this.items);
+        tag.putLong("power", this.power);
+        this.tanks[0].writeToNBT(tag, "input");
+        this.tanks[1].writeToNBT(tag, "heavy");
+        this.tanks[2].writeToNBT(tag, "naphtha");
+        this.tanks[3].writeToNBT(tag, "light");
+        this.tanks[4].writeToNBT(tag, "petroleum");
+        tag.putInt("sulfur", this.sulfur);
+    }
+}

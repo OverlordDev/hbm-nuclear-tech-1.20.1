@@ -1,0 +1,27 @@
+{
+  "type": "hbm:refinery",
+  "input": {
+    "fluid": "HOTOIL"
+  },
+  "outputs": [
+    {
+      "fluid": "HEAVYOIL",
+      "amount": 50
+    },
+    {
+      "fluid": "NAPHTHA",
+      "amount": 25
+    },
+    {
+      "fluid": "LIGHTOIL",
+      "amount": 15
+    },
+    {
+      "fluid": "PETROLEUM",
+      "amount": 10
+    }
+  ],
+  "solid": {
+    "item": "hbm:sulfur"
+  }
+}

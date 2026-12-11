@@ -26,22 +26,27 @@ import java.util.Map;
  * pass of {@code com.hbm.inventory.fluid.Fluids}, restricted to the fluids stage 1 needs.
  *
  * <p>{@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER}, {@link #STEAM},
- * {@link #SPENTSTEAM}, {@link #OIL}, {@link #GAS} and {@link #DIESEL} exist. Adding the full 1.7.10
- * table would register ~150 ids that no ported machine can use yet; further fluids are added
- * together with the machines that consume them. Ids are assigned in declaration order and never
- * reused, so {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE} is 2, {@link #WATER} is 3,
- * {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5, {@link #OIL} is 6, {@link #GAS} is 7 and
- * {@link #DIESEL} is 8. DIESEL is appended after GAS instead of taking its original table slot so
- * the ids of the already-ported fluids stay stable.</p>
+ * {@link #SPENTSTEAM}, {@link #OIL}, {@link #GAS}, {@link #DIESEL} and the five oil fractions
+ * {@link #HOTOIL}, {@link #HEAVYOIL}, {@link #NAPHTHA}, {@link #LIGHTOIL} and {@link #PETROLEUM}
+ * exist. Adding the full 1.7.10 table would register ~150 ids that no ported machine can use yet;
+ * further fluids are added together with the machines that consume them. Ids are assigned in
+ * declaration order and never reused, so {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE}
+ * is 2, {@link #WATER} is 3, {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5, {@link #OIL} is 6,
+ * {@link #GAS} is 7, {@link #DIESEL} is 8, {@link #HOTOIL} is 9, {@link #HEAVYOIL} is 10,
+ * {@link #NAPHTHA} is 11, {@link #LIGHTOIL} is 12 and {@link #PETROLEUM} is 13. DIESEL and the oil
+ * fractions are appended instead of taking their original table slots so the ids of the
+ * already-ported fluids stay stable.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
  * {@code eff_steam_heatex} 0.25 and steam its {@code eff_steam_turbine} 1.0 and
  * {@code eff_steam_cool} 0.5. Steps whose produced fluid is not ported yet (HOTSTEAM,
- * SUPERHOTSTEAM, ULTRAHOTSTEAM, HOTOIL) are omitted; the trait data structures still accept them
- * and, unlike the original, {@code FT_Heatable.getFirstStep()} returns {@code null} for such an
- * empty trait. AIRBLAST itself is only GASEOUS in the original; the 5 TU/1 mB AIR -> AIRBLAST
- * heating step belongs to {@code Fluids.AIR}, which is not ported.</p>
+ * SUPERHOTSTEAM, ULTRAHOTSTEAM) are omitted; the trait data structures still accept them and,
+ * unlike the original, {@code FT_Heatable.getFirstStep()} returns {@code null} for such an empty
+ * trait. OIL now heats to HOTOIL (10 TU per 1 mB, 1 mB out) and HOTOIL cools back to OIL in the
+ * heat exchanger, because the refinery needs the hot crude type. AIRBLAST itself is only GASEOUS
+ * in the original; the 5 TU/1 mB AIR -> AIRBLAST heating step belongs to {@code Fluids.AIR}, which
+ * is not ported.</p>
  *
  * <p>This is not the Forge fluid registry. {@code com.hbm.port.fluid.HbmFluids} registers the
  * Forge {@code Fluid}/{@code FluidType} objects used by the blast furnace and by external pipes;
@@ -79,6 +84,32 @@ public final class HbmFluids {
      * FT_Combustible(HIGH, 500,000), LIQUID and P_FUEL. Appended after GAS, id 8.
      */
     public static final HbmFluid DIESEL = create("DIESEL", 0xF2EED5, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.HOTOIL}: colour 0x300900, 350 K, LIQUID, VISCOUS, P_OIL and the
+     * {@code FT_Coolable(OIL, 1, 1, 10)} heat-exchanger step. Id 9, appended after DIESEL so the
+     * ids of the earlier fluids stay stable.
+     */
+    public static final HbmFluid HOTOIL = create("HOTOIL", 0x300900, 350);
+    /**
+     * {@code Fluids.HEAVYOIL}: colour 0x141312, room temperature, FT_Flammable(50,000),
+     * FT_Combustible(LOW, 25,000), LIQUID, VISCOUS and P_OIL. Id 10.
+     */
+    public static final HbmFluid HEAVYOIL = create("HEAVYOIL", 0x141312, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.NAPHTHA}: colour 0x595744, room temperature, FT_Flammable(125,000),
+     * FT_Combustible(MEDIUM, 200,000), LIQUID, VISCOUS and P_FUEL. Id 11.
+     */
+    public static final HbmFluid NAPHTHA = create("NAPHTHA", 0x595744, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.LIGHTOIL}: colour 0x8c7451, room temperature, FT_Flammable(200,000),
+     * FT_Combustible(MEDIUM, 500,000), LIQUID and P_FUEL. Id 12.
+     */
+    public static final HbmFluid LIGHTOIL = create("LIGHTOIL", 0x8C7451, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.PETROLEUM}: colour 0x7cb7c9, room temperature, FT_Flammable(25,000), GASEOUS
+     * and P_GAS. Id 13.
+     */
+    public static final HbmFluid PETROLEUM = create("PETROLEUM", 0x7CB7C9, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -115,6 +146,12 @@ public final class HbmFluids {
         GAS.addTraits(new FT_Flammable(10_000), GASEOUS, P_GAS);
         DIESEL.addTraits(new FT_Flammable(200_000), new FT_Combustible(FuelGrade.HIGH, 500_000), LIQUID, P_FUEL);
 
+        HOTOIL.addTraits(LIQUID, VISCOUS, P_OIL);
+        HEAVYOIL.addTraits(new FT_Flammable(50_000), new FT_Combustible(FuelGrade.LOW, 25_000), LIQUID, VISCOUS, P_OIL);
+        NAPHTHA.addTraits(new FT_Flammable(125_000), new FT_Combustible(FuelGrade.MEDIUM, 200_000), LIQUID, VISCOUS, P_FUEL);
+        LIGHTOIL.addTraits(new FT_Flammable(200_000), new FT_Combustible(FuelGrade.MEDIUM, 500_000), LIQUID, P_FUEL);
+        PETROLEUM.addTraits(new FT_Flammable(25_000), GASEOUS, P_GAS);
+
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;
         double effSteamHeatEx = 0.25D;
@@ -131,8 +168,9 @@ public final class HbmFluids {
                 .setEff(CoolingType.HEATEXCHANGER, effSteamCool));
 
         OIL.addTrait(new FT_Heatable().setEff(HeatingType.BOILER, 1.0D)
-                .setEff(HeatingType.HEATEXCHANGER, 1.0D));
-        // Original step 10 TU/1 mB -> HOTOIL/1 mB; HOTOIL is not ported yet.
+                .setEff(HeatingType.HEATEXCHANGER, 1.0D)
+                .addStep(10, 1, HOTOIL, 1));
+        HOTOIL.addTrait(new FT_Coolable(OIL, 1, 1, 10).setEff(CoolingType.HEATEXCHANGER, 1.0D));
     }
 
     private HbmFluids() { }
