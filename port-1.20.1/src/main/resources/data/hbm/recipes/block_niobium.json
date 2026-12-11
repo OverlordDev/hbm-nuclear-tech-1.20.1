@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_niobium"
+    }
+  },
+  "result": {
+    "item": "hbm:block_niobium",
+    "count": 1
+  }
+}

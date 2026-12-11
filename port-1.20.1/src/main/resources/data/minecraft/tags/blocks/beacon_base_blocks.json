@@ -29,6 +29,9 @@
     "hbm:block_thorium_fuel",
     "hbm:block_plutonium_fuel",
     "hbm:block_mox_fuel",
-    "hbm:block_pu_mix"
+    "hbm:block_pu_mix",
+    "hbm:block_niobium",
+    "hbm:block_tantalium",
+    "hbm:block_bismuth"
   ]
 }

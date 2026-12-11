@@ -1,0 +1,23 @@
+{
+  "item.hbm.ingot_niobium": "Niobium Ingot",
+  "item.hbm.nugget_niobium": "Niobium Nugget",
+  "item.hbm.powder_niobium": "Niobium Powder",
+  "item.hbm.ingot_tantalium": "Tantalum Ingot",
+  "item.hbm.nugget_tantalium": "Tantalum Nugget",
+  "item.hbm.powder_tantalium": "Tantalum Powder",
+  "item.hbm.ingot_bismuth": "Bismuth Ingot",
+  "item.hbm.nugget_bismuth": "Bismuth Nugget",
+  "item.hbm.powder_bismuth": "Bismuth Powder",
+  "item.hbm.billet_bismuth": "Bismuth Billet",
+  "item.hbm.plate_bismuth": "Bismuth Compound Plate",
+  "item.hbm.plate_gold": "Gold Plate",
+  "item.hbm.powder_gold": "Gold Powder",
+  "block.hbm.block_niobium": "Block of Niobium",
+  "block.hbm.block_tantalium": "Block of Tantalum",
+  "block.hbm.block_bismuth": "Block of Bismuth",
+  "item.hbm.ingot_tantalium.desc": "'Tantalum'",
+  "item.hbm.ingot_tantalium.desc.P11": "AKA Tantalum.",
+  "item.hbm.powder_tantalium.desc": "'Tantalum'",
+  "item.hbm.powder_tantalium.desc.P11": "AKA Tantalum.",
+  "item.hbm.plate_bismuth.desc": "Guys, It's Bismuth's alchemical symbol, I swear."
+}

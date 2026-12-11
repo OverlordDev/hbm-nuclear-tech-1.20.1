@@ -1,0 +1,23 @@
+{
+  "item.hbm.ingot_niobium": "ニオブインゴット",
+  "item.hbm.nugget_niobium": "ニオブ塊",
+  "item.hbm.powder_niobium": "ニオブの粉",
+  "item.hbm.ingot_tantalium": "タンタルインゴット",
+  "item.hbm.nugget_tantalium": "タンタル塊",
+  "item.hbm.powder_tantalium": "タンタルの粉",
+  "item.hbm.ingot_bismuth": "ビスマスインゴット",
+  "item.hbm.nugget_bismuth": "ビスマス塊",
+  "item.hbm.powder_bismuth": "ビスマスの粉",
+  "item.hbm.billet_bismuth": "ビスマスビレット",
+  "item.hbm.plate_bismuth": "ビスマス複合プレート",
+  "item.hbm.plate_gold": "金プレート",
+  "item.hbm.powder_gold": "金の粉",
+  "block.hbm.block_niobium": "ニオブブロック",
+  "block.hbm.block_tantalium": "タンタルブロック",
+  "block.hbm.block_bismuth": "ビスマスブロック",
+  "item.hbm.ingot_tantalium.desc": "『Tantalum』",
+  "item.hbm.ingot_tantalium.desc.P11": "AKA Tantalum.",
+  "item.hbm.powder_tantalium.desc": "『Tantalum』",
+  "item.hbm.powder_tantalium.desc.P11": "AKA Tantalum.",
+  "item.hbm.plate_bismuth.desc": "みんな、これビスマスの錬金術記号なんだってば。本当だよ。."
+}
