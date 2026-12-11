@@ -1,0 +1,29 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": [
+    {
+      "item": "hbm:ore_uranium"
+    },
+    {
+      "item": "hbm:ore_nether_uranium"
+    }
+  ],
+  "outputs": [
+    {
+      "item": "hbm:powder_uranium",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_uranium",
+      "count": 1
+    },
+    {
+      "item": "hbm:nugget_ra226",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

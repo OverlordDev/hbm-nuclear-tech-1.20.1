@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:ore_thorium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_thorium",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_thorium",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_uranium",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

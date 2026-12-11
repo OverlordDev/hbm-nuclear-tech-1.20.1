@@ -1,0 +1,11 @@
+{
+  "block.centrifuge_operate": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "block/centrifuge_operate",
+        "stream": false
+      }
+    ]
+  }
+}
