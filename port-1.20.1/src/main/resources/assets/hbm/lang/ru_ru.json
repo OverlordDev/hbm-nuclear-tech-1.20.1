@@ -12,5 +12,12 @@
   "item.hbm.ingot_titanium": "Титановый слиток",
   "item.hbm.powder_titanium": "Титановый порошок",
   "item.hbm.ingot_tungsten": "Вольфрамовый слиток",
-  "item.hbm.powder_tungsten": "Вольфрамовый порошок"
+  "item.hbm.powder_tungsten": "Вольфрамовый порошок",
+  "block.hbm.block_copper": "Медный блок",
+  "block.hbm.block_red_copper": "Блок красной меди",
+  "block.hbm.block_steel": "Стальной блок",
+  "block.hbm.block_lead": "Свинцовый блок",
+  "block.hbm.block_aluminium": "Алюминиевый блок",
+  "block.hbm.block_titanium": "Титановый блок",
+  "block.hbm.block_tungsten": "Вольфрамовый блок"
 }

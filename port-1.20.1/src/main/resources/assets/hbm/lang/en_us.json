@@ -12,5 +12,12 @@
   "item.hbm.ingot_titanium": "Titanium Ingot",
   "item.hbm.powder_titanium": "Titanium Powder",
   "item.hbm.ingot_tungsten": "Tungsten Ingot",
-  "item.hbm.powder_tungsten": "Tungsten Powder"
+  "item.hbm.powder_tungsten": "Tungsten Powder",
+  "block.hbm.block_copper": "Block of Copper",
+  "block.hbm.block_red_copper": "Block of Red Copper",
+  "block.hbm.block_steel": "Block of Steel",
+  "block.hbm.block_lead": "Block of Lead",
+  "block.hbm.block_aluminium": "Block of Aluminium",
+  "block.hbm.block_titanium": "Block of Titanium",
+  "block.hbm.block_tungsten": "Block of Tungsten"
 }

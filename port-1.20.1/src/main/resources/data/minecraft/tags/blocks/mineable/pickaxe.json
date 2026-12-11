@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:block_copper",
+    "hbm:block_red_copper",
+    "hbm:block_steel",
+    "hbm:block_lead",
+    "hbm:block_aluminium",
+    "hbm:block_titanium",
+    "hbm:block_tungsten"
+  ]
+}

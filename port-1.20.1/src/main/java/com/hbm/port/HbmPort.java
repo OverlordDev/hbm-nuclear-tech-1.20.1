@@ -1,7 +1,11 @@
 package com.hbm.port;
 
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -13,6 +17,7 @@ import net.minecraftforge.registries.RegistryObject;
 @Mod(HbmPort.MOD_ID)
 public class HbmPort {
     public static final String MOD_ID = "hbm";
+    private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
     public static final RegistryObject<Item> INGOT_COPPER = ITEMS.register("ingot_copper", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> POWDER_COPPER = ITEMS.register("powder_copper", () -> new Item(new Item.Properties()));
@@ -29,13 +34,40 @@ public class HbmPort {
     public static final RegistryObject<Item> INGOT_TUNGSTEN = ITEMS.register("ingot_tungsten", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> POWDER_TUNGSTEN = ITEMS.register("powder_tungsten", () -> new Item(new Item.Properties()));
 
+    public static final RegistryObject<Block> BLOCK_COPPER = registerMetalBlock("copper", 20.0F);
+    public static final RegistryObject<Block> BLOCK_RED_COPPER = registerMetalBlock("red_copper", 25.0F);
+    public static final RegistryObject<Block> BLOCK_STEEL = registerMetalBlock("steel", 50.0F);
+    public static final RegistryObject<Block> BLOCK_LEAD = registerMetalBlock("lead", 50.0F);
+    public static final RegistryObject<Block> BLOCK_ALUMINIUM = registerMetalBlock("aluminium", 20.0F);
+    public static final RegistryObject<Block> BLOCK_TITANIUM = registerMetalBlock("titanium", 50.0F);
+    public static final RegistryObject<Block> BLOCK_TUNGSTEN = registerMetalBlock("tungsten", 20.0F);
+
+
+    private static RegistryObject<Block> registerMetalBlock(String metal, float resistance) {
+        String name = "block_" + metal;
+        RegistryObject<Block> block = BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of()
+                .strength(5.0F, resistance).sound(SoundType.METAL).requiresCorrectToolForDrops()));
+        ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        return block;
+    }
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(this::addCreativeItems);
     }
 
     private void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(BLOCK_COPPER);
+            event.accept(BLOCK_RED_COPPER);
+            event.accept(BLOCK_STEEL);
+            event.accept(BLOCK_LEAD);
+            event.accept(BLOCK_ALUMINIUM);
+            event.accept(BLOCK_TITANIUM);
+            event.accept(BLOCK_TUNGSTEN);
+        }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(INGOT_COPPER);
             event.accept(POWDER_COPPER);
