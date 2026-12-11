@@ -7,21 +7,28 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /** Port of {@code ContainerFirebox}: slots, open/close counter and shift-click ranges. */
 public class FireboxMenu extends AbstractContainerMenu {
-    private final Container container;
+    protected final Container container;
     private final ContainerData data;
 
-    public FireboxMenu(int id, Inventory inventory) { this(id, inventory, new SimpleContainer(2), new SimpleContainerData(9)); }
+    public FireboxMenu(int id, Inventory inventory) {
+        this(FireboxRegistration.FIREBOX_MENU.get(), id, inventory, new SimpleContainer(2), new SimpleContainerData(11));
+    }
 
     public FireboxMenu(int id, Inventory inventory, Container container, ContainerData data) {
-        super(FireboxRegistration.FIREBOX_MENU.get(), id);
+        this(FireboxRegistration.FIREBOX_MENU.get(), id, inventory, container, data);
+    }
+
+    protected FireboxMenu(MenuType<?> type, int id, Inventory inventory, Container container, ContainerData data) {
+        super(type, id);
         checkContainerSize(container, 2);
-        checkContainerDataCount(data, 9);
+        checkContainerDataCount(data, 11);
         this.container = container;
         this.data = data;
 
@@ -44,6 +51,7 @@ public class FireboxMenu extends AbstractContainerMenu {
     public int burnHeat() { return data.get(4); }
     public int heat() { return ShortSync.join(data.get(5), data.get(6)); }
     public boolean wasOn() { return data.get(8) != 0; }
+    public int maxHeat() { return ShortSync.join(data.get(9), data.get(10)); }
 
     @Override public boolean stillValid(Player player) { return container.stillValid(player); }
 

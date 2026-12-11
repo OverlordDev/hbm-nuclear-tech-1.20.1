@@ -3,6 +3,7 @@ package com.hbm.port.machine.anvil;
 import com.hbm.port.HbmPort;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.machine.firebox.FireboxRegistration;
+import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import java.util.ArrayList;
 import java.util.List;
@@ -75,6 +76,20 @@ public final class AnvilRecipes {
                 AnvilIngredient.tag("forge:plates/steel", 8),
                 AnvilIngredient.tag("forge:ingots/copper", 8)
         }, new AnvilOutput(new ItemStack(FireboxRegistration.FIREBOX_ITEM.get()))).setTier(2));
+
+        // AnvilRecipes lines 266-270: 16 firebricks, 4 steel plates, 8 copper ingots.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(HbmPort.INGOT_FIREBRICK.get()), 16),
+                AnvilIngredient.tag("forge:plates/steel", 4),
+                AnvilIngredient.tag("forge:ingots/copper", 8)
+        }, new AnvilOutput(new ItemStack(OvenRegistration.HEATER_OVEN_ITEM.get()))).setTier(2));
+
+        // AnvilRecipes lines 273-277: 8 stone, 2 steel plates, 4 iron ingots.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.STONE), 8),
+                AnvilIngredient.tag("forge:plates/steel", 2),
+                AnvilIngredient.tag("forge:ingots/iron", 4)
+        }, new AnvilOutput(new ItemStack(OvenRegistration.ASHPIT_ITEM.get()))).setTier(2));
 
         // AnvilRecipes lines 305-312: 16 stone bricks, 4 iron ingots, 16 steel plates, 8 copper ingots, 16 grates.
         CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
