@@ -470,5 +470,14 @@
   "block.hbm.machine_liquefactor": "Industrial Liquefaction Machine",
   "block.hbm.machine_solidifier": "Industrial Solidification Machine",
   "container.hbm.machineLiquefactor": "Upłynniacz",
-  "container.hbm.machineSolidifier": "Utwardzacz"
+  "container.hbm.machineSolidifier": "Utwardzacz",
+  "block.hbm.machine_refinery": "Oil Refinery",
+  "tile.machine_refinery.name": "Oil Refinery",
+  "container.machineRefinery": "Rafineria ropy",
+  "hbmfluid.hotoil": "Gorąca ropa naftowa",
+  "hbmfluid.heavyoil": "Ciężka ropa naftowa",
+  "hbmfluid.naphtha": "Nafta",
+  "hbmfluid.lightoil": "Lekki olej",
+  "hbmfluid.petroleum": "Gaz z ropy naftowej",
+  "container.hbm.machineRefinery": "Rafineria ropy"
 }

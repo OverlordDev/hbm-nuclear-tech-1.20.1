@@ -44,6 +44,7 @@ import com.hbm.port.machine.anvil.AnvilRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.oil.OilRegistration;
 import com.hbm.port.machine.oil.LiquefactorRegistration;
+import com.hbm.port.machine.oil.RefineryRegistration;
 import com.hbm.port.machine.press.PressRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
 import com.hbm.port.machine.shredder.ShredderRegistration;
@@ -233,6 +234,7 @@ public class HbmPort {
         SolarRegistration.register(modBus);
         OilRegistration.register(modBus);
         LiquefactorRegistration.register(modBus);
+        RefineryRegistration.register(modBus);
         FlareRegistration.register(modBus);
         DieselRegistration.register(modBus);
         BarrelRegistration.register(modBus);

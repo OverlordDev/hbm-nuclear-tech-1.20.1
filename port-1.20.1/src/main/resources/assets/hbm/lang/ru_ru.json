@@ -481,5 +481,14 @@
   "block.hbm.machine_liquefactor": "Промышленный разжижитель",
   "block.hbm.machine_solidifier": "Промышленный отвердитель",
   "container.hbm.machineLiquefactor": "Разжижитель",
-  "container.hbm.machineSolidifier": "Отвердитель"
+  "container.hbm.machineSolidifier": "Отвердитель",
+  "block.hbm.machine_refinery": "Нефтеперерабатывающий завод",
+  "tile.machine_refinery.name": "Нефтеперерабатывающий завод",
+  "container.machineRefinery": "Нефтеперерабатывающий завод",
+  "hbmfluid.hotoil": "Горячая сырая нефть",
+  "hbmfluid.heavyoil": "Тяжёлая нефть",
+  "hbmfluid.naphtha": "Нафта",
+  "hbmfluid.lightoil": "Лёгкая нефть",
+  "hbmfluid.petroleum": "Попутный нефтяной газ",
+  "container.hbm.machineRefinery": "Нефтеперерабатывающий завод"
 }

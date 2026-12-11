@@ -481,5 +481,14 @@
   "block.hbm.machine_liquefactor": "工业液化机",
   "block.hbm.machine_solidifier": "工业固化机",
   "container.hbm.machineLiquefactor": "液化机",
-  "container.hbm.machineSolidifier": "固化机"
+  "container.hbm.machineSolidifier": "固化机",
+  "block.hbm.machine_refinery": "炼油厂",
+  "tile.machine_refinery.name": "炼油厂",
+  "container.machineRefinery": "炼油厂",
+  "hbmfluid.hotoil": "热原油",
+  "hbmfluid.heavyoil": "重油",
+  "hbmfluid.naphtha": "石脑油",
+  "hbmfluid.lightoil": "轻油",
+  "hbmfluid.petroleum": "石油气",
+  "container.hbm.machineRefinery": "炼油厂"
 }

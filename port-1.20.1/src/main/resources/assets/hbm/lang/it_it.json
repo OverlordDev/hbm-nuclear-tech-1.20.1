@@ -475,5 +475,14 @@
   "block.hbm.machine_liquefactor": "Industrial Liquefaction Machine",
   "block.hbm.machine_solidifier": "Industrial Solidification Machine",
   "container.hbm.machineLiquefactor": "Liquefactor",
-  "container.hbm.machineSolidifier": "Solidifier"
+  "container.hbm.machineSolidifier": "Solidifier",
+  "block.hbm.machine_refinery": "Oil Refinery",
+  "tile.machine_refinery.name": "Oil Refinery",
+  "container.machineRefinery": "Oil Refinery",
+  "hbmfluid.hotoil": "Hot Crude Oil",
+  "hbmfluid.heavyoil": "Heavy Oil",
+  "hbmfluid.naphtha": "Naphtha",
+  "hbmfluid.lightoil": "Light Oil",
+  "hbmfluid.petroleum": "Petroleum Gas",
+  "container.hbm.machineRefinery": "Oil Refinery"
 }

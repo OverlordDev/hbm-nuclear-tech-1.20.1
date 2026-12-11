@@ -85,9 +85,6 @@ public final class OilRegistration {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         modBus.addListener(OilRegistration::addCreativeItems);
-        // The refinery shares this package and this already-wired entry point, so HbmPort does not
-        // need another call. RefineryRegistration.register is idempotent.
-        RefineryRegistration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

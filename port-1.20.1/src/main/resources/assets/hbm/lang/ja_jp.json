@@ -481,5 +481,14 @@
   "block.hbm.machine_liquefactor": "工業用液化装置",
   "block.hbm.machine_solidifier": "工業用固化装置",
   "container.hbm.machineLiquefactor": "液化装置",
-  "container.hbm.machineSolidifier": "液化装置"
+  "container.hbm.machineSolidifier": "液化装置",
+  "block.hbm.machine_refinery": "原油精製装置",
+  "tile.machine_refinery.name": "原油精製装置",
+  "container.machineRefinery": "原油精製装置",
+  "hbmfluid.hotoil": "高温原油",
+  "hbmfluid.heavyoil": "重質油",
+  "hbmfluid.naphtha": "ナフサ",
+  "hbmfluid.lightoil": "軽質油",
+  "hbmfluid.petroleum": "石油ガス",
+  "container.hbm.machineRefinery": "原油精製装置"
 }
