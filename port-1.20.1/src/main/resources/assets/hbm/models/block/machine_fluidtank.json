@@ -1,0 +1,11 @@
+{
+  "loader": "forge:obj",
+  "model": "hbm:models/fluidtank.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "hbm:models/tank"
+  },
+  "mtl_override": "hbm:models/fluidtank.mtl"
+}
