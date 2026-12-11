@@ -1,29 +1,169 @@
 ﻿Parallel Configuration Cache is an incubating feature.
 Configuration on demand is an incubating feature.
-Minecraft Maven is up-to-date, took 0:00.695
+Minecraft Maven is up-to-date, took 0:00.656
 Reusing configuration cache.
 > Task :processTestResources NO-SOURCE
 > Task :slimeLauncherMetadataForForge UP-TO-DATE
+> Task :processResources
 
 > Task :compileJava
-.\gradlew.bat : C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\m
-achine\anvil\AnvilGameTests.java:249: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been d
-eprecated and marked for removal
+.\gradlew.bat : C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\b
+lock\colored\ColoredConcreteGameTests.java:46: warning: [removal] ResourceLocation(String,String) in ResourceLocation h
+as been deprecated and marked for removal
 строка:1 знак:107
 + ... un\world }; .\gradlew.bat build runGameTestServer --console=plain 2>& ...
 +                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (C:\Users\negroz...ked for removal:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
+            if (!BuiltInRegistries.BLOCK.getKey(block).equals(new ResourceLocation(HbmPort.MOD_ID, name))) {
+                                                              ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\block\colored\Col
+oredConcreteGameTests.java:88: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecat
+ed and marked for removal
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                          ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\block\colored\Col
+oredConcreteGameTests.java:120: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been depreca
+ted and marked for removal
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                          ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\block\deco\DecoGa
+meTests.java:75: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked 
+for removal
+            if (!BuiltInRegistries.BLOCK.getKey(block).equals(new ResourceLocation(HbmPort.MOD_ID, name))) {
+                                                              ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\block\deco\DecoGa
+meTests.java:243: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked
+ for removal
+                .byKey(new ResourceLocation(HbmPort.MOD_ID, "basalt_smooth_from_smelting"))
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\block\deco\DecoGa
+meTests.java:271: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked
+ for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                      ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\fluid\container\C
+ontainerRegistration.java:104: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecat
+ed and marked for removal
+        helper.register(new ResourceLocation(HbmPort.MOD_ID, name), item);
+                        ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\fluid\HbmFluids.j
+ava:34: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for remov
+al
+                    private final ResourceLocation texture = new ResourceLocation("hbm", "fluid/" + name);
+                                                             ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\HbmPort.java:189:
+ warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+                                                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\anvil\Anv
+ilGameTests.java:249: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and ma
+rked for removal
                 .byKey(new ResourceLocation("hbm", name)).orElseThrow(() -> new IllegalStateException("Missing recipe "
  + name));
                        ^
 C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\anvil\Anv
-ilScreen.java:28: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked
- for removal
-    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_anvil.png"
-);
+ilNetwork.java:12: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marke
+d for removal
+            .named(new ResourceLocation(HbmPort.MOD_ID, "anvil"))
+                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\assembly\
+AssemblyDataGameTests.java:157: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been depreca
+ted and marked for removal
+                    : BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "ingot_" + material));
+                                                 ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\assembly\
+AssemblyDataGameTests.java:158: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been depreca
+ted and marked for removal
+            Item output = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "plate_" + material));
+                                                     ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\assembly\
+AssemblyDataGameTests.java:187: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been depreca
+ted and marked for removal
+            if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/" + skipped)).isPresen
+t()) {
+                                                           ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\assembly\
+AssemblyDataGameTests.java:201: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been depreca
+ted and marked for removal
+                .byKey(new ResourceLocation("hbm", "assembly/" + name))
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\assembly\
+AssemblyGameTests.java:130: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and mar
+ked for removal
+                .byKey(new ResourceLocation(RECIPE_COPPER)).orElseThrow(() -> new IllegalStateException("Missing plate_
+copper recipe"));
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\assembly\
+AssemblyGameTests.java:148: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated 
+and marked for removal
+        AssemblyRecipe counted = new AssemblyRecipe(new ResourceLocation("hbm", "test_counted"), inputs, new int[]{2, 1
+},
                                                     ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\centrifug
+e\CentrifugeGameTests.java:180: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been depreca
+ted and marked for removal
+        Recipe<?> raw = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "centrifuge_coal_ore"))
+                                                                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\centrifug
+e\CentrifugeRegistration.java:51: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been depre
+cated and marked for removal
+            () -> SoundEvent.createVariableRangeEvent(new ResourceLocation(HbmPort.MOD_ID, "block.centrifuge_operate"))
+);
+                                                      ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\ironfurna
+ce\IronFurnaceGameTests.java:253: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been depre
+cated and marked for removal
+                .byKey(new ResourceLocation("hbm", "furnace_iron")).orElseThrow(() -> new IllegalStateException("Missin
+g furnace_iron recipe"));
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\press\Pre
+ssClient.java:19: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked
+ for removal
+    private static final ResourceLocation HEAD_MODEL = new ResourceLocation(HbmPort.MOD_ID, "block/press_head");
+                                                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\press\Pre
+ssClient.java:29: warning: [removal] setRenderLayer(Block,RenderType) in ItemBlockRenderTypes has been deprecated and m
+arked for removal
+            ItemBlockRenderTypes.setRenderLayer(PressRegistration.PRESS.get(), RenderType.cutout());
+                                ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\press\Pre
+ssGameTests.java:294: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and ma
+rked for removal
+                .byKey(new ResourceLocation("hbm", "machine_press")).orElseThrow();
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\shredder\
+ShredderGameTests.java:118: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated 
+and marked for removal
+        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "shredder_stone")).orElse(null) == n
+ull) {
+                                                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\shredder\
+ShredderGameTests.java:122: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated 
+and marked for removal
+                .byKey(new ResourceLocation("hbm", "blades_steel")).orElse(null);
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\shredder\
+ShredderGameTests.java:124: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated 
+and marked for removal
+                .byKey(new ResourceLocation("hbm", "blades_titanium")).orElse(null);
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\shredder\
+ShredderGameTests.java:379: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated 
+and marked for removal
+                .byKey(new ResourceLocation("hbm", "shredder_ore_copper"))
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\shredder\
+ShredderGameTests.java:404: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated 
+and marked for removal
+        ShredderRecipe eighteen = serializer.fromJson(new ResourceLocation("hbm", "test_eighteen"), json);
+                                                      ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\shredder\
+ShredderGameTests.java:418: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated 
+and marked for removal
+            serializer.fromJson(new ResourceLocation("hbm", "test_nineteen"), json);
+                                ^
 C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\steelfurn
 ace\SteelFurnaceGameTests.java:262: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been dep
 recated and marked for removal
@@ -36,12 +176,221 @@ recated and marked for removal
                 .byKey(new ResourceLocation("hbm", "steel_grate")).orElseThrow(() -> new IllegalStateException("Missing
  steel_grate recipe"));
                        ^
-Note: C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\machine\anv
-il\AnvilGameTests.java uses or overrides a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-4 warnings
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\circuit\
+CircuitGameTests.java:56: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated an
+d marked for removal
+            ResourceLocation id = new ResourceLocation(HbmPort.MOD_ID, type.itemName());
+                                  ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\circuit\
+CircuitGameTests.java:91: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated an
+d marked for removal
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, def.name
+())).orElse(null);
+                                                                          ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\circuit\
+CircuitGameTests.java:132: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated a
+nd marked for removal
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, name)).o
+rElse(null);
+                                                                          ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\circuit\
+CircuitGameTests.java:171: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated a
+nd marked for removal
+            if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, name)).isPresent()) {
+                                                           ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\circuit\
+CircuitGameTests.java:238: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated a
+nd marked for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, name)).orEls
+e(null);
+                                                                      ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\circuit\
+CircuitGameTests.java:255: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated a
+nd marked for removal
+        return new ItemStack(BuiltInRegistries.ITEM.get(new ResourceLocation(HbmPort.MOD_ID, name)));
+                                                        ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\circuit\
+CircuitGameTests.java:259: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated a
+nd marked for removal
+        return TagKey.create(Registries.ITEM, new ResourceLocation("forge", path));
+                                              ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\circuit\
+CircuitRegistration.java:74: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated
+ and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, "item/" + type.sprite());
+               ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\Componen
+tsGameTests.java:20: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mar
+ked for removal
+        TagKey<net.minecraft.world.item.Item> tag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "plate
+s/polymer"));
+                                                                                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\Componen
+tsGameTests.java:29: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mar
+ked for removal
+        Recipe<?> tank = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "tank_steel")).orElse(n
+ull);
+                                                                    ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\Componen
+tsGameTests.java:38: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mar
+ked for removal
+        TagKey<net.minecraft.world.item.Item> ironTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "p
+lates/iron"));
+                                                                                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\Componen
+tsGameTests.java:50: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mar
+ked for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name)).orElse(null);
+                                                                      ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\Componen
+tsGameTests.java:60: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mar
+ked for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name)).orElse(null);
+                                                                      ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\ExtraMat
+erialsGameTests.java:180: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated an
+d marked for removal
+        return item != null && new ItemStack(item).is(TagKey.create(Registries.ITEM, new ResourceLocation("forge", path
+)));
+                                                                                     ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\ExtraMat
+erialsGameTests.java:184: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated an
+d marked for removal
+        return TagKey.create(Registries.BLOCK, new ResourceLocation("forge", path));
+                                               ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\ExtraMat
+erialsGameTests.java:188: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated an
+d marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\NetherOr
+esGameTests.java:30: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mar
+ked for removal
+            TagKey<Item> oreTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "ores/" + ore));
+                                                                 ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\NetherOr
+esGameTests.java:42: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mar
+ked for removal
+                    .getOptional(new ResourceLocation("hbm", "ore_nether_" + ore)).orElse(null);
+                                 ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\material\NetherOr
+esGameTests.java:52: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mar
+ked for removal
+                    .byKey(new ResourceLocation("hbm", "ingot_" + smelt[1] + "_from_nether_" + smelt[0])).orElse(null);
+                           ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:54: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+        TagKey<Block> beaconBase = TagKey.create(Registries.BLOCK, new ResourceLocation("minecraft", "beacon_base_block
+s"));
+                                                                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:56: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+            var ingot = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "ingot_" + metal));
+                                                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:57: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+            var powder = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "powder_" + metal));
+                                                    ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:58: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+            var block = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "block_" + metal));
+                                                    ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:67: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+            var ore = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "ore_" + metal));
+                                                  ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:68: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+            var ingot = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "ingot_" + metal));
+                                                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:71: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+                    .getOptional(new ResourceLocation("hbm", "ore_" + metal))
+                                 ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:85: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+                .getOptional(new ResourceLocation("hbm", "ore_aluminium"))
+                             ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:95: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+            TagKey<Item> ingotTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "ingots/" + entry[1]))
+;
+                                                                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:96: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
 
-> Task :processResources UP-TO-DATE
+            TagKey<Item> dustTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "dusts/" + entry[1]));
+                                                                  ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:97: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+            var ingot = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "ingot_" + entry[0]));
+                                                   ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:98: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for rem
+oval
+            var powder = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "powder_" + entry[0]));
+                                                    ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:106: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for re
+moval
+            var ore = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "ore_" + mineral));
+                                                  ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:107: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for re
+moval
+            var block = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "block_" + mineral));
+                                                    ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:108: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for re
+moval
+            var item = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", mineral));
+                                                  ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:205: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for re
+moval
+        var recipe = (CraftingRecipe) helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "gunpowder
+_from_coal")).orElseThrow();
+                                                                                 ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:212: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for re
+moval
+        recipe = (CraftingRecipe) helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "flux_from_flu
+orite")).orElseThrow();
+                                                                             ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:226: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for re
+moval
+        var id = new ResourceLocation("hbm", "blast_steel_from_ingot");
+                 ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:443: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for re
+moval
+                .byKey(new ResourceLocation("hbm", "stamp_stone_flat_from_brick")).orElseThrow();
+                       ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\MaterialGameTests
+.java:453: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for re
+moval
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name))
+                                                                      ^
+C:\Users\negrozoido\Desktop\HBM 1.20.1\hbm-nuclear-tech-1.20.1\port-1.20.1\src\main\java\com\hbm\port\recipe\RecipePort
+GameTests.java:172: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and mark
+ed for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+71 warnings
 > Task :classes
 > Task :compileTestJava NO-SOURCE
 > Task :testClasses UP-TO-DATE
@@ -50,7 +399,7 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :jar
 
 > Task :runGameTestServer
-Slime Launcher setup is up-to-date, took 747ms
+Slime Launcher setup is up-to-date, took 763ms
 Launching using main class: cpw.mods.bootstraplauncher.BootstrapLauncher
 
 > Task :renameJar
@@ -58,96 +407,93 @@ Launching using main class: cpw.mods.bootstraplauncher.BootstrapLauncher
 > Task :build
 
 > Task :runGameTestServer
-2026-12-11 19:11:55,030 main WARN Advanced terminal features are not available in this environment
-[19:11:55] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgegametestserveruserdev, --gameDir, ., --fml.forgeVersion, 47.4.29, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
-[19:11:55] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
-[19:11:55] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgegametestserveruserdev
-[19:11:55] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/negrozoido/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23178!/ Service=ModLauncher Env=SERVER
-[19:11:55] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\javafmllanguage\1.20.1-47.4.29\fec026d9bcb93a85ef7a7cf841ba9221fabb8380\javafmllanguage-1.20.1-47.4.29.jar is missing mods.toml file
-[19:11:55] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\lowcodelanguage\1.20.1-47.4.29\7b1a33a5c123c5b422d31a7e16abf4c2b86e82cc\lowcodelanguage-1.20.1-47.4.29.jar is missing mods.toml file
-[19:11:55] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\mclanguage\1.20.1-47.4.29\15e23258cfa355df6c6dabc96ad733e0b91ce238\mclanguage-1.20.1-47.4.29.jar is missing mods.toml file
-[19:11:55] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\fmlcore\1.20.1-47.4.29\56543aa86bffd18ada2cd3b03f96f707f549970c\fmlcore-1.20.1-47.4.29.jar is missing mods.toml file
-[19:11:56] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
-[19:11:58] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgegametestserveruserdev' with arguments [--gameDir, .]
-[19:11:59] [main/WARN] [os.dr.wi.pe.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
-[19:12:05] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.29, for MC 1.20.1 with MCP 20230612.114412
-[19:12:05] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.29 Initialized
-[19:12:06] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
-[19:12:07] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: AHEAD Current: 47.4.29 Target: null
-[19:12:07] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
-[19:12:07] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/Desktop/HBM%201.20.1/hbm-nuclear-tech-1.20.1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/assets/.mcassetsroot' uses unexpected schema
-[19:12:07] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/Desktop/HBM%201.20.1/hbm-nuclear-tech-1.20.1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/data/.mcassetsroot' uses unexpected schema
-[19:12:09] [main/INFO] [minecraft/RecipeManager]: Loaded 11 recipes
-[19:12:09] [main/INFO] [minecraft/AdvancementList]: Loaded 1271 advancements
-[19:12:09] [main/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [hbm]
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\world\serverconfig\forge-server.toml is not correct. Correcting
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
-[19:12:09] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
-[19:12:12] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
-[19:12:13] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
-[19:12:13] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
-[19:12:13] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
-[19:12:14] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
-[19:12:14] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 1%
-[19:12:15] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
-[19:12:15] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 5%
-[19:12:16] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
-[19:12:16] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 9%
-[19:12:17] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 12%
-[19:12:17] [Worker-Main-14/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 15%
-[19:12:18] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 19%
-[19:12:18] [Worker-Main-14/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 24%
-[19:12:19] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 28%
-[19:12:19] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 32%
-[19:12:20] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
-[19:12:20] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 40%
-[19:12:21] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 44%
-[19:12:21] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 50%
-[19:12:22] [Worker-Main-10/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 54%
-[19:12:22] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 57%
-[19:12:23] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 61%
-[19:12:23] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 68%
-[19:12:24] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 72%
-[19:12:24] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 76%
-[19:12:25] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 81%
-[19:12:25] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 86%
-[19:12:26] [Worker-Main-14/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 92%
-[19:12:26] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 96%
-[19:12:26] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 14190 ms
-[19:12:26] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
-[19:12:26] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
-[19:12:27] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
-[19:12:27] [Server thread/INFO] [minecraft/GameTestServer]: 259 tests are now running!
-[19:12:30] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
-[19:12:30] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 3927ms or 78 ticks behind
-[19:12:32] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++_++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                           ]
-[19:12:32] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++_++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                           ]
-[19:12:34] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (59 tests)...
-[19:12:34] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
-[19:12:34] [Server thread/INFO] [minecraft/GameTestServer]: ========= 259 GAME TESTS COMPLETE ======================
-[19:12:34] [Server thread/INFO] [minecraft/GameTestServer]: All 259 required tests passed :)
-[19:12:34] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
-[19:12:34] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
-[19:12:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
-[19:12:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
-[19:12:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
-[19:12:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
-[19:12:37] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
-[19:12:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
-[19:12:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[19:12:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[19:12:37] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
-[19:12:37] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+2026-12-11 19:29:53,249 main WARN Advanced terminal features are not available in this environment
+[19:29:53] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgegametestserveruserdev, --gameDir, ., --fml.forgeVersion, 47.4.29, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[19:29:53] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[19:29:53] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgegametestserveruserdev
+[19:29:53] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/negrozoido/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23178!/ Service=ModLauncher Env=SERVER
+[19:29:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\javafmllanguage\1.20.1-47.4.29\fec026d9bcb93a85ef7a7cf841ba9221fabb8380\javafmllanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[19:29:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\lowcodelanguage\1.20.1-47.4.29\7b1a33a5c123c5b422d31a7e16abf4c2b86e82cc\lowcodelanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[19:29:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\mclanguage\1.20.1-47.4.29\15e23258cfa355df6c6dabc96ad733e0b91ce238\mclanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[19:29:54] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\fmlcore\1.20.1-47.4.29\56543aa86bffd18ada2cd3b03f96f707f549970c\fmlcore-1.20.1-47.4.29.jar is missing mods.toml file
+[19:29:54] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[19:29:56] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgegametestserveruserdev' with arguments [--gameDir, .]
+[19:29:57] [main/WARN] [os.dr.wi.pe.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+[19:30:02] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.29, for MC 1.20.1 with MCP 20230612.114412
+[19:30:02] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.29 Initialized
+[19:30:03] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[19:30:04] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: AHEAD Current: 47.4.29 Target: null
+[19:30:04] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[19:30:04] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/Desktop/HBM%201.20.1/hbm-nuclear-tech-1.20.1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[19:30:04] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/Desktop/HBM%201.20.1/hbm-nuclear-tech-1.20.1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[19:30:05] [main/INFO] [minecraft/RecipeManager]: Loaded 11 recipes
+[19:30:06] [main/INFO] [minecraft/AdvancementList]: Loaded 1271 advancements
+[19:30:06] [main/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [hbm]
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\world\serverconfig\forge-server.toml is not correct. Correcting
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[19:30:06] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[19:30:09] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[19:30:09] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:30:09] [Worker-Main-14/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:30:10] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[19:30:10] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 1%
+[19:30:11] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[19:30:11] [Worker-Main-11/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 5%
+[19:30:12] [Worker-Main-4/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
+[19:30:12] [Worker-Main-11/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 9%
+[19:30:13] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 12%
+[19:30:13] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 16%
+[19:30:14] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 21%
+[19:30:14] [Worker-Main-10/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 24%
+[19:30:15] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 30%
+[19:30:15] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 33%
+[19:30:16] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 38%
+[19:30:16] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
+[19:30:17] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 48%
+[19:30:17] [Worker-Main-11/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 54%
+[19:30:18] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 58%
+[19:30:18] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 63%
+[19:30:19] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 69%
+[19:30:19] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 73%
+[19:30:20] [Worker-Main-4/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 79%
+[19:30:20] [Worker-Main-14/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 84%
+[19:30:21] [Worker-Main-4/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 90%
+[19:30:21] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 96%
+[19:30:21] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 12633 ms
+[19:30:21] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[19:30:21] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[19:30:22] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
+[19:30:22] [Server thread/INFO] [minecraft/GameTestServer]: 263 tests are now running!
+[19:30:25] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+[19:30:25] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4184ms or 83 ticks behind
+[19:30:27] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                               ]
+[19:30:27] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                               ]
+[19:30:29] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (63 tests)...
+[19:30:29] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[19:30:29] [Server thread/INFO] [minecraft/GameTestServer]: ========= 263 GAME TESTS COMPLETE ======================
+[19:30:29] [Server thread/INFO] [minecraft/GameTestServer]: All 263 required tests passed :)
+[19:30:29] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[19:30:29] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:30:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[19:30:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[19:30:30] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:30:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:30:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[19:30:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[19:30:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:30:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:30:32] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[19:30:32] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
 
 [Incubating] Problems report is available at: file:///C:/Users/negrozoido/Desktop/HBM%201.20.1/hbm-nuclear-tech-1.20.1/port-1.20.1/build/reports/problems/problems-report.html
 
-BUILD SUCCESSFUL in 48s
-6 actionable tasks: 4 executed, 2 up-to-date
+BUILD SUCCESSFUL in 47s
+6 actionable tasks: 5 executed, 1 up-to-date
 Configuration cache entry reused.

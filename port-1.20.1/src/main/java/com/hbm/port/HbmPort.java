@@ -11,6 +11,7 @@ import com.hbm.port.fluid.container.ContainerRegistration;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.material.CobaltMaterials;
 import com.hbm.port.material.Components;
+import com.hbm.port.material.ExtraMaterialsRegistration;
 import com.hbm.port.material.MiscMaterials;
 import com.hbm.port.material.NetherOres;
 import com.hbm.port.material.NuclearMaterials;
@@ -197,6 +198,7 @@ public class HbmPort {
         Components.register(modBus);
         PartsRegistration.register(modBus);
         CircuitRegistration.register(modBus);
+        ExtraMaterialsRegistration.register(modBus);
         MiscMaterials.register(modBus);
         PressRegistration.register(modBus);
         IronFurnaceRegistration.register(modBus);

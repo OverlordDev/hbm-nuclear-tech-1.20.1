@@ -11,8 +11,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -25,12 +23,8 @@ import net.minecraftforge.registries.RegistryObject;
  * or ore is registered for them; {@code plate_niobium} and friends stay absent on purpose. Bismuth
  * additionally has a billet and a compound plate, exactly like 1.7.10.</p>
  *
- * <p>HbmPort does not call this class yet. It is a {@link Mod.EventBusSubscriber} so Forge loads it
- * while the mod container is built; the static initializer then binds the deferred registers before
- * the registry events fire. {@link #register(IEventBus)} is idempotent, so wiring it into HbmPort
- * later is safe.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ExtraMaterialsRegistration {
     /** ModItems ingots, nuggets, powders, the bismuth billet/plate and the gold plate/powder. */
     public static final String[] ITEM_NAMES = {
@@ -58,7 +52,6 @@ public final class ExtraMaterialsRegistration {
             BLOCK_MAP.put(name, block);
             BLOCK_ITEM_MAP.put(name, ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
         }
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private ExtraMaterialsRegistration() { }
