@@ -325,5 +325,6 @@
   "block.hbm.machine_boiler": "Бойлер",
   "hbmfluid.water": "Вода",
   "hbmfluid.steam": "Пара",
-  "block.hbm.machine_industrial_turbine": "Промислова парова турбіна"
+  "block.hbm.machine_industrial_turbine": "Промислова парова турбіна",
+  "block.hbm.machine_condenser": "Конденсатор пару"
 }

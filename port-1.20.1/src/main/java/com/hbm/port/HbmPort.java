@@ -27,6 +27,7 @@ import com.hbm.port.machine.anvil.AnvilRegistration;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
 import com.hbm.port.machine.centrifuge.CentrifugeRegistration;
+import com.hbm.port.machine.condenser.CondenserRegistration;
 import com.hbm.port.machine.electricfurnace.ElectricFurnaceRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.ironfurnace.IronFurnaceRegistration;
@@ -209,6 +210,7 @@ public class HbmPort {
         ShredderRegistration.register(modBus);
         TankRegistration.register(modBus);
         TurbineRegistration.register(modBus);
+        CondenserRegistration.register(modBus);
         BarrelRegistration.register(modBus);
         WoodBurnerRegistration.register(modBus);
         OvenRegistration.register(modBus);

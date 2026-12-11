@@ -319,5 +319,6 @@
   "block.hbm.machine_boiler": "Boiler",
   "hbmfluid.water": "Water",
   "hbmfluid.steam": "Steam",
-  "block.hbm.machine_industrial_turbine": "Industrial Steam Turbine"
+  "block.hbm.machine_industrial_turbine": "Industrial Steam Turbine",
+  "block.hbm.machine_condenser": "Steam Condenser"
 }

@@ -325,5 +325,6 @@
   "block.hbm.machine_boiler": "Caldeira",
   "hbmfluid.water": "Água",
   "hbmfluid.steam": "Vapor",
-  "block.hbm.machine_industrial_turbine": "Turbina a Vapor Industrial"
+  "block.hbm.machine_industrial_turbine": "Turbina a Vapor Industrial",
+  "block.hbm.machine_condenser": "Condensador de Vapor"
 }

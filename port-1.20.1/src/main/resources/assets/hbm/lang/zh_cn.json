@@ -325,5 +325,6 @@
   "block.hbm.machine_boiler": "大型锅炉",
   "hbmfluid.water": "水",
   "hbmfluid.steam": "蒸汽",
-  "block.hbm.machine_industrial_turbine": "工业汽轮机"
+  "block.hbm.machine_industrial_turbine": "工业汽轮机",
+  "block.hbm.machine_condenser": "蒸汽冷凝器"
 }
