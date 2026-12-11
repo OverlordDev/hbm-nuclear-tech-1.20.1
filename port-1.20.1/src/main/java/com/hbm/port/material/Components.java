@@ -13,6 +13,7 @@ import net.minecraftforge.registries.RegistryObject;
 public final class Components {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     public static final RegistryObject<Item> PLATE_POLYMER = ITEMS.register("plate_polymer", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> TANK_STEEL = ITEMS.register("tank_steel", () -> new Item(new Item.Properties()));
 
     private Components() { }
 
@@ -23,5 +24,6 @@ public final class Components {
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(PLATE_POLYMER);
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) event.accept(TANK_STEEL);
     }
 }

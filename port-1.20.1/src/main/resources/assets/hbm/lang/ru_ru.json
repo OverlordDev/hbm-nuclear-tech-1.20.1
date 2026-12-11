@@ -236,5 +236,6 @@
   "item.hbm.powder_sawdust": "Древесные опилки",
   "item.hbm.sawblade": "Лезвие пилорамы",
   "item.hbm.plate_polymer": "Изолятор",
-  "block.hbm.red_cable": "Красномедный кабель"
+  "block.hbm.red_cable": "Красномедный кабель",
+  "item.hbm.tank_steel": "Стальной бак"
 }

@@ -216,5 +216,6 @@
   "item.hbm.powder_sawdust": "Sawdust",
   "item.hbm.sawblade": "Sawblade",
   "item.hbm.plate_polymer": "Isolateur",
-  "block.hbm.red_cable": "Câble en cuivre rouge"
+  "block.hbm.red_cable": "Câble en cuivre rouge",
+  "item.hbm.tank_steel": "Réservoir en acier"
 }

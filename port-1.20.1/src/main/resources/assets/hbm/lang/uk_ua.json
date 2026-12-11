@@ -236,5 +236,6 @@
   "item.hbm.powder_sawdust": "Тирса",
   "item.hbm.sawblade": "Лезо пилорами",
   "item.hbm.plate_polymer": "Ізолятор",
-  "block.hbm.red_cable": "Червономідний кабель"
+  "block.hbm.red_cable": "Червономідний кабель",
+  "item.hbm.tank_steel": "Сталевий бак"
 }

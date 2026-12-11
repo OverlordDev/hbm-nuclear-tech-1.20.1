@@ -26,6 +26,12 @@ public class ComponentsGameTests {
         checkResult(helper, "plate_polymer_from_wool", 4);
         checkResult(helper, "plate_polymer_from_brick", 4);
         checkResult(helper, "plate_polymer_from_nether_brick", 4);
+        Recipe<?> tank = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "tank_steel")).orElse(null);
+        if (tank == null || !tank.getResultItem(helper.getLevel().registryAccess()).is(Components.TANK_STEEL.get())
+                || tank.getResultItem(helper.getLevel().registryAccess()).getCount() != 2) {
+            helper.fail("Incorrect steel tank recipe");
+            return;
+        }
         helper.succeed();
     }
 

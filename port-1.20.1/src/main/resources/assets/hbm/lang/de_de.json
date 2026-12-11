@@ -236,5 +236,6 @@
   "item.hbm.powder_sawdust": "Sägespäne",
   "item.hbm.sawblade": "Sägeblatt",
   "item.hbm.plate_polymer": "Isolator",
-  "block.hbm.red_cable": "Rotes Kupferkabel"
+  "block.hbm.red_cable": "Rotes Kupferkabel",
+  "item.hbm.tank_steel": "Stahltank"
 }

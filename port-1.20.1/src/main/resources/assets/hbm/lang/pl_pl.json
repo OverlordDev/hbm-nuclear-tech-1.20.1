@@ -225,5 +225,6 @@
   "item.hbm.powder_sawdust": "Sawdust",
   "item.hbm.sawblade": "Sawblade",
   "item.hbm.plate_polymer": "Insulator",
-  "block.hbm.red_cable": "Red Copper Cable"
+  "block.hbm.red_cable": "Red Copper Cable",
+  "item.hbm.tank_steel": "Steel Tank"
 }

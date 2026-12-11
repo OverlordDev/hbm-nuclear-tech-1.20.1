@@ -236,5 +236,6 @@
   "item.hbm.powder_sawdust": "Seragem",
   "item.hbm.sawblade": "Lâmina de Serra",
   "item.hbm.plate_polymer": "Isolante",
-  "block.hbm.red_cable": "Cabo de Cobre Vermelho"
+  "block.hbm.red_cable": "Cabo de Cobre Vermelho",
+  "item.hbm.tank_steel": "Tanque de Aço"
 }
