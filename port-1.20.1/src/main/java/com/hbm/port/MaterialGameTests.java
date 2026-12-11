@@ -1,6 +1,7 @@
 package com.hbm.port;
 
 import com.hbm.port.machine.BrickFurnaceEntity;
+import com.hbm.port.machine.BlastFurnaceProcess;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
 import io.netty.buffer.Unpooled;
 import net.minecraft.network.FriendlyByteBuf;
@@ -230,6 +231,45 @@ public class MaterialGameTests {
                 helper.fail("Blast furnace recipe did not survive network serialization"); return;
             }
         } finally { buffer.release(); }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void blastProcessingAndSave(GameTestHelper helper) {
+        var inventory = new SimpleContainer(5);
+        inventory.setItem(0, new ItemStack(Items.COAL));
+        inventory.setItem(1, new ItemStack(Items.IRON_INGOT, 2));
+        inventory.setItem(2, new ItemStack(Items.SAND));
+        var process = new BlastFurnaceProcess();
+        int overflow = 0;
+        for (int tick = 0; tick < 900 && inventory.getItem(3).isEmpty(); tick++) overflow += process.tick(helper.getLevel(), inventory, false);
+        if (overflow <= 0 || !inventory.getItem(1).isEmpty() || !inventory.getItem(2).isEmpty()
+                || !inventory.getItem(3).is(HbmPort.INGOT_STEEL.get()) || inventory.getItem(3).getCount() != 2
+                || !inventory.getItem(4).is(HbmPort.INGOT_SLAG.get()) || process.fuel() != 800 || process.flue() != 1000) {
+            helper.fail("Blast furnace processing did not consume or produce the expected amounts"); return;
+        }
+        var copy = new BlastFurnaceProcess();
+        copy.load(process.save());
+        if (copy.fuel() != process.fuel() || copy.flue() != process.flue()) {
+            helper.fail("Blast furnace state did not survive save and reload"); return;
+        }
+        inventory.setItem(1, new ItemStack(Items.IRON_INGOT, 2));
+        inventory.setItem(2, new ItemStack(Items.SAND));
+        inventory.setItem(3, new ItemStack(Items.DIRT));
+        process.tick(helper.getLevel(), inventory, false);
+        if (process.working() || inventory.getItem(1).getCount() != 2) {
+            helper.fail("Blast furnace processed while the output was blocked"); return;
+        }
+        var accelerated = new BlastFurnaceProcess();
+        var other = new SimpleContainer(5);
+        other.setItem(0, new ItemStack(Items.COAL));
+        other.setItem(1, new ItemStack(Items.IRON_INGOT, 2));
+        other.setItem(2, new ItemStack(Items.SAND));
+        accelerated.fillAir(4000);
+        accelerated.tick(helper.getLevel(), other, false);
+        if (accelerated.speed() != 5F || accelerated.air() != 3800 || accelerated.progress() <= 0) {
+            helper.fail("Blast air acceleration or decay is incorrect"); return;
+        }
         helper.succeed();
     }
 
