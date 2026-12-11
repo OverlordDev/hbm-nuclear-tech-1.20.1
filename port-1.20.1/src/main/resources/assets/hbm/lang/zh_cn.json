@@ -226,5 +226,10 @@
   "block.hbm.brick_concrete_mossy_stairs": "苔混凝土砖楼梯",
   "block.hbm.brick_concrete_cracked_stairs": "开裂混凝土砖楼梯",
   "block.hbm.brick_concrete_broken_stairs": "破碎混凝土砖楼梯",
-  "block.hbm.reinforced_stone_stairs": "致密石头楼梯"
+  "block.hbm.reinforced_stone_stairs": "致密石头楼梯",
+  "block.hbm.ore_nether_uranium": "下界铀矿石",
+  "block.hbm.ore_nether_plutonium": "下界钚矿石",
+  "block.hbm.ore_nether_tungsten": "下界钨矿石",
+  "block.hbm.ore_nether_sulfur": "下界硫磺矿石",
+  "block.hbm.ore_nether_cobalt": "下界钴矿石"
 }

@@ -7,6 +7,7 @@ import com.hbm.port.fluid.HbmFluids;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.material.CobaltMaterials;
 import com.hbm.port.material.MiscMaterials;
+import com.hbm.port.material.NetherOres;
 import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.machine.BlastFurnaceBlock;
 import com.hbm.port.machine.BlastFurnacePartBlock;
@@ -169,6 +170,7 @@ public class HbmPort {
         HbmFluids.register(modBus);
         HbmStamps.register(modBus);
         NuclearMaterials.register(modBus);
+        NetherOres.register(modBus);
         CobaltMaterials.register(modBus);
         MiscMaterials.register(modBus);
         PressRegistration.register(modBus);

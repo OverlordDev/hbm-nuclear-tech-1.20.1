@@ -226,5 +226,10 @@
   "block.hbm.brick_concrete_mossy_stairs": "Escadas de Tijolos de Concreto com Musgo",
   "block.hbm.brick_concrete_cracked_stairs": "Escadas de Tijolos de Concreto Rachados",
   "block.hbm.brick_concrete_broken_stairs": "Escadas de Tijolos de Concreto Quebrados",
-  "block.hbm.reinforced_stone_stairs": "Escadas de Pedra Densa"
+  "block.hbm.reinforced_stone_stairs": "Escadas de Pedra Densa",
+  "block.hbm.ore_nether_uranium": "Minério de Urânio do Nether",
+  "block.hbm.ore_nether_plutonium": "Minério de Plutônio do Nether",
+  "block.hbm.ore_nether_tungsten": "Minério de Tungstênio do Nether",
+  "block.hbm.ore_nether_sulfur": "Minério de Enxofre do Nether",
+  "block.hbm.ore_nether_cobalt": "Minério de Cobalto do Nether"
 }

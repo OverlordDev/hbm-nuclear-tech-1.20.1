@@ -100,6 +100,11 @@
     "hbm:brick_concrete_mossy_stairs",
     "hbm:brick_concrete_cracked_stairs",
     "hbm:brick_concrete_broken_stairs",
-    "hbm:reinforced_stone_stairs"
+    "hbm:reinforced_stone_stairs",
+    "hbm:ore_nether_uranium",
+    "hbm:ore_nether_plutonium",
+    "hbm:ore_nether_tungsten",
+    "hbm:ore_nether_sulfur",
+    "hbm:ore_nether_cobalt"
   ]
 }

@@ -226,5 +226,10 @@
   "block.hbm.brick_concrete_mossy_stairs": "Сходи з моховитої бетонної цегли",
   "block.hbm.brick_concrete_cracked_stairs": "Сходи з тріснутої бетонної цегли",
   "block.hbm.brick_concrete_broken_stairs": "Сходи з розбитої бетонної цегли",
-  "block.hbm.reinforced_stone_stairs": "Сходи з щільного каменю"
+  "block.hbm.reinforced_stone_stairs": "Сходи з щільного каменю",
+  "block.hbm.ore_nether_uranium": "Пекельна уранова руда",
+  "block.hbm.ore_nether_plutonium": "Пекельна плутонієва руда",
+  "block.hbm.ore_nether_tungsten": "Пекельна вольфрамова руда",
+  "block.hbm.ore_nether_sulfur": "Пекельна сірчана руда",
+  "block.hbm.ore_nether_cobalt": "Пекельна кобальтова руда"
 }

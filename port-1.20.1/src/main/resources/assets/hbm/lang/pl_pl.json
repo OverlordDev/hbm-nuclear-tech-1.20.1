@@ -215,5 +215,10 @@
   "block.hbm.brick_concrete_mossy_stairs": "Mossy Concrete Brick Stairs",
   "block.hbm.brick_concrete_cracked_stairs": "Cracked Concrete Brick Stairs",
   "block.hbm.brick_concrete_broken_stairs": "Broken Concrete Brick Stairs",
-  "block.hbm.reinforced_stone_stairs": "Dense Stone Stairs"
+  "block.hbm.reinforced_stone_stairs": "Dense Stone Stairs",
+  "block.hbm.ore_nether_uranium": "Nether Uranium Ore",
+  "block.hbm.ore_nether_plutonium": "Nether Plutonium Ore",
+  "block.hbm.ore_nether_tungsten": "Nether Tungsten Ore",
+  "block.hbm.ore_nether_sulfur": "Nether Sulfur Ore",
+  "block.hbm.ore_nether_cobalt": "Nether Cobalt Ore"
 }

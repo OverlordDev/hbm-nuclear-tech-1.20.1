@@ -226,5 +226,10 @@
   "block.hbm.brick_concrete_mossy_stairs": "Cтупени из замшелых бетонных кирпичей",
   "block.hbm.brick_concrete_cracked_stairs": "Ступеньки из потресканных бетонных кирпичей",
   "block.hbm.brick_concrete_broken_stairs": "Ступеньки из сломанных бетонных кирпичей",
-  "block.hbm.reinforced_stone_stairs": "Ступеньки из уплотнённого камня"
+  "block.hbm.reinforced_stone_stairs": "Ступеньки из уплотнённого камня",
+  "block.hbm.ore_nether_uranium": "Адская урановая руда",
+  "block.hbm.ore_nether_plutonium": "Адская плутониевая руда",
+  "block.hbm.ore_nether_tungsten": "Адская вольфрамовая руда",
+  "block.hbm.ore_nether_sulfur": "Адская серная руда",
+  "block.hbm.ore_nether_cobalt": "Адская кобальтовая руда"
 }

@@ -226,5 +226,10 @@
   "block.hbm.brick_concrete_mossy_stairs": "Mossy Concrete Brick Stairs",
   "block.hbm.brick_concrete_cracked_stairs": "Rissige Betonziegeltreppe",
   "block.hbm.brick_concrete_broken_stairs": "Gebrochene Betonziegeltreppe",
-  "block.hbm.reinforced_stone_stairs": "Verdichtete Steintreppe"
+  "block.hbm.reinforced_stone_stairs": "Verdichtete Steintreppe",
+  "block.hbm.ore_nether_uranium": "Nether-Uranerz",
+  "block.hbm.ore_nether_plutonium": "Nether-Plutoniumerz",
+  "block.hbm.ore_nether_tungsten": "Nether-Wolframerz",
+  "block.hbm.ore_nether_sulfur": "Nether-Schwefelerz",
+  "block.hbm.ore_nether_cobalt": "Nether-Kobalterz"
 }

@@ -226,5 +226,10 @@
   "block.hbm.brick_concrete_mossy_stairs": "苔むしたコンクリートレンガの階段",
   "block.hbm.brick_concrete_cracked_stairs": "ひび割れたコンクリートレンガの階段",
   "block.hbm.brick_concrete_broken_stairs": "割れたコンクリートレンガの階段",
-  "block.hbm.reinforced_stone_stairs": "高密度石の階段"
+  "block.hbm.reinforced_stone_stairs": "高密度石の階段",
+  "block.hbm.ore_nether_uranium": "ネザーウラン鉱石",
+  "block.hbm.ore_nether_plutonium": "ネザープルトニウム鉱石",
+  "block.hbm.ore_nether_tungsten": "ネザータングステン鉱石",
+  "block.hbm.ore_nether_sulfur": "ネザー硫黄鉱石",
+  "block.hbm.ore_nether_cobalt": "ネザーコバルト鉱石"
 }
