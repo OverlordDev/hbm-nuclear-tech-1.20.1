@@ -20,6 +20,7 @@ import com.hbm.port.machine.BlastFurnaceMenu;
 import com.hbm.port.machine.BrickFurnaceBlock;
 import com.hbm.port.machine.BrickFurnaceEntity;
 import com.hbm.port.machine.BrickFurnaceMenu;
+import com.hbm.port.machine.electricfurnace.ElectricFurnaceRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.ironfurnace.IronFurnaceRegistration;
 import com.hbm.port.machine.anvil.AnvilRegistration;
@@ -185,6 +186,7 @@ public class HbmPort {
         StairsRegistration.register(modBus);
         ColoredConcreteRegistration.register(modBus);
         FireboxRegistration.register(modBus);
+        ElectricFurnaceRegistration.register(modBus);
         SteelFurnaceRegistration.register(modBus);
         OvenRegistration.register(modBus);
         SawmillRegistration.register(modBus);

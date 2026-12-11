@@ -12,22 +12,14 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLModContainer;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Registration of the electric furnace module. HbmPort does not know about this feature yet, so
- * the module subscribes itself and wires the deferred registers on FMLConstructModEvent; the
- * public {@link #register(IEventBus)} method stays available for the later HbmPort merge.
+ * Registration of the electric furnace module. HbmPort calls {@link #register(IEventBus)}.
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ElectricFurnaceRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -50,14 +42,6 @@ public final class ElectricFurnaceRegistration {
     private static boolean registered;
 
     private ElectricFurnaceRegistration() { }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        ModList.get().getModContainerById(HbmPort.MOD_ID)
-                .filter(FMLModContainer.class::isInstance)
-                .map(FMLModContainer.class::cast)
-                .ifPresent(container -> register(container.getEventBus()));
-    }
 
     public static void register(IEventBus modBus) {
         if (registered) return;

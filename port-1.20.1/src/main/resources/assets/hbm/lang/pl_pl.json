@@ -226,5 +226,7 @@
   "item.hbm.sawblade": "Sawblade",
   "item.hbm.plate_polymer": "Insulator",
   "block.hbm.red_cable": "Red Copper Cable",
-  "item.hbm.tank_steel": "Steel Tank"
+  "item.hbm.tank_steel": "Steel Tank",
+  "block.hbm.machine_electric_furnace": "Electric Furnace",
+  "container.hbm.electric_furnace": "Piec elektryczny"
 }

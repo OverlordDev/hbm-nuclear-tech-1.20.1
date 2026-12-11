@@ -237,5 +237,7 @@
   "item.hbm.sawblade": "Лезвие пилорамы",
   "item.hbm.plate_polymer": "Изолятор",
   "block.hbm.red_cable": "Красномедный кабель",
-  "item.hbm.tank_steel": "Стальной бак"
+  "item.hbm.tank_steel": "Стальной бак",
+  "block.hbm.machine_electric_furnace": "Электрическая печь",
+  "container.hbm.electric_furnace": "Электрическая печь"
 }

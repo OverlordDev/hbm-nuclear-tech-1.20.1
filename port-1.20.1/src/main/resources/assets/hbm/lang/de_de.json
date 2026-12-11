@@ -237,5 +237,7 @@
   "item.hbm.sawblade": "Sägeblatt",
   "item.hbm.plate_polymer": "Isolator",
   "block.hbm.red_cable": "Rotes Kupferkabel",
-  "item.hbm.tank_steel": "Stahltank"
+  "item.hbm.tank_steel": "Stahltank",
+  "block.hbm.machine_electric_furnace": "Elektrischer Ofen",
+  "container.hbm.electric_furnace": "Elektrischer Ofen"
 }

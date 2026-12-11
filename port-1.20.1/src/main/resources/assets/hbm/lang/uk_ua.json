@@ -237,5 +237,7 @@
   "item.hbm.sawblade": "Лезо пилорами",
   "item.hbm.plate_polymer": "Ізолятор",
   "block.hbm.red_cable": "Червономідний кабель",
-  "item.hbm.tank_steel": "Сталевий бак"
+  "item.hbm.tank_steel": "Сталевий бак",
+  "block.hbm.machine_electric_furnace": "Електрична піч",
+  "container.hbm.electric_furnace": "Електрична піч"
 }
