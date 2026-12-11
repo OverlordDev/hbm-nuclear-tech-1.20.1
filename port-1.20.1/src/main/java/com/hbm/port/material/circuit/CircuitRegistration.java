@@ -10,10 +10,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -27,11 +23,8 @@ import net.minecraftforge.registries.RegistryObject;
  * special behaviour and no tooltip (the original {@code addInformation} body is commented out), so they are
  * plain {@link Item}s with the default stack size of 64 and live in the ingredients tab like the parts chain.</p>
  *
- * <p>HbmPort does not call this class yet; the mod-bus subscriber at the bottom calls
- * {@link #register(IEventBus)} on {@code FMLConstructModEvent}, which is before {@code RegisterEvent}.
- * Registering twice is harmless.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class CircuitRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<CircuitType, RegistryObject<Item>> ITEM_MAP = new EnumMap<>(CircuitType.class);
@@ -62,11 +55,6 @@ public final class CircuitRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(CircuitRegistration::addCreativeItems);
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static Item item(CircuitType type) {
