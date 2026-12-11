@@ -10,20 +10,15 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
  * Registration of the fluid container items and the registry bootstrap.
  *
- * <p>HbmPort does not call {@link #register(IEventBus)} in this slice, so the class is also a
- * {@link Mod.EventBusSubscriber} on the mod bus and catches {@link RegisterEvent} itself; the
- * explicit method stays available for the usual registration style and is idempotent. Items are
- * registered directly through {@link RegisterEvent} rather than a {@code DeferredRegister} because
- * a deferred register has to be attached before the registry events start, and this class only
- * gets control once they do.</p>
+ * <p>{@link com.hbm.port.HbmPort} calls {@link #register(IEventBus)}. Items are registered
+ * directly through {@link RegisterEvent} rather than a {@code DeferredRegister} because the
+ * container registry has to be bootstrapped at the same moment the items become available.</p>
  *
  * <p>Item ids and capacities are the original ones: {@code fluid_tank_empty/full} and
  * {@code fluid_tank_lead_empty/full} hold 1,000 mB, {@code fluid_barrel_empty/full} 16,000 mB,
@@ -32,7 +27,6 @@ import net.minecraftforge.registries.RegisterEvent;
  * {@code canister_empty/full} 1,000 mB. {@code fluid_barrel_infinite} is not ported: it needs
  * {@code ItemInfiniteFluid}, which belongs to a later stage.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ContainerRegistration {
     public static final String TANK_EMPTY = "fluid_tank_empty";
     public static final String TANK_FULL = "fluid_tank_full";
@@ -70,9 +64,9 @@ public final class ContainerRegistration {
     /** Explicit entry point in the port's {@code *Registration} style; safe to call twice. */
     public static void register(IEventBus modBus) {
         modBus.addListener(ContainerRegistration::onRegister);
+        modBus.addListener(ContainerRegistration::addCreativeItems);
     }
 
-    @SubscribeEvent
     public static void onRegister(RegisterEvent event) {
         event.register(ForgeRegistries.Keys.ITEMS, helper -> {
             if (itemsRegistered) return;
@@ -104,7 +98,6 @@ public final class ContainerRegistration {
     }
 
     /** {@code ItemFluidTank.getSubItems} and {@code ItemCanister.getSubItems} for the creative tab. */
-    @SubscribeEvent
     public static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES) return;
         if (FLUID_TANK_EMPTY == null) return;
