@@ -1,5 +1,6 @@
 package com.hbm.port.energy;
 
+import com.hbm.port.api.energy.IEnergyHandler;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import java.util.ArrayList;
@@ -313,8 +314,10 @@ public final class UniNodespace {
                 BlockEntity be = level.getBlockEntity(neighbour);
                 if (be == null || be.isRemoved()) continue;
                 Direction side = dir.getOpposite();
-                if (be instanceof IEnergyProvider provider && provider.isLoaded() && provider.canConnect(side)) providers.add(provider);
-                if (be instanceof IEnergyReceiver receiver && receiver.isLoaded() && receiver.canConnect(side)) receivers.add(receiver);
+                IEnergyHandler handler = be instanceof IEnergyProxy proxy ? proxy.getEnergyHandler()
+                        : be instanceof IEnergyHandler direct ? direct : null;
+                if (handler instanceof IEnergyProvider provider && provider.isLoaded() && provider.canConnect(side)) providers.add(provider);
+                if (handler instanceof IEnergyReceiver receiver && receiver.isLoaded() && receiver.canConnect(side)) receivers.add(receiver);
             }
         }
 
