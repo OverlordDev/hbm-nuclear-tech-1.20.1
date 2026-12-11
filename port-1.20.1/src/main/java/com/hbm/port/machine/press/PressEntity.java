@@ -211,10 +211,9 @@ public class PressEntity extends BlockEntity implements WorldlyContainer, MenuPr
     @Override public void clearContent() { items.clear(); setChanged(); }
 
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (stack.getItem() instanceof ItemStamp) return slot == 1;
         if (slot == 0) return ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0;
-        if (slot == 1) return stack.getItem() instanceof ItemStamp;
-        if (slot == 2) return PressRecipes.hasRecipe(stack, items.get(1));
-        return false;
+        return slot == 2;
     }
 
     @Override public int[] getSlotsForFace(Direction side) { return new int[]{0, 1, 2, 3}; }

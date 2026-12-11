@@ -55,5 +55,13 @@
   "item.hbm.stamp_titanium_flat": "Moule plat (titane)",
   "item.hbm.stamp_titanium_plate": "Moule de plaque (titane)",
   "item.hbm.stamp_obsidian_flat": "Moule plat (obsidienne)",
-  "item.hbm.stamp_obsidian_plate": "Moule de plaque (obsidienne)"
+  "item.hbm.stamp_obsidian_plate": "Moule de plaque (obsidienne)",
+  "block.hbm.machine_press": "Presse à vapeur",
+  "container.hbm.press": "Presse à vapeur",
+  "block.hbm.furnace_iron": "Iron Furnace",
+  "container.hbm.furnace_iron": "Iron Furnace",
+  "block.hbm.anvil_iron": "Iron Anvil",
+  "block.hbm.anvil_lead": "Lead Anvil",
+  "block.hbm.anvil_steel": "Steel Anvil",
+  "container.hbm.anvil": "Tier %s Anvil"
 }

@@ -11,16 +11,11 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-/** Own registration for the burner press; HbmPort itself is intentionally not touched. */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+/** Own registration for the burner press; HbmPort calls {@link #register(IEventBus)}. */
 public final class PressRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -43,10 +38,6 @@ public final class PressRegistration {
     private static boolean registered;
 
     private PressRegistration() { }
-
-    @SubscribeEvent public static void construct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     public static void register(IEventBus modBus) {
         if (registered) return;

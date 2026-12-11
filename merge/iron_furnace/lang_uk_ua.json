@@ -1,7 +1,0 @@
-{
-  "tile.furnace_iron.name": "Залізна піч",
-  "tile.furnace_iron.desc": "Більша та ефективніша піч,\nне витрачає паливо, коли не працює.",
-  "container.furnaceIron": "Залізна піч",
-  "block.hbm.furnace_iron": "Залізна піч",
-  "container.hbm.furnace_iron": "Залізна піч"
-}

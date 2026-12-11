@@ -75,5 +75,13 @@
   "item.hbm.stamp_titanium_flat": "Flat Stamp (Titanium)",
   "item.hbm.stamp_titanium_plate": "Plate Stamp (Titanium)",
   "item.hbm.stamp_obsidian_flat": "Flat Stamp (Obsidian)",
-  "item.hbm.stamp_obsidian_plate": "Plate Stamp (Obsidian)"
+  "item.hbm.stamp_obsidian_plate": "Plate Stamp (Obsidian)",
+  "block.hbm.machine_press": "Burner Press",
+  "container.hbm.press": "Burner Press",
+  "block.hbm.furnace_iron": "Iron Furnace",
+  "container.hbm.furnace_iron": "Iron Furnace",
+  "block.hbm.anvil_iron": "Iron Anvil",
+  "block.hbm.anvil_lead": "Lead Anvil",
+  "block.hbm.anvil_steel": "Steel Anvil",
+  "container.hbm.anvil": "Tier %s Anvil"
 }

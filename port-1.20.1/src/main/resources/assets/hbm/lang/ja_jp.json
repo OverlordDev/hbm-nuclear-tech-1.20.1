@@ -75,5 +75,13 @@
   "item.hbm.stamp_titanium_flat": "空のプレス金型（チタン）",
   "item.hbm.stamp_titanium_plate": "プレートのプレス金型（チタン）",
   "item.hbm.stamp_obsidian_flat": "空のプレス金型（黒曜石）",
-  "item.hbm.stamp_obsidian_plate": "プレートのプレス金型（黒曜石）"
+  "item.hbm.stamp_obsidian_plate": "プレートのプレス金型（黒曜石）",
+  "block.hbm.machine_press": "燃焼プレス機",
+  "container.hbm.press": "燃焼プレス機",
+  "block.hbm.furnace_iron": "鉄のかまど",
+  "container.hbm.furnace_iron": "鉄のかまど",
+  "block.hbm.anvil_iron": "鉄の加工用金床",
+  "block.hbm.anvil_lead": "鉛の加工用金床",
+  "block.hbm.anvil_steel": "鋼鉄の加工用金床",
+  "container.hbm.anvil": "ティア%sの加工用金床"
 }

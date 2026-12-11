@@ -1,6 +1,0 @@
-{
-  "block.hbm.anvil_iron": "Железная наковальня",
-  "block.hbm.anvil_lead": "Свинцовая наковальня",
-  "block.hbm.anvil_steel": "Стальная наковальня",
-  "container.hbm.anvil": "Наковальня %s-го уровня"
-}

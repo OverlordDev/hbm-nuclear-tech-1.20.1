@@ -1,7 +1,0 @@
-{
-  "tile.furnace_iron.name": "铁炉",
-  "tile.furnace_iron.desc": "更大、效率更高的炉子，在闲置时不会浪费燃料。",
-  "container.furnaceIron": "铁炉",
-  "block.hbm.furnace_iron": "铁炉",
-  "container.hbm.furnace_iron": "铁炉"
-}

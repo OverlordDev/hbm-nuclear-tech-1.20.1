@@ -202,16 +202,16 @@ public class AnvilGameTests {
             helper.fail("Steel plate stamp construction recipe is missing");
             return;
         }
-        if (AnvilRecipes.getConstruction().get(stamp).tierLower != 1
+        if (AnvilRecipes.getConstruction().get(stamp).tierLower != 2
                 || AnvilRecipes.getConstruction().get(stamp).getOverlay() != OverlayType.SMITHING) {
-            helper.fail("Steel plate stamp recipe must be tier 1 smithing");
+            helper.fail("Steel plate stamp recipe must be tier 2 smithing");
             return;
         }
 
         Player player = helper.makeMockPlayer();
         player.getInventory().add(new ItemStack(HbmStamps.STAMP_STEEL_FLAT.get()));
-        if (AnvilCrafting.craft(player, 0, stamp, 0)) {
-            helper.fail("Tier 0 anvil accepted a tier 1 construction recipe");
+        if (AnvilCrafting.craft(player, 1, stamp, 0)) {
+            helper.fail("Tier 1 anvil accepted a tier 2 construction recipe");
             return;
         }
         if (count(player, HbmStamps.STAMP_STEEL_FLAT.get()) != 1) {
@@ -219,10 +219,10 @@ public class AnvilGameTests {
             return;
         }
 
-        if (!AnvilCrafting.craft(player, 1, stamp, 0)
+        if (!AnvilCrafting.craft(player, 2, stamp, 0)
                 || count(player, HbmStamps.STAMP_STEEL_FLAT.get()) != 0
                 || count(player, HbmStamps.STAMP_STEEL_PLATE.get()) != 1) {
-            helper.fail("Tier 1 anvil did not perform the steel plate stamp conversion");
+            helper.fail("Tier 2 anvil did not perform the steel plate stamp conversion");
             return;
         }
         helper.succeed();

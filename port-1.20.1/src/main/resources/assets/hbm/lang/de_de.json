@@ -75,5 +75,13 @@
   "item.hbm.stamp_titanium_flat": "Flacher Stempel (Titan)",
   "item.hbm.stamp_titanium_plate": "Plattenstempel (Titan)",
   "item.hbm.stamp_obsidian_flat": "Flacher Stempel (Obsidian)",
-  "item.hbm.stamp_obsidian_plate": "Plattenstempel (Obsidian)"
+  "item.hbm.stamp_obsidian_plate": "Plattenstempel (Obsidian)",
+  "block.hbm.machine_press": "Befeuerte Presse",
+  "container.hbm.press": "Befeuerte Presse",
+  "block.hbm.furnace_iron": "Eiserner Ofen",
+  "container.hbm.furnace_iron": "Eiserner Ofen",
+  "block.hbm.anvil_iron": "Eisenamboss",
+  "block.hbm.anvil_lead": "Bleiamboss",
+  "block.hbm.anvil_steel": "Stahlamboss",
+  "container.hbm.anvil": "Stufe %s Amboss"
 }

@@ -1,6 +1,0 @@
-{
-  "block.hbm.anvil_iron": "Eisenamboss",
-  "block.hbm.anvil_lead": "Bleiamboss",
-  "block.hbm.anvil_steel": "Stahlamboss",
-  "container.hbm.anvil": "Stufe %s Amboss"
-}

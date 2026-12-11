@@ -1,7 +1,0 @@
-{
-  "tile.furnace_iron.name": "Eiserner Ofen",
-  "tile.furnace_iron.desc": "Größerer und effizienterer Ofen,\nverschwended keinen Brennstoff im Leerlauf.",
-  "container.furnaceIron": "Eiserner Ofen",
-  "block.hbm.furnace_iron": "Eiserner Ofen",
-  "container.hbm.furnace_iron": "Eiserner Ofen"
-}

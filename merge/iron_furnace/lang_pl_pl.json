@@ -1,7 +1,0 @@
-{
-  "tile.furnace_iron.name": "Iron Furnace",
-  "tile.furnace_iron.desc": "Larger and more efficient furnace,\ndoes not waste fuel when idle.",
-  "container.furnaceIron": "Żelazny piec",
-  "block.hbm.furnace_iron": "Iron Furnace",
-  "container.hbm.furnace_iron": "Żelazny piec"
-}

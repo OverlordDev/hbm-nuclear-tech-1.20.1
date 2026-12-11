@@ -25,6 +25,13 @@
     "hbm:ore_beryllium",
     "hbm:block_beryllium",
     "hbm:machine_blast_furnace",
-    "hbm:blast_furnace_part"
+    "hbm:blast_furnace_part",
+    "hbm:furnace_iron",
+    "hbm:furnace_iron_part",
+    "hbm:machine_press",
+    "hbm:machine_press_part",
+    "hbm:anvil_iron",
+    "hbm:anvil_lead",
+    "hbm:anvil_steel"
   ]
 }

@@ -70,9 +70,9 @@ public final class AnvilRecipes {
         // Values and tiers are the original registerConstructionStamps entries.
         stamp(HbmStamps.STAMP_STONE_FLAT.get(), HbmStamps.STAMP_STONE_PLATE.get(), 1);
         stamp(HbmStamps.STAMP_IRON_FLAT.get(), HbmStamps.STAMP_IRON_PLATE.get(), 1);
-        stamp(HbmStamps.STAMP_STEEL_FLAT.get(), HbmStamps.STAMP_STEEL_PLATE.get(), 1);
-        stamp(HbmStamps.STAMP_TITANIUM_FLAT.get(), HbmStamps.STAMP_TITANIUM_PLATE.get(), 1);
-        stamp(HbmStamps.STAMP_OBSIDIAN_FLAT.get(), HbmStamps.STAMP_OBSIDIAN_PLATE.get(), 1);
+        stamp(HbmStamps.STAMP_STEEL_FLAT.get(), HbmStamps.STAMP_STEEL_PLATE.get(), 2);
+        stamp(HbmStamps.STAMP_TITANIUM_FLAT.get(), HbmStamps.STAMP_TITANIUM_PLATE.get(), 2);
+        stamp(HbmStamps.STAMP_OBSIDIAN_FLAT.get(), HbmStamps.STAMP_OBSIDIAN_PLATE.get(), 2);
     }
 
     private static void stamp(Item flat, Item plate, int tier) {

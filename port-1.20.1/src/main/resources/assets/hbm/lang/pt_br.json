@@ -75,5 +75,13 @@
   "item.hbm.stamp_titanium_flat": "Matriz de Estampo Plana (Titânio)",
   "item.hbm.stamp_titanium_plate": "Matriz de Estampo de Chapa (Titânio)",
   "item.hbm.stamp_obsidian_flat": "Matriz de Estampo Plana (Obsidiana)",
-  "item.hbm.stamp_obsidian_plate": "Matriz de Estampo de Chapa (Obsidiana)"
+  "item.hbm.stamp_obsidian_plate": "Matriz de Estampo de Chapa (Obsidiana)",
+  "block.hbm.machine_press": "Prensa de Queimador",
+  "container.hbm.press": "Prensa de Queima",
+  "block.hbm.furnace_iron": "Forno de Ferro",
+  "container.hbm.furnace_iron": "Forno de Ferro",
+  "block.hbm.anvil_iron": "Bigorna de Ferro",
+  "block.hbm.anvil_lead": "Bigorna de Chumbo",
+  "block.hbm.anvil_steel": "Bigorna de Aço",
+  "container.hbm.anvil": "Bigorna Nível %s"
 }

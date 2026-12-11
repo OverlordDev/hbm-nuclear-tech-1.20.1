@@ -75,5 +75,13 @@
   "item.hbm.stamp_titanium_flat": "Плоский штамп (Титан)",
   "item.hbm.stamp_titanium_plate": "Штамп пластини (Титан)",
   "item.hbm.stamp_obsidian_flat": "Плоский штамп (Обсидіан)",
-  "item.hbm.stamp_obsidian_plate": "Штамп пластини (Обсидіан)"
+  "item.hbm.stamp_obsidian_plate": "Штамп пластини (Обсидіан)",
+  "block.hbm.machine_press": "Твердопаливний прес",
+  "container.hbm.press": "Твердопаливний прес",
+  "block.hbm.furnace_iron": "Залізна піч",
+  "container.hbm.furnace_iron": "Залізна піч",
+  "block.hbm.anvil_iron": "Залізне ковадло",
+  "block.hbm.anvil_lead": "Свинцеве ковадло",
+  "block.hbm.anvil_steel": "Сталеве ковадло",
+  "container.hbm.anvil": "Ковадло %s рівня"
 }

@@ -124,14 +124,9 @@ public class PressGameTests {
                 || menu.slots.get(1).mayPlace(new ItemStack(Items.DIRT))
                 || !menu.slots.get(1).mayPlace(new ItemStack(HbmStamps.STAMP_IRON_PLATE.get()))
                 || menu.slots.get(3).mayPlace(new ItemStack(HbmPort.PLATE_COPPER.get()))
-                || menu.slots.get(2).mayPlace(new ItemStack(Items.COBBLESTONE))
+                || !menu.slots.get(2).mayPlace(new ItemStack(Items.COBBLESTONE))
                 || !menu.slots.get(2).mayPlace(new ItemStack(HbmPort.INGOT_COPPER.get()))) {
             helper.fail("Press menu slot placement rules are incorrect");
-            return;
-        }
-        container.setItem(1, ItemStack.EMPTY);
-        if (menu.slots.get(2).mayPlace(new ItemStack(HbmPort.INGOT_COPPER.get()))) {
-            helper.fail("Press input slot accepted an item without a stamp");
             return;
         }
         helper.succeed();
@@ -232,27 +227,23 @@ public class PressGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void pressInputRejectsUnknownRecipes(GameTestHelper helper) {
+    public static void pressSlotRulesMatchOriginal(GameTestHelper helper) {
         BlockPos core = helper.absolutePos(CORE);
         helper.setBlock(CORE, PressRegistration.PRESS.get());
         if (!(helper.getBlockEntity(CORE) instanceof PressEntity press)) {
             helper.fail("Missing press block entity");
             return;
         }
-        if (press.canPlaceItem(2, new ItemStack(HbmPort.INGOT_COPPER.get()))) {
-            helper.fail("Press input accepted an item without a stamp");
-            return;
-        }
-        press.setItem(1, new ItemStack(HbmStamps.STAMP_IRON_PLATE.get()));
+        // TileEntityMachinePress accepts any non-fuel, non-stamp stack in slot 2, even without a matching recipe.
         if (!press.canPlaceItem(2, new ItemStack(HbmPort.INGOT_COPPER.get()))
-                || press.canPlaceItem(2, new ItemStack(Items.COBBLESTONE))
-                || press.canPlaceItem(1, new ItemStack(Items.COBBLESTONE))) {
-            helper.fail("Press input or stamp slot did not validate its items");
-            return;
-        }
-        press.setItem(1, new ItemStack(HbmStamps.STAMP_IRON_FLAT.get()));
-        if (press.canPlaceItem(2, new ItemStack(HbmPort.INGOT_COPPER.get()))) {
-            helper.fail("Press accepted a plate input for a flat stamp");
+                || !press.canPlaceItem(2, new ItemStack(Items.COBBLESTONE))
+                || press.canPlaceItem(2, new ItemStack(HbmStamps.STAMP_IRON_FLAT.get()))
+                || !press.canPlaceItem(1, new ItemStack(HbmStamps.STAMP_IRON_PLATE.get()))
+                || press.canPlaceItem(1, new ItemStack(Items.COBBLESTONE))
+                || !press.canPlaceItem(0, new ItemStack(Items.COAL))
+                || press.canPlaceItem(0, new ItemStack(Items.COBBLESTONE))
+                || press.canPlaceItem(3, new ItemStack(HbmPort.PLATE_COPPER.get()))) {
+            helper.fail("Press slot validation does not match the original");
             return;
         }
         helper.succeed();

@@ -52,9 +52,7 @@ public class PressMenu extends AbstractContainerMenu {
         addSlot(new Slot(resolved, 1, 80, 17) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof ItemStamp; }
         });
-        addSlot(new Slot(resolved, 2, 80, 53) {
-            @Override public boolean mayPlace(ItemStack stack) { return PressRecipes.hasRecipe(stack, resolved.getItem(1)); }
-        });
+        addSlot(new Slot(resolved, 2, 80, 53));
         addSlot(new Slot(resolved, 3, 140, 35) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
