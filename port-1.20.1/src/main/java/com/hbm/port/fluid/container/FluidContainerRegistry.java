@@ -17,10 +17,11 @@ import net.minecraft.world.item.alchemy.Potions;
  *
  * <p>The registry is keyed by {@link HbmFluid}, not by a numeric metadata value, and the
  * container map is built from {@link HbmFluids#all()} at {@link #init()} time. Only the fluids
- * that exist in the port's internal registry get containers: with {@code NONE}, {@code AIRBLAST}
- * and {@code FLUE} that is the universal tank (1,000 mB), the lead tank (1,000 mB) and the fluid
- * barrel (16,000 mB) for the two real fluids. Adding a fluid to {@link HbmFluids} adds its three
- * containers automatically; no per-fluid item list is maintained here.</p>
+ * that exist in the port's internal registry get containers: with {@code NONE}, {@code AIRBLAST},
+ * {@code FLUE}, {@code WATER} and {@code STEAM} that is the universal tank (1,000 mB), the lead
+ * tank (1,000 mB) and the fluid barrel (16,000 mB) for the four real fluids, plus the vanilla
+ * water bucket and water bottle for {@code WATER}. Adding a fluid to {@link HbmFluids} adds its
+ * three containers automatically; no per-fluid item list is maintained here.</p>
  *
  * <p>Amounts and matching rules are the original ones: {@link #getContainer(HbmFluid, ItemStack)}
  * finds the empty container of a fluid, {@link #getFluidContent(ItemStack, HbmFluid)} is the
@@ -85,9 +86,9 @@ public final class FluidContainerRegistry {
     }
 
     /**
-     * The vanilla entries of the original {@code register()}. They are only added when the
-     * corresponding internal fluid exists, because this port has no {@code WATER}/{@code LAVA}
-     * type yet.
+     * The vanilla entries of the original {@code register()}. The water bucket and water bottle
+     * are added because {@link HbmFluids#WATER} now exists; the lava bucket waits for a
+     * {@code LAVA} type, so no fluid is invented here.
      */
     private static void registerVanillaContainers() {
         HbmFluid water = HbmFluids.fromName("WATER");
