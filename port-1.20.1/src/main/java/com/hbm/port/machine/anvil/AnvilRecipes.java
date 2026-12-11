@@ -1,0 +1,180 @@
+package com.hbm.port.machine.anvil;
+
+import com.hbm.port.HbmPort;
+import com.hbm.port.item.HbmStamps;
+import java.util.ArrayList;
+import java.util.List;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.block.Block;
+
+/**
+ * Port of the anvil recipe registry ({@code com.hbm.inventory.recipes.anvil.AnvilRecipes}).
+ * Only recipes whose ingredients and outputs exist in the port are registered here; the
+ * hot, rename, mold, desh and remaining construction recipes are deliberately absent.
+ */
+public final class AnvilRecipes {
+    private static final List<AnvilSmithingRecipe> SMITHING = new ArrayList<>();
+    private static final List<AnvilConstructionRecipe> CONSTRUCTION = new ArrayList<>();
+    private static boolean registered;
+
+    private AnvilRecipes() { }
+
+    public static List<AnvilSmithingRecipe> getSmithing() {
+        ensureRegistered();
+        return SMITHING;
+    }
+
+    public static List<AnvilConstructionRecipe> getConstruction() {
+        ensureRegistered();
+        return CONSTRUCTION;
+    }
+
+    public static List<AnvilSmithingRecipe> smithing() {
+        return getSmithing();
+    }
+
+    public static List<AnvilConstructionRecipe> construction() {
+        return getConstruction();
+    }
+
+    public static int indexOf(AnvilConstructionRecipe recipe) {
+        return getConstruction().indexOf(recipe);
+    }
+
+    public static void register() {
+        if (registered) return;
+        SMITHING.clear();
+        CONSTRUCTION.clear();
+        registerSmithing();
+        registerConstruction();
+        registered = true;
+    }
+
+    private static void registerSmithing() {
+        Block[] anvils = {AnvilRegistration.ANVIL_IRON.get(), AnvilRegistration.ANVIL_LEAD.get()};
+        for (Block anvil : anvils) {
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_STEEL.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/steel", 10)));
+        }
+    }
+
+    private static void registerConstruction() {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.STONE_BRICKS), 4),
+                new AnvilIngredient(new ItemStack(HbmPort.INGOT_FIREBRICK.get()), 32),
+                AnvilIngredient.tag("forge:plates/copper", 8)
+        }, new AnvilOutput(new ItemStack(HbmPort.BLAST_FURNACE_ITEM.get()))).setTier(1));
+
+        // Values and tiers are the original registerConstructionStamps entries.
+        stamp(HbmStamps.STAMP_STONE_FLAT.get(), HbmStamps.STAMP_STONE_PLATE.get(), 1);
+        stamp(HbmStamps.STAMP_IRON_FLAT.get(), HbmStamps.STAMP_IRON_PLATE.get(), 1);
+        stamp(HbmStamps.STAMP_STEEL_FLAT.get(), HbmStamps.STAMP_STEEL_PLATE.get(), 1);
+        stamp(HbmStamps.STAMP_TITANIUM_FLAT.get(), HbmStamps.STAMP_TITANIUM_PLATE.get(), 1);
+        stamp(HbmStamps.STAMP_OBSIDIAN_FLAT.get(), HbmStamps.STAMP_OBSIDIAN_PLATE.get(), 1);
+    }
+
+    private static void stamp(Item flat, Item plate, int tier) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(new ItemStack(flat), 1),
+                new AnvilOutput(new ItemStack(plate))).setTier(tier));
+    }
+
+    private static void ensureRegistered() {
+        register();
+    }
+
+    public static class AnvilConstructionRecipe {
+        public List<AnvilIngredient> input = new ArrayList<>();
+        public List<AnvilOutput> output = new ArrayList<>();
+        public int tierLower = 0;
+        public int tierUpper = -1;
+        OverlayType overlay = OverlayType.NONE;
+
+        public AnvilConstructionRecipe(AnvilIngredient input, AnvilOutput output) {
+            this.input.add(input);
+            this.output.add(output);
+            this.setOverlay(OverlayType.SMITHING);
+        }
+
+        public AnvilConstructionRecipe(AnvilIngredient[] input, AnvilOutput output) {
+            for (AnvilIngredient stack : input) this.input.add(stack);
+            this.output.add(output);
+            this.setOverlay(OverlayType.CONSTRUCTION);
+        }
+
+        public AnvilConstructionRecipe(AnvilIngredient input, AnvilOutput[] output) {
+            this.input.add(input);
+            for (AnvilOutput out : output) this.output.add(out);
+            this.setOverlay(OverlayType.RECYCLING);
+        }
+
+        public AnvilConstructionRecipe(AnvilIngredient[] input, AnvilOutput[] output) {
+            for (AnvilIngredient stack : input) this.input.add(stack);
+            for (AnvilOutput out : output) this.output.add(out);
+            this.setOverlay(OverlayType.NONE);
+        }
+
+        public AnvilConstructionRecipe setTier(int tier) {
+            this.tierLower = tier;
+            return this;
+        }
+
+        public AnvilConstructionRecipe setTierRange(int lower, int upper) {
+            this.tierLower = lower;
+            this.tierUpper = upper;
+            return this;
+        }
+
+        public boolean isTierValid(int tier) {
+            if (this.tierUpper == -1) return tier >= this.tierLower;
+            return tier >= this.tierLower && tier <= this.tierUpper;
+        }
+
+        public AnvilConstructionRecipe setOverlay(OverlayType overlay) {
+            this.overlay = overlay;
+            return this;
+        }
+
+        public OverlayType getOverlay() {
+            return this.overlay;
+        }
+
+        public ItemStack getDisplay() {
+            switch (this.overlay) {
+                case RECYCLING:
+                    for (AnvilIngredient stack : this.input) {
+                        if (stack.isItem()) return stack.displayStack();
+                    }
+                    return this.output.get(0).stack.copy();
+                case NONE:
+                case CONSTRUCTION:
+                case SMITHING:
+                default:
+                    return this.output.get(0).stack.copy();
+            }
+        }
+    }
+
+    public static class AnvilOutput {
+        public ItemStack stack;
+        public float chance;
+
+        public AnvilOutput(ItemStack stack) {
+            this(stack, 1F);
+        }
+
+        public AnvilOutput(ItemStack stack, float chance) {
+            this.stack = stack;
+            this.chance = chance;
+        }
+    }
+
+    /** Ordinals are used directly for the texture atlas (18 + 18 * ordinal), as in GUIAnvil. */
+    public enum OverlayType {
+        NONE,
+        CONSTRUCTION,
+        RECYCLING,
+        SMITHING
+    }
+}

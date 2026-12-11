@@ -1,0 +1,11 @@
+{
+  "loader": "forge:obj",
+  "model": "hbm:models/blocks/anvil.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "hbm:block/anvil_steel"
+  },
+  "mtl_override": "hbm:models/blocks/anvil_steel.mtl"
+}

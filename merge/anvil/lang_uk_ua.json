@@ -1,0 +1,6 @@
+{
+  "block.hbm.anvil_iron": "Залізне ковадло",
+  "block.hbm.anvil_lead": "Свинцеве ковадло",
+  "block.hbm.anvil_steel": "Сталеве ковадло",
+  "container.hbm.anvil": "Ковадло %s рівня"
+}
