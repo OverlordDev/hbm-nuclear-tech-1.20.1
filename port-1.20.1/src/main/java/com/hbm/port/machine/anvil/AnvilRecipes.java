@@ -4,6 +4,7 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
+import com.hbm.port.machine.sawmill.SawmillRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import java.util.ArrayList;
 import java.util.List;
@@ -99,6 +100,15 @@ public final class AnvilRecipes {
                 AnvilIngredient.tag("forge:ingots/copper", 8),
                 new AnvilIngredient(new ItemStack(SteelFurnaceRegistration.STEEL_GRATE.get()), 16)
         }, new AnvilOutput(new ItemStack(SteelFurnaceRegistration.STEEL_FURNACE_ITEM.get()))).setTier(2));
+
+        // AnvilRecipes lines 357-364: 16 planks, 6 steel plates, 8 copper ingots, 4 iron ingots, 1 sawblade.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("minecraft:planks", 16),
+                AnvilIngredient.tag("forge:plates/steel", 6),
+                AnvilIngredient.tag("forge:ingots/copper", 8),
+                AnvilIngredient.tag("forge:ingots/iron", 4),
+                new AnvilIngredient(new ItemStack(SawmillRegistration.SAWBLADE.get()), 1)
+        }, new AnvilOutput(new ItemStack(SawmillRegistration.SAWMILL_ITEM.get()))).setTier(2));
 
         // Values and tiers are the original registerConstructionStamps entries.
         stamp(HbmStamps.STAMP_STONE_FLAT.get(), HbmStamps.STAMP_STONE_PLATE.get(), 1);
