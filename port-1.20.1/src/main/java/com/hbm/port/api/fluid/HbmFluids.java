@@ -10,11 +10,11 @@ import java.util.Map;
  * Registry of the types used by the UNINOS fluid network: port of the type table of
  * {@code com.hbm.inventory.fluid.Fluids}, restricted to the fluids stage 1 needs.
  *
- * <p>Only {@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER} and {@link #STEAM}
- * exist. Adding the full 1.7.10 table would register ~150 ids that no ported machine can use yet;
- * further fluids are added together with the machines that consume them. Ids are assigned in
- * declaration order and never reused, so {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE}
- * is 2, {@link #WATER} is 3 and {@link #STEAM} is 4.</p>
+ * <p>Only {@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER}, {@link #STEAM} and
+ * {@link #SPENTSTEAM} exist. Adding the full 1.7.10 table would register ~150 ids that no ported
+ * machine can use yet; further fluids are added together with the machines that consume them. Ids
+ * are assigned in declaration order and never reused, so {@link #NONE} is 0, {@link #AIRBLAST} is
+ * 1, {@link #FLUE} is 2, {@link #WATER} is 3, {@link #STEAM} is 4 and {@link #SPENTSTEAM} is 5.</p>
  *
  * <p>This is not the Forge fluid registry. {@code com.hbm.port.fluid.HbmFluids} registers the
  * Forge {@code Fluid}/{@code FluidType} objects used by the blast furnace and by external pipes;
@@ -37,6 +37,12 @@ public final class HbmFluids {
     public static final HbmFluid WATER = create("WATER", 0x3333FF, HbmFluid.ROOM_TEMPERATURE);
     /** {@code Fluids.STEAM}: colour 0xE5E5E5, 100 C, GASEOUS and UNSIPHONABLE in the original. */
     public static final HbmFluid STEAM = create("STEAM", 0xE5E5E5, 100);
+    /**
+     * {@code Fluids.SPENTSTEAM}: colour 0x445772, room temperature, NOCON and GASEOUS in the
+     * original ({@code new FluidType("SPENTSTEAM", 0x445772, 2, 0, 0, NONE)} with no
+     * {@code setTemp}, so it keeps {@code FluidType.ROOM_TEMPERATURE}).
+     */
+    public static final HbmFluid SPENTSTEAM = create("SPENTSTEAM", 0x445772, HbmFluid.ROOM_TEMPERATURE);
 
     private HbmFluids() { }
 

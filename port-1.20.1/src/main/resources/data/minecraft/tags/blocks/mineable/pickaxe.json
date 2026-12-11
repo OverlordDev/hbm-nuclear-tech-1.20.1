@@ -129,6 +129,8 @@
     "hbm:machine_shredder",
     "hbm:machine_assembly_machine",
     "hbm:machine_boiler",
-    "hbm:machine_boiler_part"
+    "hbm:machine_boiler_part",
+    "hbm:machine_industrial_turbine",
+    "hbm:machine_industrial_turbine_part"
   ]
 }
