@@ -1,6 +1,8 @@
 package com.hbm.port.machine;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.machine.ashpit.AshType;
+import com.hbm.port.machine.firebox.FireboxEntity;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -105,21 +107,11 @@ public class BrickFurnaceEntity extends BlockEntity implements WorldlyContainer,
     }
 
     private void addAsh(ItemStack fuel, int amount) {
-        Item ash;
-        boolean coal = fuel.is(Items.COAL) || fuel.is(Items.COAL_BLOCK) || fuel.is(HbmPort.LIGNITE.get())
-                || fuel.is(HbmPort.POWDER_LIGNITE.get()) || fuel.getTags().anyMatch(tag -> {
-                    String path = tag.location().getPath();
-                    return path.contains("coal") || path.contains("coke") || path.contains("lignite");
-                });
-        boolean wood = fuel.is(Items.CHARCOAL) || fuel.is(ItemTags.LOGS) || fuel.is(ItemTags.PLANKS)
-                || fuel.is(ItemTags.SAPLINGS) || fuel.getTags().anyMatch(tag -> {
-                    String path = tag.location().getPath();
-                    return path.contains("wood") || path.contains("sapling") || path.contains("logs");
-                });
-        if (fuel.is(Items.CHARCOAL) || !coal && wood) {
+        AshType type = FireboxEntity.getAshFromFuel(fuel);
+        if (type == AshType.WOOD) {
             woodAsh += amount;
             if (woodAsh >= 2000 && insertAsh(HbmPort.ASH_WOOD.get())) woodAsh -= 2000;
-        } else if (coal) {
+        } else if (type == AshType.COAL) {
             coalAsh += amount;
             if (coalAsh >= 2000 && insertAsh(HbmPort.ASH_COAL.get())) coalAsh -= 2000;
         } else {
