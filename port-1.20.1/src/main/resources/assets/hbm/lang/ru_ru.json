@@ -65,5 +65,15 @@
   "fluid.hbm.airblast": "Горячий воздух",
   "fluid.hbm.flue": "Дымовой газ",
   "block.hbm.machine_blast_furnace": "Доменная печь",
-  "container.hbm.blast_furnace": "Доменная печь"
+  "container.hbm.blast_furnace": "Доменная печь",
+  "item.hbm.stamp_stone_flat": "Плоский штамп (Камень)",
+  "item.hbm.stamp_stone_plate": "Штамп пластины (Камень)",
+  "item.hbm.stamp_iron_flat": "Плоский штамп (Железо)",
+  "item.hbm.stamp_iron_plate": "Штамп пластины (Железо)",
+  "item.hbm.stamp_steel_flat": "Плоский штамп (Сталь)",
+  "item.hbm.stamp_steel_plate": "Штамп пластины (Сталь)",
+  "item.hbm.stamp_titanium_flat": "Плоский штамп (Титан)",
+  "item.hbm.stamp_titanium_plate": "Штамп пластины (Титан)",
+  "item.hbm.stamp_obsidian_flat": "Плоский штамп (Обсидиан)",
+  "item.hbm.stamp_obsidian_plate": "Штамп пластины (Обсидиан)"
 }

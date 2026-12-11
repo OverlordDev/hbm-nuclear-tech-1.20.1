@@ -65,5 +65,15 @@
   "fluid.hbm.airblast": "熱風空気",
   "fluid.hbm.flue": "排気ガス",
   "block.hbm.machine_blast_furnace": "高炉",
-  "container.hbm.blast_furnace": "高炉"
+  "container.hbm.blast_furnace": "高炉",
+  "item.hbm.stamp_stone_flat": "空のプレス金型（石）",
+  "item.hbm.stamp_stone_plate": "プレートのプレス金型（石）",
+  "item.hbm.stamp_iron_flat": "空のプレス金型（鉄）",
+  "item.hbm.stamp_iron_plate": "プレートのプレス金型（鉄）",
+  "item.hbm.stamp_steel_flat": "空のプレス金型（鋼鉄）",
+  "item.hbm.stamp_steel_plate": "プレートのプレス金型（鋼鉄）",
+  "item.hbm.stamp_titanium_flat": "空のプレス金型（チタン）",
+  "item.hbm.stamp_titanium_plate": "プレートのプレス金型（チタン）",
+  "item.hbm.stamp_obsidian_flat": "空のプレス金型（黒曜石）",
+  "item.hbm.stamp_obsidian_plate": "プレートのプレス金型（黒曜石）"
 }

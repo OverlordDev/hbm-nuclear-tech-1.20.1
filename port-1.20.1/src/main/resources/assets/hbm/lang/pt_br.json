@@ -65,5 +65,15 @@
   "fluid.hbm.airblast": "Sopro de Ar Quente",
   "fluid.hbm.flue": "Gás de Combustão",
   "block.hbm.machine_blast_furnace": "Alto-Forno",
-  "container.hbm.blast_furnace": "Alto-Forno"
+  "container.hbm.blast_furnace": "Alto-Forno",
+  "item.hbm.stamp_stone_flat": "Matriz de Estampo Plana (Pedra)",
+  "item.hbm.stamp_stone_plate": "Matriz de Estampo de Chapa (Pedra)",
+  "item.hbm.stamp_iron_flat": "Matriz de Estampo Plana (Ferro)",
+  "item.hbm.stamp_iron_plate": "Matriz de Estampo de Chapa (Ferro)",
+  "item.hbm.stamp_steel_flat": "Matriz de Estampo Plana (Aço)",
+  "item.hbm.stamp_steel_plate": "Matriz de Estampo de Chapa (Aço)",
+  "item.hbm.stamp_titanium_flat": "Matriz de Estampo Plana (Titânio)",
+  "item.hbm.stamp_titanium_plate": "Matriz de Estampo de Chapa (Titânio)",
+  "item.hbm.stamp_obsidian_flat": "Matriz de Estampo Plana (Obsidiana)",
+  "item.hbm.stamp_obsidian_plate": "Matriz de Estampo de Chapa (Obsidiana)"
 }

@@ -65,5 +65,15 @@
   "fluid.hbm.airblast": "热空气射流",
   "fluid.hbm.flue": "烟道气",
   "block.hbm.machine_blast_furnace": "高炉",
-  "container.hbm.blast_furnace": "高炉"
+  "container.hbm.blast_furnace": "高炉",
+  "item.hbm.stamp_stone_flat": "石质锻模",
+  "item.hbm.stamp_stone_plate": "石质板锻模",
+  "item.hbm.stamp_iron_flat": "铁质锻模",
+  "item.hbm.stamp_iron_plate": "铁质板锻模",
+  "item.hbm.stamp_steel_flat": "钢质锻模",
+  "item.hbm.stamp_steel_plate": "钢质板锻模",
+  "item.hbm.stamp_titanium_flat": "钛质锻模",
+  "item.hbm.stamp_titanium_plate": "钛质板锻模",
+  "item.hbm.stamp_obsidian_flat": "黑曜石锻模",
+  "item.hbm.stamp_obsidian_plate": "黑曜石板锻模"
 }

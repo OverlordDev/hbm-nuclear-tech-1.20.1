@@ -45,5 +45,15 @@
   "item.hbm.plate_copper": "Plaque de cuivre",
   "item.hbm.plate_steel": "Plaque d'acier",
   "item.hbm.plate_titanium": "Plaque en titane",
-  "item.hbm.plate_aluminium": "Plaque d'aluminium"
+  "item.hbm.plate_aluminium": "Plaque d'aluminium",
+  "item.hbm.stamp_stone_flat": "Moule plat (Pierre)",
+  "item.hbm.stamp_stone_plate": "Moule de plaque (Pierre)",
+  "item.hbm.stamp_iron_flat": "Moule plat (fer)",
+  "item.hbm.stamp_iron_plate": "Moule de plaque (fer)",
+  "item.hbm.stamp_steel_flat": "Moule plat (acier)",
+  "item.hbm.stamp_steel_plate": "Moule de plaque (acier)",
+  "item.hbm.stamp_titanium_flat": "Moule plat (titane)",
+  "item.hbm.stamp_titanium_plate": "Moule de plaque (titane)",
+  "item.hbm.stamp_obsidian_flat": "Moule plat (obsidienne)",
+  "item.hbm.stamp_obsidian_plate": "Moule de plaque (obsidienne)"
 }

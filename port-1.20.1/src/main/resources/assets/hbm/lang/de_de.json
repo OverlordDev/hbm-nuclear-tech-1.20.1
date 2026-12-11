@@ -65,5 +65,15 @@
   "fluid.hbm.airblast": "Heißluft",
   "fluid.hbm.flue": "Ofen-Abgas",
   "block.hbm.machine_blast_furnace": "Hochofen",
-  "container.hbm.blast_furnace": "Hochofen"
+  "container.hbm.blast_furnace": "Hochofen",
+  "item.hbm.stamp_stone_flat": "Flacher Stempel (Stein)",
+  "item.hbm.stamp_stone_plate": "Plattenstempel (Stein)",
+  "item.hbm.stamp_iron_flat": "Flacher Stempel (Eisen)",
+  "item.hbm.stamp_iron_plate": "Plattenstempel (Eisen)",
+  "item.hbm.stamp_steel_flat": "Flacher Stempel (Stahl)",
+  "item.hbm.stamp_steel_plate": "Plattenstempel (Stahl)",
+  "item.hbm.stamp_titanium_flat": "Flacher Stempel (Titan)",
+  "item.hbm.stamp_titanium_plate": "Plattenstempel (Titan)",
+  "item.hbm.stamp_obsidian_flat": "Flacher Stempel (Obsidian)",
+  "item.hbm.stamp_obsidian_plate": "Plattenstempel (Obsidian)"
 }

@@ -2,6 +2,9 @@ package com.hbm.port;
 
 import com.hbm.port.fluid.HbmFluids;
 import com.hbm.port.fluid.BlastFurnaceFluidHandler;
+import com.hbm.port.item.HbmStamps;
+import com.hbm.port.item.ItemStamp;
+import com.hbm.port.item.ItemStamp.StampType;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import com.hbm.port.machine.BrickFurnaceEntity;
 import net.minecraftforge.fluids.FluidStack;
@@ -390,6 +393,44 @@ public class MaterialGameTests {
             if (level.getBlockState(pos).is(HbmPort.BLAST_FURNACE.get()) || level.getBlockState(pos).is(HbmPort.BLAST_FURNACE_PART.get())) {
                 helper.fail("Breaking a blast furnace part left the structure behind"); return;
             }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void stampItemsAndRecipes(GameTestHelper helper) {
+        Object[][] stamps = {
+                {HbmStamps.STAMP_STONE_FLAT.get(), 32, StampType.FLAT},
+                {HbmStamps.STAMP_STONE_PLATE.get(), 32, StampType.PLATE},
+                {HbmStamps.STAMP_IRON_FLAT.get(), 64, StampType.FLAT},
+                {HbmStamps.STAMP_IRON_PLATE.get(), 64, StampType.PLATE},
+                {HbmStamps.STAMP_STEEL_FLAT.get(), 192, StampType.FLAT},
+                {HbmStamps.STAMP_STEEL_PLATE.get(), 192, StampType.PLATE},
+                {HbmStamps.STAMP_TITANIUM_FLAT.get(), 256, StampType.FLAT},
+                {HbmStamps.STAMP_TITANIUM_PLATE.get(), 256, StampType.PLATE},
+                {HbmStamps.STAMP_OBSIDIAN_FLAT.get(), 512, StampType.FLAT},
+                {HbmStamps.STAMP_OBSIDIAN_PLATE.get(), 512, StampType.PLATE},
+        };
+        for (Object[] entry : stamps) {
+            Item item = (Item) entry[0];
+            if (item.getMaxDamage() != (int) entry[1] || ((ItemStamp) item).stampType() != entry[2]) {
+                helper.fail("Stamp durability or type is incorrect for " + entry[0]);
+                return;
+            }
+        }
+        var menu = new AbstractContainerMenu(null, 0) {
+            @Override public boolean stillValid(Player player) { return true; }
+            @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
+        };
+        var grid = new TransientCraftingContainer(menu, 3, 3);
+        for (int i = 0; i < 3; i++) grid.setItem(i, new ItemStack(Items.BRICK));
+        for (int i = 3; i < 6; i++) grid.setItem(i, new ItemStack(Items.STONE));
+        var recipe = (CraftingRecipe) helper.getLevel().getRecipeManager()
+                .byKey(new ResourceLocation("hbm", "stamp_stone_flat_from_brick")).orElseThrow();
+        if (!recipe.matches(grid, helper.getLevel())
+                || !recipe.assemble(grid, helper.getLevel().registryAccess()).is(HbmStamps.STAMP_STONE_FLAT.get())) {
+            helper.fail("Stone flat stamp crafting recipe is incorrect");
+            return;
         }
         helper.succeed();
     }
