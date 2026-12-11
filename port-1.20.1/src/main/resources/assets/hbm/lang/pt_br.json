@@ -324,5 +324,6 @@
   "item.hbm.upgrade_overdrive_3": "Melhoria de Sobrecarga Mk.III",
   "block.hbm.machine_boiler": "Caldeira",
   "hbmfluid.water": "Água",
-  "hbmfluid.steam": "Vapor"
+  "hbmfluid.steam": "Vapor",
+  "block.hbm.machine_industrial_turbine": "Turbina a Vapor Industrial"
 }

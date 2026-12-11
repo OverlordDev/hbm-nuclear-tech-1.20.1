@@ -324,5 +324,6 @@
   "item.hbm.upgrade_overdrive_3": "オーバードライブアップグレード Mk.III",
   "block.hbm.machine_boiler": "ボイラー",
   "hbmfluid.water": "Water",
-  "hbmfluid.steam": "蒸気"
+  "hbmfluid.steam": "蒸気",
+  "block.hbm.machine_industrial_turbine": "工業用蒸気タービン発電機"
 }

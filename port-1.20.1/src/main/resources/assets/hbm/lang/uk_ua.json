@@ -324,5 +324,6 @@
   "item.hbm.upgrade_overdrive_3": "Покращення \"Перевантаження\" тип №3",
   "block.hbm.machine_boiler": "Бойлер",
   "hbmfluid.water": "Вода",
-  "hbmfluid.steam": "Пара"
+  "hbmfluid.steam": "Пара",
+  "block.hbm.machine_industrial_turbine": "Промислова парова турбіна"
 }

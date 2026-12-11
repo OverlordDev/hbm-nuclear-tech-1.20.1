@@ -304,5 +304,6 @@
   "item.hbm.upgrade_overdrive_3": "Overdrive Upgrade Mk.III",
   "block.hbm.machine_boiler": "Boiler",
   "hbmfluid.water": "Eau",
-  "hbmfluid.steam": "vapeur"
+  "hbmfluid.steam": "vapeur",
+  "block.hbm.machine_industrial_turbine": "Industrial Steam Turbine"
 }

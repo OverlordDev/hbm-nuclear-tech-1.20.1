@@ -324,5 +324,6 @@
   "item.hbm.upgrade_overdrive_3": "Улучшение механизма \"Перегруз\" (ур. III)",
   "block.hbm.machine_boiler": "Бойлер",
   "hbmfluid.water": "Вода",
-  "hbmfluid.steam": "Пар"
+  "hbmfluid.steam": "Пар",
+  "block.hbm.machine_industrial_turbine": "Промышленная паровая турбина"
 }
