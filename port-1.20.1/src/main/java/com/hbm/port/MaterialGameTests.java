@@ -6,6 +6,9 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import com.hbm.port.machine.BrickFurnaceEntity;
 import net.minecraftforge.fluids.FluidStack;
 import com.hbm.port.machine.BlastFurnaceProcess;
+import com.hbm.port.machine.BlastFurnaceLayout;
+import net.minecraft.core.Direction;
+import net.minecraft.world.level.block.Blocks;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
 import io.netty.buffer.Unpooled;
 import net.minecraft.network.FriendlyByteBuf;
@@ -299,6 +302,29 @@ public class MaterialGameTests {
                 || !air.getFluid().isSame(HbmFluids.FLOWING_AIRBLAST.get())
                 || !flue.getFluid().isSame(HbmFluids.FLOWING_FLUE.get())) {
             helper.fail("Blast furnace gases are not registered correctly"); return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "blast_layout")
+    public static void blastMultiblockPlacement(GameTestHelper helper) {
+        BlockPos anchor = helper.absolutePos(new BlockPos(2, 1, 1));
+        BlockPos core = BlastFurnaceLayout.coreFromAnchor(anchor, Direction.NORTH);
+        var occupied = BlastFurnaceLayout.occupiedPositions(core);
+        if (occupied.size() != 63 || !occupied.contains(anchor) || BlastFurnaceLayout.ports(core, Direction.NORTH).size() != 7
+                || !BlastFurnaceLayout.canPlace(helper.getLevel(), core, anchor)) {
+            helper.fail("Blast furnace placement volume or ports are incorrect"); return;
+        }
+        BlockPos obstruction = core.above(4);
+        helper.getLevel().setBlockAndUpdate(obstruction, Blocks.STONE.defaultBlockState());
+        if (BlastFurnaceLayout.canPlace(helper.getLevel(), core, anchor)) {
+            helper.fail("Blast furnace placement ignored an obstruction"); return;
+        }
+        helper.getLevel().setBlockAndUpdate(obstruction, Blocks.AIR.defaultBlockState());
+        for (Direction facing : Direction.Plane.HORIZONTAL) {
+            if (BlastFurnaceLayout.ports(core, facing).stream().anyMatch(pos -> !occupied.contains(pos))) {
+                helper.fail("Blast furnace port extends outside the multiblock"); return;
+            }
         }
         helper.succeed();
     }
