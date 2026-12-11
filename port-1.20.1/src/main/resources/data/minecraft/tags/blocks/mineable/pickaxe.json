@@ -131,6 +131,7 @@
     "hbm:machine_boiler",
     "hbm:machine_boiler_part",
     "hbm:machine_industrial_turbine",
-    "hbm:machine_industrial_turbine_part"
+    "hbm:machine_industrial_turbine_part",
+    "hbm:machine_condenser"
   ]
 }
