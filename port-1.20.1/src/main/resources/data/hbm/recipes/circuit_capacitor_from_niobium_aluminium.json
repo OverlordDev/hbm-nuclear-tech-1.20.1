@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I",
+    "N",
+    "W"
+  ],
+  "key": {
+    "I": {
+      "item": "hbm:plate_polymer"
+    },
+    "N": {
+      "item": "hbm:nugget_niobium"
+    },
+    "W": {
+      "tag": "forge:wires/fine/aluminum"
+    }
+  },
+  "result": {
+    "item": "hbm:circuit_capacitor",
+    "count": 1
+  }
+}

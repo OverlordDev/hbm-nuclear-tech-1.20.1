@@ -166,8 +166,7 @@ public class CircuitGameTests {
 
     @GameTest(template = "empty")
     public static void skippedRecipesAbsent(GameTestHelper helper) {
-        for (String name : new String[]{"circuit_pcb_from_gold_plate", "circuit_capacitor_from_niobium",
-                "circuit_capacitor_from_tantalum", "circuit_controller_chassis"}) {
+        for (String name : new String[]{"circuit_controller_chassis"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, name)).isPresent()) {
                 helper.fail("Skipped recipe was ported: " + name);
                 return;
@@ -184,15 +183,16 @@ public class CircuitGameTests {
                 }
             }
         }
-        if (circuitResults.size() != 4
+        if (circuitResults.size() != 5
                 || circuitResults.getOrDefault(CircuitType.VACUUM_TUBE, 0) != 1
                 || circuitResults.getOrDefault(CircuitType.NUMITRON, 0) != 1
-                || circuitResults.getOrDefault(CircuitType.CAPACITOR, 0) != 2
-                || circuitResults.getOrDefault(CircuitType.PCB, 0) != 1) {
+                || circuitResults.getOrDefault(CircuitType.CAPACITOR, 0) != 4
+                || circuitResults.getOrDefault(CircuitType.CAPACITOR_TANTALIUM, 0) != 2
+                || circuitResults.getOrDefault(CircuitType.PCB, 0) != 2) {
             helper.fail("Unexpected crafting recipes for circuits: " + circuitResults);
             return;
         }
-        for (CircuitType type : new CircuitType[]{CircuitType.CAPACITOR_TANTALIUM, CircuitType.CONTROLLER_CHASSIS,
+        for (CircuitType type : new CircuitType[]{CircuitType.CONTROLLER_CHASSIS,
                 CircuitType.CONTROLLER, CircuitType.QUANTUM, CircuitType.CRYSTAL}) {
             for (Recipe<?> recipe : helper.getLevel().getRecipeManager().getRecipes()) {
                 if (recipe instanceof CraftingRecipe crafting
@@ -200,6 +200,38 @@ public class CircuitGameTests {
                     helper.fail("Skipped circuit is craftable: " + type.itemName());
                     return;
                 }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void extendedRecipesAfterMaterials(GameTestHelper helper) {
+        if (!checkIngredientCount(helper, "circuit_capacitor_from_niobium_aluminium", stack("nugget_niobium"), 1)
+                || !checkIngredientCount(helper, "circuit_capacitor_from_niobium_aluminium", stack("plate_polymer"), 1)
+                || !checkIngredientCount(helper, "circuit_capacitor_from_niobium_aluminium", stack("wire_fine_aluminium"), 1)) return;
+        if (!checkIngredientCount(helper, "circuit_capacitor_from_niobium_copper", stack("wire_fine_copper"), 1)) return;
+        if (!checkIngredientCount(helper, "circuit_capacitor_tantalium_from_aluminium", stack("nugget_tantalium"), 1)
+                || !checkIngredientCount(helper, "circuit_capacitor_tantalium_from_aluminium", stack("wire_fine_aluminium"), 1)) return;
+        if (!checkIngredientCount(helper, "circuit_capacitor_tantalium_from_copper", stack("wire_fine_copper"), 1)) return;
+        if (!checkIngredientCount(helper, "circuit_pcb_from_gold_plate", stack("plate_gold"), 1)) return;
+        String[][] results = {
+                {"circuit_capacitor_from_niobium_aluminium", "circuit_capacitor", "1"},
+                {"circuit_capacitor_from_niobium_copper", "circuit_capacitor", "1"},
+                {"circuit_capacitor_tantalium_from_aluminium", "circuit_capacitor_tantalium", "1"},
+                {"circuit_capacitor_tantalium_from_copper", "circuit_capacitor_tantalium", "1"},
+                {"circuit_pcb_from_gold_plate", "circuit_pcb", "4"}};
+        for (String[] def : results) {
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, def[0])).orElse(null);
+            if (recipe == null) {
+                helper.fail("Missing recipe " + def[0]);
+                return;
+            }
+            ItemStack result = recipe.getResultItem(helper.getLevel().registryAccess());
+            if (!result.is(BuiltInRegistries.ITEM.get(new ResourceLocation(HbmPort.MOD_ID, def[1])))
+                    || result.getCount() != Integer.parseInt(def[2])) {
+                helper.fail("Incorrect result for " + def[0]);
+                return;
             }
         }
         helper.succeed();
