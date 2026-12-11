@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ores/sulfur"
+  },
+  "outputs": [
+    {
+      "item": "hbm:sulfur",
+      "count": 2
+    }
+  ]
+}

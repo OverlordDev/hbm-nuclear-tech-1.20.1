@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "minecraft:saplings"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:stick"
+    }
+  ]
+}

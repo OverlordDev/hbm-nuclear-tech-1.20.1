@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:storage_blocks/uranium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_uranium",
+      "count": 9
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "minecraft:sugar_cane"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:sugar",
+      "count": 3
+    }
+  ]
+}

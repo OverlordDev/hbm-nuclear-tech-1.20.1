@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:brick_concrete_cracked"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ]
+}

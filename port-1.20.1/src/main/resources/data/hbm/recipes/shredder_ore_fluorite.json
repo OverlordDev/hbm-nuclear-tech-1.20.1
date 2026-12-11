@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ores/fluorite"
+  },
+  "outputs": [
+    {
+      "item": "hbm:fluorite",
+      "count": 2
+    }
+  ]
+}

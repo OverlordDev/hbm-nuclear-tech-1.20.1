@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "minecraft:wool"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:string",
+      "count": 4
+    }
+  ]
+}

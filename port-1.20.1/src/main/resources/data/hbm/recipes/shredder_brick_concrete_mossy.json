@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:brick_concrete_mossy"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ]
+}

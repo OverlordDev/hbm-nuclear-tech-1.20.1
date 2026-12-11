@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "minecraft:stone"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gravel"
+    }
+  ]
+}

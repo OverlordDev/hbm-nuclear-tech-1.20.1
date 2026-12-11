@@ -1,0 +1,11 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "minecraft:planks"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_sawdust"
+    }
+  ]
+}

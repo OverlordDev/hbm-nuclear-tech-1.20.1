@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:storage_blocks/lead"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_lead",
+      "count": 9
+    }
+  ]
+}

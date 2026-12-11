@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ores/titanium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_titanium",
+      "count": 2
+    }
+  ]
+}

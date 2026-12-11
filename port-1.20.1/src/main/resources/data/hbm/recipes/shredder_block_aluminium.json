@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:storage_blocks/aluminum"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_aluminium",
+      "count": 9
+    }
+  ]
+}

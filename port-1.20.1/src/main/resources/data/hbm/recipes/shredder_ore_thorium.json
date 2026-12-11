@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "tag": "forge:ores/thorium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_thorium",
+      "count": 2
+    }
+  ]
+}
