@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:brick_concrete_broken"
+    }
+  },
+  "result": {
+    "item": "hbm:brick_concrete_broken_slab",
+    "count": 6
+  }
+}

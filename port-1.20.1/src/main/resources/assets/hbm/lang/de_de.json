@@ -248,5 +248,12 @@
   "block.hbm.machine_centrifuge": "Zentrifuge",
   "container.hbm.centrifuge": "Zentrifuge",
   "block.hbm.fluid_duct_neo": "Universelles Flüssigkeitsrohr",
-  "item.hbm.fluid_duct": "Flüssigkeitsrohr:"
+  "item.hbm.fluid_duct": "Flüssigkeitsrohr:",
+  "block.hbm.concrete_smooth_slab": "Betonstufe",
+  "block.hbm.concrete_tile_slab": "Betonfliesenstufe",
+  "block.hbm.brick_concrete_slab": "Betonziegelstufe",
+  "block.hbm.brick_concrete_mossy_slab": "Bemooste Betonziegelstufe",
+  "block.hbm.brick_concrete_cracked_slab": "Gebrochene Betonziegelstufe",
+  "block.hbm.brick_concrete_broken_slab": "Rissige Betonziegelstufe",
+  "block.hbm.reinforced_stone_slab": "Verdichtete Steinstufe"
 }

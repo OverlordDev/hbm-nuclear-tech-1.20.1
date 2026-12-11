@@ -242,5 +242,12 @@
   "block.hbm.machine_centrifuge": "Centrifuge",
   "container.hbm.centrifuge": "Centrifuge",
   "block.hbm.fluid_duct_neo": "Universal Fluid Duct",
-  "item.hbm.fluid_duct": "Fluid Duct:"
+  "item.hbm.fluid_duct": "Fluid Duct:",
+  "block.hbm.concrete_smooth_slab": "Concrete Slab",
+  "block.hbm.concrete_tile_slab": "Concrete Tile Slab",
+  "block.hbm.brick_concrete_slab": "Concrete Brick Slab",
+  "block.hbm.brick_concrete_mossy_slab": "Mossy Concrete Brick Slab",
+  "block.hbm.brick_concrete_cracked_slab": "Cracked Concrete Brick Slab",
+  "block.hbm.brick_concrete_broken_slab": "Broken Concrete Brick Slab",
+  "block.hbm.reinforced_stone_slab": "Dense Stone Slab"
 }

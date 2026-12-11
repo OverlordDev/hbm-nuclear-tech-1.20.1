@@ -248,5 +248,12 @@
   "block.hbm.machine_centrifuge": "遠心分離機",
   "container.hbm.centrifuge": "遠心分離機",
   "block.hbm.fluid_duct_neo": "ユニバーサル流体導管",
-  "item.hbm.fluid_duct": "流体導管："
+  "item.hbm.fluid_duct": "流体導管：",
+  "block.hbm.concrete_smooth_slab": "コンクリートのハーフブロック",
+  "block.hbm.concrete_tile_slab": "コンクリートタイルのハーフブロック",
+  "block.hbm.brick_concrete_slab": "コンクリートレンガのハーフブロック",
+  "block.hbm.brick_concrete_mossy_slab": "苔むしたコンクリートレンガのハーフブロック",
+  "block.hbm.brick_concrete_cracked_slab": "ひび割れたコンクリートレンガのハーフブロック",
+  "block.hbm.brick_concrete_broken_slab": "割れたコンクリートレンガのハーフブロック",
+  "block.hbm.reinforced_stone_slab": "高密度石のハーフブロック"
 }

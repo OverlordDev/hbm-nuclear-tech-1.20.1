@@ -248,5 +248,12 @@
   "block.hbm.machine_centrifuge": "Центрифуга",
   "container.hbm.centrifuge": "Центрифуга",
   "block.hbm.fluid_duct_neo": "Універсальний рідинний трубопровід",
-  "item.hbm.fluid_duct": "Трубопровід:"
+  "item.hbm.fluid_duct": "Трубопровід:",
+  "block.hbm.concrete_smooth_slab": "Плита з бетону",
+  "block.hbm.concrete_tile_slab": "Плита з бетонної плитки",
+  "block.hbm.brick_concrete_slab": "Плита з бетонної цегли",
+  "block.hbm.brick_concrete_mossy_slab": "Плита з моховитої бетонної цегли",
+  "block.hbm.brick_concrete_cracked_slab": "Плита з тріснутої бетонної цегли",
+  "block.hbm.brick_concrete_broken_slab": "Плита з розбитої бетонної цегли",
+  "block.hbm.reinforced_stone_slab": "Плита з щільного каменю"
 }

@@ -248,5 +248,12 @@
   "block.hbm.machine_centrifuge": "Centrífuga",
   "container.hbm.centrifuge": "Centrífuga",
   "block.hbm.fluid_duct_neo": "Duto Universal de Fluidos",
-  "item.hbm.fluid_duct": "Duto de Fluido:"
+  "item.hbm.fluid_duct": "Duto de Fluido:",
+  "block.hbm.concrete_smooth_slab": "Laje de Concreto",
+  "block.hbm.concrete_tile_slab": "Laje de Azulejo de Concreto",
+  "block.hbm.brick_concrete_slab": "Laje de Tijolos de Concreto",
+  "block.hbm.brick_concrete_mossy_slab": "Laje de Tijolos de Concreto com Musgo",
+  "block.hbm.brick_concrete_cracked_slab": "Laje de Tijolos de Concreto Rachados",
+  "block.hbm.brick_concrete_broken_slab": "Laje de Tijolos de Concreto Quebrados",
+  "block.hbm.reinforced_stone_slab": "Laje de Pedra Densa"
 }

@@ -114,6 +114,13 @@
     "hbm:machine_wood_burner_part",
     "hbm:machine_centrifuge",
     "hbm:machine_centrifuge_part",
-    "hbm:fluid_duct_neo"
+    "hbm:fluid_duct_neo",
+    "hbm:concrete_smooth_slab",
+    "hbm:concrete_tile_slab",
+    "hbm:brick_concrete_slab",
+    "hbm:brick_concrete_mossy_slab",
+    "hbm:brick_concrete_cracked_slab",
+    "hbm:brick_concrete_broken_slab",
+    "hbm:reinforced_stone_slab"
   ]
 }

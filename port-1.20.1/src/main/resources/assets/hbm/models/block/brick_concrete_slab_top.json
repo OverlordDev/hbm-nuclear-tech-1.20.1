@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab_top",
+  "textures": {
+    "bottom": "hbm:brick_concrete",
+    "top": "hbm:brick_concrete",
+    "side": "hbm:brick_concrete"
+  }
+}
