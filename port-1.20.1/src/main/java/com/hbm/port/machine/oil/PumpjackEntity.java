@@ -1,0 +1,322 @@
+package com.hbm.port.machine.oil;
+
+import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.fluid.HbmFluidTank;
+import com.hbm.port.fluid.container.FluidContainerSlots;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Port of {@code TileEntityMachinePumpjack} on top of the shared
+ * {@code TileEntityOilDrillBase} logic.
+ *
+ * <p>Values are the original ones: 250,000 HE buffer, 200 HE consumed per active tick, a 25 tick
+ * drill interval, 750 mB OIL and 50..250 mB GAS per deposit, a 2.5% chance to replace the drained
+ * {@code ore_oil} with {@code ore_oil_empty}, one 64,000 mB tank per fluid, a scan from
+ * {@code y - 1} down to y 5 and the 64-layer flood fill through empty deposits
+ * ({@code suckRec}).</p>
+ *
+ * <p>Deviations, all documented in {@code merge/oil/NOTES.md}: radiation/asbestos venting in
+ * {@code onDrill} is omitted because neither gas block exists in the port; the upgrade manager is
+ * not ported, so speed/power/overdrive/afterburn stay at their level-0 values (200 HE and 25
+ * ticks) and the three upgrade slots are inert; the world-time modulo is replaced by an internal
+ * 25-tick counter so the interval can be driven deterministically by the game tests (same cadence,
+ * same cost); the client rotor animation is omitted together with {@code RenderPumpjack}; the
+ * battery slot has no item API to charge from yet.</p>
+ */
+public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+    public static final long MAX_POWER = 250_000L;
+    public static final int POWER_CONSUMPTION = 200;
+    public static final int DELAY = 25;
+    public static final int OIL_PER_DEPOSIT = 750;
+    public static final int GAS_PER_DEPOSIT_MIN = 50;
+    public static final int GAS_PER_DEPOSIT_MAX = 250;
+    public static final double DRAIN_CHANCE = 0.025D;
+    public static final int TANK_CAPACITY = 64_000;
+    public static final int INVENTORY_SIZE = 8;
+    /** {@code TileEntityOilDrillBase.getDrillDepth()}: five layers above the build floor (Y 5). */
+    public static final int DRILL_DEPTH = 5;
+    /** {@code suckRec}: the flood fill never looks deeper than 64 empty deposit layers. */
+    public static final int MAX_SUCK_LAYER = 64;
+
+    public static final int DATA_POWER_LOW = 0;
+    public static final int DATA_POWER_HIGH = 1;
+    public static final int DATA_OIL_LOW = 2;
+    public static final int DATA_OIL_HIGH = 3;
+    public static final int DATA_GAS_LOW = 4;
+    public static final int DATA_GAS_HIGH = 5;
+    public static final int DATA_INDICATOR = 6;
+    public static final int DATA_COUNT = 7;
+
+    /** {@code TileEntityOilDrillBase.tanks}: index 0 OIL, index 1 GAS, both 64,000 mB. */
+    public final HbmFluidTank[] tanks = {
+            new HbmFluidTank(HbmFluids.OIL, TANK_CAPACITY),
+            new HbmFluidTank(HbmFluids.GAS, TANK_CAPACITY)
+    };
+
+    public long power;
+    public int indicator;
+
+    private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    private final Set<BlockPos> trace = new HashSet<>();
+    private int drillTimer = DELAY;
+    private boolean loaded = true;
+
+    private final ContainerData data = new ContainerData() {
+        @Override public int get(int index) {
+            return switch (index) {
+                case DATA_POWER_LOW -> (int) (power & 0xFFFFL);
+                case DATA_POWER_HIGH -> (int) (power >>> 16);
+                case DATA_OIL_LOW -> tanks[0].getFill() & 0xFFFF;
+                case DATA_OIL_HIGH -> tanks[0].getFill() >>> 16;
+                case DATA_GAS_LOW -> tanks[1].getFill() & 0xFFFF;
+                case DATA_GAS_HIGH -> tanks[1].getFill() >>> 16;
+                case DATA_INDICATOR -> indicator;
+                default -> 0;
+            };
+        }
+        @Override public void set(int index, int value) { }
+        @Override public int getCount() { return DATA_COUNT; }
+    };
+
+    public PumpjackEntity(BlockPos pos, BlockState state) {
+        super(OilRegistration.MACHINE_PUMPJACK_ENTITY.get(), pos, state);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, PumpjackEntity pumpjack) {
+        pumpjack.tick();
+    }
+
+    /** {@code TileEntityOilDrillBase.updateEntity} plus the pumpjack values, server side. */
+    public void tick() {
+        if (this.level == null || this.level.isClientSide) return;
+        this.loaded = true;
+
+        // FluidTank.unloadTank(1, 2, slots) / (3, 4, slots): fill empty containers from the tanks.
+        boolean changed = false;
+        if (FluidContainerSlots.fillFrom(this.tanks[0], this.items, 1, 2)) changed = true;
+        if (FluidContainerSlots.fillFrom(this.tanks[1], this.items, 3, 4)) changed = true;
+
+        boolean canRun = this.power >= POWER_CONSUMPTION
+                && this.tanks[0].getFill() < this.tanks[0].getMaxFill()
+                && this.tanks[1].getFill() < this.tanks[1].getMaxFill();
+
+        if (canRun) {
+            this.power -= POWER_CONSUMPTION;
+            changed = true;
+            if (--this.drillTimer <= 0) {
+                this.drillTimer = DELAY;
+                this.drill();
+            }
+        } else {
+            this.indicator = 2;
+        }
+
+        if (changed) this.setChanged();
+    }
+
+    /** The original drill pass: one block per operation, pipes skipped, deposits sucked. */
+    private void drill() {
+        this.indicator = 0;
+        int x = this.worldPosition.getX();
+        int z = this.worldPosition.getZ();
+        // The original stops at the absolute Y 5, the first layer above the five bedrock layers of
+        // a 1.7.10 world. 1.20 worlds can start far below zero, so the same offset is applied to
+        // the current dimension's build floor.
+        int depth = this.level.getMinBuildHeight() + DRILL_DEPTH;
+
+        for (int y = this.worldPosition.getY() - 1; y >= depth; y--) {
+            BlockPos pos = new BlockPos(x, y, z);
+            if (!this.level.getBlockState(pos).is(OilRegistration.OIL_PIPE.get())) {
+                if (this.trySuck(pos)) break;
+                this.tryDrill(pos);
+                break;
+            }
+            if (y == depth) this.indicator = 1;
+        }
+    }
+
+    /** {@code tryDrill}: only blocks below 1000 blast resistance can be drilled through. */
+    private void tryDrill(BlockPos pos) {
+        if (this.level.getBlockState(pos).getBlock().getExplosionResistance() < 1000.0F) {
+            this.onDrill(pos);
+            this.level.setBlock(pos, OilRegistration.OIL_PIPE.get().defaultBlockState(), 3);
+        } else {
+            this.indicator = 2;
+        }
+    }
+
+    /**
+     * {@code TileEntityMachinePumpjack.onDrill}. The original vents radon/asbestos gas blocks when
+     * a uranium or asbestos ore is drilled; neither gas block exists in this port, so the hook is
+     * intentionally empty instead of inventing a replacement block.
+     */
+    protected void onDrill(BlockPos pos) { }
+
+    /** {@code trySuck}: deposit blocks and the flood fill through empty deposits. */
+    private boolean trySuck(BlockPos pos) {
+        if (!this.canSuckBlock(this.level.getBlockState(pos))) return false;
+        if (!this.canPump()) return true;
+
+        this.trace.clear();
+        return this.suckRec(pos, 0);
+    }
+
+    /** {@code canSuckBlock}: only the two oil deposit blocks are candidates. */
+    private boolean canSuckBlock(BlockState state) {
+        return state.is(OilRegistration.ORE_OIL.get()) || state.is(OilRegistration.ORE_OIL_EMPTY.get());
+    }
+
+    /** {@code canPump()}; the pumpjack has no additional gate. */
+    public boolean canPump() {
+        return true;
+    }
+
+    /**
+     * {@code suckRec}: depth-first search through adjacent empty deposits until a real deposit is
+     * found. The original also accepted {@code ore_bedrock_oil}, a block this port does not have.
+     */
+    private boolean suckRec(BlockPos pos, int layer) {
+        if (!this.trace.add(pos)) return false;
+        if (layer > MAX_SUCK_LAYER) return false;
+
+        BlockState state = this.level.getBlockState(pos);
+        if (state.is(OilRegistration.ORE_OIL.get())) {
+            this.doSuck(pos);
+            return true;
+        }
+
+        if (state.is(OilRegistration.ORE_OIL_EMPTY.get())) {
+            Direction[] dirs = Direction.values().clone();
+            for (int i = dirs.length - 1; i > 0; i--) {
+                int j = this.level.random.nextInt(i + 1);
+                Direction tmp = dirs[i];
+                dirs[i] = dirs[j];
+                dirs[j] = tmp;
+            }
+            for (Direction dir : dirs) {
+                if (this.suckRec(pos.relative(dir), layer + 1)) return true;
+            }
+        }
+
+        return false;
+    }
+
+    /** {@code doSuck}: one deposit is drained, the flood fill never drains a second one. */
+    private void doSuck(BlockPos pos) {
+        if (this.level.getBlockState(pos).is(OilRegistration.ORE_OIL.get())) this.onSuck(pos);
+    }
+
+    /** {@code TileEntityMachinePumpjack.onSuck}: 750 OIL, 50..250 GAS, 2.5% drain chance. */
+    public void onSuck(BlockPos pos) {
+        this.tanks[0].setFill(this.tanks[0].getFill() + OIL_PER_DEPOSIT);
+        this.tanks[1].setFill(this.tanks[1].getFill()
+                + GAS_PER_DEPOSIT_MIN + this.level.random.nextInt(GAS_PER_DEPOSIT_MAX - GAS_PER_DEPOSIT_MIN + 1));
+
+        if (this.level.random.nextDouble() < DRAIN_CHANCE) {
+            this.level.setBlock(pos, OilRegistration.ORE_OIL_EMPTY.get().defaultBlockState(), 3);
+        }
+        this.setChanged();
+    }
+
+    public ContainerData data() { return this.data; }
+
+    /** {@code TileEntityMachinePumpjack.getPorts()}: the four proxy cells in absolute coordinates. */
+    public List<PumpjackLayout.Port> getPorts() {
+        Direction facing = this.getBlockState().getValue(PumpjackBlock.FACING);
+        return PumpjackLayout.ports(this.worldPosition, facing);
+    }
+
+    /// MENU AND INVENTORY ///
+
+    @Override public Component getDisplayName() { return Component.translatable("container.hbm.pumpjack"); }
+
+    @Override @Nullable public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new PumpjackMenu(id, inventory, this, this.data);
+    }
+
+    @Override public int getContainerSize() { return this.items.size(); }
+    @Override public boolean isEmpty() { return this.items.stream().allMatch(ItemStack::isEmpty); }
+    @Override public ItemStack getItem(int slot) { return this.items.get(slot); }
+
+    @Override public ItemStack removeItem(int slot, int count) {
+        ItemStack result = ContainerHelper.removeItem(this.items, slot, count);
+        if (!result.isEmpty()) this.setChanged();
+        return result;
+    }
+
+    @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(this.items, slot); }
+
+    @Override public void setItem(int slot, ItemStack stack) {
+        this.items.set(slot, stack);
+        if (stack.getCount() > this.getMaxStackSize()) stack.setCount(this.getMaxStackSize());
+        this.setChanged();
+    }
+
+    @Override public boolean stillValid(Player player) { return net.minecraft.world.Container.stillValidBlockEntity(this, player); }
+    @Override public void clearContent() { this.items.clear(); this.setChanged(); }
+
+    @Override public int[] getSlotsForFace(Direction side) { return new int[]{0, 1, 2, 3, 4, 5, 6, 7}; }
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return slot != 2 && slot != 4; }
+    @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == 2 || slot == 4; }
+
+    /// FLUID AND POWER NETWORKS ///
+
+    @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }
+    @Override public HbmFluidTank[] getSendingTanks() { return this.tanks; }
+    @Override public HbmFluidTank[] getReceivingTanks() { return HbmFluidTank.EMPTY_ARRAY; }
+
+    @Override public long getPower() { return this.power; }
+    @Override public void setPower(long power) { this.power = Math.max(0L, Math.min(power, MAX_POWER)); }
+    @Override public long getMaxPower() { return MAX_POWER; }
+
+    @Override public boolean isLoaded() { return this.loaded && !this.isRemoved() && this.level != null; }
+
+    @Override public void onChunkUnloaded() {
+        this.loaded = false;
+        super.onChunkUnloaded();
+    }
+
+    @Override public void setRemoved() {
+        this.loaded = false;
+        super.setRemoved();
+    }
+
+    /// NBT ///
+
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
+        ContainerHelper.loadAllItems(tag, this.items);
+        this.power = tag.getLong("power");
+        this.tanks[0].readFromNBT(tag, "t0");
+        this.tanks[1].readFromNBT(tag, "t1");
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, this.items);
+        tag.putLong("power", this.power);
+        this.tanks[0].writeToNBT(tag, "t0");
+        this.tanks[1].writeToNBT(tag, "t1");
+    }
+}

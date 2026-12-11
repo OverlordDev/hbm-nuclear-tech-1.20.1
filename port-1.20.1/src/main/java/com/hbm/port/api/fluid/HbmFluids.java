@@ -10,11 +10,12 @@ import java.util.Map;
  * Registry of the types used by the UNINOS fluid network: port of the type table of
  * {@code com.hbm.inventory.fluid.Fluids}, restricted to the fluids stage 1 needs.
  *
- * <p>Only {@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER}, {@link #STEAM} and
- * {@link #SPENTSTEAM} exist. Adding the full 1.7.10 table would register ~150 ids that no ported
- * machine can use yet; further fluids are added together with the machines that consume them. Ids
- * are assigned in declaration order and never reused, so {@link #NONE} is 0, {@link #AIRBLAST} is
- * 1, {@link #FLUE} is 2, {@link #WATER} is 3, {@link #STEAM} is 4 and {@link #SPENTSTEAM} is 5.</p>
+ * <p>{@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER}, {@link #STEAM},
+ * {@link #SPENTSTEAM}, {@link #OIL} and {@link #GAS} exist. Adding the full 1.7.10 table would
+ * register ~150 ids that no ported machine can use yet; further fluids are added together with the
+ * machines that consume them. Ids are assigned in declaration order and never reused, so
+ * {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE} is 2, {@link #WATER} is 3,
+ * {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5, {@link #OIL} is 6 and {@link #GAS} is 7.</p>
  *
  * <p>This is not the Forge fluid registry. {@code com.hbm.port.fluid.HbmFluids} registers the
  * Forge {@code Fluid}/{@code FluidType} objects used by the blast furnace and by external pipes;
@@ -43,6 +44,17 @@ public final class HbmFluids {
      * {@code setTemp}, so it keeps {@code FluidType.ROOM_TEMPERATURE}).
      */
     public static final HbmFluid SPENTSTEAM = create("SPENTSTEAM", 0x445772, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.OIL}: colour 0x020202, room temperature. The original constructor arguments
+     * {@code (2, 1, 0)} only describe flammability/viscosity traits, which the port's reduced
+     * {@link HbmFluid} does not model.
+     */
+    public static final HbmFluid OIL = create("OIL", 0x020202, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.GAS}: colour 0xFFFEED, room temperature. Like OIL, the original
+     * {@code (1, 4, 1)} arguments are the gaseous/flammable traits not kept by the port.
+     */
+    public static final HbmFluid GAS = create("GAS", 0xFFFEED, HbmFluid.ROOM_TEMPERATURE);
 
     private HbmFluids() { }
 

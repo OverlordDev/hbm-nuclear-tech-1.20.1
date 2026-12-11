@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_pumpjack": "Pumpjack",
+  "container.hbm.pumpjack": "Kiwon",
+  "block.hbm.ore_oil": "Oil Deposit",
+  "block.hbm.ore_oil_empty": "Empty Oil Deposit",
+  "block.hbm.ore_oil_sand": "Tar Sand",
+  "block.hbm.oil_pipe": "Crude Oil Extraction Pipe",
+  "hbmfluid.oil": "Ropa naftowa",
+  "hbmfluid.gas": "Gaz ziemny",
+  "item.hbm.oil_tar": "Oil Tar"
+}
