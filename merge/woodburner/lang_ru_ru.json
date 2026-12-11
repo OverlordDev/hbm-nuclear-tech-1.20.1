@@ -1,0 +1,5 @@
+{
+  "block.hbm.machine_wood_burner": "Генератор на дровах",
+  "container.hbm.machine_wood_burner": "Генератор на дровах",
+  "block.hbm.machine_wood_burner.desc": "Генерирует 100HE/t при сжигании предметов\nСобирает золу\nМожет сжигать жидкости с эффективностью 50% при расходе 40mB/s"
+}

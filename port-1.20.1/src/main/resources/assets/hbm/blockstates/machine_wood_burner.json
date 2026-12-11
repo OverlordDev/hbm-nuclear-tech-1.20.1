@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_wood_burner",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_wood_burner",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_wood_burner",
+      "y": 0
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_wood_burner",
+      "y": 270
+    }
+  }
+}
