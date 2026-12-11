@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "particle": "hbm:block/grate_top",
+    "bottom": "hbm:block/grate_top",
+    "top": "hbm:block/grate_top",
+    "side": "hbm:block/grate_side"
+  }
+}

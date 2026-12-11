@@ -1,0 +1,195 @@
+package com.hbm.port.machine.firebox;
+
+import com.hbm.port.api.tile.IHeatSource;
+import com.hbm.port.machine.ShortSync;
+import com.hbm.port.module.ModuleBurnTime;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandlerModifiable;
+import net.minecraftforge.items.wrapper.SidedInvWrapper;
+
+/**
+ * Port of {@code TileEntityFireboxBase} + {@code TileEntityHeaterFirebox}. The pollution,
+ * smoke port, ashpit and muffler/sound parts of the original base class are not ported and
+ * are left out here; everything else (burn module, heat production and decay, slots) follows
+ * the original code.
+ */
+public class FireboxEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IHeatSource {
+    public static final int SLOT_FUEL_A = 0;
+    public static final int SLOT_FUEL_B = 1;
+    public static final int BASE_HEAT = 100;
+    public static final double TIME_MULT = 1D;
+    public static final int MAX_HEAT = 100_000;
+    /** TileEntityHeaterFirebox.burnModule, values unchanged. */
+    public static final ModuleBurnTime BURN_MODULE = new ModuleBurnTime()
+            .setLigniteTimeMod(1.25)
+            .setCoalTimeMod(1.25)
+            .setCokeTimeMod(1.25)
+            .setSolidTimeMod(1.5)
+            .setRocketTimeMod(1.5)
+            .setBalefireTimeMod(0.5)
+            .setLigniteHeatMod(2)
+            .setCoalHeatMod(2)
+            .setCokeHeatMod(2)
+            .setSolidHeatMod(3)
+            .setRocketHeatMod(5)
+            .setBalefireHeatMod(15);
+
+    private final NonNullList<ItemStack> items = NonNullList.withSize(2, ItemStack.EMPTY);
+    public int maxBurnTime;
+    public int burnTime;
+    public int burnHeat;
+    public int heatEnergy;
+    public boolean wasOn;
+    private int playersUsing;
+    private LazyOptional<IItemHandlerModifiable>[] handlers = SidedInvWrapper.create(this, Direction.values());
+    private final ContainerData data = new ContainerData() {
+        @Override public int get(int index) {
+            return switch (index) {
+                case 0 -> ShortSync.low(maxBurnTime);
+                case 1 -> ShortSync.high(maxBurnTime);
+                case 2 -> ShortSync.low(burnTime);
+                case 3 -> ShortSync.high(burnTime);
+                case 4 -> burnHeat;
+                case 5 -> ShortSync.low(heatEnergy);
+                case 6 -> ShortSync.high(heatEnergy);
+                case 7 -> playersUsing;
+                case 8 -> wasOn ? 1 : 0;
+                default -> 0;
+            };
+        }
+        @Override public void set(int index, int value) { }
+        @Override public int getCount() { return 9; }
+    };
+
+    public FireboxEntity(BlockPos pos, BlockState state) { super(FireboxRegistration.FIREBOX_ENTITY.get(), pos, state); }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, FireboxEntity firebox) { firebox.tick(level, pos, state); }
+
+    /** TileEntityFireboxBase.updateEntity, server side. */
+    public void tick(Level level, BlockPos pos, BlockState state) {
+        this.wasOn = false;
+
+        if (burnTime <= 0) {
+            for (int i = SLOT_FUEL_A; i <= SLOT_FUEL_B; i++) {
+                ItemStack stack = items.get(i);
+                if (stack.isEmpty()) continue;
+
+                int baseTime = BURN_MODULE.getBurnTime(stack);
+                if (baseTime <= 0) continue;
+
+                maxBurnTime = burnTime = (int) (baseTime * TIME_MULT);
+                burnHeat = BURN_MODULE.getBurnHeat(BASE_HEAT, stack);
+                ItemStack remainder = stack.getCraftingRemainingItem();
+                stack.shrink(1);
+                if (stack.isEmpty()) items.set(i, remainder);
+
+                this.wasOn = true;
+                break;
+            }
+        } else {
+            if (heatEnergy < MAX_HEAT) burnTime--;
+            this.wasOn = true;
+        }
+
+        if (wasOn) {
+            heatEnergy = Math.min(heatEnergy + burnHeat, MAX_HEAT);
+        } else {
+            heatEnergy = Math.max(heatEnergy - Math.max(heatEnergy / 1000, 1), 0);
+            burnHeat = 0;
+        }
+
+        setChanged();
+        if (state.getValue(FireboxBlock.LIT) != wasOn) {
+            level.setBlock(pos, state.setValue(FireboxBlock.LIT, wasOn), 3);
+        }
+    }
+
+    /** Opens the GUI counter of the original; only the server menu changes it. */
+    public void openInventory() {
+        if (level != null && !level.isClientSide) playersUsing++;
+    }
+
+    public void closeInventory() {
+        if (level != null && !level.isClientSide) playersUsing--;
+    }
+
+    public int playersUsing() { return playersUsing; }
+
+    @Override public int getHeatStored() { return heatEnergy; }
+    @Override public void useUpHeat(int heat) { heatEnergy = Math.max(0, heatEnergy - heat); }
+
+    /** Burn time bonus lines of the original module tooltip. */
+    public static List<Component> fuelBonuses() {
+        List<Component> list = BURN_MODULE.getTimeDesc();
+        list.addAll(BURN_MODULE.getHeatDesc());
+        return list;
+    }
+
+    public ContainerData data() { return data; }
+
+    @Override public Component getDisplayName() { return Component.translatable("container.hbm.heater_firebox"); }
+    @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) { return new FireboxMenu(id, inventory, this, data); }
+
+    @Override public int getContainerSize() { return items.size(); }
+    @Override public boolean isEmpty() { return items.stream().allMatch(ItemStack::isEmpty); }
+    @Override public ItemStack getItem(int slot) { return items.get(slot); }
+    @Override public ItemStack removeItem(int slot, int count) { ItemStack result = ContainerHelper.removeItem(items, slot, count); if (!result.isEmpty()) setChanged(); return result; }
+    @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(items, slot); }
+    @Override public void setItem(int slot, ItemStack stack) { items.set(slot, stack); if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize()); setChanged(); }
+    @Override public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }
+    @Override public void clearContent() { items.clear(); setChanged(); }
+
+    /** TileEntityFireboxBase.isItemValidForSlot: only fuel of the module. */
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) { return BURN_MODULE.getBurnTime(stack) > 0; }
+
+    @Override public int[] getSlotsForFace(Direction side) { return new int[]{SLOT_FUEL_A, SLOT_FUEL_B}; }
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return canPlaceItem(slot, stack); }
+    @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return true; }
+
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
+        ContainerHelper.loadAllItems(tag, items);
+        maxBurnTime = tag.getInt("maxBurnTime");
+        burnTime = tag.getInt("burnTime");
+        burnHeat = tag.getInt("burnHeat");
+        heatEnergy = tag.getInt("heatEnergy");
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, items);
+        tag.putInt("maxBurnTime", maxBurnTime);
+        tag.putInt("burnTime", burnTime);
+        tag.putInt("burnHeat", burnHeat);
+        tag.putInt("heatEnergy", heatEnergy);
+    }
+
+    @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (!remove && side != null && capability == ForgeCapabilities.ITEM_HANDLER) return handlers[side.ordinal()].cast();
+        return super.getCapability(capability, side);
+    }
+
+    @Override public void reviveCaps() { super.reviveCaps(); handlers = SidedInvWrapper.create(this, Direction.values()); }
+    @Override public void invalidateCaps() { super.invalidateCaps(); for (LazyOptional<IItemHandlerModifiable> handler : handlers) handler.invalidate(); }
+}

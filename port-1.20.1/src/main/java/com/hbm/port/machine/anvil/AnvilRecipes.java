@@ -2,6 +2,8 @@ package com.hbm.port.machine.anvil;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.item.HbmStamps;
+import com.hbm.port.machine.firebox.FireboxRegistration;
+import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.Item;
@@ -66,6 +68,22 @@ public final class AnvilRecipes {
                 new AnvilIngredient(new ItemStack(HbmPort.INGOT_FIREBRICK.get()), 32),
                 AnvilIngredient.tag("forge:plates/copper", 8)
         }, new AnvilOutput(new ItemStack(HbmPort.BLAST_FURNACE_ITEM.get()))).setTier(1));
+
+        // AnvilRecipes lines 259-264 of the original: vanilla furnace, 8 steel plates, 8 copper ingots.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.FURNACE), 1),
+                AnvilIngredient.tag("forge:plates/steel", 8),
+                AnvilIngredient.tag("forge:ingots/copper", 8)
+        }, new AnvilOutput(new ItemStack(FireboxRegistration.FIREBOX_ITEM.get()))).setTier(2));
+
+        // AnvilRecipes lines 305-312: 16 stone bricks, 4 iron ingots, 16 steel plates, 8 copper ingots, 16 grates.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.STONE_BRICKS), 16),
+                AnvilIngredient.tag("forge:ingots/iron", 4),
+                AnvilIngredient.tag("forge:plates/steel", 16),
+                AnvilIngredient.tag("forge:ingots/copper", 8),
+                new AnvilIngredient(new ItemStack(SteelFurnaceRegistration.STEEL_GRATE.get()), 16)
+        }, new AnvilOutput(new ItemStack(SteelFurnaceRegistration.STEEL_FURNACE_ITEM.get()))).setTier(2));
 
         // Values and tiers are the original registerConstructionStamps entries.
         stamp(HbmStamps.STAMP_STONE_FLAT.get(), HbmStamps.STAMP_STONE_PLATE.get(), 1);
