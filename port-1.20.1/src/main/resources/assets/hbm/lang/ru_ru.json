@@ -19,5 +19,9 @@
   "block.hbm.block_lead": "Свинцовый блок",
   "block.hbm.block_aluminium": "Алюминиевый блок",
   "block.hbm.block_titanium": "Титановый блок",
-  "block.hbm.block_tungsten": "Вольфрамовый блок"
+  "block.hbm.block_tungsten": "Вольфрамовый блок",
+  "block.hbm.ore_copper": "Медная руда",
+  "block.hbm.ore_titanium": "Титановая руда",
+  "block.hbm.ore_tungsten": "Вольфрамовая руда",
+  "block.hbm.ore_lead": "Свинцовая руда"
 }

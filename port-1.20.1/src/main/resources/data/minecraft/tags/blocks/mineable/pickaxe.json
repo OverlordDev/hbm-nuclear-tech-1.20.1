@@ -7,6 +7,10 @@
     "hbm:block_lead",
     "hbm:block_aluminium",
     "hbm:block_titanium",
-    "hbm:block_tungsten"
+    "hbm:block_tungsten",
+    "hbm:ore_copper",
+    "hbm:ore_titanium",
+    "hbm:ore_tungsten",
+    "hbm:ore_lead"
   ]
 }

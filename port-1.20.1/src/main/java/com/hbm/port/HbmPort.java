@@ -43,6 +43,19 @@ public class HbmPort {
     public static final RegistryObject<Block> BLOCK_TUNGSTEN = registerMetalBlock("tungsten", 20.0F);
 
 
+    public static final RegistryObject<Block> ORE_COPPER = registerOre("copper");
+    public static final RegistryObject<Block> ORE_TITANIUM = registerOre("titanium");
+    public static final RegistryObject<Block> ORE_TUNGSTEN = registerOre("tungsten");
+    public static final RegistryObject<Block> ORE_LEAD = registerOre("lead");
+
+    private static RegistryObject<Block> registerOre(String metal) {
+        String name = "ore_" + metal;
+        RegistryObject<Block> block = BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of()
+                .strength(5.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+        ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        return block;
+    }
+
     private static RegistryObject<Block> registerMetalBlock(String metal, float resistance) {
         String name = "block_" + metal;
         RegistryObject<Block> block = BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of()
@@ -67,6 +80,12 @@ public class HbmPort {
             event.accept(BLOCK_ALUMINIUM);
             event.accept(BLOCK_TITANIUM);
             event.accept(BLOCK_TUNGSTEN);
+        }
+        if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ORE_COPPER);
+            event.accept(ORE_TITANIUM);
+            event.accept(ORE_TUNGSTEN);
+            event.accept(ORE_LEAD);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(INGOT_COPPER);

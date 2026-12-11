@@ -19,5 +19,9 @@
   "block.hbm.block_lead": "Block of Lead",
   "block.hbm.block_aluminium": "Block of Aluminium",
   "block.hbm.block_titanium": "Block of Titanium",
-  "block.hbm.block_tungsten": "Block of Tungsten"
+  "block.hbm.block_tungsten": "Block of Tungsten",
+  "block.hbm.ore_copper": "Copper Ore",
+  "block.hbm.ore_titanium": "Titanium Ore",
+  "block.hbm.ore_tungsten": "Tungsten Ore",
+  "block.hbm.ore_lead": "Lead Ore"
 }

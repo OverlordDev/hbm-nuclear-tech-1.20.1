@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
@@ -29,6 +30,23 @@ public class MaterialGameTests {
             checkRecipe(helper, "ingot_" + metal + "_from_block", new ItemStack(block), new ItemStack(ingot, 9));
             if (!block.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE) || !block.defaultBlockState().is(beaconBase)) {
                 helper.fail("Missing mining or beacon tag for " + metal);
+            }
+        }
+        for (String metal : new String[] {"copper", "titanium", "tungsten", "lead"}) {
+            var ore = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "ore_" + metal));
+            var ingot = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "ingot_" + metal));
+            checkRecipe(helper, "ingot_" + metal + "_from_ore", new ItemStack(ore), new ItemStack(ingot));
+            var placed = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
+                    .getOptional(new ResourceLocation("hbm", "ore_" + metal))
+                    .orElseThrow(() -> new IllegalStateException("Missing ore world generation for " + metal));
+            var plains = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(Biomes.PLAINS);
+            boolean present = plains.getGenerationSettings().features().stream()
+                    .flatMap(set -> set.stream()).anyMatch(feature -> feature.value() == placed);
+            if (!present) {
+                helper.fail("Ore generation missing from plains biome: " + metal);
+            }
+            if (!ore.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE)) {
+                helper.fail("Missing mining tag for ore " + metal);
             }
         }
         helper.succeed();
