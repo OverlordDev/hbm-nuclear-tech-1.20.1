@@ -161,6 +161,12 @@
     "hbm:reinforced_ducrete",
     "hbm:machine_solar_boiler",
     "hbm:machine_solar_boiler_part",
-    "hbm:solar_mirror"
+    "hbm:solar_mirror",
+    "hbm:ore_oil",
+    "hbm:ore_oil_empty",
+    "hbm:ore_oil_sand",
+    "hbm:oil_pipe",
+    "hbm:machine_pumpjack",
+    "hbm:machine_pumpjack_part"
   ]
 }

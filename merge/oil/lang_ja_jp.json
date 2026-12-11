@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_pumpjack": "ポンプジャック",
+  "container.hbm.pumpjack": "ポンプジャック",
+  "block.hbm.ore_oil": "油田ブロック",
+  "block.hbm.ore_oil_empty": "空になった油田ブロック",
+  "block.hbm.ore_oil_sand": "タール含有砂",
+  "block.hbm.oil_pipe": "原油掘削パイプ",
+  "hbmfluid.oil": "原油",
+  "hbmfluid.gas": "天然ガス",
+  "item.hbm.oil_tar": "オイルタール"
+}
