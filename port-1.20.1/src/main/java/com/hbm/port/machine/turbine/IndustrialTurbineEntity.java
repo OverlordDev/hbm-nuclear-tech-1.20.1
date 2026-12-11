@@ -4,6 +4,8 @@ import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.fluid.trait.FT_Coolable;
+import com.hbm.port.api.fluid.trait.FT_Coolable.CoolingType;
 import com.hbm.port.fluid.HbmFluidTank;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -21,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>Values are the original ones: a 750,000 mB STEAM input tank, a 3,000,000 mB SPENTSTEAM output
  * tank, {@code efficiency = 1.0}, {@code consumptionPercent = 0.2}, a flywheel of
- * {@code 0.5e8} HE and the STEAM {@code FT_Coolable} step (100 mB steam -> 1 mB spent steam,
+ * {@code 0.5e8} HE and the STEAM {@link FT_Coolable} step (100 mB steam -> 1 mB spent steam,
  * 200 HE, TURBINE efficiency 1.0). Every tick up to 20% of the input fill is consumed in whole
  * 100 mB operations, limited by the input, the output space and the flywheel logic below.</p>
  *
@@ -47,14 +49,6 @@ public class IndustrialTurbineEntity extends BlockEntity implements IFluidStanda
     public static final double CONSUMPTION_PERCENT = 0.2D;
     /** {@code TileEntityMachineIndustrialTurbine.FLYWHEEL_MAX_ENERGY}. */
     public static final double FLYWHEEL_MAX_ENERGY = 0.5e8;
-    /** {@code FT_Coolable.amountReq} of STEAM. */
-    public static final int STEAM_PER_OPERATION = 100;
-    /** {@code FT_Coolable.amountProduced} of STEAM. */
-    public static final int SPENTSTEAM_PER_OPERATION = 1;
-    /** {@code FT_Coolable.heatEnergy} of STEAM. */
-    public static final int HEAT_PER_OPERATION = 200;
-    /** {@code FT_Coolable.CoolingType.TURBINE} efficiency of STEAM. */
-    public static final double TURBINE_EFFICIENCY = 1.0D;
 
     /** {@code TileEntityTurbineBase.tanks}: index 0 receives steam, index 1 sends spent steam. */
     public final HbmFluidTank[] tanks = {
@@ -94,20 +88,21 @@ public class IndustrialTurbineEntity extends BlockEntity implements IFluidStanda
         HbmFluid in = this.tanks[0].getTankType();
         boolean valid = false;
         if (isTurbineInput(in)) {
-            double eff = TURBINE_EFFICIENCY * this.getEfficiency();
+            FT_Coolable trait = in.getTrait(FT_Coolable.class);
+            double eff = trait.getEfficiency(CoolingType.TURBINE) * this.getEfficiency();
             if (eff > 0) {
-                this.tanks[1].setTankType(HbmFluids.SPENTSTEAM);
-                int inputOps = (int) (Math.min(Math.ceil(this.tanks[0].getFill() * CONSUMPTION_PERCENT), this.tanks[0].getFill()) / STEAM_PER_OPERATION);
-                int outputOps = (this.tanks[1].getMaxFill() - this.tanks[1].getFill()) / SPENTSTEAM_PER_OPERATION;
+                this.tanks[1].setTankType(trait.coolsTo);
+                int inputOps = (int) (Math.min(Math.ceil(this.tanks[0].getFill() * CONSUMPTION_PERCENT), this.tanks[0].getFill()) / trait.amountReq);
+                int outputOps = (this.tanks[1].getMaxFill() - this.tanks[1].getFill()) / trait.amountProduced;
                 int ops = Math.min(inputOps, outputOps);
                 if (ops > 0) {
-                    this.tanks[0].setFill(this.tanks[0].getFill() - ops * STEAM_PER_OPERATION);
-                    this.tanks[1].setFill(this.tanks[1].getFill() + ops * SPENTSTEAM_PER_OPERATION);
-                    this.generatePower((long) (ops * HEAT_PER_OPERATION * eff), ops * STEAM_PER_OPERATION);
+                    this.tanks[0].setFill(this.tanks[0].getFill() - ops * trait.amountReq);
+                    this.tanks[1].setFill(this.tanks[1].getFill() + ops * trait.amountProduced);
+                    this.generatePower((long) (ops * trait.heatEnergy * eff), ops * trait.amountReq);
                 }
-                this.info[0] = ops * STEAM_PER_OPERATION;
-                this.info[1] = ops * SPENTSTEAM_PER_OPERATION;
-                this.info[2] = ops * HEAT_PER_OPERATION * eff;
+                this.info[0] = ops * trait.amountReq;
+                this.info[1] = ops * trait.amountProduced;
+                this.info[2] = ops * trait.heatEnergy * eff;
                 valid = true;
                 this.operational = ops > 0;
             }
@@ -124,9 +119,11 @@ public class IndustrialTurbineEntity extends BlockEntity implements IFluidStanda
      * of the current tank size and stores the generated heat in the flywheel.
      */
     public void generatePower(long power, int steamConsumed) {
-        double eff = TURBINE_EFFICIENCY * this.getEfficiency();
-        int maxOps = (int) Math.ceil((this.tanks[0].getMaxFill() * CONSUMPTION_PERCENT) / STEAM_PER_OPERATION);
-        this.maxPower = (long) (maxOps * HEAT_PER_OPERATION * eff);
+        FT_Coolable trait = this.tanks[0].getTankType().getTrait(FT_Coolable.class);
+        if (trait == null) return;
+        double eff = trait.getEfficiency(CoolingType.TURBINE) * this.getEfficiency();
+        int maxOps = (int) Math.ceil((this.tanks[0].getMaxFill() * CONSUMPTION_PERCENT) / trait.amountReq);
+        this.maxPower = (long) (maxOps * trait.heatEnergy * eff);
         this.flywheel_energy += power;
     }
 
@@ -153,7 +150,8 @@ public class IndustrialTurbineEntity extends BlockEntity implements IFluidStanda
      * HOTSTEAM/SUPERHOTSTEAM/ULTRAHOTSTEAM are deliberately not accepted yet.
      */
     public static boolean isTurbineInput(HbmFluid type) {
-        return type == HbmFluids.STEAM;
+        FT_Coolable trait = type.getTrait(FT_Coolable.class);
+        return trait != null && trait.getEfficiency(CoolingType.TURBINE) > 0 && trait.coolsTo != null;
     }
 
     public Direction getFacing() {

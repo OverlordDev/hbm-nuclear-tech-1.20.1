@@ -1,5 +1,18 @@
 package com.hbm.port.api.fluid;
 
+import com.hbm.port.api.fluid.trait.FT_Coolable;
+import com.hbm.port.api.fluid.trait.FT_Coolable.CoolingType;
+import com.hbm.port.api.fluid.trait.FT_Flammable;
+import com.hbm.port.api.fluid.trait.FT_Heatable;
+import com.hbm.port.api.fluid.trait.FT_Heatable.HeatingType;
+import com.hbm.port.api.fluid.trait.FT_Polluting;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous_ART;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Liquid;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_NoContainer;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Unsiphonable;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Viscous;
+import com.hbm.port.api.fluid.trait.PollutionType;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -7,8 +20,8 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Registry of the types used by the UNINOS fluid network: port of the type table of
- * {@code com.hbm.inventory.fluid.Fluids}, restricted to the fluids stage 1 needs.
+ * Registry of the types used by the UNINOS fluid network: port of the type table and the trait
+ * pass of {@code com.hbm.inventory.fluid.Fluids}, restricted to the fluids stage 1 needs.
  *
  * <p>{@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER}, {@link #STEAM},
  * {@link #SPENTSTEAM}, {@link #OIL} and {@link #GAS} exist. Adding the full 1.7.10 table would
@@ -16,6 +29,15 @@ import java.util.Map;
  * machines that consume them. Ids are assigned in declaration order and never reused, so
  * {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE} is 2, {@link #WATER} is 3,
  * {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5, {@link #OIL} is 6 and {@link #GAS} is 7.</p>
+ *
+ * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
+ * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
+ * {@code eff_steam_heatex} 0.25 and steam its {@code eff_steam_turbine} 1.0 and
+ * {@code eff_steam_cool} 0.5. Steps whose produced fluid is not ported yet (HOTSTEAM,
+ * SUPERHOTSTEAM, ULTRAHOTSTEAM, HOTOIL) are omitted; the trait data structures still accept them
+ * and, unlike the original, {@code FT_Heatable.getFirstStep()} returns {@code null} for such an
+ * empty trait. AIRBLAST itself is only GASEOUS in the original; the 5 TU/1 mB AIR -> AIRBLAST
+ * heating step belongs to {@code Fluids.AIR}, which is not ported.</p>
  *
  * <p>This is not the Forge fluid registry. {@code com.hbm.port.fluid.HbmFluids} registers the
  * Forge {@code Fluid}/{@code FluidType} objects used by the blast furnace and by external pipes;
@@ -30,13 +52,13 @@ public final class HbmFluids {
 
     /** {@code Fluids.NONE}, colour and all; networks are never created for it. */
     public static final HbmFluid NONE = create("NONE", 0x888888, HbmFluid.ROOM_TEMPERATURE);
-    /** {@code Fluids.AIRBLAST}: hot blast air for the blast furnace. */
+    /** {@code Fluids.AIRBLAST}: hot blast air for the blast furnace, GASEOUS. */
     public static final HbmFluid AIRBLAST = create("AIRBLAST", 0xFFDADA, 1_200);
     /** {@code Fluids.FLUE}: flue gas leaving the blast furnace. */
     public static final HbmFluid FLUE = create("FLUE", 0x131313, HbmFluid.ROOM_TEMPERATURE);
-    /** {@code Fluids.WATER}: colour 0x3333FF, room temperature, UNSIPHONABLE in the original. */
+    /** {@code Fluids.WATER}: LIQUID, UNSIPHONABLE and the boiler/exchanger heating steps. */
     public static final HbmFluid WATER = create("WATER", 0x3333FF, HbmFluid.ROOM_TEMPERATURE);
-    /** {@code Fluids.STEAM}: colour 0xE5E5E5, 100 C, GASEOUS and UNSIPHONABLE in the original. */
+    /** {@code Fluids.STEAM}: 100 C, GASEOUS, UNSIPHONABLE, coolable into SPENTSTEAM. */
     public static final HbmFluid STEAM = create("STEAM", 0xE5E5E5, 100);
     /**
      * {@code Fluids.SPENTSTEAM}: colour 0x445772, room temperature, NOCON and GASEOUS in the
@@ -44,17 +66,64 @@ public final class HbmFluids {
      * {@code setTemp}, so it keeps {@code FluidType.ROOM_TEMPERATURE}).
      */
     public static final HbmFluid SPENTSTEAM = create("SPENTSTEAM", 0x445772, HbmFluid.ROOM_TEMPERATURE);
-    /**
-     * {@code Fluids.OIL}: colour 0x020202, room temperature. The original constructor arguments
-     * {@code (2, 1, 0)} only describe flammability/viscosity traits, which the port's reduced
-     * {@link HbmFluid} does not model.
-     */
+    /** {@code Fluids.OIL}: FT_Flammable(10,000), LIQUID, VISCOUS, P_OIL, heating to HOTOIL. */
     public static final HbmFluid OIL = create("OIL", 0x020202, HbmFluid.ROOM_TEMPERATURE);
-    /**
-     * {@code Fluids.GAS}: colour 0xFFFEED, room temperature. Like OIL, the original
-     * {@code (1, 4, 1)} arguments are the gaseous/flammable traits not kept by the port.
-     */
+    /** {@code Fluids.GAS}: FT_Flammable(10,000), GASEOUS and P_GAS. */
     public static final HbmFluid GAS = create("GAS", 0xFFFEED, HbmFluid.ROOM_TEMPERATURE);
+
+    /// Shared trait singletons, names from {@code Fluids}. ///
+    public static final FT_Liquid LIQUID = new FT_Liquid();
+    public static final FT_Viscous VISCOUS = new FT_Viscous();
+    public static final FT_Gaseous_ART EVAP = new FT_Gaseous_ART();
+    public static final FT_Gaseous GASEOUS = new FT_Gaseous();
+    public static final FT_NoContainer NOCON = new FT_NoContainer();
+    public static final FT_Unsiphonable UNSIPHONABLE = new FT_Unsiphonable();
+
+    /// Pollution rates from {@code PollutionHandler}, and the trait instances derived from them. ///
+    private static final float SOOT_PER_SECOND = 1F / 25F;
+    private static final float POISON_PER_SECOND = 1F / 50F;
+    private static final float SOOT_UNREFINED_OIL = SOOT_PER_SECOND * 0.1F;
+    private static final float SOOT_REFINED_OIL = SOOT_PER_SECOND * 0.025F;
+    private static final float SOOT_GAS = SOOT_PER_SECOND * 0.005F;
+    private static final float POISON_OIL = POISON_PER_SECOND * 0.0025F;
+
+    public static final FT_Polluting P_OIL =
+            new FT_Polluting().burn(PollutionType.SOOT, SOOT_UNREFINED_OIL).release(PollutionType.POISON, POISON_OIL);
+    public static final FT_Polluting P_FUEL =
+            new FT_Polluting().burn(PollutionType.SOOT, SOOT_REFINED_OIL).release(PollutionType.POISON, POISON_OIL);
+    public static final FT_Polluting P_GAS =
+            new FT_Polluting().burn(PollutionType.SOOT, SOOT_GAS).release(PollutionType.POISON, POISON_OIL);
+
+    static {
+        // Fluids constructor table.
+        AIRBLAST.addTrait(GASEOUS);
+        FLUE.addTraits(new FT_Flammable(25_000), GASEOUS,
+                new FT_Polluting().burn(PollutionType.SOOT, SOOT_GAS).release(PollutionType.SOOT, SOOT_GAS * 5));
+        WATER.addTraits(LIQUID, UNSIPHONABLE);
+        STEAM.addTraits(GASEOUS, UNSIPHONABLE);
+        SPENTSTEAM.addTraits(NOCON, GASEOUS);
+        OIL.addTraits(new FT_Flammable(10_000), LIQUID, VISCOUS, P_OIL);
+        GAS.addTraits(new FT_Flammable(10_000), GASEOUS, P_GAS);
+
+        // Fluids.setupCustom heating/cooling pass.
+        double effSteamBoil = 1.0D;
+        double effSteamHeatEx = 0.25D;
+        WATER.addTrait(new FT_Heatable().setEff(HeatingType.BOILER, effSteamBoil)
+                .setEff(HeatingType.HEATEXCHANGER, effSteamHeatEx)
+                .addStep(200, 1, STEAM, 100));
+        // Original also has 220/1 -> HOTSTEAM/10, 238/1 -> SUPERHOTSTEAM/1 and
+        // 2500/10 -> ULTRAHOTSTEAM/1; those target fluids are not ported yet.
+
+        double effSteamTurbine = 1.0D;
+        double effSteamCool = 0.5D;
+        STEAM.addTrait(new FT_Coolable(SPENTSTEAM, 100, 1, 200)
+                .setEff(CoolingType.TURBINE, effSteamTurbine)
+                .setEff(CoolingType.HEATEXCHANGER, effSteamCool));
+
+        OIL.addTrait(new FT_Heatable().setEff(HeatingType.BOILER, 1.0D)
+                .setEff(HeatingType.HEATEXCHANGER, 1.0D));
+        // Original step 10 TU/1 mB -> HOTOIL/1 mB; HOTOIL is not ported yet.
+    }
 
     private HbmFluids() { }
 
