@@ -32,6 +32,19 @@
     "hbm:machine_press_part",
     "hbm:anvil_iron",
     "hbm:anvil_lead",
-    "hbm:anvil_steel"
+    "hbm:anvil_steel",
+    "hbm:basalt",
+    "hbm:basalt_smooth",
+    "hbm:basalt_brick",
+    "hbm:basalt_polished",
+    "hbm:basalt_tiles",
+    "hbm:concrete_smooth",
+    "hbm:concrete",
+    "hbm:concrete_pillar",
+    "hbm:brick_concrete",
+    "hbm:brick_concrete_mossy",
+    "hbm:brick_concrete_cracked",
+    "hbm:brick_concrete_broken",
+    "hbm:reinforced_stone"
   ]
 }
