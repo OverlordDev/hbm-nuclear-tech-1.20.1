@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_flare": "Газовый факел",
+  "container.hbm.machineGasFlare": "Газовый факел",
+  "flare.ignition": "Сжигание",
+  "flare.valve": "Пропускной клапан"
+}
