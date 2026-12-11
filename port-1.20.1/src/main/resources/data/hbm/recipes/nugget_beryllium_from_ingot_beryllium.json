@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:ingot_beryllium"
+    }
+  ],
+  "result": {
+    "item": "hbm:nugget_beryllium",
+    "count": 9
+  }
+}

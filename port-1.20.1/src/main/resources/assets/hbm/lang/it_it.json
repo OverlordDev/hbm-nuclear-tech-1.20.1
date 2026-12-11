@@ -47,5 +47,11 @@
   "block.hbm.brick_fire": "Firebricks",
   "item.hbm.powder_coal": "Coal Powder",
   "item.hbm.powder_coal_tiny": "Tiny Pile of Coal Powder",
-  "item.hbm.powder_flux": "Flux"
+  "item.hbm.powder_flux": "Flux",
+  "item.hbm.ingot_beryllium": "Beryllium Ingot",
+  "item.hbm.powder_beryllium": "Beryllium Powder",
+  "item.hbm.nugget_beryllium": "Beryllium Nugget",
+  "item.hbm.billet_beryllium": "Beryllium Billet",
+  "block.hbm.ore_beryllium": "Beryllium Ore",
+  "block.hbm.block_beryllium": "Block of Beryllium"
 }

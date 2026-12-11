@@ -48,5 +48,11 @@
   "block.hbm.brick_fire": "Вогнетривка цегла",
   "item.hbm.powder_coal": "Вугільний порошок",
   "item.hbm.powder_coal_tiny": "Крихітна купка вугільного порошку",
-  "item.hbm.powder_flux": "Флюс"
+  "item.hbm.powder_flux": "Флюс",
+  "item.hbm.ingot_beryllium": "Берилієвий зливок",
+  "item.hbm.powder_beryllium": "Берилієвий порошок",
+  "item.hbm.nugget_beryllium": "Берилієвий самородок",
+  "item.hbm.billet_beryllium": "Заготовка берилію",
+  "block.hbm.ore_beryllium": "Берилієва руда",
+  "block.hbm.block_beryllium": "Блок берилію"
 }

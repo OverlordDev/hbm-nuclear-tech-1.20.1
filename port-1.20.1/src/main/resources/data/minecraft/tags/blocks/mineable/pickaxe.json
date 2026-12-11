@@ -21,6 +21,8 @@
     "hbm:ore_fluorite",
     "hbm:ore_lignite",
     "hbm:machine_furnace_brick_off",
-    "hbm:brick_fire"
+    "hbm:brick_fire",
+    "hbm:ore_beryllium",
+    "hbm:block_beryllium"
   ]
 }

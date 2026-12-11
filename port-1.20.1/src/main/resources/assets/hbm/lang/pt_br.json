@@ -48,5 +48,11 @@
   "block.hbm.brick_fire": "Tijolos Refratários",
   "item.hbm.powder_coal": "Pó de Carvão",
   "item.hbm.powder_coal_tiny": "Pequena Porção de Pó de Carvão",
-  "item.hbm.powder_flux": "Fundente"
+  "item.hbm.powder_flux": "Fundente",
+  "item.hbm.ingot_beryllium": "Lingote de Berílio",
+  "item.hbm.powder_beryllium": "Pó de Berílio",
+  "item.hbm.nugget_beryllium": "Pepita de Berílio",
+  "item.hbm.billet_beryllium": "Tarugo de Berílio",
+  "block.hbm.ore_beryllium": "Minério de Berílio",
+  "block.hbm.block_beryllium": "Bloco de Berílio"
 }

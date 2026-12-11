@@ -10,6 +10,7 @@
     "hbm:block_tungsten",
     "hbm:block_sulfur",
     "hbm:block_niter",
-    "hbm:block_fluorite"
+    "hbm:block_fluorite",
+    "hbm:block_beryllium"
   ]
 }

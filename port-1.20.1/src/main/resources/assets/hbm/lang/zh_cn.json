@@ -48,5 +48,11 @@
   "block.hbm.brick_fire": "耐火砖块",
   "item.hbm.powder_coal": "煤粉",
   "item.hbm.powder_coal_tiny": "小撮煤粉",
-  "item.hbm.powder_flux": "助熔剂"
+  "item.hbm.powder_flux": "助熔剂",
+  "item.hbm.ingot_beryllium": "铍锭",
+  "item.hbm.powder_beryllium": "铍粉",
+  "item.hbm.nugget_beryllium": "铍粒",
+  "item.hbm.billet_beryllium": "铍坯料",
+  "block.hbm.ore_beryllium": "铍矿石",
+  "block.hbm.block_beryllium": "铍块"
 }

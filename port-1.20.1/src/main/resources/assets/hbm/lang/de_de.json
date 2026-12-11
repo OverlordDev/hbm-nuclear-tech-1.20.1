@@ -48,5 +48,11 @@
   "block.hbm.brick_fire": "Schamottsteinziegel",
   "item.hbm.powder_coal": "Kohlestaub",
   "item.hbm.powder_coal_tiny": "Kleiner Haufen Kohlestaub",
-  "item.hbm.powder_flux": "Flussmittel"
+  "item.hbm.powder_flux": "Flussmittel",
+  "item.hbm.ingot_beryllium": "Berylliumbarren",
+  "item.hbm.powder_beryllium": "Berylliumstaub",
+  "item.hbm.nugget_beryllium": "Berylliumnugget",
+  "item.hbm.billet_beryllium": "Berylliumbillet",
+  "block.hbm.ore_beryllium": "Berylliumerz",
+  "block.hbm.block_beryllium": "Berylliumblock"
 }

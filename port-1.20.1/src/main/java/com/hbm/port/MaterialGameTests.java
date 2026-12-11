@@ -28,23 +28,23 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public class MaterialGameTests {
     @GameTest(template = "empty")
     public static void metalRecipesAndBlocks(GameTestHelper helper) {
-        String[] metals = {"copper", "red_copper", "steel", "lead", "aluminium", "titanium", "tungsten"};
+        String[] metals = {"copper", "red_copper", "steel", "lead", "aluminium", "titanium", "tungsten", "beryllium"};
         TagKey<Block> beaconBase = TagKey.create(Registries.BLOCK, new ResourceLocation("minecraft", "beacon_base_blocks"));
         for (String metal : metals) {
             var ingot = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "ingot_" + metal));
             var powder = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "powder_" + metal));
             var block = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "block_" + metal));
-            checkRecipe(helper, "ingot_" + metal + "_from_smelting", new ItemStack(powder), new ItemStack(ingot));
-            checkRecipe(helper, "block_" + metal, new ItemStack(ingot), new ItemStack(block));
-            checkRecipe(helper, "ingot_" + metal + "_from_block", new ItemStack(block), new ItemStack(ingot, 9));
+            checkRecipe(helper, "ingot_" + metal + (metal.equals("beryllium") ? "_from_powder_beryllium" : "_from_smelting"), new ItemStack(powder), new ItemStack(ingot));
+            checkRecipe(helper, "block_" + metal + (metal.equals("beryllium") ? "_from_ingot_beryllium" : ""), new ItemStack(ingot), new ItemStack(block));
+            checkRecipe(helper, "ingot_" + metal + (metal.equals("beryllium") ? "_from_block_beryllium" : "_from_block"), new ItemStack(block), new ItemStack(ingot, 9));
             if (!block.defaultBlockState().is(BlockTags.MINEABLE_WITH_PICKAXE) || !block.defaultBlockState().is(beaconBase)) {
                 helper.fail("Missing mining or beacon tag for " + metal);
             }
         }
-        for (String metal : new String[] {"copper", "titanium", "tungsten", "lead"}) {
+        for (String metal : new String[] {"copper", "titanium", "tungsten", "lead", "beryllium"}) {
             var ore = BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "ore_" + metal));
             var ingot = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "ingot_" + metal));
-            checkRecipe(helper, "ingot_" + metal + "_from_ore", new ItemStack(ore), new ItemStack(ingot));
+            checkRecipe(helper, "ingot_" + metal + (metal.equals("beryllium") ? "_from_ore_beryllium" : "_from_ore"), new ItemStack(ore), new ItemStack(ingot));
             var placed = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE)
                     .getOptional(new ResourceLocation("hbm", "ore_" + metal))
                     .orElseThrow(() -> new IllegalStateException("Missing ore world generation for " + metal));
@@ -68,7 +68,7 @@ public class MaterialGameTests {
             helper.fail("Aluminium ore generation missing from plains biome");
         }
         String[][] materialTags = {{"copper", "copper"}, {"red_copper", "mingrade"}, {"steel", "steel"},
-                {"lead", "lead"}, {"aluminium", "aluminum"}, {"titanium", "titanium"}, {"tungsten", "tungsten"}};
+                {"lead", "lead"}, {"aluminium", "aluminum"}, {"titanium", "titanium"}, {"tungsten", "tungsten"}, {"beryllium", "beryllium"}};
         for (String[] entry : materialTags) {
             TagKey<Item> ingotTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "ingots/" + entry[1]));
             TagKey<Item> dustTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "dusts/" + entry[1]));

@@ -112,6 +112,13 @@ public class HbmPort {
     public static final RegistryObject<Item> POWDER_COAL_TINY = ITEMS.register("powder_coal_tiny", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> POWDER_FLUX = ITEMS.register("powder_flux", () -> new Item(new Item.Properties()));
 
+    public static final RegistryObject<Item> INGOT_BERYLLIUM = ITEMS.register("ingot_beryllium", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> POWDER_BERYLLIUM = ITEMS.register("powder_beryllium", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> NUGGET_BERYLLIUM = ITEMS.register("nugget_beryllium", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> BILLET_BERYLLIUM = ITEMS.register("billet_beryllium", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Block> ORE_BERYLLIUM = registerOre("beryllium", 15.0F);
+    public static final RegistryObject<Block> BLOCK_BERYLLIUM = registerMetalBlock("beryllium", 20.0F);
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modBus);
@@ -123,6 +130,7 @@ public class HbmPort {
 
     private void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
+            event.accept(BLOCK_BERYLLIUM);
             event.accept(BLOCK_SULFUR);
             event.accept(BLOCK_NITER);
             event.accept(BLOCK_FLUORITE);
@@ -136,6 +144,7 @@ public class HbmPort {
             event.accept(BLOCK_TUNGSTEN);
         }
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) {
+            event.accept(ORE_BERYLLIUM);
             event.accept(ORE_SULFUR);
             event.accept(ORE_NITER);
             event.accept(ORE_FLUORITE);
@@ -152,6 +161,11 @@ public class HbmPort {
             event.accept(BRICK_FIRE_ITEM);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(INGOT_BERYLLIUM);
+            event.accept(POWDER_BERYLLIUM);
+            event.accept(NUGGET_BERYLLIUM);
+            event.accept(BILLET_BERYLLIUM);
+
             event.accept(BALL_FIRECLAY);
             event.accept(INGOT_FIREBRICK);
             event.accept(POWDER_COAL);

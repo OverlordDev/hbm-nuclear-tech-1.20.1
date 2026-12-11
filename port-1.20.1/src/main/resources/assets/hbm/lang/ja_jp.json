@@ -48,5 +48,11 @@
   "block.hbm.brick_fire": "耐火レンガ",
   "item.hbm.powder_coal": "石炭の粉",
   "item.hbm.powder_coal_tiny": "極小の石炭の粉",
-  "item.hbm.powder_flux": "融剤"
+  "item.hbm.powder_flux": "融剤",
+  "item.hbm.ingot_beryllium": "ベリリウムインゴット",
+  "item.hbm.powder_beryllium": "ベリリウムの粉",
+  "item.hbm.nugget_beryllium": "ベリリウム塊",
+  "item.hbm.billet_beryllium": "ベリリウムビレット",
+  "block.hbm.ore_beryllium": "ベリリウム鉱石",
+  "block.hbm.block_beryllium": "ベリリウムブロック"
 }

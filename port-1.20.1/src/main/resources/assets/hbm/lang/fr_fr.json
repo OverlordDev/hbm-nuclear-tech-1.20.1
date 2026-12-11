@@ -34,5 +34,10 @@
   "item.hbm.fluorite": "Fluorite",
   "block.hbm.block_fluorite": "Bloc de fluorite",
   "block.hbm.ore_fluorite": "Minerai de fluorite",
-  "item.hbm.powder_coal": "Poudre de charbon"
+  "item.hbm.powder_coal": "Poudre de charbon",
+  "item.hbm.ingot_beryllium": "Lingot de beryllium",
+  "item.hbm.powder_beryllium": "Poudre de beryllium",
+  "item.hbm.nugget_beryllium": "Pépite de béryllium",
+  "block.hbm.ore_beryllium": "Minerai de beryllium",
+  "block.hbm.block_beryllium": "Bloc de beryllium"
 }
