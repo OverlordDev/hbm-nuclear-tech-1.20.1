@@ -299,5 +299,7 @@
   "item.canister_full.name": "Kanister:",
   "hbmfluid.none": "Nichts",
   "hbmfluid.airblast": "Heißluft",
-  "hbmfluid.flue": "Ofen-Abgas"
+  "hbmfluid.flue": "Ofen-Abgas",
+  "item.hbm.gas_empty": "Leerer Gastank",
+  "item.hbm.gas_full": "Gastank:"
 }

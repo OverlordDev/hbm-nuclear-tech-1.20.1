@@ -28,6 +28,7 @@ public final class ContainerClientEvents {
         register(event, ContainerRegistration.FLUID_BARREL_FULL);
         register(event, ContainerRegistration.FLUID_PACK_FULL);
         register(event, ContainerRegistration.FLUID_CANISTER_FULL);
+        register(event, ContainerRegistration.GAS_FULL_ITEM);
     }
 
     private static void register(RegisterColorHandlersEvent.Item event, Item item) {

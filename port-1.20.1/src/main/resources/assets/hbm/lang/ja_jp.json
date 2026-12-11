@@ -299,5 +299,7 @@
   "item.canister_full.name": "Canister:",
   "hbmfluid.none": "無し",
   "hbmfluid.airblast": "熱風空気",
-  "hbmfluid.flue": "排気ガス"
+  "hbmfluid.flue": "排気ガス",
+  "item.hbm.gas_empty": "空のガスタンク",
+  "item.hbm.gas_full": "ガスタンク："
 }

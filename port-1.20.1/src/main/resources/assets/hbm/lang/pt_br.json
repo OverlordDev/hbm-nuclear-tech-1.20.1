@@ -299,5 +299,7 @@
   "item.canister_full.name": "Canister:",
   "hbmfluid.none": "Nenhum",
   "hbmfluid.airblast": "Sopro de Ar Quente",
-  "hbmfluid.flue": "Gás de Combustão"
+  "hbmfluid.flue": "Gás de Combustão",
+  "item.hbm.gas_empty": "Tanque de Gás Vazio",
+  "item.hbm.gas_full": "Tanque de Gás:"
 }

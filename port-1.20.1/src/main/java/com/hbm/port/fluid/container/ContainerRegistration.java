@@ -38,6 +38,8 @@ public final class ContainerRegistration {
     public static final String PACK_FULL = "fluid_pack_full";
     public static final String CANISTER_EMPTY = "canister_empty";
     public static final String CANISTER_FULL = "canister_full";
+    public static final String GAS_EMPTY = "gas_empty";
+    public static final String GAS_FULL = "gas_full";
 
     public static final int TANK_CAPACITY = 1_000;
     public static final int TANK_LEAD_CAPACITY = 1_000;
@@ -45,6 +47,7 @@ public final class ContainerRegistration {
     /** The assembly-machine amount of a fluid pack; the original does not register a container for it. */
     public static final int PACK_AMOUNT = 32_000;
     public static final int CANISTER_CAPACITY = 1_000;
+    public static final int GAS_CAPACITY = 1_000;
 
     public static Item FLUID_TANK_EMPTY;
     public static Item FLUID_TANK_FULL;
@@ -56,6 +59,8 @@ public final class ContainerRegistration {
     public static Item FLUID_PACK_FULL;
     public static Item FLUID_CANISTER_EMPTY;
     public static Item FLUID_CANISTER_FULL;
+    public static Item GAS_EMPTY_ITEM;
+    public static Item GAS_FULL_ITEM;
 
     private static boolean itemsRegistered;
 
@@ -87,6 +92,9 @@ public final class ContainerRegistration {
             FLUID_CANISTER_EMPTY = add(helper, CANISTER_EMPTY, new Item(new Item.Properties()));
             FLUID_CANISTER_FULL = add(helper, CANISTER_FULL,
                     new FluidContainerItem(new Item.Properties(), CANISTER_CAPACITY, true, () -> FLUID_CANISTER_EMPTY));
+            GAS_EMPTY_ITEM = add(helper, GAS_EMPTY, new Item(new Item.Properties()));
+            GAS_FULL_ITEM = add(helper, GAS_FULL,
+                    new FluidContainerItem(new Item.Properties(), GAS_CAPACITY, true, () -> GAS_EMPTY_ITEM));
 
             FluidContainerRegistry.init();
         });
@@ -107,6 +115,7 @@ public final class ContainerRegistration {
         accept(event, FLUID_BARREL_EMPTY);
         accept(event, FLUID_PACK_EMPTY);
         accept(event, FLUID_CANISTER_EMPTY);
+        accept(event, GAS_EMPTY_ITEM);
 
         for (HbmFluid fluid : HbmFluids.all()) {
             if (fluid.isNone()) continue;
@@ -114,6 +123,7 @@ public final class ContainerRegistration {
             accept(event, FluidContainerItem.create(FLUID_TANK_LEAD_FULL, fluid));
             accept(event, FluidContainerItem.create(FLUID_BARREL_FULL, fluid));
             accept(event, FluidContainerItem.create(FLUID_PACK_FULL, fluid));
+            if (fluid == HbmFluids.FLUE) accept(event, FluidContainerItem.create(GAS_FULL_ITEM, fluid));
         }
     }
 

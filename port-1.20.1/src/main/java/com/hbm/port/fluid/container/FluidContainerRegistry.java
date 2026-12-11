@@ -45,6 +45,8 @@ public final class FluidContainerRegistry {
     public static final int LEAD_TANK_AMOUNT = 1_000;
     /** {@code fluid_barrel_full}: 16,000 mB. */
     public static final int BARREL_AMOUNT = 16_000;
+    /** {@code gas_full}: 1,000 mB; the original only gives FLUE (and other gaseous fuels) a gas tank. */
+    public static final int GAS_AMOUNT = 1_000;
 
     private static final List<FluidContainer> ALL_CONTAINERS = new ArrayList<>();
     private static final Map<HbmFluid, List<FluidContainer>> CONTAINER_MAP = new HashMap<>();
@@ -75,6 +77,10 @@ public final class FluidContainerRegistry {
                     new ItemStack(ContainerRegistration.FLUID_TANK_LEAD_EMPTY), fluid, LEAD_TANK_AMOUNT));
             register(new FluidContainer(FluidContainerItem.create(ContainerRegistration.FLUID_BARREL_FULL, fluid),
                     new ItemStack(ContainerRegistration.FLUID_BARREL_EMPTY), fluid, BARREL_AMOUNT));
+            if (fluid == HbmFluids.FLUE) {
+                register(new FluidContainer(FluidContainerItem.create(ContainerRegistration.GAS_FULL_ITEM, fluid),
+                        new ItemStack(ContainerRegistration.GAS_EMPTY_ITEM), fluid, GAS_AMOUNT));
+            }
         }
     }
 

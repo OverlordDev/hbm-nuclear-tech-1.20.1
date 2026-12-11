@@ -288,5 +288,7 @@
   "item.canister_full.name": "Canister:",
   "hbmfluid.none": "Nic",
   "hbmfluid.airblast": "Hot Air Blast",
-  "hbmfluid.flue": "Flue Gas"
+  "hbmfluid.flue": "Flue Gas",
+  "item.hbm.gas_empty": "Empty Gas Tank",
+  "item.hbm.gas_full": "Gas Tank:"
 }

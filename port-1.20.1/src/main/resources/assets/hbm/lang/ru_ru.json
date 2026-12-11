@@ -299,5 +299,7 @@
   "item.canister_full.name": "Канистра:",
   "hbmfluid.none": "Ничего",
   "hbmfluid.airblast": "Горячий воздух",
-  "hbmfluid.flue": "Дымовой газ"
+  "hbmfluid.flue": "Дымовой газ",
+  "item.hbm.gas_empty": "Пустой газовый баллон",
+  "item.hbm.gas_full": "Газовый баллон:"
 }

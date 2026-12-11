@@ -279,5 +279,7 @@
   "item.canister_full.name": "Canister:",
   "hbmfluid.none": "Aucun",
   "hbmfluid.airblast": "Hot Air Blast",
-  "hbmfluid.flue": "Flue Gas"
+  "hbmfluid.flue": "Flue Gas",
+  "item.hbm.gas_empty": "Bonbonne de gaz vide",
+  "item.hbm.gas_full": "Bonbonne de gaz"
 }

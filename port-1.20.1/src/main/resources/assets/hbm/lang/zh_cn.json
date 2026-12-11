@@ -299,5 +299,7 @@
   "item.canister_full.name": "油桶：",
   "hbmfluid.none": "无",
   "hbmfluid.airblast": "热空气射流",
-  "hbmfluid.flue": "烟道气"
+  "hbmfluid.flue": "烟道气",
+  "item.hbm.gas_empty": "空气罐",
+  "item.hbm.gas_full": "气体罐："
 }

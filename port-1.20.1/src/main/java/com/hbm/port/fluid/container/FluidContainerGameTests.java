@@ -55,8 +55,14 @@ public class FluidContainerGameTests {
 
         List<FluidContainer> airblast = FluidContainerRegistry.getContainers(HbmFluids.AIRBLAST);
         List<FluidContainer> flue = FluidContainerRegistry.getContainers(HbmFluids.FLUE);
-        if (airblast.size() != 3 || flue.size() != 3) {
-            helper.fail("Expected tank, lead tank and barrel per fluid, got " + airblast.size() + "/" + flue.size()); return;
+        if (airblast.size() != 3 || flue.size() != 4) {
+            helper.fail("Expected tank, lead tank and barrel per fluid plus the FLUE gas tank, got "
+                    + airblast.size() + "/" + flue.size()); return;
+        }
+        ItemStack gasTank = FluidContainerItem.create(ContainerRegistration.GAS_FULL_ITEM, HbmFluids.FLUE);
+        if (FluidContainerRegistry.getFluid(gasTank) != HbmFluids.FLUE
+                || FluidContainerRegistry.getAmount(gasTank) != 1_000) {
+            helper.fail("The FLUE gas tank is not registered with 1000 mB"); return;
         }
         if (FluidContainerRegistry.getContainer(flueTank) != FluidContainerRegistry.getContainer(HbmFluids.FLUE, emptyTank)) {
             helper.fail("getContainer(stack) and getContainer(fluid, empty) disagree"); return;
