@@ -101,6 +101,11 @@ public class HbmPort {
     public static final RegistryObject<Item> ASH_COAL = ITEMS.register("ash_coal", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> ASH_MISC = ITEMS.register("ash_misc", () -> new Item(new Item.Properties()));
 
+    public static final RegistryObject<Item> BALL_FIRECLAY = ITEMS.register("ball_fireclay", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> INGOT_FIREBRICK = ITEMS.register("ingot_firebrick", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Block> BRICK_FIRE = BLOCKS.register("brick_fire", () -> new Block(BlockBehaviour.Properties.of().strength(5.0F, 35.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+    public static final RegistryObject<Item> BRICK_FIRE_ITEM = ITEMS.register("brick_fire", () -> new BlockItem(BRICK_FIRE.get(), new Item.Properties()));
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modBus);
@@ -138,8 +143,11 @@ public class HbmPort {
         }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(BRICK_FURNACE_ITEM);
+            event.accept(BRICK_FIRE_ITEM);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(BALL_FIRECLAY);
+            event.accept(INGOT_FIREBRICK);
             event.accept(ASH_WOOD);
             event.accept(ASH_COAL);
             event.accept(ASH_MISC);

@@ -42,5 +42,8 @@
   "container.hbm.furnace_brick": "Bricked Furnace",
   "item.hbm.ash_wood": "Wood Ash",
   "item.hbm.ash_coal": "Coal Ash",
-  "item.hbm.ash_misc": "Ash"
+  "item.hbm.ash_misc": "Ash",
+  "item.hbm.ball_fireclay": "Fireclay",
+  "item.hbm.ingot_firebrick": "Firebrick",
+  "block.hbm.brick_fire": "Firebricks"
 }

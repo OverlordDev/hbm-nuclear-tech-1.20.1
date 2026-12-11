@@ -42,5 +42,8 @@
   "container.hbm.furnace_brick": "Кирпичная печь",
   "item.hbm.ash_wood": "Древесная зола",
   "item.hbm.ash_coal": "Угольная зола",
-  "item.hbm.ash_misc": "Пепел"
+  "item.hbm.ash_misc": "Пепел",
+  "item.hbm.ball_fireclay": "Шамотная глина",
+  "item.hbm.ingot_firebrick": "Шамотный кирпич",
+  "block.hbm.brick_fire": "Шамотные кирпичи"
 }

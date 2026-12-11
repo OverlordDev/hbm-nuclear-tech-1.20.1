@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_firebrick"
+    }
+  },
+  "result": {
+    "item": "hbm:brick_fire"
+  }
+}

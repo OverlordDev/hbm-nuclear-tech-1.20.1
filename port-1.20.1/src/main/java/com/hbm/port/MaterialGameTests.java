@@ -136,6 +136,20 @@ public class MaterialGameTests {
         });
     }
 
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void brickFurnaceSpeedsFireclay(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, HbmPort.BRICK_FURNACE.get());
+        BrickFurnaceEntity furnace = (BrickFurnaceEntity) helper.getBlockEntity(pos);
+        if (furnace == null) { helper.fail("Missing furnace"); return; }
+        furnace.setItem(0, new ItemStack(HbmPort.BALL_FIRECLAY.get()));
+        furnace.setItem(1, new ItemStack(HbmPort.LIGNITE.get()));
+        helper.runAfterDelay(55, () -> {
+            if (!furnace.getItem(2).is(HbmPort.INGOT_FIREBRICK.get())) helper.fail("Fireclay did not smelt in 50 ticks");
+            else helper.succeed();
+        });
+    }
+
     private static void checkRecipe(GameTestHelper helper, String name, ItemStack ingredient, ItemStack expected) {
         Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name))
                 .orElseThrow(() -> new IllegalStateException("Missing recipe " + name));

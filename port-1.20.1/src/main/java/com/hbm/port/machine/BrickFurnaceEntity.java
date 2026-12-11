@@ -67,7 +67,7 @@ public class BrickFurnaceEntity extends BlockEntity implements WorldlyContainer,
         }
         if (furnace.burnTime > 0 && canSmelt) {
             ItemStack input = furnace.items.get(0);
-            int speed = input.is(Items.CLAY_BALL) || input.is(Items.NETHERRACK) ? 4
+            int speed = input.is(Items.CLAY_BALL) || input.is(HbmPort.BALL_FIRECLAY.get()) || input.is(Items.NETHERRACK) ? 4
                     : input.is(Items.COBBLESTONE) || input.is(Items.SAND) || input.is(ItemTags.LOGS) ? 2 : 1;
             furnace.progress += speed;
             if (furnace.progress >= 200) {
