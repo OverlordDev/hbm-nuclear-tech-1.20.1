@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -60,6 +61,17 @@ public class MaterialGameTests {
         if (plainsBiome.getGenerationSettings().features().stream().flatMap(set -> set.stream())
                 .noneMatch(feature -> feature.value() == aluminiumFeature)) {
             helper.fail("Aluminium ore generation missing from plains biome");
+        }
+        String[][] materialTags = {{"copper", "copper"}, {"red_copper", "mingrade"}, {"steel", "steel"},
+                {"lead", "lead"}, {"aluminium", "aluminum"}, {"titanium", "titanium"}, {"tungsten", "tungsten"}};
+        for (String[] entry : materialTags) {
+            TagKey<Item> ingotTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "ingots/" + entry[1]));
+            TagKey<Item> dustTag = TagKey.create(Registries.ITEM, new ResourceLocation("forge", "dusts/" + entry[1]));
+            var ingot = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "ingot_" + entry[0]));
+            var powder = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "powder_" + entry[0]));
+            if (!new ItemStack(ingot).is(ingotTag) || !new ItemStack(powder).is(dustTag)) {
+                helper.fail("Missing Forge tags for " + entry[0]);
+            }
         }
         var silkPick = new ItemStack(Items.IRON_PICKAXE);
         silkPick.enchant(Enchantments.SILK_TOUCH, 1);
