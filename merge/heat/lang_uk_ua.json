@@ -1,0 +1,8 @@
+{
+  "block.hbm.heater_firebox": "Нагрівальна топка",
+  "container.hbm.heater_firebox": "Нагрівальна топка",
+  "block.hbm.furnace_steel": "Сталева піч",
+  "container.hbm.furnace_steel": "Сталева піч",
+  "block.hbm.steel_beam": "Сталева балка",
+  "block.hbm.steel_grate": "Сталева решітка"
+}
