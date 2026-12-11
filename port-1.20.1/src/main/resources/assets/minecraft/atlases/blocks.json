@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "hbm:fluid/airblast"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:fluid/flue"
+    }
+  ]
+}

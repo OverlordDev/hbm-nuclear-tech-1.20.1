@@ -61,5 +61,7 @@
   "item.hbm.plate_copper": "Kupferplatte",
   "item.hbm.plate_steel": "Stahlplatte",
   "item.hbm.plate_titanium": "Titanplatte",
-  "item.hbm.plate_aluminium": "Aluminiumplatte"
+  "item.hbm.plate_aluminium": "Aluminiumplatte",
+  "fluid.hbm.airblast": "Heißluft",
+  "fluid.hbm.flue": "Ofen-Abgas"
 }

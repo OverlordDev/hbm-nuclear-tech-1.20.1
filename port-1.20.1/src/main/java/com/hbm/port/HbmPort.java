@@ -1,5 +1,6 @@
 package com.hbm.port;
 
+import com.hbm.port.fluid.HbmFluids;
 import com.hbm.port.machine.BrickFurnaceBlock;
 import com.hbm.port.machine.BrickFurnaceEntity;
 import com.hbm.port.machine.BrickFurnaceMenu;
@@ -139,6 +140,7 @@ public class HbmPort {
 
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        HbmFluids.register(modBus);
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);

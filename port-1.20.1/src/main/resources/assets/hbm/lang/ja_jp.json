@@ -61,5 +61,7 @@
   "item.hbm.plate_copper": "銅プレート",
   "item.hbm.plate_steel": "鋼鉄プレート",
   "item.hbm.plate_titanium": "チタンプレート",
-  "item.hbm.plate_aluminium": "アルミニウムプレート"
+  "item.hbm.plate_aluminium": "アルミニウムプレート",
+  "fluid.hbm.airblast": "熱風空気",
+  "fluid.hbm.flue": "排気ガス"
 }

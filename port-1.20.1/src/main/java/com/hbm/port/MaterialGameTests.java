@@ -1,6 +1,10 @@
 package com.hbm.port;
 
+import com.hbm.port.fluid.HbmFluids;
+import com.hbm.port.fluid.BlastFurnaceFluidHandler;
+import net.minecraftforge.fluids.capability.IFluidHandler;
 import com.hbm.port.machine.BrickFurnaceEntity;
+import net.minecraftforge.fluids.FluidStack;
 import com.hbm.port.machine.BlastFurnaceProcess;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
 import io.netty.buffer.Unpooled;
@@ -248,6 +252,18 @@ public class MaterialGameTests {
                 || !inventory.getItem(4).is(HbmPort.INGOT_SLAG.get()) || process.fuel() != 800 || process.flue() != 1000) {
             helper.fail("Blast furnace processing did not consume or produce the expected amounts"); return;
         }
+        var handler = new BlastFurnaceFluidHandler(process, () -> {});
+        int simulated = handler.fill(new FluidStack(HbmFluids.AIRBLAST.get(), 5000), IFluidHandler.FluidAction.SIMULATE);
+        if (simulated != 4000 || process.air() != 0
+                || !handler.isFluidValid(1, new FluidStack(HbmFluids.FLUE.get(), 1))
+                || handler.fill(new FluidStack(HbmFluids.FLUE.get(), 1), IFluidHandler.FluidAction.EXECUTE) != 0
+                || handler.fill(new FluidStack(HbmFluids.AIRBLAST.get(), 5000), IFluidHandler.FluidAction.EXECUTE) != 4000
+                || handler.drain(400, IFluidHandler.FluidAction.SIMULATE).getAmount() != 400 || process.flue() != 1000) {
+            helper.fail("Blast furnace fluid simulation or capacity is incorrect"); return;
+        }
+        if (handler.drain(400, IFluidHandler.FluidAction.EXECUTE).getAmount() != 400 || process.flue() != 600) {
+            helper.fail("Blast furnace fluid drain is incorrect"); return;
+        }
         var copy = new BlastFurnaceProcess();
         copy.load(process.save());
         if (copy.fuel() != process.fuel() || copy.flue() != process.flue()) {
@@ -269,6 +285,20 @@ public class MaterialGameTests {
         accelerated.tick(helper.getLevel(), other, false);
         if (accelerated.speed() != 5F || accelerated.air() != 3800 || accelerated.progress() <= 0) {
             helper.fail("Blast air acceleration or decay is incorrect"); return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void blastGasesAreRegistered(GameTestHelper helper) {
+        var air = new FluidStack(HbmFluids.AIRBLAST.get(), 1000);
+        var flue = new FluidStack(HbmFluids.FLUE.get(), 1000);
+        if (air.isEmpty() || flue.isEmpty() || air.isFluidEqual(flue)
+                || air.getFluid().getFluidType().getTemperature() != 1473
+                || flue.getFluid().getFluidType().getTemperature() != 293
+                || !air.getFluid().isSame(HbmFluids.FLOWING_AIRBLAST.get())
+                || !flue.getFluid().isSame(HbmFluids.FLOWING_FLUE.get())) {
+            helper.fail("Blast furnace gases are not registered correctly"); return;
         }
         helper.succeed();
     }

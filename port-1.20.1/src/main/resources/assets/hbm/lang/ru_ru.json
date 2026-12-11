@@ -61,5 +61,7 @@
   "item.hbm.plate_copper": "Медная пластина",
   "item.hbm.plate_steel": "Стальная пластина",
   "item.hbm.plate_titanium": "Титановая пластина",
-  "item.hbm.plate_aluminium": "Алюминиевая пластина"
+  "item.hbm.plate_aluminium": "Алюминиевая пластина",
+  "fluid.hbm.airblast": "Горячий воздух",
+  "fluid.hbm.flue": "Дымовой газ"
 }

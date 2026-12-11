@@ -61,5 +61,7 @@
   "item.hbm.plate_copper": "铜板",
   "item.hbm.plate_steel": "钢板",
   "item.hbm.plate_titanium": "钛板",
-  "item.hbm.plate_aluminium": "铝板"
+  "item.hbm.plate_aluminium": "铝板",
+  "fluid.hbm.airblast": "热空气射流",
+  "fluid.hbm.flue": "烟道气"
 }
