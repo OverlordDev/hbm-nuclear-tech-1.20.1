@@ -1,5 +1,11 @@
 package com.hbm.port;
 
+import com.hbm.port.machine.BrickFurnaceBlock;
+import com.hbm.port.machine.BrickFurnaceEntity;
+import com.hbm.port.machine.BrickFurnaceMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -18,6 +24,8 @@ import net.minecraftforge.registries.RegistryObject;
 public class HbmPort {
     public static final String MOD_ID = "hbm";
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
+    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MOD_ID);
+    private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
     public static final RegistryObject<Item> INGOT_COPPER = ITEMS.register("ingot_copper", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> POWDER_COPPER = ITEMS.register("powder_copper", () -> new Item(new Item.Properties()));
@@ -85,9 +93,19 @@ public class HbmPort {
     public static final RegistryObject<Item> POWDER_LIGNITE = ITEMS.register("powder_lignite", LigniteItem::new);
     public static final RegistryObject<Block> ORE_LIGNITE = registerOre("lignite", 15.0F);
 
+    public static final RegistryObject<Block> BRICK_FURNACE = BLOCKS.register("machine_furnace_brick_off", () -> new BrickFurnaceBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F).requiresCorrectToolForDrops().lightLevel(state -> state.getValue(BrickFurnaceBlock.LIT) ? 15 : 0)));
+    public static final RegistryObject<Item> BRICK_FURNACE_ITEM = ITEMS.register("machine_furnace_brick_off", () -> new BlockItem(BRICK_FURNACE.get(), new Item.Properties()));
+    public static final RegistryObject<BlockEntityType<BrickFurnaceEntity>> BRICK_FURNACE_ENTITY = BLOCK_ENTITIES.register("brick_furnace", () -> BlockEntityType.Builder.of(BrickFurnaceEntity::new, BRICK_FURNACE.get()).build(null));
+    public static final RegistryObject<MenuType<BrickFurnaceMenu>> BRICK_FURNACE_MENU = MENUS.register("brick_furnace", () -> new MenuType<>(BrickFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    public static final RegistryObject<Item> ASH_WOOD = ITEMS.register("ash_wood", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ASH_COAL = ITEMS.register("ash_coal", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> ASH_MISC = ITEMS.register("ash_misc", () -> new Item(new Item.Properties()));
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modBus);
+        BLOCK_ENTITIES.register(modBus);
+        MENUS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(this::addCreativeItems);
     }
@@ -118,7 +136,13 @@ public class HbmPort {
             event.accept(ORE_TUNGSTEN);
             event.accept(ORE_LEAD);
         }
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(BRICK_FURNACE_ITEM);
+        }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ASH_WOOD);
+            event.accept(ASH_COAL);
+            event.accept(ASH_MISC);
             event.accept(LIGNITE);
             event.accept(POWDER_LIGNITE);
             event.accept(SULFUR);

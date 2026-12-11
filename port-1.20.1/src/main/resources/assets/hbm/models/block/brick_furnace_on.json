@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "hbm:block/machine_furnace_brick_top",
+    "bottom": "hbm:block/machine_furnace_brick_bottom",
+    "side": "hbm:block/machine_furnace_brick_side",
+    "front": "hbm:block/machine_furnace_brick_front_on"
+  }
+}

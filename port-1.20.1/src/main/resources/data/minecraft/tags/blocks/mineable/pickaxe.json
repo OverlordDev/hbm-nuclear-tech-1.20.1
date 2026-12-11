@@ -19,6 +19,7 @@
     "hbm:ore_sulfur",
     "hbm:ore_niter",
     "hbm:ore_fluorite",
-    "hbm:ore_lignite"
+    "hbm:ore_lignite",
+    "hbm:machine_furnace_brick_off"
   ]
 }

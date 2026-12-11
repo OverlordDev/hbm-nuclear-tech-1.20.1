@@ -37,5 +37,10 @@
   "block.hbm.ore_fluorite": "Флюоритовая руда",
   "item.hbm.lignite": "Бурый уголь",
   "item.hbm.powder_lignite": "Порошок бурого угля",
-  "block.hbm.ore_lignite": "Бурый уголь"
+  "block.hbm.ore_lignite": "Бурый уголь",
+  "block.hbm.machine_furnace_brick_off": "Кирпичная печь",
+  "container.hbm.furnace_brick": "Кирпичная печь",
+  "item.hbm.ash_wood": "Древесная зола",
+  "item.hbm.ash_coal": "Угольная зола",
+  "item.hbm.ash_misc": "Пепел"
 }

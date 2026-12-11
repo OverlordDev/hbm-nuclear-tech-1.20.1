@@ -1,5 +1,6 @@
 package com.hbm.port;
 
+import com.hbm.port.machine.BrickFurnaceEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -101,6 +102,38 @@ public class MaterialGameTests {
             helper.fail("Incorrect lignite ore drops");
         }
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 100)
+    public static void brickFurnaceSmeltsAndSaves(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(1, 1, 1);
+        helper.setBlock(pos, HbmPort.BRICK_FURNACE.get());
+        BrickFurnaceEntity furnace = (BrickFurnaceEntity) helper.getBlockEntity(pos);
+        if (furnace == null) {
+            helper.fail("Missing brick furnace block entity");
+            return;
+        }
+        furnace.setItem(0, new ItemStack(Items.CLAY_BALL));
+        furnace.setItem(1, new ItemStack(Items.LAVA_BUCKET));
+        helper.runAfterDelay(55, () -> {
+            if (!furnace.getItem(2).is(Items.BRICK) || furnace.getItem(2).getCount() != 1
+                    || !furnace.getItem(1).is(Items.BUCKET) || !furnace.getItem(3).is(HbmPort.ASH_MISC.get())) {
+                helper.fail("Brick furnace output, fuel container or ash is incorrect");
+                return;
+            }
+            var saved = furnace.saveWithFullMetadata();
+            if (saved.getFloat("StoredExperience") <= 0) {
+                helper.fail("Brick furnace did not retain smelting experience");
+                return;
+            }
+            var restored = new BrickFurnaceEntity(helper.absolutePos(pos), HbmPort.BRICK_FURNACE.get().defaultBlockState());
+            restored.load(saved);
+            if (!restored.getItem(2).is(Items.BRICK) || !restored.getItem(3).is(HbmPort.ASH_MISC.get())) {
+                helper.fail("Brick furnace inventory did not survive save and reload");
+                return;
+            }
+            helper.succeed();
+        });
     }
 
     private static void checkRecipe(GameTestHelper helper, String name, ItemStack ingredient, ItemStack expected) {

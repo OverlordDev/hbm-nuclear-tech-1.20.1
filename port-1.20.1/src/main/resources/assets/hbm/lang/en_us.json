@@ -37,5 +37,10 @@
   "block.hbm.ore_fluorite": "Fluorite Ore",
   "item.hbm.lignite": "Lignite",
   "item.hbm.powder_lignite": "Lignite Powder",
-  "block.hbm.ore_lignite": "Lignite Ore"
+  "block.hbm.ore_lignite": "Lignite Ore",
+  "block.hbm.machine_furnace_brick_off": "Bricked Furnace",
+  "container.hbm.furnace_brick": "Bricked Furnace",
+  "item.hbm.ash_wood": "Wood Ash",
+  "item.hbm.ash_coal": "Coal Ash",
+  "item.hbm.ash_misc": "Ash"
 }
