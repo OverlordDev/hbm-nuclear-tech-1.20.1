@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:wire_fine_copper",
+    "hbm:wire_fine_red_copper",
+    "hbm:wire_fine_steel",
+    "hbm:wire_fine_lead",
+    "hbm:wire_fine_aluminium",
+    "hbm:wire_fine_tungsten"
+  ]
+}

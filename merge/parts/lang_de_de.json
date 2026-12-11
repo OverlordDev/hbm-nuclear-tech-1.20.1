@@ -1,0 +1,16 @@
+{
+  "item.hbm.wire_fine_copper": "Kupferdraht",
+  "item.hbm.wire_dense_copper": "Dichter Kupferdraht",
+  "item.hbm.wire_fine_red_copper": "Minecraft-Kupferdraht",
+  "item.hbm.wire_dense_red_copper": "Dichter Minecraft-Kupferdraht",
+  "item.hbm.wire_fine_steel": "Stahldraht",
+  "item.hbm.wire_fine_lead": "Bleidraht",
+  "item.hbm.wire_fine_aluminium": "Aluminiumdraht",
+  "item.hbm.wire_fine_tungsten": "Wolframdraht",
+  "item.hbm.wire_dense_tungsten": "Dichter Wolframdraht",
+  "item.hbm.wire_dense_titanium": "Dichter Titandraht",
+  "item.hbm.coil_copper": "Kupferspule",
+  "item.hbm.coil_copper_torus": "Ringspule",
+  "item.hbm.coil_tungsten": "Heizspirale",
+  "item.hbm.motor": "Motor"
+}
