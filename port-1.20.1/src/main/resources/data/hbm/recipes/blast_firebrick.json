@@ -1,0 +1,22 @@
+{
+  "type": "hbm:blast_furnace",
+  "ingredients": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/aluminum"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:clay_ball"
+      },
+      "count": 7
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_firebrick",
+    "count": 8
+  },
+  "duration": 800
+}

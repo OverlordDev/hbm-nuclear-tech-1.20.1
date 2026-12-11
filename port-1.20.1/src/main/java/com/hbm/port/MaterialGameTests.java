@@ -1,6 +1,10 @@
 package com.hbm.port;
 
 import com.hbm.port.machine.BrickFurnaceEntity;
+import com.hbm.port.recipe.BlastFurnaceRecipe;
+import io.netty.buffer.Unpooled;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
@@ -194,6 +198,36 @@ public class MaterialGameTests {
         if (HbmPort.POWDER_COAL.get().getBurnTime(new ItemStack(HbmPort.POWDER_COAL.get()), null) != 1600) {
             helper.fail("Coal powder fuel time is incorrect"); return;
         }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void blastRecipeCountsAndNetwork(GameTestHelper helper) {
+        var id = new ResourceLocation("hbm", "blast_steel_from_ingot");
+        var recipe = (BlastFurnaceRecipe) helper.getLevel().getRecipeManager().byKey(id).orElseThrow();
+        var inputs = new SimpleContainer(2);
+        inputs.setItem(0, new ItemStack(Items.IRON_INGOT, 2));
+        inputs.setItem(1, new ItemStack(Items.SAND));
+        if (!recipe.matches(inputs, helper.getLevel()) || recipe.duration() != 800
+                || recipe.getResultItem(helper.getLevel().registryAccess()).getCount() != 2
+                || !recipe.byproduct().is(HbmPort.INGOT_SLAG.get())) {
+            helper.fail("Blast furnace recipe has incorrect input, output or duration"); return;
+        }
+        inputs.setItem(0, new ItemStack(Items.SAND));
+        inputs.setItem(1, new ItemStack(Items.IRON_INGOT, 2));
+        if (!recipe.matches(inputs, helper.getLevel())) { helper.fail("Blast furnace inputs should be interchangeable"); return; }
+        inputs.setItem(1, new ItemStack(Items.IRON_INGOT));
+        if (recipe.matches(inputs, helper.getLevel())) { helper.fail("Blast furnace accepted too few ingredients"); return; }
+        var buffer = new FriendlyByteBuf(Unpooled.buffer());
+        try {
+            HbmPort.BLAST_RECIPE_SERIALIZER.get().toNetwork(buffer, recipe);
+            var copy = HbmPort.BLAST_RECIPE_SERIALIZER.get().fromNetwork(id, buffer);
+            inputs.setItem(1, new ItemStack(Items.IRON_INGOT, 2));
+            if (copy == null || !copy.matches(inputs, helper.getLevel()) || copy.duration() != 800
+                    || copy.byproduct().getCount() != 1) {
+                helper.fail("Blast furnace recipe did not survive network serialization"); return;
+            }
+        } finally { buffer.release(); }
         helper.succeed();
     }
 

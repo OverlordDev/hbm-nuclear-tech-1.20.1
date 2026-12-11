@@ -1,0 +1,26 @@
+{
+  "type": "hbm:blast_furnace",
+  "ingredients": [
+    {
+      "ingredient": {
+        "tag": "forge:ores/iron"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_flux"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_steel",
+    "count": 3
+  },
+  "duration": 1200,
+  "byproduct": {
+    "item": "hbm:ingot_slag",
+    "count": 2
+  }
+}

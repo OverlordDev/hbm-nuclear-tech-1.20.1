@@ -54,5 +54,6 @@
   "item.hbm.nugget_beryllium": "Pepita de Berílio",
   "item.hbm.billet_beryllium": "Tarugo de Berílio",
   "block.hbm.ore_beryllium": "Minério de Berílio",
-  "block.hbm.block_beryllium": "Bloco de Berílio"
+  "block.hbm.block_beryllium": "Bloco de Berílio",
+  "item.hbm.ingot_slag": "Lingote de Escória"
 }

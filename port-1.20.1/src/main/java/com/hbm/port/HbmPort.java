@@ -3,6 +3,9 @@ package com.hbm.port;
 import com.hbm.port.machine.BrickFurnaceBlock;
 import com.hbm.port.machine.BrickFurnaceEntity;
 import com.hbm.port.machine.BrickFurnaceMenu;
+import com.hbm.port.recipe.BlastFurnaceRecipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.flag.FeatureFlags;
@@ -26,6 +29,8 @@ public class HbmPort {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, MOD_ID);
+    private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, MOD_ID);
+    private static final DeferredRegister<RecipeType<?>> RECIPE_TYPES = DeferredRegister.create(ForgeRegistries.RECIPE_TYPES, MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
     public static final RegistryObject<Item> INGOT_COPPER = ITEMS.register("ingot_copper", () -> new Item(new Item.Properties()));
     public static final RegistryObject<Item> POWDER_COPPER = ITEMS.register("powder_copper", () -> new Item(new Item.Properties()));
@@ -119,11 +124,19 @@ public class HbmPort {
     public static final RegistryObject<Block> ORE_BERYLLIUM = registerOre("beryllium", 15.0F);
     public static final RegistryObject<Block> BLOCK_BERYLLIUM = registerMetalBlock("beryllium", 20.0F);
 
+    public static final RegistryObject<Item> INGOT_SLAG = ITEMS.register("ingot_slag", () -> new Item(new Item.Properties()));
+    public static final RegistryObject<RecipeSerializer<BlastFurnaceRecipe>> BLAST_RECIPE_SERIALIZER = RECIPE_SERIALIZERS.register("blast_furnace", BlastFurnaceRecipe.Serializer::new);
+    public static final RegistryObject<RecipeType<BlastFurnaceRecipe>> BLAST_RECIPE_TYPE = RECIPE_TYPES.register("blast_furnace", () -> new RecipeType<>() {
+        @Override public String toString() { return "hbm:blast_furnace"; }
+    });
+
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         BLOCKS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
+        RECIPE_SERIALIZERS.register(modBus);
+        RECIPE_TYPES.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(this::addCreativeItems);
     }
@@ -168,6 +181,7 @@ public class HbmPort {
 
             event.accept(BALL_FIRECLAY);
             event.accept(INGOT_FIREBRICK);
+            event.accept(INGOT_SLAG);
             event.accept(POWDER_COAL);
             event.accept(POWDER_COAL_TINY);
             event.accept(POWDER_FLUX);

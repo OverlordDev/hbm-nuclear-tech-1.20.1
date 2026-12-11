@@ -54,5 +54,6 @@
   "item.hbm.nugget_beryllium": "Берилієвий самородок",
   "item.hbm.billet_beryllium": "Заготовка берилію",
   "block.hbm.ore_beryllium": "Берилієва руда",
-  "block.hbm.block_beryllium": "Блок берилію"
+  "block.hbm.block_beryllium": "Блок берилію",
+  "item.hbm.ingot_slag": "Зливок Шлак"
 }

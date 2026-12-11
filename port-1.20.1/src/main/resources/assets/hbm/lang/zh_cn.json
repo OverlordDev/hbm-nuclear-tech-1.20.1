@@ -54,5 +54,6 @@
   "item.hbm.nugget_beryllium": "铍粒",
   "item.hbm.billet_beryllium": "铍坯料",
   "block.hbm.ore_beryllium": "铍矿石",
-  "block.hbm.block_beryllium": "铍块"
+  "block.hbm.block_beryllium": "铍块",
+  "item.hbm.ingot_slag": "炉渣锭"
 }

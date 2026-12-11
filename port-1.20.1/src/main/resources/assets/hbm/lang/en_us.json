@@ -54,5 +54,6 @@
   "item.hbm.nugget_beryllium": "Beryllium Nugget",
   "item.hbm.billet_beryllium": "Beryllium Billet",
   "block.hbm.ore_beryllium": "Beryllium Ore",
-  "block.hbm.block_beryllium": "Block of Beryllium"
+  "block.hbm.block_beryllium": "Block of Beryllium",
+  "item.hbm.ingot_slag": "Slag Ingot"
 }

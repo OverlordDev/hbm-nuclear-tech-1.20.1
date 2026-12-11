@@ -54,5 +54,6 @@
   "item.hbm.nugget_beryllium": "ベリリウム塊",
   "item.hbm.billet_beryllium": "ベリリウムビレット",
   "block.hbm.ore_beryllium": "ベリリウム鉱石",
-  "block.hbm.block_beryllium": "ベリリウムブロック"
+  "block.hbm.block_beryllium": "ベリリウムブロック",
+  "item.hbm.ingot_slag": "鉱滓インゴット"
 }

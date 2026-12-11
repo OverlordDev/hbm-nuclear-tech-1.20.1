@@ -1,0 +1,25 @@
+{
+  "type": "hbm:blast_furnace",
+  "ingredients": [
+    {
+      "ingredient": {
+        "tag": "forge:ores/copper"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/redstone"
+      },
+      "count": 6
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_red_copper",
+    "count": 6
+  },
+  "duration": 1200,
+  "byproduct": {
+    "item": "hbm:ingot_slag"
+  }
+}
