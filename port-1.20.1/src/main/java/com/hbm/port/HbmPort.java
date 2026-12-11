@@ -15,6 +15,7 @@ import com.hbm.port.material.ExtraMaterialsRegistration;
 import com.hbm.port.material.MiscMaterials;
 import com.hbm.port.material.NetherOres;
 import com.hbm.port.material.NuclearMaterials;
+import com.hbm.port.material.armor.ArmorRegistration;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
 import com.hbm.port.machine.BlastFurnaceBlock;
@@ -199,6 +200,7 @@ public class HbmPort {
         PartsRegistration.register(modBus);
         CircuitRegistration.register(modBus);
         ExtraMaterialsRegistration.register(modBus);
+        ArmorRegistration.register(modBus);
         MiscMaterials.register(modBus);
         PressRegistration.register(modBus);
         IronFurnaceRegistration.register(modBus);

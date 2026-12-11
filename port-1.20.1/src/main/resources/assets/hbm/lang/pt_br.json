@@ -383,5 +383,17 @@
   "item.hbm.ingot_tantalium.desc.P11": "",
   "item.hbm.powder_tantalium.desc": "'Tântalo'",
   "item.hbm.powder_tantalium.desc.P11": "",
-  "item.hbm.plate_bismuth.desc": "Gente, é o símbolo alquímico do bismuto, eu juro."
+  "item.hbm.plate_bismuth.desc": "Gente, é o símbolo alquímico do bismuto, eu juro.",
+  "item.hbm.steel_helmet": "Capacete de Aço",
+  "item.hbm.steel_plate": "Peitoral de Aço",
+  "item.hbm.steel_legs": "Calças de Aço",
+  "item.hbm.steel_boots": "Botas de Aço",
+  "item.hbm.titanium_helmet": "Capacete de Titânio",
+  "item.hbm.titanium_plate": "Peitoral de Titânio",
+  "item.hbm.titanium_legs": "Calças de Titânio",
+  "item.hbm.titanium_boots": "Botas de Titânio",
+  "item.hbm.cobalt_helmet": "Capacete de Cobalto",
+  "item.hbm.cobalt_plate": "Peitoral de Cobalto",
+  "item.hbm.cobalt_legs": "Calças de Cobalto",
+  "item.hbm.cobalt_boots": "Botas de Cobalto"
 }

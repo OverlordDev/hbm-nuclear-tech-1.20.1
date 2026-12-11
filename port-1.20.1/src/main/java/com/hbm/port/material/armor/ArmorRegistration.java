@@ -13,10 +13,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -30,11 +26,8 @@ import net.minecraftforge.registries.RegistryObject;
  * with no configured effects, overlay, step sound or full-set bonus, so no FSB machinery is
  * ported (the omitted extra surface is documented in {@link HbmArmorItem}).</p>
  *
- * <p>HbmPort is not part of this slice, so the class attaches itself to the mod bus through
- * {@link Mod.EventBusSubscriber}. {@link #register(IEventBus)} stays idempotent in case the
- * central mod class starts calling it too.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ArmorRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
@@ -60,11 +53,6 @@ public final class ArmorRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(ArmorRegistration::addCreativeItems);
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static HbmArmorMaterial material(String name, int durabilityMultiplier, int enchantmentValue,
