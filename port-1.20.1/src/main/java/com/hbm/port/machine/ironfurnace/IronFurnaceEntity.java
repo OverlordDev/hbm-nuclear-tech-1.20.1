@@ -2,6 +2,7 @@ package com.hbm.port.machine.ironfurnace;
 
 import javax.annotation.Nullable;
 import java.util.List;
+import com.hbm.port.module.ModuleBurnTime;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;

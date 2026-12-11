@@ -1,6 +1,7 @@
 package com.hbm.port.machine.ironfurnace;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.module.ModuleBurnTime;
 import java.util.Arrays;
 import java.util.List;
 import net.minecraft.core.BlockPos;
