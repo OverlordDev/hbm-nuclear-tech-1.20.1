@@ -10,10 +10,11 @@ import java.util.Map;
  * Registry of the types used by the UNINOS fluid network: port of the type table of
  * {@code com.hbm.inventory.fluid.Fluids}, restricted to the fluids stage 1 needs.
  *
- * <p>Only {@link #NONE}, {@link #AIRBLAST} and {@link #FLUE} exist. Adding the full 1.7.10 table
- * would register ~150 ids that no ported machine can use yet; further fluids are added together
- * with the machines that consume them. Ids are assigned in declaration order and never reused, so
- * {@link #NONE} is 0, {@link #AIRBLAST} is 1 and {@link #FLUE} is 2.</p>
+ * <p>Only {@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER} and {@link #STEAM}
+ * exist. Adding the full 1.7.10 table would register ~150 ids that no ported machine can use yet;
+ * further fluids are added together with the machines that consume them. Ids are assigned in
+ * declaration order and never reused, so {@link #NONE} is 0, {@link #AIRBLAST} is 1, {@link #FLUE}
+ * is 2, {@link #WATER} is 3 and {@link #STEAM} is 4.</p>
  *
  * <p>This is not the Forge fluid registry. {@code com.hbm.port.fluid.HbmFluids} registers the
  * Forge {@code Fluid}/{@code FluidType} objects used by the blast furnace and by external pipes;
@@ -32,6 +33,10 @@ public final class HbmFluids {
     public static final HbmFluid AIRBLAST = create("AIRBLAST", 0xFFDADA, 1_200);
     /** {@code Fluids.FLUE}: flue gas leaving the blast furnace. */
     public static final HbmFluid FLUE = create("FLUE", 0x131313, HbmFluid.ROOM_TEMPERATURE);
+    /** {@code Fluids.WATER}: colour 0x3333FF, room temperature, UNSIPHONABLE in the original. */
+    public static final HbmFluid WATER = create("WATER", 0x3333FF, HbmFluid.ROOM_TEMPERATURE);
+    /** {@code Fluids.STEAM}: colour 0xE5E5E5, 100 C, GASEOUS and UNSIPHONABLE in the original. */
+    public static final HbmFluid STEAM = create("STEAM", 0xE5E5E5, 100);
 
     private HbmFluids() { }
 

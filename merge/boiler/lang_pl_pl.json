@@ -1,0 +1,5 @@
+{
+  "block.hbm.machine_boiler": "Boiler",
+  "hbmfluid.water": "Woda",
+  "hbmfluid.steam": "Para"
+}

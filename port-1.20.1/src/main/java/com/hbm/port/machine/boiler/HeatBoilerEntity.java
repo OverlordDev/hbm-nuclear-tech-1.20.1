@@ -1,0 +1,198 @@
+package com.hbm.port.machine.boiler;
+
+import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.tile.IHeatSource;
+import com.hbm.port.fluid.HbmFluidTank;
+import java.util.List;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Port of {@code com.hbm.tileentity.machine.TileEntityHeatBoiler} without the parts that are out
+ * of scope for this slice: the explosion, the sky/fire heat-up, the muffler, the audio loop and
+ * the redstone-over-radio/OpenComputers values.
+ *
+ * <p>Values are the original ones: {@code maxHeat = 3,200,000}, {@code diffusion = 0.1}, a
+ * 16,000 mB WATER tank and a STEAM tank sized from the first {@code FT_Heatable} step of water
+ * (16,000 * 100 / 1 = 1,600,000 mB). Heat is pulled from a block below that implements
+ * {@link IHeatSource} with {@code ceil(diff * diffusion)}, capped at the remaining buffer; when no
+ * heat is pulled (including a source that is colder than the boiler) the buffer decays by
+ * {@code max(heat / 1000, 1)} per tick, exactly like the original. Conversion is the first water
+ * step: 200 TU per 1 mB of water into 100 mB of steam at BOILER efficiency 1.0, limited by water,
+ * heat and output space.</p>
+ *
+ * <p>NBT uses the original {@code water}, {@code steam} and {@code heat} keys (the tank prefixes
+ * add the usual {@code _max}, {@code _type} and {@code _p} sub-keys).</p>
+ */
+public class HeatBoilerEntity extends BlockEntity implements IFluidStandardTransceiver {
+    /** {@code TileEntityHeatBoiler.maxHeat}. */
+    public static final int MAX_HEAT = 3_200_000;
+    /** {@code TileEntityHeatBoiler.diffusion}. */
+    public static final double DIFFUSION = 0.1D;
+    /** {@code new FluidTank(Fluids.WATER, 16_000)}. */
+    public static final int WATER_CAPACITY = 16_000;
+    /** {@code FT_Heatable.HeatingStep}: 1 mB of water becomes 100 mB of steam. */
+    public static final int WATER_PER_OPERATION = 1;
+    public static final int STEAM_PER_OPERATION = 100;
+    /** {@code FT_Heatable.HeatingStep}: 200 TU per operation, BOILER efficiency 1.0. */
+    public static final int HEAT_PER_OPERATION = 200;
+    public static final double BOILER_EFFICIENCY = 1.0D;
+
+    /** {@code TileEntityHeatBoiler.tanks}: index 0 receives water, index 1 sends steam. */
+    public final HbmFluidTank[] tanks = {
+            new HbmFluidTank(HbmFluids.WATER, WATER_CAPACITY),
+            new HbmFluidTank(HbmFluids.STEAM, WATER_CAPACITY * STEAM_PER_OPERATION / WATER_PER_OPERATION)
+    };
+
+    public int heat;
+    public boolean isOn;
+
+    private boolean loaded = true;
+
+    public HeatBoilerEntity(BlockPos pos, BlockState state) {
+        super(BoilerRegistration.MACHINE_BOILER_ENTITY.get(), pos, state);
+    }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, HeatBoilerEntity boiler) {
+        boiler.tick();
+    }
+
+    /** {@code TileEntityHeatBoiler.updateEntity}, server side, minus ports/audio/explosion. */
+    public void tick() {
+        if (this.level == null || this.level.isClientSide) return;
+        this.loaded = true;
+        this.setupTanks();
+        this.tryPullHeat();
+        this.isOn = false;
+        this.tryConvert();
+
+        BlockState state = this.level.getBlockState(this.worldPosition);
+        if (state.getValue(HeatBoilerBlock.LIT) != this.isOn) {
+            this.level.setBlock(this.worldPosition, state.setValue(HeatBoilerBlock.LIT, this.isOn), 3);
+        }
+        this.setChanged();
+    }
+
+    /** {@code TileEntityHeatBoiler.setupTanks}: derive the steam tank from water's first step. */
+    protected void setupTanks() {
+        if (isBoilable(this.tanks[0].getTankType())) {
+            this.tanks[1].setTankType(HbmFluids.STEAM);
+            this.tanks[1].changeTankSize(this.tanks[0].getMaxFill() * STEAM_PER_OPERATION / WATER_PER_OPERATION);
+            return;
+        }
+
+        this.tanks[0].setTankType(HbmFluids.NONE);
+        this.tanks[1].setTankType(HbmFluids.NONE);
+    }
+
+    /** {@code TileEntityHeatBoiler.tryPullHeat}: pull from below with diffusion, else decay. */
+    protected void tryPullHeat() {
+        if (this.level == null) return;
+        BlockEntity below = this.level.getBlockEntity(this.worldPosition.below());
+
+        if (below instanceof IHeatSource source) {
+            int diff = source.getHeatStored() - this.heat;
+
+            if (diff == 0) {
+                return;
+            }
+
+            if (diff > 0) {
+                diff = (int) Math.ceil(diff * DIFFUSION);
+                diff = Math.min(diff, MAX_HEAT - this.heat);
+                source.useUpHeat(diff);
+                this.heat += diff;
+                if (this.heat > MAX_HEAT) this.heat = MAX_HEAT;
+                return;
+            }
+        }
+
+        this.heat = Math.max(this.heat - Math.max(this.heat / 1000, 1), 0);
+    }
+
+    /** {@code TileEntityHeatBoiler.tryConvert}, first heating step only. */
+    protected void tryConvert() {
+        if (!isBoilable(this.tanks[0].getTankType())) return;
+
+        int heatReq = (int) Math.max(HEAT_PER_OPERATION / BOILER_EFFICIENCY, 1);
+        int inputOps = this.tanks[0].getFill() / WATER_PER_OPERATION;
+        int outputOps = (this.tanks[1].getMaxFill() - this.tanks[1].getFill()) / STEAM_PER_OPERATION;
+        int heatOps = this.heat / heatReq;
+
+        int ops = Math.min(inputOps, Math.min(outputOps, heatOps));
+
+        this.tanks[0].setFill(this.tanks[0].getFill() - WATER_PER_OPERATION * ops);
+        this.tanks[1].setFill(this.tanks[1].getFill() + STEAM_PER_OPERATION * ops);
+        this.heat -= heatReq * ops;
+
+        if (ops > 0) this.isOn = true;
+    }
+
+    /** {@code FT_Heatable} with a positive BOILER efficiency: only water in this slice. */
+    public static boolean isBoilable(HbmFluid type) {
+        return type == HbmFluids.WATER;
+    }
+
+    /** Identifier interaction: sets the water tank type when the type is boilable. */
+    public boolean setBoilerType(HbmFluid type) {
+        if (!isBoilable(type)) return false;
+        this.tanks[0].setTankType(type);
+        this.setChanged();
+        return true;
+    }
+
+    public HbmFluidTank waterTank() { return this.tanks[0]; }
+    public HbmFluidTank steamTank() { return this.tanks[1]; }
+
+    /** {@code TileEntityHeatBoiler.getPorts()}: lateral sides and top of the core. */
+    public List<Port> getPorts() {
+        Direction facing = this.level == null ? this.getBlockState().getValue(HeatBoilerBlock.FACING)
+                : this.level.getBlockState(this.worldPosition).getValue(HeatBoilerBlock.FACING);
+        Direction lateral = HeatBoilerLayout.lateral(facing);
+        return List.of(
+                new Port(this.worldPosition.relative(lateral), lateral),
+                new Port(this.worldPosition.relative(lateral.getOpposite()), lateral.getOpposite()),
+                new Port(this.worldPosition.above(HeatBoilerLayout.HEIGHT), Direction.UP));
+    }
+
+    /** Port position plus the direction pointing away from the core. */
+    public record Port(BlockPos pos, Direction side) { }
+
+    /// FLUID NETWORK ///
+    @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }
+    @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[]{this.tanks[1]}; }
+    @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[]{this.tanks[0]}; }
+
+    @Override public boolean isLoaded() { return this.loaded && !this.isRemoved() && this.level != null; }
+
+    @Override public void onChunkUnloaded() {
+        this.loaded = false;
+        super.onChunkUnloaded();
+    }
+
+    @Override public void setRemoved() {
+        this.loaded = false;
+        super.setRemoved();
+    }
+
+    /// NBT ///
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
+        this.tanks[0].readFromNBT(tag, "water");
+        this.tanks[1].readFromNBT(tag, "steam");
+        this.heat = tag.getInt("heat");
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        this.tanks[0].writeToNBT(tag, "water");
+        this.tanks[1].writeToNBT(tag, "steam");
+        tag.putInt("heat", this.heat);
+    }
+}
