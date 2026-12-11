@@ -1,0 +1,18 @@
+﻿{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/aluminum"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_aluminium"
+  },
+  "duration": 60,
+  "power": 100,
+  "pool": "alt.plates",
+  "group": "autoswitch.plates"
+}

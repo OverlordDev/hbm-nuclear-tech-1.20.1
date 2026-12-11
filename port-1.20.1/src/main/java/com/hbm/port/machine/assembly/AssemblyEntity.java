@@ -1,0 +1,406 @@
+package com.hbm.port.machine.assembly;
+
+import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.machine.ShortSync;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.ResourceLocationException;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ForgeCapabilities;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandlerModifiable;
+import net.minecraftforge.items.wrapper.SidedInvWrapper;
+
+/**
+ * Port of {@code TileEntityMachineAssemblyMachine}. Slots, power accounting, progress, upgrade
+ * math, output blocking, blueprint-pool gating and the sided automation rules are taken from the
+ * original. The original multiblock's ports and the wall charger item are not part of this port
+ * (the machine is a single block and the battery slot is inert).
+ *
+ * <p>The original recipe is selected manually in {@code GUIScreenRecipeSelector}. This port keeps
+ * the stored recipe and the blueprint pool rule, and provides a deterministic cycle button at the
+ * original selector position; the first recipe of a freshly inserted blueprint pool is selected
+ * automatically so a blueprint alone is enough to start.</p>
+ */
+public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider {
+    public static final int SLOT_BATTERY = 0;
+    public static final int SLOT_BLUEPRINT = 1;
+    public static final int SLOT_UPGRADE = 2;
+    public static final int SLOT_INPUT = 4;
+    public static final int INPUT_COUNT = 12;
+    public static final int SLOT_OUTPUT = 16;
+    public static final int SLOT_COUNT = 17;
+    public static final long BASE_MAX_POWER = 100_000L;
+    public static final int DATA_COUNT = 8;
+    /** Original slots_io = 4..16; the battery, blueprint and upgrade slots are not automation-accessible. */
+    private static final int[] SLOTS_IO = {4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
+
+    private final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
+    private long power;
+    private long maxPower = BASE_MAX_POWER;
+    private double progress;
+    private boolean didProcess;
+    private String recipe = "null";
+    private boolean loaded = true;
+    private LazyOptional<IItemHandlerModifiable>[] handlers = SidedInvWrapper.create(this, Direction.values());
+
+    private final ContainerData data = new ContainerData() {
+        @Override public int get(int index) {
+            int powerBits = (int) Math.min(power, Integer.MAX_VALUE);
+            int maxPowerBits = (int) Math.min(maxPower, Integer.MAX_VALUE);
+            return switch (index) {
+                case 0 -> ShortSync.low(powerBits);
+                case 1 -> ShortSync.high(powerBits);
+                case 2 -> (int) Math.round(progress * 1000D);
+                case 3 -> didProcess ? 1 : 0;
+                case 4 -> ShortSync.low(maxPowerBits);
+                case 5 -> ShortSync.high(maxPowerBits);
+                case 6 -> recipeIndex();
+                case 7 -> availableRecipes().size();
+                default -> 0;
+            };
+        }
+        @Override public void set(int index, int value) { }
+        @Override public int getCount() { return DATA_COUNT; }
+    };
+
+    public AssemblyEntity(BlockPos pos, BlockState state) { super(AssemblyRegistration.ASSEMBLY_ENTITY.get(), pos, state); }
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, AssemblyEntity entity) {
+        entity.tick();
+    }
+
+    /** Original updateEntity server branch, minus the port/audio/battery code that is not ported. */
+    public void tick() {
+        if (level == null || level.isClientSide) return;
+        if (maxPower <= 0) maxPower = 1_000_000L;
+
+        AssemblyRecipe selected = getRecipe();
+        if (selected == null) {
+            if (!"null".equals(recipe) && !recipe.isEmpty()) {
+                recipe = "null";
+                progress = 0D;
+            }
+            ensureRecipeSelected();
+            selected = getRecipe();
+        }
+        if (selected != null) maxPower = selected.power() * 100L;
+        maxPower = Math.max(Math.max(power, maxPower), BASE_MAX_POWER);
+
+        int speedLevel = upgradeLevel(MachineUpgradeItem.UpgradeType.SPEED);
+        int powerLevel = upgradeLevel(MachineUpgradeItem.UpgradeType.POWER);
+        int overdriveLevel = upgradeLevel(MachineUpgradeItem.UpgradeType.OVERDRIVE);
+
+        double speed = 1D;
+        double pow = 1D;
+        speed += speedLevel / 3D;
+        speed += overdriveLevel;
+        pow -= powerLevel * 0.25D;
+        pow += speedLevel;
+        pow += overdriveLevel * 10D / 3D;
+
+        long oldPower = power;
+        double oldProgress = progress;
+        boolean oldDidProcess = didProcess;
+        didProcess = update(speed, pow);
+        if (oldPower != power || oldProgress != progress || oldDidProcess != didProcess) setChanged();
+    }
+
+    /** ModuleMachineBase.update with the original pool check, auto-switch group and process call. */
+    private boolean update(double speed, double powerMultiplier) {
+        AssemblyRecipe selected = getRecipe();
+        if (selected != null && selected.pool() != null && !selected.pool().equals(BlueprintItem.pool(items.get(SLOT_BLUEPRINT)))) {
+            didProcess = false;
+            progress = 0D;
+            recipe = "null";
+            return false;
+        }
+
+        if (selected != null && canProcess(selected, speed, powerMultiplier)) {
+            process(selected, speed, powerMultiplier);
+            return true;
+        }
+        progress = 0D;
+        return false;
+    }
+
+    /** ModuleMachineBase.canProcess, including the original auto-switch group restart. */
+    public boolean canProcess(AssemblyRecipe selected, double speed, double powerMultiplier) {
+        if (selected == null) return false;
+
+        if (selected.group() != null && !items.get(SLOT_INPUT).isEmpty()) {
+            ItemStack itemToSwitchBy = items.get(SLOT_INPUT);
+            for (AssemblyRecipe next : AssemblyRecipes.inGroup(level, selected.group())) {
+                if (next.getId().toString().equals(recipe) || next.inputCount() == 0) continue;
+                if (next.input(0).test(itemToSwitchBy)) {
+                    recipe = next.getId().toString();
+                    return false;
+                }
+            }
+        }
+
+        if (powerMultiplier != 1D && power < selected.power() * powerMultiplier) return false;
+        if (powerMultiplier == 1D && power < selected.power()) return false;
+        if (!hasInput(selected)) return false;
+        return canFitOutput(selected);
+    }
+
+    private boolean hasInput(AssemblyRecipe selected) {
+        int count = Math.min(selected.inputCount(), INPUT_COUNT);
+        for (int i = 0; i < count; i++) {
+            ItemStack stack = items.get(SLOT_INPUT + i);
+            if (stack.getCount() < selected.count(i) || !selected.input(i).test(stack)) return false;
+        }
+        return true;
+    }
+
+    private boolean canFitOutput(AssemblyRecipe selected) {
+        ItemStack existing = items.get(SLOT_OUTPUT);
+        if (existing.isEmpty()) return true;
+        ItemStack single = selected.output();
+        if (!ItemStack.isSameItemSameTags(existing, single)) return false;
+        return existing.getCount() + single.getCount() <= existing.getMaxStackSize();
+    }
+
+    private void process(AssemblyRecipe selected, double speed, double powerMultiplier) {
+        power -= powerMultiplier == 1D ? selected.power() : (long) (selected.power() * powerMultiplier);
+        double step = Math.min(speed / selected.duration(), 1D);
+        progress += step;
+
+        if (progress >= 1D) {
+            consumeInput(selected);
+            produceItem(selected);
+            if (canProcess(selected, speed, powerMultiplier)) progress -= 1D;
+            else progress = 0D;
+        }
+    }
+
+    private void consumeInput(AssemblyRecipe selected) {
+        int count = Math.min(selected.inputCount(), INPUT_COUNT);
+        for (int i = 0; i < count; i++) {
+            ItemStack stack = items.get(SLOT_INPUT + i);
+            stack.shrink(selected.count(i));
+            if (stack.isEmpty()) items.set(SLOT_INPUT + i, ItemStack.EMPTY);
+        }
+    }
+
+    private void produceItem(AssemblyRecipe selected) {
+        ItemStack output = selected.output();
+        ItemStack existing = items.get(SLOT_OUTPUT);
+        if (existing.isEmpty()) items.set(SLOT_OUTPUT, output);
+        else existing.grow(output.getCount());
+    }
+
+    private int upgradeLevel(MachineUpgradeItem.UpgradeType type) {
+        int level = 0;
+        for (int slot = SLOT_UPGRADE; slot < SLOT_UPGRADE + 2; slot++) {
+            ItemStack stack = items.get(slot);
+            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
+        }
+        return Math.min(level, 3);
+    }
+
+    @Nullable
+    public AssemblyRecipe getRecipe() {
+        if (level == null || recipe == null || recipe.isEmpty() || "null".equals(recipe)) return null;
+        try {
+            ResourceLocation id = new ResourceLocation(recipe);
+            return level.getRecipeManager().byKey(id)
+                    .filter(candidate -> candidate instanceof AssemblyRecipe)
+                    .map(candidate -> (AssemblyRecipe) candidate)
+                    .orElse(null);
+        } catch (ResourceLocationException exception) {
+            return null;
+        }
+    }
+
+    public String getRecipeId() { return recipe; }
+
+    public void setRecipe(@Nullable String id) {
+        this.recipe = id == null || id.isEmpty() ? "null" : id;
+        this.progress = 0D;
+        setChanged();
+    }
+
+    public List<AssemblyRecipe> availableRecipes() {
+        return AssemblyRecipes.available(level, BlueprintItem.pool(items.get(SLOT_BLUEPRINT)));
+    }
+
+    /** Index of the stored recipe in the deterministic available list, or -1. */
+    public int recipeIndex() {
+        if (level == null) return -1;
+        List<AssemblyRecipe> available = availableRecipes();
+        for (int i = 0; i < available.size(); i++) {
+            if (available.get(i).getId().toString().equals(recipe)) return i;
+        }
+        return -1;
+    }
+
+    public void cycleRecipe(int direction) {
+        if (level == null || level.isClientSide) return;
+        List<AssemblyRecipe> available = availableRecipes();
+        if (available.isEmpty()) {
+            recipe = "null";
+            progress = 0D;
+            setChanged();
+            return;
+        }
+        int index = recipeIndex();
+        int next = index < 0 ? (direction >= 0 ? 0 : available.size() - 1) : Math.floorMod(index + direction, available.size());
+        recipe = available.get(next).getId().toString();
+        progress = 0D;
+        setChanged();
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
+    }
+
+    private void ensureRecipeSelected() {
+        if (level == null || level.isClientSide) return;
+        if (!"null".equals(recipe) && !recipe.isEmpty()) return;
+        List<AssemblyRecipe> available = availableRecipes();
+        if (available.isEmpty()) return;
+        recipe = available.get(0).getId().toString();
+        progress = 0D;
+    }
+
+    @Override public Component getDisplayName() { return Component.translatable("container.hbm.machine_assembly_machine"); }
+    @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) { return new AssemblyMenu(id, inventory, this, data); }
+
+    public ContainerData data() { return data; }
+    public long power() { return power; }
+    public long maxPower() { return maxPower; }
+    public double progress() { return progress; }
+    public boolean didProcess() { return didProcess; }
+
+    @Override public long getPower() { return power; }
+    @Override public void setPower(long power) { this.power = power; }
+    @Override public long getMaxPower() { return maxPower; }
+
+    @Override public boolean isLoaded() { return loaded && !isRemoved() && level != null; }
+    @Override public void onChunkUnloaded() { loaded = false; super.onChunkUnloaded(); }
+    @Override public void setRemoved() { loaded = false; super.setRemoved(); }
+
+    @Override public int getContainerSize() { return items.size(); }
+    @Override public boolean isEmpty() { return items.stream().allMatch(ItemStack::isEmpty); }
+    @Override public ItemStack getItem(int slot) { return items.get(slot); }
+    @Override public ItemStack removeItem(int slot, int count) { ItemStack result = ContainerHelper.removeItem(items, slot, count); if (!result.isEmpty()) setChanged(); return result; }
+    @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(items, slot); }
+    @Override public void setItem(int slot, ItemStack stack) {
+        items.set(slot, stack);
+        if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
+        if (slot == SLOT_BLUEPRINT && level != null && !level.isClientSide) ensureRecipeSelected();
+        setChanged();
+    }
+    @Override public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }
+    @Override public void clearContent() { items.clear(); setChanged(); }
+
+    /** Original isItemValidForSlot. */
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot == SLOT_BATTERY) return true;
+        if (slot == SLOT_BLUEPRINT) return stack.getItem() instanceof BlueprintItem;
+        if (slot == SLOT_UPGRADE || slot == SLOT_UPGRADE + 1) return stack.getItem() instanceof MachineUpgradeItem;
+        if (slot >= SLOT_INPUT && slot <= SLOT_OUTPUT - 1) return isRecipeInputValid(slot, stack);
+        return false;
+    }
+
+    /** ModuleMachineBase.isItemValid, including the auto-switch group on the first input. */
+    private boolean isRecipeInputValid(int slot, ItemStack stack) {
+        AssemblyRecipe selected = getRecipe();
+        if (selected == null) return false;
+        int index = slot - SLOT_INPUT;
+        int count = Math.min(selected.inputCount(), INPUT_COUNT);
+        for (int i = 0; i < count; i++) {
+            if (i == index && selected.input(i).test(stack)) return true;
+        }
+        if (selected.group() != null && index == 0) {
+            for (AssemblyRecipe next : AssemblyRecipes.inGroup(level, selected.group())) {
+                if (next.inputCount() > 0 && next.input(0).test(stack)) return true;
+            }
+        }
+        return false;
+    }
+
+    /** ModuleMachineBase.isSlotClogged: an input slot holding an item the current recipe rejects. */
+    public boolean isSlotClogged(int slot) {
+        if (slot < SLOT_INPUT || slot > SLOT_OUTPUT - 1) return false;
+        ItemStack stack = items.get(slot);
+        if (stack.isEmpty()) return false;
+        return !isRecipeInputValid(slot, stack);
+    }
+
+    @Override public int[] getSlotsForFace(Direction side) { return SLOTS_IO; }
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return canPlaceItem(slot, stack); }
+    /** Original canExtractItem: the output and every clogged input slot. */
+    @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == SLOT_OUTPUT || isSlotClogged(slot); }
+
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
+        ContainerHelper.loadAllItems(tag, items);
+        power = tag.getLong("power");
+        maxPower = tag.contains("maxPower") ? tag.getLong("maxPower") : BASE_MAX_POWER;
+        progress = tag.getDouble("progress");
+        recipe = tag.contains("recipe") ? tag.getString("recipe") : "null";
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, items);
+        tag.putLong("power", power);
+        tag.putLong("maxPower", maxPower);
+        tag.putDouble("progress", progress);
+        tag.putString("recipe", recipe);
+    }
+
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putLong("power", power);
+        tag.putLong("maxPower", maxPower);
+        tag.putDouble("progress", progress);
+        tag.putBoolean("didProcess", didProcess);
+        tag.putString("recipe", recipe);
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag) {
+        power = tag.getLong("power");
+        maxPower = tag.getLong("maxPower");
+        progress = tag.getDouble("progress");
+        didProcess = tag.getBoolean("didProcess");
+        recipe = tag.getString("recipe");
+    }
+
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) handleUpdateTag(packet.getTag());
+    }
+
+    @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
+        if (!remove && side != null && capability == ForgeCapabilities.ITEM_HANDLER) return handlers[side.ordinal()].cast();
+        return super.getCapability(capability, side);
+    }
+
+    @Override public void reviveCaps() { super.reviveCaps(); loaded = true; handlers = SidedInvWrapper.create(this, Direction.values()); }
+    @Override public void invalidateCaps() { super.invalidateCaps(); for (LazyOptional<IItemHandlerModifiable> handler : handlers) handler.invalidate(); }
+}
