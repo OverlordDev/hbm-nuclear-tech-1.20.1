@@ -79,16 +79,36 @@ public final class HazardRegistry {
     public static final float WASTE_VITRIFIED = 7.5F;
     /** Value of the original {@code HOT} entry on cooling fuel and fresh short-lived waste. */
     public static final float WASTE_HEAT = 5.0F;
+    /** Location prefixes of the original ore block ids; the ore dict material follows them. */
+    private static final String[] ORE_PREFIXES = {"nether_", "gneiss_", "depth_", "sellafield_"};
+    /** Suffix of the explosion-converted ore variants of the original. */
+    private static final String SCORCHED = "_scorched";
 
-    /** Radiation hazard of the block item; the original {@code DictFrame.block} applies ×10. */
+    /**
+     * Radiation hazard of the block item; the original {@code DictFrame.block} applies ×10 to the
+     * storage blocks and {@code DictFrame.ore} applies ×1 to every ore form, including the nether,
+     * schist, depth and sellafield variants whose ids carry a location prefix and the
+     * {@code _scorched} suffix.
+     */
     public static float getBlockRadiation(Block block) {
         if (block == null) return 0F;
         ResourceLocation key = BuiltInRegistries.BLOCK.getKey(block);
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         String path = key.getPath();
         if (path.startsWith("block_")) return getMaterialRadiation(path.substring(6)) * BLOCK;
-        if (path.startsWith("ore_")) return getMaterialRadiation(path.substring(4)) * ORE;
-        return 0F;
+        if (!path.startsWith("ore_")) return 0F;
+        return getMaterialRadiation(oreMaterial(path.substring(4))) * ORE;
+    }
+
+    /** {@code ore_gneiss_uranium_scorched} → {@code uranium}, the ore dict material of the original. */
+    private static String oreMaterial(String path) {
+        for (String prefix : ORE_PREFIXES) {
+            if (!path.startsWith(prefix)) continue;
+            path = path.substring(prefix.length());
+            break;
+        }
+        if (path.endsWith(SCORCHED)) path = path.substring(0, path.length() - SCORCHED.length());
+        return path;
     }
 
     /** Radiation hazard of a stack: block items resolve through their block, other items by shape. */

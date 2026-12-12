@@ -1,0 +1,12 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "hbm:ore_gneiss_iron",
+    "hbm:ore_gneiss_gold",
+    "hbm:ore_gneiss_uranium",
+    "hbm:ore_gneiss_copper",
+    "hbm:ore_gneiss_asbestos"
+  ],
+  "step": "underground_ores"
+}

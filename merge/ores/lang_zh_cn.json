@@ -1,0 +1,10 @@
+{
+  "block.hbm.ore_uranium_scorched": "烧焦的铀矿石",
+  "block.hbm.ore_nether_uranium_scorched": "烧焦的下界铀矿石",
+  "block.hbm.ore_gneiss_uranium_scorched": "烧焦的铀矿页岩",
+  "block.hbm.ore_gneiss_iron": "铁矿页岩",
+  "block.hbm.ore_gneiss_gold": "金矿页岩",
+  "block.hbm.ore_gneiss_uranium": "铀矿页岩",
+  "block.hbm.ore_gneiss_copper": "铜矿页岩",
+  "block.hbm.ore_gneiss_asbestos": "石棉矿页岩"
+}

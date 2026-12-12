@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hbm:ore_uranium_scorched"
+  },
+  "result": "hbm:ingot_uranium",
+  "experience": 6.0,
+  "cookingtime": 100
+}
