@@ -13,11 +13,11 @@ import net.minecraft.world.level.block.Block;
  *
  * <p>The isotope constants are copied verbatim from the original (lines 74-110): {@code th232}
  * 0.1, {@code u} 0.35, {@code u233} 5, {@code u235} 1, {@code u238} 0.25, {@code np237} 2.5,
- * {@code pu} 7.5, {@code purg} 6.25, {@code pu238} 10, {@code pu239} 5, {@code pu240} 7.5,
- * {@code pu241} 25, {@code am241} 8.5, {@code am242} 9.5, {@code amrg} 9, {@code po210} 75,
- * {@code ra226} 7.5, {@code tc99} 2.75, {@code co60} 30, {@code sr90} 15, plus the uranium,
- * thorium, plutonium and MOX fuel constants ({@code uf} 0.5, {@code thf} 1.75, {@code puf} 4.25,
- * {@code mox} 2.5).</p>
+ * {@code npf} 1.5, {@code pu} 7.5, {@code purg} 6.25, {@code pu238} 10, {@code pu239} 5,
+ * {@code pu240} 7.5, {@code pu241} 25, {@code am241} 8.5, {@code am242} 9.5, {@code amrg} 9,
+ * {@code sa326} 15, {@code sa327} 17.5, {@code po210} 75, {@code ra226} 7.5, {@code tc99} 2.75,
+ * {@code co60} 30, {@code sr90} 15, plus the uranium, thorium, plutonium and MOX fuel constants
+ * ({@code uf} 0.5, {@code thf} 1.75, {@code puf} 4.25, {@code mox} 2.5).</p>
  *
  * <p>The item shape factors are the original {@code DictFrame} multipliers: nugget 0.1, ingot 1,
  * billet 0.5, powder 3 and ore 1. Block items use the original {@code HazardRegistry.block = 10}
@@ -49,6 +49,7 @@ public final class HazardRegistry {
     public static final float UF = 0.5F;
     public static final float THF = 1.75F;
     public static final float NP237 = 2.5F;
+    public static final float NPF = 1.5F;
     public static final float PU = 7.5F;
     public static final float PURG = 6.25F;
     public static final float PU238 = 10.0F;
@@ -60,11 +61,16 @@ public final class HazardRegistry {
     public static final float AM242 = 9.5F;
     public static final float AMRG = 9.0F;
     public static final float MOX = 2.5F;
+    public static final float SA326 = 15.0F;
+    public static final float SA327 = 17.5F;
     public static final float PO210 = 75.0F;
     public static final float RA226 = 7.5F;
     public static final float TC99 = 2.75F;
     public static final float CO60 = 30.0F;
     public static final float SR90 = 15.0F;
+
+    /** HOT hazard added to every hot PWR fuel rod in {@code registerPWRFuel}. */
+    public static final float PWR_HOT = 5.0F;
 
     /** Radiation hazard of the block item; the original {@code DictFrame.block} applies ×10. */
     public static float getBlockRadiation(Block block) {
@@ -118,11 +124,40 @@ public final class HazardRegistry {
     }
 
     private static float getItemRadiation(String path) {
+        if (path.startsWith("pwr_fuel_hot_")) return getPwrFuelRadiation(path.substring(13)) * 10F;
+        if (path.startsWith("pwr_fuel_depleted_")) return getPwrFuelRadiation(path.substring(18)) * 10F;
+        if (path.startsWith("pwr_fuel_")) return getPwrFuelRadiation(path.substring(9));
         if (path.startsWith("ingot_")) return getMaterialRadiation(path.substring(6)) * INGOT;
         if (path.startsWith("nugget_")) return getMaterialRadiation(path.substring(7)) * NUGGET;
         if (path.startsWith("billet_")) return getMaterialRadiation(path.substring(7)) * BILLET;
         if (path.startsWith("powder_")) return getMaterialRadiation(path.substring(7)) * POWDER;
         return 0F;
+    }
+
+    /**
+     * Base RADIATION hazard of a fresh PWR fuel rod, copied from
+     * {@code HazardRegistry.registerPWRFuel}: {@code material * billet * 2}, except the two BFB
+     * rods which use one billet. The material is the lower-case {@code EnumPWRFuel} name.
+     */
+    public static float getPwrFuelRadiation(String fuel) {
+        return switch (fuel) {
+            case "meu" -> UF * BILLET * 2;
+            case "heu233" -> U233 * BILLET * 2;
+            case "heu235" -> U235 * BILLET * 2;
+            case "men" -> NPF * BILLET * 2;
+            case "hen237" -> NP237 * BILLET * 2;
+            case "mox" -> MOX * BILLET * 2;
+            case "mep" -> PURG * BILLET * 2;
+            case "hep239" -> PU239 * BILLET * 2;
+            case "hep241" -> PU241 * BILLET * 2;
+            case "mea" -> AMRG * BILLET * 2;
+            case "hea242" -> AM242 * BILLET * 2;
+            case "hes326" -> SA326 * BILLET * 2;
+            case "hes327" -> SA327 * BILLET * 2;
+            case "bfb_am_mix" -> AMRG * BILLET;
+            case "bfb_pu241" -> PU241 * BILLET;
+            default -> 0F;
+        };
     }
 
     private HazardRegistry() { }
