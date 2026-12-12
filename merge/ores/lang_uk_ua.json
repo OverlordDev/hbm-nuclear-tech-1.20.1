@@ -1,0 +1,10 @@
+{
+  "block.hbm.ore_uranium_scorched": "Випалена уранова руда",
+  "block.hbm.ore_nether_uranium_scorched": "Випалена пекельна уранова руда",
+  "block.hbm.ore_gneiss_uranium_scorched": "Випалена сланцева уранова руда",
+  "block.hbm.ore_gneiss_iron": "Сланцева залізна руда",
+  "block.hbm.ore_gneiss_gold": "Сланцева золота руда",
+  "block.hbm.ore_gneiss_uranium": "Сланцева уранова руда",
+  "block.hbm.ore_gneiss_copper": "Сланцева мідна руда",
+  "block.hbm.ore_gneiss_asbestos": "Сланцева азбестова руда"
+}

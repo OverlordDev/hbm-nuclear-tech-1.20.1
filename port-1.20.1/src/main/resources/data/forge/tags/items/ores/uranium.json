@@ -2,6 +2,10 @@
   "replace": false,
   "values": [
     "hbm:ore_uranium",
-    "hbm:ore_nether_uranium"
+    "hbm:ore_nether_uranium",
+    "hbm:ore_uranium_scorched",
+    "hbm:ore_nether_uranium_scorched",
+    "hbm:ore_gneiss_uranium",
+    "hbm:ore_gneiss_uranium_scorched"
   ]
 }

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hbm:ore_gneiss_copper"
+  },
+  "result": "hbm:ingot_copper",
+  "experience": 5.0,
+  "cookingtime": 100
+}

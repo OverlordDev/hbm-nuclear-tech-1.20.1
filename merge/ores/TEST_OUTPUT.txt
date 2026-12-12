@@ -1,0 +1,41 @@
+# ore pass – verification tail
+# worktree: C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-ores
+# project:  port-1.20.1
+# command:  .\gradlew.bat build runGameTestServer --console=plain
+# note:     run/ (including run/world) was deleted before this run
+#
+
+[00:47:01] [Server thread/INFO] [minecraft/GameTestServer]: 834 tests are now running!
+[00:47:01] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4095ms or 81 ticks behind
+[00:47:06] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+deco family counts: gneiss=4 cmb=2 meteor=9 jungle=3 ground=6 deco_metal=11 waste=17 total=52 (tool/loot pairs=11)
+[00:47:12] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (100 tests)...
+[00:47:19] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:4' (100 tests)...
+[00:47:24] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:5' (100 tests)...
+ore count table: scorched=3 schist=5 total=8 generated=5
+[00:47:27] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:6' (100 tests)...
+[00:47:32] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:7' (100 tests)...
+[00:47:38] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:8' (100 tests)...
+[00:47:39] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/4926, l='ServerLevel[world]', x=82.50, y=-57.50, z=1784.50] died, message: 'Villager blew up'
+[00:47:39] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/4930, l='ServerLevel[world]', x=84.50, y=-57.50, z=1784.50] died, message: 'Villager blew up'
+[00:47:40] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:9' (34 tests)...
+[00:47:41] [Server thread/INFO] [minecraft/GameTestServer]: ========= 834 GAME TESTS COMPLETE ======================
+[00:47:41] [Server thread/INFO] [minecraft/GameTestServer]: All 834 required tests passed :)
+[00:47:41] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[00:47:41] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[00:47:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[00:47:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[00:47:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[00:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[00:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[00:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[00:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[00:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[00:47:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[00:47:49] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-ores/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 28s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.

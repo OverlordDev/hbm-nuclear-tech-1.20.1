@@ -235,6 +235,7 @@
     "hbm:sellafield_slaked",
     "#hbm:oreproc_mineable",
     "#hbm:radutil_mineable",
-    "#hbm:deco_pickaxe"
+    "#hbm:deco_pickaxe",
+    "#hbm:ore_pickaxe"
   ]
 }
