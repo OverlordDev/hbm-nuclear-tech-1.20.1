@@ -975,5 +975,13 @@
   "item.hbm.ammo_rocket_phosphorus": "白磷火箭弹",
   "item.ammo_standard.rocket_phosphorus.name": "白磷火箭弹",
   "item.hbm.ammo_rocket_micro": "Micro Rocket",
-  "item.ammo_standard.rocket_micro.name": "Micro Rocket"
+  "item.ammo_standard.rocket_micro.name": "Micro Rocket",
+  "tool.ability.recursion": "连锁挖矿",
+  "tool.ability.hammer": "范围挖掘",
+  "tool.ability.hammer_flat": "平整表面",
+  "tool.ability.explosion": "爆破",
+  "tool.ability.silktouch": "精准采集",
+  "tool.ability.luck": "时运",
+  "weapon.ability.beheader": "斩首",
+  "weapon.ability.stun": "震撼"
 }

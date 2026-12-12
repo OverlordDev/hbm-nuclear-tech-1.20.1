@@ -38,6 +38,7 @@ import com.hbm.port.weapon.RocketsRegistration;
 import com.hbm.port.weapon.grenade.GrenadeRegistration;
 import com.hbm.port.material.zirc.ZirconiumRegistration;
 import com.hbm.port.material.tool.ToolRegistration;
+import com.hbm.port.material.tool.ability.AbilityRegistration;
 import com.hbm.port.machine.BlastFurnaceBlock;
 import com.hbm.port.machine.BlastFurnacePartBlock;
 import com.hbm.port.machine.BlastFurnaceItem;
@@ -256,6 +257,7 @@ public class HbmPort {
         WasteRegistration.register(modBus);
         Uf6Registration.register(modBus);
         ToolRegistration.register(modBus);
+        AbilityRegistration.register(modBus);
         MiscMaterials.register(modBus);
         PressRegistration.register(modBus);
         IronFurnaceRegistration.register(modBus);

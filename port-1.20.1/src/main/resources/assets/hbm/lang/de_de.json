@@ -975,5 +975,13 @@
   "item.hbm.ammo_rocket_phosphorus": "Weiße Phosphorrakete",
   "item.ammo_standard.rocket_phosphorus.name": "Weiße Phosphorrakete",
   "item.hbm.ammo_rocket_micro": "Mikrorakete",
-  "item.ammo_standard.rocket_micro.name": "Mikrorakete"
+  "item.ammo_standard.rocket_micro.name": "Mikrorakete",
+  "tool.ability.recursion": "Erzadern-Miner",
+  "tool.ability.hammer": "AoE",
+  "tool.ability.hammer_flat": "Flacher AoE",
+  "tool.ability.explosion": "Explosion",
+  "tool.ability.silktouch": "Behutsamkeit",
+  "tool.ability.luck": "Glück",
+  "weapon.ability.beheader": "Köpfer",
+  "weapon.ability.stun": "Betäubend"
 }

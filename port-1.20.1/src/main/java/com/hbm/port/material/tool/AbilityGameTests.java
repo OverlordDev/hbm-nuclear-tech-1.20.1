@@ -464,8 +464,9 @@ public class AbilityGameTests {
 
         List<Component> tooltip = new ArrayList<>();
         steelTool.abilities().addInformation(tooltip);
-        if (tooltip.size() != 4 || !"Abilities: ".equals(tooltip.get(0).getString())
-                || !tooltip.get(1).getString().contains("tool.ability.recursion")) {
+        boolean recursionLine = tooltip.size() > 1
+                && tooltip.get(1).toString().contains("tool.ability.recursion");
+        if (tooltip.size() != 4 || !"Abilities: ".equals(tooltip.get(0).getString()) || !recursionLine) {
             helper.fail("The ability tooltip block changed: " + tooltip);
             return;
         }

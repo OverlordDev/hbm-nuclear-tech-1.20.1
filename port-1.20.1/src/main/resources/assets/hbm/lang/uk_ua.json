@@ -975,5 +975,13 @@
   "item.hbm.ammo_rocket_phosphorus": "Ракета, Білий фосфор",
   "item.ammo_standard.rocket_phosphorus.name": "Ракета, Білий фосфор",
   "item.hbm.ammo_rocket_micro": "Micro Rocket",
-  "item.ammo_standard.rocket_micro.name": "Micro Rocket"
+  "item.ammo_standard.rocket_micro.name": "Micro Rocket",
+  "tool.ability.recursion": "Жилковий майнер",
+  "tool.ability.hammer": "Зона дії",
+  "tool.ability.hammer_flat": "Плоска зона дії",
+  "tool.ability.explosion": "Вибух",
+  "tool.ability.silktouch": "Шовковий дотик",
+  "tool.ability.luck": "Вдача",
+  "weapon.ability.beheader": "Обезголовлювач",
+  "weapon.ability.stun": "Приголомшення"
 }

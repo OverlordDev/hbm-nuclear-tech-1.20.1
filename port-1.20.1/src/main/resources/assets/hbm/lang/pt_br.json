@@ -975,5 +975,13 @@
   "item.hbm.ammo_rocket_phosphorus": "Foguete, Fósforo Branco",
   "item.ammo_standard.rocket_phosphorus.name": "Foguete, Fósforo Branco",
   "item.hbm.ammo_rocket_micro": "Micro Rocket",
-  "item.ammo_standard.rocket_micro.name": "Micro Rocket"
+  "item.ammo_standard.rocket_micro.name": "Micro Rocket",
+  "tool.ability.recursion": "Minerador de Veias",
+  "tool.ability.hammer": "Área de Efeito",
+  "tool.ability.hammer_flat": "Área de Efeito Plana",
+  "tool.ability.explosion": "Explosão",
+  "tool.ability.silktouch": "Toque Suave",
+  "tool.ability.luck": "Fortuna",
+  "weapon.ability.beheader": "Decapitador",
+  "weapon.ability.stun": "Atordoante"
 }

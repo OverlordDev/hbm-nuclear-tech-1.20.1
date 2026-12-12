@@ -975,5 +975,13 @@
   "item.hbm.ammo_rocket_phosphorus": "Ракета (Белый фосфор)",
   "item.ammo_standard.rocket_phosphorus.name": "Ракета (Белый фосфор)",
   "item.hbm.ammo_rocket_micro": "Микроракета",
-  "item.ammo_standard.rocket_micro.name": "Микроракета"
+  "item.ammo_standard.rocket_micro.name": "Микроракета",
+  "tool.ability.recursion": "Жилковый майнер",
+  "tool.ability.hammer": "Зона действия",
+  "tool.ability.hammer_flat": "Плоская зона действия",
+  "tool.ability.explosion": "Взрыв",
+  "tool.ability.silktouch": "Шёлковое касание",
+  "tool.ability.luck": "Удача",
+  "weapon.ability.beheader": "Обезглавливатель",
+  "weapon.ability.stun": "Оглушение"
 }

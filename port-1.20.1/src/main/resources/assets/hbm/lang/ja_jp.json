@@ -975,5 +975,13 @@
   "item.hbm.ammo_rocket_phosphorus": "白リンロケット",
   "item.ammo_standard.rocket_phosphorus.name": "白リンロケット",
   "item.hbm.ammo_rocket_micro": "Micro Rocket",
-  "item.ammo_standard.rocket_micro.name": "Micro Rocket"
+  "item.ammo_standard.rocket_micro.name": "Micro Rocket",
+  "tool.ability.recursion": "一括破壊",
+  "tool.ability.hammer": "範囲破壊",
+  "tool.ability.hammer_flat": "平面範囲破壊",
+  "tool.ability.explosion": "爆発",
+  "tool.ability.silktouch": "シルクタッチ",
+  "tool.ability.luck": "幸運",
+  "weapon.ability.beheader": "断頭",
+  "weapon.ability.stun": "スタン"
 }

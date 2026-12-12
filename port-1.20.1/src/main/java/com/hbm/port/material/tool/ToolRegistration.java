@@ -1,7 +1,6 @@
 package com.hbm.port.material.tool;
 
 import com.hbm.port.HbmPort;
-import com.hbm.port.material.tool.ability.AbilityRegistration;
 import com.hbm.port.material.tool.ability.IToolAreaAbility;
 import com.hbm.port.material.tool.ability.IToolHarvestAbility;
 import com.hbm.port.material.tool.ability.IWeaponAbility;
@@ -99,7 +98,6 @@ public final class ToolRegistration {
 
     /** Registers the tools and the ability activation listeners on the mod bus. Safe to call twice. */
     public static void register(IEventBus modBus) {
-        AbilityRegistration.register(modBus);
         if (registered) return;
         registered = true;
         ITEMS.register(modBus);
