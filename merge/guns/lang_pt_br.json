@@ -1,0 +1,17 @@
+{
+  "item.gun_b92.name": "§9Pistola de Energia B92§r",
+  "item.gun_b92_ammo.name": "§9Célula de Energia B92§r",
+  "gui.weapon.ammo": "Munição",
+  "gui.weapon.baseDamage": "Dano Base",
+  "gui.weapon.damageWithAmmo": "Dano com a munição atual",
+  "gui.weapon.condition": "Condição",
+  "gui.weapon.accepts": "Aceita",
+  "gui.weapon.quality.aside": "Arsenal Padrão",
+  "gui.weapon.quality.bside": "Lado B",
+  "gui.weapon.quality.legendary": "Arma Lendária",
+  "gui.weapon.quality.special": "Arma Especial",
+  "gui.weapon.quality.utility": "Utilitária",
+  "gui.weapon.quality.corrupted": "Corrupted",
+  "gui.weapon.quality.secret": "SECRETO",
+  "gui.weapon.quality.debug": "DEPURAÇÃO"
+}

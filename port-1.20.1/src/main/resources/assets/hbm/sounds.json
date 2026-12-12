@@ -7,5 +7,19 @@
         "stream": false
       }
     ]
+  },
+  "weapon.sparkshoot": {
+    "category": "player",
+    "sounds": [
+      { "name": "weapon/sparkShoot1", "stream": false },
+      { "name": "weapon/sparkShoot2", "stream": false },
+      { "name": "weapon/sparkShoot3", "stream": false }
+    ]
+  },
+  "weapon.b92reload": {
+    "category": "player",
+    "sounds": [
+      { "name": "weapon/b92Reload", "stream": false }
+    ]
   }
 }
