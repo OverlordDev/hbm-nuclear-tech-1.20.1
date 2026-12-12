@@ -42,6 +42,10 @@ public class Receiver {
     protected String fireSound;
     protected float fireVolume = 1F;
     protected float firePitch = 1F;
+    protected boolean lockon;
+    protected boolean lockonRequired;
+    protected double lockonRange = 150D;
+    protected double lockonAngle = 10D;
     protected IMagazine magazine;
     protected BiFunction<ItemStack, LambdaContext, Boolean> canFire;
     protected BiConsumer<ItemStack, LambdaContext> onFire;
@@ -100,6 +104,28 @@ public class Receiver {
         return this;
     }
 
+    /**
+     * Original {@code setupLockonFire()}: the receiver can only fire while the gun is locked on.
+     * The original got the lock-on target from the unported aim/secondary keybind; the port acquires
+     * it on the trigger pull, see {@code ItemGunBase.use}.
+     */
+    public Receiver lockon(double range, double angle) {
+        this.lockon = true;
+        this.lockonRequired = true;
+        this.lockonRange = range;
+        this.lockonAngle = angle;
+        return this;
+    }
+
+    /** {@code XFactoryRocket.LAMBDA_MISSILE_LAUNCHER_PRIMARY_PRESS}: optional lock-on, never gates fire. */
+    public Receiver lockonOptional(double range, double angle) {
+        this.lockon = true;
+        this.lockonRequired = false;
+        this.lockonRange = range;
+        this.lockonAngle = angle;
+        return this;
+    }
+
     public int getIndex() { return index; }
     public GunConfig getParent() { return parent; }
     public float getBaseDamage(ItemStack stack) { return baseDamage; }
@@ -128,6 +154,10 @@ public class Receiver {
     public String getFireSound(ItemStack stack) { return fireSound; }
     public float getFireVolume(ItemStack stack) { return fireVolume; }
     public float getFirePitch(ItemStack stack) { return firePitch; }
+    public boolean getLockon(ItemStack stack) { return lockon; }
+    public boolean getLockonRequired(ItemStack stack) { return lockonRequired; }
+    public double getLockonRange(ItemStack stack) { return lockonRange; }
+    public double getLockonAngle(ItemStack stack) { return lockonAngle; }
     public IMagazine getMagazine(ItemStack stack) { return magazine; }
     public BiFunction<ItemStack, LambdaContext, Boolean> getCanFire(ItemStack stack) { return canFire; }
     public BiConsumer<ItemStack, LambdaContext> getOnFire(ItemStack stack) { return onFire; }

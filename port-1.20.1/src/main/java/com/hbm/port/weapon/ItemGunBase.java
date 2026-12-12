@@ -45,6 +45,8 @@ public class ItemGunBase extends Item {
     public static final String KEY_ANIMTIMER = "animtimer_";
     public static final String KEY_CANCELRELOAD = "cancel";
     public static final String KEY_EQUIPPED = "eqipped";
+    public static final String KEY_LOCKONTARGET = "lockontarget";
+    public static final String KEY_LOCKEDON = "lockedon";
 
     public static final DecimalFormatSymbols SYMBOLS_US = new DecimalFormatSymbols(Locale.US);
     public static final DecimalFormat FORMAT_DMG = new DecimalFormat("#.##", SYMBOLS_US);
@@ -119,6 +121,10 @@ public class ItemGunBase extends Item {
             setLastAnim(stack, index, GunAnimation.CYCLE);
             setIsAiming(stack, false);
             setReloadCancel(stack, false);
+            if (config.getReceivers(stack).length > 0 && config.getReceivers(stack)[0].getLockon(stack)) {
+                setIsLockedOn(stack, false);
+                setLockonTarget(stack, -1);
+            }
             return;
         }
 
@@ -204,8 +210,10 @@ public class ItemGunBase extends Item {
         }
 
         if (level.isClientSide) return InteractionResultHolder.success(stack);
+        if (receiver.getLockon(stack)) RocketGuidance.acquire(stack, player, receiver);
         if (canFire(stack, ctx, receiver)) {
             fireConfigured(stack, ctx, 0, 0);
+            if (receiver.getLockon(stack)) setIsLockedOn(stack, false);
             if (receiver.getFireSound(stack) != null) {
                 /* 1.7.10 resource locations were case-insensitive; 1.20.1 rejects uppercase. */
                 SoundEvent sound = SoundEvent.createVariableRangeEvent(
@@ -237,6 +245,7 @@ public class ItemGunBase extends Item {
     /* ---------------- fire path ---------------- */
 
     protected boolean canFire(ItemStack stack, LambdaContext ctx, Receiver receiver) {
+        if (receiver.getLockonRequired(stack) && !getIsLockedOn(stack)) return false;
         if (receiver.getCanFire(stack) != null) return receiver.getCanFire(stack).apply(stack, ctx);
         IMagazine magazine = receiver.getMagazine(stack);
         return magazine.getAmount(stack, ctx.inventory) > 0;
@@ -354,6 +363,10 @@ public class ItemGunBase extends Item {
     public static void setReloadCancel(ItemStack stack, boolean value) { setValueBool(stack, KEY_CANCELRELOAD, value); }
     public static boolean getIsEquipped(ItemStack stack) { return getValueBool(stack, KEY_EQUIPPED); }
     public static void setIsEquipped(ItemStack stack, boolean value) { setValueBool(stack, KEY_EQUIPPED, value); }
+    public static int getLockonTarget(ItemStack stack) { return getValueInt(stack, KEY_LOCKONTARGET); }
+    public static void setLockonTarget(ItemStack stack, int value) { setValueInt(stack, KEY_LOCKONTARGET, value); }
+    public static boolean getIsLockedOn(ItemStack stack) { return getValueBool(stack, KEY_LOCKEDON); }
+    public static void setIsLockedOn(ItemStack stack, boolean value) { setValueBool(stack, KEY_LOCKEDON, value); }
 
     /** Original {@code MagazineBelt} bookkeeping used by the reload decider; kept as one int. */
     public static void setAmountBeforeReload(ItemStack stack, int index, int value) { setValueInt(stack, "reload_amount_" + index, value); }

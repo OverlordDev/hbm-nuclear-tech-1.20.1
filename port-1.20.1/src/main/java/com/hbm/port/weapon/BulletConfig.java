@@ -61,6 +61,12 @@ public class BulletConfig {
     /** Original {@code onImpactBeam} lambda, reduced to the four energy-weapon behaviours. */
     public BeamImpact beamImpact = BeamImpact.STANDARD;
     public ImpactEffect impactEffect = ImpactEffect.NONE;
+    /** Whether {@link ItemGunStandard} spawns a {@link RocketEntity} instead of a bullet. */
+    public boolean rocket = false;
+    /** Original rocket acceleration cap: 7 for {@code LAMBDA_STANDARD_ACCELERATE}, 4 for steering. */
+    public float rocketMaxAccel = 7F;
+    /** Original rocket {@code onUpdate} lambda, reduced to the three behaviours. */
+    public Guidance guidance = Guidance.NONE;
 
     public BulletConfig() {
         this.id = CONFIGS.size();
@@ -99,6 +105,12 @@ public class BulletConfig {
     public BulletConfig setupDamageClass(DamageClass damageClass) { this.damageClass = damageClass; return this; }
     public BulletConfig setBeamImpact(BeamImpact beamImpact) { this.beamImpact = beamImpact; return this; }
     public BulletConfig setImpact(ImpactEffect impactEffect) { this.impactEffect = impactEffect; return this; }
+    public BulletConfig setRocket(float rocketMaxAccel, Guidance guidance) {
+        this.rocket = true;
+        this.rocketMaxAccel = rocketMaxAccel;
+        this.guidance = guidance;
+        return this;
+    }
 
     /** On-impact specials of the original bullet lambdas; only the ported parts are listed. */
     public enum ImpactEffect {
@@ -107,7 +119,31 @@ public class BulletConfig {
         PHOSPHORUS,
         ANTHRAX,
         /** {@code XFactory762mm.LAMBDA_TINY_EXPLODE}: {@code Lego.tinyExplode(..., 1.5F)}. */
-        TINY_EXPLODE
+        TINY_EXPLODE,
+        /** {@code XFactoryRocket.LAMBDA_STANDARD_EXPLODE}: 5 block explosion, no block damage. */
+        ROCKET_HE,
+        /** {@code LAMBDA_STANDARD_EXPLODE_HEAT}: 3.5 block explosion plus 3x direct damage. */
+        ROCKET_HEAT,
+        /** {@code LAMBDA_STANDARD_EXPLODE_DEMO}: 5 block explosion with the standard block allocator. */
+        ROCKET_DEMO,
+        /** {@code LAMBDA_STANDARD_EXPLODE_INC}: 3 block explosion and 300 ticks of diesel fire. */
+        ROCKET_INC,
+        /** {@code LAMBDA_STANDARD_EXPLODE_PHOSPHORUS}: 3 block explosion and 600 ticks of WP fire. */
+        ROCKET_PHOSPHORUS,
+        /** {@code LAMBDA_MICRO_EXPLODE}: {@code Lego.tinyExplode(..., 1.5F)}. */
+        ROCKET_MICRO
+    }
+
+    /**
+     * Port of the rocket {@code onUpdate} lambdas of {@code XFactoryRocket}. {@code NONE} is the
+     * absent lambda (the fliegerfaust rocket), {@code LOCKON} is the quadro rocket's
+     * {@code LAMBDA_STEERING_ACCELERATE} crosshair steering and {@code AIM} names the shared
+     * {@code EntityBulletBaseMK4} lock-on homing.
+     */
+    public enum Guidance {
+        NONE,
+        LOCKON,
+        AIM
     }
 
     /** The six Sedna damage classes; only stored, since the 1.7.10 armor handler is not ported. */
@@ -131,7 +167,9 @@ public class BulletConfig {
         STANDARD,
         LIGHTNING,
         LIGHTNING_SPLIT,
-        FIRE
+        FIRE,
+        /** {@code XFactoryRocket.LAMBDA_LASER_HIT}: 1 block explosion, ufoBlast sound and plasma. */
+        ROCKET_LASER
     }
 
     /** Damage roll for one projectile, using the world's random like the original bullet did. */
@@ -175,6 +213,9 @@ public class BulletConfig {
         clone.damageClass = this.damageClass;
         clone.beamImpact = this.beamImpact;
         clone.impactEffect = this.impactEffect;
+        clone.rocket = this.rocket;
+        clone.rocketMaxAccel = this.rocketMaxAccel;
+        clone.guidance = this.guidance;
         return clone;
     }
 }
