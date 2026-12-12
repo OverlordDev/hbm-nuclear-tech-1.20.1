@@ -1,0 +1,23 @@
+{
+  "type": "hbm:rotary_furnace",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/iron"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gems/coal"
+      },
+      "count": 1
+    }
+  ],
+  "output": [
+    "Steel",
+    72
+  ],
+  "duration": 100,
+  "steam": 100
+}

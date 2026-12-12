@@ -1,0 +1,39 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_vacuum_tube"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 2
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_pcb"
+      },
+      "count": 4
+    }
+  ],
+  "solder": [
+    {
+      "ingredient": {
+        "item": "hbm:wire_fine_lead"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:circuit_analog",
+    "count": 1
+  },
+  "duration": 100,
+  "consumption": 100
+}

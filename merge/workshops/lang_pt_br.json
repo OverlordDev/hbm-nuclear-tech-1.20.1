@@ -1,0 +1,10 @@
+{
+  "block.hbm.machine_soldering_station": "Estação de Soldagem",
+  "container.hbm.machineSolderingStation": "Estação de Soldagem",
+  "container.machineSolderingStation": "Estação de Soldagem",
+  "tile.machine_soldering_station.name": "Estação de Soldagem",
+  "block.hbm.machine_rotary_furnace": "Forno Rotativo",
+  "container.hbm.machineRotaryFurnace": "Fornalha Rotativa",
+  "container.machineRotaryFurnace": "Fornalha Rotativa",
+  "tile.machine_rotary_furnace.name": "Forno Rotativo"
+}

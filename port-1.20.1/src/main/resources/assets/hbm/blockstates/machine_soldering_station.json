@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_soldering_station"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_soldering_station"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_soldering_station"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_soldering_station"
+    }
+  }
+}

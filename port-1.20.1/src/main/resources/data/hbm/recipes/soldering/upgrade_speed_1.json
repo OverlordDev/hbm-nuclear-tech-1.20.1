@@ -1,0 +1,38 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_vacuum_tube"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 1
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:upgrade_template"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_red_copper"
+      },
+      "count": 4
+    }
+  ],
+  "solder": [],
+  "output": {
+    "item": "hbm:upgrade_speed_1",
+    "count": 1
+  },
+  "duration": 200,
+  "consumption": 1000
+}

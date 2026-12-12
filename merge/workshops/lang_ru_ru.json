@@ -1,0 +1,10 @@
+{
+  "block.hbm.machine_soldering_station": "Паяльный стол",
+  "container.hbm.machineSolderingStation": "Паяльный стол",
+  "container.machineSolderingStation": "Паяльный стол",
+  "tile.machine_soldering_station.name": "Паяльный стол",
+  "block.hbm.machine_rotary_furnace": "Роторная печь",
+  "container.hbm.machineRotaryFurnace": "Роторная печь",
+  "container.machineRotaryFurnace": "Роторная печь",
+  "tile.machine_rotary_furnace.name": "Роторная печь"
+}

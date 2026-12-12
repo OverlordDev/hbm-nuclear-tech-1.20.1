@@ -1,0 +1,37 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor_tantalium"
+      },
+      "count": 3
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_pcb"
+      },
+      "count": 1
+    }
+  ],
+  "solder": [
+    {
+      "ingredient": {
+        "item": "hbm:wire_fine_lead"
+      },
+      "count": 3
+    }
+  ],
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 250
+  },
+  "output": {
+    "item": "hbm:circuit_capacitor_board",
+    "count": 1
+  },
+  "duration": 200,
+  "consumption": 300
+}
