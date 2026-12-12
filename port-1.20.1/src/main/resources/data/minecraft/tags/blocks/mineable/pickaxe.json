@@ -195,6 +195,17 @@
     "hbm:machine_catalytic_cracker",
     "hbm:machine_catalytic_cracker_part",
     "hbm:machine_zirnox",
-    "hbm:machine_zirnox_part"
+    "hbm:machine_zirnox_part",
+    "hbm:pwr_casing",
+    "hbm:pwr_fuel",
+    "hbm:pwr_control",
+    "hbm:pwr_channel",
+    "hbm:pwr_heatex",
+    "hbm:pwr_heatsink",
+    "hbm:pwr_neutron_source",
+    "hbm:pwr_reflector",
+    "hbm:pwr_port",
+    "hbm:pwr_controller",
+    "hbm:pwr_block"
   ]
 }

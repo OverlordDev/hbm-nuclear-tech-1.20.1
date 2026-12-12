@@ -46,7 +46,8 @@ import java.util.Map;
  * {@link #FRACKSOL} is 17, {@link #BITUMEN} is 18, {@link #SMEAR} is 19,
  * {@link #AROMATICS} is 20, {@link #UNSATURATEDS} is 21, {@link #KEROSENE} is 22,
  * {@link #CRACKOIL} is 23, {@link #PEROXIDE} is 24, {@link #PAIN} is 25,
- * {@link #CARBONDIOXIDE} is 26 and {@link #SUPERHOTSTEAM} is 27. DIESEL, the oil
+ * {@link #CARBONDIOXIDE} is 26, {@link #SUPERHOTSTEAM} is 27, {@link #COOLANT} is 28 and
+ * {@link #COOLANT_HOT} is 29. DIESEL, the oil
  * fractions, the electrolyser fluids, the fractioning products and the cracking fluids are
  * appended instead of taking their original table slots so the ids of the already-ported fluids
  * stay stable; the two ZIRNOX coolant types are appended after PAIN for the same reason.</p>
@@ -210,6 +211,19 @@ public final class HbmFluids {
      * omitted because HOTSTEAM is not ported yet, like the other steps with missing targets.
      */
     public static final HbmFluid SUPERHOTSTEAM = create("SUPERHOTSTEAM", 0xE7B7B7, 450);
+    /**
+     * {@code Fluids.COOLANT}: colour 0xd8fcff, LIQUID and the original
+     * {@code FT_Heatable} with PWR, heat-exchanger and ICF efficiencies of 1.0 and the
+     * 300 TU / 1 mB step to COOLANT_HOT. Id 28, appended after SUPERHOTSTEAM so the earlier ids
+     * stay stable. This is the PWR controller's default cold coolant.
+     */
+    public static final HbmFluid COOLANT = create("COOLANT", 0xD8FCFF, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.COOLANT_HOT}: colour 0x99525E, 600 K, LIQUID and the original
+     * {@code FT_Coolable(COOLANT, 1, 1, 300)} heat-exchanger step. Id 29; the PWR controller's
+     * default hot output.
+     */
+    public static final HbmFluid COOLANT_HOT = create("COOLANT_HOT", 0x99525E, 600);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -281,6 +295,13 @@ public final class HbmFluids {
         // ZIRNOX coolant/output fluids, appended after PAIN.
         CARBONDIOXIDE.addTraits(GASEOUS, new FT_Polluting().release(PollutionType.POISON, POISON_MINOR));
         SUPERHOTSTEAM.addTraits(GASEOUS, UNSIPHONABLE);
+
+        // PWR coolant pair, appended after the ZIRNOX fluids (Fluids.setupCustom values).
+        COOLANT.addTraits(LIQUID, new FT_Heatable().setEff(HeatingType.HEATEXCHANGER, 1.0D)
+                .setEff(HeatingType.PWR, 1.0D).setEff(HeatingType.ICF, 1.0D)
+                .addStep(300, 1, COOLANT_HOT, 1));
+        COOLANT_HOT.addTraits(LIQUID, new FT_Coolable(COOLANT, 1, 1, 300)
+                .setEff(CoolingType.HEATEXCHANGER, 1.0D));
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "hbm:block/pwr_casing_blank",
+    "down": "hbm:block/pwr_casing_blank",
+    "up": "hbm:block/pwr_casing_blank",
+    "north": "hbm:block/pwr_controller",
+    "south": "hbm:block/pwr_casing_blank",
+    "west": "hbm:block/pwr_casing_blank",
+    "east": "hbm:block/pwr_casing_blank"
+  }
+}
