@@ -70,6 +70,7 @@ import com.hbm.port.machine.oil.FractionRegistration;
 import com.hbm.port.machine.oil.CrackerRegistration;
 import com.hbm.port.machine.oil.LiquefactorRegistration;
 import com.hbm.port.machine.oil.RefineryRegistration;
+import com.hbm.port.machine.fluidutil.FluidUtilRegistration;
 import com.hbm.port.machine.pwr.PwrRegistration;
 import com.hbm.port.machine.rbmk.RbmkRegistration;
 import com.hbm.port.machine.press.PressRegistration;
@@ -284,6 +285,7 @@ public class HbmPort {
         OilRegistration.register(modBus);
         LiquefactorRegistration.register(modBus);
         RefineryRegistration.register(modBus);
+        FluidUtilRegistration.register(modBus);
         PwrRegistration.register(modBus);
         RbmkRegistration.register(modBus);
         FractionRegistration.register(modBus);

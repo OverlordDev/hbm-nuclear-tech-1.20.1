@@ -1024,5 +1024,15 @@
   "item.hbm.rbmk_fuel_zfb_bismuth": "Bismuth RBMK ZFB Rod",
   "item.hbm.rbmk_fuel_zfb_pu241": "Pu-241 RBMK ZFB Rod",
   "item.hbm.rbmk_fuel_zfb_am_mix": "Fuel Grade Americium RBMK ZFB Rod",
-  "item.hbm.rbmk_fuel_drx": "§cDigamma RBMK Fuel Rod§r"
+  "item.hbm.rbmk_fuel_drx": "§cDigamma RBMK Fuel Rod§r",
+  "tile.pump_electric.name": "Electric Groundwater Pump",
+  "block.hbm.pump_electric": "Electric Groundwater Pump",
+  "tile.pump_steam.name": "Steam-Powered Groundwater Pump",
+  "block.hbm.pump_steam": "Steam-Powered Groundwater Pump",
+  "tile.machine_compressor.name": "Compressor",
+  "block.hbm.machine_compressor": "Compressor",
+  "tile.machine_compressor_compact.name": "Compact Compressor",
+  "block.hbm.machine_compressor_compact": "Compact Compressor",
+  "container.machineCompressor": "Compressor",
+  "container.hbm.machineCompressor": "Compressor"
 }

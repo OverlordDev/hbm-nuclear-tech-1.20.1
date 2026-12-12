@@ -216,6 +216,10 @@
     "hbm:rbmk_rod",
     "hbm:rbmk_rod_mod",
     "hbm:rbmk_control",
-    "hbm:rbmk_control_mod"
+    "hbm:rbmk_control_mod",
+    "hbm:pump_steam",
+    "hbm:pump_electric",
+    "hbm:machine_compressor",
+    "hbm:machine_compressor_compact"
   ]
 }

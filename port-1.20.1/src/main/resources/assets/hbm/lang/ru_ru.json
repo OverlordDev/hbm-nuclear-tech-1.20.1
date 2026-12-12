@@ -1024,5 +1024,15 @@
   "item.hbm.rbmk_fuel_zfb_bismuth": "Топливный стержень РБМК (Висмут ЦБР)",
   "item.hbm.rbmk_fuel_zfb_pu241": "Топливный стержень РБМК (Плутоний-241 ЦБР)",
   "item.hbm.rbmk_fuel_zfb_am_mix": "Топливный стержень РБМК (Реакторный америций ЦБР)",
-  "item.hbm.rbmk_fuel_drx": "§cТопливный стержень РБМК (Дигамма)§r"
+  "item.hbm.rbmk_fuel_drx": "§cТопливный стержень РБМК (Дигамма)§r",
+  "tile.pump_electric.name": "Электрический насос для грунтовых вод",
+  "block.hbm.pump_electric": "Электрический насос для грунтовых вод",
+  "tile.pump_steam.name": "Паровой насос для грунтовых вод",
+  "block.hbm.pump_steam": "Паровой насос для грунтовых вод",
+  "tile.machine_compressor.name": "Компрессор",
+  "block.hbm.machine_compressor": "Компрессор",
+  "tile.machine_compressor_compact.name": "Компактный компрессор",
+  "block.hbm.machine_compressor_compact": "Компактный компрессор",
+  "container.machineCompressor": "Компрессор",
+  "container.hbm.machineCompressor": "Компрессор"
 }

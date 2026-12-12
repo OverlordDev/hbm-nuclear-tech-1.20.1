@@ -1024,5 +1024,15 @@
   "item.hbm.rbmk_fuel_zfb_bismuth": "ZFB 铋RBMK反应堆燃料棒",
   "item.hbm.rbmk_fuel_zfb_pu241": "ZFB 钚-241RBMK反应堆燃料棒",
   "item.hbm.rbmk_fuel_zfb_am_mix": "ZFB 燃料级镅RBMK反应堆燃料棒",
-  "item.hbm.rbmk_fuel_drx": "§cRBMK反应堆F迪伽马粒子燃料棒§r"
+  "item.hbm.rbmk_fuel_drx": "§cRBMK反应堆F迪伽马粒子燃料棒§r",
+  "tile.pump_electric.name": "电动地下水泵",
+  "block.hbm.pump_electric": "电动地下水泵",
+  "tile.pump_steam.name": "蒸汽动力地下水泵",
+  "block.hbm.pump_steam": "蒸汽动力地下水泵",
+  "tile.machine_compressor.name": "压缩机",
+  "block.hbm.machine_compressor": "压缩机",
+  "tile.machine_compressor_compact.name": "紧凑型压缩机",
+  "block.hbm.machine_compressor_compact": "紧凑型压缩机",
+  "container.machineCompressor": "压缩机",
+  "container.hbm.machineCompressor": "压缩机"
 }
