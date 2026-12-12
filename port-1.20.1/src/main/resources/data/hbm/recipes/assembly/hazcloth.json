@@ -1,0 +1,23 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/lead"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:string"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:hazmat_cloth",
+    "count": 4
+  },
+  "duration": 50,
+  "power": 100
+}
