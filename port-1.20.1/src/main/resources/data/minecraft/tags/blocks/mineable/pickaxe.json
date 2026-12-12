@@ -206,6 +206,8 @@
     "hbm:pwr_reflector",
     "hbm:pwr_port",
     "hbm:pwr_controller",
-    "hbm:pwr_block"
+    "hbm:pwr_block",
+    "hbm:machine_gascent",
+    "hbm:machine_gascent_part"
   ]
 }
