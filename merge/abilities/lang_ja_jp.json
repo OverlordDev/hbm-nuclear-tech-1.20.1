@@ -1,0 +1,10 @@
+{
+  "tool.ability.recursion": "一括破壊",
+  "tool.ability.hammer": "範囲破壊",
+  "tool.ability.hammer_flat": "平面範囲破壊",
+  "tool.ability.explosion": "爆発",
+  "tool.ability.silktouch": "シルクタッチ",
+  "tool.ability.luck": "幸運",
+  "weapon.ability.beheader": "断頭",
+  "weapon.ability.stun": "スタン"
+}

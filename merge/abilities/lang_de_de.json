@@ -1,0 +1,10 @@
+{
+  "tool.ability.recursion": "Erzadern-Miner",
+  "tool.ability.hammer": "AoE",
+  "tool.ability.hammer_flat": "Flacher AoE",
+  "tool.ability.explosion": "Explosion",
+  "tool.ability.silktouch": "Behutsamkeit",
+  "tool.ability.luck": "Glück",
+  "weapon.ability.beheader": "Köpfer",
+  "weapon.ability.stun": "Betäubend"
+}
