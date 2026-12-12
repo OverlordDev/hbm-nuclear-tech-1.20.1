@@ -1,0 +1,43 @@
+{
+  "variants": {
+    "char=0": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=1": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=2": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=3": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=4": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=5": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=6": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=7": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=8": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=9": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=10": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=11": {
+      "model": "hbm:block/sellafield_slaked"
+    },
+    "char=12": {
+      "model": "hbm:block/sellafield_slaked"
+    }
+  }
+}
