@@ -75,6 +75,7 @@ import com.hbm.port.machine.foundry.FoundryRegistration;
 import com.hbm.port.machine.pwr.PwrRegistration;
 import com.hbm.port.machine.silex.SilexRegistration;
 import com.hbm.port.machine.workshop.WorkshopRegistration;
+import com.hbm.port.missile.MissileRegistration;
 import com.hbm.port.machine.rbmk.RbmkRegistration;
 import com.hbm.port.machine.press.PressRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
@@ -293,6 +294,7 @@ public class HbmPort {
         PwrRegistration.register(modBus);
         SilexRegistration.register(modBus);
         WorkshopRegistration.register(modBus);
+        MissileRegistration.register(modBus);
         RbmkRegistration.register(modBus);
         FractionRegistration.register(modBus);
         CrackerRegistration.register(modBus);

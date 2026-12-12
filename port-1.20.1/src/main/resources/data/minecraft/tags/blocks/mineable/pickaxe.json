@@ -229,6 +229,9 @@
     "hbm:machine_rotary_furnace",
     "hbm:machine_rotary_furnace_part",
     "#hbm:rbmk_aux",
-    "#hbm:foundry_mineable"
+    "#hbm:foundry_mineable",
+    "hbm:launch_pad",
+    "hbm:launch_pad_part",
+    "hbm:sellafield_slaked"
   ]
 }
