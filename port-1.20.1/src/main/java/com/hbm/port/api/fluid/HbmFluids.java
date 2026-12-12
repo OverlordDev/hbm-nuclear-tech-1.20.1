@@ -33,7 +33,8 @@ import java.util.Map;
  * exist, plus the three electrolyser fluids {@link #HYDROGEN}, {@link #OXYGEN} and
  * {@link #NITRIC_ACID}, the mixer output {@link #FRACKSOL}, the two fractioning tower products
  * {@link #BITUMEN} and {@link #SMEAR} and the four catalytic cracking fluids
- * {@link #AROMATICS}, {@link #UNSATURATEDS}, {@link #KEROSENE} and {@link #CRACKOIL}. Adding the
+ * {@link #AROMATICS}, {@link #UNSATURATEDS}, {@link #KEROSENE} and {@link #CRACKOIL}, and the two
+ * ZIRNOX fluids {@link #CARBONDIOXIDE} and {@link #SUPERHOTSTEAM}. Adding the
  * full 1.7.10 table would
  * register ~150 ids that no ported machine can use yet; further fluids are added together with the
  * machines that consume them. Ids are assigned in declaration order and never reused, so
@@ -44,10 +45,11 @@ import java.util.Map;
  * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15, {@link #NITRIC_ACID} is 16,
  * {@link #FRACKSOL} is 17, {@link #BITUMEN} is 18, {@link #SMEAR} is 19,
  * {@link #AROMATICS} is 20, {@link #UNSATURATEDS} is 21, {@link #KEROSENE} is 22,
- * {@link #CRACKOIL} is 23, {@link #PEROXIDE} is 24 and {@link #PAIN} is 25. DIESEL, the oil
+ * {@link #CRACKOIL} is 23, {@link #PEROXIDE} is 24, {@link #PAIN} is 25,
+ * {@link #CARBONDIOXIDE} is 26 and {@link #SUPERHOTSTEAM} is 27. DIESEL, the oil
  * fractions, the electrolyser fluids, the fractioning products and the cracking fluids are
  * appended instead of taking their original table slots so the ids of the already-ported fluids
- * stay stable.</p>
+ * stay stable; the two ZIRNOX coolant types are appended after PAIN for the same reason.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
@@ -196,6 +198,18 @@ public final class HbmFluids {
      * {@code chem.coltanpain}.
      */
     public static final HbmFluid PAIN = create("PAIN", 0x938541, 300).withAcid();
+    /**
+     * {@code Fluids.CARBONDIOXIDE}: colour 0x404040, room temperature, the original
+     * {@code EnumSymbol.ASPHYXIANT}, GASEOUS and FT_Polluting(POISON, POISON_MINOR). Id 26, the
+     * heat-transfer medium of the ZIRNOX reactor.
+     */
+    public static final HbmFluid CARBONDIOXIDE = create("CARBONDIOXIDE", 0x404040, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.SUPERHOTSTEAM}: colour 0xE7B7B7, 450 K, GASEOUS and UNSIPHONABLE. Id 27, the
+     * ZIRNOX reactor's steam output. The later {@code FT_Coolable(HOTSTEAM, 1, 10, 18)} step is
+     * omitted because HOTSTEAM is not ported yet, like the other steps with missing targets.
+     */
+    public static final HbmFluid SUPERHOTSTEAM = create("SUPERHOTSTEAM", 0xE7B7B7, 450);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -214,6 +228,8 @@ public final class HbmFluids {
     private static final float POISON_OIL = POISON_PER_SECOND * 0.0025F;
     /** {@code Fluids.POISON_EXTREME}: {@code POISON_PER_SECOND * 0.025F}. */
     private static final float POISON_EXTREME = POISON_PER_SECOND * 0.025F;
+    /** {@code Fluids.POISON_MINOR}: {@code POISON_PER_SECOND * 0.001F}. */
+    private static final float POISON_MINOR = POISON_PER_SECOND * 0.001F;
 
     public static final FT_Polluting P_OIL =
             new FT_Polluting().burn(PollutionType.SOOT, SOOT_UNREFINED_OIL).release(PollutionType.POISON, POISON_OIL);
@@ -261,6 +277,10 @@ public final class HbmFluids {
         // Coltan chain fluids, appended after CRACKOIL.
         PEROXIDE.addTraits(new FT_Corrosive(40), LIQUID);
         PAIN.addTraits(new FT_Corrosive(30), new FT_Poison(true, 2), LIQUID, VISCOUS);
+
+        // ZIRNOX coolant/output fluids, appended after PAIN.
+        CARBONDIOXIDE.addTraits(GASEOUS, new FT_Polluting().release(PollutionType.POISON, POISON_MINOR));
+        SUPERHOTSTEAM.addTraits(GASEOUS, UNSIPHONABLE);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

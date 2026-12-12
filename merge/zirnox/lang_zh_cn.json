@@ -1,0 +1,10 @@
+{
+  "block.hbm.machine_zirnox": "锆诺克斯核反应堆",
+  "container.hbm.reactorZirnox": "锆诺克斯核反应堆",
+  "hbmfluid.carbondioxide": "二氧化碳",
+  "hbmfluid.superhotsteam": "超热蒸汽",
+  "desc.gui.zirnox.coolant": "§3冷却剂§r$CO2将热量从堆芯转移到水中$这会令它变成成超热蒸汽$冷却和蒸汽生产的效率取决于压力。",
+  "desc.gui.zirnox.pressure": "§6压力§r$排放二氧化碳可以降低压力$然而，压力过低，冷却效率和蒸汽产量将降低$小心熔毁！",
+  "desc.gui.zirnox.warning1": "§c错误：§r反应堆正常运行需要水！",
+  "desc.gui.zirnox.warning2": "§c错误：§r二氧化碳是反应堆正常运行所必需的！"
+}

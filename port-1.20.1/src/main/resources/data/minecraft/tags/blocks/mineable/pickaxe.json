@@ -192,6 +192,8 @@
     "hbm:machine_fraction_tower",
     "hbm:machine_fraction_tower_part",
     "hbm:machine_catalytic_cracker",
-    "hbm:machine_catalytic_cracker_part"
+    "hbm:machine_catalytic_cracker_part",
+    "hbm:machine_zirnox",
+    "hbm:machine_zirnox_part"
   ]
 }

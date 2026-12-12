@@ -1,0 +1,10 @@
+{
+  "block.hbm.machine_zirnox": "ZIRNOX Nuclear Reactor",
+  "container.hbm.reactorZirnox": "Reaktor jądrowy ZIRNOX",
+  "hbmfluid.carbondioxide": "Dwutlenek węgla",
+  "hbmfluid.superhotsteam": "Supergęsta para",
+  "desc.gui.zirnox.coolant": "§3Chłodziwo§r$CO2 przenosi ciepło z rdzenia do wody.$Spowoduje to zagotowanie bardzo gęstej pary.$Wydajność chłodzenia i produkcji pary$opiera się na ciśnieniu.",
+  "desc.gui.zirnox.pressure": "§6Ciśnienie§r$Ciśnienie można zmniejszyć poprzez wywietrzanie CO2.$Jednak zbyt niskie ciśnienie spowoduje zmniejszenie wydajności chłodzenia i wytwarzania pary.$Uważaj na stapianie!",
+  "desc.gui.zirnox.warning1": "§cBłąd:§r Do prawidłowego działania reaktora potrzebna jest woda!",
+  "desc.gui.zirnox.warning2": "§cBłąd:§r CO2 jest wymagany do prawidłowego działania reaktora!"
+}
