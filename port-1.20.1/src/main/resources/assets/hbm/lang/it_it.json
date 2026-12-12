@@ -868,5 +868,19 @@
   "item.hbm.ammo_p9_jhp": "9mm Round (Jacketed Hollow Point)",
   "item.ammo_standard.p9_jhp.name": "9mm Round (Jacketed Hollow Point)",
   "item.hbm.ammo_p9_ap": "9mm Round (Armor Piercing)",
-  "item.ammo_standard.p9_ap.name": "9mm Round (Armor Piercing)"
+  "item.ammo_standard.p9_ap.name": "9mm Round (Armor Piercing)",
+  "item.hbm.gun_g3": "Assault Rifle",
+  "item.gun_g3.name": "Assault Rifle",
+  "item.hbm.gun_g3_zebra": "Zebra Rifle",
+  "item.gun_g3_zebra.name": "Zebra Rifle",
+  "item.hbm.gun_stg77": "StG 77",
+  "item.gun_stg77.name": "StG 77",
+  "item.hbm.ammo_r556_sp": "5.56mm Round (Soft Point)",
+  "item.ammo_standard.r556_sp.name": "5.56mm Round (Soft Point)",
+  "item.hbm.ammo_r556_fmj": "5.56mm Round (Full Metal Jacket)",
+  "item.ammo_standard.r556_fmj.name": "5.56mm Round (Full Metal Jacket)",
+  "item.hbm.ammo_r556_jhp": "5.56mm Round (Jacketed Hollow Point)",
+  "item.ammo_standard.r556_jhp.name": "5.56mm Round (Jacketed Hollow Point)",
+  "item.hbm.ammo_r556_ap": "5.56mm Round (Armor Piercing)",
+  "item.ammo_standard.r556_ap.name": "5.56mm Round (Armor Piercing)"
 }

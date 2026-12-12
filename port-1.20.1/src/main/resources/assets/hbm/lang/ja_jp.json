@@ -874,5 +874,19 @@
   "item.hbm.ammo_p9_jhp": "9mm口径弾（被甲ホローポイント）",
   "item.ammo_standard.p9_jhp.name": "9mm口径弾（被甲ホローポイント）",
   "item.hbm.ammo_p9_ap": "9mm口径弾（徹甲）",
-  "item.ammo_standard.p9_ap.name": "9mm口径弾（徹甲）"
+  "item.ammo_standard.p9_ap.name": "9mm口径弾（徹甲）",
+  "item.hbm.gun_g3": "H＆K G3自動小銃",
+  "item.gun_g3.name": "H＆K G3自動小銃",
+  "item.hbm.gun_g3_zebra": "ゼブラライフル",
+  "item.gun_g3_zebra.name": "ゼブラライフル",
+  "item.hbm.gun_stg77": "Steyr AUG（StG 77）自動小銃",
+  "item.gun_stg77.name": "Steyr AUG（StG 77）自動小銃",
+  "item.hbm.ammo_r556_sp": "5.56mm口径弾（ソフトポイント）",
+  "item.ammo_standard.r556_sp.name": "5.56mm口径弾（ソフトポイント）",
+  "item.hbm.ammo_r556_fmj": "5.56mm口径弾（完全被甲）",
+  "item.ammo_standard.r556_fmj.name": "5.56mm口径弾（完全被甲）",
+  "item.hbm.ammo_r556_jhp": "5.56mm口径弾（被甲ホローポイント）",
+  "item.ammo_standard.r556_jhp.name": "5.56mm口径弾（被甲ホローポイント）",
+  "item.hbm.ammo_r556_ap": "5.56mm口径弾（徹甲）",
+  "item.ammo_standard.r556_ap.name": "5.56mm口径弾（徹甲）"
 }

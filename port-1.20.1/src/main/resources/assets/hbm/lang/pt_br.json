@@ -874,5 +874,19 @@
   "item.hbm.ammo_p9_jhp": "Projétil 9mm (Ponta Oca Revestida)",
   "item.ammo_standard.p9_jhp.name": "Projétil 9mm (Ponta Oca Revestida)",
   "item.hbm.ammo_p9_ap": "Projétil 9mm (Perfurante de Armadura)",
-  "item.ammo_standard.p9_ap.name": "Projétil 9mm (Perfurante de Armadura)"
+  "item.ammo_standard.p9_ap.name": "Projétil 9mm (Perfurante de Armadura)",
+  "item.hbm.gun_g3": "Rifle de Assalto",
+  "item.gun_g3.name": "Rifle de Assalto",
+  "item.hbm.gun_g3_zebra": "Rifle Zebra",
+  "item.gun_g3_zebra.name": "Rifle Zebra",
+  "item.hbm.gun_stg77": "StG 77",
+  "item.gun_stg77.name": "StG 77",
+  "item.hbm.ammo_r556_sp": "Munição 5,56mm (Ponta Macia)",
+  "item.ammo_standard.r556_sp.name": "Munição 5,56mm (Ponta Macia)",
+  "item.hbm.ammo_r556_fmj": "Munição 5,56mm (Jaquetada)",
+  "item.ammo_standard.r556_fmj.name": "Munição 5,56mm (Jaquetada)",
+  "item.hbm.ammo_r556_jhp": "Munição 5,56mm (Ponta Oca Jaquetada)",
+  "item.ammo_standard.r556_jhp.name": "Munição 5,56mm (Ponta Oca Jaquetada)",
+  "item.hbm.ammo_r556_ap": "Munição 5,56mm (Perfurante)",
+  "item.ammo_standard.r556_ap.name": "Munição 5,56mm (Perfurante)"
 }
