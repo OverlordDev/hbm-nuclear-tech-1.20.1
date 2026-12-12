@@ -195,7 +195,6 @@ public final class Guns6Registration {
         LingeringFireEntity.FIRE_LINGERING.getClass();
         modBus.addListener(Guns6Registration::addCreativeItems);
         /* HbmPort is not edited by this slice, so the grenade registration hangs off this chain. */
-        com.hbm.port.weapon.grenade.GrenadeRegistration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
