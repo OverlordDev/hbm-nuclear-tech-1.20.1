@@ -1,0 +1,16 @@
+{
+  "item.hbm.stamp_stone_wire": "Kabelstempel (Stein)",
+  "item.hbm.stamp_stone_circuit": "Schaltkreisstempel (Stein)",
+  "item.hbm.stamp_iron_wire": "Kabelstempel (Eisen)",
+  "item.hbm.stamp_iron_circuit": "Schaltkreisstempel (Eisen)",
+  "item.hbm.stamp_steel_wire": "Kabelstempel (Stahl)",
+  "item.hbm.stamp_steel_circuit": "Schaltkreisstempel (Stahl)",
+  "item.hbm.stamp_titanium_wire": "Kabelstempel (Titan)",
+  "item.hbm.stamp_titanium_circuit": "Schaltkreisstempel (Titan)",
+  "item.hbm.stamp_obsidian_wire": "Kabelstempel (Obsidian)",
+  "item.hbm.stamp_obsidian_circuit": "Schaltkreisstempel (Obsidian)",
+  "item.hbm.stamp_desh_flat": "Flacher Stempe (Desh)",
+  "item.hbm.stamp_desh_plate": "Plattenstempel (Desh)",
+  "item.hbm.stamp_desh_wire": "Kabelstempel (Desh)",
+  "item.hbm.stamp_desh_circuit": "Schaltkreisstempel (Desh)"
+}
