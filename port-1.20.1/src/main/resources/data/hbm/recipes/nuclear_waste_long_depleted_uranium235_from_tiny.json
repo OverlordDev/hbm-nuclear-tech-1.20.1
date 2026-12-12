@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:nuclear_waste_long_depleted_tiny_uranium235"
+    }
+  },
+  "result": {
+    "item": "hbm:nuclear_waste_long_depleted_uranium235"
+  }
+}

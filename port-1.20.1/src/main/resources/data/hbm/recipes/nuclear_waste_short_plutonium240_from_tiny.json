@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:nuclear_waste_short_tiny_plutonium240"
+    }
+  },
+  "result": {
+    "item": "hbm:nuclear_waste_short_plutonium240"
+  }
+}

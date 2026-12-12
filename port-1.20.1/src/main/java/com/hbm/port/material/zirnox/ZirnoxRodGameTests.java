@@ -200,8 +200,13 @@ public class ZirnoxRodGameTests {
             for (Ingredient ingredient : recipe.getIngredients()) {
                 for (Item rod : depleted) {
                     if (ingredient.test(new ItemStack(rod))) {
-                        helper.fail("A depleted-rod recycling recipe is loaded: " + recipe.getId());
-                        return;
+                        // The waste slice supplies the original depleted-rod recycling: 1 rod -> 2 hot waste.
+                        String path = BuiltInRegistries.ITEM.getKey(result.getItem()).getPath();
+                        if (recipe.getIngredients().size() != 1 || !path.startsWith("waste_")
+                                || !path.endsWith("_hot") || result.getCount() != 2) {
+                            helper.fail("Depleted rod is used outside the two-hot-waste recycling: " + recipe.getId());
+                            return;
+                        }
                     }
                 }
             }
