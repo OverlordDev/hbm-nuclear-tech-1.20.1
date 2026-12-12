@@ -1,0 +1,26 @@
+Command (run from C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-foundry\port-1.20.1, after deleting run\world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Tail of the run:
+
+[22:07:12] [Server thread/INFO] [minecraft/GameTestServer]: ========= 751 GAME TESTS COMPLETE ======================
+[22:07:12] [Server thread/INFO] [minecraft/GameTestServer]: All 751 required tests passed :)
+[22:07:12] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[22:07:12] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:07:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:07:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:07:15] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[22:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[22:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[22:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:07:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:07:20] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+BUILD SUCCESSFUL in 1m 48s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.
+
+The full console log is next to this file as TEST_OUTPUT_full.log.

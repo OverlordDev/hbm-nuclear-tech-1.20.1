@@ -1,0 +1,92 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hbm:item/mold_nugget"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hbm:mold": 0.0
+      },
+      "model": "hbm:item/mold_nugget"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.01
+      },
+      "model": "hbm:item/mold_billet"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.02
+      },
+      "model": "hbm:item/mold_ingot"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.03
+      },
+      "model": "hbm:item/mold_plate"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.04
+      },
+      "model": "hbm:item/mold_wire"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.19
+      },
+      "model": "hbm:item/mold_plate_cast"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.2
+      },
+      "model": "hbm:item/mold_wire_dense"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.08
+      },
+      "model": "hbm:item/mold_shell"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.09
+      },
+      "model": "hbm:item/mold_pipe"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.1
+      },
+      "model": "hbm:item/mold_ingots"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.11
+      },
+      "model": "hbm:item/mold_plates"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.13
+      },
+      "model": "hbm:item/mold_plates_cast"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.21
+      },
+      "model": "hbm:item/mold_wires_dense"
+    },
+    {
+      "predicate": {
+        "hbm:mold": 0.12
+      },
+      "model": "hbm:item/mold_block"
+    }
+  ]
+}
