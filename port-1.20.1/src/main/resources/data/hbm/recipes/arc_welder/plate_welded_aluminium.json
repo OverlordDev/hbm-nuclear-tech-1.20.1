@@ -1,0 +1,17 @@
+{
+  "type": "hbm:arc_welder",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_cast_aluminium"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_welded_aluminium",
+    "count": 1
+  },
+  "duration": 300,
+  "consumption": 10000
+}

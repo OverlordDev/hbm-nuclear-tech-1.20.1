@@ -1,0 +1,17 @@
+{
+  "type": "hbm:arc_welder",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_cast_copper"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_welded_copper",
+    "count": 1
+  },
+  "duration": 200,
+  "consumption": 1000
+}

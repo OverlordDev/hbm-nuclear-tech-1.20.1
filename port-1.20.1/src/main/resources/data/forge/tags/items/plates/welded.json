@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:plate_welded_iron",
+    "hbm:plate_welded_steel",
+    "hbm:plate_welded_copper",
+    "hbm:plate_welded_titanium",
+    "hbm:plate_welded_aluminium",
+    "hbm:plate_welded_tungsten"
+  ]
+}

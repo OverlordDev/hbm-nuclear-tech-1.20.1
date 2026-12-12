@@ -1,0 +1,17 @@
+{
+  "type": "hbm:arc_welder",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_cast_titanium"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_welded_titanium",
+    "count": 1
+  },
+  "duration": 600,
+  "consumption": 50000
+}

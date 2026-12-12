@@ -1,0 +1,12 @@
+{
+  "block.hbm.machine_arc_welder": "Дуговий зварювальник",
+  "tile.machine_arc_welder.name": "Дуговий зварювальник",
+  "container.machineArcWelder": "Дуговий зварювальник",
+  "container.hbm.machineArcWelder": "Дуговий зварювальник",
+  "item.hbm.plate_welded_iron": "Зварена пластина Залізо",
+  "item.hbm.plate_welded_steel": "Зварена пластина Сталь",
+  "item.hbm.plate_welded_copper": "Зварена пластина Мідь",
+  "item.hbm.plate_welded_titanium": "Зварена пластина Титан",
+  "item.hbm.plate_welded_aluminium": "Зварена пластина Алюміній",
+  "item.hbm.plate_welded_tungsten": "Зварена пластина Вольфрам"
+}

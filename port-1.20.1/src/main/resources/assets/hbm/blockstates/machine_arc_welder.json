@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_arc_welder"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_arc_welder"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_arc_welder"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_arc_welder"
+    }
+  }
+}
