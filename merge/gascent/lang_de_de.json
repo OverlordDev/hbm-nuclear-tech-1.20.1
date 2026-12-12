@@ -1,0 +1,15 @@
+{
+  "block.hbm.machine_gascent": "Gaszentrifuge",
+  "container.hbm.machineGasCent": "Gaszentrifuge",
+  "hbmpseudofluid.none": "Empty",
+  "hbmpseudofluid.heuf6": "Highly Enriched UF6",
+  "hbmpseudofluid.meuf6": "Medium Enriched UF6",
+  "hbmpseudofluid.leuf6": "Low Enriched UF6",
+  "hbmpseudofluid.nuf6": "Natural UF6",
+  "hbmpseudofluid.pf6": "Plutonium Hexafluoride",
+  "hbmpseudofluid.mud_heavy": "Heavy Sludge Fraction",
+  "hbmpseudofluid.mud": "Poisonous Sludge Gas",
+  "desc.gui.gasCent.enrichment": "§2Enrichment§r$Uranium enrichment requires cascades.$Two-centrifuge cascades will give$uranium fuel, four-centrifuge cascades$will give total separation.",
+  "desc.gui.gasCent.output": "§6Fluid Transfer§r$Fluid can be transferred to another centrifuge$via the output port for further processing.",
+  "item.hbm.upgrade_gc_speed": "Gaszentrifugen-Geschwindigkeitsupgrade"
+}

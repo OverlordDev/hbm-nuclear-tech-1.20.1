@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "dy=1": {
+      "model": "hbm:block/machine_gascent_part"
+    },
+    "dy=2": {
+      "model": "hbm:block/machine_gascent_part"
+    },
+    "dy=3": {
+      "model": "hbm:block/machine_gascent_part"
+    }
+  }
+}
