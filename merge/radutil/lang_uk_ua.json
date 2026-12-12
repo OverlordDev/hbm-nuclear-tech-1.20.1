@@ -1,0 +1,6 @@
+{
+  "tile.decon.name": "Знезаражувач гравця",
+  "tile.machine_detector.name": "Детектор живлення",
+  "tile.machine_radgen.name": "Радіаційний двигун",
+  "container.radGen": "Радіаційний двигун"
+}

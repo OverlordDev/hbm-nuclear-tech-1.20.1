@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:decon",
+    "hbm:machine_detector",
+    "hbm:machine_radgen"
+  ]
+}
