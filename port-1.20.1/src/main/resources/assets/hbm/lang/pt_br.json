@@ -751,5 +751,8 @@
   "block.hbm.pwr_port": "Porta de Acesso do PWR",
   "block.hbm.pwr_port.desc": "Permite entrada e saída de itens e fluidos$Posicionamento: Revestimento",
   "block.hbm.pwr_controller": "Controlador do PWR",
-  "block.hbm.pwr_controller.desc": "Terminal de acesso do PWR$Posicionamento: Revestimento, apenas um por reator$Clique com o botão direito para montar o reator"
+  "block.hbm.pwr_controller.desc": "Terminal de acesso do PWR$Posicionamento: Revestimento, apenas um por reator$Clique com o botão direito para montar o reator",
+  "item.hbm.powder_yellowcake": "Yellowcake",
+  "hbmfluid.uf6": "Hexafluoreto de Urânio",
+  "hbmfluid.puf6": "Hexafluoreto de Plutônio"
 }

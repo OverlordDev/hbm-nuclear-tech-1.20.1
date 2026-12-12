@@ -22,6 +22,7 @@ import com.hbm.port.material.coltan.ColtanRegistration;
 import com.hbm.port.material.hazmat.HazmatRegistration;
 import com.hbm.port.material.medical.MedicalRegistration;
 import com.hbm.port.material.pwr.PwrFuelRegistration;
+import com.hbm.port.material.uf6.Uf6Registration;
 import com.hbm.port.material.waste.WasteRegistration;
 import com.hbm.port.radiation.RadiationRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
@@ -236,6 +237,7 @@ public class HbmPort {
         MedicalRegistration.register(modBus);
         PwrFuelRegistration.register(modBus);
         WasteRegistration.register(modBus);
+        Uf6Registration.register(modBus);
         ToolRegistration.register(modBus);
         MiscMaterials.register(modBus);
         PressRegistration.register(modBus);

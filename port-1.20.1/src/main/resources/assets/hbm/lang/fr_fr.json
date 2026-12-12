@@ -731,5 +731,8 @@
   "block.hbm.pwr_port": "PWR Access Port",
   "block.hbm.pwr_port.desc": "Allows item and fluid IO$Placement: Casing",
   "block.hbm.pwr_controller": "PWR Controller",
-  "block.hbm.pwr_controller.desc": "Access terminal for the PWR$Placement: Casing, only one per reactor$Right-click to assemble the reactor"
+  "block.hbm.pwr_controller.desc": "Access terminal for the PWR$Placement: Casing, only one per reactor$Right-click to assemble the reactor",
+  "item.hbm.powder_yellowcake": "Yellowcake",
+  "hbmfluid.uf6": "Hexafluorure d'uranium",
+  "hbmfluid.puf6": "Hexafluorure de plutonium"
 }

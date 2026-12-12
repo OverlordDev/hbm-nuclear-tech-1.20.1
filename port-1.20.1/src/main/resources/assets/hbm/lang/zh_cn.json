@@ -751,5 +751,8 @@
   "block.hbm.pwr_port": "PWR接入端口",
   "block.hbm.pwr_port.desc": "允许物品和液体交换$位置：组件",
   "block.hbm.pwr_controller": "PWR控制器",
-  "block.hbm.pwr_controller.desc": "PWR的接入终端$位置：外壳，每个反应堆只要一个$右键单击以组装反应堆"
+  "block.hbm.pwr_controller.desc": "PWR的接入终端$位置：外壳，每个反应堆只要一个$右键单击以组装反应堆",
+  "item.hbm.powder_yellowcake": "黄饼",
+  "hbmfluid.uf6": "六氟化铀",
+  "hbmfluid.puf6": "六氟化钚"
 }
