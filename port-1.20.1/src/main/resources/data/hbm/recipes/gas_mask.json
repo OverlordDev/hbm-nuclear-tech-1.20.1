@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "GPG",
+    " F "
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "F": {
+      "tag": "forge:plates/iron"
+    }
+  },
+  "result": {
+    "item": "hbm:gas_mask",
+    "count": 1
+  }
+}

@@ -30,12 +30,12 @@ public class AssemblyDataGameTests {
 
     @GameTest(template = "empty")
     public static void portedRecipesLoadAndCarryOriginalValues(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 10) {
-            helper.fail("Expected ten assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 11) {
+            helper.fail("Expected eleven assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 10) {
-            helper.fail("The plate blueprint pool does not expose all ten recipes");
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 11) {
+            helper.fail("The plate blueprint pool does not expose all eleven available recipes");
             return;
         }
 
@@ -190,7 +190,7 @@ public class AssemblyDataGameTests {
                 return;
             }
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 10) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 11) {
             helper.fail("Unexpected assembly recipe count: " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
