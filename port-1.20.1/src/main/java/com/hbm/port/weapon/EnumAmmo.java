@@ -3,11 +3,12 @@ package com.hbm.port.weapon;
 import net.minecraft.world.item.Item;
 
 /**
- * Port of the {@code GunFactory.EnumAmmo} constants used by the black-powder family. The original
- * packed every calibre into the metadata of the single {@code ammo_standard} item; 1.20.1 has no
- * metadata, so each constant owns one item id ({@code ammo_<id>}) with the original 64 stack size.
- * The declaration order follows the original enum for the ranges used here, which keeps the order
- * of the creative tab and of the tests stable.
+ * Port of the {@code GunFactory.EnumAmmo} constants used by the black-powder family and the 9mm
+ * family. The original packed every calibre into the metadata of the single {@code ammo_standard}
+ * item; 1.20.1 has no metadata, so each constant owns one item id ({@code ammo_<id>}) with the
+ * original 64 stack size. The declaration order follows the original enum for the ranges used here,
+ * except that the 9mm rounds are appended so earlier ordinals never move; the creative tab order is
+ * driven by the registration lists, not by this enum.
  */
 public enum EnumAmmo {
     STONE("stone"),
@@ -35,7 +36,12 @@ public enum EnumAmmo {
     G12_MAGNUM("g12_magnum"),
     G12_EXPLOSIVE("g12_explosive"),
     G12_PHOSPHORUS("g12_phosphorus"),
-    G12_ANTHRAX("g12_anthrax");
+    G12_ANTHRAX("g12_anthrax"),
+    /* 9mm family (XFactory9mm); appended so the ordinals of the earlier slices stay stable. */
+    P9_SP("p9_sp"),
+    P9_FMJ("p9_fmj"),
+    P9_JHP("p9_jhp"),
+    P9_AP("p9_ap");
 
     public final String id;
     private ItemAmmo item;

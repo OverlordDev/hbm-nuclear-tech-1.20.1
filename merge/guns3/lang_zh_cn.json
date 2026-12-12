@@ -1,0 +1,18 @@
+{
+  "item.hbm.gun_greasegun": "M3黄油枪",
+  "item.gun_greasegun.name": "M3黄油枪",
+  "item.hbm.gun_lag": "滑稽的长手枪",
+  "item.gun_lag.name": "滑稽的长手枪",
+  "item.hbm.gun_uzi": "Uzi冲锋枪",
+  "item.gun_uzi.name": "Uzi冲锋枪",
+  "item.hbm.gun_uzi_akimbo": "双持乌兹冲锋枪",
+  "item.gun_uzi_akimbo.name": "双持乌兹冲锋枪",
+  "item.hbm.ammo_p9_sp": "9mm子弹(普通弹)",
+  "item.ammo_standard.p9_sp.name": "9mm子弹(普通弹)",
+  "item.hbm.ammo_p9_fmj": "9mm子弹(全金属被甲弹)",
+  "item.ammo_standard.p9_fmj.name": "9mm子弹(全金属被甲弹)",
+  "item.hbm.ammo_p9_jhp": "9mm子弹(被甲空尖弹)",
+  "item.ammo_standard.p9_jhp.name": "9mm子弹(被甲空尖弹)",
+  "item.hbm.ammo_p9_ap": "9mm子弹(穿甲弹)",
+  "item.ammo_standard.p9_ap.name": "9mm子弹(穿甲弹)"
+}
