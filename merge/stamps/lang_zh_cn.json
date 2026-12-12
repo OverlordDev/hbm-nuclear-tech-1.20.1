@@ -1,0 +1,16 @@
+{
+  "item.hbm.stamp_stone_wire": "石质电线锻模",
+  "item.hbm.stamp_stone_circuit": "石质电路板锻模",
+  "item.hbm.stamp_iron_wire": "铁质电线锻模",
+  "item.hbm.stamp_iron_circuit": "铁质电路板锻模",
+  "item.hbm.stamp_steel_wire": "钢质电线锻模",
+  "item.hbm.stamp_steel_circuit": "钢质电路板锻模",
+  "item.hbm.stamp_titanium_wire": "钛质电线锻模",
+  "item.hbm.stamp_titanium_circuit": "钛质电路板锻模",
+  "item.hbm.stamp_obsidian_wire": "黑曜石电线锻模",
+  "item.hbm.stamp_obsidian_circuit": "黑曜石电路板锻模",
+  "item.hbm.stamp_desh_flat": "Desh锻模",
+  "item.hbm.stamp_desh_plate": "Desh板锻模",
+  "item.hbm.stamp_desh_wire": "Desh电线锻模",
+  "item.hbm.stamp_desh_circuit": "Desh电路板锻模"
+}

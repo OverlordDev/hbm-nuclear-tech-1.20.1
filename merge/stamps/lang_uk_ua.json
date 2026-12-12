@@ -1,0 +1,16 @@
+{
+  "item.hbm.stamp_stone_wire": "Штамп дроту (Камінь)",
+  "item.hbm.stamp_stone_circuit": "Штамп схеми (Камінь)",
+  "item.hbm.stamp_iron_wire": "Штамп дроту (Залізо)",
+  "item.hbm.stamp_iron_circuit": "Штамп схеми (Залізо)",
+  "item.hbm.stamp_steel_wire": "Штамп дроту (Сталь)",
+  "item.hbm.stamp_steel_circuit": "Штамп схеми (Сталь)",
+  "item.hbm.stamp_titanium_wire": "Штамп дроту (Титан)",
+  "item.hbm.stamp_titanium_circuit": "Штамп схеми (Титан)",
+  "item.hbm.stamp_obsidian_wire": "Штамп дроту (Обсидіан)",
+  "item.hbm.stamp_obsidian_circuit": "Штамп схеми (Обсидіан)",
+  "item.hbm.stamp_desh_flat": "Плоский штамп (Деш)",
+  "item.hbm.stamp_desh_plate": "Штамп пластини (Деш)",
+  "item.hbm.stamp_desh_wire": "Штамп дроту (Деш)",
+  "item.hbm.stamp_desh_circuit": "Штамп схеми (Деш)"
+}

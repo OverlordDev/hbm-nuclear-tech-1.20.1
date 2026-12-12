@@ -1,0 +1,16 @@
+{
+  "item.hbm.stamp_stone_wire": "Moule de fil (pierre)",
+  "item.hbm.stamp_stone_circuit": "Moule de circuit (Pierre)",
+  "item.hbm.stamp_iron_wire": "Moule de fer (fer)",
+  "item.hbm.stamp_iron_circuit": "Moule de circuit (fer)",
+  "item.hbm.stamp_steel_wire": "Moule de fil (acier)",
+  "item.hbm.stamp_steel_circuit": "Moule de circuit (acier)",
+  "item.hbm.stamp_titanium_wire": "Moule de fil (titane)",
+  "item.hbm.stamp_titanium_circuit": "Moule de circuit (titane)",
+  "item.hbm.stamp_obsidian_wire": "Moule de fil (obsidienne)",
+  "item.hbm.stamp_obsidian_circuit": "Moule de circuit (obsidienne)",
+  "item.hbm.stamp_desh_flat": "Flat Stamp (Desh)",
+  "item.hbm.stamp_desh_plate": "Plate Stamp (Desh)",
+  "item.hbm.stamp_desh_wire": "Wire Stamp (Desh)",
+  "item.hbm.stamp_desh_circuit": "Circuit Stamp (Desh)"
+}
