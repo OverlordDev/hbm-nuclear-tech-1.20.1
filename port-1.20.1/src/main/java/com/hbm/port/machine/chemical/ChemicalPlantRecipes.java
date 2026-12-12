@@ -61,7 +61,7 @@ public final class ChemicalPlantRecipes {
             "chem.perfluoromethyl", "chem.cccentrifuge", "chem.ticl4", "chem.ethanol", "chem.biogas",
             "chem.biofuel", "chem.reoil", "chem.gasoline", "chem.coallube", "chem.heavylube", "chem.tarsand",
             "chem.tel", "chem.deicer", "chem.cobble", "chem.stone", "chem.obsidian", "chem.concrete",
-            "chem.concreteasbestos", "chem.ducrete", "chem.liquidconk", "chem.asphalt", "chem.batterylead",
+            "chem.concreteasbestos", "chem.ducrete", "chem.liquidconk", "chem.batterylead",
             "chem.batterylithium", "chem.batterysodium", "chem.batteryschrabidium", "chem.batteryquantum",
             "chem.desh", "chem.deshcracked", "chem.polymer", "chem.bakelite", "chem.rubber", "chem.hardplastic",
             "chem.pvc", "chem.kevlar", "chem.lightconstruction", "chem.carboncarbon", "chem.meth", "chem.epearl",
