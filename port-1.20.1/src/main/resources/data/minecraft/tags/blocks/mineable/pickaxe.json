@@ -186,6 +186,8 @@
     "hbm:machine_mixer",
     "hbm:machine_mixer_part",
     "hbm:machine_condenser_powered",
-    "hbm:machine_condenser_powered_part"
+    "hbm:machine_condenser_powered_part",
+    "hbm:machine_fraction_tower",
+    "hbm:machine_fraction_tower_part"
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_fraction_tower": "分留塔",
+  "tile.machine_fraction_tower.name": "分留塔",
+  "container.hbm.machineFractionTower": "分留塔",
+  "hbmfluid.bitumen": "瀝青",
+  "hbmfluid.smear": "工業用油"
+}

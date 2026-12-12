@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_fraction_tower": "Fractioning Tower",
+  "tile.machine_fraction_tower.name": "Fractioning Tower",
+  "container.hbm.machineFractionTower": "Fractioning Tower",
+  "hbmfluid.bitumen": "Bitum",
+  "hbmfluid.smear": "Olej przemysłowy"
+}

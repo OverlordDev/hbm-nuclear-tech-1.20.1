@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "HEAVYOIL"
+  },
+  "output1": {
+    "fluid": "BITUMEN",
+    "amount": 30
+  },
+  "output2": {
+    "fluid": "SMEAR",
+    "amount": 70
+  }
+}
