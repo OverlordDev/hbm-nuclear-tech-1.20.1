@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:frozen_planks",
+    "hbm:waste_planks",
+    "hbm:frozen_log",
+    "hbm:waste_log"
+  ]
+}
