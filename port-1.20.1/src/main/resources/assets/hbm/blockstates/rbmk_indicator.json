@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/rbmk_indicator"
+    },
+    "facing=east": {
+      "model": "hbm:block/rbmk_indicator"
+    },
+    "facing=south": {
+      "model": "hbm:block/rbmk_indicator"
+    },
+    "facing=west": {
+      "model": "hbm:block/rbmk_indicator"
+    }
+  }
+}

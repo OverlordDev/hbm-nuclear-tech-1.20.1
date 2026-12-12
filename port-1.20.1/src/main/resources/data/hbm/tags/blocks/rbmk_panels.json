@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:rbmk_console",
+    "hbm:rbmk_crane_console",
+    "hbm:rbmk_display",
+    "hbm:rbmk_gauge",
+    "hbm:rbmk_graph",
+    "hbm:rbmk_indicator",
+    "hbm:rbmk_key_pad",
+    "hbm:rbmk_lever",
+    "hbm:rbmk_numitron",
+    "hbm:rbmk_terminal"
+  ]
+}

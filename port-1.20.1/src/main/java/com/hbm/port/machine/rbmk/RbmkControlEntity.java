@@ -50,6 +50,20 @@ public abstract class RbmkControlEntity extends RbmkColumnEntity {
     }
 
     @Override
+    public RbmkColumnType getConsoleType() {
+        return RbmkColumnType.CONTROL;
+    }
+
+    /** {@code TileEntityRBMKControl.getNBTForConsole}. */
+    @Override
+    public CompoundTag getNBTForConsole() {
+        CompoundTag data = new CompoundTag();
+        data.putDouble("level", this.level);
+        data.putDouble("targetLevel", this.targetLevel);
+        return data;
+    }
+
+    @Override
     public void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putDouble("level", this.level);

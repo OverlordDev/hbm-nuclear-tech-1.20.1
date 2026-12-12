@@ -222,6 +222,7 @@
     "hbm:machine_compressor",
     "hbm:machine_compressor_compact",
     "hbm:machine_fel",
-    "hbm:machine_silex"
+    "hbm:machine_silex",
+    "#hbm:rbmk_panels"
   ]
 }

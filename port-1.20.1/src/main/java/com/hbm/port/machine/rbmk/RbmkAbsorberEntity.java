@@ -13,4 +13,9 @@ public class RbmkAbsorberEntity extends RbmkColumnEntity {
     public RbmkType getRbmkType() {
         return RbmkType.ABSORBER;
     }
+
+    @Override
+    public RbmkColumnType getConsoleType() {
+        return RbmkColumnType.ABSORBER;
+    }
 }

@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class RbmkControlManualEntity extends RbmkControlEntity {
     public double startingLevel;
+    /** Original {@code RBMKColor} ordinal (RED, YELLOW, GREEN, BLUE, PURPLE), -1 for none. */
+    public int color = -1;
 
     public RbmkControlManualEntity(BlockPos pos, BlockState state) {
         super(pos, state);
@@ -43,11 +45,20 @@ public class RbmkControlManualEntity extends RbmkControlEntity {
         super.saveAdditional(tag);
         tag.putDouble("startingLevel", this.startingLevel);
         tag.putDouble("mult", this.getMult());
+        if (this.color >= 0) tag.putInt("color", this.color);
     }
 
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
         this.startingLevel = tag.getDouble("startingLevel");
+        this.color = tag.contains("color") ? tag.getInt("color") : -1;
+    }
+
+    @Override
+    public CompoundTag getNBTForConsole() {
+        CompoundTag data = super.getNBTForConsole();
+        data.putShort("color", (short) this.color);
+        return data;
     }
 }

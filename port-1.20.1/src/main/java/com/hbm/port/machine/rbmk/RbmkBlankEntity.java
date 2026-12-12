@@ -13,4 +13,9 @@ public class RbmkBlankEntity extends RbmkColumnEntity {
     public RbmkType getRbmkType() {
         return RbmkType.OTHER;
     }
+
+    @Override
+    public RbmkColumnType getConsoleType() {
+        return RbmkColumnType.BLANK;
+    }
 }
