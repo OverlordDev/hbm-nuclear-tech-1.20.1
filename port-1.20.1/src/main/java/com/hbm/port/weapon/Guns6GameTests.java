@@ -21,6 +21,7 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -387,6 +388,15 @@ public class Guns6GameTests {
     public static void guns6TeslaExplosionAndChainLightning(GameTestHelper helper) {
         Player player = helper.makeMockSurvivalPlayer();
         BlockPos base = helper.absolutePos(new BlockPos(1, 2, 1));
+        /* the 1x1 "empty" template only clears its own block; the batch grid can land in solid terrain */
+        for (int x = 1; x <= 8; x++) {
+            for (int y = 0; y <= 3; y++) {
+                for (int z = -1; z <= 2; z++) {
+                    helper.getLevel().setBlockAndUpdate(new BlockPos(base.getX() + x, base.getY() + y, base.getZ() + z),
+                            Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
         player.setPos(base.getX() + 30.5D, base.getY(), base.getZ() + 0.5D);
 
         Cow direct = makeCow(helper, base.getX() + 5.5D, base.getY(), base.getZ() + 0.5D);

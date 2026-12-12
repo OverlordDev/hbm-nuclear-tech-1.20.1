@@ -1,9 +1,0 @@
-{
-  "target": "data/minecraft/tags/blocks/mineable/pickaxe.json",
-  "operation": "append to values (replace stays false)",
-  "values": [
-    "hbm:machine_fel",
-    "hbm:machine_silex"
-  ],
-  "note": "The original blocks called no setHarvestLevel, so the port does not set requiresCorrectToolForDrops; these entries are optional and only give the pickaxe the speed bonus. The part blocks are invisible, have no loot table and must not be listed."
-}
