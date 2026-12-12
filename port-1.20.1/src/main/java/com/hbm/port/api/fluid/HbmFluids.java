@@ -8,6 +8,7 @@ import com.hbm.port.api.fluid.trait.FT_Corrosive;
 import com.hbm.port.api.fluid.trait.FT_Flammable;
 import com.hbm.port.api.fluid.trait.FT_Heatable;
 import com.hbm.port.api.fluid.trait.FT_Heatable.HeatingType;
+import com.hbm.port.api.fluid.trait.FT_Poison;
 import com.hbm.port.api.fluid.trait.FT_Polluting;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous_ART;
@@ -30,15 +31,17 @@ import java.util.Map;
  * {@link #SPENTSTEAM}, {@link #OIL}, {@link #GAS}, {@link #DIESEL} and the five oil fractions
  * {@link #HOTOIL}, {@link #HEAVYOIL}, {@link #NAPHTHA}, {@link #LIGHTOIL} and {@link #PETROLEUM}
  * exist, plus the three electrolyser fluids {@link #HYDROGEN}, {@link #OXYGEN} and
- * {@link #NITRIC_ACID}. Adding the full 1.7.10 table would register ~150 ids that no ported
- * machine can use yet; further fluids are added together with the machines that consume them. Ids
- * are assigned in declaration order and never reused, so {@link #NONE} is 0, {@link #AIRBLAST} is
+ * {@link #NITRIC_ACID} and the mixer output {@link #FRACKSOL}. Adding the full 1.7.10 table would
+ * register ~150 ids that no ported machine can use yet; further fluids are added together with the
+ * machines that consume them. Ids are assigned in declaration order and never reused, so
+ * {@link #NONE} is 0, {@link #AIRBLAST} is
  * 1, {@link #FLUE} is 2, {@link #WATER} is 3, {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5,
  * {@link #OIL} is 6, {@link #GAS} is 7, {@link #DIESEL} is 8, {@link #HOTOIL} is 9,
  * {@link #HEAVYOIL} is 10, {@link #NAPHTHA} is 11, {@link #LIGHTOIL} is 12, {@link #PETROLEUM} is
- * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15 and {@link #NITRIC_ACID} is 16. DIESEL, the
- * oil fractions and the electrolyser fluids are appended instead of taking their original table
- * slots so the ids of the already-ported fluids stay stable.</p>
+ * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15, {@link #NITRIC_ACID} is 16 and
+ * {@link #FRACKSOL} is 17. DIESEL, the oil fractions and the electrolyser fluids are appended
+ * instead of taking their original table slots so the ids of the already-ported fluids stay
+ * stable.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
@@ -127,6 +130,12 @@ public final class HbmFluids {
      * FT_Polluting().release(POISON, POISON_EXTREME). Id 16.
      */
     public static final HbmFluid NITRIC_ACID = create("NITRIC_ACID", 0xBB7A1E, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.FRACKSOL}: colour 0x798A6B, room temperature, the original
+     * {@code EnumSymbol.ACID}, FT_Corrosive(15), FT_Poison(false, 0), LIQUID and VISCOUS. Id 17,
+     * appended after NITRIC_ACID; it is the industrial mixer's only ported output.
+     */
+    public static final HbmFluid FRACKSOL = create("FRACKSOL", 0x798A6B, HbmFluid.ROOM_TEMPERATURE).withAcid();
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -175,6 +184,9 @@ public final class HbmFluids {
         HYDROGEN.addTraits(new FT_Flammable(5_000), new FT_Combustible(FuelGrade.HIGH, 10_000), LIQUID, EVAP);
         OXYGEN.addTraits(LIQUID, EVAP);
         NITRIC_ACID.addTraits(LIQUID, new FT_Corrosive(60), new FT_Polluting().release(PollutionType.POISON, POISON_EXTREME));
+
+        // Mixer fluids, appended after NITRIC_ACID.
+        FRACKSOL.addTraits(new FT_Corrosive(15), new FT_Poison(false, 0), LIQUID, VISCOUS);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

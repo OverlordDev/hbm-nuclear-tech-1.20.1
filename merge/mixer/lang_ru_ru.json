@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_mixer": "Промышленный миксер",
+  "tile.machine_mixer.name": "Промышленный миксер",
+  "container.machineMixer": "Промышленный миксер",
+  "container.hbm.machineMixer": "Промышленный миксер",
+  "hbmfluid.fracksol": "Жидкость для гидроразрыва пласта"
+}

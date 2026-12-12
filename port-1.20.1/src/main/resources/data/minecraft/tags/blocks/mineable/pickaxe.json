@@ -182,6 +182,8 @@
     "hbm:machine_chemical_plant",
     "hbm:machine_chemical_plant_part",
     "hbm:machine_arc_welder",
-    "hbm:machine_arc_welder_part"
+    "hbm:machine_arc_welder_part",
+    "hbm:machine_mixer",
+    "hbm:machine_mixer_part"
   ]
 }

@@ -74,6 +74,9 @@ public final class ChemicalPlantRegistration {
         RECIPE_SERIALIZERS.register(modBus);
         RECIPE_TYPES.register(modBus);
         modBus.addListener(ChemicalPlantRegistration::addCreativeItems);
+        // The mixer slice may not edit HbmPort, so it attaches to this already-wired entry point;
+        // MixerRegistration.register is idempotent if HbmPort later calls it directly.
+        com.hbm.port.machine.mixer.MixerRegistration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
