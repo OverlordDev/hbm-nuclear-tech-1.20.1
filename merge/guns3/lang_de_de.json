@@ -1,0 +1,18 @@
+{
+  "item.hbm.gun_greasegun": "Grease Gun",
+  "item.gun_greasegun.name": "Grease Gun",
+  "item.hbm.gun_lag": "Komisch lange Pistole",
+  "item.gun_lag.name": "Komisch lange Pistole",
+  "item.hbm.gun_uzi": "Uzi",
+  "item.gun_uzi.name": "Uzi",
+  "item.hbm.gun_uzi_akimbo": "Uzis",
+  "item.gun_uzi_akimbo.name": "Uzis",
+  "item.hbm.ammo_p9_sp": ".9mm Patrone (Teilmantelgeschoss)",
+  "item.ammo_standard.p9_sp.name": ".9mm Patrone (Teilmantelgeschoss)",
+  "item.hbm.ammo_p9_fmj": "9mm Patrone (Vollmantelgeschoss)",
+  "item.ammo_standard.p9_fmj.name": "9mm Patrone (Vollmantelgeschoss)",
+  "item.hbm.ammo_p9_jhp": "9mm Patrone (Hohlspitz)",
+  "item.ammo_standard.p9_jhp.name": "9mm Patrone (Hohlspitz)",
+  "item.hbm.ammo_p9_ap": "9mm Patrone (Panzerbrechend)",
+  "item.ammo_standard.p9_ap.name": "9mm Patrone (Panzerbrechend)"
+}

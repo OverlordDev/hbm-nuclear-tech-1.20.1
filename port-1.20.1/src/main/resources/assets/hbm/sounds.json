@@ -70,6 +70,24 @@
       }
     ]
   },
+  "weapon.fire.greasegun": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/greaseGun",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.uzi": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/uzi",
+        "stream": false
+      }
+    ]
+  },
   "weapon.44shoot": {
     "category": "player",
     "sounds": [
