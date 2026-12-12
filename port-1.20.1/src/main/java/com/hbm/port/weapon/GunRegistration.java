@@ -85,7 +85,6 @@ public final class GunRegistration {
         ITEMS.register(modBus);
         ENTITY_TYPES.register(modBus);
         modBus.addListener(GunRegistration::addCreativeItems);
-        Guns2Registration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
