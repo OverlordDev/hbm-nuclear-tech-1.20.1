@@ -544,5 +544,11 @@
   "tile.machine_fraction_tower.name": "Fractioning Tower",
   "container.hbm.machineFractionTower": "Fractioning Tower",
   "hbmfluid.bitumen": "Bitum",
-  "hbmfluid.smear": "Olej przemysłowy"
+  "hbmfluid.smear": "Olej przemysłowy",
+  "block.hbm.machine_catalytic_cracker": "Catalytic Cracking Tower",
+  "tile.machine_catalytic_cracker.name": "Catalytic Cracking Tower",
+  "hbmfluid.aromatics": "Węglowodory aromatyczne",
+  "hbmfluid.unsaturateds": "Węglowodory nienasycone",
+  "hbmfluid.kerosene": "Kerozyna",
+  "hbmfluid.crackoil": "Krakowany olej"
 }

@@ -555,5 +555,11 @@
   "tile.machine_fraction_tower.name": "Fraktionierungsturm",
   "container.hbm.machineFractionTower": "Fraktionierungsturm",
   "hbmfluid.bitumen": "Bitumen",
-  "hbmfluid.smear": "Industrieöl"
+  "hbmfluid.smear": "Industrieöl",
+  "block.hbm.machine_catalytic_cracker": "Katalytischer Cracking-Turm",
+  "tile.machine_catalytic_cracker.name": "Katalytischer Cracking-Turm",
+  "hbmfluid.aromatics": "Aromatische Kohlenwasserstoffe",
+  "hbmfluid.unsaturateds": "Ungesättigte Kohlenwasserstoffe",
+  "hbmfluid.kerosene": "Kerosin",
+  "hbmfluid.crackoil": "Crack-Öl"
 }

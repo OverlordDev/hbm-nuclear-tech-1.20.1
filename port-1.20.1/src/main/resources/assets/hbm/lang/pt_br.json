@@ -555,5 +555,11 @@
   "tile.machine_fraction_tower.name": "Torre de Fracionamento",
   "container.hbm.machineFractionTower": "Torre de Fracionamento",
   "hbmfluid.bitumen": "Betume",
-  "hbmfluid.smear": "Óleo Industrial"
+  "hbmfluid.smear": "Óleo Industrial",
+  "block.hbm.machine_catalytic_cracker": "Torre de Craqueamento Catalítico",
+  "tile.machine_catalytic_cracker.name": "Torre de Craqueamento Catalítico",
+  "hbmfluid.aromatics": "Hidrocarbonetos Aromáticos",
+  "hbmfluid.unsaturateds": "Hidrocarbonetos Insaturados",
+  "hbmfluid.kerosene": "Querosene",
+  "hbmfluid.crackoil": "Óleo Craqueado"
 }

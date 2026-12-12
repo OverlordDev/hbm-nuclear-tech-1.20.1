@@ -555,5 +555,11 @@
   "tile.machine_fraction_tower.name": "分馏塔",
   "container.hbm.machineFractionTower": "分馏塔",
   "hbmfluid.bitumen": "沥青",
-  "hbmfluid.smear": "工业油"
+  "hbmfluid.smear": "工业油",
+  "block.hbm.machine_catalytic_cracker": "催化裂化塔",
+  "tile.machine_catalytic_cracker.name": "催化裂化塔",
+  "hbmfluid.aromatics": "芳香烃",
+  "hbmfluid.unsaturateds": "不饱和烃",
+  "hbmfluid.kerosene": "煤油",
+  "hbmfluid.crackoil": "裂化油"
 }

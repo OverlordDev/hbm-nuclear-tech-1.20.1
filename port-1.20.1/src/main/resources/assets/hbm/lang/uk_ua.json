@@ -555,5 +555,11 @@
   "tile.machine_fraction_tower.name": "Ректифікаційна колона",
   "container.hbm.machineFractionTower": "Ректифікаційна колона",
   "hbmfluid.bitumen": "Бітум",
-  "hbmfluid.smear": "Промислова олива"
+  "hbmfluid.smear": "Промислова олива",
+  "block.hbm.machine_catalytic_cracker": "Вежа каталітичного крекінгу",
+  "tile.machine_catalytic_cracker.name": "Вежа каталітичного крекінгу",
+  "hbmfluid.aromatics": "Ароматичні вуглеводні",
+  "hbmfluid.unsaturateds": "Ненасичені вуглеводні",
+  "hbmfluid.kerosene": "Гас",
+  "hbmfluid.crackoil": "Крекінгова нафта"
 }

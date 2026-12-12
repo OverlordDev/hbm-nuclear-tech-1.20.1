@@ -1,8 +1,0 @@
-{
-  "block.hbm.machine_catalytic_cracker": "Catalytic Cracking Tower",
-  "tile.machine_catalytic_cracker.name": "Catalytic Cracking Tower",
-  "hbmfluid.aromatics": "Aromatic Hydrocarbons",
-  "hbmfluid.unsaturateds": "Unsaturated Hydrocarbons",
-  "hbmfluid.kerosene": "Kérosène",
-  "hbmfluid.crackoil": "Cracked Oil"
-}

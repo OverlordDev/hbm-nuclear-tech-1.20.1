@@ -1,8 +1,0 @@
-{
-  "block.hbm.machine_catalytic_cracker": "Torre de Craqueamento Catalítico",
-  "tile.machine_catalytic_cracker.name": "Torre de Craqueamento Catalítico",
-  "hbmfluid.aromatics": "Hidrocarbonetos Aromáticos",
-  "hbmfluid.unsaturateds": "Hidrocarbonetos Insaturados",
-  "hbmfluid.kerosene": "Querosene",
-  "hbmfluid.crackoil": "Óleo Craqueado"
-}
