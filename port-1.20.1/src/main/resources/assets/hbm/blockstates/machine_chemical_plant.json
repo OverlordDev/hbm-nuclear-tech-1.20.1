@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_chemical_plant"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_chemical_plant"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_chemical_plant"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_chemical_plant"
+    }
+  }
+}

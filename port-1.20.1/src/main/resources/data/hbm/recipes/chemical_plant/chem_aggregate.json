@@ -1,0 +1,24 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.aggregate",
+  "duration": 320,
+  "power": 500,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:cobblestone"
+      },
+      "count": 16
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "minecraft:gravel",
+      "count": 8
+    },
+    {
+      "item": "minecraft:sand",
+      "count": 8
+    }
+  ]
+}
