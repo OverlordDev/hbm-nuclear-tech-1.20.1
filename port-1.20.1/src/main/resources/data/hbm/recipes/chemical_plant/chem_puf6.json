@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.puf6",
+  "duration": 200,
+  "power": 500,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/plutonium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/fluorite"
+      },
+      "count": 3
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 1000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "PUF6",
+      "amount": 900
+    }
+  ]
+}

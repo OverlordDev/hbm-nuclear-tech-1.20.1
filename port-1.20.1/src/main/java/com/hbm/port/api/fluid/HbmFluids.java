@@ -10,6 +10,7 @@ import com.hbm.port.api.fluid.trait.FT_Heatable;
 import com.hbm.port.api.fluid.trait.FT_Heatable.HeatingType;
 import com.hbm.port.api.fluid.trait.FT_Poison;
 import com.hbm.port.api.fluid.trait.FT_Polluting;
+import com.hbm.port.api.fluid.trait.FT_VentRadiation;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous_ART;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Liquid;
@@ -46,8 +47,8 @@ import java.util.Map;
  * {@link #FRACKSOL} is 17, {@link #BITUMEN} is 18, {@link #SMEAR} is 19,
  * {@link #AROMATICS} is 20, {@link #UNSATURATEDS} is 21, {@link #KEROSENE} is 22,
  * {@link #CRACKOIL} is 23, {@link #PEROXIDE} is 24, {@link #PAIN} is 25,
- * {@link #CARBONDIOXIDE} is 26, {@link #SUPERHOTSTEAM} is 27, {@link #COOLANT} is 28 and
- * {@link #COOLANT_HOT} is 29. DIESEL, the oil
+ * {@link #CARBONDIOXIDE} is 26, {@link #SUPERHOTSTEAM} is 27, {@link #COOLANT} is 28,
+ * {@link #COOLANT_HOT} is 29, {@link #UF6} is 30 and {@link #PUF6} is 31. DIESEL, the oil
  * fractions, the electrolyser fluids, the fractioning products and the cracking fluids are
  * appended instead of taking their original table slots so the ids of the already-ported fluids
  * stay stable; the two ZIRNOX coolant types are appended after PAIN for the same reason.</p>
@@ -224,6 +225,17 @@ public final class HbmFluids {
      * default hot output.
      */
     public static final HbmFluid COOLANT_HOT = create("COOLANT_HOT", 0x99525E, 600);
+    /**
+     * {@code Fluids.UF6}: colour 0xD1CEBE, room temperature, GASEOUS, FT_VentRadiation(0.2) and
+     * FT_Corrosive(15). Id 30, the chemical plant's uranium hexafluoride output. The original
+     * constructor's radiation symbol and 0..5 severity values have no consumer in the port.
+     */
+    public static final HbmFluid UF6 = create("UF6", 0xD1CEBE, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.PUF6}: colour 0x4C4C4C, room temperature, GASEOUS, FT_VentRadiation(0.1) and
+     * FT_Corrosive(15). Id 31, the chemical plant's plutonium hexafluoride output.
+     */
+    public static final HbmFluid PUF6 = create("PUF6", 0x4C4C4C, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -302,6 +314,10 @@ public final class HbmFluids {
                 .addStep(300, 1, COOLANT_HOT, 1));
         COOLANT_HOT.addTraits(LIQUID, new FT_Coolable(COOLANT, 1, 1, 300)
                 .setEff(CoolingType.HEATEXCHANGER, 1.0D));
+
+        // Uranium fuel chain fluids, appended after the PWR coolant pair.
+        UF6.addTraits(new FT_VentRadiation(0.2F), new FT_Corrosive(15), GASEOUS);
+        PUF6.addTraits(new FT_VentRadiation(0.1F), new FT_Corrosive(15), GASEOUS);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

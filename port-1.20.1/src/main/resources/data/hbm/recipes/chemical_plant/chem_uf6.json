@@ -1,0 +1,38 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.uf6",
+  "duration": 100,
+  "power": 500,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_yellowcake"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/fluorite"
+      },
+      "count": 4
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:sulfur",
+      "count": 2
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "UF6",
+      "amount": 1200
+    }
+  ]
+}
