@@ -538,5 +538,15 @@
   "tile.machine_mixer.name": "工业搅拌机",
   "container.machineMixer": "工业搅拌机",
   "container.hbm.machineMixer": "工业搅拌机",
-  "hbmfluid.fracksol": "压裂液"
+  "hbmfluid.fracksol": "压裂液",
+  "death.attack.radiation": "%1$s 死于辐射",
+  "geiger.chunkRad": "当前区块辐射:",
+  "geiger.envRad": "环境总辐射量:",
+  "geiger.playerRad": "玩家辐射:",
+  "geiger.playerRes": "辐射抗性:",
+  "geiger.title": "盖革计数器",
+  "geiger.title.dosimeter": "剂量计",
+  "item.hbm.dosimeter": "剂量计",
+  "item.hbm.geiger_counter": "手持盖革计数器",
+  "effect.hbm.radiation": "辐射"
 }

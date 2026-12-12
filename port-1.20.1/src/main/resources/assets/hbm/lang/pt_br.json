@@ -538,5 +538,15 @@
   "tile.machine_mixer.name": "Misturador Industrial",
   "container.machineMixer": "Misturador Industrial",
   "container.hbm.machineMixer": "Misturador Industrial",
-  "hbmfluid.fracksol": "Solução de Fraturamento"
+  "hbmfluid.fracksol": "Solução de Fraturamento",
+  "death.attack.radiation": "%1$s morreu por envenenamento por radiação.",
+  "geiger.chunkRad": "Radiação atual do chunk:",
+  "geiger.envRad": "Radiação ambiental total:",
+  "geiger.playerRad": "Contaminação do jogador:",
+  "geiger.playerRes": "Resistência do jogador:",
+  "geiger.title": "CONTADOR GEIGER",
+  "geiger.title.dosimeter": "DOSÍMETRO",
+  "item.hbm.dosimeter": "Dosímetro",
+  "item.hbm.geiger_counter": "Contador Geiger Portátil",
+  "effect.hbm.radiation": "Contaminado"
 }

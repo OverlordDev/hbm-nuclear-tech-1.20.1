@@ -538,5 +538,15 @@
   "tile.machine_mixer.name": "工業用混合機",
   "container.machineMixer": "工業用混合機",
   "container.hbm.machineMixer": "工業用混合機",
-  "hbmfluid.fracksol": "水圧破砕用溶液"
+  "hbmfluid.fracksol": "水圧破砕用溶液",
+  "death.attack.radiation": "%1$sは放射線中毒で死亡した",
+  "geiger.chunkRad": "現在のチャンク放射線量：",
+  "geiger.envRad": "総環境放射線量：",
+  "geiger.playerRad": "プレイヤー総吸線量：",
+  "geiger.playerRes": "プレイヤー放射線耐性：",
+  "geiger.title": "ガイガーカウンター",
+  "geiger.title.dosimeter": "線量計",
+  "item.hbm.dosimeter": "線量計",
+  "item.hbm.geiger_counter": "携帯用ガイガーカウンター",
+  "effect.hbm.radiation": "汚染"
 }

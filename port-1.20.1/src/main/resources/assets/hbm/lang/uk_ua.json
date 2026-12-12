@@ -538,5 +538,15 @@
   "tile.machine_mixer.name": "Промисловий змішувач",
   "container.machineMixer": "Промисловий змішувач",
   "container.hbm.machineMixer": "Промисловий змішувач",
-  "hbmfluid.fracksol": "Розчин для гідророзриву пласта"
+  "hbmfluid.fracksol": "Розчин для гідророзриву пласта",
+  "death.attack.radiation": "%1$s помер від радіаційного отруєння.",
+  "geiger.chunkRad": "Поточний рівень радіації в чанку:",
+  "geiger.envRad": "Загальний рівень радіації довкілля:",
+  "geiger.playerRad": "Рівень опромінення гравця:",
+  "geiger.playerRes": "Рівень захищеності гравця:",
+  "geiger.title": "ЛІЧИЛЬНИК ГЕЙГЕРА",
+  "geiger.title.dosimeter": "ДОЗИМЕТР",
+  "item.hbm.dosimeter": "Дозиметр",
+  "item.hbm.geiger_counter": "Ручний лічильник Гейгера",
+  "effect.hbm.radiation": "Опромінення"
 }

@@ -19,6 +19,7 @@ import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.material.armor.ArmorRegistration;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.hazmat.HazmatRegistration;
+import com.hbm.port.radiation.RadiationRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
 import com.hbm.port.material.parts2.Parts2Registration;
 import com.hbm.port.material.tool.ToolRegistration;
@@ -217,6 +218,7 @@ public class HbmPort {
         ExtraMaterialsRegistration.register(modBus);
         ArmorRegistration.register(modBus);
         HazmatRegistration.register(modBus);
+        RadiationRegistration.register(modBus);
         ToolRegistration.register(modBus);
         MiscMaterials.register(modBus);
         PressRegistration.register(modBus);

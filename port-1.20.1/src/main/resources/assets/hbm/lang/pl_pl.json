@@ -527,5 +527,15 @@
   "tile.machine_mixer.name": "Industrial Mixer",
   "container.machineMixer": "Mikser przemysłowy",
   "container.hbm.machineMixer": "Mikser przemysłowy",
-  "hbmfluid.fracksol": "Roztwór do szczelinowania"
+  "hbmfluid.fracksol": "Roztwór do szczelinowania",
+  "death.attack.radiation": "%1$s zmarł w wyniku zatrucia popromiennego.",
+  "geiger.chunkRad": "Bieżące promieniowanie chunka:",
+  "geiger.envRad": "Całkowite promieniowanie środowiskowe:",
+  "geiger.playerRad": "Skażenie gracza:",
+  "geiger.playerRes": "Odporność gracza:",
+  "geiger.title": "LICZNIK GEIGERA",
+  "geiger.title.dosimeter": "DOZYMETR",
+  "item.hbm.dosimeter": "Dosimeter",
+  "item.hbm.geiger_counter": "Handheld Geiger Counter",
+  "effect.hbm.radiation": "Contaminated"
 }

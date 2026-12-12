@@ -532,5 +532,15 @@
   "tile.machine_mixer.name": "Industrial Mixer",
   "container.machineMixer": "Industrial Mixer",
   "container.hbm.machineMixer": "Industrial Mixer",
-  "hbmfluid.fracksol": "Fracking Solution"
+  "hbmfluid.fracksol": "Fracking Solution",
+  "death.attack.radiation": "%1$s died from radiation poisoning.",
+  "geiger.chunkRad": "Current chunk radiation:",
+  "geiger.envRad": "Total environmental radiation:",
+  "geiger.playerRad": "Player contamination:",
+  "geiger.playerRes": "Player resistance:",
+  "geiger.title": "GEIGER COUNTER",
+  "geiger.title.dosimeter": "DOSIMETER",
+  "item.hbm.dosimeter": "Dosimeter",
+  "item.hbm.geiger_counter": "Handheld Geiger Counter",
+  "effect.hbm.radiation": "Contaminated"
 }

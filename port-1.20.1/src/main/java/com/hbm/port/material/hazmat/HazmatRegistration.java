@@ -2,7 +2,6 @@ package com.hbm.port.material.hazmat;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.material.armor.HbmArmorMaterial;
-import com.hbm.port.radiation.RadiationRegistration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -103,7 +102,6 @@ public final class HazmatRegistration {
         if (registered) return;
         registered = true;
         ITEMS.register(modBus);
-        RadiationRegistration.register(modBus);
         modBus.addListener(HazmatRegistration::addCreativeItems);
     }
 
