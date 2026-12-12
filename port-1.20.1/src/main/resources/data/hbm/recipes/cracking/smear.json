@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cracking",
+  "input": {
+    "fluid": "SMEAR"
+  },
+  "output1": {
+    "fluid": "NAPHTHA",
+    "amount": 60
+  },
+  "output2": {
+    "fluid": "PETROLEUM",
+    "amount": 40
+  }
+}

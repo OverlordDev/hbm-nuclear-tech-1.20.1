@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_catalytic_cracker": "触媒式分解塔",
+  "tile.machine_catalytic_cracker.name": "触媒式分解塔",
+  "hbmfluid.aromatics": "芳香族炭化水素",
+  "hbmfluid.unsaturateds": "不飽和炭化水素",
+  "hbmfluid.kerosene": "ケロシン",
+  "hbmfluid.crackoil": "分解原油"
+}

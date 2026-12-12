@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cracking",
+  "input": {
+    "fluid": "GAS"
+  },
+  "output1": {
+    "fluid": "PETROLEUM",
+    "amount": 30
+  },
+  "output2": {
+    "fluid": "UNSATURATEDS",
+    "amount": 20
+  }
+}

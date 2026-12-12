@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cracking",
+  "input": {
+    "fluid": "BITUMEN"
+  },
+  "output1": {
+    "fluid": "OIL",
+    "amount": 80
+  },
+  "output2": {
+    "fluid": "AROMATICS",
+    "amount": 20
+  }
+}

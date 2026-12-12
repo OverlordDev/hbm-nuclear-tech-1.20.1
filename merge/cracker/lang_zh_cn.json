@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_catalytic_cracker": "催化裂化塔",
+  "tile.machine_catalytic_cracker.name": "催化裂化塔",
+  "hbmfluid.aromatics": "芳香烃",
+  "hbmfluid.unsaturateds": "不饱和烃",
+  "hbmfluid.kerosene": "煤油",
+  "hbmfluid.crackoil": "裂化油"
+}

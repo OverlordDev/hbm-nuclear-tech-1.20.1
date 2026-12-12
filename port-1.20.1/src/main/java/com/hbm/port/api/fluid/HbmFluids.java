@@ -31,8 +31,10 @@ import java.util.Map;
  * {@link #SPENTSTEAM}, {@link #OIL}, {@link #GAS}, {@link #DIESEL} and the five oil fractions
  * {@link #HOTOIL}, {@link #HEAVYOIL}, {@link #NAPHTHA}, {@link #LIGHTOIL} and {@link #PETROLEUM}
  * exist, plus the three electrolyser fluids {@link #HYDROGEN}, {@link #OXYGEN} and
- * {@link #NITRIC_ACID}, the mixer output {@link #FRACKSOL} and the two fractioning tower products
- * {@link #BITUMEN} and {@link #SMEAR}. Adding the full 1.7.10 table would
+ * {@link #NITRIC_ACID}, the mixer output {@link #FRACKSOL}, the two fractioning tower products
+ * {@link #BITUMEN} and {@link #SMEAR} and the four catalytic cracking fluids
+ * {@link #AROMATICS}, {@link #UNSATURATEDS}, {@link #KEROSENE} and {@link #CRACKOIL}. Adding the
+ * full 1.7.10 table would
  * register ~150 ids that no ported machine can use yet; further fluids are added together with the
  * machines that consume them. Ids are assigned in declaration order and never reused, so
  * {@link #NONE} is 0, {@link #AIRBLAST} is
@@ -40,10 +42,12 @@ import java.util.Map;
  * {@link #OIL} is 6, {@link #GAS} is 7, {@link #DIESEL} is 8, {@link #HOTOIL} is 9,
  * {@link #HEAVYOIL} is 10, {@link #NAPHTHA} is 11, {@link #LIGHTOIL} is 12, {@link #PETROLEUM} is
  * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15, {@link #NITRIC_ACID} is 16,
- * {@link #FRACKSOL} is 17, {@link #BITUMEN} is 18 and {@link #SMEAR} is 19. DIESEL, the oil
- * fractions, the electrolyser fluids and the fractioning products are appended
- * instead of taking their original table slots so the ids of the already-ported fluids stay
- * stable.</p>
+ * {@link #FRACKSOL} is 17, {@link #BITUMEN} is 18, {@link #SMEAR} is 19,
+ * {@link #AROMATICS} is 20, {@link #UNSATURATEDS} is 21, {@link #KEROSENE} is 22 and
+ * {@link #CRACKOIL} is 23. DIESEL, the oil
+ * fractions, the electrolyser fluids, the fractioning products and the cracking fluids are
+ * appended instead of taking their original table slots so the ids of the already-ported fluids
+ * stay stable.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
@@ -152,6 +156,34 @@ public final class HbmFluids {
      * registry. The original canister colour 0x624F3B belongs to the unported container layer.
      */
     public static final HbmFluid SMEAR = create("SMEAR", 0x190F01, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.AROMATICS}: colour 0x68A09A, room temperature, FT_Flammable(25,000), LIQUID,
+     * VISCOUS and P_GAS. Id 20, the light product of the BITUMEN cracking pair. The original
+     * {@code CD_Gastank} colour pair (0x68A09A, 0xEDCF27) belongs to the unported container layer.
+     */
+    public static final HbmFluid AROMATICS = create("AROMATICS", 0x68A09A, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.UNSATURATEDS}: colour 0x628FAE, room temperature, FT_Flammable(1,000,000),
+     * GASEOUS and P_GAS. Id 21, the light product of the GAS cracking pair. The original comment
+     * notes that acetylene burns as hot as satan's asshole; the constructor value 1,000,000 is the
+     * one carried here, the later {@code registerCalculatedFuel} pass is omitted with the unported
+     * fuel registry.
+     */
+    public static final HbmFluid UNSATURATEDS = create("UNSATURATEDS", 0x628FAE, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.KEROSENE}: colour 0xffa5d2, room temperature, FT_Flammable(300,000),
+     * FT_Combustible(AERO, 1,250,000), LIQUID and P_FUEL. Id 22, the light product of the DIESEL
+     * cracking pair and the input of the single-output KEROSENE entry.
+     */
+    public static final HbmFluid KEROSENE = create("KEROSENE", 0xFFA5D2, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.CRACKOIL}: colour 0x020202, room temperature, FT_Flammable(10,000), LIQUID,
+     * VISCOUS and P_OIL. Id 23, the heavy product of the OIL cracking pair. The original
+     * {@code setupCustom} pass adds an {@code FT_Heatable} step to HOTCRACKOIL
+     * ({@code 10 TU, 1 mB in, 1 mB out}); that target fluid is not ported, so the step is omitted
+     * like the other steps whose produced fluid does not exist yet.
+     */
+    public static final HbmFluid CRACKOIL = create("CRACKOIL", 0x020202, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -207,6 +239,12 @@ public final class HbmFluids {
         // Fractioning tower products, appended after FRACKSOL.
         BITUMEN.addTraits(LIQUID, VISCOUS, P_OIL);
         SMEAR.addTraits(new FT_Flammable(50_000), LIQUID, VISCOUS, P_OIL);
+
+        // Catalytic cracking tower fluids, appended after SMEAR.
+        AROMATICS.addTraits(new FT_Flammable(25_000), LIQUID, VISCOUS, P_GAS);
+        UNSATURATEDS.addTraits(new FT_Flammable(1_000_000), GASEOUS, P_GAS);
+        KEROSENE.addTraits(new FT_Flammable(300_000), new FT_Combustible(FuelGrade.AERO, 1_250_000), LIQUID, P_FUEL);
+        CRACKOIL.addTraits(new FT_Flammable(10_000), LIQUID, VISCOUS, P_OIL);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;
