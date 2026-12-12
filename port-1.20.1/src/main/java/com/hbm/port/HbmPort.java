@@ -18,6 +18,7 @@ import com.hbm.port.material.NetherOres;
 import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.material.armor.ArmorRegistration;
 import com.hbm.port.material.circuit.CircuitRegistration;
+import com.hbm.port.material.coltan.ColtanRegistration;
 import com.hbm.port.material.hazmat.HazmatRegistration;
 import com.hbm.port.radiation.RadiationRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
@@ -219,6 +220,7 @@ public class HbmPort {
         Parts2Registration.register(modBus);
         CircuitRegistration.register(modBus);
         ExtraMaterialsRegistration.register(modBus);
+        ColtanRegistration.register(modBus);
         ArmorRegistration.register(modBus);
         HazmatRegistration.register(modBus);
         RadiationRegistration.register(modBus);

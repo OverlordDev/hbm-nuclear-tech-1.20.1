@@ -561,5 +561,14 @@
   "hbmfluid.aromatics": "芳香族炭化水素",
   "hbmfluid.unsaturateds": "不飽和炭化水素",
   "hbmfluid.kerosene": "ケロシン",
-  "hbmfluid.crackoil": "分解原油"
+  "hbmfluid.crackoil": "分解原油",
+  "item.hbm.fragment_coltan": "コルタン",
+  "item.hbm.powder_coltan": "精製されたタンタライト",
+  "item.hbm.powder_coltan_ore": "砕かれたコルタン",
+  "item.hbm.gem_tantalium": "タンタル多結晶",
+  "item.hbm.dust": "塵",
+  "block.hbm.ore_coltan": "コルタン鉱石",
+  "block.hbm.block_coltan": "コルタンブロック",
+  "hbmfluid.peroxide": "過酸化水素",
+  "hbmfluid.pain": "パンデモニウム(III) タンタル溶液"
 }

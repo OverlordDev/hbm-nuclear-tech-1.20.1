@@ -11,10 +11,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -32,11 +28,8 @@ import net.minecraftforge.registries.RegistryObject;
  * beacon-base block tag entry in 1.20.1. The ore drops are a loot table (fragment, one per ore,
  * fortune and silk touch included), so no custom block class is needed.</p>
  *
- * <p>{@code HbmPort} is not modified by this slice. The class subscribes itself to the mod bus and
- * calls {@link #register(IEventBus)} from {@link FMLConstructModEvent}, which runs before the
- * registry events, so the deferred registers are attached without touching the main mod class.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ColtanRegistration {
     /** ModItems entries: ore fragment, purified tantalite, crushed coltan, tantalum polycrystal, dust. */
     public static final String[] ITEM_NAMES = {
@@ -76,12 +69,6 @@ public final class ColtanRegistration {
         ITEMS.register(modBus);
         BLOCKS.register(modBus);
         modBus.addListener(ColtanRegistration::addCreativeItems);
-    }
-
-    /** Called from the mod lifecycle so this slice needs no edit to {@code HbmPort}. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static Item item(String name) {

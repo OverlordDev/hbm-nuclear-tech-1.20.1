@@ -561,5 +561,14 @@
   "hbmfluid.aromatics": "Aromatische Kohlenwasserstoffe",
   "hbmfluid.unsaturateds": "Ungesättigte Kohlenwasserstoffe",
   "hbmfluid.kerosene": "Kerosin",
-  "hbmfluid.crackoil": "Crack-Öl"
+  "hbmfluid.crackoil": "Crack-Öl",
+  "item.hbm.fragment_coltan": "Coltan",
+  "item.hbm.powder_coltan": "Gereinigtes Tantalit",
+  "item.hbm.powder_coltan_ore": "Gebrochenes Coltan",
+  "item.hbm.gem_tantalium": "Tantal-Polykristall",
+  "item.hbm.dust": "Staub",
+  "block.hbm.ore_coltan": "Coltanerz",
+  "block.hbm.block_coltan": "Coltanblock",
+  "hbmfluid.peroxide": "Wasserstoffperoxid",
+  "hbmfluid.pain": "Pandemonium(III)tantalit-Lösung"
 }
