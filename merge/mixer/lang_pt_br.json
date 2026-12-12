@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_mixer": "Misturador Industrial",
+  "tile.machine_mixer.name": "Misturador Industrial",
+  "container.machineMixer": "Misturador Industrial",
+  "container.hbm.machineMixer": "Misturador Industrial",
+  "hbmfluid.fracksol": "Solução de Fraturamento"
+}

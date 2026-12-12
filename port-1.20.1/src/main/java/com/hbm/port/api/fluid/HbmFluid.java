@@ -9,8 +9,8 @@ import java.util.Map;
 
 /**
  * Port of {@code com.hbm.inventory.fluid.FluidType}, reduced to the data the fluid network needs:
- * a stable numeric id, the internal name, the approximate colour, the temperature and the trait
- * map.
+ * a stable numeric id, the internal name, the approximate colour, the temperature, the acid flag
+ * and the trait map.
  *
  * <p>The 1.7.10 class registered every instance into a global registry from its own constructor;
  * here the registry lives in {@link HbmFluids}. Instances are therefore only created by that class
@@ -34,6 +34,7 @@ public final class HbmFluid {
     private final int color;
     private final int temperature;
     private final Map<Class<? extends FluidTrait>, FluidTrait> traits = new HashMap<>();
+    private boolean acid;
 
     HbmFluid(int id, String name, int color, int temperature) {
         this.id = id;
@@ -73,6 +74,21 @@ public final class HbmFluid {
     /** {@code FluidType.addTraits(FluidTrait...)}. */
     public HbmFluid addTraits(FluidTrait... traits) {
         for (FluidTrait trait : traits) this.addTrait(trait);
+        return this;
+    }
+
+    /**
+     * The {@code EnumSymbol.ACID} bit of the original {@code FluidType}. The other symbol bits
+     * (pressure, flammability, reactivity) have no consumer in the port yet, so only the acid flag
+     * is carried.
+     */
+    public boolean isAcid() {
+        return this.acid;
+    }
+
+    /** Marks the fluid as corrosive/acidic, the original {@code EnumSymbol.ACID} argument. */
+    public HbmFluid withAcid() {
+        this.acid = true;
         return this;
     }
 
