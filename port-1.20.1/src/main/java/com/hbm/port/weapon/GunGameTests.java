@@ -175,7 +175,8 @@ public class GunGameTests {
             }
         }
         double speed = beams.get(0).getDeltaMovement().length();
-        if (Math.abs(speed - 4.5D) > 0.1D) {
+        /* 4.5 blocks/tick plus the original per-axis Gaussian; 0.25 is a ~7 sigma bound. */
+        if (Math.abs(speed - 4.5D) > 0.25D) {
             helper.fail("The first beam does not travel at the original 4.5 blocks/tick: " + speed); return;
         }
         for (B92BeamEntity beam : beams) beam.discard();

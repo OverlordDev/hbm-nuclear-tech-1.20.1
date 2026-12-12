@@ -7,7 +7,9 @@ import net.minecraft.world.item.Item;
 
 /**
  * Port of {@code com.hbm.items.weapon.sedna.BulletConfig}. Only the data needed by the projectile
- * path is kept; the renderer, casing, ricochet and config-sync hooks of the original are gone.
+ * path is kept; the renderer, casing and config-sync hooks of the original are gone. Ricochet,
+ * penetration, headshot, black-powder, armor values and impact specials are kept as data because
+ * the black-powder slice uses them.
  *
  * <p>The original {@code EntityBulletBaseNT} rolled {@code dmgMin..dmgMax} for every hit, while the
  * Sedna {@code EntityBulletBaseMK4} took its base damage from the receiver and multiplied it by
@@ -22,6 +24,8 @@ public class BulletConfig {
     public final int id;
     /** Item consumed from the inventory by a magazine, or null for built-in energy. */
     public Item ammoItem;
+    /** Port-only: the ammo constant whose registry item feeds this config. */
+    public EnumAmmo ammoType;
     public float velocity = 10F;
     public float spread = 0F;
     public float wear = 1F;
@@ -39,6 +43,18 @@ public class BulletConfig {
     public boolean doesPenetrate = false;
     public boolean isSpectral = false;
     public int selfDamageDelay = 2;
+    /** Original {@code armorThresholdNegation}; the port has no armor resistance handler. */
+    public float armorThresholdNegation = 0F;
+    /** Original {@code armorPiercingPercent}; the port has no armor resistance handler. */
+    public float armorPiercingPercent = 0F;
+    /** Original {@code ricochetAngle} in degrees off the block face plane. */
+    public float ricochetAngle = 5F;
+    public int maxRicochetCount = 2;
+    /** Whether damage lost on penetration is subtracted from the projectile's remaining damage. */
+    public boolean damageFalloffByPen = true;
+    /** Original black-powder flag: only drives the muzzle smoke effect. */
+    public boolean blackPowder = false;
+    public ImpactEffect impactEffect = ImpactEffect.NONE;
 
     public BulletConfig() {
         this.id = CONFIGS.size();
@@ -46,6 +62,12 @@ public class BulletConfig {
     }
 
     public BulletConfig setItem(Item ammo) { this.ammoItem = ammo; return this; }
+    public BulletConfig setAmmo(EnumAmmo ammo) { this.ammoType = ammo; return this; }
+    /** The ammo item, resolved lazily because items only exist during the registry event. */
+    public Item getAmmoItem() {
+        if (this.ammoItem != null) return this.ammoItem;
+        return this.ammoType == null ? null : this.ammoType.item();
+    }
     public BulletConfig setVel(float velocity) { this.velocity = velocity; return this; }
     public BulletConfig setSpread(float spread) { this.spread = spread; return this; }
     public BulletConfig setWear(float wear) { this.wear = wear; return this; }
@@ -61,6 +83,21 @@ public class BulletConfig {
     public BulletConfig setDoesPenetrate(boolean doesPenetrate) { this.doesPenetrate = doesPenetrate; return this; }
     public BulletConfig setSpectral(boolean isSpectral) { this.isSpectral = isSpectral; return this; }
     public BulletConfig setSelfDamageDelay(int selfDamageDelay) { this.selfDamageDelay = selfDamageDelay; return this; }
+    public BulletConfig setThresholdNegation(float armorThresholdNegation) { this.armorThresholdNegation = armorThresholdNegation; return this; }
+    public BulletConfig setArmorPiercing(float armorPiercingPercent) { this.armorPiercingPercent = armorPiercingPercent; return this; }
+    public BulletConfig setRicochetAngle(float ricochetAngle) { this.ricochetAngle = ricochetAngle; return this; }
+    public BulletConfig setRicochetCount(int maxRicochetCount) { this.maxRicochetCount = maxRicochetCount; return this; }
+    public BulletConfig setDamageFalloffByPen(boolean damageFalloffByPen) { this.damageFalloffByPen = damageFalloffByPen; return this; }
+    public BulletConfig setBlackPowder(boolean blackPowder) { this.blackPowder = blackPowder; return this; }
+    public BulletConfig setImpact(ImpactEffect impactEffect) { this.impactEffect = impactEffect; return this; }
+
+    /** On-impact specials of the original bullet lambdas; only the ported parts are listed. */
+    public enum ImpactEffect {
+        NONE,
+        EXPLODE,
+        PHOSPHORUS,
+        ANTHRAX
+    }
 
     /** Damage roll for one projectile, using the world's random like the original bullet did. */
     public float rollDamage(RandomSource random) {

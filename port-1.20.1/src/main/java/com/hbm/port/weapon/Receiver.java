@@ -33,6 +33,9 @@ public class Receiver {
     protected int reloadCycleDuration;
     protected int reloadEndDuration;
     protected int jamDuration;
+    protected double offsetForward;
+    protected double offsetHeight;
+    protected double offsetSide;
     protected String fireSound;
     protected float fireVolume = 1F;
     protected float firePitch = 1F;
@@ -57,6 +60,13 @@ public class Receiver {
     public Receiver reloadOnEmpty(boolean reload) { this.reloadOnEmpty = reload; return this; }
     public Receiver mag(IMagazine magazine) { this.magazine = magazine; return this; }
     public Receiver jam(int jam) { this.jamDuration = jam; return this; }
+    /** Original {@code offset(forward, height, side)} muzzle offset, in blocks. */
+    public Receiver offset(double forward, double height, double side) {
+        this.offsetForward = forward;
+        this.offsetHeight = height;
+        this.offsetSide = side;
+        return this;
+    }
     public Receiver canFire(BiFunction<ItemStack, LambdaContext, Boolean> lambda) { this.canFire = lambda; return this; }
     public Receiver fire(BiConsumer<ItemStack, LambdaContext> lambda) { this.onFire = lambda; return this; }
 
@@ -95,6 +105,9 @@ public class Receiver {
     public int getReloadCycleDuration(ItemStack stack) { return reloadCycleDuration; }
     public int getReloadEndDuration(ItemStack stack) { return reloadEndDuration; }
     public int getJamDuration(ItemStack stack) { return jamDuration; }
+    public double getOffsetForward(ItemStack stack) { return offsetForward; }
+    public double getOffsetHeight(ItemStack stack) { return offsetHeight; }
+    public double getOffsetSide(ItemStack stack) { return offsetSide; }
     public String getFireSound(ItemStack stack) { return fireSound; }
     public float getFireVolume(ItemStack stack) { return fireVolume; }
     public float getFirePitch(ItemStack stack) { return firePitch; }
