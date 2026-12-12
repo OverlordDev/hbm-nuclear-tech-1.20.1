@@ -486,5 +486,9 @@
   "container.hbm.machineElectrolyser": "Maszyna do elektrolizy",
   "hbmfluid.hydrogen": "Ciekły wodór",
   "hbmfluid.oxygen": "Ciekły tlen",
-  "hbmfluid.nitric_acid": "Kwas azotowy"
+  "hbmfluid.nitric_acid": "Kwas azotowy",
+  "tile.machine_chemical_plant.name": "Chemical Plant",
+  "block.hbm.machine_chemical_plant": "Chemical Plant",
+  "container.machineChemicalPlant": "Chemical Plant",
+  "container.hbm.machineChemicalPlant": "Chemical Plant"
 }

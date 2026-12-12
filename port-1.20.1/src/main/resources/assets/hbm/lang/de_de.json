@@ -497,5 +497,9 @@
   "container.hbm.machineElectrolyser": "Electrolysegerät",
   "hbmfluid.hydrogen": "Flüssiger Wasserstoff",
   "hbmfluid.oxygen": "Flüssiger Sauerstoff",
-  "hbmfluid.nitric_acid": "Salpetersäure"
+  "hbmfluid.nitric_acid": "Salpetersäure",
+  "tile.machine_chemical_plant.name": "Chemiewerk",
+  "block.hbm.machine_chemical_plant": "Chemiewerk",
+  "container.machineChemicalPlant": "Chemiewerk",
+  "container.hbm.machineChemicalPlant": "Chemiewerk"
 }

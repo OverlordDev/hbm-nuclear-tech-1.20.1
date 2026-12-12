@@ -491,5 +491,9 @@
   "container.hbm.machineElectrolyser": "Electrolysis Machine",
   "hbmfluid.hydrogen": "Liquid Hydrogen",
   "hbmfluid.oxygen": "Liquid Oxygen",
-  "hbmfluid.nitric_acid": "Nitric Acid"
+  "hbmfluid.nitric_acid": "Nitric Acid",
+  "tile.machine_chemical_plant.name": "Chemical Plant",
+  "block.hbm.machine_chemical_plant": "Chemical Plant",
+  "container.machineChemicalPlant": "Chemical Plant",
+  "container.hbm.machineChemicalPlant": "Chemical Plant"
 }

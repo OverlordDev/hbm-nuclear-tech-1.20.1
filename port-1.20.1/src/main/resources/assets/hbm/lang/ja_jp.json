@@ -497,5 +497,9 @@
   "container.hbm.machineElectrolyser": "電気分解装置",
   "hbmfluid.hydrogen": "液体水素",
   "hbmfluid.oxygen": "液体酸素",
-  "hbmfluid.nitric_acid": "硝酸"
+  "hbmfluid.nitric_acid": "硝酸",
+  "tile.machine_chemical_plant.name": "化学プラント",
+  "block.hbm.machine_chemical_plant": "化学プラント",
+  "container.machineChemicalPlant": "化学プラント",
+  "container.hbm.machineChemicalPlant": "化学プラント"
 }

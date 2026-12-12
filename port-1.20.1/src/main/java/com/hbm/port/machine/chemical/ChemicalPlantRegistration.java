@@ -14,10 +14,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -26,12 +22,8 @@ import net.minecraftforge.registries.RegistryObject;
  * Registration of the chemical plant, its invisible parts, block entities, menu and the
  * {@code hbm:chemical_plant} recipe type.
  *
- * <p>{@link #register(IEventBus)} is the port's usual explicit entry point. Because this slice
- * must not touch {@code HbmPort.java}, the class also subscribes itself to the mod bus and calls
- * that entry point on {@link FMLConstructModEvent}; the idempotence guard makes the eventual
- * explicit integration call harmless.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ChemicalPlantRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -82,11 +74,6 @@ public final class ChemicalPlantRegistration {
         RECIPE_SERIALIZERS.register(modBus);
         RECIPE_TYPES.register(modBus);
         modBus.addListener(ChemicalPlantRegistration::addCreativeItems);
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

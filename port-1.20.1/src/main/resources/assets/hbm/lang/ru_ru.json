@@ -497,5 +497,9 @@
   "container.hbm.machineElectrolyser": "Электролизёр",
   "hbmfluid.hydrogen": "Жидкий водород",
   "hbmfluid.oxygen": "Жидкий кислород",
-  "hbmfluid.nitric_acid": "Азотная кислота"
+  "hbmfluid.nitric_acid": "Азотная кислота",
+  "tile.machine_chemical_plant.name": "Химическая установка",
+  "block.hbm.machine_chemical_plant": "Химическая установка",
+  "container.machineChemicalPlant": "Химическая установка",
+  "container.hbm.machineChemicalPlant": "Химическая установка"
 }
