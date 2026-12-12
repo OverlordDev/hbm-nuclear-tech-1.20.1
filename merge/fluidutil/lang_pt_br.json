@@ -1,0 +1,12 @@
+{
+  "tile.pump_electric.name": "Bomba Elétrica de Água Subterrânea",
+  "block.hbm.pump_electric": "Bomba Elétrica de Água Subterrânea",
+  "tile.pump_steam.name": "Bomba de Água Subterrânea a Vapor",
+  "block.hbm.pump_steam": "Bomba de Água Subterrânea a Vapor",
+  "tile.machine_compressor.name": "Compressor",
+  "block.hbm.machine_compressor": "Compressor",
+  "tile.machine_compressor_compact.name": "Compressor Compacto",
+  "block.hbm.machine_compressor_compact": "Compressor Compacto",
+  "container.machineCompressor": "Compressor",
+  "container.hbm.machineCompressor": "Compressor"
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:pump_steam",
+    "hbm:pump_electric",
+    "hbm:machine_compressor",
+    "hbm:machine_compressor_compact"
+  ]
+}

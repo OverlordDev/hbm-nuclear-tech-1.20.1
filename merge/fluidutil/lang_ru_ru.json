@@ -1,0 +1,12 @@
+{
+  "tile.pump_electric.name": "Электрический насос для грунтовых вод",
+  "block.hbm.pump_electric": "Электрический насос для грунтовых вод",
+  "tile.pump_steam.name": "Паровой насос для грунтовых вод",
+  "block.hbm.pump_steam": "Паровой насос для грунтовых вод",
+  "tile.machine_compressor.name": "Компрессор",
+  "block.hbm.machine_compressor": "Компрессор",
+  "tile.machine_compressor_compact.name": "Компактный компрессор",
+  "block.hbm.machine_compressor_compact": "Компактный компрессор",
+  "container.machineCompressor": "Компрессор",
+  "container.hbm.machineCompressor": "Компрессор"
+}
