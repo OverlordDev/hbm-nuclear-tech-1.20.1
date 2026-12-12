@@ -68,7 +68,7 @@ public final class ChemicalPlantRecipes {
             "chem.meatprocessing", "chem.rustysteel", "chem.biosolidfuel", "chem.biooilsolidfuel",
             "chem.oilelectrodes", "chem.lubeelectrodes", "chem.sulfuricacid", "chem.nitricacid",
             "chem.birkeland", "chem.schrabidic", "chem.schrabidate", "chem.cordite", "chem.rocketfuel", "chem.dynamite", "chem.tnt", "chem.tatb",
-            "chem.c4", "chem.napalm", "chem.laminate", "chem.polarized", "chem.yellowcake", "chem.uf6",
-            "chem.puf6", "chem.sas3", "chem.balefire", "chem.dhc", "chem.agar", "chem.anthraxrecycling",
+            "chem.c4", "chem.napalm", "chem.laminate", "chem.polarized", "chem.sas3", "chem.balefire",
+            "chem.dhc", "chem.agar", "chem.anthraxrecycling",
             "chem.growinertanthrax", "chem.growmutatedanthrax", "chem.mutateanthrax", "chem.osmiridiumdeath");
 }
