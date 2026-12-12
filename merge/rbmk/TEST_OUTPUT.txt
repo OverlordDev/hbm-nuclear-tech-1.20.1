@@ -1,0 +1,22 @@
+[20:21:13] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/4428, l='ServerLevel[world]', x=10.50, y=-57.50, z=1425.50] died, message: 'Villager blew up'
+[20:21:13] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[20:21:13] [Server thread/INFO] [minecraft/GameTestServer]: ========= 664 GAME TESTS COMPLETE ======================
+[20:21:13] [Server thread/INFO] [minecraft/GameTestServer]: All 664 required tests passed :)
+[20:21:13] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[20:21:13] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:21:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[20:21:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:21:18] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:21:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:21:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:21:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[20:21:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:21:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:21:24] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:21:25] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-rbmk/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 8s
+6 actionable tasks: 5 executed, 1 up-to-date
+Configuration cache entry reused.
