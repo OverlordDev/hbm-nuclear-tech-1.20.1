@@ -11,15 +11,72 @@
   "weapon.sparkshoot": {
     "category": "player",
     "sounds": [
-      { "name": "weapon/sparkShoot1", "stream": false },
-      { "name": "weapon/sparkShoot2", "stream": false },
-      { "name": "weapon/sparkShoot3", "stream": false }
+      {
+        "name": "weapon/sparkShoot1",
+        "stream": false
+      },
+      {
+        "name": "weapon/sparkShoot2",
+        "stream": false
+      },
+      {
+        "name": "weapon/sparkShoot3",
+        "stream": false
+      }
     ]
   },
   "weapon.b92reload": {
     "category": "player",
     "sounds": [
-      { "name": "weapon/b92Reload", "stream": false }
+      {
+        "name": "weapon/b92Reload",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.blackpowder": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/blackPowder",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.pistol": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/pistol",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.rifle": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/rifle",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.shotgun": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/shotgun",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.44shoot": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/44Shoot",
+        "stream": false
+      }
     ]
   }
 }

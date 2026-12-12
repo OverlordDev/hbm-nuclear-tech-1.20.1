@@ -207,7 +207,9 @@ public class ItemGunBase extends Item {
         if (canFire(stack, ctx, receiver)) {
             fireConfigured(stack, ctx, 0, 0);
             if (receiver.getFireSound(stack) != null) {
-                SoundEvent sound = SoundEvent.createVariableRangeEvent(new ResourceLocation(receiver.getFireSound(stack)));
+                /* 1.7.10 resource locations were case-insensitive; 1.20.1 rejects uppercase. */
+                SoundEvent sound = SoundEvent.createVariableRangeEvent(
+                        new ResourceLocation(receiver.getFireSound(stack).toLowerCase(Locale.ROOT)));
                 level.playSound(null, player.getX(), player.getY(), player.getZ(), sound, SoundSource.PLAYERS,
                         receiver.getFireVolume(stack), receiver.getFirePitch(stack));
             }
@@ -250,9 +252,13 @@ public class ItemGunBase extends Item {
     }
 
     /**
-     * Spawns up to {@code projectiles} projectiles from the receiver, consuming one round per shot
-     * and adding wear. {@code divergence} holds the extra per-projectile perturbation used by the
-     * B92's charge mechanic (0.2 per additional beam, capped at 1 in {@code ItemGunB92}).
+     * Spawns the projectile group of one trigger pull. The original {@code Lego.doStandardFire}
+     * rolled {@code projectilesMin..projectilesMax}, multiplied by the receiver's split factor,
+     * spawned all of them and then consumed exactly one round and added wear once. The B92's
+     * single-projectile path behaves identically with its 1..1 bullet config.
+     *
+     * <p>{@code divergence} holds the extra per-projectile perturbation used by the B92's charge
+     * mechanic (0.2 per additional beam, capped at 1 in {@code ItemGunB92}).</p>
      */
     public int fireConfigured(ItemStack stack, LambdaContext ctx, int receiverIndex, float... divergence) {
         GunConfig config = ctx.config;
@@ -263,22 +269,36 @@ public class ItemGunBase extends Item {
         BulletConfig bullet = magazine.getType(stack, ctx.inventory);
         if (bullet == null || magazine.getAmount(stack, ctx.inventory) <= 0) return 0;
 
+        int shots = bullet.projectilesMin;
+        if (bullet.projectilesMax > bullet.projectilesMin) {
+            shots += ctx.entity.getRandom().nextInt(bullet.projectilesMax - bullet.projectilesMin + 1);
+        }
+        shots = Math.max(1, (int) (shots * receiver.getSplitProjectiles(stack)));
+        float wearDamage = getWearDamageFactor(stack, config, index);
         int fired = 0;
-        int shots = Math.max(1, (int) (bullet.projectilesMin * receiver.getSplitProjectiles(stack)));
         for (int i = 0; i < shots; i++) {
-            if (magazine.getAmount(stack, ctx.inventory) <= 0) break;
-            float damage = receiver.getBaseDamage(stack) * bullet.damageMult * bullet.rollDamage(ctx.entity.getRandom());
+            float damage = receiver.getBaseDamage(stack) * wearDamage * bullet.damageMult
+                    * bullet.rollDamage(ctx.entity.getRandom());
             float spread = computeSpread(stack, config, receiver, bullet, index);
             float extra = divergence.length == 0 ? 0F : divergence[Math.min(i, divergence.length - 1)];
             if (!spawnProjectile(ctx, bullet, damage, spread, extra)) break;
-            magazine.useUpAmmo(stack, ctx.inventory, 1);
             fired++;
         }
         if (fired > 0) {
-            setWear(stack, index, Math.min(getWear(stack, index) + bullet.wear * fired, config.getDurability(stack)));
+            magazine.useUpAmmo(stack, ctx.inventory, 1);
+            setWear(stack, index, Math.min(getWear(stack, index) + bullet.wear, config.getDurability(stack)));
             if (receiver.getOnFire(stack) != null) receiver.getOnFire(stack).accept(stack, ctx);
         }
         return fired;
+    }
+
+    /** {@code Lego.getStandardWearDamage}: no penalty below 75% wear, then up to 0.5 at 100%. */
+    public float getWearDamageFactor(ItemStack stack, GunConfig config, int index) {
+        float maxDurability = config.getDurability(stack);
+        if (maxDurability <= 0F) return 1F;
+        float percent = getWear(stack, index) / maxDurability;
+        if (percent < 0.75F) return 1F;
+        return Math.max(0F, 1F - (percent - 0.75F) * 2F);
     }
 
     /** Implemented by the concrete gun; returns false when the projectile could not be created. */
