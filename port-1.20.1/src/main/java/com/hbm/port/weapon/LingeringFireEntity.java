@@ -37,6 +37,8 @@ public class LingeringFireEntity extends Entity {
 
     /** {@code EntityFireLingering.TYPE_DIESEL}. */
     public static final int TYPE_DIESEL = 0;
+    /** {@code EntityFireLingering.TYPE_PHOSPHORUS}; used by the white phosphorus grenade. */
+    public static final int TYPE_PHOSPHORUS = 2;
 
     private static final EntityDataAccessor<Integer> DATA_TYPE =
             SynchedEntityData.defineId(LingeringFireEntity.class, EntityDataSerializers.INT);
@@ -92,6 +94,9 @@ public class LingeringFireEntity extends Entity {
                 if (entity instanceof LivingEntity living) {
                     if (this.getFireType() == TYPE_DIESEL && living.getRemainingFireTicks() < 60) {
                         living.setRemainingFireTicks(60);
+                    }
+                    if (this.getFireType() == TYPE_PHOSPHORUS && living.getRemainingFireTicks() < 300) {
+                        living.setRemainingFireTicks(300);
                     }
                 } else {
                     entity.setSecondsOnFire(4);
