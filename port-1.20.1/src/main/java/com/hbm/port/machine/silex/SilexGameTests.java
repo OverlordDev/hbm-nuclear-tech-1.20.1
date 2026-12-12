@@ -86,20 +86,22 @@ public class SilexGameTests {
                 || SilexRecipes.SKIPPED_RBMK_RECIPES != 255) {
             helper.fail("The original recipe counts changed"); return;
         }
-        if (SilexRecipes.portedCount() != 9) {
-            helper.fail("Expected nine active recipes, got " + SilexRecipes.portedCount()); return;
+        // A later material slice registered the powders, dust and nuggets this table resolves, so
+        // coverage rose from the nine recipes of the first SILEX pass to twenty-eight.
+        if (SilexRecipes.portedCount() != 28) {
+            helper.fail("Expected twenty-eight active recipes, got " + SilexRecipes.portedCount()); return;
         }
         if (SilexRecipes.examinedCount() != 40) {
             helper.fail("Expected 40 enumerated recipes, got " + SilexRecipes.examinedCount()); return;
         }
-        if (SilexRecipes.skippedCount() != 286) {
-            helper.fail("Expected 286 skipped recipes, got " + SilexRecipes.skippedCount()); return;
+        if (SilexRecipes.skippedCount() != 267) {
+            helper.fail("Expected 267 skipped recipes, got " + SilexRecipes.skippedCount()); return;
         }
         var reasons = SilexRecipes.skippedReasons();
         if (reasons.getOrDefault("no rbmk_pellet_* items (255 original RBMK recipes)", 0) != 255) {
             helper.fail("The RBMK skip category is missing"); return;
         }
-        if (SilexRecipes.entries().size() != 9) { helper.fail("The entry list is not the nine active recipes"); return; }
+        if (SilexRecipes.entries().size() != 28) { helper.fail("The entry list is not the twenty-eight active recipes"); return; }
         helper.succeed();
     }
 
