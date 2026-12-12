@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:coil_copper"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_red_copper",
+      "count": 1
+    }
+  ]
+}

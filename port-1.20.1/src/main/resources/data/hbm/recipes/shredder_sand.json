@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "minecraft:sand"
+  },
+  "outputs": [
+    {
+      "item": "hbm:dust",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:dust"
+  },
+  "outputs": [
+    {
+      "item": "hbm:dust",
+      "count": 1
+    }
+  ]
+}

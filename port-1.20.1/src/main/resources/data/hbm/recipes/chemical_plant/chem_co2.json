@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.co2",
+  "duration": 60,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "GAS",
+      "amount": 1000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "CARBONDIOXIDE",
+      "amount": 1000
+    }
+  ]
+}

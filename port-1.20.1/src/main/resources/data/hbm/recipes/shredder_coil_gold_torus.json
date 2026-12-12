@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:coil_gold_torus"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_gold",
+      "count": 2
+    }
+  ]
+}

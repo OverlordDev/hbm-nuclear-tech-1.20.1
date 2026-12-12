@@ -29,24 +29,24 @@ public final class MixerRecipes {
 
     /**
      * Output fluids of the original {@code MixerRecipes.registerDefaults} table that are not ported.
-     * The FRACKSOL entry list is the only one with a ported entry (the WATER/PETROLEUM/sulfur
-     * route); its SULFURIC_ACID route is skipped because that fluid is not in the port.
+     * FRACKSOL, COOLANT and PERFLUOROMETHYL have ported entries; the FRACKSOL SULFURIC_ACID route
+     * is skipped because that fluid is not in the port.
      */
     public static final List<String> SKIPPED_OUTPUTS = List.of(
-            "COOLANT", "CRYOGEL", "NITAN", "ENDERJUICE", "SALIENT", "COLLOID", "PHOSGENE", "MUSTARDGAS",
+            "CRYOGEL", "NITAN", "ENDERJUICE", "SALIENT", "COLLOID", "PHOSGENE", "MUSTARDGAS",
             "IONGEL", "EGG", "FISHOIL", "SUNFLOWEROIL", "FULLERENE", "SOLVENT", "SULFURIC_ACID",
             "NITRIC_ACID", "RADIOSOLVENT", "SCHRABIDIC", "PETROIL", "LUBRICANT", "BIOFUEL",
             "NITROGLYCERIN", "THORIUM_SALT", "SYNGAS", "OXYHYDROGEN", "PETROIL_LEADED",
             "GASOLINE_LEADED", "COALGAS_LEADED", "DIESEL_REFORM", "DIESEL_CRACK_REFORM",
             "KEROSENE_REFORM", "CHLOROCALCITE_SOLUTION", "CHLOROCALCITE_MIX", "PHEROMONE_M",
-            "BAUXITE_SOLUTION", "LYE", "ALUMINA", "PERFLUOROMETHYL", "BITUMEN");
+            "BAUXITE_SOLUTION", "LYE", "ALUMINA", "BITUMEN");
 
     /**
-     * The 49 original recipe entries that cannot be expressed with the ported items and fluids.
+     * The 47 original recipe entries that cannot be expressed with the ported items and fluids.
      * Labels repeat the output fluid and, for multi-entry outputs, the distinguishing input.
      */
     public static final List<String> SKIPPED_ENTRIES = List.of(
-            "COOLANT", "CRYOGEL", "NITAN", "FRACKSOL (SULFURIC_ACID route)", "ENDERJUICE", "SALIENT",
+            "CRYOGEL", "NITAN", "FRACKSOL (SULFURIC_ACID route)", "ENDERJUICE", "SALIENT",
             "COLLOID", "PHOSGENE", "MUSTARDGAS", "IONGEL", "EGG", "FISHOIL", "SUNFLOWEROIL", "FULLERENE",
             "SOLVENT (NAPHTHA)", "SOLVENT (NAPHTHA_CRACK)", "SOLVENT (NAPHTHA_DS)", "SOLVENT (NAPHTHA_COKER)",
             "SULFURIC_ACID", "NITRIC_ACID", "RADIOSOLVENT", "SCHRABIDIC", "PETROIL",
@@ -56,5 +56,5 @@ public final class MixerRecipes {
             "OXYHYDROGEN (OXYGEN)", "PETROIL_LEADED", "GASOLINE_LEADED", "COALGAS_LEADED", "DIESEL_REFORM",
             "DIESEL_CRACK_REFORM", "KEROSENE_REFORM", "CHLOROCALCITE_SOLUTION", "CHLOROCALCITE_MIX",
             "PHEROMONE_M", "BAUXITE_SOLUTION", "LYE", "ALUMINA (F.dust)", "ALUMINA (CRYOLITE chunk)",
-            "PERFLUOROMETHYL", "BITUMEN");
+            "BITUMEN");
 }

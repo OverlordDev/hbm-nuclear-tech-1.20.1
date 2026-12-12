@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WGW",
+    "WCW",
+    "WBW"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "C": {
+      "item": "hbm:circuit_vacuum_tube"
+    },
+    "B": {
+      "tag": "forge:ingots/beryllium"
+    }
+  },
+  "result": {
+    "item": "hbm:dosimeter",
+    "count": 1
+  }
+}

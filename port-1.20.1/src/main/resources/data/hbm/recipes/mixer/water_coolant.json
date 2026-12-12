@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "COOLANT",
+    "amount": 2000
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "WATER",
+    "amount": 1800
+  },
+  "solid": {
+    "tag": "forge:dusts/saltpeter"
+  },
+  "solid_count": 1
+}

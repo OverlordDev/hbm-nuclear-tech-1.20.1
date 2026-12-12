@@ -526,8 +526,14 @@ public class Guns2GameTests {
                 helper.fail("Recipe " + name + " no longer produces six rounds"); return;
             }
         }
-        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, "gun_pepperbox")).isPresent()) {
-            helper.fail("A gun recipe was ported without its missing gun-part ingredients"); return;
+        var pepperbox = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, "gun_pepperbox"));
+        if (pepperbox.isEmpty()) {
+            helper.fail("The portable pepperbox recipe is missing"); return;
+        }
+        ItemStack pepperboxResult = pepperbox.get().getResultItem(helper.getLevel().registryAccess());
+        if (!pepperboxResult.is(BuiltInRegistries.ITEM.get(new ResourceLocation(HbmPort.MOD_ID, "gun_pepperbox")))
+                || pepperboxResult.getCount() != 1) {
+            helper.fail("The pepperbox recipe does not produce one gun"); return;
         }
         helper.succeed();
     }
