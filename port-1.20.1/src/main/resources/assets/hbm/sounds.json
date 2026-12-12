@@ -114,5 +114,41 @@
         "stream": false
       }
     ]
+  },
+  "weapon.fire.tesla": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/tesla",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.laserpistol": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/laserPistol",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.laser": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/laser",
+        "stream": false
+      }
+    ]
+  },
+  "entity.ufoblast": {
+    "category": "hostile",
+    "sounds": [
+      {
+        "name": "entity/ufoblast",
+        "stream": false
+      }
+    ]
   }
 }

@@ -54,6 +54,12 @@ public class BulletConfig {
     public boolean damageFalloffByPen = true;
     /** Original black-powder flag: only drives the muzzle smoke effect. */
     public boolean blackPowder = false;
+    /** Original {@code pType == ProjectileType.BEAM}: spawn the hitscan beam entity instead of a bullet. */
+    public boolean beam = false;
+    /** Original Sedna damage class; the port has no DR handler, so this is carried as data. */
+    public DamageClass damageClass = DamageClass.PHYSICAL;
+    /** Original {@code onImpactBeam} lambda, reduced to the four energy-weapon behaviours. */
+    public BeamImpact beamImpact = BeamImpact.STANDARD;
     public ImpactEffect impactEffect = ImpactEffect.NONE;
 
     public BulletConfig() {
@@ -89,6 +95,9 @@ public class BulletConfig {
     public BulletConfig setRicochetCount(int maxRicochetCount) { this.maxRicochetCount = maxRicochetCount; return this; }
     public BulletConfig setDamageFalloffByPen(boolean damageFalloffByPen) { this.damageFalloffByPen = damageFalloffByPen; return this; }
     public BulletConfig setBlackPowder(boolean blackPowder) { this.blackPowder = blackPowder; return this; }
+    public BulletConfig setBeam() { this.beam = true; return this; }
+    public BulletConfig setupDamageClass(DamageClass damageClass) { this.damageClass = damageClass; return this; }
+    public BulletConfig setBeamImpact(BeamImpact beamImpact) { this.beamImpact = beamImpact; return this; }
     public BulletConfig setImpact(ImpactEffect impactEffect) { this.impactEffect = impactEffect; return this; }
 
     /** On-impact specials of the original bullet lambdas; only the ported parts are listed. */
@@ -99,6 +108,30 @@ public class BulletConfig {
         ANTHRAX,
         /** {@code XFactory762mm.LAMBDA_TINY_EXPLODE}: {@code Lego.tinyExplode(..., 1.5F)}. */
         TINY_EXPLODE
+    }
+
+    /** The six Sedna damage classes; only stored, since the 1.7.10 armor handler is not ported. */
+    public enum DamageClass {
+        PHYSICAL,
+        FIRE,
+        EXPLOSIVE,
+        ELECTRIC,
+        LASER,
+        SUBATOMIC
+    }
+
+    /**
+     * Port of the {@code onImpactBeam} lambdas used by {@code XFactoryEnergy}. {@code STANDARD} is
+     * {@code BulletConfig.LAMBDA_STANDARD_BEAM_HIT}, {@code LIGHTNING} is
+     * {@code XFactoryEnergy.LAMBDA_LIGHTNING_HIT}, {@code LIGHTNING_SPLIT} is
+     * {@code LAMBDA_LIGHTNING_SPLIT} (chain lightning) and {@code FIRE} is
+     * {@code XFactoryEnergy.LAMBDA_IR_HIT}.
+     */
+    public enum BeamImpact {
+        STANDARD,
+        LIGHTNING,
+        LIGHTNING_SPLIT,
+        FIRE
     }
 
     /** Damage roll for one projectile, using the world's random like the original bullet did. */
@@ -138,6 +171,9 @@ public class BulletConfig {
         clone.maxRicochetCount = this.maxRicochetCount;
         clone.damageFalloffByPen = this.damageFalloffByPen;
         clone.blackPowder = this.blackPowder;
+        clone.beam = this.beam;
+        clone.damageClass = this.damageClass;
+        clone.beamImpact = this.beamImpact;
         clone.impactEffect = this.impactEffect;
         return clone;
     }

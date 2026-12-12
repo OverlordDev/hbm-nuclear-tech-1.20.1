@@ -113,9 +113,9 @@ public class Guns2GameTests {
 
     @GameTest(template = "empty")
     public static void guns2ItemsAndEntityRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 40) {
+        if (EnumAmmo.values().length != 43) {
             helper.fail("Expected the original 26 black-powder plus 4 nine-millimetre plus 4 five-five-six"
-                    + " plus 6 seven-six-two ammo types, got "
+                    + " plus 6 seven-six-two plus 3 capacitor ammo types, got "
                     + EnumAmmo.values().length); return;
         }
         if (Guns2Registration.creativeItems().size() != 38) {
@@ -297,7 +297,8 @@ public class Guns2GameTests {
                 helper.fail(gunItem.getDescriptionId() + " spawned a bullet with the wrong config"); return;
             }
             double speed = entity.getDeltaMovement().length();
-            double tolerance = 10.0D * (bullet.spread * 4.0D + 0.05D);
+            float spread = gun.computeSpread(stack, config, receiver, bullet, configIndex);
+            double tolerance = 10.0D * (spread * 4.0D + 0.05D);
             if (Math.abs(speed - 10D) > tolerance) {
                 helper.fail(gunItem.getDescriptionId() + " bullet speed is not the original 10: " + speed); return;
             }
