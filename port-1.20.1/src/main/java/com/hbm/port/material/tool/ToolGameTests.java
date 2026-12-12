@@ -20,12 +20,10 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.TransientCraftingContainer;
-import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
@@ -37,14 +35,13 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Game tests for the steel, titanium and cobalt tool sets: registration, the original 1.7.10
- * material stats, attack damage and speed, repair tags, recipes, creative entries, resources and
- * the absence of the HBM ability layer.
+ * material stats, attack damage and speed, repair tags, recipes, creative entries, resources, the
+ * vanilla tool actions and the item class family.
  *
- * <p>The original ability system (RECURSION, BEHEADER, STUN, SILK, LUCK, ...) is not part of the
- * port. The items are exactly the vanilla 1.20.1 tool classes (plus the two float-damage
- * subclasses needed by the {@code int} sword/pickaxe constructors), expose only the vanilla
- * attributes and only the vanilla tool actions. Area mining, beheading, stun and built-in
- * silk/luck are therefore absent; {@code merge/tools/NOTES.md} documents that omission.</p>
+ * <p>The HBM ability layer lives in {@code com.hbm.port.material.tool.ability} and is tested by
+ * {@code AbilityGameTests}: each tool's ability list, RECURSION/HAMMER shaping, SILK/LUCK harvest,
+ * BEHEADER/STUN and the right-click activation path. Attack damage, speed, durability and
+ * enchantability must stay exactly as they were before the ability layer was added.</p>
  */
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -243,13 +240,13 @@ public class ToolGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void toolAbilitiesOmitted(GameTestHelper helper) {
+    public static void toolClassesAndVanillaActions(GameTestHelper helper) {
         for (int tool = 0; tool < TOOLS.length; tool++) {
             for (String metal : METALS) {
                 String name = metal + "_" + TOOLS[tool];
                 Item item = ToolRegistration.item(name);
                 if (item.getClass() != expectedClass(tool)) {
-                    helper.fail(name + " has an unexpected class, an ability layer may have been added");
+                    helper.fail(name + " has an unexpected class " + item.getClass().getSimpleName());
                     return;
                 }
                 ItemStack stack = new ItemStack(item);
@@ -273,8 +270,8 @@ public class ToolGameTests {
         return switch (tool) {
             case 0 -> HbmSwordItem.class;
             case 1 -> HbmPickaxeItem.class;
-            case 2 -> AxeItem.class;
-            case 3 -> ShovelItem.class;
+            case 2 -> HbmAxeItem.class;
+            case 3 -> HbmShovelItem.class;
             case 4 -> HoeItem.class;
             default -> throw new IllegalArgumentException("Unknown tool " + tool);
         };

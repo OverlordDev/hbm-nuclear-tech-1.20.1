@@ -1,0 +1,10 @@
+{
+  "tool.ability.recursion": "Жилковий майнер",
+  "tool.ability.hammer": "Зона дії",
+  "tool.ability.hammer_flat": "Плоска зона дії",
+  "tool.ability.explosion": "Вибух",
+  "tool.ability.silktouch": "Шовковий дотик",
+  "tool.ability.luck": "Вдача",
+  "weapon.ability.beheader": "Обезголовлювач",
+  "weapon.ability.stun": "Приголомшення"
+}
