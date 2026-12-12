@@ -1,13 +1,16 @@
 package com.hbm.port.material.hazmat;
 
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 
 /**
  * Radiation protection carried by the hazmat suits, taken from the original
  * {@code HazmatRegistry} entries rather than from an {@code ArmorFSB} field: the 1.7.10 suits
  * never called {@code setRadResist}, they were registered with a full-set coefficient multiplied
- * by the per-slot shares below. There is no radiation damage system in the port yet, so the
- * values are exposed as data for the future system and are not applied to any damage event.
+ * by the per-slot shares below. The radiation slice reads the four worn pieces through
+ * {@link #getRadiationResistance(Player)} and turns the total
+ * into the original {@code 10^-resistance} contamination multiplier.
  */
 public interface HazmatProtection {
     /** {@code HazmatRegistry.helmet}. */
@@ -29,5 +32,15 @@ public interface HazmatProtection {
             case LEGGINGS -> LEGS_SHARE;
             case BOOTS -> BOOTS_SHARE;
         };
+    }
+
+    /** Sum of the four worn armour pieces, i.e. the original {@code HazmatRegistry.getResistance}. */
+    static double getRadiationResistance(Player player) {
+        double resistance = 0D;
+        for (EquipmentSlot slot : new EquipmentSlot[]{
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            resistance += HazmatRegistration.getRadiationResistance(player.getItemBySlot(slot));
+        }
+        return resistance;
     }
 }
