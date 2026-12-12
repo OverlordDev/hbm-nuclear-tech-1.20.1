@@ -1,5 +1,6 @@
 package com.hbm.port.material.hazmat;
 
+import com.hbm.port.material.medical.MedicalRegistration;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
@@ -11,6 +12,10 @@ import net.minecraft.world.item.ArmorItem;
  * by the per-slot shares below. The radiation slice reads the four worn pieces through
  * {@link #getRadiationResistance(Player)} and turns the total
  * into the original {@code 10^-resistance} contamination multiplier.
+ *
+ * <p>{@code HazmatRegistry.getResistance} added a flat 0.2 while {@code HbmPotion.radx} was
+ * active; the ported {@link MedicalRegistration#RADX_EFFECT} contributes the same
+ * {@link MedicalRegistration#RADX_RESISTANCE} here.</p>
  */
 public interface HazmatProtection {
     /** {@code HazmatRegistry.helmet}. */
@@ -40,6 +45,9 @@ public interface HazmatProtection {
         for (EquipmentSlot slot : new EquipmentSlot[]{
                 EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
             resistance += HazmatRegistration.getRadiationResistance(player.getItemBySlot(slot));
+        }
+        if (player.hasEffect(MedicalRegistration.RADX_EFFECT.get())) {
+            resistance += MedicalRegistration.RADX_RESISTANCE;
         }
         return resistance;
     }
