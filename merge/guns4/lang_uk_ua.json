@@ -1,0 +1,16 @@
+{
+  "item.hbm.gun_g3": "Штурмова гвинтівка",
+  "item.gun_g3.name": "Штурмова гвинтівка",
+  "item.hbm.gun_g3_zebra": "Зеброва гвинтівка",
+  "item.gun_g3_zebra.name": "Зеброва гвинтівка",
+  "item.hbm.gun_stg77": "StG 77",
+  "item.gun_stg77.name": "StG 77",
+  "item.hbm.ammo_r556_sp": "Набій 5.56-мм (Напівоболонковий)",
+  "item.ammo_standard.r556_sp.name": "Набій 5.56-мм (Напівоболонковий)",
+  "item.hbm.ammo_r556_fmj": "Набій 5.56-мм (Суцільнометалева оболонка)",
+  "item.ammo_standard.r556_fmj.name": "Набій 5.56-мм (Суцільнометалева оболонка)",
+  "item.hbm.ammo_r556_jhp": "Набій 5.56-мм (Експансивний)",
+  "item.ammo_standard.r556_jhp.name": "Набій 5.56-мм (Експансивний)",
+  "item.hbm.ammo_r556_ap": "Набій 5.56-мм (Бронебійний)",
+  "item.ammo_standard.r556_ap.name": "Набій 5.56-мм (Бронебійний)"
+}

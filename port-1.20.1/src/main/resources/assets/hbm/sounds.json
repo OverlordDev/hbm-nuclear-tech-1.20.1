@@ -88,6 +88,24 @@
       }
     ]
   },
+  "weapon.fire.assault": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/assault",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.silenced": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/silenced",
+        "stream": false
+      }
+    ]
+  },
   "weapon.44shoot": {
     "category": "player",
     "sounds": [

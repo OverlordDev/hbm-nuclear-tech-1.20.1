@@ -104,4 +104,39 @@ public class BulletConfig {
         if (dmgMax <= dmgMin) return dmgMin;
         return dmgMin + random.nextFloat() * (dmgMax - dmgMin);
     }
+
+    /**
+     * Port of {@code BulletConfig.clone()}: an independent config with its own registry id, used by
+     * the original for the incendiary 5.56mm variants. All data fields are carried over.
+     */
+    @Override
+    public BulletConfig clone() {
+        BulletConfig clone = new BulletConfig();
+        clone.ammoItem = this.ammoItem;
+        clone.ammoType = this.ammoType;
+        clone.velocity = this.velocity;
+        clone.spread = this.spread;
+        clone.wear = this.wear;
+        clone.dmgMin = this.dmgMin;
+        clone.dmgMax = this.dmgMax;
+        clone.damageMult = this.damageMult;
+        clone.knockbackMult = this.knockbackMult;
+        clone.headshotMult = this.headshotMult;
+        clone.gravity = this.gravity;
+        clone.expires = this.expires;
+        clone.projectilesMin = this.projectilesMin;
+        clone.projectilesMax = this.projectilesMax;
+        clone.impactsEntities = this.impactsEntities;
+        clone.doesPenetrate = this.doesPenetrate;
+        clone.isSpectral = this.isSpectral;
+        clone.selfDamageDelay = this.selfDamageDelay;
+        clone.armorThresholdNegation = this.armorThresholdNegation;
+        clone.armorPiercingPercent = this.armorPiercingPercent;
+        clone.ricochetAngle = this.ricochetAngle;
+        clone.maxRicochetCount = this.maxRicochetCount;
+        clone.damageFalloffByPen = this.damageFalloffByPen;
+        clone.blackPowder = this.blackPowder;
+        clone.impactEffect = this.impactEffect;
+        return clone;
+    }
 }

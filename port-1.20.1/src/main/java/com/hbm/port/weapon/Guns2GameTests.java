@@ -113,8 +113,8 @@ public class Guns2GameTests {
 
     @GameTest(template = "empty")
     public static void guns2ItemsAndEntityRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 30) {
-            helper.fail("Expected the original 26 black-powder plus 4 nine-millimetre ammo types, got "
+        if (EnumAmmo.values().length != 34) {
+            helper.fail("Expected the original 26 black-powder plus 4 nine-millimetre plus 4 five-five-six ammo types, got "
                     + EnumAmmo.values().length); return;
         }
         if (Guns2Registration.creativeItems().size() != 38) {
