@@ -908,5 +908,21 @@
   "item.hbm.gun_minigun_dual": "Miniguns Duplas",
   "item.gun_minigun_dual.name": "Miniguns Duplas",
   "item.hbm.gun_mas36": "South Star",
-  "item.gun_mas36.name": "South Star"
+  "item.gun_mas36.name": "South Star",
+  "item.hbm.gun_tesla_cannon": "Canhão Tesla",
+  "item.gun_tesla_cannon.name": "Canhão Tesla",
+  "item.hbm.gun_laser_pistol": "Pistola a Laser",
+  "item.gun_laser_pistol.name": "Pistola a Laser",
+  "item.hbm.gun_laser_pistol_pew_pew": "Pew Pew",
+  "item.gun_laser_pistol_pew_pew.name": "Pew Pew",
+  "item.hbm.gun_laser_pistol_morning_glory": "Morning Glory",
+  "item.gun_laser_pistol_morning_glory.name": "Morning Glory",
+  "item.hbm.gun_lasrifle": "Rifle a Laser",
+  "item.gun_lasrifle.name": "Rifle a Laser",
+  "item.hbm.ammo_capacitor": "Capacitor (Padrão)",
+  "item.ammo_standard.capacitor.name": "Capacitor (Padrão)",
+  "item.hbm.ammo_capacitor_overcharge": "Capacitor (Sobrecarga)",
+  "item.ammo_standard.capacitor_overcharge.name": "Capacitor (Sobrecarga)",
+  "item.hbm.ammo_capacitor_ir": "Capacitor (Baixo Comprimento de Onda)",
+  "item.ammo_standard.capacitor_ir.name": "Capacitor (Baixo Comprimento de Onda)"
 }

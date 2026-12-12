@@ -908,5 +908,21 @@
   "item.hbm.gun_minigun_dual": "二連M134ミニガン",
   "item.gun_minigun_dual.name": "二連M134ミニガン",
   "item.hbm.gun_mas36": "MAS-36小銃",
-  "item.gun_mas36.name": "MAS-36小銃"
+  "item.gun_mas36.name": "MAS-36小銃",
+  "item.hbm.gun_tesla_cannon": "テスラキャノン",
+  "item.gun_tesla_cannon.name": "テスラキャノン",
+  "item.hbm.gun_laser_pistol": "レーザーピストル",
+  "item.gun_laser_pistol.name": "レーザーピストル",
+  "item.hbm.gun_laser_pistol_pew_pew": "ピューピュー",
+  "item.gun_laser_pistol_pew_pew.name": "ピューピュー",
+  "item.hbm.gun_laser_pistol_morning_glory": "モーニンググローリー",
+  "item.gun_laser_pistol_morning_glory.name": "モーニンググローリー",
+  "item.hbm.gun_lasrifle": "レーザーライフル",
+  "item.gun_lasrifle.name": "レーザーライフル",
+  "item.hbm.ammo_capacitor": "レーザー用コンデンサ（通常）",
+  "item.ammo_standard.capacitor.name": "レーザー用コンデンサ（通常）",
+  "item.hbm.ammo_capacitor_overcharge": "レーザー用コンデンサ（過充電）",
+  "item.ammo_standard.capacitor_overcharge.name": "レーザー用コンデンサ（過充電）",
+  "item.hbm.ammo_capacitor_ir": "レーザー用コンデンサ（短波長）",
+  "item.ammo_standard.capacitor_ir.name": "レーザー用コンデンサ（短波長）"
 }

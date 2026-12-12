@@ -908,5 +908,21 @@
   "item.hbm.gun_minigun_dual": "Парные многоствольные пулеметы M134",
   "item.gun_minigun_dual.name": "Парные многоствольные пулеметы M134",
   "item.hbm.gun_mas36": "Винтовка \"Южная звезда\"",
-  "item.gun_mas36.name": "Винтовка \"Южная звезда\""
+  "item.gun_mas36.name": "Винтовка \"Южная звезда\"",
+  "item.hbm.gun_tesla_cannon": "Тесла-пушка",
+  "item.gun_tesla_cannon.name": "Тесла-пушка",
+  "item.hbm.gun_laser_pistol": "Лазерный пистолет",
+  "item.gun_laser_pistol.name": "Лазерный пистолет",
+  "item.hbm.gun_laser_pistol_pew_pew": "Лазерный пистолет \"Пиу-Пиу\"",
+  "item.gun_laser_pistol_pew_pew.name": "Лазерный пистолет \"Пиу-Пиу\"",
+  "item.hbm.gun_laser_pistol_morning_glory": "Лазерный пистолет \"Морнинг Глори\"",
+  "item.gun_laser_pistol_morning_glory.name": "Лазерный пистолет \"Морнинг Глори\"",
+  "item.hbm.gun_lasrifle": "Лазерная винтовка",
+  "item.gun_lasrifle.name": "Лазерная винтовка",
+  "item.hbm.ammo_capacitor": "Оружейный конденсатор (Стандартный)",
+  "item.ammo_standard.capacitor.name": "Оружейный конденсатор (Стандартный)",
+  "item.hbm.ammo_capacitor_overcharge": "Оружейный конденсатор (Перегруженный)",
+  "item.ammo_standard.capacitor_overcharge.name": "Оружейный конденсатор (Перегруженный)",
+  "item.hbm.ammo_capacitor_ir": "Оружейный конденсатор (Коротковолновой)",
+  "item.ammo_standard.capacitor_ir.name": "Оружейный конденсатор (Коротковолновой)"
 }
