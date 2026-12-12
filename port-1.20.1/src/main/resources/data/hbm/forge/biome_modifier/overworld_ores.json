@@ -16,7 +16,8 @@
     "hbm:ore_thorium",
     "hbm:ore_cobalt",
     "hbm:ore_asbestos",
-    "hbm:ore_cinnebar"
+    "hbm:ore_cinnebar",
+    "hbm:ore_coltan"
   ],
   "step": "underground_ores"
 }

@@ -1,0 +1,50 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.coltancleaning",
+  "duration": 60,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/coltan"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/coal"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "PEROXIDE",
+      "amount": 250
+    },
+    {
+      "fluid": "HYDROGEN",
+      "amount": 500
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:powder_coltan",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_niobium",
+      "count": 1
+    },
+    {
+      "item": "hbm:dust",
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "WATER",
+      "amount": 500
+    }
+  ]
+}
