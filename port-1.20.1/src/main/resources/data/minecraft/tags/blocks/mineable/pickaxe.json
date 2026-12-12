@@ -208,6 +208,14 @@
     "hbm:pwr_controller",
     "hbm:pwr_block",
     "hbm:machine_gascent",
-    "hbm:machine_gascent_part"
+    "hbm:machine_gascent_part",
+    "hbm:rbmk_blank",
+    "hbm:rbmk_moderator",
+    "hbm:rbmk_absorber",
+    "hbm:rbmk_reflector",
+    "hbm:rbmk_rod",
+    "hbm:rbmk_rod_mod",
+    "hbm:rbmk_control",
+    "hbm:rbmk_control_mod"
   ]
 }
