@@ -1,0 +1,45 @@
+[20:32:51] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 73%
+[20:32:51] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 78%
+[20:32:52] [Worker-Main-10/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 83%
+[20:32:52] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 85%
+[20:32:53] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 89%
+[20:32:53] [Worker-Main-11/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 92%
+[20:32:54] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 96%
+[20:32:54] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 23351 ms
+[20:32:54] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[20:32:54] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[20:32:59] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
+[20:33:00] [Server thread/INFO] [minecraft/GameTestServer]: 678 tests are now running!
+[20:33:00] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 5265ms or 105 ticks behind
+[20:33:08] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+[20:33:11] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++++++_+++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ]
+[20:33:12] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++++++_+++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ]
+[20:33:21] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (100 tests)...
+[20:33:22] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                          ]
+[20:33:31] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:4' (100 tests)...
+[20:33:42] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:5' (100 tests)...
+[20:33:51] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:6' (100 tests)...
+[20:34:00] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:7' (78 tests)...
+[20:34:01] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/4389, l='ServerLevel[world]', x=68.50, y=-57.50, z=1446.50] died, message: 'Villager blew up'
+[20:34:01] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/4392, l='ServerLevel[world]', x=70.50, y=-57.50, z=1446.50] died, message: 'Villager blew up'
+[20:34:01] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[20:34:01] [Server thread/INFO] [minecraft/GameTestServer]: ========= 678 GAME TESTS COMPLETE ======================
+[20:34:01] [Server thread/INFO] [minecraft/GameTestServer]: All 678 required tests passed :)
+[20:34:01] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[20:34:01] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[20:34:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[20:34:01] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[20:34:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:34:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:34:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:34:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[20:34:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:34:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:34:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[20:34:15] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-fluidutil/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 2m 25s
+6 actionable tasks: 3 executed, 3 up-to-date
+Configuration cache entry stored.

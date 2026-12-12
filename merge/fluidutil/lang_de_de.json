@@ -1,0 +1,12 @@
+{
+  "tile.pump_electric.name": "Elektrische Grundwasserpumpe",
+  "block.hbm.pump_electric": "Elektrische Grundwasserpumpe",
+  "tile.pump_steam.name": "Dampfbetriebene Grundwasserpumpe",
+  "block.hbm.pump_steam": "Dampfbetriebene Grundwasserpumpe",
+  "tile.machine_compressor.name": "Kompressor",
+  "block.hbm.machine_compressor": "Kompressor",
+  "tile.machine_compressor_compact.name": "Kompakt-Kompressor",
+  "block.hbm.machine_compressor_compact": "Kompakt-Kompressor",
+  "container.machineCompressor": "Kompressor",
+  "container.hbm.machineCompressor": "Kompressor"
+}

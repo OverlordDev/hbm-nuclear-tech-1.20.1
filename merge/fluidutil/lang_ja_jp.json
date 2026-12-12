@@ -1,0 +1,12 @@
+{
+  "tile.pump_electric.name": "電動揚水ポンプ",
+  "block.hbm.pump_electric": "電動揚水ポンプ",
+  "tile.pump_steam.name": "蒸気駆動揚水ポンプ",
+  "block.hbm.pump_steam": "蒸気駆動揚水ポンプ",
+  "tile.machine_compressor.name": "圧縮機",
+  "block.hbm.machine_compressor": "圧縮機",
+  "tile.machine_compressor_compact.name": "コンパクト圧縮機",
+  "block.hbm.machine_compressor_compact": "コンパクト圧縮機",
+  "container.machineCompressor": "圧縮機",
+  "container.hbm.machineCompressor": "圧縮機"
+}

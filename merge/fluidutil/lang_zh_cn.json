@@ -1,0 +1,12 @@
+{
+  "tile.pump_electric.name": "电动地下水泵",
+  "block.hbm.pump_electric": "电动地下水泵",
+  "tile.pump_steam.name": "蒸汽动力地下水泵",
+  "block.hbm.pump_steam": "蒸汽动力地下水泵",
+  "tile.machine_compressor.name": "压缩机",
+  "block.hbm.machine_compressor": "压缩机",
+  "tile.machine_compressor_compact.name": "紧凑型压缩机",
+  "block.hbm.machine_compressor_compact": "紧凑型压缩机",
+  "container.machineCompressor": "压缩机",
+  "container.hbm.machineCompressor": "压缩机"
+}
