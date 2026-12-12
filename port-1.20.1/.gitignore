@@ -2,3 +2,6 @@
 build/
 run/
 run-data/
+
+run_tests.log
+test_run.log
