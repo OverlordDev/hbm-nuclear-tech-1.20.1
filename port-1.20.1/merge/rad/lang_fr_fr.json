@@ -1,0 +1,12 @@
+{
+  "death.attack.radiation": "%1$s est mort d'un empoisonnement par radiation.",
+  "geiger.chunkRad": "Current chunk radiation:",
+  "geiger.envRad": "Total environmental radiation:",
+  "geiger.playerRad": "Player contamination:",
+  "geiger.playerRes": "Player resistance:",
+  "geiger.title": "GEIGER COUNTER",
+  "geiger.title.dosimeter": "DOSIMETER",
+  "item.hbm.dosimeter": "Dosimeter",
+  "item.hbm.geiger_counter": "Compteur Geiger",
+  "effect.hbm.radiation": "Contaminated"
+}

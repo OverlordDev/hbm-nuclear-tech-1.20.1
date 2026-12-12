@@ -1,0 +1,12 @@
+{
+  "death.attack.radiation": "%1$s умер от лучевой болезни.",
+  "geiger.chunkRad": "Текущий уровень радиации в чанке:",
+  "geiger.envRad": "Общее радиационное заражение среды:",
+  "geiger.playerRad": "Уровень радиоактивного заражения игрока:",
+  "geiger.playerRes": "Защищённость игрока:",
+  "geiger.title": "СЧЁТЧИК ГЕЙГЕРА",
+  "geiger.title.dosimeter": "ДОЗИМЕТР",
+  "item.hbm.dosimeter": "Дозиметр",
+  "item.hbm.geiger_counter": "Ручной счётчик Гейгера",
+  "effect.hbm.radiation": "Излучение"
+}

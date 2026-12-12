@@ -2,6 +2,7 @@ package com.hbm.port.material.hazmat;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.material.armor.HbmArmorMaterial;
+import com.hbm.port.radiation.RadiationRegistration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -33,8 +34,8 @@ import net.minecraftforge.registries.RegistryObject;
  * coefficients 0.6 (hazmat), 1.0 (red), 2.0 (grey) and 1.7 (PaA), multiplied by the registry's
  * helmet 0.2, chest 0.4, legs 0.3 and boots 0.1 shares; the gas mask is a flat 0.07. Both the
  * per-item {@link HazmatProtection#getRadiationResistance()} and
- * {@link #getRadiationResistance(ItemStack)} carry those values for the future radiation system.
- * No radiation damage system exists in the port yet, so nothing applies them.</p>
+ * {@link #getRadiationResistance(ItemStack)} carry those values; the radiation slice sums the
+ * four worn pieces into the original {@code 10^-resistance} contamination multiplier.</p>
  *
  * <p>HbmPort must not be edited in this slice, so {@code ArmorRegistration.register} calls
  * {@link #register(IEventBus)} the same way {@code WelderRegistration} chains
@@ -102,6 +103,7 @@ public final class HazmatRegistration {
         if (registered) return;
         registered = true;
         ITEMS.register(modBus);
+        RadiationRegistration.register(modBus);
         modBus.addListener(HazmatRegistration::addCreativeItems);
     }
 
@@ -145,7 +147,7 @@ public final class HazmatRegistration {
         return MATERIALS.get(name);
     }
 
-    /** Future radiation hook: the per-piece value, or zero for anything that is not hazmat gear. */
+    /** The per-piece radiation value, or zero for anything that is not hazmat gear. */
     public static double getRadiationResistance(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 0D;
         if (stack.getItem() instanceof HazmatProtection protection) return protection.getRadiationResistance();
