@@ -1097,5 +1097,20 @@
   "block.hbm.machine_rotary_furnace": "Роторна піч",
   "container.hbm.machineRotaryFurnace": "Роторна піч",
   "container.machineRotaryFurnace": "Роторна піч",
-  "tile.machine_rotary_furnace.name": "Роторна піч"
+  "tile.machine_rotary_furnace.name": "Роторна піч",
+  "block.hbm.rbmk_boiler": "Паровий канал РБМК",
+  "block.hbm.rbmk_cooler": "Охолоджувач РБМК",
+  "block.hbm.rbmk_heater": "Нагрівач рідини РБМК",
+  "block.hbm.rbmk_outgasser": "Канал опромінення РБМК",
+  "block.hbm.rbmk_storage": "Колона зберігання РБМК",
+  "block.hbm.rbmk_autoloader": "Автозавантажувач РБМК",
+  "block.hbm.rbmk_steam_inlet": "РеаСім вхід води РБМК",
+  "block.hbm.rbmk_steam_outlet": "РеаСім вихід пари РБМК",
+  "container.rbmkBoiler": "Паровий канал РБМК",
+  "container.rbmkHeater": "Нагрівач рідини РБМК",
+  "container.rbmkOutgasser": "Канал опромінення РБМК",
+  "container.rbmkStorage": "Колона зберігання РБМК",
+  "container.rbmkAutoloader": "Автозавантажувач РБМК",
+  "block.hbm.rbmk_steam_inlet.desc": "Вводить воду в колони РБМК, якщо бойлери РеаСім увімкнені\nЗ'єднується з колонами РБМК збоку",
+  "block.hbm.rbmk_steam_outlet.desc": "Виводить пару з колон РБМК, якщо бойлери РеаСім увімкнені\nЗ'єднується з колонами РБМК збоку"
 }
