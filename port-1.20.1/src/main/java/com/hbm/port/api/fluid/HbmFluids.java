@@ -43,8 +43,8 @@ import java.util.Map;
  * {@link #HEAVYOIL} is 10, {@link #NAPHTHA} is 11, {@link #LIGHTOIL} is 12, {@link #PETROLEUM} is
  * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15, {@link #NITRIC_ACID} is 16,
  * {@link #FRACKSOL} is 17, {@link #BITUMEN} is 18, {@link #SMEAR} is 19,
- * {@link #AROMATICS} is 20, {@link #UNSATURATEDS} is 21, {@link #KEROSENE} is 22 and
- * {@link #CRACKOIL} is 23. DIESEL, the oil
+ * {@link #AROMATICS} is 20, {@link #UNSATURATEDS} is 21, {@link #KEROSENE} is 22,
+ * {@link #CRACKOIL} is 23, {@link #PEROXIDE} is 24 and {@link #PAIN} is 25. DIESEL, the oil
  * fractions, the electrolyser fluids, the fractioning products and the cracking fluids are
  * appended instead of taking their original table slots so the ids of the already-ported fluids
  * stay stable.</p>
@@ -184,6 +184,18 @@ public final class HbmFluids {
      * like the other steps whose produced fluid does not exist yet.
      */
     public static final HbmFluid CRACKOIL = create("CRACKOIL", 0x020202, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.PEROXIDE}: colour 0xfff7aa, room temperature, the original
+     * {@code EnumSymbol.OXIDIZER}, FT_Corrosive(40) and LIQUID. Id 24, the acid used by the coltan
+     * cleaning and crystal steps.
+     */
+    public static final HbmFluid PEROXIDE = create("PEROXIDE", 0xFFF7AA, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.PAIN}: colour 0x938541, temperature 300, the original {@code EnumSymbol.ACID},
+     * FT_Corrosive(30), FT_Poison(true, 2), LIQUID and VISCOUS. Id 25, the tantalite solution of
+     * {@code chem.coltanpain}.
+     */
+    public static final HbmFluid PAIN = create("PAIN", 0x938541, 300).withAcid();
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -245,6 +257,10 @@ public final class HbmFluids {
         UNSATURATEDS.addTraits(new FT_Flammable(1_000_000), GASEOUS, P_GAS);
         KEROSENE.addTraits(new FT_Flammable(300_000), new FT_Combustible(FuelGrade.AERO, 1_250_000), LIQUID, P_FUEL);
         CRACKOIL.addTraits(new FT_Flammable(10_000), LIQUID, VISCOUS, P_OIL);
+
+        // Coltan chain fluids, appended after CRACKOIL.
+        PEROXIDE.addTraits(new FT_Corrosive(40), LIQUID);
+        PAIN.addTraits(new FT_Corrosive(30), new FT_Poison(true, 2), LIQUID, VISCOUS);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

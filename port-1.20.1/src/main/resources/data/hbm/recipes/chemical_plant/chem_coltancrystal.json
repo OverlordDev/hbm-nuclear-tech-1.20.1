@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.coltancrystal",
+  "duration": 80,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "PAIN",
+      "amount": 1000
+    },
+    {
+      "fluid": "PEROXIDE",
+      "amount": 500
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:gem_tantalium",
+      "count": 1
+    },
+    {
+      "item": "hbm:dust",
+      "count": 3
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "WATER",
+      "amount": 250
+    }
+  ]
+}

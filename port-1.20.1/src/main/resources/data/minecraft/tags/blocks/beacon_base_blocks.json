@@ -32,6 +32,7 @@
     "hbm:block_pu_mix",
     "hbm:block_niobium",
     "hbm:block_tantalium",
-    "hbm:block_bismuth"
+    "hbm:block_bismuth",
+    "hbm:block_coltan"
   ]
 }
