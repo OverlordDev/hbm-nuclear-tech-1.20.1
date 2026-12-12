@@ -86,7 +86,6 @@ public final class GunRegistration {
         ENTITY_TYPES.register(modBus);
         modBus.addListener(GunRegistration::addCreativeItems);
         /* HbmPort must not be edited, so the 9mm slice hangs off this registration chain. */
-        Guns3Registration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

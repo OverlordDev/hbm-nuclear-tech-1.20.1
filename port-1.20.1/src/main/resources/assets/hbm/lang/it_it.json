@@ -852,5 +852,21 @@
   "item.hbm.ammo_g12_phosphorus": "12 Gauge Phosphorus Shell",
   "item.ammo_standard.g12_phosphorus.name": "12 Gauge Phosphorus Shell",
   "item.hbm.ammo_g12_anthrax": "12 Gauge Anthrax Shell",
-  "item.ammo_standard.g12_anthrax.name": "12 Gauge Anthrax Shell"
+  "item.ammo_standard.g12_anthrax.name": "12 Gauge Anthrax Shell",
+  "item.hbm.gun_greasegun": "Grease Gun",
+  "item.gun_greasegun.name": "Grease Gun",
+  "item.hbm.gun_lag": "Comically Long Pistol",
+  "item.gun_lag.name": "Comically Long Pistol",
+  "item.hbm.gun_uzi": "IMI Uzi",
+  "item.gun_uzi.name": "IMI Uzi",
+  "item.hbm.gun_uzi_akimbo": "Uzis",
+  "item.gun_uzi_akimbo.name": "Uzis",
+  "item.hbm.ammo_p9_sp": "9mm Round (Soft Point)",
+  "item.ammo_standard.p9_sp.name": "9mm Round (Soft Point)",
+  "item.hbm.ammo_p9_fmj": "9mm Round (Full Metal Jacket)",
+  "item.ammo_standard.p9_fmj.name": "9mm Round (Full Metal Jacket)",
+  "item.hbm.ammo_p9_jhp": "9mm Round (Jacketed Hollow Point)",
+  "item.ammo_standard.p9_jhp.name": "9mm Round (Jacketed Hollow Point)",
+  "item.hbm.ammo_p9_ap": "9mm Round (Armor Piercing)",
+  "item.ammo_standard.p9_ap.name": "9mm Round (Armor Piercing)"
 }

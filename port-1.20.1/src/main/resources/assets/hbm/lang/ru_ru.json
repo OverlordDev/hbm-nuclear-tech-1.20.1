@@ -858,5 +858,21 @@
   "item.hbm.ammo_g12_phosphorus": "Патрон 12 калибра (Зажигательный)",
   "item.ammo_standard.g12_phosphorus.name": "Патрон 12 калибра (Зажигательный)",
   "item.hbm.ammo_g12_anthrax": "Патрон 12 калибра (Сибирская язва)",
-  "item.ammo_standard.g12_anthrax.name": "Патрон 12 калибра (Сибирская язва)"
+  "item.ammo_standard.g12_anthrax.name": "Патрон 12 калибра (Сибирская язва)",
+  "item.hbm.gun_greasegun": "Пистолет-пулемёт \"Маслёнка\"",
+  "item.gun_greasegun.name": "Пистолет-пулемёт \"Маслёнка\"",
+  "item.hbm.gun_lag": "Комически длинный пистолет",
+  "item.gun_lag.name": "Комически длинный пистолет",
+  "item.hbm.gun_uzi": "Пистолет-пулемёт UZI",
+  "item.gun_uzi.name": "Пистолет-пулемёт UZI",
+  "item.hbm.gun_uzi_akimbo": "Парные пистолет-пулемёты UZIs",
+  "item.gun_uzi_akimbo.name": "Парные пистолет-пулемёты UZIs",
+  "item.hbm.ammo_p9_sp": "Патрон 9мм (Экспансивный)",
+  "item.ammo_standard.p9_sp.name": "Патрон 9мм (Экспансивный)",
+  "item.hbm.ammo_p9_fmj": "Патрон 9мм (Оболочечный)",
+  "item.ammo_standard.p9_fmj.name": "Патрон 9мм (Оболочечный)",
+  "item.hbm.ammo_p9_jhp": "Патрон 9мм (Полуоболочечный экспансивный)",
+  "item.ammo_standard.p9_jhp.name": "Патрон 9мм (Полуоболочечный экспансивный)",
+  "item.hbm.ammo_p9_ap": "Патрон 9мм (Бронебойный)",
+  "item.ammo_standard.p9_ap.name": "Патрон 9мм (Бронебойный)"
 }

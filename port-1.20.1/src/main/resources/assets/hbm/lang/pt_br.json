@@ -858,5 +858,21 @@
   "item.hbm.ammo_g12_phosphorus": "Cartucho de Fósforo Calibre 12",
   "item.ammo_standard.g12_phosphorus.name": "Cartucho de Fósforo Calibre 12",
   "item.hbm.ammo_g12_anthrax": "Cartucho de Antraz Calibre 12",
-  "item.ammo_standard.g12_anthrax.name": "Cartucho de Antraz Calibre 12"
+  "item.ammo_standard.g12_anthrax.name": "Cartucho de Antraz Calibre 12",
+  "item.hbm.gun_greasegun": "Grease Gun",
+  "item.gun_greasegun.name": "Grease Gun",
+  "item.hbm.gun_lag": "Pistola Comicamente Longa",
+  "item.gun_lag.name": "Pistola Comicamente Longa",
+  "item.hbm.gun_uzi": "Uzi",
+  "item.gun_uzi.name": "Uzi",
+  "item.hbm.gun_uzi_akimbo": "Uzis",
+  "item.gun_uzi_akimbo.name": "Uzis",
+  "item.hbm.ammo_p9_sp": "Munição 9mm (Ponta Macia)",
+  "item.ammo_standard.p9_sp.name": "Munição 9mm (Ponta Macia)",
+  "item.hbm.ammo_p9_fmj": "Projétil 9mm (Camisa Metálica Completa)",
+  "item.ammo_standard.p9_fmj.name": "Projétil 9mm (Camisa Metálica Completa)",
+  "item.hbm.ammo_p9_jhp": "Projétil 9mm (Ponta Oca Revestida)",
+  "item.ammo_standard.p9_jhp.name": "Projétil 9mm (Ponta Oca Revestida)",
+  "item.hbm.ammo_p9_ap": "Projétil 9mm (Perfurante de Armadura)",
+  "item.ammo_standard.p9_ap.name": "Projétil 9mm (Perfurante de Armadura)"
 }
