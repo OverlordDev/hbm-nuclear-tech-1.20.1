@@ -1,0 +1,17 @@
+{
+  "block.hbm.rbmk_boiler": "RBMK - 蒸気流路部",
+  "block.hbm.rbmk_cooler": "RBMK - 冷却部",
+  "block.hbm.rbmk_heater": "RBMK - 流体加熱部",
+  "block.hbm.rbmk_outgasser": "RBMK - 照射部",
+  "block.hbm.rbmk_storage": "RBMK - 保管部",
+  "block.hbm.rbmk_autoloader": "RBMK用自動ローダー",
+  "block.hbm.rbmk_steam_inlet": "RBMK用ReaSim水搬入口",
+  "block.hbm.rbmk_steam_outlet": "RBMK用ReaSim蒸気搬出口",
+  "container.rbmkBoiler": "RBMK - 蒸気流路部",
+  "container.rbmkHeater": "RBMK - 流体加熱部",
+  "container.rbmkOutgasser": "RBMK - 照射部",
+  "container.rbmkStorage": "RBMK - 保管部",
+  "container.rbmkAutoloader": "RBMK用自動ローダー",
+  "block.hbm.rbmk_steam_inlet.desc": "Inserts water into RBMK columns if ReaSim boilers are enabled\nConnects to RBMK columns sideways",
+  "block.hbm.rbmk_steam_outlet.desc": "Extracts super dense steam from RBMK columns if ReaSim boilers are enabled\nConnects to RBMK columns sideways"
+}

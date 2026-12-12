@@ -34,8 +34,11 @@ import java.util.Map;
  * exist, plus the three electrolyser fluids {@link #HYDROGEN}, {@link #OXYGEN} and
  * {@link #NITRIC_ACID}, the mixer output {@link #FRACKSOL}, the two fractioning tower products
  * {@link #BITUMEN} and {@link #SMEAR} and the four catalytic cracking fluids
- * {@link #AROMATICS}, {@link #UNSATURATEDS}, {@link #KEROSENE} and {@link #CRACKOIL}, and the two
- * ZIRNOX fluids {@link #CARBONDIOXIDE} and {@link #SUPERHOTSTEAM}. Adding the
+ * {@link #AROMATICS}, {@link #UNSATURATEDS}, {@link #KEROSENE} and {@link #CRACKOIL}, the two
+ * ZIRNOX fluids {@link #CARBONDIOXIDE} and {@link #SUPERHOTSTEAM}, the RBMK steam stages
+ * {@link #HOTSTEAM} and {@link #ULTRAHOTSTEAM}, the outgasser gas {@link #TRITIUM} and the
+ * perfluoromethyl coolant trio {@link #PERFLUOROMETHYL}, {@link #PERFLUOROMETHYL_COLD} and
+ * {@link #PERFLUOROMETHYL_HOT}. Adding the
  * full 1.7.10 table would
  * register ~150 ids that no ported machine can use yet; further fluids are added together with the
  * machines that consume them. Ids are assigned in declaration order and never reused, so
@@ -48,7 +51,9 @@ import java.util.Map;
  * {@link #AROMATICS} is 20, {@link #UNSATURATEDS} is 21, {@link #KEROSENE} is 22,
  * {@link #CRACKOIL} is 23, {@link #PEROXIDE} is 24, {@link #PAIN} is 25,
  * {@link #CARBONDIOXIDE} is 26, {@link #SUPERHOTSTEAM} is 27, {@link #COOLANT} is 28,
- * {@link #COOLANT_HOT} is 29, {@link #UF6} is 30 and {@link #PUF6} is 31. DIESEL, the oil
+ * {@link #COOLANT_HOT} is 29, {@link #UF6} is 30, {@link #PUF6} is 31, {@link #HOTSTEAM} is 32,
+ * {@link #ULTRAHOTSTEAM} is 33, {@link #TRITIUM} is 34, {@link #PERFLUOROMETHYL} is 35,
+ * {@link #PERFLUOROMETHYL_COLD} is 36 and {@link #PERFLUOROMETHYL_HOT} is 37. DIESEL, the oil
  * fractions, the electrolyser fluids, the fractioning products and the cracking fluids are
  * appended instead of taking their original table slots so the ids of the already-ported fluids
  * stay stable; the two ZIRNOX coolant types are appended after PAIN for the same reason.</p>
@@ -56,13 +61,14 @@ import java.util.Map;
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
  * {@code eff_steam_heatex} 0.25 and steam its {@code eff_steam_turbine} 1.0 and
- * {@code eff_steam_cool} 0.5. Steps whose produced fluid is not ported yet (HOTSTEAM,
- * SUPERHOTSTEAM, ULTRAHOTSTEAM) are omitted; the trait data structures still accept them and,
- * unlike the original, {@code FT_Heatable.getFirstStep()} returns {@code null} for such an empty
- * trait. OIL now heats to HOTOIL (10 TU per 1 mB, 1 mB out) and HOTOIL cools back to OIL in the
- * heat exchanger, because the refinery needs the hot crude type. AIRBLAST itself is only GASEOUS
- * in the original; the 5 TU/1 mB AIR -> AIRBLAST heating step belongs to {@code Fluids.AIR}, which
- * is not ported.</p>
+ * {@code eff_steam_cool} 0.5. The three higher-pressure WATER heating steps remain out of the
+ * trait table because the ported heat-boiler contract expects exactly one step; the RBMK boiler
+ * performs those stages with its own original compressor arithmetic instead. The HOTSTEAM,
+ * SUPERHOTSTEAM and ULTRAHOTSTEAM cooling steps and the perfluoromethyl heating/cooling steps are
+ * present with the original values. OIL now heats to HOTOIL (10 TU per 1 mB, 1 mB out) and HOTOIL
+ * cools back to OIL in the heat exchanger, because the refinery needs the hot crude type.
+ * AIRBLAST itself is only GASEOUS in the original; the 5 TU/1 mB AIR -> AIRBLAST heating step
+ * belongs to {@code Fluids.AIR}, which is not ported.</p>
  *
  * <p>This is not the Forge fluid registry. {@code com.hbm.port.fluid.HbmFluids} registers the
  * Forge {@code Fluid}/{@code FluidType} objects used by the blast furnace and by external pipes;
@@ -207,9 +213,9 @@ public final class HbmFluids {
      */
     public static final HbmFluid CARBONDIOXIDE = create("CARBONDIOXIDE", 0x404040, HbmFluid.ROOM_TEMPERATURE);
     /**
-     * {@code Fluids.SUPERHOTSTEAM}: colour 0xE7B7B7, 450 K, GASEOUS and UNSIPHONABLE. Id 27, the
-     * ZIRNOX reactor's steam output. The later {@code FT_Coolable(HOTSTEAM, 1, 10, 18)} step is
-     * omitted because HOTSTEAM is not ported yet, like the other steps with missing targets.
+     * {@code Fluids.SUPERHOTSTEAM}: colour 0xE7B7B7, 450 K, GASEOUS, UNSIPHONABLE and the
+     * {@code FT_Coolable(HOTSTEAM, 1, 10, 18)} turbine/heat-exchanger step. Id 27, the ZIRNOX
+     * reactor's steam output and the third RBMK boiler stage.
      */
     public static final HbmFluid SUPERHOTSTEAM = create("SUPERHOTSTEAM", 0xE7B7B7, 450);
     /**
@@ -236,6 +242,38 @@ public final class HbmFluids {
      * FT_Corrosive(15). Id 31, the chemical plant's plutonium hexafluoride output.
      */
     public static final HbmFluid PUF6 = create("PUF6", 0x4C4C4C, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.HOTSTEAM}: colour 0xE7D6D6, 300 K, GASEOUS and UNSIPHONABLE. Id 32, the second
+     * pressurization stage of the RBMK steam channel.
+     */
+    public static final HbmFluid HOTSTEAM = create("HOTSTEAM", 0xE7D6D6, 300);
+    /**
+     * {@code Fluids.ULTRAHOTSTEAM}: colour 0xE39393, 600 K, GASEOUS and UNSIPHONABLE. Id 33, the
+     * fourth and last pressurization stage of the RBMK steam channel.
+     */
+    public static final HbmFluid ULTRAHOTSTEAM = create("ULTRAHOTSTEAM", 0xE39393, 600);
+    /**
+     * {@code Fluids.TRITIUM}: colour 0x000099, room temperature, FT_Flammable(5,000),
+     * FT_Combustible(HIGH, 10,000), GASEOUS and FT_VentRadiation(0.001). Id 34, the outgasser's
+     * gas tank type.
+     */
+    public static final HbmFluid TRITIUM = create("TRITIUM", 0x000099, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.PERFLUOROMETHYL}: colour 0xBDC8DC, 15 K, LIQUID and the original FT_Heatable
+     * (heat exchanger/PWR/ICF efficiency 1.0, 300 TU / 1 mB to PERFLUOROMETHYL_HOT). Id 35, the
+     * warmed output of the RBMK cooler.
+     */
+    public static final HbmFluid PERFLUOROMETHYL = create("PERFLUOROMETHYL", 0xBDC8DC, 15);
+    /**
+     * {@code Fluids.PERFLUOROMETHYL_COLD}: colour 0x99DADE, -150 K, LIQUID and the original
+     * FT_Heatable(PA 1.0, 300 TU / 1 mB to PERFLUOROMETHYL). Id 36, the RBMK cooler's input.
+     */
+    public static final HbmFluid PERFLUOROMETHYL_COLD = create("PERFLUOROMETHYL_COLD", 0x99DADE, -150);
+    /**
+     * {@code Fluids.PERFLUOROMETHYL_HOT}: colour 0xB899DE, 250 K, LIQUID and the original
+     * FT_Coolable(PERFLUOROMETHYL, 1, 1, 300). Id 37.
+     */
+    public static final HbmFluid PERFLUOROMETHYL_HOT = create("PERFLUOROMETHYL_HOT", 0xB899DE, 250);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -319,18 +357,42 @@ public final class HbmFluids {
         UF6.addTraits(new FT_VentRadiation(0.2F), new FT_Corrosive(15), GASEOUS);
         PUF6.addTraits(new FT_VentRadiation(0.1F), new FT_Corrosive(15), GASEOUS);
 
+        // RBMK auxiliary fluids, appended after the uranium fuel chain fluids.
+        HOTSTEAM.addTraits(GASEOUS, UNSIPHONABLE);
+        ULTRAHOTSTEAM.addTraits(GASEOUS, UNSIPHONABLE);
+        TRITIUM.addTraits(new FT_Flammable(5_000), new FT_Combustible(FuelGrade.HIGH, 10_000),
+                GASEOUS, new FT_VentRadiation(0.001F));
+        PERFLUOROMETHYL.addTraits(LIQUID, new FT_Heatable().setEff(HeatingType.HEATEXCHANGER, 1.0D)
+                .setEff(HeatingType.PWR, 1.0D).setEff(HeatingType.ICF, 1.0D)
+                .addStep(300, 1, PERFLUOROMETHYL_HOT, 1));
+        PERFLUOROMETHYL_COLD.addTraits(LIQUID, new FT_Heatable().setEff(HeatingType.PA, 1.0D)
+                .addStep(300, 1, PERFLUOROMETHYL, 1));
+        PERFLUOROMETHYL_HOT.addTraits(LIQUID, new FT_Coolable(PERFLUOROMETHYL, 1, 1, 300)
+                .setEff(CoolingType.HEATEXCHANGER, 1.0D));
+
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;
         double effSteamHeatEx = 0.25D;
         WATER.addTrait(new FT_Heatable().setEff(HeatingType.BOILER, effSteamBoil)
                 .setEff(HeatingType.HEATEXCHANGER, effSteamHeatEx)
                 .addStep(200, 1, STEAM, 100));
-        // Original also has 220/1 -> HOTSTEAM/10, 238/1 -> SUPERHOTSTEAM/1 and
-        // 2500/10 -> ULTRAHOTSTEAM/1; those target fluids are not ported yet.
+        // The original also lists 220/1 -> HOTSTEAM/10, 238/1 -> SUPERHOTSTEAM/1 and
+        // 2500/10 -> ULTRAHOTSTEAM/1 on WATER. Those steps stay out of the trait table because the
+        // ported heat boiler contract expects exactly one step and the RBMK boiler performs the
+        // pressurization with its own original compressor arithmetic.
 
         double effSteamTurbine = 1.0D;
         double effSteamCool = 0.5D;
         STEAM.addTrait(new FT_Coolable(SPENTSTEAM, 100, 1, 200)
+                .setEff(CoolingType.TURBINE, effSteamTurbine)
+                .setEff(CoolingType.HEATEXCHANGER, effSteamCool));
+        HOTSTEAM.addTrait(new FT_Coolable(STEAM, 1, 10, 2)
+                .setEff(CoolingType.TURBINE, effSteamTurbine)
+                .setEff(CoolingType.HEATEXCHANGER, effSteamCool));
+        SUPERHOTSTEAM.addTrait(new FT_Coolable(HOTSTEAM, 1, 10, 18)
+                .setEff(CoolingType.TURBINE, effSteamTurbine)
+                .setEff(CoolingType.HEATEXCHANGER, effSteamCool));
+        ULTRAHOTSTEAM.addTrait(new FT_Coolable(SUPERHOTSTEAM, 1, 10, 120)
                 .setEff(CoolingType.TURBINE, effSteamTurbine)
                 .setEff(CoolingType.HEATEXCHANGER, effSteamCool));
 

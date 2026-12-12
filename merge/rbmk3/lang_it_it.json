@@ -1,0 +1,17 @@
+{
+  "block.hbm.rbmk_boiler": "RBMK Steam Channel",
+  "block.hbm.rbmk_cooler": "RBMK Cooler",
+  "block.hbm.rbmk_heater": "RBMK Fluid Heater",
+  "block.hbm.rbmk_outgasser": "RBMK Irradiation Channel",
+  "block.hbm.rbmk_storage": "RBMK Storage Column",
+  "block.hbm.rbmk_autoloader": "RBMK Autoloader",
+  "block.hbm.rbmk_steam_inlet": "RBMK ReaSim Water Inlet",
+  "block.hbm.rbmk_steam_outlet": "RBMK ReaSim Steam Outlet",
+  "container.rbmkBoiler": "RBMK Steam Channel",
+  "container.rbmkHeater": "RBMK Fluid Heater",
+  "container.rbmkOutgasser": "RBMK Irradiation Channel",
+  "container.rbmkStorage": "RBMK Storage Column",
+  "container.rbmkAutoloader": "RBMK Autoloader",
+  "block.hbm.rbmk_steam_inlet.desc": "Inserts water into RBMK columns if ReaSim boilers are enabled\nConnects to RBMK columns sideways",
+  "block.hbm.rbmk_steam_outlet.desc": "Extracts super dense steam from RBMK columns if ReaSim boilers are enabled\nConnects to RBMK columns sideways"
+}

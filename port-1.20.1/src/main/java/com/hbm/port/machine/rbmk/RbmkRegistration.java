@@ -81,6 +81,7 @@ public final class RbmkRegistration {
         BLOCK_ENTITIES.register(modBus);
         RbmkItems.register(modBus);
         RbmkPanelRegistration.register(modBus);
+        RbmkAuxRegistration.register(modBus);
         modBus.addListener(RbmkRegistration::addCreativeItems);
     }
 

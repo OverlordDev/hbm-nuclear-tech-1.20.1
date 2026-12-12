@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "hbm:block/rbmk_storage_side",
+    "top": "hbm:block/rbmk_storage_top",
+    "bottom": "hbm:block/rbmk_storage_top"
+  }
+}
