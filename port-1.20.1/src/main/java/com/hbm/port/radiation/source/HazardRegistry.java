@@ -20,14 +20,9 @@ import net.minecraft.world.level.block.Block;
  * {@code mox} 2.5).</p>
  *
  * <p>The item shape factors are the original {@code DictFrame} multipliers: nugget 0.1, ingot 1,
- * billet 0.5, powder 3 and ore 1. Block items resolve through the block name, i.e. the material
- * constant itself. Note that 1.7.10 registered the ore dictionary key {@code block<Material>} with
- * the {@code HazardRegistry.block = 10} multiplier as well, so a literal
- * {@code HazardSystem.getHazardLevelFromStack(new ItemStack(block_uranium))} read 3.5 and
- * {@code BlockHazard} stored 0.35 per 20 ticks. This port uses the material constant for a block
- * item as specified by radiation stage 2, which makes {@code block_uranium} 0.35 and its
- * {@code BlockHazard} value 0.035. The discrepancy is documented in {@code merge/radsrc/NOTES.md};
- * no value here is invented.</p>
+ * billet 0.5, powder 3 and ore 1. Block items use the original {@code HazardRegistry.block = 10}
+ * multiplier, so {@code block_uranium} reads 3.5 and its {@code BlockHazard.rad} is 0.35 per
+ * 20 ticks, exactly the literal 1.7.10 result.</p>
  *
  * <p>This class only exposes the values. Item-in-inventory radiation and the {@code BlockOutgas}
  * radon source are not part of this slice.</p>
@@ -71,13 +66,13 @@ public final class HazardRegistry {
     public static final float CO60 = 30.0F;
     public static final float SR90 = 15.0F;
 
-    /** Radiation hazard of the block, the value {@code BlockHazard.rad} is derived from. */
+    /** Radiation hazard of the block item; the original {@code DictFrame.block} applies ×10. */
     public static float getBlockRadiation(Block block) {
         if (block == null) return 0F;
         ResourceLocation key = BuiltInRegistries.BLOCK.getKey(block);
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         String path = key.getPath();
-        if (path.startsWith("block_")) return getMaterialRadiation(path.substring(6));
+        if (path.startsWith("block_")) return getMaterialRadiation(path.substring(6)) * BLOCK;
         if (path.startsWith("ore_")) return getMaterialRadiation(path.substring(4)) * ORE;
         return 0F;
     }

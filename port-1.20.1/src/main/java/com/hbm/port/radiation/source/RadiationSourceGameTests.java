@@ -31,8 +31,8 @@ public class RadiationSourceGameTests {
             "neptunium", "polonium", "ra226", "pu_mix", "uranium_fuel", "thorium_fuel",
             "plutonium_fuel", "mox_fuel"};
     private static final float[] BLOCK_RADIATION = {
-            0.35F, 0.1F, 5.0F, 1.0F, 0.25F, 7.5F, 10.0F, 5.0F, 7.5F,
-            2.5F, 75.0F, 7.5F, 6.25F, 0.5F, 1.75F, 4.25F, 2.5F};
+            3.5F, 1.0F, 50.0F, 10.0F, 2.5F, 75.0F, 100.0F, 50.0F, 75.0F,
+            25.0F, 750.0F, 75.0F, 62.5F, 5.0F, 17.5F, 42.5F, 25.0F};
 
     @GameTest(template = "empty")
     public static void hazardValuesMatchOriginal(GameTestHelper helper) {
@@ -92,7 +92,7 @@ public class RadiationSourceGameTests {
         }
 
         block.tick(level.getBlockState(pos), level, pos, RandomSource.create());
-        float expected = HazardRegistry.U * 0.1F;
+        float expected = HazardRegistry.U;
         if (!close(RadiationData.get(level, pos.getX(), pos.getY(), pos.getZ()), expected)) {
             helper.fail("block_uranium added " + RadiationData.get(level, pos.getX(), pos.getY(), pos.getZ())
                     + " instead of " + expected);
@@ -113,8 +113,8 @@ public class RadiationSourceGameTests {
 
     @GameTest(template = "empty")
     public static void isotopeBlocksEmitTheirOwnValue(GameTestHelper helper) {
-        if (!checkEmission(helper, "block_pu238", HazardRegistry.PU238 * 0.1F)) return;
-        if (!checkEmission(helper, "block_u233", HazardRegistry.U233 * 0.1F)) return;
+        if (!checkEmission(helper, "block_pu238", HazardRegistry.PU238)) return;
+        if (!checkEmission(helper, "block_u233", HazardRegistry.U233)) return;
         helper.succeed();
     }
 
@@ -184,7 +184,7 @@ public class RadiationSourceGameTests {
         BlockState state = level.getBlockState(pos);
         block.tick(state, level, pos, RandomSource.create());
         float afterTick = RadiationData.get(level, pos.getX(), pos.getY(), pos.getZ());
-        if (!close(afterTick, HazardRegistry.U * 0.1F)) {
+        if (!close(afterTick, HazardRegistry.U)) {
             helper.fail("The removal test did not start with block_uranium emission");
             return;
         }
