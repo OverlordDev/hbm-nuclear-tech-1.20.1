@@ -2,7 +2,6 @@ package com.hbm.port.material.armor;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.material.CobaltMaterials;
-import com.hbm.port.material.hazmat.HazmatRegistration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -54,8 +53,6 @@ public final class ArmorRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(ArmorRegistration::addCreativeItems);
-        // HbmPort must not be edited in this slice; chain the hazmat slice from its armour sibling.
-        HazmatRegistration.register(modBus);
     }
 
     private static HbmArmorMaterial material(String name, int durabilityMultiplier, int enchantmentValue,
