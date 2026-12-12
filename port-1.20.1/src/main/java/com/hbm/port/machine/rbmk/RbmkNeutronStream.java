@@ -67,6 +67,12 @@ public final class RbmkNeutronStream {
                         rod.receiveFlux(this);
                         return;
                     }
+                } else if (type == RbmkType.OUTGASSER) {
+                    RbmkOutgasserEntity outgasser = (RbmkOutgasserEntity) receiver;
+                    if (outgasser.canProcess()) {
+                        receiver.receiveFlux(this);
+                        return;
+                    }
                 }
             } else if (type == RbmkType.CONTROL_ROD) {
                 RbmkControlEntity rod = (RbmkControlEntity) column;

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:rbmk_boiler",
+    "hbm:rbmk_cooler",
+    "hbm:rbmk_heater",
+    "hbm:rbmk_outgasser",
+    "hbm:rbmk_storage",
+    "hbm:rbmk_autoloader",
+    "hbm:rbmk_steam_inlet",
+    "hbm:rbmk_steam_outlet"
+  ]
+}

@@ -164,6 +164,15 @@ public class RbmkRodEntity extends RbmkColumnEntity implements IRbmkFluxReceiver
         this.setChanged();
     }
 
+    /** {@code TileEntityRBMKRod.coldEnoughForAutoloader}: hull heat at most 1,000 TU. */
+    public boolean coldEnoughForAutoloader() {
+        ItemStack stack = this.inventory.get(0);
+        if (!stack.isEmpty() && stack.getItem() instanceof RbmkFuelRodItem) {
+            return RbmkFuelRodItem.getHullHeat(stack) <= 1_000D;
+        }
+        return true;
+    }
+
     /** The original nulls the slot on meltdown without dropping the rod. */
     public void destroyRod() {
         this.inventory.set(0, ItemStack.EMPTY);
