@@ -4,12 +4,13 @@ import net.minecraft.world.item.Item;
 
 /**
  * Port of the {@code GunFactory.EnumAmmo} constants used by the black-powder family, the 9mm family,
- * the 5.56mm family, the 7.62mm family, the energy weapons and the rocket launchers. The original
- * packed every calibre into the metadata of the single {@code ammo_standard} item; 1.20.1 has no
- * metadata, so each constant owns one item id ({@code ammo_<id>}) with the original 64 stack size.
- * The declaration order follows the original enum for the ranges used here, except that the 9mm,
- * 5.56mm, 7.62mm, capacitor and rocket entries are appended so earlier ordinals never move; the
- * creative tab order is driven by the registration lists, not by this enum.
+ * the 5.56mm family, the 7.62mm family, the energy weapons, the rocket launchers, the .75 bolt
+ * rifles, the accelerator rounds and the flamethrower fuels. The original packed every calibre into
+ * the metadata of the single {@code ammo_standard} item; 1.20.1 has no metadata, so each constant
+ * owns one item id ({@code ammo_<id>}) with the original 64 stack size. The declaration order
+ * follows the original enum for the ranges used here, except that the 9mm, 5.56mm, 7.62mm,
+ * capacitor, rocket, .75 bolt, accelerator and flamer entries are appended so earlier ordinals
+ * never move; the creative tab order is driven by the registration lists, not by this enum.
  */
 public enum EnumAmmo {
     STONE("stone"),
@@ -65,7 +66,20 @@ public enum EnumAmmo {
     ROCKET_DEMO("rocket_demo"),
     ROCKET_INC("rocket_inc"),
     ROCKET_PHOSPHORUS("rocket_phosphorus"),
-    ROCKET_MICRO("rocket_micro");
+    ROCKET_MICRO("rocket_micro"),
+    /* .75 bolt rifle rounds (XFactory75Bolt); appended for the same reason. */
+    B75("b75"),
+    B75_INC("b75_inc"),
+    B75_EXP("b75_exp"),
+    /* Flamethrower fuels (XFactoryFlamer); appended for the same reason. */
+    FLAME_DIESEL("flame_diesel"),
+    FLAME_GAS("flame_gas"),
+    FLAME_NAPALM("flame_napalm"),
+    FLAME_BALEFIRE("flame_balefire"),
+    /* Accelerator rounds (XFactoryAccelerator); appended for the same reason. */
+    TAU_URANIUM("tau_uranium"),
+    COIL_TUNGSTEN("coil_tungsten"),
+    COIL_FERROURANIUM("coil_ferrouranium");
 
     public final String id;
     private ItemAmmo item;

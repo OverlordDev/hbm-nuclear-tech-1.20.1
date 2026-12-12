@@ -111,8 +111,8 @@ public class RocketsGameTests {
 
     @GameTest(template = "empty")
     public static void rocketsItemsRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 49) {
-            helper.fail("Expected 49 ammo types after the six rockets, got " + EnumAmmo.values().length); return;
+        if (EnumAmmo.values().length != 59) {
+            helper.fail("Expected 59 ammo types after the six rockets and the seventh slice, got " + EnumAmmo.values().length); return;
         }
         for (AmmoExpect expect : AMMO) {
             ResourceLocation id = new ResourceLocation(HbmPort.MOD_ID, expect.ammo.itemId());

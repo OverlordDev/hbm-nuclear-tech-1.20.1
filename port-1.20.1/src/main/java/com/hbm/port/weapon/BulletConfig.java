@@ -29,6 +29,8 @@ public class BulletConfig {
     public float velocity = 10F;
     public float spread = 0F;
     public float wear = 1F;
+    /** Original {@code ammoReloadCount}: rounds loaded per ammo item. */
+    public int ammoReloadCount = 1;
     /** Uniform damage roll applied on every projectile hit. */
     public float dmgMin = 1F;
     public float dmgMax = 1F;
@@ -67,6 +69,10 @@ public class BulletConfig {
     public float rocketMaxAccel = 7F;
     /** Original rocket {@code onUpdate} lambda, reduced to the three behaviours. */
     public Guidance guidance = Guidance.NONE;
+    /** {@code XFactoryAccelerator.breakInPath}: block hardness the projectile destroys along its path, 0 = off. */
+    public float breakThreshold = 0F;
+    /** Flamethrower impact behaviour of {@code XFactoryFlamer}; {@code NONE} for every other round. */
+    public FlamerType flamer = FlamerType.NONE;
 
     public BulletConfig() {
         this.id = CONFIGS.size();
@@ -83,6 +89,7 @@ public class BulletConfig {
     public BulletConfig setVel(float velocity) { this.velocity = velocity; return this; }
     public BulletConfig setSpread(float spread) { this.spread = spread; return this; }
     public BulletConfig setWear(float wear) { this.wear = wear; return this; }
+    public BulletConfig setReloadCount(int ammoReloadCount) { this.ammoReloadCount = ammoReloadCount; return this; }
     public BulletConfig setDamage(float dmgMin, float dmgMax) { this.dmgMin = dmgMin; this.dmgMax = dmgMax; return this; }
     public BulletConfig setDamageMult(float damageMult) { this.damageMult = damageMult; return this; }
     public BulletConfig setKnockback(float knockbackMult) { this.knockbackMult = knockbackMult; return this; }
@@ -111,6 +118,16 @@ public class BulletConfig {
         this.guidance = guidance;
         return this;
     }
+    /** Original {@code XFactoryAccelerator.breakInPath}: destroys blocks below this hardness. */
+    public BulletConfig setBreakThreshold(float breakThreshold) {
+        this.breakThreshold = breakThreshold;
+        return this;
+    }
+    /** Original flamethrower impact pair ({@code onImpact}/{@code onRicochet}). */
+    public BulletConfig setFlamer(FlamerType flamer) {
+        this.flamer = flamer;
+        return this;
+    }
 
     /** On-impact specials of the original bullet lambdas; only the ported parts are listed. */
     public enum ImpactEffect {
@@ -131,7 +148,33 @@ public class BulletConfig {
         /** {@code LAMBDA_STANDARD_EXPLODE_PHOSPHORUS}: 3 block explosion and 600 ticks of WP fire. */
         ROCKET_PHOSPHORUS,
         /** {@code LAMBDA_MICRO_EXPLODE}: {@code Lego.tinyExplode(..., 1.5F)}. */
-        ROCKET_MICRO
+        ROCKET_MICRO,
+        /** {@code XFactory75Bolt.LAMBDA_TINY_EXPLODE}: {@code Lego.tinyExplode(..., 2F)}. */
+        B75_TINY,
+        /** {@code XFactory75Bolt.LAMBDA_STANDARD_EXPLODE}: 5 block explosion. */
+        B75_STANDARD,
+        /** {@code XFactoryFlamer.flame_daybreaker_diesel}: 5 block explosion and 6x2x200 diesel fire. */
+        DAYBREAKER_DIESEL,
+        /** {@code XFactoryFlamer.flame_daybreaker_gas}: 5 block explosion. */
+        DAYBREAKER_GAS,
+        /** {@code XFactoryFlamer.flame_daybreaker_napalm}: 7.5 block explosion and 6x2x300 diesel fire. */
+        DAYBREAKER_NAPALM,
+        /** {@code XFactoryFlamer.flame_daybreaker_balefire}: 5 block explosion and 7.5x2.5x400 balefire fire. */
+        DAYBREAKER_BALEFIRE
+    }
+
+    /**
+     * Port of the {@code XFactoryFlamer} on-impact/on-ricochet pair. The original {@code onImpact}
+     * lambda ignited the entity for 100 ({@code fire}) or 200 ({@code balefire}) custom burn ticks,
+     * while {@code onRicochet} ran on the block hit and either set the neighbouring block on fire or
+     * spawned diesel/napalm/balefire {@code EntityFireLingering}; the gas fuel only ignites blocks.
+     */
+    public enum FlamerType {
+        NONE,
+        DIESEL,
+        GAS,
+        NAPALM,
+        BALEFIRE
     }
 
     /**
@@ -190,6 +233,7 @@ public class BulletConfig {
         clone.velocity = this.velocity;
         clone.spread = this.spread;
         clone.wear = this.wear;
+        clone.ammoReloadCount = this.ammoReloadCount;
         clone.dmgMin = this.dmgMin;
         clone.dmgMax = this.dmgMax;
         clone.damageMult = this.damageMult;
@@ -216,6 +260,8 @@ public class BulletConfig {
         clone.rocket = this.rocket;
         clone.rocketMaxAccel = this.rocketMaxAccel;
         clone.guidance = this.guidance;
+        clone.breakThreshold = this.breakThreshold;
+        clone.flamer = this.flamer;
         return clone;
     }
 }

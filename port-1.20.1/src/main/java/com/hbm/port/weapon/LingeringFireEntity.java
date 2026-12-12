@@ -17,14 +17,13 @@ import net.minecraft.world.phys.AABB;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Minimal port of {@code com.hbm.entity.effect.EntityFireLingering}, limited to the diesel variant
- * the infrared laser hit spawns: area 2x1, duration 100 ticks, 60 fire ticks on living targets and
- * 4 seconds on other entities. The original balefire/phosphorus/black-fire variants and the
- * {@code FlameCreator} particles are not ported; this entity emits vanilla flame particles.
+ * Minimal port of {@code com.hbm.entity.effect.EntityFireLingering}, limited to the variants the
+ * ported weapons spawn: diesel, balefire and phosphorus. The original balefire/phosphorus/black-fire
+ * props are not ported; the balefire variant uses vanilla burn ticks as its closest equivalent. The
+ * original {@code FlameCreator} particles are replaced by vanilla flame particles.
  *
  * <p>The original resized its own hitbox through a synced width/height. This port keeps the same
- * synced area values for the effect scan and uses the registered 2x1 hitbox, which is what every
- * energy-weapon call site uses.</p>
+ * synced area values for the effect scan and uses the registered 2x1 hitbox.</p>
  */
 public class LingeringFireEntity extends Entity {
     public static final RegistryObject<EntityType<LingeringFireEntity>> FIRE_LINGERING =
@@ -37,6 +36,8 @@ public class LingeringFireEntity extends Entity {
 
     /** {@code EntityFireLingering.TYPE_DIESEL}. */
     public static final int TYPE_DIESEL = 0;
+    /** {@code EntityFireLingering.TYPE_BALEFIRE}; used by the balefire flamethrower fuels. */
+    public static final int TYPE_BALEFIRE = 1;
     /** {@code EntityFireLingering.TYPE_PHOSPHORUS}; used by the white phosphorus grenade. */
     public static final int TYPE_PHOSPHORUS = 2;
 
@@ -94,6 +95,9 @@ public class LingeringFireEntity extends Entity {
                 if (entity instanceof LivingEntity living) {
                     if (this.getFireType() == TYPE_DIESEL && living.getRemainingFireTicks() < 60) {
                         living.setRemainingFireTicks(60);
+                    }
+                    if (this.getFireType() == TYPE_BALEFIRE && living.getRemainingFireTicks() < 100) {
+                        living.setRemainingFireTicks(100);
                     }
                     if (this.getFireType() == TYPE_PHOSPHORUS && living.getRemainingFireTicks() < 300) {
                         living.setRemainingFireTicks(300);
