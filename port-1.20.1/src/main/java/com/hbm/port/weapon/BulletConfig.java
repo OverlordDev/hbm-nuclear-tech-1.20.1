@@ -96,7 +96,9 @@ public class BulletConfig {
         NONE,
         EXPLODE,
         PHOSPHORUS,
-        ANTHRAX
+        ANTHRAX,
+        /** {@code XFactory762mm.LAMBDA_TINY_EXPLODE}: {@code Lego.tinyExplode(..., 1.5F)}. */
+        TINY_EXPLODE
     }
 
     /** Damage roll for one projectile, using the world's random like the original bullet did. */

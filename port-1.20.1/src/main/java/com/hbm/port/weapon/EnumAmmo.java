@@ -3,8 +3,8 @@ package com.hbm.port.weapon;
 import net.minecraft.world.item.Item;
 
 /**
- * Port of the {@code GunFactory.EnumAmmo} constants used by the black-powder family, the 9mm family
- * and the 5.56mm family. The original packed every calibre into the metadata of the single
+ * Port of the {@code GunFactory.EnumAmmo} constants used by the black-powder family, the 9mm family,
+ * the 5.56mm family and the 7.62mm family. The original packed every calibre into the metadata of the single
  * {@code ammo_standard} item; 1.20.1 has no metadata, so each constant owns one item id
  * ({@code ammo_<id>}) with the original 64 stack size. The declaration order follows the original
  * enum for the ranges used here, except that the 9mm and 5.56mm rounds are appended so earlier
@@ -47,7 +47,14 @@ public enum EnumAmmo {
     R556_SP("r556_sp"),
     R556_FMJ("r556_fmj"),
     R556_JHP("r556_jhp"),
-    R556_AP("r556_ap");
+    R556_AP("r556_ap"),
+    /* 7.62mm family (XFactory762mm); appended for the same reason. */
+    R762_SP("r762_sp"),
+    R762_FMJ("r762_fmj"),
+    R762_JHP("r762_jhp"),
+    R762_AP("r762_ap"),
+    R762_DU("r762_du"),
+    R762_HE("r762_he");
 
     public final String id;
     private ItemAmmo item;

@@ -1,0 +1,28 @@
+[16:58:18] [Server thread/INFO] [minecraft/GameTestServer]: 620 tests are now running!
+[16:58:18] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4567ms or 91 ticks behind
+[16:58:23] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+[16:58:31] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (100 tests)...
+[16:58:35] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:4' (100 tests)...
+[16:58:40] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:5' (100 tests)...
+[16:58:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:6' (100 tests)...
+[16:58:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:7' (20 tests)...
+[16:58:48] [Server thread/INFO] [minecraft/GameTestServer]: ========= 620 GAME TESTS COMPLETE ======================
+[16:58:48] [Server thread/INFO] [minecraft/GameTestServer]: All 620 required tests passed :)
+[16:58:48] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[16:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:58:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:58:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[16:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:58:56] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:58:56] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-guns5/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 27s
+6 actionable tasks: 2 executed, 4 up-to-date
+Configuration cache entry reused.
