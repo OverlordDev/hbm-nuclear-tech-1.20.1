@@ -605,5 +605,10 @@
   "desc.gui.zirnox.coolant": "§3Refrigerante§r$CO2 transfere calor do núcleo para a água.$Isso fará a água ferver, criando vapor superdenso.$A eficiência do resfriamento e da produção de vapor$é baseada na pressão.",
   "desc.gui.zirnox.pressure": "§6Pressão§r$A pressão pode ser reduzida liberando CO2.$Porém, uma pressão muito baixa reduzirá$a eficiência do resfriamento e da produção de vapor.$Fique atento a fusões do reator!",
   "desc.gui.zirnox.warning1": "§cErro:§r Água é necessária para$o funcionamento correto do reator!",
-  "desc.gui.zirnox.warning2": "§cErro:§r CO2 é necessário para$o funcionamento correto do reator!"
+  "desc.gui.zirnox.warning2": "§cErro:§r CO2 é necessário para$o funcionamento correto do reator!",
+  "item.hbm.radaway": "RadAway",
+  "item.hbm.radaway_strong": "RadAway Forte",
+  "item.hbm.radaway_flush": "RadAway de Elite",
+  "item.hbm.radx": "Rad-X",
+  "item.hbm.pill_iodine": "Pílula de Iodo"
 }
