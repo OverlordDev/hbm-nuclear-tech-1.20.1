@@ -180,6 +180,8 @@
     "hbm:machine_electrolyser",
     "hbm:machine_electrolyser_part",
     "hbm:machine_chemical_plant",
-    "hbm:machine_chemical_plant_part"
+    "hbm:machine_chemical_plant_part",
+    "hbm:machine_arc_welder",
+    "hbm:machine_arc_welder_part"
   ]
 }

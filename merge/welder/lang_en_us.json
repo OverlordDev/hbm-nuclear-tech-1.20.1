@@ -1,0 +1,12 @@
+{
+  "block.hbm.machine_arc_welder": "Arc Welder",
+  "tile.machine_arc_welder.name": "Arc Welder",
+  "container.machineArcWelder": "Arc Welder",
+  "container.hbm.machineArcWelder": "Arc Welder",
+  "item.hbm.plate_welded_iron": "Welded Iron Plate",
+  "item.hbm.plate_welded_steel": "Welded Steel Plate",
+  "item.hbm.plate_welded_copper": "Welded Copper Plate",
+  "item.hbm.plate_welded_titanium": "Welded Titanium Plate",
+  "item.hbm.plate_welded_aluminium": "Welded Aluminium Plate",
+  "item.hbm.plate_welded_tungsten": "Welded Tungsten Plate"
+}
