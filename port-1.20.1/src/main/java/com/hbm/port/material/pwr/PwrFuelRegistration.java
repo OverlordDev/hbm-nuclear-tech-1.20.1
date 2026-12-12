@@ -8,10 +8,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -26,8 +22,9 @@ import net.minecraftforge.registries.RegistryObject;
  *
  * <p>Every item is placed in the tools and utilities tab, the closest equivalent of the original
  * control tab and the same choice as the ZIRNOX rod family.</p>
+ *
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class PwrFuelRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     public static final Map<String, RegistryObject<Item>> FRESH = new LinkedHashMap<>();
@@ -57,16 +54,6 @@ public final class PwrFuelRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(PwrFuelRegistration::addCreativeItems);
-    }
-
-    /**
-     * {@code HbmPort.java} is frozen for this slice, so the required {@link #register(IEventBus)}
-     * is invoked from the mod bus at construction time instead. This is the same point at which
-     * {@code HbmPort}'s own constructor registers its deferred registers.
-     */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static Item fresh(PwrFuel fuel) {
