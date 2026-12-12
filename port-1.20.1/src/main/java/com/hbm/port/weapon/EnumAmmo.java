@@ -4,12 +4,12 @@ import net.minecraft.world.item.Item;
 
 /**
  * Port of the {@code GunFactory.EnumAmmo} constants used by the black-powder family, the 9mm family,
- * the 5.56mm family and the 7.62mm family. The original packed every calibre into the metadata of the single
- * {@code ammo_standard} item; 1.20.1 has no metadata, so each constant owns one item id
- * ({@code ammo_<id>}) with the original 64 stack size. The declaration order follows the original
- * enum for the ranges used here, except that the 9mm and 5.56mm rounds are appended so earlier
- * ordinals never move; the creative tab order is driven by the registration lists, not by this
- * enum.
+ * the 5.56mm family, the 7.62mm family and the energy weapons. The original packed every calibre
+ * into the metadata of the single {@code ammo_standard} item; 1.20.1 has no metadata, so each
+ * constant owns one item id ({@code ammo_<id>}) with the original 64 stack size. The declaration
+ * order follows the original enum for the ranges used here, except that the 9mm, 5.56mm, 7.62mm
+ * and capacitor entries are appended so earlier ordinals never move; the creative tab order is
+ * driven by the registration lists, not by this enum.
  */
 public enum EnumAmmo {
     STONE("stone"),
@@ -54,7 +54,11 @@ public enum EnumAmmo {
     R762_JHP("r762_jhp"),
     R762_AP("r762_ap"),
     R762_DU("r762_du"),
-    R762_HE("r762_he");
+    R762_HE("r762_he"),
+    /* Energy weapon capacitors (XFactoryEnergy); appended for the same reason. */
+    CAPACITOR("capacitor"),
+    CAPACITOR_OVERCHARGE("capacitor_overcharge"),
+    CAPACITOR_IR("capacitor_ir");
 
     public final String id;
     private ItemAmmo item;

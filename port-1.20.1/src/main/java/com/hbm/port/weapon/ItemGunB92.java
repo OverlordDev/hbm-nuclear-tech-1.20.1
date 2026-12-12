@@ -152,7 +152,8 @@ public class ItemGunB92 extends ItemGunBase {
     }
 
     @Override
-    protected boolean spawnProjectile(LambdaContext ctx, BulletConfig bullet, float damage, float spread, float divergence) {
+    protected boolean spawnProjectile(ItemStack stack, LambdaContext ctx, BulletConfig bullet, float damage,
+            float spread, float divergence) {
         if (!(ctx.entity instanceof Player player)) return false;
         B92BeamEntity beam = new B92BeamEntity(player.level(), player, bullet, damage, spread);
         if (divergence > 0F) beam.push(player.getRandom().nextGaussian() * divergence,

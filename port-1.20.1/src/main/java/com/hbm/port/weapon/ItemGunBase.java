@@ -257,6 +257,10 @@ public class ItemGunBase extends Item {
      * spawned all of them and then consumed exactly one round and added wear once. The B92's
      * single-projectile path behaves identically with its 1..1 bullet config.
      *
+     * <p>{@code roundsPerCycle} repeats that whole group, exactly like
+     * {@code Lego.clickReceiver} called {@code onFire} once per round and checked the magazine
+     * between rounds; the laser pistol's five-round burst uses it.</p>
+     *
      * <p>{@code divergence} holds the extra per-projectile perturbation used by the B92's charge
      * mechanic (0.2 per additional beam, capped at 1 in {@code ItemGunB92}).</p>
      */
@@ -266,25 +270,30 @@ public class ItemGunBase extends Item {
         if (receiverIndex >= config.getReceivers(stack).length) return 0;
         Receiver receiver = config.getReceivers(stack)[receiverIndex];
         IMagazine magazine = receiver.getMagazine(stack);
-        BulletConfig bullet = magazine.getType(stack, ctx.inventory);
-        if (bullet == null || magazine.getAmount(stack, ctx.inventory) <= 0) return 0;
-
-        int shots = bullet.projectilesMin;
-        if (bullet.projectilesMax > bullet.projectilesMin) {
-            shots += ctx.entity.getRandom().nextInt(bullet.projectilesMax - bullet.projectilesMin + 1);
-        }
-        shots = Math.max(1, (int) (shots * receiver.getSplitProjectiles(stack)));
-        float wearDamage = getWearDamageFactor(stack, config, index);
         int fired = 0;
-        for (int i = 0; i < shots; i++) {
-            float damage = receiver.getBaseDamage(stack) * wearDamage * bullet.damageMult
-                    * bullet.rollDamage(ctx.entity.getRandom());
-            float spread = computeSpread(stack, config, receiver, bullet, index);
-            float extra = divergence.length == 0 ? 0F : divergence[Math.min(i, divergence.length - 1)];
-            if (!spawnProjectile(ctx, bullet, damage, spread, extra)) break;
-            fired++;
-        }
-        if (fired > 0) {
+        /* Lego.clickReceiver fired roundsPerCycle rounds per trigger pull, each consuming one round. */
+        int rounds = Math.max(1, receiver.getRoundsPerCycle(stack));
+        for (int round = 0; round < rounds; round++) {
+            BulletConfig bullet = magazine.getType(stack, ctx.inventory);
+            if (bullet == null || magazine.getAmount(stack, ctx.inventory) <= 0) break;
+
+            int shots = bullet.projectilesMin;
+            if (bullet.projectilesMax > bullet.projectilesMin) {
+                shots += ctx.entity.getRandom().nextInt(bullet.projectilesMax - bullet.projectilesMin + 1);
+            }
+            shots = Math.max(1, (int) (shots * receiver.getSplitProjectiles(stack)));
+            float wearDamage = getWearDamageFactor(stack, config, index);
+            int spawned = 0;
+            for (int i = 0; i < shots; i++) {
+                float damage = receiver.getBaseDamage(stack) * wearDamage * bullet.damageMult
+                        * bullet.rollDamage(ctx.entity.getRandom());
+                float spread = computeSpread(stack, config, receiver, bullet, index);
+                float extra = divergence.length == 0 ? 0F : divergence[Math.min(i, divergence.length - 1)];
+                if (!spawnProjectile(stack, ctx, bullet, damage, spread, extra)) break;
+                spawned++;
+            }
+            if (spawned == 0) break;
+            fired += spawned;
             magazine.useUpAmmo(stack, ctx.inventory, 1);
             setWear(stack, index, Math.min(getWear(stack, index) + bullet.wear, config.getDurability(stack)));
             if (receiver.getOnFire(stack) != null) receiver.getOnFire(stack).accept(stack, ctx);
@@ -302,7 +311,8 @@ public class ItemGunBase extends Item {
     }
 
     /** Implemented by the concrete gun; returns false when the projectile could not be created. */
-    protected boolean spawnProjectile(LambdaContext ctx, BulletConfig bullet, float damage, float spread, float divergence) {
+    protected boolean spawnProjectile(ItemStack stack, LambdaContext ctx, BulletConfig bullet, float damage,
+            float spread, float divergence) {
         return false;
     }
 

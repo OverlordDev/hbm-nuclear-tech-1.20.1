@@ -36,6 +36,9 @@ public class Receiver {
     protected double offsetForward;
     protected double offsetHeight;
     protected double offsetSide;
+    protected double scopedOffsetForward;
+    protected double scopedOffsetHeight;
+    protected double scopedOffsetSide;
     protected String fireSound;
     protected float fireVolume = 1F;
     protected float firePitch = 1F;
@@ -65,6 +68,17 @@ public class Receiver {
         this.offsetForward = forward;
         this.offsetHeight = height;
         this.offsetSide = side;
+        /* the original offset() also reset the scoped side offset to zero */
+        this.scopedOffsetForward = forward;
+        this.scopedOffsetHeight = height;
+        this.scopedOffsetSide = 0D;
+        return this;
+    }
+    /** Original {@code offsetScoped(forward, height, side)}. */
+    public Receiver offsetScoped(double forward, double height, double side) {
+        this.scopedOffsetForward = forward;
+        this.scopedOffsetHeight = height;
+        this.scopedOffsetSide = side;
         return this;
     }
     public Receiver canFire(BiFunction<ItemStack, LambdaContext, Boolean> lambda) { this.canFire = lambda; return this; }
@@ -108,6 +122,9 @@ public class Receiver {
     public double getOffsetForward(ItemStack stack) { return offsetForward; }
     public double getOffsetHeight(ItemStack stack) { return offsetHeight; }
     public double getOffsetSide(ItemStack stack) { return offsetSide; }
+    public double getScopedOffsetForward(ItemStack stack) { return scopedOffsetForward; }
+    public double getScopedOffsetHeight(ItemStack stack) { return scopedOffsetHeight; }
+    public double getScopedOffsetSide(ItemStack stack) { return scopedOffsetSide; }
     public String getFireSound(ItemStack stack) { return fireSound; }
     public float getFireVolume(ItemStack stack) { return fireVolume; }
     public float getFirePitch(ItemStack stack) { return firePitch; }

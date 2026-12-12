@@ -1,0 +1,18 @@
+{
+  "item.hbm.gun_tesla_cannon": "Tesla Cannon",
+  "item.gun_tesla_cannon.name": "Tesla Cannon",
+  "item.hbm.gun_laser_pistol": "Laser Pistol",
+  "item.gun_laser_pistol.name": "Laser Pistol",
+  "item.hbm.gun_laser_pistol_pew_pew": "Pew Pew",
+  "item.gun_laser_pistol_pew_pew.name": "Pew Pew",
+  "item.hbm.gun_laser_pistol_morning_glory": "Morning Glory",
+  "item.gun_laser_pistol_morning_glory.name": "Morning Glory",
+  "item.hbm.gun_lasrifle": "Laser Rifle",
+  "item.gun_lasrifle.name": "Laser Rifle",
+  "item.hbm.ammo_capacitor": "Capacitor (Standard)",
+  "item.ammo_standard.capacitor.name": "Capacitor (Standard)",
+  "item.hbm.ammo_capacitor_overcharge": "Capacitor (Overcharge)",
+  "item.ammo_standard.capacitor_overcharge.name": "Capacitor (Overcharge)",
+  "item.hbm.ammo_capacitor_ir": "Capacitor (Low Wavelength)",
+  "item.ammo_standard.capacitor_ir.name": "Capacitor (Low Wavelength)"
+}
