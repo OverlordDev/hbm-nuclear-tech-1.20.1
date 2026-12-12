@@ -140,6 +140,8 @@ public final class Guns4Registration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(Guns4Registration::addCreativeItems);
+        /* HbmPort must not be edited by this slice, so the 7.62mm slice chains off this one. */
+        Guns5Registration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

@@ -181,9 +181,10 @@ public class BulletMK4Entity extends Projectile {
 
     /** Returns true when the projectile was stopped by this hit. */
     private boolean hitEntity(Entity hit, Vec3 hitVec, BulletConfig config) {
-        if (config.impactEffect == BulletConfig.ImpactEffect.EXPLODE) {
+        if (config.impactEffect == BulletConfig.ImpactEffect.EXPLODE
+                || config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE) {
             this.setPos(hitVec);
-            this.explode();
+            this.explode(config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE ? 1.5F : 2F);
             return true;
         }
         float dealt = this.damage;
@@ -213,9 +214,10 @@ public class BulletMK4Entity extends Projectile {
 
     /** Stops, ricochets or explodes the projectile on this block hit. */
     private void hitBlock(BlockHitResult hit, BulletConfig config) {
-        if (config.impactEffect == BulletConfig.ImpactEffect.EXPLODE) {
+        if (config.impactEffect == BulletConfig.ImpactEffect.EXPLODE
+                || config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE) {
             this.setPos(hit.getLocation());
-            this.explode();
+            this.explode(config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE ? 1.5F : 2F);
             return;
         }
         if (this.tryRicochet(hit, config)) return;
@@ -246,10 +248,10 @@ public class BulletMK4Entity extends Projectile {
         return true;
     }
 
-    /** {@code Lego.standardExplode(bullet, mop, 2F)}: a two block blast, no terrain damage. */
-    private void explode() {
+    /** {@code Lego.standardExplode(bullet, mop, 2F)}; the 7.62mm high-explosive round uses 1.5. */
+    private void explode(float radius) {
         if (!this.level().isClientSide) {
-            this.level().explode(this.getOwner(), this.getX(), this.getY(), this.getZ(), 2F,
+            this.level().explode(this.getOwner(), this.getX(), this.getY(), this.getZ(), radius,
                     Level.ExplosionInteraction.NONE);
             this.discard();
         }

@@ -1,0 +1,22 @@
+{
+  "item.hbm.ammo_r762_sp": "7,62mm Patrone (Teilmantelgeschoss)",
+  "item.ammo_standard.r762_sp.name": "7,62mm Patrone (Teilmantelgeschoss)",
+  "item.hbm.ammo_r762_fmj": "7,62mm Patrone (Vollmantelgeschoss)",
+  "item.ammo_standard.r762_fmj.name": "7,62mm Patrone (Vollmantelgeschoss)",
+  "item.hbm.ammo_r762_jhp": "7,62mm Patrone (Hohlspitz)",
+  "item.ammo_standard.r762_jhp.name": "7,62mm Patrone (Hohlspitz)",
+  "item.hbm.ammo_r762_ap": "7,62mm Patrone (Panzerbrechend)",
+  "item.ammo_standard.r762_ap.name": "7,62mm Patrone (Panzerbrechend)",
+  "item.hbm.ammo_r762_du": "7,62mm Patrone (Urangeschoss)",
+  "item.ammo_standard.r762_du.name": "7,62mm Patrone (Urangeschoss)",
+  "item.hbm.ammo_r762_he": "7,62mm Patrone (Explosiv)",
+  "item.ammo_standard.r762_he.name": "7,62mm Patrone (Explosiv)",
+  "item.hbm.gun_carbine": "Karabiner",
+  "item.gun_carbine.name": "Karabiner",
+  "item.hbm.gun_minigun": "Minigun",
+  "item.gun_minigun.name": "Minigun",
+  "item.hbm.gun_minigun_dual": "Doppelete Miniguns",
+  "item.gun_minigun_dual.name": "Doppelete Miniguns",
+  "item.hbm.gun_mas36": "Südstern",
+  "item.gun_mas36.name": "Südstern"
+}
