@@ -18,8 +18,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
@@ -80,13 +78,6 @@ public final class FoundryRegistration {
         busRegistered = true;
         modBus.addListener(FoundryRegistration::onRegister);
         modBus.addListener(FoundryRegistration::addCreativeItems);
-    }
-
-    /** Slice-local wiring so the module works before HbmPort is edited by the merge. */
-    @Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class AutoWire {
-        @SubscribeEvent public static void onRegister(RegisterEvent event) { FoundryRegistration.onRegister(event); }
-        @SubscribeEvent public static void onCreative(BuildCreativeModeTabContentsEvent event) { FoundryRegistration.addCreativeItems(event); }
     }
 
     private static void onRegister(RegisterEvent event) {
