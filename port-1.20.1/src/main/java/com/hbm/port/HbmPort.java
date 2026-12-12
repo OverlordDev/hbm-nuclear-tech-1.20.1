@@ -66,6 +66,7 @@ import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import com.hbm.port.machine.turbine.TurbineRegistration;
 import com.hbm.port.machine.welder.WelderRegistration;
 import com.hbm.port.machine.woodburner.WoodBurnerRegistration;
+import com.hbm.port.machine.zirnox.ZirnoxRegistration;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -247,6 +248,7 @@ public class HbmPort {
         ShredderRegistration.register(modBus);
         TankRegistration.register(modBus);
         TurbineRegistration.register(modBus);
+        ZirnoxRegistration.register(modBus);
         CondenserRegistration.register(modBus);
         CondenserPoweredRegistration.register(modBus);
         SolarRegistration.register(modBus);
