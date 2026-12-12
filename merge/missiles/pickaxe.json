@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:launch_pad",
+    "hbm:launch_pad_part",
+    "hbm:sellafield_slaked"
+  ]
+}
