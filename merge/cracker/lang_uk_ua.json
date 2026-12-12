@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_catalytic_cracker": "Вежа каталітичного крекінгу",
+  "tile.machine_catalytic_cracker.name": "Вежа каталітичного крекінгу",
+  "hbmfluid.aromatics": "Ароматичні вуглеводні",
+  "hbmfluid.unsaturateds": "Ненасичені вуглеводні",
+  "hbmfluid.kerosene": "Гас",
+  "hbmfluid.crackoil": "Крекінгова нафта"
+}

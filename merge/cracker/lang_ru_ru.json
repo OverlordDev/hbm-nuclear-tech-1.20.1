@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_catalytic_cracker": "Башня каталитического крекинга",
+  "tile.machine_catalytic_cracker.name": "Башня каталитического крекинга",
+  "hbmfluid.aromatics": "Ароматические углеводороды",
+  "hbmfluid.unsaturateds": "Непредельные углеводороды",
+  "hbmfluid.kerosene": "Керосин",
+  "hbmfluid.crackoil": "Крекированная нефть"
+}

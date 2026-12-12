@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_catalytic_cracker"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_catalytic_cracker"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_catalytic_cracker"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_catalytic_cracker"
+    }
+  }
+}

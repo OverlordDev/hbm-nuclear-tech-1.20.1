@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_catalytic_cracker": "Katalytischer Cracking-Turm",
+  "tile.machine_catalytic_cracker.name": "Katalytischer Cracking-Turm",
+  "hbmfluid.aromatics": "Aromatische Kohlenwasserstoffe",
+  "hbmfluid.unsaturateds": "Ungesättigte Kohlenwasserstoffe",
+  "hbmfluid.kerosene": "Kerosin",
+  "hbmfluid.crackoil": "Crack-Öl"
+}
