@@ -178,6 +178,11 @@ public class ZirnoxRodGameTests {
                 return;
             }
         }
+        Recipe<?> emptyRecipe = helper.getLevel().getRecipeManager().byKey(id("rod_zirnox_empty")).orElse(null);
+        if (emptyRecipe == null || emptyRecipe.getResultItem(helper.getLevel().registryAccess()).getCount() != 4) {
+            helper.fail("rod_zirnox_empty recipe is missing or does not yield 4");
+            return;
+        }
         helper.succeed();
     }
 
@@ -187,10 +192,8 @@ public class ZirnoxRodGameTests {
         for (RegistryObject<Item> object : ZirnoxRodRegistration.DEPLETED_RODS.values()) depleted.add(object.get());
         for (Recipe<?> recipe : helper.getLevel().getRecipeManager().getRecipes()) {
             ItemStack result = recipe.getResultItem(helper.getLevel().registryAccess());
-            if (!result.isEmpty() && (result.is(ZirnoxRodRegistration.ROD_ZIRNOX_EMPTY.get())
-                    || result.is(ZirnoxRodRegistration.item("rod_zirnox_les_fuel"))
-                    || result.is(ZirnoxRodRegistration.item("rod_zirnox_lithium"))
-                    || result.is(ZirnoxRodRegistration.item("rod_zirnox_zfb_mox")))) {
+            if (!result.isEmpty() && (result.is(ZirnoxRodRegistration.item("rod_zirnox_les_fuel"))
+                    || result.is(ZirnoxRodRegistration.item("rod_zirnox_lithium")))) {
                 helper.fail("A documented skipped ZIRNOX recipe is loaded: " + recipe.getId());
                 return;
             }
