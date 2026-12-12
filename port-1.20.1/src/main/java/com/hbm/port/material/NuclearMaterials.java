@@ -1,6 +1,7 @@
 package com.hbm.port.material;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.radiation.source.HazardBlock;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import net.minecraft.world.item.BlockItem;
@@ -17,8 +18,10 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Uranium, thorium, plutonium and decay-chain materials from ModItems/ModBlocks.
- * Hazards (radiation, heat, radon from ore_uranium) are not ported yet; the blocks and items
- * otherwise keep the original ids, textures, hardness, resistance, light level and recipes.
+ * The storage and fuel blocks use {@link HazardBlock}, which ports the chunk radiation of
+ * {@code BlockHazard}; item-in-inventory hazards, heat and radon from ore_uranium are not ported.
+ * The blocks and items otherwise keep the original ids, textures, hardness, resistance, light
+ * level and recipes.
  */
 public final class NuclearMaterials {
     public static final String[] INGOTS = {
@@ -65,7 +68,7 @@ public final class NuclearMaterials {
                 BlockBehaviour.Properties props = BlockBehaviour.Properties.of().strength(5.0F, resistance)
                         .sound(SoundType.METAL).requiresCorrectToolForDrops();
                 if (material.equals("pu238")) props.lightLevel(state -> 5);
-                return new Block(props);
+                return new HazardBlock(props);
             });
             BLOCK_MAP.put(name, block);
             BLOCK_ITEM_MAP.put(name, ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
