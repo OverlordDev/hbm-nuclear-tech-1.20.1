@@ -13,4 +13,9 @@ public class RbmkModeratorEntity extends RbmkColumnEntity {
     public RbmkType getRbmkType() {
         return RbmkType.MODERATOR;
     }
+
+    @Override
+    public RbmkColumnType getConsoleType() {
+        return RbmkColumnType.MODERATOR;
+    }
 }

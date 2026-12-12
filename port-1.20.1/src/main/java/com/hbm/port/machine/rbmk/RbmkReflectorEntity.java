@@ -13,4 +13,9 @@ public class RbmkReflectorEntity extends RbmkColumnEntity {
     public RbmkType getRbmkType() {
         return RbmkType.REFLECTOR;
     }
+
+    @Override
+    public RbmkColumnType getConsoleType() {
+        return RbmkColumnType.REFLECTOR;
+    }
 }

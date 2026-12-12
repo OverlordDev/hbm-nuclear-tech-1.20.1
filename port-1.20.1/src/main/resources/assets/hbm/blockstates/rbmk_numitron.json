@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/rbmk_numitron"
+    },
+    "facing=east": {
+      "model": "hbm:block/rbmk_numitron"
+    },
+    "facing=south": {
+      "model": "hbm:block/rbmk_numitron"
+    },
+    "facing=west": {
+      "model": "hbm:block/rbmk_numitron"
+    }
+  }
+}

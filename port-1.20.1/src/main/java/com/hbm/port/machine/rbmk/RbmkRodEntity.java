@@ -41,6 +41,26 @@ public class RbmkRodEntity extends RbmkColumnEntity implements IRbmkFluxReceiver
     }
 
     @Override
+    public RbmkColumnType getConsoleType() {
+        return RbmkColumnType.FUEL;
+    }
+
+    /** {@code TileEntityRBMKRod.getNBTForConsole}: fuel data plus the rod melting point. */
+    @Override
+    public CompoundTag getNBTForConsole() {
+        CompoundTag data = new CompoundTag();
+        ItemStack stack = this.inventory.get(0);
+        if (!stack.isEmpty() && stack.getItem() instanceof RbmkFuelRodItem rod) {
+            data.putDouble("enrichment", RbmkFuelRodItem.getEnrichment(stack));
+            data.putDouble("xenon", RbmkFuelRodItem.getPoison(stack));
+            data.putDouble("c_heat", RbmkFuelRodItem.getHullHeat(stack));
+            data.putDouble("c_coreHeat", RbmkFuelRodItem.getCoreHeat(stack));
+            data.putDouble("c_maxHeat", rod.meltingPoint);
+        }
+        return data;
+    }
+
+    @Override
     public boolean isModerated() {
         return this.getBlockState().getBlock() instanceof RbmkRodBlock block && block.moderated;
     }

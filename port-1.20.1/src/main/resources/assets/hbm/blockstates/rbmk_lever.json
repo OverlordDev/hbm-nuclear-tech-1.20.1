@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/rbmk_lever"
+    },
+    "facing=east": {
+      "model": "hbm:block/rbmk_lever"
+    },
+    "facing=south": {
+      "model": "hbm:block/rbmk_lever"
+    },
+    "facing=west": {
+      "model": "hbm:block/rbmk_lever"
+    }
+  }
+}

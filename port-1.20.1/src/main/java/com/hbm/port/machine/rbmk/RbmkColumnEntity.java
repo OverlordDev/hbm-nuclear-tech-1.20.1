@@ -29,6 +29,8 @@ public abstract class RbmkColumnEntity extends BlockEntity {
     public double heat;
     public int reasimWater;
     public int reasimSteam;
+    /** {@code TileEntityRBMKBase.craneIndicator}: ticks left on the crane's column marker. */
+    public int craneIndicator;
 
     protected RbmkColumnEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
@@ -36,6 +38,7 @@ public abstract class RbmkColumnEntity extends BlockEntity {
 
     /** The original {@code TileEntityRBMKBase.updateEntity} minus the network packet. */
     public void tickColumn() {
+        if (this.craneIndicator > 0) this.craneIndicator--;
         this.moveHeat();
         if (RBMKDials.getReasimBoilers(this.level)) this.boilWater();
     }
@@ -141,6 +144,16 @@ public abstract class RbmkColumnEntity extends BlockEntity {
 
     public RbmkType getRbmkType() {
         return RbmkType.OTHER;
+    }
+
+    /** {@code TileEntityRBMKBase.getConsoleType}; passive columns default to the blank type. */
+    public RbmkColumnType getConsoleType() {
+        return RbmkColumnType.BLANK;
+    }
+
+    /** {@code TileEntityRBMKBase.getNBTForConsole}; overridden by the typed columns. */
+    public CompoundTag getNBTForConsole() {
+        return new CompoundTag();
     }
 
     public boolean isModerated() {
