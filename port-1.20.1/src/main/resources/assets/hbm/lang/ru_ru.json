@@ -548,5 +548,7 @@
   "geiger.title.dosimeter": "ДОЗИМЕТР",
   "item.hbm.dosimeter": "Дозиметр",
   "item.hbm.geiger_counter": "Ручной счётчик Гейгера",
-  "effect.hbm.radiation": "Излучение"
+  "effect.hbm.radiation": "Излучение",
+  "block.hbm.machine_condenser_powered": "Мощный конденсатор пара",
+  "container.hbm.machineCondenserPowered": "Мощный конденсатор пара"
 }

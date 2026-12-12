@@ -548,5 +548,7 @@
   "geiger.title.dosimeter": "DOSIMETER",
   "item.hbm.dosimeter": "Dosimeter",
   "item.hbm.geiger_counter": "Handheld Geiger Counter",
-  "effect.hbm.radiation": "Contaminated"
+  "effect.hbm.radiation": "Contaminated",
+  "block.hbm.machine_condenser_powered": "High-Power Steam Condenser",
+  "container.hbm.machineCondenserPowered": "High-Power Steam Condenser"
 }

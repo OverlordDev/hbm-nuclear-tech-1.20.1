@@ -548,5 +548,7 @@
   "geiger.title.dosimeter": "DOSIMETER",
   "item.hbm.dosimeter": "Dosimeter",
   "item.hbm.geiger_counter": "Mobiler Geigerzähler",
-  "effect.hbm.radiation": "Kontaminiert"
+  "effect.hbm.radiation": "Kontaminiert",
+  "block.hbm.machine_condenser_powered": "Hochleistungs-Dampfkondensierer",
+  "container.hbm.machineCondenserPowered": "Hochleistungs-Dampfkondensierer"
 }

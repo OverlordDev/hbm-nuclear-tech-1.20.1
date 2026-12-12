@@ -548,5 +548,7 @@
   "geiger.title.dosimeter": "DOSÍMETRO",
   "item.hbm.dosimeter": "Dosímetro",
   "item.hbm.geiger_counter": "Contador Geiger Portátil",
-  "effect.hbm.radiation": "Contaminado"
+  "effect.hbm.radiation": "Contaminado",
+  "block.hbm.machine_condenser_powered": "Condensador de Vapor de Alta Potência",
+  "container.hbm.machineCondenserPowered": "Condensador de Vapor de Alta Potência"
 }

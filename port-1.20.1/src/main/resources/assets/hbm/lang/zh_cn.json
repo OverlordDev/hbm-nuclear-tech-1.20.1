@@ -548,5 +548,7 @@
   "geiger.title.dosimeter": "剂量计",
   "item.hbm.dosimeter": "剂量计",
   "item.hbm.geiger_counter": "手持盖革计数器",
-  "effect.hbm.radiation": "辐射"
+  "effect.hbm.radiation": "辐射",
+  "block.hbm.machine_condenser_powered": "大功率蒸汽冷凝器",
+  "container.hbm.machineCondenserPowered": "大功率蒸汽冷凝器"
 }
