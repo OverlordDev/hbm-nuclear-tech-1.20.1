@@ -14,10 +14,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -36,7 +32,6 @@ import net.minecraftforge.registries.RegistryObject;
  * self-registers from {@link FMLConstructModEvent} and also exposes the usual
  * {@link #register(IEventBus)} entry point; the guard makes a second call harmless.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class FoodRegistration {
     /** One original potion effect: effect, duration in ticks, 0-based amplifier and chance. */
     public record EffectSpec(MobEffect effect, int duration, int amplifier, float chance) { }
@@ -176,12 +171,6 @@ public final class FoodRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(FoodRegistration::addCreativeItems);
-    }
-
-    /** HbmPort is not edited by this slice; FMLConstructModEvent fires before the registries. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static Item item(String id) {

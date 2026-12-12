@@ -10,6 +10,7 @@ import com.hbm.port.fluid.FluidRegistration;
 import com.hbm.port.fluid.HbmFluids;
 import com.hbm.port.fluid.container.ContainerRegistration;
 import com.hbm.port.item.HbmStamps;
+import com.hbm.port.item.food.FoodRegistration;
 import com.hbm.port.material.CobaltMaterials;
 import com.hbm.port.material.Components;
 import com.hbm.port.material.ExtraMaterialsRegistration;
@@ -247,6 +248,7 @@ public class HbmPort {
         PartsRegistration.register(modBus);
         Parts2Registration.register(modBus);
         MissingItemsRegistration.register(modBus);
+        FoodRegistration.register(modBus);
         CircuitRegistration.register(modBus);
         ExtraMaterialsRegistration.register(modBus);
         ColtanRegistration.register(modBus);
