@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.hydrogen",
+  "duration": 20,
+  "power": 400,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:gems/coal"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 8000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "HYDROGEN",
+      "amount": 500
+    }
+  ]
+}

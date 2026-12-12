@@ -1,0 +1,6 @@
+{
+  "tile.machine_chemical_plant.name": "Chemical Plant",
+  "block.hbm.machine_chemical_plant": "Chemical Plant",
+  "container.machineChemicalPlant": "Chemical Plant",
+  "container.hbm.machineChemicalPlant": "Chemical Plant"
+}

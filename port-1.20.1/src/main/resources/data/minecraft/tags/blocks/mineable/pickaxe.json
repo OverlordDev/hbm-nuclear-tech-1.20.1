@@ -178,6 +178,8 @@
     "hbm:machine_refinery",
     "hbm:machine_refinery_part",
     "hbm:machine_electrolyser",
-    "hbm:machine_electrolyser_part"
+    "hbm:machine_electrolyser_part",
+    "hbm:machine_chemical_plant",
+    "hbm:machine_chemical_plant_part"
   ]
 }
