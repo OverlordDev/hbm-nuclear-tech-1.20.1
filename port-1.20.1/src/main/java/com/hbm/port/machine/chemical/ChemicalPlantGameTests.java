@@ -35,9 +35,10 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the chemical plant slice: the original 3 x 3 x 3 multiblock with its twelve
- * port connections, the five ported {@code hbm:chemical_plant} recipes (two base ones plus the
- * three coltan ones), the 77-recipe skip list, the 20-tick water/coal-to-hydrogen operation and its
- * stops, the original NBT keys, both port networks and the 22-slot menu.
+ * port connections, the seven ported {@code hbm:chemical_plant} recipes (the two base ones, the
+ * three coltan ones, peroxide and asphalt), the 75-recipe skip list, the 20-tick water/coal-to-
+ * hydrogen operation and its stops, the original NBT keys, both port networks and the 22-slot
+ * menu.
  *
  * <p>The template is the 17 x 16 x 17 all-air {@code oil_layout}. The core sits at relative y 6 so
  * the three-block height fits. Ticks are driven directly on the block entity so progress is
@@ -484,9 +485,9 @@ public class ChemicalPlantGameTests {
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
         List<ChemicalPlantRecipe> loaded = ChemicalPlantRecipes.all(helper.getLevel());
-        if (loaded.size() != 6) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 6"); return; }
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 76) {
-            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 76"); return;
+        if (loaded.size() != 7) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 7"); return; }
+        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 75) {
+            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 75"); return;
         }
         if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_peroxide") == null) {
             helper.fail("chem.peroxide is not loaded"); return;
@@ -504,7 +505,7 @@ public class ChemicalPlantGameTests {
                 helper.fail("Unported fluid " + fluid + " suddenly exists; the skip list is stale"); return;
             }
         }
-        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 6) {
+        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 7) {
             helper.fail("A ported chemical plant recipe was given a blueprint pool"); return;
         }
         helper.succeed();
