@@ -1205,5 +1205,15 @@
   "gui.hbm.missile.set_target": "Set",
   "gui.hbm.missile.state.missing": "Not ready",
   "gui.hbm.missile.state.loading": "Loading...",
-  "gui.hbm.missile.state.ready": "Ready"
+  "gui.hbm.missile.state.ready": "Ready",
+  "tile.machine_crystallizer.name": "Рудний окислювач",
+  "tile.machine_arc_furnace.name": "Електрична дугова піч",
+  "block.hbm.machine_crystallizer": "Рудний окислювач",
+  "block.hbm.machine_arc_furnace": "Електрична дугова піч",
+  "container.crystallizer": "Рудний окислювач",
+  "container.machineArcFurnaceLarge": "Дугова піч",
+  "item.arc_electrode.name": "Графітовий електрод",
+  "item.arc_electrode_burnt.name": "Розплавлений електрод",
+  "item.hbm.arc_electrode": "Графітовий електрод",
+  "item.hbm.arc_electrode_burnt": "Розплавлений електрод"
 }

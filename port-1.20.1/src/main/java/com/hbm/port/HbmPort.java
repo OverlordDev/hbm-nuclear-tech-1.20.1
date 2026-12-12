@@ -72,6 +72,7 @@ import com.hbm.port.machine.oil.LiquefactorRegistration;
 import com.hbm.port.machine.oil.RefineryRegistration;
 import com.hbm.port.machine.fluidutil.FluidUtilRegistration;
 import com.hbm.port.machine.foundry.FoundryRegistration;
+import com.hbm.port.machine.oreproc.OreProcRegistration;
 import com.hbm.port.machine.pwr.PwrRegistration;
 import com.hbm.port.machine.silex.SilexRegistration;
 import com.hbm.port.machine.workshop.WorkshopRegistration;
@@ -291,6 +292,7 @@ public class HbmPort {
         RefineryRegistration.register(modBus);
         FluidUtilRegistration.register(modBus);
         FoundryRegistration.register(modBus);
+        OreProcRegistration.register(modBus);
         PwrRegistration.register(modBus);
         SilexRegistration.register(modBus);
         WorkshopRegistration.register(modBus);
