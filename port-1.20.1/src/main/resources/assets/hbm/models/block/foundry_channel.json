@@ -1,0 +1,42 @@
+{
+  "textures": {
+    "particle": "hbm:block/foundry_channel_side",
+    "top": "hbm:block/foundry_channel_top",
+    "side": "hbm:block/foundry_channel_side",
+    "bottom": "hbm:block/foundry_channel_bottom"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/foundry_slagtap",
+      "y": 90
+    },
+    "facing=east": {
+      "model": "hbm:block/foundry_slagtap",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "hbm:block/foundry_slagtap",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "hbm:block/foundry_slagtap"
+    }
+  }
+}

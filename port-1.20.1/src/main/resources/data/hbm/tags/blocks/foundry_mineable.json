@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_crucible",
+    "hbm:machine_crucible_part",
+    "hbm:foundry_mold",
+    "hbm:foundry_basin",
+    "hbm:foundry_channel",
+    "hbm:foundry_tank",
+    "hbm:foundry_outlet",
+    "hbm:foundry_slagtap"
+  ]
+}
