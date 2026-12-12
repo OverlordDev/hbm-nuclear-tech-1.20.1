@@ -11,10 +11,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -32,11 +28,8 @@ import net.minecraftforge.registries.RegistryObject;
  * <p>There is no {@code ore_depth_zirconium} and no {@code plate_zirconium}: the port has no
  * depth-rock ore block and the original has no zirconium plate, so neither is registered.</p>
  *
- * <p>HbmPort calls {@link #register(IEventBus)}; the class also self-registers on
- * {@link FMLConstructModEvent} so the material is usable without touching HbmPort. The call is
- * idempotent.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ZirconiumRegistration {
     /** ModItems ingot, nugget, billet and powder. */
     public static final String[] ITEM_NAMES = {
@@ -82,11 +75,6 @@ public final class ZirconiumRegistration {
         ITEMS.register(modBus);
         BLOCKS.register(modBus);
         modBus.addListener(ZirconiumRegistration::addCreativeItems);
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

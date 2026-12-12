@@ -592,5 +592,10 @@
   "item.hbm.rod_zirnox_uranium_fuel": "ウラン ジルノックス用燃料棒",
   "item.hbm.rod_zirnox_uranium_fuel_depleted": " 劣化ウラン ジルノックス用燃料棒",
   "item.hbm.rod_zirnox_zfb_mox": "[ZFB][MOX]劣化混合酸化物 ジルノックス用ジルコニウム高速増殖燃料棒",
-  "item.hbm.rod_zirnox_zfb_mox_depleted": "[ZFB][MOX]劣化混合酸化物 ジルノックス用ジルコニウム高速増殖燃料棒"
+  "item.hbm.rod_zirnox_zfb_mox_depleted": "[ZFB][MOX]劣化混合酸化物 ジルノックス用ジルコニウム高速増殖燃料棒",
+  "item.hbm.ingot_zirconium": "ジルコニウムキューブ",
+  "item.hbm.nugget_zirconium": "ジルコニウムの破片",
+  "item.hbm.billet_zirconium": "ジルコニウムビレット",
+  "item.hbm.powder_zirconium": "ジルコニウムの粉",
+  "block.hbm.block_zirconium": "ジルコニウムブロック"
 }

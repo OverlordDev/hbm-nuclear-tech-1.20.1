@@ -24,6 +24,7 @@ import com.hbm.port.radiation.RadiationRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
 import com.hbm.port.material.parts2.Parts2Registration;
 import com.hbm.port.material.zirnox.ZirnoxRodRegistration;
+import com.hbm.port.material.zirc.ZirconiumRegistration;
 import com.hbm.port.material.tool.ToolRegistration;
 import com.hbm.port.machine.BlastFurnaceBlock;
 import com.hbm.port.machine.BlastFurnacePartBlock;
@@ -223,6 +224,7 @@ public class HbmPort {
         ExtraMaterialsRegistration.register(modBus);
         ColtanRegistration.register(modBus);
         ZirnoxRodRegistration.register(modBus);
+        ZirconiumRegistration.register(modBus);
         ArmorRegistration.register(modBus);
         HazmatRegistration.register(modBus);
         RadiationRegistration.register(modBus);

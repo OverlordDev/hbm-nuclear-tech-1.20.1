@@ -581,5 +581,10 @@
   "item.hbm.rod_zirnox_uranium_fuel": "ZIRNOX Uranium Fuel Rod",
   "item.hbm.rod_zirnox_uranium_fuel_depleted": " Depleted ZIRNOX Uranium Fuel Rod",
   "item.hbm.rod_zirnox_zfb_mox": "ZIRNOX ZFB MOX Fuel Rod",
-  "item.hbm.rod_zirnox_zfb_mox_depleted": "Depleted ZIRNOX ZFB MOX Fuel Rod"
+  "item.hbm.rod_zirnox_zfb_mox_depleted": "Depleted ZIRNOX ZFB MOX Fuel Rod",
+  "item.hbm.ingot_zirconium": "Zirconium Cube",
+  "item.hbm.nugget_zirconium": "Zirconium Splinter",
+  "item.hbm.billet_zirconium": "Zirconium Billet",
+  "item.hbm.powder_zirconium": "Zirconium Powder",
+  "block.hbm.block_zirconium": "Block of Zirconium"
 }

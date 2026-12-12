@@ -592,5 +592,10 @@
   "item.hbm.rod_zirnox_uranium_fuel": "Топливный стержень Цирнокс (Топливный уран)",
   "item.hbm.rod_zirnox_uranium_fuel_depleted": "Обеднённый топливный стержень Цирнокс (Топливный уран)",
   "item.hbm.rod_zirnox_zfb_mox": "Топливный стержень Цирнокс (ЦБР МОКС)",
-  "item.hbm.rod_zirnox_zfb_mox_depleted": "Обеднённый топливный стержень Цирнокс (ЦБР МОКС)"
+  "item.hbm.rod_zirnox_zfb_mox_depleted": "Обеднённый топливный стержень Цирнокс (ЦБР МОКС)",
+  "item.hbm.ingot_zirconium": "Циркониевый куб",
+  "item.hbm.nugget_zirconium": "Осколок циркония",
+  "item.hbm.billet_zirconium": "Заготовка циркония",
+  "item.hbm.powder_zirconium": "Циркониевый порошок",
+  "block.hbm.block_zirconium": "Блок циркония"
 }

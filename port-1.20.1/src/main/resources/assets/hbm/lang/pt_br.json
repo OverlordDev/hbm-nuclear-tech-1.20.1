@@ -592,5 +592,10 @@
   "item.hbm.rod_zirnox_uranium_fuel": "Haste de Combustível de Urânio ZIRNOX",
   "item.hbm.rod_zirnox_uranium_fuel_depleted": "Haste de Combustível de Urânio ZIRNOX Esgotado",
   "item.hbm.rod_zirnox_zfb_mox": "Haste de Combustível MOX ZFB ZIRNOX",
-  "item.hbm.rod_zirnox_zfb_mox_depleted": "Haste de Combustível MOX ZFB ZIRNOX Esgotado"
+  "item.hbm.rod_zirnox_zfb_mox_depleted": "Haste de Combustível MOX ZFB ZIRNOX Esgotado",
+  "item.hbm.ingot_zirconium": "Cubo de Zircônio",
+  "item.hbm.nugget_zirconium": "Fragmento de Zircônio",
+  "item.hbm.billet_zirconium": "Tarugo de Zircônio",
+  "item.hbm.powder_zirconium": "Pó de Zircônio",
+  "block.hbm.block_zirconium": "Bloco de Zircônio"
 }

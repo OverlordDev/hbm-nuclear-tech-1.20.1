@@ -592,5 +592,10 @@
   "item.hbm.rod_zirnox_uranium_fuel": "锆诺克斯 铀燃料棒",
   "item.hbm.rod_zirnox_uranium_fuel_depleted": "锆诺克斯 枯竭铀燃料棒",
   "item.hbm.rod_zirnox_zfb_mox": "锆诺克斯 ZFB MOX燃料棒",
-  "item.hbm.rod_zirnox_zfb_mox_depleted": "锆诺克斯 ZFB 枯竭MOX燃料棒"
+  "item.hbm.rod_zirnox_zfb_mox_depleted": "锆诺克斯 ZFB 枯竭MOX燃料棒",
+  "item.hbm.ingot_zirconium": "锆块",
+  "item.hbm.nugget_zirconium": "锆碎片",
+  "item.hbm.billet_zirconium": "锆坯料",
+  "item.hbm.powder_zirconium": "锆粉",
+  "block.hbm.block_zirconium": "锆块"
 }
