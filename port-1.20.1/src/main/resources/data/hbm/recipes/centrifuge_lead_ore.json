@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "tag": "forge:ores/lead"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_lead",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_lead",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_gold",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

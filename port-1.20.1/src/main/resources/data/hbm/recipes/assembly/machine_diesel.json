@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_copper"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:coil_copper"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_diesel"
+  },
+  "duration": 200,
+  "power": 100
+}

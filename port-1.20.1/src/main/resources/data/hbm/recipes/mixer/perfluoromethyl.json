@@ -1,0 +1,20 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "PERFLUOROMETHYL",
+    "amount": 1000
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "PETROLEUM",
+    "amount": 1000
+  },
+  "input2": {
+    "fluid": "UNSATURATEDS",
+    "amount": 500
+  },
+  "solid": {
+    "tag": "forge:dusts/fluorite"
+  },
+  "solid_count": 1
+}

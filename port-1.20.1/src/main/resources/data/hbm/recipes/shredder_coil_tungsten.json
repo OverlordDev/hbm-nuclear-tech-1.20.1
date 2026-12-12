@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:coil_tungsten"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_tungsten",
+      "count": 1
+    }
+  ]
+}

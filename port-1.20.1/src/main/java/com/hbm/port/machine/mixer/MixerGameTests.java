@@ -45,7 +45,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the industrial mixer slice: the original 1 x 3 x 1 multiblock with its six
- * port connections, the single ported {@code hbm:mixer} recipe and the 49-entry skip list, the
+ * port connections, the three ported {@code hbm:mixer} recipes and the 47-entry skip list, the
  * 20-tick FRACKSOL operation with its 50 HE/t draw and its stops, the original NBT keys, both port
  * networks, the FRACKSOL traits and the five-slot menu.
  *
@@ -189,7 +189,7 @@ public class MixerGameTests {
     @GameTest(template = "empty")
     public static void portedRecipeKeepsOriginalValues(GameTestHelper helper) {
         List<MixerRecipe> loaded = MixerRecipes.all(helper.getLevel());
-        if (loaded.size() != 1) { helper.fail("The port loaded " + loaded.size() + " mixer recipes instead of 1"); return; }
+        if (loaded.size() != 3) { helper.fail("The port loaded " + loaded.size() + " mixer recipes instead of 3"); return; }
         MixerRecipe recipe = loaded.get(0);
         if (!recipe.getId().toString().equals(FRACKSOL)) { helper.fail("The ported recipe id is " + recipe.getId()); return; }
         if (recipe.outputFluid() != HbmFluids.FRACKSOL || recipe.outputAmount() != 1_000) {
@@ -460,14 +460,14 @@ public class MixerGameTests {
 
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
-        if (MixerRecipes.all(helper.getLevel()).size() != 1) {
-            helper.fail("The port loaded " + MixerRecipes.all(helper.getLevel()).size() + " mixer recipes instead of 1"); return;
+        if (MixerRecipes.all(helper.getLevel()).size() != 3) {
+            helper.fail("The port loaded " + MixerRecipes.all(helper.getLevel()).size() + " mixer recipes instead of 3"); return;
         }
-        if (MixerRecipes.SKIPPED_ENTRIES.size() != 49) {
-            helper.fail("The entry skip list has " + MixerRecipes.SKIPPED_ENTRIES.size() + " entries instead of 49"); return;
+        if (MixerRecipes.SKIPPED_ENTRIES.size() != 47) {
+            helper.fail("The entry skip list has " + MixerRecipes.SKIPPED_ENTRIES.size() + " entries instead of 47"); return;
         }
-        if (MixerRecipes.SKIPPED_OUTPUTS.size() != 39) {
-            helper.fail("The output skip list has " + MixerRecipes.SKIPPED_OUTPUTS.size() + " entries instead of 39"); return;
+        if (MixerRecipes.SKIPPED_OUTPUTS.size() != 37) {
+            helper.fail("The output skip list has " + MixerRecipes.SKIPPED_OUTPUTS.size() + " entries instead of 37"); return;
         }
         for (String name : MixerRecipes.SKIPPED_OUTPUTS) {
             HbmFluid fluid = HbmFluids.fromName(name);

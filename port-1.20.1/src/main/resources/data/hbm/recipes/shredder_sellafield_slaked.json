@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:sellafield_slaked"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

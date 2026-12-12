@@ -5,7 +5,10 @@ import com.hbm.port.item.HbmStamps;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
+import com.hbm.port.machine.foundry.FoundryRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
+import com.hbm.port.machine.rbmk.RbmkAuxRegistration;
+import com.hbm.port.machine.rbmk.RbmkRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import com.hbm.port.machine.workshop.WorkshopRegistration;
@@ -130,6 +133,8 @@ public final class AnvilRecipes {
         registerMaterialConstruction();
         registerPortedMachineConstruction();
         registerPortedRecycling();
+        registerPortedShellConstruction();
+        registerPortedRbmkRecycling();
     }
 
     /**
@@ -169,6 +174,12 @@ public final class AnvilRecipes {
                 new AnvilOutput(new ItemStack(PartsRegistration.item("coil_copper_torus"))))
                 .setTier(1).setOverlay(OverlayType.CONSTRUCTION));
 
+        // AnvilRecipes lines 205-207: two gold coils to one ring coil, tier 1, construction overlay.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(Parts2Registration.item("coil_gold")), 2),
+                new AnvilOutput(new ItemStack(Parts2Registration.item("coil_gold_torus"))))
+                .setTier(1).setOverlay(OverlayType.CONSTRUCTION));
+
         CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
                 AnvilIngredient.tag("forge:plates/iron", 2),
                 new AnvilIngredient(new ItemStack(PartsRegistration.item("coil_copper")), 1),
@@ -202,6 +213,13 @@ public final class AnvilRecipes {
                 AnvilIngredient.tag("forge:ingots/iron", 4),
                 AnvilIngredient.tag("forge:plates/copper", 8)
         }, new AnvilOutput(new ItemStack(WorkshopRegistration.ROTARY_FURNACE_ITEM.get()))).setTier(2));
+
+        // AnvilRecipes lines 366-371: 20 firebricks, 8 copper ingots, 8 steel plates.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(HbmPort.INGOT_FIREBRICK.get()), 20),
+                AnvilIngredient.tag("forge:ingots/copper", 8),
+                AnvilIngredient.tag("forge:plates/steel", 8)
+        }, new AnvilOutput(new ItemStack(FoundryRegistration.MACHINE_CRUCIBLE_ITEM))).setTier(2));
 
         CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
                 AnvilIngredient.tag("forge:plates/cast_steel", 2),
@@ -240,6 +258,46 @@ public final class AnvilRecipes {
                         new AnvilOutput(new ItemStack(Components.PLATE_IRON.get(), 8)),
                         new AnvilOutput(new ItemStack(HbmPort.INGOT_COPPER.get(), 1))
                 }).setTier(2));
+    }
+
+    /** AnvilRecipes lines 191-193: four plates of every ported shell material to one shell, tier 1. */
+    private static void registerPortedShellConstruction() {
+        shell("copper", Parts2Registration.item("shell_copper"));
+        shell("steel", Parts2Registration.item("shell_steel"));
+        shell("aluminum", Parts2Registration.item("shell_aluminium"));
+        shell("titanium", Parts2Registration.item("shell_titanium"));
+    }
+
+    /** AnvilRecipes lines 911-948: the RBMK recycling entries whose outputs are all ported. */
+    private static void registerPortedRbmkRecycling() {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkAuxRegistration.RBMK_OUTGASSER_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(SteelFurnaceRegistration.STEEL_GRATE.get(), 6)),
+                        new AnvilOutput(new ItemStack(Components.TANK_STEEL.get(), 1)),
+                        new AnvilOutput(new ItemStack(Items.HOPPER, 1))
+                }).setTier(4));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkAuxRegistration.RBMK_COOLER_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(SteelFurnaceRegistration.STEEL_GRATE.get(), 4)),
+                        new AnvilOutput(new ItemStack(Components.PLATE_POLYMER.get(), 4))
+                }).setTier(4));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkRegistration.RBMK_ROD_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(Parts2Registration.item("shell_steel"), 2))
+                }).setTier(4));
+    }
+
+    private static void shell(String plateMaterial, Item shell) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag("forge:plates/" + plateMaterial, 4),
+                new AnvilOutput(new ItemStack(shell))).setTier(1));
     }
 
     private static void plate(String ingotTag, Item plate) {

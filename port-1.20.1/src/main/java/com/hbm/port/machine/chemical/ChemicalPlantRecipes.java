@@ -57,8 +57,8 @@ public final class ChemicalPlantRecipes {
 
     /** Ids that the original machine had but that cannot be expressed with the ported content. */
     public static final List<String> SKIPPED_NAMES = List.of(
-            "chem.hydrogencoke", "chem.oxygen", "chem.xenon", "chem.xenonoxy", "chem.helium3", "chem.co2",
-            "chem.perfluoromethyl", "chem.cccentrifuge", "chem.ticl4", "chem.ethanol", "chem.biogas",
+            "chem.hydrogencoke", "chem.oxygen", "chem.xenon", "chem.xenonoxy", "chem.helium3",
+            "chem.cccentrifuge", "chem.ticl4", "chem.ethanol", "chem.biogas",
             "chem.biofuel", "chem.reoil", "chem.gasoline", "chem.coallube", "chem.heavylube", "chem.tarsand",
             "chem.tel", "chem.deicer", "chem.cobble", "chem.stone", "chem.obsidian", "chem.concrete",
             "chem.concreteasbestos", "chem.ducrete", "chem.liquidconk", "chem.batterylead",

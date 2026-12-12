@@ -485,9 +485,9 @@ public class ChemicalPlantGameTests {
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
         List<ChemicalPlantRecipe> loaded = ChemicalPlantRecipes.all(helper.getLevel());
-        if (loaded.size() != 10) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 10"); return; }
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 72) {
-            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 72"); return;
+        if (loaded.size() != 12) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 12"); return; }
+        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 70) {
+            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 70"); return;
         }
         if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_peroxide") == null) {
             helper.fail("chem.peroxide is not loaded"); return;
@@ -505,7 +505,7 @@ public class ChemicalPlantGameTests {
                 helper.fail("Unported fluid " + fluid + " suddenly exists; the skip list is stale"); return;
             }
         }
-        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 10) {
+        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 12) {
             helper.fail("A ported chemical plant recipe was given a blueprint pool"); return;
         }
         helper.succeed();
@@ -599,3 +599,4 @@ public class ChemicalPlantGameTests {
         return helper.getLevel().getBlockEntity(helper.absolutePos(core)) instanceof ChemicalPlantEntity chemicalPlant ? chemicalPlant : null;
     }
 }
+
