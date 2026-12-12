@@ -767,5 +767,20 @@
   "hbmpseudofluid.mud": "Отруйний шламовий газ",
   "desc.gui.gasCent.enrichment": "§2Збагачення§r$Збагачення урану вимагає каскадів.$Двоцентрифужні каскади даватимуть$уранове паливо, чотирицентрифужні каскади$забезпечать повне розділення.",
   "desc.gui.gasCent.output": "§6Переміщення рідини§r$Рідину можна передавати в іншу центрифугу$через вихідний отвір для подальшої обробки.",
-  "item.hbm.upgrade_gc_speed": "Покращення \"Розгін газової центрифуги\""
+  "item.hbm.upgrade_gc_speed": "Покращення \"Розгін газової центрифуги\"",
+  "item.gun_b92.name": "§9B92 Енергетичний пістолет§r",
+  "item.gun_b92_ammo.name": "§9B92 Енергетичний елемент§r",
+  "gui.weapon.ammo": "Набої",
+  "gui.weapon.baseDamage": "Базова шкода",
+  "gui.weapon.damageWithAmmo": "Шкода поточними набоями",
+  "gui.weapon.condition": "Стан",
+  "gui.weapon.accepts": "Приймає",
+  "gui.weapon.quality.aside": "Стандартний арсенал",
+  "gui.weapon.quality.bside": "Інша сторона",
+  "gui.weapon.quality.legendary": "Легендарна зброя",
+  "gui.weapon.quality.special": "Спеціальна зброя",
+  "gui.weapon.quality.utility": "Інструмент",
+  "gui.weapon.quality.corrupted": "Corrupted",
+  "gui.weapon.quality.secret": "СЕКРЕТ",
+  "gui.weapon.quality.debug": "DEBUG"
 }

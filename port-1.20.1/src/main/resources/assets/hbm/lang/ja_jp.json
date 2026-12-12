@@ -767,5 +767,20 @@
   "hbmpseudofluid.mud": "有毒汚泥ガス",
   "desc.gui.gasCent.enrichment": "§2濃縮§r$ウラン濃縮にはカスケードが必要。$ニ基の遠心分離機連結ではウラン核燃料が得られ、$四基の遠心分離機連結では完全な分離濃縮処理が可能。",
   "desc.gui.gasCent.output": "§6流体輸送§r$多段階処理を行うため、濃縮液は排出口を介して$別の遠心分離機へ直接輸送することができる",
-  "item.hbm.upgrade_gc_speed": "ガス遠心分離機オーバークロックアップグレード"
+  "item.hbm.upgrade_gc_speed": "ガス遠心分離機オーバークロックアップグレード",
+  "item.gun_b92.name": "§9B92 エナジーピストル§r",
+  "item.gun_b92_ammo.name": "§9B92 エナジーセル§r",
+  "gui.weapon.ammo": "弾薬",
+  "gui.weapon.baseDamage": "基礎ダメージ",
+  "gui.weapon.damageWithAmmo": "現在の弾薬でのダメージ",
+  "gui.weapon.condition": "状態",
+  "gui.weapon.accepts": "受け入れ",
+  "gui.weapon.quality.aside": "標準武器",
+  "gui.weapon.quality.bside": "Bサイド",
+  "gui.weapon.quality.legendary": "伝説の武器",
+  "gui.weapon.quality.special": "スペシャル武器",
+  "gui.weapon.quality.utility": "ユーティリティ",
+  "gui.weapon.quality.corrupted": "Corrupted",
+  "gui.weapon.quality.secret": "隠されし武器",
+  "gui.weapon.quality.debug": "デバッグ"
 }

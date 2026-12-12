@@ -767,5 +767,20 @@
   "hbmpseudofluid.mud": "毒泥浆气态物",
   "desc.gui.gasCent.enrichment": "§2浓缩§r$浓缩铀需要串联$两个离心机串联将离心出$铀燃料，四个离心机串联$将完全分离出铀235。",
   "desc.gui.gasCent.output": "§6流体输送§r$流体可通过输出端口输送至另一台离心机$进行进一步处理。",
-  "item.hbm.upgrade_gc_speed": "气体离心机超频升级"
+  "item.hbm.upgrade_gc_speed": "气体离心机超频升级",
+  "item.gun_b92.name": "§9B92能量手枪§r",
+  "item.gun_b92_ammo.name": "§9B92能量单元§r",
+  "gui.weapon.ammo": "弹药",
+  "gui.weapon.baseDamage": "基础伤害",
+  "gui.weapon.damageWithAmmo": "使用当前弹药的伤害",
+  "gui.weapon.condition": "状态",
+  "gui.weapon.accepts": "接受",
+  "gui.weapon.quality.aside": "标准军火",
+  "gui.weapon.quality.bside": "B面",
+  "gui.weapon.quality.legendary": "传说武器",
+  "gui.weapon.quality.special": "特殊武器",
+  "gui.weapon.quality.utility": "实用工具",
+  "gui.weapon.quality.corrupted": "Corrupted",
+  "gui.weapon.quality.secret": "秘密武器",
+  "gui.weapon.quality.debug": "调试用品"
 }

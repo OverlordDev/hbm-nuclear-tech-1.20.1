@@ -1,7 +1,6 @@
 package com.hbm.port.material.tool;
 
 import com.hbm.port.HbmPort;
-import com.hbm.port.weapon.GunRegistration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -86,7 +85,6 @@ public final class ToolRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(ToolRegistration::addCreativeItems);
-        GunRegistration.register(modBus);
     }
 
     private static void sword(String name, HbmToolMaterial material, float totalDamage) {
