@@ -55,6 +55,7 @@ import com.hbm.port.machine.storage.BarrelRegistration;
 import com.hbm.port.machine.storage.TankRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
 import com.hbm.port.machine.turbine.TurbineRegistration;
+import com.hbm.port.machine.welder.WelderRegistration;
 import com.hbm.port.machine.woodburner.WoodBurnerRegistration;
 import com.hbm.port.recipe.BlastFurnaceRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -239,6 +240,7 @@ public class HbmPort {
         RefineryRegistration.register(modBus);
         ElectrolyserRegistration.register(modBus);
         ChemicalPlantRegistration.register(modBus);
+        WelderRegistration.register(modBus);
         FlareRegistration.register(modBus);
         DieselRegistration.register(modBus);
         BarrelRegistration.register(modBus);

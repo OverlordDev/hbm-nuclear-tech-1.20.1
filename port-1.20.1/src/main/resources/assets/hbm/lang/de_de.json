@@ -501,5 +501,15 @@
   "tile.machine_chemical_plant.name": "Chemiewerk",
   "block.hbm.machine_chemical_plant": "Chemiewerk",
   "container.machineChemicalPlant": "Chemiewerk",
-  "container.hbm.machineChemicalPlant": "Chemiewerk"
+  "container.hbm.machineChemicalPlant": "Chemiewerk",
+  "block.hbm.machine_arc_welder": "Lichtbogenschweißer",
+  "tile.machine_arc_welder.name": "Lichtbogenschweißer",
+  "container.machineArcWelder": "Lichtbogenschweißer",
+  "container.hbm.machineArcWelder": "Lichtbogenschweißer",
+  "item.hbm.plate_welded_iron": "Geschweißte Eisenplatte",
+  "item.hbm.plate_welded_steel": "Geschweißte Stahlplatte",
+  "item.hbm.plate_welded_copper": "Geschweißte Kupferplatte",
+  "item.hbm.plate_welded_titanium": "Geschweißte Titanplatte",
+  "item.hbm.plate_welded_aluminium": "Geschweißte Aluminiumplatte",
+  "item.hbm.plate_welded_tungsten": "Geschweißte Wolframplatte"
 }

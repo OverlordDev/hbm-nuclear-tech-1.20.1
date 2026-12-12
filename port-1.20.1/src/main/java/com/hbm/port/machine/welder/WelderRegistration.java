@@ -15,10 +15,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -27,13 +23,8 @@ import net.minecraftforge.registries.RegistryObject;
  * Registration of the arc welder, its invisible parts, block entities, menu, the welded plates and
  * the {@code hbm:arc_welder} recipe type.
  *
- * <p>The port's {@code HbmPort} constructor is intentionally not edited for this slice. This class
- * is an automatic mod-bus subscriber instead: Forge loads it during mod construction and
- * {@link #onConstructMod} registers the deferred registers before the registry events, exactly
- * like the explicit {@code *Registration.register} calls in {@code HbmPort}. The entry point
- * {@link #register(IEventBus)} is idempotent and can also be called directly.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class WelderRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -85,11 +76,6 @@ public final class WelderRegistration {
         RECIPE_TYPES.register(modBus);
         WeldedPlateRegistration.register(modBus);
         modBus.addListener(WelderRegistration::addCreativeItems);
-    }
-
-    @SubscribeEvent
-    public static void onConstructMod(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

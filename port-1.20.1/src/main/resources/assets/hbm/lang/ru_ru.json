@@ -501,5 +501,15 @@
   "tile.machine_chemical_plant.name": "Химическая установка",
   "block.hbm.machine_chemical_plant": "Химическая установка",
   "container.machineChemicalPlant": "Химическая установка",
-  "container.hbm.machineChemicalPlant": "Химическая установка"
+  "container.hbm.machineChemicalPlant": "Химическая установка",
+  "block.hbm.machine_arc_welder": "Дуговой сварщик",
+  "tile.machine_arc_welder.name": "Дуговой сварщик",
+  "container.machineArcWelder": "Дуговой сварщик",
+  "container.hbm.machineArcWelder": "Дуговой сварщик",
+  "item.hbm.plate_welded_iron": "Сваренная пластина (Железо)",
+  "item.hbm.plate_welded_steel": "Сваренная пластина (Сталь)",
+  "item.hbm.plate_welded_copper": "Сваренная пластина (Медь)",
+  "item.hbm.plate_welded_titanium": "Сваренная пластина (Титан)",
+  "item.hbm.plate_welded_aluminium": "Сваренная пластина (Алюминий)",
+  "item.hbm.plate_welded_tungsten": "Сваренная пластина (Вольфрам)"
 }

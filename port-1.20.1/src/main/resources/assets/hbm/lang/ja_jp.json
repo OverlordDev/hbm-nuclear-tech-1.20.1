@@ -501,5 +501,15 @@
   "tile.machine_chemical_plant.name": "化学プラント",
   "block.hbm.machine_chemical_plant": "化学プラント",
   "container.machineChemicalPlant": "化学プラント",
-  "container.hbm.machineChemicalPlant": "化学プラント"
+  "container.hbm.machineChemicalPlant": "化学プラント",
+  "block.hbm.machine_arc_welder": "アーク溶接作業機",
+  "tile.machine_arc_welder.name": "アーク溶接作業機",
+  "container.machineArcWelder": "アーク溶接作業機",
+  "container.hbm.machineArcWelder": "アーク溶接作業機",
+  "item.hbm.plate_welded_iron": "Welded Iron Plate",
+  "item.hbm.plate_welded_steel": "Welded Steel Plate",
+  "item.hbm.plate_welded_copper": "Welded Copper Plate",
+  "item.hbm.plate_welded_titanium": "Welded Titanium Plate",
+  "item.hbm.plate_welded_aluminium": "Welded Aluminium Plate",
+  "item.hbm.plate_welded_tungsten": "Welded Tungsten Plate"
 }
