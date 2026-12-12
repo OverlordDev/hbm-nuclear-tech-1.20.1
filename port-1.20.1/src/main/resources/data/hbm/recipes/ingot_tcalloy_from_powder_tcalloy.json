@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_tcalloy"
+  },
+  "result": "hbm:ingot_tcalloy",
+  "experience": 1.0,
+  "cookingtime": 200
+}
