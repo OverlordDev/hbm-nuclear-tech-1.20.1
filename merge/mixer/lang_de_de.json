@@ -1,7 +1,0 @@
-{
-  "block.hbm.machine_mixer": "Industrieller Mixer",
-  "tile.machine_mixer.name": "Industrieller Mixer",
-  "container.machineMixer": "Industrieller Mixer",
-  "container.hbm.machineMixer": "Industrieller Mixer",
-  "hbmfluid.fracksol": "Frackinglösung"
-}

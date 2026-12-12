@@ -43,6 +43,7 @@ import com.hbm.port.machine.electrolyser.ElectrolyserRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.flare.FlareRegistration;
 import com.hbm.port.machine.ironfurnace.IronFurnaceRegistration;
+import com.hbm.port.machine.mixer.MixerRegistration;
 import com.hbm.port.machine.anvil.AnvilRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.oil.OilRegistration;
@@ -242,6 +243,7 @@ public class HbmPort {
         RefineryRegistration.register(modBus);
         ElectrolyserRegistration.register(modBus);
         ChemicalPlantRegistration.register(modBus);
+        MixerRegistration.register(modBus);
         WelderRegistration.register(modBus);
         FlareRegistration.register(modBus);
         DieselRegistration.register(modBus);

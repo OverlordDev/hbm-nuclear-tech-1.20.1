@@ -533,5 +533,10 @@
   "item.hbm.hazmat_paa_helmet": "Боевой защитный шлем PaA",
   "item.hbm.hazmat_paa_plate": "Боевой защитный нагрудник PaA",
   "item.hbm.hazmat_paa_legs": "Боевые защитные поножи PaA",
-  "item.hbm.hazmat_paa_boots": "Боевые защитные ботинки PaA"
+  "item.hbm.hazmat_paa_boots": "Боевые защитные ботинки PaA",
+  "block.hbm.machine_mixer": "Промышленный миксер",
+  "tile.machine_mixer.name": "Промышленный миксер",
+  "container.machineMixer": "Промышленный миксер",
+  "container.hbm.machineMixer": "Промышленный миксер",
+  "hbmfluid.fracksol": "Жидкость для гидроразрыва пласта"
 }

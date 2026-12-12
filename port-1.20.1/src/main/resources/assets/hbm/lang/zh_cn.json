@@ -533,5 +533,10 @@
   "item.hbm.hazmat_paa_helmet": "PaA战斗防辐射套装 头盔",
   "item.hbm.hazmat_paa_plate": "PaA战斗防辐射套装 胸甲",
   "item.hbm.hazmat_paa_legs": "PaA战斗防辐射套装 护腿",
-  "item.hbm.hazmat_paa_boots": "PaA战斗防辐射套装  靴子"
+  "item.hbm.hazmat_paa_boots": "PaA战斗防辐射套装  靴子",
+  "block.hbm.machine_mixer": "工业搅拌机",
+  "tile.machine_mixer.name": "工业搅拌机",
+  "container.machineMixer": "工业搅拌机",
+  "container.hbm.machineMixer": "工业搅拌机",
+  "hbmfluid.fracksol": "压裂液"
 }

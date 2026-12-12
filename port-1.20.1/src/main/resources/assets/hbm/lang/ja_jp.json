@@ -533,5 +533,10 @@
   "item.hbm.hazmat_paa_helmet": "PaA製戦闘用ハズマットヘルメット",
   "item.hbm.hazmat_paa_plate": "PaA製戦闘用ハズマットチェストプレート",
   "item.hbm.hazmat_paa_legs": "PaA製戦闘用ハズマットレギンス",
-  "item.hbm.hazmat_paa_boots": "PaA製戦闘用ハズマットブーツ"
+  "item.hbm.hazmat_paa_boots": "PaA製戦闘用ハズマットブーツ",
+  "block.hbm.machine_mixer": "工業用混合機",
+  "tile.machine_mixer.name": "工業用混合機",
+  "container.machineMixer": "工業用混合機",
+  "container.hbm.machineMixer": "工業用混合機",
+  "hbmfluid.fracksol": "水圧破砕用溶液"
 }

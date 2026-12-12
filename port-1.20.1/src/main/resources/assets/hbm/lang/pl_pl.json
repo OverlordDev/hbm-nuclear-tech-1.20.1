@@ -522,5 +522,10 @@
   "item.hbm.hazmat_paa_helmet": "PaA Battle Hazmat Suit Helmet",
   "item.hbm.hazmat_paa_plate": "PaA Battle Hazmat Suit Chestplate",
   "item.hbm.hazmat_paa_legs": "PaA Battle Hazmat Suit Leggings",
-  "item.hbm.hazmat_paa_boots": "PaA Battle Hazmat Suit Boots"
+  "item.hbm.hazmat_paa_boots": "PaA Battle Hazmat Suit Boots",
+  "block.hbm.machine_mixer": "Industrial Mixer",
+  "tile.machine_mixer.name": "Industrial Mixer",
+  "container.machineMixer": "Mikser przemysłowy",
+  "container.hbm.machineMixer": "Mikser przemysłowy",
+  "hbmfluid.fracksol": "Roztwór do szczelinowania"
 }

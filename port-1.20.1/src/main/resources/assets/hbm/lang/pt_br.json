@@ -533,5 +533,10 @@
   "item.hbm.hazmat_paa_helmet": "Capacete do Traje de Combate Antirradição PaA",
   "item.hbm.hazmat_paa_plate": "Peitoral do Traje de Combate Antirradição PaA",
   "item.hbm.hazmat_paa_legs": "Calças do Traje de Combate Antirradição PaA",
-  "item.hbm.hazmat_paa_boots": "Botas do Traje de Combate Antirradição PaA"
+  "item.hbm.hazmat_paa_boots": "Botas do Traje de Combate Antirradição PaA",
+  "block.hbm.machine_mixer": "Misturador Industrial",
+  "tile.machine_mixer.name": "Misturador Industrial",
+  "container.machineMixer": "Misturador Industrial",
+  "container.hbm.machineMixer": "Misturador Industrial",
+  "hbmfluid.fracksol": "Solução de Fraturamento"
 }

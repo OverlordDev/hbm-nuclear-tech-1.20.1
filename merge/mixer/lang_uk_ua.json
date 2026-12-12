@@ -1,7 +1,0 @@
-{
-  "block.hbm.machine_mixer": "Промисловий змішувач",
-  "tile.machine_mixer.name": "Промисловий змішувач",
-  "container.machineMixer": "Промисловий змішувач",
-  "container.hbm.machineMixer": "Промисловий змішувач",
-  "hbmfluid.fracksol": "Розчин для гідророзриву пласта"
-}

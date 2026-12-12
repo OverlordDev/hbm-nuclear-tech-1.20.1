@@ -513,5 +513,10 @@
   "item.hbm.hazmat_paa_helmet": "Casque de combinaison de combat hazmat",
   "item.hbm.hazmat_paa_plate": "Plastron de combat Hazmat PaA",
   "item.hbm.hazmat_paa_legs": "Jambieres de combinaison de combat hazmat",
-  "item.hbm.hazmat_paa_boots": "Bottes de combinaison de combat hazmat"
+  "item.hbm.hazmat_paa_boots": "Bottes de combinaison de combat hazmat",
+  "block.hbm.machine_mixer": "Industrial Mixer",
+  "tile.machine_mixer.name": "Industrial Mixer",
+  "container.machineMixer": "Industrial Mixer",
+  "container.hbm.machineMixer": "Industrial Mixer",
+  "hbmfluid.fracksol": "Fracking Solution"
 }

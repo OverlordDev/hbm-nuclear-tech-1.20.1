@@ -1,7 +1,0 @@
-{
-  "block.hbm.machine_mixer": "Industrial Mixer",
-  "tile.machine_mixer.name": "Industrial Mixer",
-  "container.machineMixer": "Mikser przemysłowy",
-  "container.hbm.machineMixer": "Mikser przemysłowy",
-  "hbmfluid.fracksol": "Roztwór do szczelinowania"
-}
