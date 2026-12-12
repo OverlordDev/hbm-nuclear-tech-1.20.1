@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_fraction_tower": "分馏塔",
+  "tile.machine_fraction_tower.name": "分馏塔",
+  "container.hbm.machineFractionTower": "分馏塔",
+  "hbmfluid.bitumen": "沥青",
+  "hbmfluid.smear": "工业油"
+}

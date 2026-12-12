@@ -31,15 +31,17 @@ import java.util.Map;
  * {@link #SPENTSTEAM}, {@link #OIL}, {@link #GAS}, {@link #DIESEL} and the five oil fractions
  * {@link #HOTOIL}, {@link #HEAVYOIL}, {@link #NAPHTHA}, {@link #LIGHTOIL} and {@link #PETROLEUM}
  * exist, plus the three electrolyser fluids {@link #HYDROGEN}, {@link #OXYGEN} and
- * {@link #NITRIC_ACID} and the mixer output {@link #FRACKSOL}. Adding the full 1.7.10 table would
+ * {@link #NITRIC_ACID}, the mixer output {@link #FRACKSOL} and the two fractioning tower products
+ * {@link #BITUMEN} and {@link #SMEAR}. Adding the full 1.7.10 table would
  * register ~150 ids that no ported machine can use yet; further fluids are added together with the
  * machines that consume them. Ids are assigned in declaration order and never reused, so
  * {@link #NONE} is 0, {@link #AIRBLAST} is
  * 1, {@link #FLUE} is 2, {@link #WATER} is 3, {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5,
  * {@link #OIL} is 6, {@link #GAS} is 7, {@link #DIESEL} is 8, {@link #HOTOIL} is 9,
  * {@link #HEAVYOIL} is 10, {@link #NAPHTHA} is 11, {@link #LIGHTOIL} is 12, {@link #PETROLEUM} is
- * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15, {@link #NITRIC_ACID} is 16 and
- * {@link #FRACKSOL} is 17. DIESEL, the oil fractions and the electrolyser fluids are appended
+ * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15, {@link #NITRIC_ACID} is 16,
+ * {@link #FRACKSOL} is 17, {@link #BITUMEN} is 18 and {@link #SMEAR} is 19. DIESEL, the oil
+ * fractions, the electrolyser fluids and the fractioning products are appended
  * instead of taking their original table slots so the ids of the already-ported fluids stay
  * stable.</p>
  *
@@ -136,6 +138,20 @@ public final class HbmFluids {
      * appended after NITRIC_ACID; it is the industrial mixer's only ported output.
      */
     public static final HbmFluid FRACKSOL = create("FRACKSOL", 0x798A6B, HbmFluid.ROOM_TEMPERATURE).withAcid();
+    /**
+     * {@code Fluids.BITUMEN}: colour 0x1f2426, room temperature, LIQUID, VISCOUS and P_OIL. Id 18,
+     * the heavy output of the fractioning tower. The original canister colour 0x5A5877 belongs to
+     * the unported container item layer.
+     */
+    public static final HbmFluid BITUMEN = create("BITUMEN", 0x1F2426, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.SMEAR}: colour 0x190f01, room temperature, FT_Flammable(50,000), LIQUID,
+     * VISCOUS and P_OIL. Id 19, the light output of the fractioning tower. The constructor value
+     * 50,000 is used, like HEAVYOIL in this port; the later {@code registerCalculatedFuel} pass,
+     * which would replace it with 82,500/103,000, is omitted together with the unported fuel
+     * registry. The original canister colour 0x624F3B belongs to the unported container layer.
+     */
+    public static final HbmFluid SMEAR = create("SMEAR", 0x190F01, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -187,6 +203,10 @@ public final class HbmFluids {
 
         // Mixer fluids, appended after NITRIC_ACID.
         FRACKSOL.addTraits(new FT_Corrosive(15), new FT_Poison(false, 0), LIQUID, VISCOUS);
+
+        // Fractioning tower products, appended after FRACKSOL.
+        BITUMEN.addTraits(LIQUID, VISCOUS, P_OIL);
+        SMEAR.addTraits(new FT_Flammable(50_000), LIQUID, VISCOUS, P_OIL);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

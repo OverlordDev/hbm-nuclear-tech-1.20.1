@@ -479,7 +479,7 @@ public class MixerGameTests {
                 || helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/solvent")).isPresent()) {
             helper.fail("A skipped recipe id exists in the recipe manager"); return;
         }
-        for (String fluid : new String[]{"COLLOID", "FISHOIL", "SUNFLOWEROIL", "SULFURIC_ACID", "BITUMEN"}) {
+        for (String fluid : new String[]{"COLLOID", "FISHOIL", "SUNFLOWEROIL", "SULFURIC_ACID"}) {
             if (!HbmFluids.fromName(fluid).isNone()) {
                 helper.fail("Unported fluid " + fluid + " suddenly exists; the skip list is stale"); return;
             }
