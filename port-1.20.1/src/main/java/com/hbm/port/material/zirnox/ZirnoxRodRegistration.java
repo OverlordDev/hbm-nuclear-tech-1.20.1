@@ -8,10 +8,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -19,15 +15,12 @@ import net.minecraftforge.registries.RegistryObject;
 /**
  * Registration of the ZIRNOX rod family from {@code ModItems} and {@code ItemZirnoxRod}.
  *
- * <p>This class owns the {@link #register(IEventBus)} entry point and also self-registers on
- * {@link FMLConstructModEvent}, because {@code HbmPort} is not part of this change. The call is
- * idempotent, so a later explicit {@code ZirnoxRodRegistration.register(modBus)} is harmless.</p>
+ * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  *
  * <p>Stack sizes and containers are the original ones: empty rod 64 with no container, tritium
  * rod 1 with the empty rod as container, every full fuel rod 1 without a container (the original
  * {@code ItemZirnoxRod} sets none), and every depleted rod 64 with the empty rod as container.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ZirnoxRodRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
 
@@ -68,11 +61,6 @@ public final class ZirnoxRodRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(ZirnoxRodRegistration::addCreativeItems);
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
