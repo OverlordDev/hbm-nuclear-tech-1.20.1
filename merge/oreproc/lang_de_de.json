@@ -1,0 +1,12 @@
+{
+  "tile.machine_crystallizer.name": "Erzauflöser",
+  "tile.machine_arc_furnace.name": "Electrischer Lichtbogenofen",
+  "block.hbm.machine_crystallizer": "Erzauflöser",
+  "block.hbm.machine_arc_furnace": "Electrischer Lichtbogenofen",
+  "container.crystallizer": "Erzauflöser",
+  "container.machineArcFurnaceLarge": "Lichtbogenofen",
+  "item.arc_electrode.name": "Graphitelektrode",
+  "item.arc_electrode_burnt.name": "Geschmolzene Elektrode",
+  "item.hbm.arc_electrode": "Graphitelektrode",
+  "item.hbm.arc_electrode_burnt": "Geschmolzene Elektrode"
+}

@@ -1,0 +1,12 @@
+{
+  "tile.machine_crystallizer.name": "Ore Acidizer",
+  "tile.machine_arc_furnace.name": "Electric Arc Furnace",
+  "block.hbm.machine_crystallizer": "Ore Acidizer",
+  "block.hbm.machine_arc_furnace": "Electric Arc Furnace",
+  "container.crystallizer": "Ore Acidizer",
+  "container.machineArcFurnaceLarge": "Arc Furnace",
+  "item.arc_electrode.name": "Graphite Electrode",
+  "item.arc_electrode_burnt.name": "Molten Electrode",
+  "item.hbm.arc_electrode": "Graphite Electrode",
+  "item.hbm.arc_electrode_burnt": "Molten Electrode"
+}

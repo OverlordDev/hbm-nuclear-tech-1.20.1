@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "minecraft:leather"
+  },
+  "duration": 100,
+  "item_amount": 1,
+  "productivity": 0.25
+}

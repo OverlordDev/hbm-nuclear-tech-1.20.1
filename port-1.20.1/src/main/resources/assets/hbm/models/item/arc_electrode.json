@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hbm:item/arc_electrode.graphite"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hbm:electrode": 0.0
+      },
+      "model": "hbm:item/arc_electrode_graphite"
+    },
+    {
+      "predicate": {
+        "hbm:electrode": 0.01
+      },
+      "model": "hbm:item/arc_electrode_lanthanium"
+    },
+    {
+      "predicate": {
+        "hbm:electrode": 0.02
+      },
+      "model": "hbm:item/arc_electrode_desh"
+    },
+    {
+      "predicate": {
+        "hbm:electrode": 0.03
+      },
+      "model": "hbm:item/arc_electrode_saturnite"
+    }
+  ]
+}

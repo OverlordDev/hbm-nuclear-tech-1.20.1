@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "minecraft:redstone_block"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:ingot_mercury"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.25
+}

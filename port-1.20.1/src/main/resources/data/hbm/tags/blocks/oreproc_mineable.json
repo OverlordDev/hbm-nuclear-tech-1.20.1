@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_crystallizer",
+    "hbm:machine_crystallizer_part",
+    "hbm:machine_arc_furnace",
+    "hbm:machine_arc_furnace_part"
+  ]
+}
