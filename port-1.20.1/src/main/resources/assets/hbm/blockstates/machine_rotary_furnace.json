@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_rotary_furnace"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_rotary_furnace"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_rotary_furnace"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_rotary_furnace"
+    }
+  }
+}

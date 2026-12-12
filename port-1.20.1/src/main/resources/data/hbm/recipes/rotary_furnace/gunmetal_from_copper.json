@@ -1,0 +1,23 @@
+{
+  "type": "hbm:rotary_furnace",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ingot_copper"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_aluminium"
+      },
+      "count": 1
+    }
+  ],
+  "output": [
+    "GunMetal",
+    288
+  ],
+  "duration": 200,
+  "steam": 100
+}

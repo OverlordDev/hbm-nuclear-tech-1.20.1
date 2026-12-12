@@ -61,6 +61,16 @@ public class ModuleBurnTime {
         return getMod(stack, this.timeMod, 1D);
     }
 
+    /** {@code getMod(stack, modHeat)}: the heat-bonus table entry for the fuel category. */
+    public double getHeatMod(ItemStack stack) {
+        return getMod(stack, this.heatMod, 1D);
+    }
+
+    /** {@code getMod(stack, modTime)}: the burn-time table entry for the fuel category. */
+    public double getTimeMod(ItemStack stack) {
+        return getMod(stack, this.timeMod, 1D);
+    }
+
     public double getMod(ItemStack stack, double[] mod) {
         return getMod(stack, mod, 1D);
     }
