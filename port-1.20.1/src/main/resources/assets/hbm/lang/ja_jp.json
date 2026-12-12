@@ -1089,5 +1089,13 @@
   "rbmk.screen.depletion": "枯渇：%s",
   "rbmk.screen.rod": "制御：%s",
   "rbmk.screen.temp": "温度：%s",
-  "rbmk.screen.xenon": "キセノン：%s"
+  "rbmk.screen.xenon": "キセノン：%s",
+  "block.hbm.machine_soldering_station": "はんだ付け作業機",
+  "container.hbm.machineSolderingStation": "はんだ付け作業機",
+  "container.machineSolderingStation": "はんだ付け作業機",
+  "tile.machine_soldering_station.name": "はんだ付け作業機",
+  "block.hbm.machine_rotary_furnace": "回転溶解炉",
+  "container.hbm.machineRotaryFurnace": "回転溶解炉",
+  "container.machineRotaryFurnace": "回転溶解炉",
+  "tile.machine_rotary_furnace.name": "回転溶解炉"
 }

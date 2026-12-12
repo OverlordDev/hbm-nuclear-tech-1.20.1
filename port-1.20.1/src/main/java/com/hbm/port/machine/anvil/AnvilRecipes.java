@@ -8,6 +8,7 @@ import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
+import com.hbm.port.machine.workshop.WorkshopRegistration;
 import com.hbm.port.material.Components;
 import com.hbm.port.material.ExtraMaterialsRegistration;
 import com.hbm.port.material.NuclearMaterials;
@@ -194,6 +195,20 @@ public final class AnvilRecipes {
                 AnvilIngredient.tag("forge:plates/copper", 16),
                 new AnvilIngredient(new ItemStack(Components.PLATE_POLYMER.get()), 8)
         }, new AnvilOutput(new ItemStack(BoilerRegistration.MACHINE_BOILER_ITEM.get()))).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.STONE_BRICKS), 8),
+                new AnvilIngredient(new ItemStack(HbmPort.INGOT_FIREBRICK.get()), 16),
+                AnvilIngredient.tag("forge:ingots/iron", 4),
+                AnvilIngredient.tag("forge:plates/copper", 8)
+        }, new AnvilOutput(new ItemStack(WorkshopRegistration.ROTARY_FURNACE_ITEM.get()))).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/cast_steel", 2),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("coil_copper")), 4),
+                new AnvilIngredient(new ItemStack(Parts2Registration.item("bolt_tungsten")), 4),
+                new AnvilIngredient(new ItemStack(CircuitRegistration.item(CircuitType.VACUUM_TUBE)), 2)
+        }, new AnvilOutput(new ItemStack(WorkshopRegistration.SOLDERING_STATION_ITEM.get()))).setTier(2));
     }
 
     /** AnvilRecipes lines 661-675 and 707-722: the recycling entries whose outputs are all ported. */

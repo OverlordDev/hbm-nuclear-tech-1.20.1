@@ -1089,5 +1089,13 @@
   "rbmk.screen.depletion": "Збідн: %s",
   "rbmk.screen.rod": "Контроль: %s",
   "rbmk.screen.temp": "Темп: %s",
-  "rbmk.screen.xenon": "Ксенон: %s"
+  "rbmk.screen.xenon": "Ксенон: %s",
+  "block.hbm.machine_soldering_station": "Паяльна станція",
+  "container.hbm.machineSolderingStation": "Паяльна станція",
+  "container.machineSolderingStation": "Паяльна станція",
+  "tile.machine_soldering_station.name": "Паяльна станція",
+  "block.hbm.machine_rotary_furnace": "Роторна піч",
+  "container.hbm.machineRotaryFurnace": "Роторна піч",
+  "container.machineRotaryFurnace": "Роторна піч",
+  "tile.machine_rotary_furnace.name": "Роторна піч"
 }

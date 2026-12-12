@@ -1089,5 +1089,13 @@
   "rbmk.screen.depletion": "Depl: %s",
   "rbmk.screen.rod": "Control: %s",
   "rbmk.screen.temp": "Temp: %s",
-  "rbmk.screen.xenon": "Xenon: %s"
+  "rbmk.screen.xenon": "Xenon: %s",
+  "block.hbm.machine_soldering_station": "Lötstation",
+  "container.hbm.machineSolderingStation": "Lötstation",
+  "container.machineSolderingStation": "Lötstation",
+  "tile.machine_soldering_station.name": "Lötstation",
+  "block.hbm.machine_rotary_furnace": "Rotationshochofen",
+  "container.hbm.machineRotaryFurnace": "Rotationshochofen",
+  "container.machineRotaryFurnace": "Rotationshochofen",
+  "tile.machine_rotary_furnace.name": "Rotationshochofen"
 }

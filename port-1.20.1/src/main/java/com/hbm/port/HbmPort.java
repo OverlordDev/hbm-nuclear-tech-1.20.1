@@ -73,6 +73,7 @@ import com.hbm.port.machine.oil.RefineryRegistration;
 import com.hbm.port.machine.fluidutil.FluidUtilRegistration;
 import com.hbm.port.machine.pwr.PwrRegistration;
 import com.hbm.port.machine.silex.SilexRegistration;
+import com.hbm.port.machine.workshop.WorkshopRegistration;
 import com.hbm.port.machine.rbmk.RbmkRegistration;
 import com.hbm.port.machine.press.PressRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
@@ -289,6 +290,7 @@ public class HbmPort {
         FluidUtilRegistration.register(modBus);
         PwrRegistration.register(modBus);
         SilexRegistration.register(modBus);
+        WorkshopRegistration.register(modBus);
         RbmkRegistration.register(modBus);
         FractionRegistration.register(modBus);
         CrackerRegistration.register(modBus);

@@ -223,6 +223,10 @@
     "hbm:machine_compressor_compact",
     "hbm:machine_fel",
     "hbm:machine_silex",
-    "#hbm:rbmk_panels"
+    "#hbm:rbmk_panels",
+    "hbm:machine_soldering_station",
+    "hbm:machine_soldering_station_part",
+    "hbm:machine_rotary_furnace",
+    "hbm:machine_rotary_furnace_part"
   ]
 }
