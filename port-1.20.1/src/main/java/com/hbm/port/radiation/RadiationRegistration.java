@@ -1,6 +1,7 @@
 package com.hbm.port.radiation;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.material.medical.MedicalRegistration;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -18,6 +19,10 @@ import net.minecraftforge.registries.RegistryObject;
  * <p>HbmPort must not be edited by this slice, so the call is chained from
  * {@link com.hbm.port.material.hazmat.HazmatRegistration#register(IEventBus)}, which HbmPort
  * already invokes. The Forge-bus side lives in {@link RadiationEvents}.</p>
+ *
+ * <p>The radiation medical consumables depend on this slice's capability and radiation effect,
+ * so {@link MedicalRegistration#register(IEventBus)} is chained from {@link #register(IEventBus)}
+ * for the same reason.</p>
  */
 public final class RadiationRegistration {
     private static final DeferredRegister<Item> ITEMS =
@@ -41,6 +46,7 @@ public final class RadiationRegistration {
         EFFECTS.register(modBus);
         modBus.addListener(RadiationRegistration::registerCapabilities);
         modBus.addListener(RadiationRegistration::addCreativeItems);
+        MedicalRegistration.register(modBus);
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
