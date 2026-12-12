@@ -2,6 +2,8 @@ package com.hbm.port.weapon;
 
 import java.util.List;
 import java.util.Optional;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -21,6 +23,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -113,6 +117,11 @@ public class BulletMK4Entity extends Projectile {
         Vec3 motion = this.getDeltaMovement();
         Vec3 to = from.add(motion);
 
+        /* XFactoryAccelerator.breakInPath: the coilgun rounds destroy low-hardness blocks they pass. */
+        if (!this.level().isClientSide && config.breakThreshold > 0F) {
+            this.breakPath(from, motion, config.breakThreshold);
+        }
+
         /* The original clips blocks first and only looks for entities up to that hit. */
         BlockHitResult blockHit = config.isSpectral ? null
                 : this.level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
@@ -141,6 +150,13 @@ public class BulletMK4Entity extends Projectile {
     }
 
     private void spawnTrail() {
+        BulletConfig config = getBulletConfig();
+        if (config != null && config.flamer != BulletConfig.FlamerType.NONE) {
+            boolean balefire = config.flamer == BulletConfig.FlamerType.BALEFIRE;
+            this.level().addParticle(balefire ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME,
+                    this.getX(), this.getY() - 0.125D, this.getZ(), 0D, 0.01D, 0D);
+            return;
+        }
         if (this.tickCount % 2 != 0) return;
         Vec3 motion = this.getDeltaMovement().normalize();
         this.level().addParticle(ParticleTypes.CRIT, this.getX() - motion.x * 0.5D, this.getY() - motion.y * 0.5D,
@@ -181,11 +197,51 @@ public class BulletMK4Entity extends Projectile {
 
     /** Returns true when the projectile was stopped by this hit. */
     private boolean hitEntity(Entity hit, Vec3 hitVec, BulletConfig config) {
-        if (config.impactEffect == BulletConfig.ImpactEffect.EXPLODE
-                || config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE) {
-            this.setPos(hitVec);
-            this.explode(config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE ? 1.5F : 2F);
-            return true;
+        /* XFactory75Bolt.LAMBDA_TINY_EXPLODE ignores the shooter for the first three ticks. */
+        if (config.impactEffect == BulletConfig.ImpactEffect.B75_TINY && hit == this.getOwner()
+                && this.tickCount < 3) {
+            return false;
+        }
+        switch (config.impactEffect) {
+            case EXPLODE, TINY_EXPLODE -> {
+                this.setPos(hitVec);
+                this.explode(config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE ? 1.5F : 2F);
+                return true;
+            }
+            case B75_TINY -> {
+                this.setPos(hitVec);
+                this.explode(2F);
+                return true;
+            }
+            case B75_STANDARD -> {
+                this.setPos(hitVec);
+                this.explode(5F);
+                return true;
+            }
+            case DAYBREAKER_DIESEL -> {
+                this.setPos(hitVec);
+                this.explode(5F);
+                this.spawnLingeringFire(hitVec, 6F, 2F, 200, LingeringFireEntity.TYPE_DIESEL);
+                return true;
+            }
+            case DAYBREAKER_GAS -> {
+                this.setPos(hitVec);
+                this.explode(5F);
+                return true;
+            }
+            case DAYBREAKER_NAPALM -> {
+                this.setPos(hitVec);
+                this.explode(7.5F);
+                this.spawnLingeringFire(hitVec, 6F, 2F, 300, LingeringFireEntity.TYPE_DIESEL);
+                return true;
+            }
+            case DAYBREAKER_BALEFIRE -> {
+                this.setPos(hitVec);
+                this.explode(5F);
+                this.spawnLingeringFire(hitVec, 7.5F, 2.5F, 400, LingeringFireEntity.TYPE_BALEFIRE);
+                return true;
+            }
+            default -> { }
         }
         float dealt = this.damage;
         if (hit instanceof LivingEntity living && config.headshotMult > 1.0F) {
@@ -204,6 +260,11 @@ public class BulletMK4Entity extends Projectile {
             if (config.damageFalloffByPen) this.damage -= lost * 0.5F;
         }
         if (!this.level().isClientSide && hit instanceof LivingEntity living) {
+            if (config.flamer == BulletConfig.FlamerType.BALEFIRE) {
+                living.setRemainingFireTicks(Math.max(living.getRemainingFireTicks(), 200));
+            } else if (config.flamer != BulletConfig.FlamerType.NONE) {
+                living.setRemainingFireTicks(Math.max(living.getRemainingFireTicks(), 100));
+            }
             if (config.impactEffect == BulletConfig.ImpactEffect.PHOSPHORUS) living.setSecondsOnFire(15);
             if (config.impactEffect == BulletConfig.ImpactEffect.ANTHRAX) {
                 living.addEffect(new MobEffectInstance(MobEffects.POISON, 15 * 20, 1));
@@ -214,14 +275,109 @@ public class BulletMK4Entity extends Projectile {
 
     /** Stops, ricochets or explodes the projectile on this block hit. */
     private void hitBlock(BlockHitResult hit, BulletConfig config) {
-        if (config.impactEffect == BulletConfig.ImpactEffect.EXPLODE
-                || config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE) {
-            this.setPos(hit.getLocation());
-            this.explode(config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE ? 1.5F : 2F);
+        switch (config.impactEffect) {
+            case EXPLODE, TINY_EXPLODE -> {
+                this.setPos(hit.getLocation());
+                this.explode(config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE ? 1.5F : 2F);
+                return;
+            }
+            case B75_TINY -> {
+                this.setPos(hit.getLocation());
+                this.explode(2F);
+                return;
+            }
+            case B75_STANDARD -> {
+                this.setPos(hit.getLocation());
+                this.explode(5F);
+                return;
+            }
+            case DAYBREAKER_DIESEL -> {
+                this.setPos(hit.getLocation());
+                this.explode(5F);
+                this.spawnLingeringFire(hit.getLocation(), 6F, 2F, 200, LingeringFireEntity.TYPE_DIESEL);
+                return;
+            }
+            case DAYBREAKER_GAS -> {
+                this.setPos(hit.getLocation());
+                this.explode(5F);
+                return;
+            }
+            case DAYBREAKER_NAPALM -> {
+                this.setPos(hit.getLocation());
+                this.explode(7.5F);
+                this.spawnLingeringFire(hit.getLocation(), 6F, 2F, 300, LingeringFireEntity.TYPE_DIESEL);
+                return;
+            }
+            case DAYBREAKER_BALEFIRE -> {
+                this.setPos(hit.getLocation());
+                this.explode(5F);
+                this.spawnLingeringFire(hit.getLocation(), 7.5F, 2.5F, 400, LingeringFireEntity.TYPE_BALEFIRE);
+                return;
+            }
+            default -> { }
+        }
+        if (config.flamer != BulletConfig.FlamerType.NONE) {
+            this.flamerBlockImpact(hit, config);
+            this.discard();
             return;
         }
         if (this.tryRicochet(hit, config)) return;
         this.discard();
+    }
+
+    /** {@code XFactoryFlamer.LAMBDA_LINGER_*}: ignite the block face or leave a lingering fire. */
+    private void flamerBlockImpact(BlockHitResult hit, BulletConfig config) {
+        Vec3 at = hit.getLocation();
+        switch (config.flamer) {
+            case DIESEL -> {
+                if (!this.igniteBlock(hit)) this.spawnLingeringFire(at, 2F, 1F, 100, LingeringFireEntity.TYPE_DIESEL);
+            }
+            case GAS -> this.igniteBlock(hit);
+            case NAPALM -> {
+                if (!this.igniteBlock(hit)) this.spawnLingeringFire(at, 2.5F, 1F, 200, LingeringFireEntity.TYPE_DIESEL);
+            }
+            case BALEFIRE -> this.spawnLingeringFire(at, 3F, 1F, 300, LingeringFireEntity.TYPE_BALEFIRE);
+            default -> { }
+        }
+    }
+
+    /** {@code XFactoryFlamer.igniteIfPossible}: set the neighbouring block on fire if flammable. */
+    private boolean igniteBlock(BlockHitResult hit) {
+        BlockPos pos = hit.getBlockPos();
+        Direction face = hit.getDirection();
+        BlockPos adjacent = pos.relative(face);
+        BlockState state = this.level().getBlockState(pos);
+        if (state.isFlammable(this.level(), pos, face.getOpposite()) && this.level().isEmptyBlock(adjacent)) {
+            this.level().setBlockAndUpdate(adjacent, BaseFireBlock.getState(this.level(), adjacent));
+            return true;
+        }
+        return false;
+    }
+
+    /** {@code XFactoryFlamer.spawnFire}: one lingering fire if the area does not already hold one. */
+    private void spawnLingeringFire(Vec3 at, float width, float height, int duration, int type) {
+        if (this.level().isClientSide) return;
+        AABB area = new AABB(at, at).inflate(width / 2D + 0.5D, height / 2D + 0.5D, width / 2D + 0.5D);
+        if (!this.level().getEntitiesOfClass(LingeringFireEntity.class, area).isEmpty()) return;
+        LingeringFireEntity fire = new LingeringFireEntity(this.level())
+                .setArea(width, height).setDuration(duration).setType(type);
+        fire.setPos(at.x, at.y, at.z);
+        this.level().addFreshEntity(fire);
+    }
+
+    /** {@code XFactoryAccelerator.breakInPath}: destroy blocks whose hardness is below the threshold. */
+    private void breakPath(Vec3 from, Vec3 motion, float threshold) {
+        double length = Math.max(motion.length(), 0.1D);
+        Vec3 direction = motion.normalize();
+        for (double d = 0; d < length; d += 0.5D) {
+            BlockPos pos = BlockPos.containing(from.x + direction.x * d, from.y + direction.y * d,
+                    from.z + direction.z * d);
+            BlockState state = this.level().getBlockState(pos);
+            float hardness = state.getDestroySpeed(this.level(), pos);
+            if (!state.isAir() && hardness >= 0F && hardness < threshold) {
+                this.level().destroyBlock(pos, false);
+            }
+        }
     }
 
     private boolean tryRicochet(BlockHitResult hit, BulletConfig config) {

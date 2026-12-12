@@ -34,6 +34,15 @@
       }
     ]
   },
+  "weapon.coilgunshoot": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/coilgunShoot",
+        "stream": false
+      }
+    ]
+  },
   "weapon.fire.blackpowder": {
     "category": "player",
     "sounds": [

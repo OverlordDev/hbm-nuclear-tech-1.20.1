@@ -13,8 +13,10 @@ import net.minecraft.world.item.ItemStack;
  * type found in the inventory.
  *
  * <p>The full variant loads as many rounds as one reload action can fit, the single variant loads
- * one round per reload cycle. The ammo bag, infinite ammo bag, casing bag, Trenchmaster no-consume
- * chance and the casing eject of the original are not ported; one ammo item is one round.</p>
+ * one item per reload cycle. Each ammo item contributes the bullet config's original
+ * {@code ammoReloadCount} rounds (1 for every conventional round, 500 for the flamethrower fuels,
+ * so one fuel item fills the whole tank). The ammo bag, infinite ammo bag, casing bag, Trenchmaster
+ * no-consume chance and the casing eject of the original are not ported.</p>
  */
 public class MagazineStandard implements IMagazine {
     public static final String KEY_MAG_COUNT = "magcount";
@@ -83,17 +85,26 @@ public class MagazineStandard implements IMagazine {
             setAmount(stack, capacity);
             return;
         }
-        int rounds = incremental ? 1 : capacity - getAmount(stack, inventory);
-        for (int i = 0; i < rounds; i++) {
-            int slot = findAmmoSlot(stack, inventory);
-            if (slot < 0) return;
-            BulletConfig config = getAmount(stack, inventory) == 0
-                    ? findConfigInSlot(inventory.getItem(slot)) : getType(stack, inventory);
-            if (config == null) return;
-            if (getAmount(stack, inventory) == 0) setType(stack, config);
-            setAmount(stack, getAmount(stack, inventory) + 1);
-            inventory.removeItem(slot, 1);
+        if (incremental) {
+            loadOneItem(stack, inventory);
+            return;
         }
+        while (getAmount(stack, inventory) < capacity) {
+            if (!loadOneItem(stack, inventory)) return;
+        }
+    }
+
+    /** Loads one ammo item, adding the config's original {@code ammoReloadCount} rounds. */
+    protected boolean loadOneItem(ItemStack stack, Inventory inventory) {
+        int slot = findAmmoSlot(stack, inventory);
+        if (slot < 0) return false;
+        int amount = getAmount(stack, inventory);
+        BulletConfig config = amount == 0 ? findConfigInSlot(inventory.getItem(slot)) : getType(stack, inventory);
+        if (config == null) return false;
+        if (amount == 0) setType(stack, config);
+        setAmount(stack, Math.min(capacity, amount + Math.max(1, config.ammoReloadCount)));
+        inventory.removeItem(slot, 1);
+        return true;
     }
 
     @Override
