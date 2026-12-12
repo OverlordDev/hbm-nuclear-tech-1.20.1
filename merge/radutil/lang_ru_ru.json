@@ -1,0 +1,6 @@
+{
+  "tile.decon.name": "Обеззараживатель игрока",
+  "tile.machine_detector.name": "Детектор мощности",
+  "tile.machine_radgen.name": "Радиационный двигатель",
+  "container.radGen": "Радиационный двигатель"
+}

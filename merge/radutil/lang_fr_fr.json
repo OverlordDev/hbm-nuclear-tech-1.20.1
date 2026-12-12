@@ -1,0 +1,6 @@
+{
+  "tile.decon.name": "Player Decontaminator",
+  "tile.machine_detector.name": "Power Detector",
+  "tile.machine_radgen.name": "Moteur alimenté par rayonnement [WIP]",
+  "container.radGen": "Moteur alimenté par rayonnement [WIP]"
+}
