@@ -743,5 +743,18 @@
   "block.hbm.pwr_controller.desc": "Access terminal for the PWR$Placement: Casing, only one per reactor$Right-click to assemble the reactor",
   "item.hbm.powder_yellowcake": "Yellowcake",
   "hbmfluid.uf6": "Heksafluorek uranu",
-  "hbmfluid.puf6": "Heksafluorek plutonu"
+  "hbmfluid.puf6": "Heksafluorek plutonu",
+  "block.hbm.machine_gascent": "Gas Centrifuge",
+  "container.hbm.machineGasCent": "Wirówka gazowa",
+  "hbmpseudofluid.none": "Puste",
+  "hbmpseudofluid.heuf6": "Silnie wzbogacony UF6",
+  "hbmpseudofluid.meuf6": "Średnio wzbogacony UF6",
+  "hbmpseudofluid.leuf6": "Nisko wzbogacony UF6",
+  "hbmpseudofluid.nuf6": "Naturalny UF6",
+  "hbmpseudofluid.pf6": "Heksafluorek plutonu",
+  "hbmpseudofluid.mud_heavy": "Frakcja osadów ciężkich",
+  "hbmpseudofluid.mud": "Trujący gaz szlamowy",
+  "desc.gui.gasCent.enrichment": "§2Wzbogacanie§r$Wzbogacanie uranu wymaga kaskad.$Kaskady z dwiema wirówkami dadzą$paliwo uranowe, kaskady z czterema wirówkami$dadzą całkowitą separację.",
+  "desc.gui.gasCent.output": "§6Transfer płynu§r$Płyn można przenieść do innej wirówki$przez port wyjściowy w celu dalszego przetwarzania.",
+  "item.hbm.upgrade_gc_speed": "Gas Centrifuge Overclocking Upgrade"
 }

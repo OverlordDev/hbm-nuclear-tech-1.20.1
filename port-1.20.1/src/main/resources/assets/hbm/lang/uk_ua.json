@@ -754,5 +754,18 @@
   "block.hbm.pwr_controller.desc": "Термінал доступу ВВЕР$Розміщення: Корпус, лише один на реактор. Клацніть правою кнопкою миші, щоб зібрати реактор.",
   "item.hbm.powder_yellowcake": "Єлоукейк",
   "hbmfluid.uf6": "Гексафторид урану UF6",
-  "hbmfluid.puf6": "Гексафторид плутонію PuF6"
+  "hbmfluid.puf6": "Гексафторид плутонію PuF6",
+  "block.hbm.machine_gascent": "Газова центрифуга",
+  "container.hbm.machineGasCent": "Газова центрифуга",
+  "hbmpseudofluid.none": "Порожньо",
+  "hbmpseudofluid.heuf6": "Високозбагачений UF6",
+  "hbmpseudofluid.meuf6": "Середньозбагачений UF6",
+  "hbmpseudofluid.leuf6": "Низькозбагачений UF6",
+  "hbmpseudofluid.nuf6": "Натуральний UF6",
+  "hbmpseudofluid.pf6": "Гексафторид плутонію PuF6",
+  "hbmpseudofluid.mud_heavy": "Фракція важкого шламу",
+  "hbmpseudofluid.mud": "Отруйний шламовий газ",
+  "desc.gui.gasCent.enrichment": "§2Збагачення§r$Збагачення урану вимагає каскадів.$Двоцентрифужні каскади даватимуть$уранове паливо, чотирицентрифужні каскади$забезпечать повне розділення.",
+  "desc.gui.gasCent.output": "§6Переміщення рідини§r$Рідину можна передавати в іншу центрифугу$через вихідний отвір для подальшої обробки.",
+  "item.hbm.upgrade_gc_speed": "Покращення \"Розгін газової центрифуги\""
 }

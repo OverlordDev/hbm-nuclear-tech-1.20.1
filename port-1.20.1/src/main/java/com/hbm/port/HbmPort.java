@@ -50,6 +50,7 @@ import com.hbm.port.machine.diesel.DieselRegistration;
 import com.hbm.port.machine.electricfurnace.ElectricFurnaceRegistration;
 import com.hbm.port.machine.electrolyser.ElectrolyserRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
+import com.hbm.port.machine.gascent.GasCentRegistration;
 import com.hbm.port.machine.flare.FlareRegistration;
 import com.hbm.port.machine.ironfurnace.IronFurnaceRegistration;
 import com.hbm.port.machine.mixer.MixerRegistration;
@@ -272,6 +273,7 @@ public class HbmPort {
         MixerRegistration.register(modBus);
         WelderRegistration.register(modBus);
         FlareRegistration.register(modBus);
+        GasCentRegistration.register(modBus);
         DieselRegistration.register(modBus);
         BarrelRegistration.register(modBus);
         WoodBurnerRegistration.register(modBus);

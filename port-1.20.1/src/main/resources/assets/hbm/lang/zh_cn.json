@@ -754,5 +754,18 @@
   "block.hbm.pwr_controller.desc": "PWR的接入终端$位置：外壳，每个反应堆只要一个$右键单击以组装反应堆",
   "item.hbm.powder_yellowcake": "黄饼",
   "hbmfluid.uf6": "六氟化铀",
-  "hbmfluid.puf6": "六氟化钚"
+  "hbmfluid.puf6": "六氟化钚",
+  "block.hbm.machine_gascent": "气体离心机",
+  "container.hbm.machineGasCent": "气体离心机",
+  "hbmpseudofluid.none": "空",
+  "hbmpseudofluid.heuf6": "高浓缩六氟化铀",
+  "hbmpseudofluid.meuf6": "中浓缩六氟化铀",
+  "hbmpseudofluid.leuf6": "低浓缩六氟化铀",
+  "hbmpseudofluid.nuf6": "天然浓度六氟化铀",
+  "hbmpseudofluid.pf6": "六氟化钚",
+  "hbmpseudofluid.mud_heavy": "毒泥浆重馏分",
+  "hbmpseudofluid.mud": "毒泥浆气态物",
+  "desc.gui.gasCent.enrichment": "§2浓缩§r$浓缩铀需要串联$两个离心机串联将离心出$铀燃料，四个离心机串联$将完全分离出铀235。",
+  "desc.gui.gasCent.output": "§6流体输送§r$流体可通过输出端口输送至另一台离心机$进行进一步处理。",
+  "item.hbm.upgrade_gc_speed": "气体离心机超频升级"
 }
