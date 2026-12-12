@@ -136,6 +136,7 @@
     "hbm:block_niobium",
     "hbm:block_tantalium",
     "hbm:block_bismuth",
+    "hbm:block_zirconium",
     "hbm:ore_coltan",
     "hbm:block_coltan",
     "hbm:asphalt",
