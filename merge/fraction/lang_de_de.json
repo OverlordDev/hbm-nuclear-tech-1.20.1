@@ -1,7 +1,0 @@
-{
-  "block.hbm.machine_fraction_tower": "Fraktionierungsturm",
-  "tile.machine_fraction_tower.name": "Fraktionierungsturm",
-  "container.hbm.machineFractionTower": "Fraktionierungsturm",
-  "hbmfluid.bitumen": "Bitumen",
-  "hbmfluid.smear": "Industrieöl"
-}

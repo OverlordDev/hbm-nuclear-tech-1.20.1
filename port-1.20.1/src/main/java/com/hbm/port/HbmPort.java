@@ -49,6 +49,7 @@ import com.hbm.port.machine.mixer.MixerRegistration;
 import com.hbm.port.machine.anvil.AnvilRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.oil.OilRegistration;
+import com.hbm.port.machine.oil.FractionRegistration;
 import com.hbm.port.machine.oil.LiquefactorRegistration;
 import com.hbm.port.machine.oil.RefineryRegistration;
 import com.hbm.port.machine.press.PressRegistration;
@@ -245,6 +246,7 @@ public class HbmPort {
         OilRegistration.register(modBus);
         LiquefactorRegistration.register(modBus);
         RefineryRegistration.register(modBus);
+        FractionRegistration.register(modBus);
         ElectrolyserRegistration.register(modBus);
         ChemicalPlantRegistration.register(modBus);
         MixerRegistration.register(modBus);

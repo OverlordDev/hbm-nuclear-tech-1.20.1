@@ -550,5 +550,10 @@
   "item.hbm.geiger_counter": "Mobiler Geigerzähler",
   "effect.hbm.radiation": "Kontaminiert",
   "block.hbm.machine_condenser_powered": "Hochleistungs-Dampfkondensierer",
-  "container.hbm.machineCondenserPowered": "Hochleistungs-Dampfkondensierer"
+  "container.hbm.machineCondenserPowered": "Hochleistungs-Dampfkondensierer",
+  "block.hbm.machine_fraction_tower": "Fraktionierungsturm",
+  "tile.machine_fraction_tower.name": "Fraktionierungsturm",
+  "container.hbm.machineFractionTower": "Fraktionierungsturm",
+  "hbmfluid.bitumen": "Bitumen",
+  "hbmfluid.smear": "Industrieöl"
 }

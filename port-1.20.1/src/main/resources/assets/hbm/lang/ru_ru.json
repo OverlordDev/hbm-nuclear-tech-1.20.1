@@ -550,5 +550,10 @@
   "item.hbm.geiger_counter": "Ручной счётчик Гейгера",
   "effect.hbm.radiation": "Излучение",
   "block.hbm.machine_condenser_powered": "Мощный конденсатор пара",
-  "container.hbm.machineCondenserPowered": "Мощный конденсатор пара"
+  "container.hbm.machineCondenserPowered": "Мощный конденсатор пара",
+  "block.hbm.machine_fraction_tower": "Ректификационная колонна",
+  "tile.machine_fraction_tower.name": "Ректификационная колонна",
+  "container.hbm.machineFractionTower": "Ректификационная колонна",
+  "hbmfluid.bitumen": "Битум",
+  "hbmfluid.smear": "Промышленное масло"
 }

@@ -550,5 +550,10 @@
   "item.hbm.geiger_counter": "手持盖革计数器",
   "effect.hbm.radiation": "辐射",
   "block.hbm.machine_condenser_powered": "大功率蒸汽冷凝器",
-  "container.hbm.machineCondenserPowered": "大功率蒸汽冷凝器"
+  "container.hbm.machineCondenserPowered": "大功率蒸汽冷凝器",
+  "block.hbm.machine_fraction_tower": "分馏塔",
+  "tile.machine_fraction_tower.name": "分馏塔",
+  "container.hbm.machineFractionTower": "分馏塔",
+  "hbmfluid.bitumen": "沥青",
+  "hbmfluid.smear": "工业油"
 }

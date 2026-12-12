@@ -1,7 +1,0 @@
-{
-  "block.hbm.machine_fraction_tower": "Ректификационная колонна",
-  "tile.machine_fraction_tower.name": "Ректификационная колонна",
-  "container.hbm.machineFractionTower": "Ректификационная колонна",
-  "hbmfluid.bitumen": "Битум",
-  "hbmfluid.smear": "Промышленное масло"
-}

@@ -539,5 +539,10 @@
   "item.hbm.geiger_counter": "Handheld Geiger Counter",
   "effect.hbm.radiation": "Contaminated",
   "block.hbm.machine_condenser_powered": "High-Power Steam Condenser",
-  "container.hbm.machineCondenserPowered": "High-Power Steam Condenser"
+  "container.hbm.machineCondenserPowered": "High-Power Steam Condenser",
+  "block.hbm.machine_fraction_tower": "Fractioning Tower",
+  "tile.machine_fraction_tower.name": "Fractioning Tower",
+  "container.hbm.machineFractionTower": "Fractioning Tower",
+  "hbmfluid.bitumen": "Bitum",
+  "hbmfluid.smear": "Olej przemysłowy"
 }

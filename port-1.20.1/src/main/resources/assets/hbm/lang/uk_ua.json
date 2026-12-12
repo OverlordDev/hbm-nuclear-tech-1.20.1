@@ -550,5 +550,10 @@
   "item.hbm.geiger_counter": "Ручний лічильник Гейгера",
   "effect.hbm.radiation": "Опромінення",
   "block.hbm.machine_condenser_powered": "Потужний конденсатор пару",
-  "container.hbm.machineCondenserPowered": "Потужний конденсатор пару"
+  "container.hbm.machineCondenserPowered": "Потужний конденсатор пару",
+  "block.hbm.machine_fraction_tower": "Ректифікаційна колона",
+  "tile.machine_fraction_tower.name": "Ректифікаційна колона",
+  "container.hbm.machineFractionTower": "Ректифікаційна колона",
+  "hbmfluid.bitumen": "Бітум",
+  "hbmfluid.smear": "Промислова олива"
 }

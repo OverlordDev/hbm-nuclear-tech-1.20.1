@@ -550,5 +550,10 @@
   "item.hbm.geiger_counter": "Contador Geiger Portátil",
   "effect.hbm.radiation": "Contaminado",
   "block.hbm.machine_condenser_powered": "Condensador de Vapor de Alta Potência",
-  "container.hbm.machineCondenserPowered": "Condensador de Vapor de Alta Potência"
+  "container.hbm.machineCondenserPowered": "Condensador de Vapor de Alta Potência",
+  "block.hbm.machine_fraction_tower": "Torre de Fracionamento",
+  "tile.machine_fraction_tower.name": "Torre de Fracionamento",
+  "container.hbm.machineFractionTower": "Torre de Fracionamento",
+  "hbmfluid.bitumen": "Betume",
+  "hbmfluid.smear": "Óleo Industrial"
 }

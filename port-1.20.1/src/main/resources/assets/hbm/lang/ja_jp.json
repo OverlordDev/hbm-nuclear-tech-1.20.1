@@ -550,5 +550,10 @@
   "item.hbm.geiger_counter": "携帯用ガイガーカウンター",
   "effect.hbm.radiation": "汚染",
   "block.hbm.machine_condenser_powered": "高出力蒸気凝縮装置",
-  "container.hbm.machineCondenserPowered": "高出力蒸気凝縮装置"
+  "container.hbm.machineCondenserPowered": "高出力蒸気凝縮装置",
+  "block.hbm.machine_fraction_tower": "分留塔",
+  "tile.machine_fraction_tower.name": "分留塔",
+  "container.hbm.machineFractionTower": "分留塔",
+  "hbmfluid.bitumen": "瀝青",
+  "hbmfluid.smear": "工業用油"
 }
