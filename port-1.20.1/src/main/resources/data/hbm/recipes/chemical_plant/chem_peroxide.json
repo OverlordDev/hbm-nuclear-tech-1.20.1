@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.peroxide",
+  "duration": 50,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 1000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "PEROXIDE",
+      "amount": 1000
+    }
+  ]
+}

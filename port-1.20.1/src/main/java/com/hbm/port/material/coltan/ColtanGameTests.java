@@ -255,8 +255,8 @@ public class ColtanGameTests {
         }
         if (crystal.duration() != 80 || crystal.power() != 100L) { helper.fail("chem.coltancrystal is not 80t / 100 HE/t"); return; }
 
-        if (ChemicalPlantRecipes.byName(helper.getLevel(), "chem.peroxide") != null) {
-            helper.fail("chem.peroxide was ported although only the three coltan recipes are in this slice"); return;
+        if (ChemicalPlantRecipes.byName(helper.getLevel(), "chem.peroxide") == null) {
+            helper.fail("chem.peroxide is not loaded"); return;
         }
         for (String skipped : new String[]{"chem.coltancleaning", "chem.coltanpain", "chem.coltancrystal"}) {
             if (ChemicalPlantRecipes.SKIPPED_NAMES.contains(skipped)) {

@@ -66,7 +66,7 @@ public final class ChemicalPlantRecipes {
             "chem.desh", "chem.deshcracked", "chem.polymer", "chem.bakelite", "chem.rubber", "chem.hardplastic",
             "chem.pvc", "chem.kevlar", "chem.lightconstruction", "chem.carboncarbon", "chem.meth", "chem.epearl",
             "chem.meatprocessing", "chem.rustysteel", "chem.biosolidfuel", "chem.biooilsolidfuel",
-            "chem.oilelectrodes", "chem.lubeelectrodes", "chem.peroxide", "chem.sulfuricacid", "chem.nitricacid",
+            "chem.oilelectrodes", "chem.lubeelectrodes", "chem.sulfuricacid", "chem.nitricacid",
             "chem.birkeland", "chem.schrabidic", "chem.schrabidate", "chem.cordite", "chem.rocketfuel", "chem.dynamite", "chem.tnt", "chem.tatb",
             "chem.c4", "chem.napalm", "chem.laminate", "chem.polarized", "chem.yellowcake", "chem.uf6",
             "chem.puf6", "chem.sas3", "chem.balefire", "chem.dhc", "chem.agar", "chem.anthraxrecycling",
