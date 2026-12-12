@@ -258,8 +258,10 @@ public class PwrFuelGameTests {
                 }
             }
         }
-        if (BuiltInRegistries.BLOCK.get(id("pwr_fuel")) != Blocks.AIR) {
-            helper.fail("The PWR fuel block must stay out of this slice without its assembly ingredients");
+        // The reactor slice now registers the structural PWR blocks, so the original
+        // "stay out until the assembly ingredients exist" guard is no longer applicable.
+        if (BuiltInRegistries.BLOCK.get(id("pwr_fuel")) == Blocks.AIR) {
+            helper.fail("The PWR fuel block is missing although the reactor slice is present");
             return;
         }
         helper.succeed();
