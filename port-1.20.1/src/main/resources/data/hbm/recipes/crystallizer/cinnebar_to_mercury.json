@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:cinnebar"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:ingot_mercury",
+    "count": 3
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.25
+}

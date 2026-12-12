@@ -1,0 +1,10 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "item": "minecraft:iron_ore"
+  },
+  "solid": {
+    "item": "minecraft:iron_ingot",
+    "count": 1
+  }
+}

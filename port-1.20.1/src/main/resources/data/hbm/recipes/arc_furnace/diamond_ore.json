@@ -1,0 +1,10 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "item": "minecraft:diamond_ore"
+  },
+  "solid": {
+    "item": "minecraft:diamond",
+    "count": 1
+  }
+}

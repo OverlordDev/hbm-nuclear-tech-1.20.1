@@ -1,0 +1,10 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "item": "minecraft:clay_ball"
+  },
+  "solid": {
+    "item": "minecraft:brick",
+    "count": 1
+  }
+}

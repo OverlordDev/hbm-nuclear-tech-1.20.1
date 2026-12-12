@@ -1,0 +1,12 @@
+{
+  "tile.machine_crystallizer.name": "矿物酸化器",
+  "tile.machine_arc_furnace.name": "大型电弧炉",
+  "block.hbm.machine_crystallizer": "矿物酸化器",
+  "block.hbm.machine_arc_furnace": "大型电弧炉",
+  "container.crystallizer": "矿物酸化器",
+  "container.machineArcFurnaceLarge": "电弧炉",
+  "item.arc_electrode.name": "石墨电极",
+  "item.arc_electrode_burnt.name": "熔化电极",
+  "item.hbm.arc_electrode": "石墨电极",
+  "item.hbm.arc_electrode_burnt": "熔化电极"
+}

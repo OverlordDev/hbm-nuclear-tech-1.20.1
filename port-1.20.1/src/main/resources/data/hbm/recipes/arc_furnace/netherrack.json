@@ -1,0 +1,10 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "item": "minecraft:netherrack"
+  },
+  "solid": {
+    "item": "minecraft:nether_brick",
+    "count": 1
+  }
+}

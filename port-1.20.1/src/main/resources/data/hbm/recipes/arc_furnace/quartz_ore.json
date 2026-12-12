@@ -1,0 +1,10 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "item": "minecraft:nether_quartz_ore"
+  },
+  "solid": {
+    "item": "minecraft:quartz",
+    "count": 1
+  }
+}

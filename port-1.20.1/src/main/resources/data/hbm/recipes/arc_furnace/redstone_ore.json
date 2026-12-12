@@ -1,0 +1,10 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "item": "minecraft:redstone_ore"
+  },
+  "solid": {
+    "item": "minecraft:redstone",
+    "count": 1
+  }
+}
