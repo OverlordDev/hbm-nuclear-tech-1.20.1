@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "P",
+    "S"
+  ],
+  "key": {
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "P": {
+      "item": "hbm:plate_aluminium"
+    },
+    "S": {
+      "item": "hbm:shell_steel"
+    }
+  },
+  "result": {
+    "item": "hbm:grenade_shell_frag",
+    "count": 4
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "B",
+    "W"
+  ],
+  "key": {
+    "S": {
+      "item": "hbm:shell_steel"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "result": {
+    "item": "hbm:grenade_shell_stick",
+    "count": 4
+  }
+}
