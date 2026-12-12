@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:ingot_zirconium"
+    }
+  },
+  "result": {
+    "item": "hbm:block_zirconium",
+    "count": 1
+  }
+}
