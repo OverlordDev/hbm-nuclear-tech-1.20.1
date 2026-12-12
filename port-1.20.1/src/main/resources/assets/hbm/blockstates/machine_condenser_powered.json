@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_condenser_powered"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_condenser_powered",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_condenser_powered",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_condenser_powered",
+      "y": 270
+    }
+  }
+}

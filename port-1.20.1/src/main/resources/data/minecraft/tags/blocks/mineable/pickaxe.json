@@ -184,6 +184,8 @@
     "hbm:machine_arc_welder",
     "hbm:machine_arc_welder_part",
     "hbm:machine_mixer",
-    "hbm:machine_mixer_part"
+    "hbm:machine_mixer_part",
+    "hbm:machine_condenser_powered",
+    "hbm:machine_condenser_powered_part"
   ]
 }
