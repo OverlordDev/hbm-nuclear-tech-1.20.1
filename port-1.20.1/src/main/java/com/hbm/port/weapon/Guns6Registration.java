@@ -194,7 +194,8 @@ public final class Guns6Registration {
         /* force the second entity type's static registration before the registry event closes */
         LingeringFireEntity.FIRE_LINGERING.getClass();
         modBus.addListener(Guns6Registration::addCreativeItems);
-        /* HbmPort is not edited by this slice, so the grenade registration hangs off this chain. */
+        /* HbmPort is not edited by this slice, so the rocket registration hangs off this chain. */
+        RocketsRegistration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

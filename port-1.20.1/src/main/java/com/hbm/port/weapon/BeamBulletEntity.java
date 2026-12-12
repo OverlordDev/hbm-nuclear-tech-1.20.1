@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import com.hbm.port.HbmPort;
+import com.hbm.port.weapon.grenade.GrenadeExplosion;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -225,6 +226,7 @@ public class BeamBulletEntity extends Projectile {
                 this.standardEntityImpact(entity, config);
                 if (entity instanceof LivingEntity living) living.setSecondsOnFire(5);
             }
+            case ROCKET_LASER -> this.laserExplosion(hitVec);
             default -> this.standardEntityImpact(entity, config);
         }
     }
@@ -237,6 +239,12 @@ public class BeamBulletEntity extends Projectile {
                 this.lightningExplosion(point.add(face.getStepX() * 0.5D, face.getStepY() * 0.5D, face.getStepZ() * 0.5D));
             }
             case FIRE -> this.fireBlockImpact(hit);
+            case ROCKET_LASER -> {
+                Direction face = hit.getDirection();
+                Vec3 point = hit.getLocation().add(face.getStepX() * 0.5D, face.getStepY() * 0.5D,
+                        face.getStepZ() * 0.5D);
+                this.laserExplosion(point);
+            }
             default -> { }
         }
     }
@@ -288,6 +296,29 @@ public class BeamBulletEntity extends Projectile {
             this.level().addParticle(ParticleTypes.ELECTRIC_SPARK, center.x, center.y, center.z,
                     this.random.nextGaussian() * 0.25D, this.random.nextGaussian() * 0.25D,
                     this.random.nextGaussian() * 0.25D);
+        }
+    }
+
+    /** {@code XFactoryRocket.LAMBDA_LASER_HIT}: 1 block explosion, {@code ufoBlast} and plasma particles. */
+    private void laserExplosion(Vec3 center) {
+        if (this.level().isClientSide) return;
+        LivingEntity thrower = this.getOwner() instanceof LivingEntity living ? living : null;
+        GrenadeExplosion.explode(this.level(), thrower, center.x, center.y, center.z, 1F, this.damage);
+        this.level().playSound(null, center.x, center.y, center.z, ufoBlast(), SoundSource.PLAYERS, 5.0F,
+                0.6F + this.random.nextFloat() * 0.2F);
+        float yaw = this.random.nextFloat() * 180F;
+        for (int i = 0; i < 3; i++) {
+            double pitch = Math.toRadians(-60F + 60F * i);
+            double spread = Math.toRadians(yaw);
+            double dx = Math.cos(pitch) * Math.sin(spread);
+            double dy = Math.sin(pitch);
+            double dz = Math.cos(pitch) * Math.cos(spread);
+            for (int j = 0; j < 8; j++) {
+                this.level().addParticle(ParticleTypes.SOUL_FIRE_FLAME, center.x, center.y, center.z,
+                        dx * 0.15D + this.random.nextGaussian() * 0.02D,
+                        dy * 0.15D + this.random.nextGaussian() * 0.02D,
+                        dz * 0.15D + this.random.nextGaussian() * 0.02D);
+            }
         }
     }
 

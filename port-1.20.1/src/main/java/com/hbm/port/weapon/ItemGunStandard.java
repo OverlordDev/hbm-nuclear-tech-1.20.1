@@ -1,5 +1,6 @@
 package com.hbm.port.weapon;
 
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -7,7 +8,8 @@ import net.minecraft.world.item.ItemStack;
  * {@link BulletMK4Entity} projectile. The original {@code ItemGunBaseNT} subclasses in this family
  * only differed by config data, so the port needs no per-gun class. Bullet configs flagged
  * {@code setBeam()} spawn a {@link BeamBulletEntity} instead, which is how {@code XFactoryEnergy}
- * wires its five energy weapons.
+ * wires its five energy weapons; configs flagged {@code setRocket(...)} spawn a
+ * {@link RocketEntity}, which is how {@code XFactoryRocket} wires its launchers.
  *
  * <p>The stored default ammo is the original {@code setDefaultAmmo(EnumAmmo, amount)} value. In
  * 1.7.10 it was only used to fill ammo containers; it does not preload a freshly crafted gun, and
@@ -37,6 +39,14 @@ public class ItemGunStandard extends ItemGunBase {
             BeamBulletEntity beam = new BeamBulletEntity(ctx.entity.level(), ctx.entity, bullet, damage, spread,
                     side, height, forward);
             ctx.entity.level().addFreshEntity(beam);
+            return true;
+        }
+        if (bullet.rocket) {
+            int targetId = ItemGunBase.getLockonTarget(stack);
+            Entity target = targetId < 0 ? null : ctx.entity.level().getEntity(targetId);
+            RocketEntity rocket = new RocketEntity(ctx.entity.level(), ctx.entity, bullet, damage, spread,
+                    side, height, forward, target);
+            ctx.entity.level().addFreshEntity(rocket);
             return true;
         }
         BulletMK4Entity projectile = new BulletMK4Entity(ctx.entity.level(), ctx.entity, bullet, damage, spread,

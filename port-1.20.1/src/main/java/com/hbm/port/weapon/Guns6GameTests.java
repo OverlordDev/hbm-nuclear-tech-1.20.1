@@ -101,8 +101,9 @@ public class Guns6GameTests {
 
     @GameTest(template = "empty")
     public static void guns6ItemsRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 43) {
-            helper.fail("Expected 43 ammo types after the three capacitors, got " + EnumAmmo.values().length); return;
+        if (EnumAmmo.values().length != 49) {
+            helper.fail("Expected 49 ammo types after the three capacitors and six rockets, got "
+                    + EnumAmmo.values().length); return;
         }
         if (Guns6Registration.creativeItems().size() != 8) {
             helper.fail("Expected 5 guns and 3 ammo items, got " + Guns6Registration.creativeItems().size()); return;

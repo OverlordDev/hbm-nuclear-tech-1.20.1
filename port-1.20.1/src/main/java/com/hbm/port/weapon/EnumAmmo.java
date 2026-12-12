@@ -4,12 +4,12 @@ import net.minecraft.world.item.Item;
 
 /**
  * Port of the {@code GunFactory.EnumAmmo} constants used by the black-powder family, the 9mm family,
- * the 5.56mm family, the 7.62mm family and the energy weapons. The original packed every calibre
- * into the metadata of the single {@code ammo_standard} item; 1.20.1 has no metadata, so each
- * constant owns one item id ({@code ammo_<id>}) with the original 64 stack size. The declaration
- * order follows the original enum for the ranges used here, except that the 9mm, 5.56mm, 7.62mm
- * and capacitor entries are appended so earlier ordinals never move; the creative tab order is
- * driven by the registration lists, not by this enum.
+ * the 5.56mm family, the 7.62mm family, the energy weapons and the rocket launchers. The original
+ * packed every calibre into the metadata of the single {@code ammo_standard} item; 1.20.1 has no
+ * metadata, so each constant owns one item id ({@code ammo_<id>}) with the original 64 stack size.
+ * The declaration order follows the original enum for the ranges used here, except that the 9mm,
+ * 5.56mm, 7.62mm, capacitor and rocket entries are appended so earlier ordinals never move; the
+ * creative tab order is driven by the registration lists, not by this enum.
  */
 public enum EnumAmmo {
     STONE("stone"),
@@ -58,7 +58,14 @@ public enum EnumAmmo {
     /* Energy weapon capacitors (XFactoryEnergy); appended for the same reason. */
     CAPACITOR("capacitor"),
     CAPACITOR_OVERCHARGE("capacitor_overcharge"),
-    CAPACITOR_IR("capacitor_ir");
+    CAPACITOR_IR("capacitor_ir"),
+    /* Rocket rounds (XFactoryRocket); appended for the same reason. */
+    ROCKET_HE("rocket_he"),
+    ROCKET_HEAT("rocket_heat"),
+    ROCKET_DEMO("rocket_demo"),
+    ROCKET_INC("rocket_inc"),
+    ROCKET_PHOSPHORUS("rocket_phosphorus"),
+    ROCKET_MICRO("rocket_micro");
 
     public final String id;
     private ItemAmmo item;

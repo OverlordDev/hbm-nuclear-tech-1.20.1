@@ -91,9 +91,10 @@ public class Guns5GameTests {
 
     @GameTest(template = "empty")
     public static void guns5ItemsRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 43) {
+        if (EnumAmmo.values().length != 49) {
             helper.fail("Expected 26 black-powder plus 4 nine-millimetre plus 4 five-five-six"
-                    + " plus 6 seven-six-two plus 3 capacitor ammo types, got " + EnumAmmo.values().length); return;
+                    + " plus 6 seven-six-two plus 3 capacitor plus 6 rocket ammo types, got "
+                    + EnumAmmo.values().length); return;
         }
         if (Guns5Registration.creativeItems().size() != 10) {
             helper.fail("Expected 4 guns and 6 ammo items, got " + Guns5Registration.creativeItems().size()); return;
