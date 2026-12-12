@@ -22,6 +22,9 @@ import net.minecraftforge.registries.RegistryObject;
  * {@code BlockHazard}; item-in-inventory hazards, heat and radon from ore_uranium are not ported.
  * The blocks and items otherwise keep the original ids, textures, hardness, resistance, light
  * level and recipes.
+ *
+ * <p>The nuclear waste items are registered by {@code WasteRegistration}, chained from
+ * {@link #register(IEventBus)} because they complete the same decay chain.</p>
  */
 public final class NuclearMaterials {
     public static final String[] INGOTS = {
@@ -98,6 +101,7 @@ public final class NuclearMaterials {
         ITEMS.register(modBus);
         BLOCKS_REG.register(modBus);
         modBus.addListener(NuclearMaterials::addCreativeItems);
+        // The nuclear waste slice ends this decay chain; chained here until HbmPort calls it directly.
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

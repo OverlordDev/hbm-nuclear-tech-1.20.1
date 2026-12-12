@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "#"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:nuclear_waste_short_neptunium"
+    }
+  },
+  "result": {
+    "item": "hbm:nuclear_waste_short_tiny_neptunium",
+    "count": 9
+  }
+}

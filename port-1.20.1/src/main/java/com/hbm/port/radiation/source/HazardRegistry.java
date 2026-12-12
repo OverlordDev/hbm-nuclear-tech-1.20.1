@@ -24,7 +24,9 @@ import net.minecraft.world.level.block.Block;
  * multiplier, so {@code block_uranium} reads 3.5 and its {@code BlockHazard.rad} is 0.35 per
  * 20 ticks, exactly the literal 1.7.10 result.</p>
  *
- * <p>This class only exposes the values. Item-in-inventory radiation and the {@code BlockOutgas}
+ * <p>This class only exposes the values. It also holds the nuclear waste constants of the
+ * original ({@code wst} 15, {@code wstv} 7.5) and the waste item lookups, including the hot
+ * {@code ItemDepletedFuel} values. Item-in-inventory radiation and the {@code BlockOutgas}
  * radon source are not part of this slice.</p>
  */
 public final class HazardRegistry {
@@ -71,6 +73,12 @@ public final class HazardRegistry {
 
     /** HOT hazard added to every hot PWR fuel rod in {@code registerPWRFuel}. */
     public static final float PWR_HOT = 5.0F;
+    /** {@code HazardRegistry.wst}: radiation of one ingot's worth of nuclear waste. */
+    public static final float WASTE = 15.0F;
+    /** {@code HazardRegistry.wstv}: vitrified waste, kept for reference; no vitrified item in this slice. */
+    public static final float WASTE_VITRIFIED = 7.5F;
+    /** Value of the original {@code HOT} entry on cooling fuel and fresh short-lived waste. */
+    public static final float WASTE_HEAT = 5.0F;
 
     /** Radiation hazard of the block item; the original {@code DictFrame.block} applies ×10. */
     public static float getBlockRadiation(Block block) {
@@ -119,6 +127,7 @@ public final class HazardRegistry {
             case "technetium" -> TC99;
             case "co60" -> CO60;
             case "sr90" -> SR90;
+            case "nuclear_waste" -> WASTE;
             default -> 0F;
         };
     }
@@ -131,6 +140,64 @@ public final class HazardRegistry {
         if (path.startsWith("nugget_")) return getMaterialRadiation(path.substring(7)) * NUGGET;
         if (path.startsWith("billet_")) return getMaterialRadiation(path.substring(7)) * BILLET;
         if (path.startsWith("powder_")) return getMaterialRadiation(path.substring(7)) * POWDER;
+        if (path.equals("nuclear_waste")) return WASTE * INGOT;
+        if (path.equals("nuclear_waste_tiny")) return WASTE * NUGGET;
+        if (path.startsWith("nuclear_waste_long")) return getLongWasteRadiation(path);
+        if (path.startsWith("nuclear_waste_short")) return getShortWasteRadiation(path);
+        if (path.startsWith("waste_")) return getDepletedFuelRadiation(path);
+        return 0F;
+    }
+
+    /**
+     * Original {@code HazardRegistry} lines 197-204: every subtype of a waste family shares one
+     * item-wide value, so the values only depend on the family and the tiny/depleted shape.
+     */
+    private static float getLongWasteRadiation(String path) {
+        if (path.startsWith("nuclear_waste_long_depleted_tiny_")) return 0.05F;
+        if (path.startsWith("nuclear_waste_long_depleted_")) return 0.5F;
+        if (path.startsWith("nuclear_waste_long_tiny_")) return 0.5F;
+        return 5.0F;
+    }
+
+    private static float getShortWasteRadiation(String path) {
+        if (path.startsWith("nuclear_waste_short_depleted_tiny_")) return 0.3F;
+        if (path.startsWith("nuclear_waste_short_depleted_")) return 3.0F;
+        if (path.startsWith("nuclear_waste_short_tiny_")) return 3.0F;
+        return 30.0F;
+    }
+
+    /**
+     * {@code HazardRegistry.registerOtherWaste}: metadata 0 is the base value times 0.075,
+     * metadata 1 is the full base value. The port keeps metadata 0 on the original id and moves
+     * metadata 1 to {@code <id>_hot}.
+     */
+    private static float getDepletedFuelRadiation(String path) {
+        boolean hot = path.endsWith("_hot");
+        String base = hot ? path.substring(0, path.length() - 4) : path;
+        float factor = switch (base) {
+            case "waste_natural_uranium" -> 11.5F;
+            case "waste_uranium", "waste_mox", "waste_u233" -> 10.0F;
+            case "waste_thorium" -> 7.5F;
+            case "waste_plutonium" -> 12.5F;
+            case "waste_u235" -> 11.0F;
+            case "waste_schrabidium" -> 15.0F;
+            case "waste_zfb_mox" -> 5.0F;
+            default -> 0F;
+        };
+        float radiation = WASTE * BILLET * factor;
+        return hot ? radiation : radiation * 0.075F;
+    }
+
+    /**
+     * Original {@code HOT} hazard entry on the hot depleted-fuel value, {@code nuclear_waste_short}
+     * and {@code nuclear_waste_short_tiny}. The port has no hot-hazard consumer yet, so this is
+     * exposed as data only.
+     */
+    public static float getWasteHeat(String path) {
+        if (path == null) return 0F;
+        if (path.endsWith("_hot")) return WASTE_HEAT;
+        if (path.startsWith("nuclear_waste_short_tiny_")) return WASTE_HEAT;
+        if (path.startsWith("nuclear_waste_short_") && !path.startsWith("nuclear_waste_short_depleted")) return WASTE_HEAT;
         return 0F;
     }
 
