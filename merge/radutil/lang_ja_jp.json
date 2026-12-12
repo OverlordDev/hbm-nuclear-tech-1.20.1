@@ -1,6 +1,0 @@
-{
-  "tile.decon.name": "プレイヤー除染装置",
-  "tile.machine_detector.name": "電力検出器",
-  "tile.machine_radgen.name": "放射線動力エンジン発電機",
-  "container.radGen": "放射線動力エンジン発電機"
-}

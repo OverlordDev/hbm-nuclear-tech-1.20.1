@@ -1,6 +1,0 @@
-{
-  "tile.decon.name": "Descontaminador do Jogador",
-  "tile.machine_detector.name": "Detector de Energia",
-  "tile.machine_radgen.name": "Motor Alimentado por Radiação",
-  "container.radGen": "Motor Movido a Radiação"
-}

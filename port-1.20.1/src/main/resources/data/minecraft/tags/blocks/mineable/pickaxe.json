@@ -233,6 +233,7 @@
     "hbm:launch_pad",
     "hbm:launch_pad_part",
     "hbm:sellafield_slaked",
-    "#hbm:oreproc_mineable"
+    "#hbm:oreproc_mineable",
+    "#hbm:radutil_mineable"
   ]
 }

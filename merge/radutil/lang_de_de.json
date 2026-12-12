@@ -1,6 +1,0 @@
-{
-  "tile.decon.name": "Spieler-Dekontaminierer",
-  "tile.machine_detector.name": "Energiedetektor",
-  "tile.machine_radgen.name": "Strahlenbetriebener Generator",
-  "container.radGen": "Strahlenbetriebener Generator"
-}

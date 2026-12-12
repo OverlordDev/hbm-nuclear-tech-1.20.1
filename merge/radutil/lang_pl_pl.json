@@ -1,6 +1,0 @@
-{
-  "tile.decon.name": "Player Decontaminator",
-  "tile.machine_detector.name": "Power Detector",
-  "tile.machine_radgen.name": "Radiation-Powered Engine",
-  "container.radGen": "Silnik zasilany promieniowaniem"
-}
