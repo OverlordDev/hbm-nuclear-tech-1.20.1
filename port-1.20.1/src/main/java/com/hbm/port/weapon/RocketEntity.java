@@ -117,6 +117,24 @@ public class RocketEntity extends Projectile {
         this.shoot(direction, 1.0F, spread);
     }
 
+    /**
+     * Turret launch: the original Richard turret spawned an {@code EntityBulletBaseMK4} with the
+     * rocket config and set {@code lockonTarget} on it. Angles are radians with the negated pitch
+     * of the original turret constructor and there is no thrower.
+     */
+    public RocketEntity(Level level, BulletConfig config, float damage, float spread, float yaw,
+            float pitch, Entity lockonTarget) {
+        this(ROCKET.get(), level);
+        this.setBulletConfig(config);
+        this.damage = damage;
+        this.life = config.expires;
+        this.lockonTarget = lockonTarget;
+        if (lockonTarget != null) this.lockonTargetId = lockonTarget.getId();
+        Vec3 direction = new Vec3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch),
+                Math.cos(yaw) * Math.cos(pitch));
+        this.shoot(direction, 1.0F, spread);
+    }
+
     /** {@code EntityThrowableNT.setThrowableHeading}, with the original 1.0 heading force. */
     public void shoot(Vec3 direction, float velocity, float inaccuracy) {
         Vec3 motion = direction.normalize();

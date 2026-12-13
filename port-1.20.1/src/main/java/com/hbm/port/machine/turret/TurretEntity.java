@@ -1,0 +1,517 @@
+package com.hbm.port.machine.turret;
+
+import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.machine.ShortSync;
+import com.hbm.port.missile.MissileEntity;
+import com.hbm.port.weapon.BulletConfig;
+import com.hbm.port.weapon.BulletMK4Entity;
+import java.util.ArrayList;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.Container;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.damagesource.DamageSource;import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.ambient.AmbientCreature;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.AbstractGolem;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.boss.EnderDragonPart;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.common.util.FakePlayer;
+
+/**
+ * Port of {@code com.hbm.tileentity.turret.TileEntityTurretBaseNT} (plus the part of
+ * {@code TileEntityTurretRadarCommandBase} that matters without a radar network).
+ *
+ * <p>Transferred exactly: the eleven slots (0 = AI chip, 1..9 = ammo, 10 = battery), the rotation
+ * state in radians, the 4.5 deg/t yaw and 3 deg/t pitch default speeds, 30 deg elevation and
+ * depression, the 5 deg firing inaccuracy, 10 tick detector interval, 32 block range and 3 block
+ * grace, 100 HE/tick consumption, the target seek order (nearest acceptable entity in line of
+ * sight), the line-of-sight rule including invisible entities and the swivel range,
+ * {@code alignTurret}/{@code turnTowardsAngle} with the 360 degree wrap-around handling, the ammo
+ * lookup by slot order and the original NBT keys.</p>
+ *
+ * <p>Not ported, all documented in {@code merge/turrets/NOTES.md}: the OpenComputers/ROR hooks,
+ * the {@code turret_chip} whitelist (the item does not exist in the port, so
+ * {@link #getWhitelist()} is always null), the {@code IBatteryItem} charging of slot 10, the
+ * casing particle ejects, the radar command receiver of Howard (the port has no radar network)
+ * and the sound effects.</p>
+ */
+public abstract class TurretEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer {
+    public static final int SLOT_CHIP = 0;
+    public static final int SLOT_AMMO_FIRST = 1;
+    public static final int SLOT_AMMO_LAST = 9;
+    public static final int SLOT_BATTERY = 10;
+    public static final int SLOT_COUNT = 11;
+    /** Original {@code WeaponConfig.ciwsHitrate} default, used by Howard and Methusalem. */
+    public static final int CIWS_HITRATE = 50;
+
+    protected final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
+
+    /* Original public rotation/state fields. */
+    public double rotationYaw;
+    public double rotationPitch;
+    public boolean isOn;
+    public boolean aligned;
+    public int searchTimer;
+    public long power;
+    public boolean targetPlayers = false;
+    public boolean targetAnimals = false;
+    public boolean targetMobs = true;
+    public boolean targetMachines = true;
+    @Nullable public Entity target;
+    @Nullable public Vec3 tPos;
+    public int stattrak;
+    /** Client-only interpolation counter of the original; kept for parity, unused without a renderer. */
+    protected int turnProgress;
+
+    protected TurretEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    /** Registry id of this turret, used for the GUI/name keys and by the tests. */
+    public abstract String turretId();
+
+    /* ------------------------------------------------------------------ ticking */
+
+    public static void serverTick(Level level, BlockPos pos, BlockState state, TurretEntity turret) {
+        turret.tick();
+    }
+
+    /** Original {@code updateEntity}, server half. The client interpolation is render-only. */
+    public void tick() {
+        if (this.level == null || this.level.isClientSide) return;
+
+        this.aligned = false;
+
+        if (this.target != null && !this.target.isAlive()) {
+            this.target = null;
+            this.stattrak++;
+        }
+        if (this.target != null && !this.entityInLOS(this.target)) this.target = null;
+
+        this.tPos = this.target == null ? null : this.getEntityPos(this.target);
+
+        if (this.isOn() && this.hasPower()) {
+            if (this.tPos != null) this.alignTurret();
+        } else {
+            this.target = null;
+            this.tPos = null;
+        }
+
+        if (this.target != null && !this.target.isAlive()) {
+            this.target = null;
+            this.tPos = null;
+            this.stattrak++;
+        }
+
+        if (this.isOn() && this.hasPower()) {
+            this.searchTimer--;
+            this.setPower(this.getPower() - this.getConsumption());
+            if (this.searchTimer <= 0) {
+                this.searchTimer = this.getDecetorInterval();
+                if (this.target == null) this.seekNewTarget();
+            }
+        } else {
+            this.searchTimer = 0;
+        }
+
+        if (this.aligned) this.updateFiringTick();
+
+        // Library.chargeTEFromItems(slots, 10, power, maxPower) is not ported: IBatteryItem is absent.
+        this.setChanged();
+    }
+
+    public abstract void updateFiringTick();
+
+    /* ------------------------------------------------------------------ targeting */
+
+    /** Finds the nearest acceptable target within range and in line of sight. */
+    public void seekNewTarget() {
+        Vec3 pos = this.getTurretPos();
+        double range = this.getDecetorRange();
+        AABB area = new AABB(pos.x - range, pos.y - range, pos.z - range, pos.x + range,
+                pos.y + range, pos.z + range);
+
+        Entity best = null;
+        double closest = range;
+        for (Entity entity : this.level.getEntities((Entity) null, area, candidate -> true)) {
+            Vec3 delta = this.getEntityPos(entity).subtract(pos);
+            double dist = delta.length();
+            if (dist > range) continue;
+            if (!this.entityAcceptableTarget(entity)) continue;
+            if (!this.entityInLOS(entity)) continue;
+            if (dist < closest) {
+                closest = dist;
+                best = entity;
+            }
+        }
+
+        this.target = best;
+        if (best != null) this.tPos = this.getEntityPos(best);
+    }
+
+    /** Original {@code entityAcceptableTarget}: the four target flags and the blacklist rules. */
+    public boolean entityAcceptableTarget(Entity e) {
+        if (e.isRemoved() || !e.isAlive()) return false;
+
+        List<String> whitelist = this.getWhitelist();
+        if (whitelist != null && e instanceof Player player
+                && whitelist.contains(player.getDisplayName().getString())) return false;
+        if (whitelist != null && e instanceof Mob mob && mob.hasCustomName()
+                && whitelist.contains(mob.getCustomName().getString())) return false;
+
+        if (this.targetAnimals) {
+            if (e instanceof Animal || e instanceof WaterAnimal || e instanceof AmbientCreature) return true;
+            if (e instanceof AbstractVillager) return true;
+            if (e instanceof AbstractGolem) return true;
+        }
+
+        if (this.targetMobs) {
+            if (e instanceof EnderDragon) return false;
+            if (e instanceof EnderDragonPart) return true;
+            if (e instanceof Enemy) return true;
+        }
+
+        if (this.targetMachines) {
+            if (e instanceof MissileEntity missile) return missile.getDeltaMovement().y < 0;
+            if (e instanceof AbstractMinecart) return true;
+        }
+
+        if (this.targetPlayers) {
+            if (e instanceof FakePlayer) return false;
+            if (e instanceof Player) return true;
+        }
+
+        return false;
+    }
+
+    /** Original {@code entityInLOS}: grace, range, swivel range and an opaque ray. */
+    public boolean entityInLOS(Entity e) {
+        if (e.isRemoved() || !e.isAlive()) return false;
+        if (!this.hasThermalVision() && e instanceof LivingEntity living
+                && living.hasEffect(MobEffects.INVISIBILITY)) return false;
+
+        Vec3 pos = this.getTurretPos();
+        Vec3 ent = this.getEntityPos(e);
+        Vec3 delta = ent.subtract(pos);
+        double length = delta.length();
+        if (length < this.getDecetorGrace() || length > this.getDecetorRange() * 1.1) return false;
+
+        double pitchDeg = Math.toDegrees(Math.asin(delta.normalize().y));
+        if (pitchDeg < -this.getTurretDepression() || pitchDeg > this.getTurretElevation()) return false;
+
+        return !this.isObstructed(ent, pos);
+    }
+
+    /** {@code Library.isObstructedOpaque}. */
+    protected boolean isObstructed(Vec3 from, Vec3 to) {
+        BlockHitResult hit = this.level.clip(new ClipContext(from, to, ClipContext.Block.COLLIDER,
+                ClipContext.Fluid.NONE, null));
+        return hit.getType() != HitResult.Type.MISS;
+    }
+
+    /* ------------------------------------------------------------------ rotation */
+
+    protected void alignTurret() {
+        if (this.tPos != null) this.turnTowards(this.tPos);
+    }
+
+    public void turnTowards(Vec3 ent) {
+        Vec3 pos = this.getTurretPos();
+        Vec3 delta = ent.subtract(pos);
+        double targetPitch = Math.asin(delta.y / delta.length());
+        double targetYaw = -Math.atan2(delta.x, delta.z);
+        this.turnTowardsAngle(targetPitch, targetYaw);
+    }
+
+    /** Original {@code turnTowardsAngle}, including the shortest-way yaw direction and the snap. */
+    public void turnTowardsAngle(double targetPitch, double targetYaw) {
+        double turnYaw = Math.toRadians(this.getTurretYawSpeed());
+        double turnPitch = Math.toRadians(this.getTurretPitchSpeed());
+        double pi2 = Math.PI * 2;
+
+        if (Math.abs(this.rotationPitch - targetPitch) < turnPitch
+                || Math.abs(this.rotationPitch - targetPitch) > pi2 - turnPitch) {
+            this.rotationPitch = targetPitch;
+        } else if (targetPitch > this.rotationPitch) {
+            this.rotationPitch += turnPitch;
+        } else {
+            this.rotationPitch -= turnPitch;
+        }
+
+        double deltaYaw = (targetYaw - this.rotationYaw) % pi2;
+        int dir = 0;
+        if (deltaYaw < -Math.PI) {
+            dir = 1;
+        } else if (deltaYaw < 0) {
+            dir = -1;
+        } else if (deltaYaw > Math.PI) {
+            dir = -1;
+        } else if (deltaYaw > 0) {
+            dir = 1;
+        }
+
+        if (Math.abs(this.rotationYaw - targetYaw) < turnYaw
+                || Math.abs(this.rotationYaw - targetYaw) > pi2 - turnYaw) {
+            this.rotationYaw = targetYaw;
+        } else {
+            this.rotationYaw += turnYaw * dir;
+        }
+
+        double deltaPitch = targetPitch - this.rotationPitch;
+        deltaYaw = targetYaw - this.rotationYaw;
+        double deltaAngle = Math.sqrt(deltaYaw * deltaYaw + deltaPitch * deltaPitch);
+
+        this.rotationYaw = this.rotationYaw % pi2;
+        this.rotationPitch = this.rotationPitch % pi2;
+
+        if (deltaAngle <= Math.toRadians(this.getAcceptableInaccuracy())) this.aligned = true;
+    }
+
+    /** The pivot point of the turret: block centre at the original height offset. */
+    public Vec3 getTurretPos() {
+        return new Vec3(this.worldPosition.getX() + 0.5D,
+                this.worldPosition.getY() + this.getHeightOffset(),
+                this.worldPosition.getZ() + 0.5D);
+    }
+
+    /** Original {@code getEntityPos}: entity centre, minus the passenger offset. */
+    public Vec3 getEntityPos(Entity e) {
+        return new Vec3(e.getX(), e.getY() + e.getBbHeight() * 0.5D - e.getMyRidingOffset(), e.getZ());
+    }
+
+    /* ------------------------------------------------------------------ firing */
+
+    /** Original {@code spawnBullet}: a turret-angle MK4 projectile at the muzzle. */
+    public void spawnBullet(BulletConfig bullet) {
+        Vec3 pos = this.getTurretPos();
+        Vec3 vec = new Vec3(this.getBarrelLength(), 0, 0)
+                .zRot((float) -this.rotationPitch)
+                .yRot((float) -(this.rotationYaw + Math.PI * 0.5));
+
+        BulletMK4Entity projectile = new BulletMK4Entity(this.level, bullet,
+                this.getBaseDamage() * bullet.damageMult, bullet.spread,
+                (float) this.rotationYaw, (float) this.rotationPitch);
+        projectile.setPos(pos.x + vec.x, pos.y + vec.y, pos.z + vec.z);
+        this.level.addFreshEntity(projectile);
+    }
+
+    public abstract float getBaseDamage();
+
+    /** Original {@code conusmeAmmo}: the first matching ammo slot loses one item. */
+    public void consumeAmmo(BulletConfig bullet) {
+        if (bullet.getAmmoItem() == null) return;
+        for (int slot = SLOT_AMMO_FIRST; slot <= SLOT_AMMO_LAST; slot++) {
+            ItemStack stack = this.items.get(slot);
+            if (!stack.isEmpty() && stack.is(bullet.getAmmoItem())) {
+                this.removeItem(slot, 1);
+                return;
+            }
+        }
+        this.setChanged();
+    }
+
+    /** Original {@code getFirstConfigLoaded}: slot order first, config order second. */
+    @Nullable
+    public BulletConfig getFirstConfigLoaded() {
+        List<BulletConfig> list = this.getAmmoList();
+        if (list == null || list.isEmpty()) return null;
+        for (int slot = SLOT_AMMO_FIRST; slot <= SLOT_AMMO_LAST; slot++) {
+            ItemStack stack = this.items.get(slot);
+            if (stack.isEmpty()) continue;
+            for (BulletConfig config : list) {
+                if (config.getAmmoItem() != null && stack.is(config.getAmmoItem())) return config;
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    public abstract List<BulletConfig> getAmmoList();
+
+    /** Original {@code getWhitelist}: always null, the turret chip is not ported. */
+    @Nullable
+    public List<String> getWhitelist() {
+        return null;
+    }
+
+    /** {@code attackEntityFromIgnoreIFrame}: a failed hit retries with the previous damage added. */
+    protected boolean attackIgnoreIFrame(Entity victim, DamageSource source, float damage) {
+        if (!(victim instanceof LivingEntity living)) return victim.hurt(source, damage);
+        if (living.hurt(source, damage)) return true;
+        // Original: within the second half of the i-frame window the hit was repeated with the
+        // previous damage added. 1.20.1 hides lastHurt, so the port clears the window instead and
+        // repeats the hit at full damage; the effective damage per cycle is the same.
+        if (living.invulnerableTime > living.invulnerableDuration / 2) {
+            living.invulnerableTime = 0;
+            return living.hurt(source, damage);
+        }
+        return false;
+    }
+
+    /* ------------------------------------------------------------------ values */
+
+    public double getAcceptableInaccuracy() { return 5D; }
+    public double getTurretYawSpeed() { return 4.5D; }
+    public double getTurretPitchSpeed() { return 3D; }
+    public double getTurretDepression() { return 30D; }
+    public double getTurretElevation() { return 30D; }
+    public int getDecetorInterval() { return 10; }
+    public double getDecetorRange() { return 32D; }
+    public double getDecetorGrace() { return 3D; }
+    public double getHeightOffset() { return 1.5D; }
+    public double getBarrelLength() { return 1D; }
+    public boolean hasThermalVision() { return true; }
+
+    public boolean isOn() { return this.isOn; }
+    public long getConsumption() { return 100L; }
+    public boolean hasPower() { return this.getPower() >= this.getConsumption(); }
+    public int getPowerScaled(int scale) {
+        return this.getMaxPower() <= 0 ? 0 : (int) (this.power * scale / this.getMaxPower());
+    }
+
+    /* ------------------------------------------------------------------ energy */
+
+    @Override public abstract long getMaxPower();
+    @Override public long getPower() { return this.power; }
+    @Override public void setPower(long power) { this.power = power; }
+    @Override public boolean isLoaded() { return !this.isRemoved(); }
+
+    /* ------------------------------------------------------------------ inventory */
+
+    @Override public int getContainerSize() { return SLOT_COUNT; }
+    @Override public boolean isEmpty() {
+        for (ItemStack stack : this.items) if (!stack.isEmpty()) return false;
+        return true;
+    }
+    @Override public ItemStack getItem(int slot) { return this.items.get(slot); }
+    @Override public ItemStack removeItem(int slot, int count) {
+        ItemStack result = ContainerHelper.removeItem(this.items, slot, count);
+        if (!result.isEmpty()) this.setChanged();
+        return result;
+    }
+    @Override public ItemStack removeItemNoUpdate(int slot) { return ContainerHelper.takeItem(this.items, slot); }
+    @Override public void setItem(int slot, ItemStack stack) {
+        this.items.set(slot, stack);
+        if (stack.getCount() > this.getMaxStackSize()) stack.setCount(this.getMaxStackSize());
+        this.setChanged();
+    }
+    @Override public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }
+    @Override public void clearContent() { this.items.clear(); this.setChanged(); }
+    /** Original {@code isItemValidForSlot} returns true for every slot. */
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) { return true; }
+
+    /** Original {@code getAccessibleSlotsFromSide}: the nine ammo slots. */
+    @Override public int[] getSlotsForFace(Direction side) {
+        return new int[] {1, 2, 3, 4, 5, 6, 7, 8, 9};
+    }
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return true; }
+    @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return true; }
+
+    /* ------------------------------------------------------------------ persistence */
+
+    @Override public void load(CompoundTag tag) {
+        super.load(tag);
+        ContainerHelper.loadAllItems(tag, this.items);
+        this.power = tag.getLong("power");
+        this.isOn = tag.getBoolean("isOn");
+        this.targetPlayers = tag.getBoolean("targetPlayers");
+        this.targetAnimals = tag.getBoolean("targetAnimals");
+        this.targetMobs = tag.getBoolean("targetMobs");
+        this.targetMachines = tag.getBoolean("targetMachines");
+        this.stattrak = tag.getInt("stattrak");
+        this.loadTurret(tag);
+    }
+
+    @Override protected void saveAdditional(CompoundTag tag) {
+        super.saveAdditional(tag);
+        ContainerHelper.saveAllItems(tag, this.items);
+        tag.putLong("power", this.power);
+        tag.putBoolean("isOn", this.isOn);
+        tag.putBoolean("targetPlayers", this.targetPlayers);
+        tag.putBoolean("targetAnimals", this.targetAnimals);
+        tag.putBoolean("targetMobs", this.targetMobs);
+        tag.putBoolean("targetMachines", this.targetMachines);
+        tag.putInt("stattrak", this.stattrak);
+        this.saveTurret(tag);
+    }
+
+    /** Subclass NBT, mirroring the original {@code readFromNBT}/{@code writeToNBT} overrides. */
+    protected void loadTurret(CompoundTag tag) { }
+    protected void saveTurret(CompoundTag tag) { }
+
+    /* ------------------------------------------------------------------ gui */
+
+    /** {@code container.hbm.turret_<id>}; the Howard Damaged turret has no GUI at all. */
+    public Component getDisplayName() {
+        return Component.translatable("container.hbm." + this.turretId());
+    }
+
+    /** Index of the original GUI texture: base, friendly, cannon, richard, howard, damaged, maxwell. */
+    public int textureIndex() {
+        return switch (this.turretId()) {
+            case "turret_friendly" -> 1;
+            case "turret_jeremy" -> 2;
+            case "turret_richard" -> 3;
+            case "turret_howard" -> 4;
+            case "turret_howard_damaged" -> 5;
+            case "turret_maxwell" -> 6;
+            default -> 0;
+        };
+    }
+
+    /** The menu's synced view: power, four target flags, texture index and max power. */
+    public ContainerData containerData() {
+        return new ContainerData() {
+            @Override public int get(int index) {
+                int p = (int) Math.min(TurretEntity.this.getMaxPower(), Math.max(0L, TurretEntity.this.power));
+                int max = (int) Math.min(Integer.MAX_VALUE, TurretEntity.this.getMaxPower());
+                return switch (index) {
+                    case 0 -> ShortSync.low(p);
+                    case 1 -> ShortSync.high(p);
+                    case 2 -> TurretEntity.this.isOn() ? 1 : 0;
+                    case 3 -> TurretEntity.this.targetPlayers ? 1 : 0;
+                    case 4 -> TurretEntity.this.targetAnimals ? 1 : 0;
+                    case 5 -> TurretEntity.this.targetMobs ? 1 : 0;
+                    case 6 -> TurretEntity.this.targetMachines ? 1 : 0;
+                    case 7 -> TurretEntity.this.textureIndex();
+                    case 8 -> ShortSync.low(max);
+                    case 9 -> ShortSync.high(max);
+                    default -> 0;
+                };
+            }
+            @Override public void set(int index, int value) { }
+            @Override public int getCount() { return 10; }
+        };
+    }
+
+    public List<BulletConfig> ammoTypesForDisplay() {
+        List<BulletConfig> list = this.getAmmoList();
+        return list == null ? new ArrayList<>() : list;
+    }
+}
