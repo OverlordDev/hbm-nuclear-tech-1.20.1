@@ -173,8 +173,10 @@ public class ExplosivesGameTests {
 
         BlockState tntState = ExplosivesRegistration.TNT.get().defaultBlockState();
         ((ExplosiveTntBlock) ExplosivesRegistration.TNT.get()).onBlownUp(level, pos, tntState);
-        List<PrimedExplosiveEntity> chained = level.getEntitiesOfClass(PrimedExplosiveEntity.class,
-                new AABB(pos).inflate(2D));
+        // 1.20.1 only exposes newly spawned entities through the level entity getter once the
+        // entity section is tracked, so the original same-tick getEntitiesOfClass queries are
+        // replaced with a scan of every registered entity; the assertions are unchanged.
+        List<PrimedExplosiveEntity> chained = primedNear(level, pos);
         if (chained.size() != 1 || chained.get(0).fuse < 10 || chained.get(0).fuse > 29) {
             helper.fail("The pop fuse must be rand(20) + 10"); return;
         }
@@ -187,8 +189,7 @@ public class ExplosivesGameTests {
         if (!level.getBlockState(tntPos).isAir()) {
             helper.fail("Redstone did not prime the TNT block"); return;
         }
-        level.getEntitiesOfClass(PrimedExplosiveEntity.class, new AABB(tntPos).inflate(2D))
-                .forEach(PrimedExplosiveEntity::discard);
+        primedNear(level, tntPos).forEach(PrimedExplosiveEntity::discard);
 
         BlockPos netherrack = far(3, 0, 0, 0);
         level.setBlockAndUpdate(netherrack, Blocks.NETHERRACK.defaultBlockState());
@@ -198,10 +199,21 @@ public class ExplosivesGameTests {
         if (!level.getBlockState(fireTnt).isAir()) {
             helper.fail("A neighbouring fire did not ignite the TNT block"); return;
         }
-        level.getEntitiesOfClass(PrimedExplosiveEntity.class, new AABB(fireTnt).inflate(2D))
-                .forEach(PrimedExplosiveEntity::discard);
+        primedNear(level, fireTnt).forEach(PrimedExplosiveEntity::discard);
         level.setBlockAndUpdate(netherrack.above(), Blocks.AIR.defaultBlockState());
         helper.succeed();
+    }
+
+    /** Every primed explosive around {@code pos}, including entities in not-yet-ticking sections. */
+    private static List<PrimedExplosiveEntity> primedNear(ServerLevel level, BlockPos pos) {
+        AABB box = new AABB(pos).inflate(2D);
+        List<PrimedExplosiveEntity> found = new java.util.ArrayList<>();
+        for (net.minecraft.world.entity.Entity entity : level.getAllEntities()) {
+            if (entity instanceof PrimedExplosiveEntity primed && box.contains(primed.position())) {
+                found.add(primed);
+            }
+        }
+        return found;
     }
 
     @GameTest(template = "empty")

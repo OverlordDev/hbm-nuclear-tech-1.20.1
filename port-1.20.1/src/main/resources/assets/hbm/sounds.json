@@ -186,5 +186,23 @@
         "stream": false
       }
     ]
+  },
+  "weapon.fstbmb_ping": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "weapon/fstbmbPing",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fstbmb_start": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "weapon/fstbmbStart",
+        "stream": false
+      }
+    ]
   }
 }

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "north": {
+      "model": "hbm:block/nuke_fleija"
+    },
+    "east": {
+      "model": "hbm:block/nuke_fleija",
+      "y": 90
+    },
+    "south": {
+      "model": "hbm:block/nuke_fleija",
+      "y": 180
+    },
+    "west": {
+      "model": "hbm:block/nuke_fleija",
+      "y": 270
+    }
+  }
+}

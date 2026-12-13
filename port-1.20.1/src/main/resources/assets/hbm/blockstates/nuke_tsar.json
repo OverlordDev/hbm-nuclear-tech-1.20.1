@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "north": {
+      "model": "hbm:block/nuke_tsar"
+    },
+    "east": {
+      "model": "hbm:block/nuke_tsar",
+      "y": 90
+    },
+    "south": {
+      "model": "hbm:block/nuke_tsar",
+      "y": 180
+    },
+    "west": {
+      "model": "hbm:block/nuke_tsar",
+      "y": 270
+    }
+  }
+}
