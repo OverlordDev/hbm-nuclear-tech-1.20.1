@@ -1,6 +1,9 @@
 package com.hbm.port.machine.foundry;
 
+import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.api.tile.IHeatSource;
+import com.hbm.port.pollution.PollutionHandler;
+import com.hbm.port.pollution.PollutionSources;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -95,7 +98,10 @@ public class CrucibleEntity extends BlockEntity implements WorldlyContainer, Men
         if (!trySmelt()) progress = 0;
         tryRecipe();
 
-        if (!wasteStack.isEmpty()) pour(level, wasteStack, true);
+        if (!wasteStack.isEmpty()) {
+            pour(level, wasteStack, true);
+            PollutionHandler.pollute(level, this.worldPosition, PollutionType.SOOT, PollutionSources.CRUCIBLE_SOOT);
+        }
         if (!recipeStack.isEmpty()) {
             List<MoltenStack> toCast = new ArrayList<>();
             CrucibleRecipe loaded = getLoadedRecipe();
@@ -109,6 +115,7 @@ public class CrucibleEntity extends BlockEntity implements WorldlyContainer, Men
                 }
             }
             pour(level, toCast, false);
+            PollutionHandler.pollute(level, this.worldPosition, PollutionType.SOOT, PollutionSources.CRUCIBLE_SOOT);
         }
 
         recipeStack.removeIf(stack -> stack.amount <= 0);

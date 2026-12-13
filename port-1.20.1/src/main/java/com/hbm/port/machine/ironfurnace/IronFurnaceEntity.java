@@ -3,6 +3,9 @@ package com.hbm.port.machine.ironfurnace;
 import javax.annotation.Nullable;
 import java.util.List;
 import com.hbm.port.module.ModuleBurnTime;
+import com.hbm.port.api.fluid.trait.PollutionType;
+import com.hbm.port.pollution.PollutionHandler;
+import com.hbm.port.pollution.PollutionSources;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -86,6 +89,9 @@ public class IronFurnaceEntity extends BlockEntity implements WorldlyContainer, 
             wasOn = true;
             progress++;
             burnTime--;
+            if (level.getGameTime() % 20 == 0) {
+                this.emitPollution();
+            }
             if (progress % 15 == 0) {
                 // Original sound "fire.fire"; 1.20.1 removed that event, the furnace crackle is its replacement.
                 level.playSound(null, pos, SoundEvents.FURNACE_FIRE_CRACKLE, SoundSource.BLOCKS, 1.0F, 0.5F + level.random.nextFloat() * 0.5F);
@@ -123,6 +129,10 @@ public class IronFurnaceEntity extends BlockEntity implements WorldlyContainer, 
     public static List<Component> fuelBonuses() { return TOOLTIP_MODULE.getTimeDesc(); }
 
     public int processingTime() { return BASE_TIME; }
+    /** {@code TileEntityFurnaceIron}'s {@code incrementPollution(SOOT, SOOT_PER_SECOND)} hook. */
+    public void emitPollution() {
+        PollutionHandler.pollute(this.level, this.worldPosition, PollutionType.SOOT, PollutionSources.IRON_FURNACE_SOOT);
+    }
     public int burnTime() { return burnTime; }
     public int maxBurnTime() { return maxBurnTime; }
     public int progress() { return progress; }

@@ -8,9 +8,9 @@ import java.util.HashMap;
  * units per mB.
  *
  * <p>The public map fields, {@link #release}, {@link #burn} and their names are unchanged. The
- * original {@code onFluidRelease} incremented the world pollution; pollution world effects are
- * out of scope for this slice, so the trait only carries the data that a future gas flare or
- * spill handler will consume.</p>
+ * original {@code onFluidRelease} incremented the world pollution through
+ * {@code PollutionHandler.incrementPollution}; that effect now lives in
+ * {@link FluidTrait#onRelease}, which the ported gas flare and fluid machines call.</p>
  */
 public class FT_Polluting extends FluidTrait {
     public HashMap<PollutionType, Float> releaseMap = new HashMap<>();

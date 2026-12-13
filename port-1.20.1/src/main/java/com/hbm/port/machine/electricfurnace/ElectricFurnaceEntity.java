@@ -1,7 +1,10 @@
 package com.hbm.port.machine.electricfurnace;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.machine.ShortSync;
+import com.hbm.port.pollution.PollutionHandler;
+import com.hbm.port.pollution.PollutionSources;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -78,7 +81,7 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ElectricFurnaceEntity furnace) { furnace.tick(level, pos, state); }
 
-    /** Original updateEntity body; battery charging, the upgrade manager and pollution are not ported. */
+    /** Original updateEntity body; battery charging and the upgrade manager are not ported. */
     public void tick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) return;
         boolean wasLit = state.getValue(ElectricFurnaceBlock.LIT);
@@ -92,6 +95,9 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
         if (hasPower() && canProcess()) {
             progress++;
             power -= CONSUMPTION;
+            if (level.getGameTime() % 20 == 0) {
+                PollutionHandler.pollute(level, pos, PollutionType.SOOT, PollutionSources.ELECTRIC_FURNACE_SOOT);
+            }
 
             if (progress >= MAX_PROGRESS) {
                 progress = 0;

@@ -1,7 +1,10 @@
 package com.hbm.port.machine.steelfurnace;
 
 import com.hbm.port.api.tile.IHeatSource;
+import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.machine.ShortSync;
+import com.hbm.port.pollution.PollutionHandler;
+import com.hbm.port.pollution.PollutionSources;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -37,9 +40,10 @@ import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
 /**
- * Port of {@code TileEntityFurnaceSteel}. Pollution and the client-side particle block of the
- * original are not ported; the heat transfer, three processing lanes, vanilla smelting result
- * and ore/log/tar bonus are unchanged.
+ * Port of {@code TileEntityFurnaceSteel}. The client-side particle block of the original is not
+ * ported; pollution is the original {@code SOOT_PER_SECOND * 2} per active lane per 20 ticks.
+ * The heat transfer, three processing lanes, vanilla smelting result and ore/log/tar bonus are
+ * unchanged.
  */
 public class SteelFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
     /** TileEntityFurnaceSteel.processTime: vanilla furnace rules at 200HU/t for 200 ticks. */
@@ -101,6 +105,10 @@ public class SteelFurnaceEntity extends BlockEntity implements WorldlyContainer,
                 progress[i] += burn;
                 heat -= burn;
                 this.wasOn = true;
+                if (level.getGameTime() % 20 == 0) {
+                    PollutionHandler.pollute(level, this.worldPosition, PollutionType.SOOT,
+                            PollutionSources.STEEL_FURNACE_SOOT);
+                }
             }
 
             lastItems[i] = input.copy();
