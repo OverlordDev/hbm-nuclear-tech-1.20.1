@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:block_c4",
+    "hbm:block_semtex",
+    "hbm:charge_dynamite",
+    "hbm:charge_miner",
+    "hbm:charge_c4",
+    "hbm:charge_semtex",
+    "hbm:mine_ap",
+    "hbm:mine_he",
+    "hbm:mine_shrap",
+    "hbm:mine_fat",
+    "hbm:mine_naval"
+  ]
+}
