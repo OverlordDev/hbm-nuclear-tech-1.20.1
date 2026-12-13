@@ -17,10 +17,9 @@ import javax.annotation.Nullable;
  * {@code inputAmount} and produces {@code outputAmount} of the output type.</p>
  *
  * <p>Only entries whose two fluids exist in {@link HbmFluids} are resolved into {@link #all()}.
- * Neither SYNGAS nor REFORMGAS is ported yet, so the resolved table is empty and the breeder's
- * liquid mode stays inert: it needs the production chain that creates those gases, and adding the
- * two types without consumers would be an invented recipe. The declared table is exposed for the
- * game tests and for the day the fluids are ported.</p>
+ * SYNGAS, REFORMGAS and the two inputs are registered fluid types since the fluid-table slice, so
+ * all three entries resolve and the breeder's liquid mode is active; the machines that produce the
+ * gases are a later slice. The declared table is exposed for the game tests.</p>
  */
 public final class FusionBreederRecipes {
     /** One original {@code register(input, output)} call. */

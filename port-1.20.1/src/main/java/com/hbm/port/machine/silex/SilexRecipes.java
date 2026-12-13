@@ -37,9 +37,11 @@ import net.minecraft.world.item.Items;
  *
  * <p>The two fluid translations of the original {@code itemTranslation} are kept natively:
  * {@code UF6} behaves as the uranium ingot recipe and {@code PUF6} as the plutonium ingot recipe.
- * {@code DEATH} does not exist in the port and its recipe is skipped together with VITRIOL, REDMUD
- * and FULLERENE. All 255 {@code rbmk_pellet_*} recipes are skipped because the port has no RBMK
- * pellets yet; they are accounted for by {@link #SKIPPED_RBMK_RECIPES}.</p>
+ * {@code DEATH}, {@code VITRIOL} and {@code REDMUD} are registered fluid types since the
+ * fluid-table slice, so their three recipes are active; {@code FULLERENE} is registered too but its
+ * recipe stays skipped because {@code powder_ash_fullerene} is not ported. All 255
+ * {@code rbmk_pellet_*} recipes are skipped because the port has no RBMK pellets yet; they are
+ * accounted for by {@link #SKIPPED_RBMK_RECIPES}.</p>
  */
 public final class SilexRecipes {
     /** Recipes in the original {@code register()} body: 13 base + 24 waste + 3 extra. */

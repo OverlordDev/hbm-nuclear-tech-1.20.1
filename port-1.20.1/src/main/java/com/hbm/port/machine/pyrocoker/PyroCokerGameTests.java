@@ -296,9 +296,8 @@ public class PyroCokerGameTests {
         if (PyroOvenRecipes.find(level, HbmFluids.NONE, new ItemStack(Items.COAL)) != null) {
             helper.fail("A pyrolysis recipe matched without its fluid"); return;
         }
-        if (!HbmFluids.fromName("SYNGAS").isNone()) {
-            helper.fail("SYNGAS was invented for the ported pyrolysis oven"); return;
-        }
+        // SYNGAS is a registered fluid type since the fluid-table slice; the exact table above
+        // still has no syngas pyrolysis entry.
         helper.succeed();
     }
 

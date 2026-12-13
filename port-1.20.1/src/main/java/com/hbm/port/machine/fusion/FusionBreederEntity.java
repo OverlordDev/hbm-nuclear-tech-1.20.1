@@ -38,8 +38,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The original solid branch special-cases {@code meteorite_sword_irradiated}, which the port
  * does not have, so that case is omitted. The outgasser table is the existing port table
  * ({@link RbmkOutgasserRecipes}: the three thorium-232 forms and the vanilla potato); the liquid
- * table ({@link FusionBreederRecipes}) is empty until SYNGAS and REFORMGAS are ported, which is
- * documented in that class.</p>
+ * table ({@link FusionBreederRecipes}) resolves its three original entries because SYNGAS and
+ * REFORMGAS are registered fluid types.</p>
  */
 public class FusionBreederEntity extends BlockEntity implements WorldlyContainer, IFluidStandardTransceiver,
         IFusionPowerReceiver, net.minecraft.world.MenuProvider {
