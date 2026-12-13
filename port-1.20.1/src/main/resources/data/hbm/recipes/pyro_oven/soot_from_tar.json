@@ -1,0 +1,15 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 40,
+  "inputItem": {
+    "item": "hbm:oil_tar"
+  },
+  "inputItemCount": 4,
+  "outputFluid": {
+    "fluid": "CARBONDIOXIDE",
+    "amount": 1000
+  },
+  "outputItem": {
+    "item": "hbm:ash_soot"
+  }
+}

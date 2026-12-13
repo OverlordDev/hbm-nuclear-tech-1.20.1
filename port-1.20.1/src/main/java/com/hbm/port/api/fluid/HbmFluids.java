@@ -331,6 +331,21 @@ public final class HbmFluids {
      * port and is omitted, like the other food-related traits.
      */
     public static final HbmFluid BLOOD = create("BLOOD", 0xB22424, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.OIL_COKER}: colour 0x001802, room temperature, LIQUID, VISCOUS and P_OIL.
+     * Id 51, the coker's heavy byproduct. Appended after BLOOD so every earlier id stays stable.
+     */
+    public static final HbmFluid OIL_COKER = create("OIL_COKER", 0x001802, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.NAPHTHA_COKER}: colour 0x495944, room temperature, LIQUID, VISCOUS and
+     * P_OIL. Id 52, the coker's naphtha byproduct.
+     */
+    public static final HbmFluid NAPHTHA_COKER = create("NAPHTHA_COKER", 0x495944, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.GAS_COKER}: colour 0xDEF4CA, room temperature, GASEOUS and P_GAS. Id 53, the
+     * coker's gaseous byproduct and the pyro oven's {@code GAS_COKER -> REFORMGAS} input.
+     */
+    public static final HbmFluid GAS_COKER = create("GAS_COKER", 0xDEF4CA, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -447,6 +462,11 @@ public final class HbmFluids {
 
         // Turbofan gore fluid, appended after the smoke buffers.
         BLOOD.addTraits(LIQUID, VISCOUS);
+
+        // Coker byproducts, appended after the turbofan gore fluid (original constructor table).
+        OIL_COKER.addTraits(LIQUID, VISCOUS, P_OIL);
+        NAPHTHA_COKER.addTraits(LIQUID, VISCOUS, P_OIL);
+        GAS_COKER.addTraits(GASEOUS, P_GAS);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

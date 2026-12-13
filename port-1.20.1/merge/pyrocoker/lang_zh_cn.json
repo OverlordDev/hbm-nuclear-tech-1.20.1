@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_pyrooven": "热解炉",
+  "block.hbm.machine_coker": "焦化装置",
+  "block.hbm.machine_coker.desc": "炼焦，并产生各类流体副产品\n需要外部热源\n传热速率：ΔT*0.25 TU/T",
+  "container.hbm.machinePyroOven": "热解炉",
+  "container.hbm.machineCoker": "焦化装置",
+  "hbmfluid.oil_coker": "焦化油",
+  "hbmfluid.naphtha_coker": "焦化石脑油",
+  "hbmfluid.gas_coker": "焦化气",
+  "item.hbm.coke_coal": "煤焦炭",
+  "item.hbm.coke_lignite": "褐煤焦炭",
+  "item.hbm.coke_petroleum": "石油焦炭"
+}

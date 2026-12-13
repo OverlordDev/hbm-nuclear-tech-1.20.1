@@ -1,0 +1,16 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 60,
+  "inputFluid": {
+    "fluid": "GAS",
+    "amount": 12000
+  },
+  "outputFluid": {
+    "fluid": "HYDROGEN",
+    "amount": 8000
+  },
+  "outputItem": {
+    "item": "hbm:ingot_graphite",
+    "count": 1
+  }
+}

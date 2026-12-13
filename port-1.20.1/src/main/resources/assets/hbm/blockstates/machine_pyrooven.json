@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "north": {
+      "model": "hbm:block/machine_pyrooven"
+    },
+    "east": {
+      "model": "hbm:block/machine_pyrooven"
+    },
+    "south": {
+      "model": "hbm:block/machine_pyrooven"
+    },
+    "west": {
+      "model": "hbm:block/machine_pyrooven"
+    }
+  }
+}

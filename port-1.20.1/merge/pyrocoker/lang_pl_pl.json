@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_pyrooven": "Pyrolysis Oven",
+  "block.hbm.machine_coker": "Coker Unit",
+  "block.hbm.machine_coker.desc": "Cokes oil, creating fluid byproducts.\nRequires external heat source.\nHeat transfer rate: ΔT*0.025 TU/t",
+  "container.hbm.machinePyroOven": "Pyrolysis Oven",
+  "container.hbm.machineCoker": "Jednostka koksownicza",
+  "hbmfluid.oil_coker": "Olej koksowniczy",
+  "hbmfluid.naphtha_coker": "Nafta koksownicza",
+  "hbmfluid.gas_coker": "Gaz koksowniczy",
+  "item.hbm.coke_coal": "Coal Coke",
+  "item.hbm.coke_lignite": "Lignite Coke",
+  "item.hbm.coke_petroleum": "Petroleum Coke"
+}

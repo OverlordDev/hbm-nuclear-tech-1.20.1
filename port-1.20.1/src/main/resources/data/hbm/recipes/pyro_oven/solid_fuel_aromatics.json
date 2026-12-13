@@ -1,0 +1,11 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 60,
+  "inputFluid": {
+    "fluid": "AROMATICS",
+    "amount": 28000
+  },
+  "outputItem": {
+    "item": "hbm:solid_fuel"
+  }
+}

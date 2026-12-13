@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_pyrooven",
+    "hbm:machine_pyrooven_part",
+    "hbm:machine_coker",
+    "hbm:machine_coker_part"
+  ]
+}

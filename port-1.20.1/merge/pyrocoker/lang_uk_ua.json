@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_pyrooven": "Піролізна піч",
+  "block.hbm.machine_coker": "Коксова установка",
+  "block.hbm.machine_coker.desc": "Коксує нафту, створюючи рідкі побічні продукти.\nПотрібне зовнішнє джерело тепла.\nШвидкість теплопередачі: ΔT*0.025 TU/t",
+  "container.hbm.machinePyroOven": "Піролізна піч",
+  "container.hbm.machineCoker": "Коксова установка",
+  "hbmfluid.oil_coker": "Коксова нафта",
+  "hbmfluid.naphtha_coker": "Коксовий лігроїн",
+  "hbmfluid.gas_coker": "Коксовий газ",
+  "item.hbm.coke_coal": "Вугільний кокс",
+  "item.hbm.coke_lignite": "Буровугільний кокс",
+  "item.hbm.coke_petroleum": "Нафтовий кокс"
+}
