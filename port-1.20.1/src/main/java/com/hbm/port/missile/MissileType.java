@@ -53,7 +53,7 @@ public enum MissileType implements MissileProfile {
             MissileFuel.KEROSENE_PEROXIDE, Effect.BUSTER, 7.5F, 0, true, 20);
 
     /** How the original {@code onMissileImpact} dispatches the warhead. */
-    public enum Effect { SELLAFIELD, STANDARD, VANILLA, CLUSTER, BUSTER, DRILL }
+    public enum Effect { SELLAFIELD, STANDARD, VANILLA, CLUSTER, BUSTER, DRILL, NUKE, MIRV, VOLCANO }
 
     private final String id;
     private final MissileTier tier;

@@ -41,6 +41,10 @@ public class MissileItem extends Item {
         this((MissileProfile) type);
     }
 
+    public MissileItem(Missile4Type type) {
+        this((MissileProfile) type);
+    }
+
     public MissileItem(MissileProfile profile) {
         super(new Item.Properties().stacksTo(1));
         this.profile = profile;

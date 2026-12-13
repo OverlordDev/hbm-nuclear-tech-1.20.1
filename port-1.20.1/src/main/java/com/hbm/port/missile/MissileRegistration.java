@@ -1,6 +1,7 @@
 package com.hbm.port.missile;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.nuke.NukeRegistration;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
@@ -94,6 +95,7 @@ public final class MissileRegistration {
         ENTITY_TYPES.register(modBus);
         MissileNetwork.register();
         Missile3Registration.register(modBus);
+        NukeRegistration.register(modBus);
         modBus.addListener(MissileRegistration::addCreativeItems);
     }
 
