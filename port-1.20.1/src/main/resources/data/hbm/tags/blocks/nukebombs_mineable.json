@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:nuke_gadget",
+    "hbm:nuke_boy",
+    "hbm:nuke_man",
+    "hbm:nuke_mike"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "north": {
+      "model": "hbm:block/nuke_boy"
+    },
+    "east": {
+      "model": "hbm:block/nuke_boy",
+      "y": 90
+    },
+    "south": {
+      "model": "hbm:block/nuke_boy",
+      "y": 180
+    },
+    "west": {
+      "model": "hbm:block/nuke_boy",
+      "y": 270
+    }
+  }
+}
