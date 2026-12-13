@@ -1,0 +1,10 @@
+{
+  "item.hbm.screwdriver": "Schraubenzieher",
+  "item.hbm.screwdriver_desh": "Desh-Schraubenzieher",
+  "item.hbm.hand_drill": "Handbohrer",
+  "item.hbm.hand_drill_desh": "Desh-Handbohrer",
+  "item.hbm.blowtorch": "Lötlampe",
+  "item.hbm.acetylene_torch": "Acetylen-Schweißbrenner",
+  "item.hbm.chainsaw": "Kettensäge",
+  "weapon.ability.chainsaw": "Skelettensäge"
+}
