@@ -1,7 +1,0 @@
-{
-  "tile.machine_assembly_factory.name": "Збиральна фабрика",
-  "tile.machine_assembly_factory.desc": "Quadruple assembly machine.$Recipes process twice as fast,$but need twice as much power.$Needs to be cooled with water,$produces low-pressure steam.",
-  "container.machineAssemblyFactory": "Збиральний завод",
-  "block.hbm.machine_assembly_factory": "Збиральна фабрика",
-  "container.hbm.machineAssemblyFactory": "Збиральний завод"
-}

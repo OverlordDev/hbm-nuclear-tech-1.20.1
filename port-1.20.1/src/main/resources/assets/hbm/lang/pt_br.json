@@ -1948,5 +1948,10 @@
   "tile.volcano_core.name": "Núcleo do Vulcão",
   "block.hbm.volcano_rad_core": "Núcleo Radioativo do Vulcão",
   "tile.volcano_rad_core.name": "Núcleo Radioativo do Vulcão",
-  "item.missile.fuel.jetfuel_loxy": "Combustível de Aviação / Oxigênio Líquido"
+  "item.missile.fuel.jetfuel_loxy": "Combustível de Aviação / Oxigênio Líquido",
+  "tile.machine_assembly_factory.name": "Fábrica de Montagem",
+  "tile.machine_assembly_factory.desc": "Máquina de montagem quádrupla.$Receitas processam duas vezes mais rápido,$mas precisam do dobro de energia.$Precisa ser resfriada com água,$produz vapor de baixa pressão.",
+  "container.machineAssemblyFactory": "Fábrica de Montagem",
+  "block.hbm.machine_assembly_factory": "Fábrica de Montagem",
+  "container.hbm.machineAssemblyFactory": "Fábrica de Montagem"
 }

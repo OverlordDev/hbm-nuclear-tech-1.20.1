@@ -7,8 +7,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
@@ -20,7 +18,6 @@ import net.minecraftforge.registries.RegisterEvent;
  * though {@code HbmPort} is owned by the merge step and is not edited. {@link #register(IEventBus)}
  * is the usual explicit entry point and the guards make a second wiring a no-op.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class PollutionRegistration {
     private static Item pollutionDetector;
     private static boolean detectorRegistered;
@@ -34,7 +31,6 @@ public final class PollutionRegistration {
         modBus.addListener(PollutionRegistration::addCreativeItems);
     }
 
-    @SubscribeEvent
     public static void onRegister(RegisterEvent event) {
         if (!event.getRegistryKey().equals(Registries.ITEM) || detectorRegistered) return;
         detectorRegistered = true;
@@ -44,7 +40,6 @@ public final class PollutionRegistration {
         });
     }
 
-    @SubscribeEvent
     public static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() != CreativeModeTabs.TOOLS_AND_UTILITIES || creativeAdded) return;
         creativeAdded = true;

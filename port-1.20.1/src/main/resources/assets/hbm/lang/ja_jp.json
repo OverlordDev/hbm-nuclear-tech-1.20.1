@@ -1946,5 +1946,10 @@
   "tile.volcano_core.name": "火山の核",
   "block.hbm.volcano_rad_core": "放射性の火山の核",
   "tile.volcano_rad_core.name": "放射性の火山の核",
-  "item.missile.fuel.jetfuel_loxy": "ジェット燃料／液体酸素"
+  "item.missile.fuel.jetfuel_loxy": "ジェット燃料／液体酸素",
+  "tile.machine_assembly_factory.name": "組立製造ファクトリー",
+  "tile.machine_assembly_factory.desc": "Quadruple assembly machine.$Recipes process twice as fast,$but need twice as much power.$Needs to be cooled with water,$produces low-pressure steam.",
+  "container.machineAssemblyFactory": "組立製造ファクトリー",
+  "block.hbm.machine_assembly_factory": "組立製造ファクトリー",
+  "container.hbm.machineAssemblyFactory": "組立製造ファクトリー"
 }

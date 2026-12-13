@@ -1946,5 +1946,10 @@
   "tile.volcano_core.name": "Vulkankern",
   "block.hbm.volcano_rad_core": "Rad-Vulkankern",
   "tile.volcano_rad_core.name": "Rad-Vulkankern",
-  "item.missile.fuel.jetfuel_loxy": "Jet Fuel / Liquid Oxygen"
+  "item.missile.fuel.jetfuel_loxy": "Jet Fuel / Liquid Oxygen",
+  "tile.machine_assembly_factory.name": "Fertigungsfabrik",
+  "tile.machine_assembly_factory.desc": "Quadruple assembly machine.$Recipes process twice as fast,$but need twice as much power.$Needs to be cooled with water,$produces low-pressure steam.",
+  "container.machineAssemblyFactory": "Montagefabrik",
+  "block.hbm.machine_assembly_factory": "Fertigungsfabrik",
+  "container.hbm.machineAssemblyFactory": "Montagefabrik"
 }

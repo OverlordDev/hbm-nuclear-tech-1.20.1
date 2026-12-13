@@ -1946,5 +1946,10 @@
   "tile.volcano_core.name": "Вулканическое ядро",
   "block.hbm.volcano_rad_core": "Радиоактивное вулканическое ядро",
   "tile.volcano_rad_core.name": "Радиоактивное вулканическое ядро",
-  "item.missile.fuel.jetfuel_loxy": "Авиационное топливо / Жидкий кислород"
+  "item.missile.fuel.jetfuel_loxy": "Авиационное топливо / Жидкий кислород",
+  "tile.machine_assembly_factory.name": "Сборочный завод",
+  "tile.machine_assembly_factory.desc": "Счетверённая сборочная машина.$Рецепты обрабатываются вдвое быстрее,$но требуется вдвое больше энергии.$Необходимо охлаждать водой,$производит пар низкого давления.",
+  "container.machineAssemblyFactory": "Сборочный завод",
+  "block.hbm.machine_assembly_factory": "Сборочный завод",
+  "container.hbm.machineAssemblyFactory": "Сборочный завод"
 }

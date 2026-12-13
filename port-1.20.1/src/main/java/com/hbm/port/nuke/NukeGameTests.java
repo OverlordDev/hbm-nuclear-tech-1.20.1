@@ -127,14 +127,14 @@ public class NukeGameTests {
 
     @GameTest(template = "empty")
     public static void explosionDestroysBlocksAndLeavesRadiation(GameTestHelper helper) {
-        BlockPos base = blastBase(helper, 128, 128);
+        BlockPos base = blastBase(helper, 8, 8);
         Level level = helper.getLevel();
         clearBlast(level, base);
         RadiationData.get(level).clear();
         buildPlatform(helper, base, 20);
 
         Cow cow = new Cow(EntityType.COW, level);
-        cow.setPos(base.getX() + 30.5D, base.getY(), base.getZ() + 0.5D);
+        cow.setPos(base.getX() + 10.5D, base.getY(), base.getZ() + 0.5D);
         cow.getAttribute(Attributes.MAX_HEALTH).setBaseValue(10_000D);
         cow.setHealth(10_000F);
         level.addFreshEntity(cow);

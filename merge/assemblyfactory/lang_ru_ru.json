@@ -1,7 +1,0 @@
-{
-  "tile.machine_assembly_factory.name": "Сборочный завод",
-  "tile.machine_assembly_factory.desc": "Счетверённая сборочная машина.$Рецепты обрабатываются вдвое быстрее,$но требуется вдвое больше энергии.$Необходимо охлаждать водой,$производит пар низкого давления.",
-  "container.machineAssemblyFactory": "Сборочный завод",
-  "block.hbm.machine_assembly_factory": "Сборочный завод",
-  "container.hbm.machineAssemblyFactory": "Сборочный завод"
-}
