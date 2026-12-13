@@ -1,6 +1,7 @@
 package com.hbm.port.radiation;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.radiation.contamination.ContaminationRegistration;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -13,11 +14,11 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Mod-bus registration for the radiation slice: the entity radiation capability, the radiation
- * {@link MobEffect} and the two handheld meters.
+ * {@link MobEffect}, the two handheld meters and the chained contamination capability.
  *
- * <p>HbmPort must not be edited by this slice, so the call is chained from
- * {@link com.hbm.port.material.hazmat.HazmatRegistration#register(IEventBus)}, which HbmPort
- * already invokes. The Forge-bus side lives in {@link RadiationEvents}.</p>
+ * <p>HbmPort calls this method directly and must not be edited by this slice. The Forge-bus side
+ * lives in {@link RadiationEvents}; the contamination slice is chained from here for the same
+ * reason.</p>
  *
  * <p>The radiation medical consumables depend on this slice's capability and radiation effect,
  * for the same reason.</p>
@@ -44,6 +45,7 @@ public final class RadiationRegistration {
         EFFECTS.register(modBus);
         modBus.addListener(RadiationRegistration::registerCapabilities);
         modBus.addListener(RadiationRegistration::addCreativeItems);
+        ContaminationRegistration.register(modBus);
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
