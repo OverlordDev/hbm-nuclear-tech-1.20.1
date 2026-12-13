@@ -1,0 +1,2192 @@
+[
+ {
+  "field": "nitra",
+  "cls": "Item",
+  "unloc": "nitra",
+  "tex": "nitra",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nitra_small",
+  "cls": "Item",
+  "unloc": "nitra_small",
+  "tex": "nitra_small",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_schrabidium",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_schrabidium",
+  "tex": "ingot_schrabidium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_schrabidate",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_schrabidate",
+  "tex": "ingot_schrabidate",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_schrabidium",
+  "cls": "ItemCustomLore",
+  "unloc": "plate_schrabidium",
+  "tex": "plate_schrabidium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "lithium",
+  "cls": "Item",
+  "unloc": "lithium",
+  "tex": "lithium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_combine_steel",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_combine_steel",
+  "tex": "ingot_combine_steel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "drill_titanium",
+  "cls": "Item",
+  "unloc": "drill_titanium",
+  "tex": "drill_titanium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_euphemium",
+  "cls": "ItemCustomLore",
+  "unloc": "plate_euphemium",
+  "tex": "plate_euphemium",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "bolt_spike",
+  "cls": "ItemCustomLore",
+  "unloc": "bolt_spike",
+  "tex": "bolt_spike",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "photo_panel",
+  "cls": "Item",
+  "unloc": "photo_panel",
+  "tex": "photo_panel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "thruster_nuclear",
+  "cls": "Item",
+  "unloc": "thruster_nuclear",
+  "tex": "thruster_nuclear",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "safety_fuse",
+  "cls": "Item",
+  "unloc": "safety_fuse",
+  "tex": "safety_fuse",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "undefined",
+  "cls": "ItemCustomLore",
+  "unloc": "undefined",
+  "tex": "undefined",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "billet_schrabidium",
+  "cls": "ItemCustomLore",
+  "unloc": "billet_schrabidium",
+  "tex": "billet_schrabidium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "billet_gh336",
+  "cls": "ItemCustomLore",
+  "unloc": "billet_gh336",
+  "tex": "billet_gh336",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "billet_australium",
+  "cls": "ItemCustomLore",
+  "unloc": "billet_australium",
+  "tex": "billet_australium",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "billet_australium_lesser",
+  "cls": "ItemCustomLore",
+  "unloc": "billet_australium_lesser",
+  "tex": "billet_australium_lesser",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "billet_australium_greater",
+  "cls": "ItemCustomLore",
+  "unloc": "billet_australium_greater",
+  "tex": "billet_australium_greater",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "billet_balefire_gold",
+  "cls": "ItemCustomLore",
+  "unloc": "billet_balefire_gold",
+  "tex": "billet_balefire_gold",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "billet_flashlead",
+  "cls": "ItemCustomLore",
+  "unloc": "billet_flashlead",
+  "tex": "billet_flashlead",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ball_resin",
+  "cls": "ItemCustomLore",
+  "unloc": "ball_resin",
+  "tex": "ball_resin",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_polymer",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_polymer",
+  "tex": "ingot_polymer",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_bakelite",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_bakelite",
+  "tex": "ingot_bakelite",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_biorubber",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_biorubber",
+  "tex": "ingot_biorubber",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_rubber",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_rubber",
+  "tex": "ingot_rubber",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_pc",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_pc",
+  "tex": "ingot_pc",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_pvc",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_pvc",
+  "tex": "ingot_pvc",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_desh",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_desh",
+  "tex": "ingot_desh",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nugget_desh",
+  "cls": "ItemCustomLore",
+  "unloc": "nugget_desh",
+  "tex": "nugget_desh",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_dineutronium",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_dineutronium",
+  "tex": "ingot_dineutronium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nugget_dineutronium",
+  "cls": "ItemCustomLore",
+  "unloc": "nugget_dineutronium",
+  "tex": "nugget_dineutronium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_dineutronium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_dineutronium",
+  "tex": "powder_dineutronium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_weaponsteel",
+  "cls": "Item",
+  "unloc": "ingot_weaponsteel",
+  "tex": "ingot_gunsteel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_weaponsteel",
+  "cls": "Item",
+  "unloc": "plate_weaponsteel",
+  "tex": "plate_gunsteel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_saturnite",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_saturnite",
+  "tex": "ingot_saturnite",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_saturnite",
+  "cls": "ItemCustomLore",
+  "unloc": "plate_saturnite",
+  "tex": "plate_saturnite",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_fiberglass",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_fiberglass",
+  "tex": "ingot_fiberglass",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_electronium",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_electronium",
+  "tex": "ingot_electronium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "bottle_mercury",
+  "cls": "ItemCustomLore",
+  "unloc": "bottle_mercury",
+  "tex": "bottle_mercury",
+  "stack": 64,
+  "rarity": null,
+  "container": "Items.glass_bottle",
+  "glint": false,
+  "containerId": "minecraft:glass_bottle"
+ },
+ {
+  "field": "ingot_lanthanium",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_lanthanium",
+  "tex": "ingot_lanthanium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_actinium",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_actinium",
+  "tex": "ingot_actinium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_armor_titanium",
+  "cls": "Item",
+  "unloc": "plate_armor_titanium",
+  "tex": "plate_armor_titanium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_armor_ajr",
+  "cls": "Item",
+  "unloc": "plate_armor_ajr",
+  "tex": "plate_armor_ajr",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_armor_hev",
+  "cls": "Item",
+  "unloc": "plate_armor_hev",
+  "tex": "plate_armor_hev",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_armor_lunar",
+  "cls": "Item",
+  "unloc": "plate_armor_lunar",
+  "tex": "plate_armor_lunar",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_armor_fau",
+  "cls": "Item",
+  "unloc": "plate_armor_fau",
+  "tex": "plate_armor_fau",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "plate_armor_dnt",
+  "cls": "Item",
+  "unloc": "plate_armor_dnt",
+  "tex": "plate_armor_dnt",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "solid_fuel",
+  "cls": "Item",
+  "unloc": "solid_fuel",
+  "tex": "solid_fuel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "solid_fuel_presto",
+  "cls": "Item",
+  "unloc": "solid_fuel_presto",
+  "tex": "solid_fuel_presto",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "solid_fuel_presto_triplet",
+  "cls": "Item",
+  "unloc": "solid_fuel_presto_triplet",
+  "tex": "solid_fuel_presto_triplet",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "solid_fuel_bf",
+  "cls": "Item",
+  "unloc": "solid_fuel_bf",
+  "tex": "solid_fuel_bf",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "solid_fuel_presto_bf",
+  "cls": "Item",
+  "unloc": "solid_fuel_presto_bf",
+  "tex": "solid_fuel_presto_bf",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "solid_fuel_presto_triplet_bf",
+  "cls": "Item",
+  "unloc": "solid_fuel_presto_triplet_bf",
+  "tex": "solid_fuel_presto_triplet_bf",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "rocket_fuel",
+  "cls": "Item",
+  "unloc": "rocket_fuel",
+  "tex": "rocket_fuel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "coal_infernal",
+  "cls": "Item",
+  "unloc": "coal_infernal",
+  "tex": "coal_infernal",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_gh336",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_gh336",
+  "tex": "ingot_gh336",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nugget_gh336",
+  "cls": "ItemCustomLore",
+  "unloc": "nugget_gh336",
+  "tex": "nugget_gh336",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_australium",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_australium",
+  "tex": "ingot_australium",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nugget_australium",
+  "cls": "ItemCustomLore",
+  "unloc": "nugget_australium",
+  "tex": "nugget_australium",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nugget_australium_lesser",
+  "cls": "ItemCustomLore",
+  "unloc": "nugget_australium_lesser",
+  "tex": "nugget_australium_lesser",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nugget_australium_greater",
+  "cls": "ItemCustomLore",
+  "unloc": "nugget_australium_greater",
+  "tex": "nugget_australium_greater",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_arsenic",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_arsenic",
+  "tex": "ingot_arsenic",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ingot_osmiridium",
+  "cls": "ItemCustomLore",
+  "unloc": "ingot_osmiridium",
+  "tex": "ingot_osmiridium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nugget_osmiridium",
+  "cls": "ItemCustomLore",
+  "unloc": "nugget_osmiridium",
+  "tex": "nugget_osmiridium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "nugget_schrabidium",
+  "cls": "ItemCustomLore",
+  "unloc": "nugget_schrabidium",
+  "tex": "nugget_schrabidium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "asbestos_cloth",
+  "cls": "Item",
+  "unloc": "asbestos_cloth",
+  "tex": "asbestos_cloth",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "rag_damp",
+  "cls": "Item",
+  "unloc": "rag_damp",
+  "tex": "rag_damp",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "rag_piss",
+  "cls": "Item",
+  "unloc": "rag_piss",
+  "tex": "rag_piss",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "filter_coal",
+  "cls": "Item",
+  "unloc": "filter_coal",
+  "tex": "filter_coal",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "crystal_schraranium",
+  "cls": "ItemCustomLore",
+  "unloc": "crystal_schraranium",
+  "tex": "crystal_schraranium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "crystal_schrabidium",
+  "cls": "ItemCustomLore",
+  "unloc": "crystal_schrabidium",
+  "tex": "crystal_schrabidium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "gem_sodalite",
+  "cls": "ItemCustomLore",
+  "unloc": "gem_sodalite",
+  "tex": "gem_sodalite",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "gem_volcanic",
+  "cls": "ItemCustomLore",
+  "unloc": "gem_volcanic",
+  "tex": "gem_volcanic",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "gem_rad",
+  "cls": "ItemCustomLore",
+  "unloc": "gem_rad",
+  "tex": "gem_rad",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_schrabidium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_schrabidium",
+  "tex": "powder_schrabidium",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_schrabidate",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_schrabidate",
+  "tex": "powder_schrabidate",
+  "stack": 64,
+  "rarity": "rare",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "fallout",
+  "cls": "Item",
+  "unloc": "fallout",
+  "tex": "fallout",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_power",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_power",
+  "tex": "powder_energy_alt",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_iodine",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_iodine",
+  "tex": "powder_iodine",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_neodymium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_neodymium",
+  "tex": "powder_neodymium",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_astatine",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_astatine",
+  "tex": "powder_astatine",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_caesium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_caesium",
+  "tex": "powder_caesium",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_australium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_australium",
+  "tex": "powder_australium",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_strontium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_strontium",
+  "tex": "powder_strontium",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_bromine",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_bromine",
+  "tex": "powder_bromine",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_tennessine",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_tennessine",
+  "tex": "powder_tennessine",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_cerium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_cerium",
+  "tex": "powder_cerium",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_dura_steel",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_dura_steel",
+  "tex": "powder_dura_steel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_polymer",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_polymer",
+  "tex": "powder_polymer",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_bakelite",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_bakelite",
+  "tex": "powder_bakelite",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_euphemium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_euphemium",
+  "tex": "powder_euphemium",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_lanthanium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_lanthanium",
+  "tex": "powder_lanthanium",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_actinium",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_actinium",
+  "tex": "powder_actinium",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_boron",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_boron",
+  "tex": "powder_boron",
+  "stack": 64,
+  "rarity": "epic",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "biomass",
+  "cls": "Item",
+  "unloc": "biomass",
+  "tex": "biomass",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "biomass_compressed",
+  "cls": "Item",
+  "unloc": "biomass_compressed",
+  "tex": "biomass_compressed",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "reactor_core",
+  "cls": "Item",
+  "unloc": "reactor_core",
+  "tex": "reactor_core",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "rtg_unit",
+  "cls": "Item",
+  "unloc": "rtg_unit",
+  "tex": "rtg_unit",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ring_starmetal",
+  "cls": "Item",
+  "unloc": "ring_starmetal",
+  "tex": "ring_starmetal",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "deuterium_filter",
+  "cls": "Item",
+  "unloc": "deuterium_filter",
+  "tex": "deuterium_filter",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "fins_flat",
+  "cls": "Item",
+  "unloc": "fins_flat",
+  "tex": "fins_flat",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "fins_small_steel",
+  "cls": "Item",
+  "unloc": "fins_small_steel",
+  "tex": "fins_small_steel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "fins_big_steel",
+  "cls": "Item",
+  "unloc": "fins_big_steel",
+  "tex": "fins_big_steel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "fins_tri_steel",
+  "cls": "Item",
+  "unloc": "fins_tri_steel",
+  "tex": "fins_tri_steel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "fins_quad_titanium",
+  "cls": "Item",
+  "unloc": "fins_quad_titanium",
+  "tex": "fins_quad_titanium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "pedestal_steel",
+  "cls": "Item",
+  "unloc": "pedestal_steel",
+  "tex": "pedestal_steel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "dysfunctional_reactor",
+  "cls": "Item",
+  "unloc": "dysfunctional_reactor",
+  "tex": "dysfunctional_reactor",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ducttape",
+  "cls": "Item",
+  "unloc": "ducttape",
+  "tex": "ducttape",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "catalyst_clay",
+  "cls": "Item",
+  "unloc": "catalyst_clay",
+  "tex": "catalyst_clay",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_generic_small",
+  "cls": "Item",
+  "unloc": "warhead_generic_small",
+  "tex": "warhead_generic_small",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_generic_medium",
+  "cls": "Item",
+  "unloc": "warhead_generic_medium",
+  "tex": "warhead_generic_medium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_incendiary_small",
+  "cls": "Item",
+  "unloc": "warhead_incendiary_small",
+  "tex": "warhead_incendiary_small",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_incendiary_medium",
+  "cls": "Item",
+  "unloc": "warhead_incendiary_medium",
+  "tex": "warhead_incendiary_medium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_cluster_small",
+  "cls": "Item",
+  "unloc": "warhead_cluster_small",
+  "tex": "warhead_cluster_small",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_cluster_medium",
+  "cls": "Item",
+  "unloc": "warhead_cluster_medium",
+  "tex": "warhead_cluster_medium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_buster_small",
+  "cls": "Item",
+  "unloc": "warhead_buster_small",
+  "tex": "warhead_buster_small",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_buster_medium",
+  "cls": "Item",
+  "unloc": "warhead_buster_medium",
+  "tex": "warhead_buster_medium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_nuclear",
+  "cls": "Item",
+  "unloc": "warhead_nuclear",
+  "tex": "warhead_nuclear",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_mirv",
+  "cls": "Item",
+  "unloc": "warhead_mirv",
+  "tex": "warhead_mirv",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "warhead_volcano",
+  "cls": "Item",
+  "unloc": "warhead_volcano",
+  "tex": "warhead_volcano",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "thruster_small",
+  "cls": "Item",
+  "unloc": "thruster_small",
+  "tex": "thruster_small",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "thruster_medium",
+  "cls": "Item",
+  "unloc": "thruster_medium",
+  "tex": "thruster_medium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "seg_10",
+  "cls": "Item",
+  "unloc": "seg_10",
+  "tex": "seg_10",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "seg_15",
+  "cls": "Item",
+  "unloc": "seg_15",
+  "tex": "seg_15",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "seg_20",
+  "cls": "Item",
+  "unloc": "seg_20",
+  "tex": "seg_20",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "combine_scrap",
+  "cls": "Item",
+  "unloc": "combine_scrap",
+  "tex": "combine_scrap",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "shimmer_head",
+  "cls": "Item",
+  "unloc": "shimmer_head",
+  "tex": "shimmer_head_original",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "shimmer_axe_head",
+  "cls": "Item",
+  "unloc": "shimmer_axe_head",
+  "tex": "shimmer_axe_head",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "shimmer_handle",
+  "cls": "Item",
+  "unloc": "shimmer_handle",
+  "tex": "shimmer_handle",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "entanglement_kit",
+  "cls": "ItemCustomLore",
+  "unloc": "entanglement_kit",
+  "tex": "entanglement_kit",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "circuit_star",
+  "cls": "ItemCustomLore",
+  "unloc": "circuit_star",
+  "tex": "circuit_star",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "assembly_nuke",
+  "cls": "Item",
+  "unloc": "assembly_nuke",
+  "tex": "assembly_nuke",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ams_catalyst_blank",
+  "cls": "Item",
+  "unloc": "ams_catalyst_blank",
+  "tex": "ams_catalyst_blank",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cell_empty",
+  "cls": "Item",
+  "unloc": "cell_empty",
+  "tex": "cell_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cell_uf6",
+  "cls": "Item",
+  "unloc": "cell_uf6",
+  "tex": "cell_uf6",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.cell_empty",
+  "glint": false,
+  "containerId": "cell_empty"
+ },
+ {
+  "field": "cell_puf6",
+  "cls": "Item",
+  "unloc": "cell_puf6",
+  "tex": "cell_puf6",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.cell_empty",
+  "glint": false,
+  "containerId": "cell_empty"
+ },
+ {
+  "field": "cell_deuterium",
+  "cls": "Item",
+  "unloc": "cell_deuterium",
+  "tex": "cell_deuterium",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.cell_empty",
+  "glint": false,
+  "containerId": "cell_empty"
+ },
+ {
+  "field": "cell_tritium",
+  "cls": "Item",
+  "unloc": "cell_tritium",
+  "tex": "cell_tritium",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.cell_empty",
+  "glint": false,
+  "containerId": "cell_empty"
+ },
+ {
+  "field": "cell_sas3",
+  "cls": "ItemCustomLore",
+  "unloc": "cell_sas3",
+  "tex": "cell_sas3",
+  "stack": 64,
+  "rarity": "rare",
+  "container": "ModItems.cell_empty",
+  "glint": false,
+  "containerId": "cell_empty"
+ },
+ {
+  "field": "cell_balefire",
+  "cls": "Item",
+  "unloc": "cell_balefire",
+  "tex": "cell_balefire",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.cell_empty",
+  "glint": false,
+  "containerId": "cell_empty"
+ },
+ {
+  "field": "demon_core_closed",
+  "cls": "Item",
+  "unloc": "demon_core_closed",
+  "tex": "demon_core_closed",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "particle_empty",
+  "cls": "Item",
+  "unloc": "particle_empty",
+  "tex": "particle_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "particle_hydrogen",
+  "cls": "Item",
+  "unloc": "particle_hydrogen",
+  "tex": "particle_hydrogen",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_copper",
+  "cls": "Item",
+  "unloc": "particle_copper",
+  "tex": "particle_copper",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_lead",
+  "cls": "Item",
+  "unloc": "particle_lead",
+  "tex": "particle_lead",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_amat",
+  "cls": "Item",
+  "unloc": "particle_amat",
+  "tex": "particle_amat",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_aschrab",
+  "cls": "Item",
+  "unloc": "particle_aschrab",
+  "tex": "particle_aschrab",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_higgs",
+  "cls": "Item",
+  "unloc": "particle_higgs",
+  "tex": "particle_higgs",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_muon",
+  "cls": "Item",
+  "unloc": "particle_muon",
+  "tex": "particle_muon",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_tachyon",
+  "cls": "Item",
+  "unloc": "particle_tachyon",
+  "tex": "particle_tachyon",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_strange",
+  "cls": "Item",
+  "unloc": "particle_strange",
+  "tex": "particle_strange",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_dark",
+  "cls": "Item",
+  "unloc": "particle_dark",
+  "tex": "particle_dark",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_sparkticle",
+  "cls": "Item",
+  "unloc": "particle_sparkticle",
+  "tex": "particle_sparkticle",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "particle_lutece",
+  "cls": "Item",
+  "unloc": "particle_lutece",
+  "tex": "particle_lutece",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.particle_empty",
+  "glint": false,
+  "containerId": "particle_empty"
+ },
+ {
+  "field": "part_beryllium",
+  "cls": "Item",
+  "unloc": "part_beryllium",
+  "tex": "part_beryllium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "part_carbon",
+  "cls": "Item",
+  "unloc": "part_carbon",
+  "tex": "part_carbon",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "part_copper",
+  "cls": "Item",
+  "unloc": "part_copper",
+  "tex": "part_copper",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "part_plutonium",
+  "cls": "Item",
+  "unloc": "part_plutonium",
+  "tex": "part_plutonium",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "catalytic_converter",
+  "cls": "Item",
+  "unloc": "catalytic_converter",
+  "tex": "catalytic_converter",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "canister_napalm",
+  "cls": "ItemCustomLore",
+  "unloc": "canister_napalm",
+  "tex": "canister_napalm",
+  "stack": 64,
+  "rarity": null,
+  "container": "ModItems.canister_empty",
+  "glint": false,
+  "containerId": "canister_empty"
+ },
+ {
+  "field": "syringe_empty",
+  "cls": "Item",
+  "unloc": "syringe_empty",
+  "tex": "syringe_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "syringe_metal_empty",
+  "cls": "Item",
+  "unloc": "syringe_metal_empty",
+  "tex": "syringe_metal_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cap_nuka",
+  "cls": "Item",
+  "unloc": "cap_nuka",
+  "tex": "cap_nuka",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cap_quantum",
+  "cls": "Item",
+  "unloc": "cap_quantum",
+  "tex": "cap_quantum",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cap_sparkle",
+  "cls": "Item",
+  "unloc": "cap_sparkle",
+  "tex": "cap_sparkle",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cap_rad",
+  "cls": "Item",
+  "unloc": "cap_rad",
+  "tex": "cap_rad",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cap_korl",
+  "cls": "Item",
+  "unloc": "cap_korl",
+  "tex": "cap_korl",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cap_fritz",
+  "cls": "Item",
+  "unloc": "cap_fritz",
+  "tex": "cap_fritz",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ring_pull",
+  "cls": "Item",
+  "unloc": "ring_pull",
+  "tex": "ring_pull",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "can_empty",
+  "cls": "Item",
+  "unloc": "can_empty",
+  "tex": "can_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "bottle_empty",
+  "cls": "Item",
+  "unloc": "bottle_empty",
+  "tex": "bottle_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "bottle2_empty",
+  "cls": "Item",
+  "unloc": "bottle2_empty",
+  "tex": "bottle2_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "can_key",
+  "cls": "Item",
+  "unloc": "can_key",
+  "tex": "can_key",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "coin_creeper",
+  "cls": "ItemCustomLore",
+  "unloc": "coin_creeper",
+  "tex": "coin_creeper",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "coin_radiation",
+  "cls": "ItemCustomLore",
+  "unloc": "coin_radiation",
+  "tex": "coin_radiation",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "coin_maskman",
+  "cls": "ItemCustomLore",
+  "unloc": "coin_maskman",
+  "tex": "coin_maskman",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "coin_worm",
+  "cls": "ItemCustomLore",
+  "unloc": "coin_worm",
+  "tex": "coin_worm",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "coin_ufo",
+  "cls": "ItemCustomLore",
+  "unloc": "coin_ufo",
+  "tex": "coin_ufo",
+  "stack": 64,
+  "rarity": "uncommon",
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "coin_token",
+  "cls": "Item",
+  "unloc": "coin_token",
+  "tex": "coin_token",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "rod_empty",
+  "cls": "Item",
+  "unloc": "rod_empty",
+  "tex": "rod_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "rod_dual_empty",
+  "cls": "Item",
+  "unloc": "rod_dual_empty",
+  "tex": "rod_dual_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "rod_quad_empty",
+  "cls": "Item",
+  "unloc": "rod_quad_empty",
+  "tex": "rod_quad_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "icf_pellet_empty",
+  "cls": "Item",
+  "unloc": "icf_pellet_empty",
+  "tex": "icf_pellet_empty",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "icf_pellet_depleted",
+  "cls": "Item",
+  "unloc": "icf_pellet_depleted",
+  "tex": "icf_pellet_depleted",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "scrap",
+  "cls": "Item",
+  "unloc": "scrap",
+  "tex": "scrap",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "scrap_oil",
+  "cls": "Item",
+  "unloc": "scrap_oil",
+  "tex": "scrap_oil",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "scrap_nuclear",
+  "cls": "Item",
+  "unloc": "scrap_nuclear",
+  "tex": "scrap_nuclear",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "debris_graphite",
+  "cls": "Item",
+  "unloc": "debris_graphite",
+  "tex": "debris_graphite",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "debris_metal",
+  "cls": "Item",
+  "unloc": "debris_metal",
+  "tex": "debris_metal",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "debris_fuel",
+  "cls": "Item",
+  "unloc": "debris_fuel",
+  "tex": "debris_fuel",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "debris_concrete",
+  "cls": "Item",
+  "unloc": "debris_concrete",
+  "tex": "debris_concrete",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "debris_exchanger",
+  "cls": "Item",
+  "unloc": "debris_exchanger",
+  "tex": "debris_exchanger",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "pellet_cluster",
+  "cls": "ItemCustomLore",
+  "unloc": "pellet_cluster",
+  "tex": "pellet_cluster",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_fire",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_fire",
+  "tex": "powder_red_phosphorus",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_ice",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_ice",
+  "tex": "powder_ice",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_poison",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_poison",
+  "tex": "powder_poison",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "powder_thermite",
+  "cls": "ItemCustomLore",
+  "unloc": "powder_thermite",
+  "tex": "powder_thermite",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "cordite",
+  "cls": "Item",
+  "unloc": "cordite",
+  "tex": "cordite",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ballistite",
+  "cls": "Item",
+  "unloc": "ballistite",
+  "tex": "ballistite",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ball_dynamite",
+  "cls": "Item",
+  "unloc": "ball_dynamite",
+  "tex": "ball_dynamite",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ball_tnt",
+  "cls": "Item",
+  "unloc": "ball_tnt",
+  "tex": "ball_tnt",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "ball_tatb",
+  "cls": "Item",
+  "unloc": "ball_tatb",
+  "tex": "ball_tatb",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "pellet_gas",
+  "cls": "ItemCustomLore",
+  "unloc": "pellet_gas",
+  "tex": "pellet_gas",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "magnetron",
+  "cls": "ItemCustomLore",
+  "unloc": "magnetron",
+  "tex": "magnetron_alt",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "pellet_buckshot",
+  "cls": "Item",
+  "unloc": "pellet_buckshot",
+  "tex": "pellets_lead",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "pellet_charged",
+  "cls": "Item",
+  "unloc": "pellet_charged",
+  "tex": "pellets_charged",
+  "stack": 64,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "launch_code_piece",
+  "cls": "Item",
+  "unloc": "launch_code_piece",
+  "tex": "launch_code_piece",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "missile_assembly",
+  "cls": "Item",
+  "unloc": "missile_assembly",
+  "tex": "missile_assembly",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "missile_soyuz_lander",
+  "cls": "ItemCustomLore",
+  "unloc": "missile_soyuz_lander",
+  "tex": "soyuz_lander",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "missile_lambda",
+  "cls": "Item",
+  "unloc": "missile_lambda",
+  "tex": "lambda_rocket",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": false
+ },
+ {
+  "field": "rune_blank",
+  "cls": "ItemCustomLore",
+  "unloc": "rune_blank",
+  "tex": "rune_blank",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": true
+ },
+ {
+  "field": "rune_isa",
+  "cls": "ItemCustomLore",
+  "unloc": "rune_isa",
+  "tex": "rune_isa",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": true
+ },
+ {
+  "field": "rune_dagaz",
+  "cls": "ItemCustomLore",
+  "unloc": "rune_dagaz",
+  "tex": "rune_dagaz",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": true
+ },
+ {
+  "field": "rune_hagalaz",
+  "cls": "ItemCustomLore",
+  "unloc": "rune_hagalaz",
+  "tex": "rune_hagalaz",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": true
+ },
+ {
+  "field": "rune_jera",
+  "cls": "ItemCustomLore",
+  "unloc": "rune_jera",
+  "tex": "rune_jera",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": true
+ },
+ {
+  "field": "rune_thurisaz",
+  "cls": "ItemCustomLore",
+  "unloc": "rune_thurisaz",
+  "tex": "rune_thurisaz",
+  "stack": 1,
+  "rarity": null,
+  "container": null,
+  "glint": true
+ }
+]

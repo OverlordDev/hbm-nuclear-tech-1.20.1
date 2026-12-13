@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:crystal_schrabidium"
+  },
+  "result": {
+    "item": "hbm:ingot_schrabidium",
+    "count": 2
+  },
+  "experience": 2.0,
+  "cookingtime": 200
+}

@@ -1,6 +1,7 @@
 package com.hbm.port.material.missing;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.material.missing2.MissingItems2Registration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -133,6 +134,9 @@ public final class MissingItemsRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(MissingItemsRegistration::addCreativeItems);
+        // Merge point for the second plain-item batch. HbmPort calls this method, so the batch is
+        // registered without touching HbmPort; add the same call there if the slices are split.
+        MissingItems2Registration.register(modBus);
     }
 
     public static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
