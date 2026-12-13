@@ -1,0 +1,32 @@
+Combination oven / fracking tower / smokestacks slice - verification
+
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Tail:
+
+[09:33:11] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[09:33:12] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1081 GAME TESTS COMPLETE ======================
+[09:33:12] [Server thread/INFO] [minecraft/GameTestServer]: All 1081 required tests passed :)
+[09:33:12] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[09:33:12] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[09:33:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[09:33:12] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[09:33:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[09:33:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[09:33:27] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[09:33:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[09:33:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[09:33:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[09:33:27] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[09:33:28] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-utilmachines/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4m 42s
+6 actionable tasks: 3 executed, 3 up-to-date
+Configuration cache entry reused.
+
+The 1081 tests are the 1060 pre-existing tests plus the 21 of this slice
+(UtilMachinesGameTests). The full log is utilmachines_test_run.log in port-1.20.1.

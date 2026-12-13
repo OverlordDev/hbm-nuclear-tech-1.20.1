@@ -27,6 +27,12 @@ public final class PollutionSources {
     public static final float COKER_SOOT = PollutionHandler.SOOT_PER_SECOND * 5F;
     /** {@code TileEntityCrucible}: {@code SOOT_PER_SECOND / 20} per tick and non-empty pour stack. */
     public static final float CRUCIBLE_SOOT = PollutionHandler.SOOT_PER_SECOND / 20F;
+    /** {@code TileEntityFurnaceCombination}: {@code SOOT_PER_SECOND * 3} every 20 active ticks. */
+    public static final float COMBINATION_OVEN_SOOT = PollutionHandler.SOOT_PER_SECOND * 3F;
+    /** {@code TileEntityChimneyBrick.getPollutionMod()}: the original 0.25 multiplier. */
+    public static final double CHIMNEY_BRICK_POLLUTION_MOD = 0.25D;
+    /** {@code TileEntityChimneyIndustrial.getPollutionMod()}: the original 0.1 multiplier. */
+    public static final double CHIMNEY_INDUSTRIAL_POLLUTION_MOD = 0.1D;
 
     /** {@code TileEntityMachineDiesel}: the original 5F passed to {@code pollute(type, BURN, 5F)}. */
     public static final float DIESEL_BURN_AMOUNT = 5F;

@@ -1,0 +1,17 @@
+{
+  "block.hbm.furnace_combination": "Combination Oven",
+  "block.hbm.furnace_combination.desc": "A large furnace that can produce charcoal and coal coke.\nProduces fluid byproducts.\nHeat transfer rate: ΔT*0.25 TU/t",
+  "block.hbm.machine_fracking_tower": "Hydraulic Fracking Tower",
+  "block.hbm.chimney_brick": "Smokestack",
+  "block.hbm.chimney_brick.desc": "Connect using exhaust pipes to polluting machines\nReduces pollution emission by 75%",
+  "block.hbm.chimney_industrial": "Industrial Smokestack",
+  "block.hbm.chimney_industrial.desc": "Connect using exhaust pipes to polluting machines\nReduces pollution emission by 90%",
+  "container.hbm.furnaceCombination": "Combination Oven",
+  "container.hbm.frackingTower": "H.F.T.",
+  "hbmfluid.coalcreosote": "Coal Tar Creosote",
+  "hbmfluid.woodoil": "Wood Oil",
+  "hbmfluid.mercury": "Mercury",
+  "hbmfluid.lye": "Lye",
+  "hbmfluid.sodium": "Liquid Sodium",
+  "hbmfluid.ethanol": "Ethanol"
+}

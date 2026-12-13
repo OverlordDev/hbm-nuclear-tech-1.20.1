@@ -1,0 +1,17 @@
+{
+  "block.hbm.furnace_combination": "複合加熱炉",
+  "block.hbm.furnace_combination.desc": "A large furnace that can produce charcoal and coal coke.\nProduces fluid byproducts.\nHeat transfer rate: ΔT*0.25 TU/t",
+  "block.hbm.machine_fracking_tower": "水圧破砕塔",
+  "block.hbm.chimney_brick": "煙突",
+  "block.hbm.chimney_brick.desc": "Connect using exhaust pipes to polluting machines\nReduces pollution emission by 75%",
+  "block.hbm.chimney_industrial": "工業用煙突",
+  "block.hbm.chimney_industrial.desc": "Connect using exhaust pipes to polluting machines\nReduces pollution emission by 90%",
+  "container.hbm.furnaceCombination": "複合加熱炉",
+  "container.hbm.frackingTower": "水圧破砕塔",
+  "hbmfluid.coalcreosote": "コールタールクレオソート",
+  "hbmfluid.woodoil": "木油",
+  "hbmfluid.mercury": "水銀",
+  "hbmfluid.lye": "灰汁",
+  "hbmfluid.sodium": "液体ナトリウム",
+  "hbmfluid.ethanol": "エタノール"
+}

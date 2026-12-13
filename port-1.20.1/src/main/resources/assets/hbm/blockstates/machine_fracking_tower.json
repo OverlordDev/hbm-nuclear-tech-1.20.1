@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_fracking_tower"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_fracking_tower"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_fracking_tower"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_fracking_tower"
+    }
+  }
+}

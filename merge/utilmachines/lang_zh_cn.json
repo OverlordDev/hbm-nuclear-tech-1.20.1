@@ -1,0 +1,17 @@
+{
+  "block.hbm.furnace_combination": "复式炼焦炉",
+  "block.hbm.furnace_combination.desc": "一种可以生产木炭和煤焦炭的大熔炉\n产生流体副产品\n传热速率：ΔT*0.25 TU/T",
+  "block.hbm.machine_fracking_tower": "水力压裂塔",
+  "block.hbm.chimney_brick": "烟囱",
+  "block.hbm.chimney_brick.desc": "使用排气管连接污染机器\n减少75%的污染排放",
+  "block.hbm.chimney_industrial": "工业烟囱",
+  "block.hbm.chimney_industrial.desc": "使用排气管连接污染机器\n减少90%的污染排放",
+  "container.hbm.furnaceCombination": "复式炼焦炉",
+  "container.hbm.frackingTower": "水力压裂塔",
+  "hbmfluid.coalcreosote": "煤焦杂酚油",
+  "hbmfluid.woodoil": "木油",
+  "hbmfluid.mercury": "水银",
+  "hbmfluid.lye": "碱液",
+  "hbmfluid.sodium": "液态钠",
+  "hbmfluid.ethanol": "乙醇"
+}

@@ -1,0 +1,17 @@
+{
+  "block.hbm.furnace_combination": "Forno Combinado",
+  "block.hbm.furnace_combination.desc": "Um forno grande que pode produzir carvão vegetal e coque de carvão.\nProduz subprodutos líquidos.\nTaxa de transferência de calor: ΔT*0.25 TU/t*",
+  "block.hbm.machine_fracking_tower": "Torre de Fraturamento Hidráulico",
+  "block.hbm.chimney_brick": "Chaminé Industrial",
+  "block.hbm.chimney_brick.desc": "Conecte usando tubos de exaustão a máquinas poluentes\nReduz a emissão de poluição em 75%",
+  "block.hbm.chimney_industrial": "Chaminé Industrial Grande",
+  "block.hbm.chimney_industrial.desc": "Conecte usando tubos de exaustão a máquinas poluentes\nReduz a emissão de poluição em 90%",
+  "container.hbm.furnaceCombination": "Forno de Combinação",
+  "container.hbm.frackingTower": "Torre de Fraturamento Hidráulico",
+  "hbmfluid.coalcreosote": "Creosoto de Alcatrão de Carvão",
+  "hbmfluid.woodoil": "Óleo de Madeira",
+  "hbmfluid.mercury": "Mercúrio",
+  "hbmfluid.lye": "Soda Cáustica",
+  "hbmfluid.sodium": "Sódio Líquido",
+  "hbmfluid.ethanol": "Etanol"
+}
