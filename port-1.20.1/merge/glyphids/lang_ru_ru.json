@@ -1,0 +1,17 @@
+{
+  "death.attack.acid": "%1$s упал в кислоту.",
+  "death.attack.acid_player": "%1$s был растворён %2$s.",
+  "entity.hbm.entity_glyphid": "Глифид",
+  "entity.hbm.entity_glyphid_behemoth": "Глифид-страж",
+  "entity.hbm.entity_glyphid_bombardier": "Глифид-бомбардир",
+  "entity.hbm.entity_glyphid_brawler": "Глифид-солдат",
+  "entity.hbm.entity_glyphid_digger": "Глифид-копатель",
+  "entity.hbm.entity_glyphid_scout": "Глифид-скаут",
+  "item.hbm.egg_glyphid": "Яйцо глифидов",
+  "item.hbm.glyphid_behemoth_spawn_egg": "Glyphid Behemoth Spawn Egg",
+  "item.hbm.glyphid_bombardier_spawn_egg": "Glyphid Bombardier Spawn Egg",
+  "item.hbm.glyphid_brawler_spawn_egg": "Glyphid Brawler Spawn Egg",
+  "item.hbm.glyphid_digger_spawn_egg": "Glyphid Digger Spawn Egg",
+  "item.hbm.glyphid_scout_spawn_egg": "Glyphid Scout Spawn Egg",
+  "item.hbm.glyphid_spawn_egg": "Glyphid Spawn Egg"
+}

@@ -1,0 +1,17 @@
+{
+  "death.attack.acid": "%1$sは酸に溶かされた",
+  "death.attack.acid_player": "%1$sは%2$sによってドロドロに溶かされた",
+  "entity.hbm.entity_glyphid": "グリフィド",
+  "entity.hbm.entity_glyphid_behemoth": "グリフィド・ベヒーモス",
+  "entity.hbm.entity_glyphid_bombardier": "グリフィド・ボンバルディア",
+  "entity.hbm.entity_glyphid_brawler": "グリフィド・ブロウラー",
+  "entity.hbm.entity_glyphid_digger": "グリフィド・ダガー",
+  "entity.hbm.entity_glyphid_scout": "グリフィド・スカウト",
+  "item.hbm.egg_glyphid": "グリフィドの卵",
+  "item.hbm.glyphid_behemoth_spawn_egg": "Glyphid Behemoth Spawn Egg",
+  "item.hbm.glyphid_bombardier_spawn_egg": "Glyphid Bombardier Spawn Egg",
+  "item.hbm.glyphid_brawler_spawn_egg": "Glyphid Brawler Spawn Egg",
+  "item.hbm.glyphid_digger_spawn_egg": "Glyphid Digger Spawn Egg",
+  "item.hbm.glyphid_scout_spawn_egg": "Glyphid Scout Spawn Egg",
+  "item.hbm.glyphid_spawn_egg": "Glyphid Spawn Egg"
+}
