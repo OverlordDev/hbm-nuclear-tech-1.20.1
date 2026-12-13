@@ -28,7 +28,9 @@ import net.minecraftforge.registries.RegistryObject;
  *
  * <p>{@code HbmPort} is owned by the merge step and is not edited, so the nested
  * {@code HbmPort} calls {@link #register(IEventBus)} during mod construction,
- * before the registry events; a later explicit call from {@code HbmPort} is a no-op.</p>
+ * before the registry events; a later explicit call from {@code HbmPort} is a no-op.
+ * The same entry point forwards to {@link FusionStage2Registration} for the six stage 2 machines,
+ * so the merge stays a single constructor call.</p>
  */
 public final class FusionRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
@@ -92,6 +94,7 @@ public final class FusionRegistration {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         FusionControlNetwork.register();
+        FusionStage2Registration.register(modBus);
         modBus.addListener(FusionRegistration::addCreativeItems);
     }
 

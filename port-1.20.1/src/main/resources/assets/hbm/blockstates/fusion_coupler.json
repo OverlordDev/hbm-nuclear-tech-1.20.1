@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "hbm:block/fusion_coupler"},
+    "facing=east": {"model": "hbm:block/fusion_coupler", "y": 90},
+    "facing=south": {"model": "hbm:block/fusion_coupler", "y": 180},
+    "facing=west": {"model": "hbm:block/fusion_coupler", "y": 270}
+  }
+}
