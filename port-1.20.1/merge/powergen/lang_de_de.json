@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_combustion_engine": "Industrieller Verbrennungsmotor",
+  "block.hbm.machine_turbofan": "Turbofan",
+  "container.hbm.combustionEngine": "Industrieller Verbrennungsmotor",
+  "container.hbm.machineTurbofan": "Turbofan",
+  "item.hbm.piston_set_steel": "Ottomotorenkolben (Stahl)",
+  "item.hbm.piston_set_dura": "Ottomotorenkolben (Schnellarbeitsstahl)",
+  "item.hbm.piston_set_desh": "Ottomotorenkolben (Desh)",
+  "item.hbm.piston_set_starmetal": "Ottomotorenkolben (Sternmetall)",
+  "item.hbm.upgrade_afterburn_1": "Nachbrennerupgrade Mk.I",
+  "item.hbm.upgrade_afterburn_2": "Nachbrennerupgrade Mk.II",
+  "item.hbm.upgrade_afterburn_3": "Nachbrennerupgrade Mk.III"
+}

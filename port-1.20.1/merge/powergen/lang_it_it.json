@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_combustion_engine": "Industrial Combustion Engine",
+  "block.hbm.machine_turbofan": "Turbofan",
+  "container.hbm.combustionEngine": "Industrial Combustion Engine",
+  "container.hbm.machineTurbofan": "Turbofan",
+  "item.hbm.piston_set_steel": "Steel Piston Set",
+  "item.hbm.piston_set_dura": "High-Speed Steel Piston Set",
+  "item.hbm.piston_set_desh": "Desh Piston Set",
+  "item.hbm.piston_set_starmetal": "Starmetal Piston Set",
+  "item.hbm.upgrade_afterburn_1": "Afterburner Upgrade Mk.I",
+  "item.hbm.upgrade_afterburn_2": "Afterburner Upgrade Mk.II",
+  "item.hbm.upgrade_afterburn_3": "Afterburner Upgrade Mk.III"
+}

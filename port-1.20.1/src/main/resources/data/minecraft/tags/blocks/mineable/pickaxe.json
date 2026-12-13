@@ -247,6 +247,7 @@
     "#hbm:satellite_mineable",
     "hbm:volcano_core",
     "hbm:volcano_rad_core",
-    "#hbm:assemblyfactory_mineable"
+    "#hbm:assemblyfactory_mineable",
+    "#hbm:powergen_mineable"
   ]
 }

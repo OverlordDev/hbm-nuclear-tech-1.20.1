@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_combustion_engine",
+    "hbm:machine_combustion_engine_part",
+    "hbm:machine_turbofan",
+    "hbm:machine_turbofan_part"
+  ]
+}
