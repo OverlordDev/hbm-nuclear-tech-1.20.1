@@ -53,6 +53,7 @@ public final class ArmorRegistration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(ArmorRegistration::addCreativeItems);
+        ArmorSetRegistration.register(modBus);
     }
 
     private static HbmArmorMaterial material(String name, int durabilityMultiplier, int enchantmentValue,
