@@ -6,10 +6,13 @@ import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.api.fluid.trait.FT_Combustible;
 import com.hbm.port.api.fluid.trait.FT_Combustible.FuelGrade;
+import com.hbm.port.api.fluid.trait.FluidTrait.FluidReleaseType;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerRegistry;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import com.hbm.port.pollution.PollutionSources;
+import com.hbm.port.pollution.TileEntityMachinePolluting;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
@@ -27,7 +30,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -42,18 +44,21 @@ import net.minecraft.world.level.block.state.BlockState;
  * has fuel, has an accepted fuel type and receives no redstone signal.</p>
  *
  * <p>NBT keeps the original {@code isOn}, {@code powerTime}, {@code powerCap} and {@code fuel}
- * (plus the tank's {@code _max}/{@code _type}/{@code _p}) keys. The port has no
- * {@code IBatteryItem} API and no pollution/smoke tanks, so the battery slot is inert, the
- * original {@code Library.chargeItemsFromTE} call and the {@code pollute(...)} call are omitted,
- * and {@link #getSendingTanks()} returns an empty array where the original sent its smoke tanks.
- * These deviations are documented in {@code merge/diesel/NOTES.md}.</p>
+ * (plus the tank's {@code _max}/{@code _type}/{@code _p} keys). The port has no
+ * {@code IBatteryItem} API, so the battery slot is inert and the original
+ * {@code Library.chargeItemsFromTE} call is omitted. The original
+ * {@code pollute(type, BURN, 5F)} call is ported: every 5th world tick the consumed diesel fills
+ * the three 100 mB smoke tanks through the {@link TileEntityMachinePolluting} base, and overflow
+ * enters the world grid. {@link #getSendingTanks()} still returns an empty array because the
+ * port's fluid network has no chimney consumer yet; {@code getSmokeTanks()} exposes the buffers.
+ * These deviations are documented in {@code merge/pollution/NOTES.md}.</p>
  *
  * <p>The original registers one generic port group with {@code TilePortShapes.around(x, y, z)};
  * the port's nodespace discovers block entities through their six neighbours, so
  * {@link #getPorts()} exposes the same six faces and {@link #canConnect(HbmFluid, Direction)}
  * accepts the current tank type on every side.</p>
  */
-public class DieselEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyProvider {
+public class DieselEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyProvider {
     /** {@code TileEntityMachineDiesel.maxPower}. */
     public static long maxPower = 50_000L;
     /** {@code TileEntityMachineDiesel.fuelCap}. */
@@ -119,7 +124,7 @@ public class DieselEntity extends BlockEntity implements WorldlyContainer, MenuP
     };
 
     public DieselEntity(BlockPos pos, BlockState state) {
-        super(DieselRegistration.MACHINE_DIESEL_ENTITY.get(), pos, state);
+        super(DieselRegistration.MACHINE_DIESEL_ENTITY.get(), pos, state, 100);
         this.tank = new HbmFluidTank(HbmFluids.DIESEL, fuelCap);
         this.tanks = new HbmFluidTank[]{this.tank};
     }
@@ -161,6 +166,10 @@ public class DieselEntity extends BlockEntity implements WorldlyContainer, MenuP
         this.wasOn = true;
         this.tank.setFill(this.tank.getFill() - FUEL_PER_TICK);
         if (this.tank.getFill() < 0) this.tank.setFill(0);
+
+        if (this.level.getGameTime() % PollutionSources.DIESEL_INTERVAL == 0) {
+            this.pollute(this.tank.getTankType(), FluidReleaseType.BURN, PollutionSources.DIESEL_BURN_AMOUNT);
+        }
 
         long he = getHEFromFuel();
         if (this.power + he <= this.powerCap) this.power += he;
@@ -289,7 +298,7 @@ public class DieselEntity extends BlockEntity implements WorldlyContainer, MenuP
     @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return this.tanks; }
 
-    /** The original sent its three smoke tanks here; they are not ported. */
+    /** The original sent its three smoke tanks here; the port exposes them via getSmokeTanks only. */
     @Override public HbmFluidTank[] getSendingTanks() { return HbmFluidTank.EMPTY_ARRAY; }
 
     @Override public boolean canConnect(HbmFluid type, Direction side) {

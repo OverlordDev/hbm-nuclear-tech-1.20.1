@@ -59,7 +59,9 @@ import java.util.Map;
  * stay stable; the two ZIRNOX coolant types are appended after PAIN for the same reason.
  * The fusion fluids appended by the fusion slice are {@link #AIR} 38, {@link #DEUTERIUM} 39,
  * {@link #HELIUM3} 40, {@link #HELIUM4} 41, {@link #CHLORINE} 42, {@link #DHC} 43,
- * {@link #BALEFIRE} 44, {@link #AMAT} 45 and {@link #STELLAR_FLUX} 46.</p>
+ * {@link #BALEFIRE} 44, {@link #AMAT} 45 and {@link #STELLAR_FLUX} 46. The three smoke-buffer
+ * types appended for the pollution slice are {@link #SMOKE} 47, {@link #SMOKE_LEADED} 48 and
+ * {@link #SMOKE_POISON} 49.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
@@ -313,6 +315,17 @@ public final class HbmFluids {
      */
     public static final HbmFluid STELLAR_FLUX = create("STELLAR_FLUX", 0xE300FF, HbmFluid.ROOM_TEMPERATURE);
 
+    /**
+     * {@code Fluids.SMOKE}: colour 0x808080, room temperature, GASEOUS and NOCON. Id 47, the
+     * soot buffer of {@code TileEntityMachinePolluting}. The original {@code NOID} trait has no
+     * consumer in the port.
+     */
+    public static final HbmFluid SMOKE = create("SMOKE", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    /** {@code Fluids.SMOKE_LEADED}: colour 0x808080, room temperature, GASEOUS and NOCON. Id 48. */
+    public static final HbmFluid SMOKE_LEADED = create("SMOKE_LEADED", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    /** {@code Fluids.SMOKE_POISON}: colour 0x808080, room temperature, GASEOUS and NOCON. Id 49. */
+    public static final HbmFluid SMOKE_POISON = create("SMOKE_POISON", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
     public static final FT_Viscous VISCOUS = new FT_Viscous();
@@ -420,6 +433,11 @@ public final class HbmFluids {
                 new FT_Combustible(FuelGrade.HIGH, 2_500_000), LIQUID, VISCOUS, P_FUEL);
         AMAT.addTraits(GASEOUS);
         STELLAR_FLUX.addTraits(GASEOUS);
+
+        // Smoke-buffer types appended for the pollution slice, original traits.
+        SMOKE.addTraits(GASEOUS, NOCON);
+        SMOKE_LEADED.addTraits(GASEOUS, NOCON);
+        SMOKE_POISON.addTraits(GASEOUS, NOCON);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

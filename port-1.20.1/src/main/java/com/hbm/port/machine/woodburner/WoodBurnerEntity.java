@@ -2,10 +2,13 @@ package com.hbm.port.machine.woodburner;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.energy.IEnergyProvider;
+import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.ashpit.AshType;
 import com.hbm.port.machine.firebox.FireboxEntity;
 import com.hbm.port.module.ModuleBurnTime;
+import com.hbm.port.pollution.PollutionHandler;
+import com.hbm.port.pollution.PollutionSources;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -108,6 +111,10 @@ public class WoodBurnerEntity extends BlockEntity implements WorldlyContainer, M
         } else if (this.power < MAX_POWER && this.isOn) {
             this.burnTime--;
             this.powerGen += POWER_PER_TICK;
+            if (level.getGameTime() % 20 == 0) {
+                PollutionHandler.pollute(level, this.worldPosition,
+                        PollutionType.SOOT, PollutionSources.WOOD_BURNER_SOOT);
+            }
         }
 
         this.power += this.powerGen;

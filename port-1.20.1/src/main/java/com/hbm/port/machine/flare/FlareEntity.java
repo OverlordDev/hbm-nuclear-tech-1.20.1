@@ -6,11 +6,14 @@ import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardReceiver;
 import com.hbm.port.api.fluid.trait.FT_Flammable;
+import com.hbm.port.api.fluid.trait.FluidTrait;
+import com.hbm.port.api.fluid.trait.FluidTrait.FluidReleaseType;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous_ART;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import com.hbm.port.pollution.PollutionSources;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -46,13 +49,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * 50 mB/t and produces no power; a non-gaseous, non-flammable fluid does nothing. With ignition on
  * and a flammable fluid, at most 10 mB/t are burned for power.</p>
  *
- * <p>Deviations, all documented in {@code merge/flare/NOTES.md}: the upgrade manager is not
+ * <p>Deviations, all documented in {@code merge/pollution/NOTES.md}: the upgrade manager is not
  * ported, so the two upgrade slots accept upgrades but stay at level 0; the battery slot has no
  * battery item API to charge from yet; the tilt check, redstone-over-radio, the OpenComputers /
- * EnergyControl info hooks, the gas-flame particles, fire damage, sounds and the
- * {@code FluidTrait.onRelease} pollution/radiation side effects have no equivalent in this slice
- * and are omitted. NBT keeps the original {@code powerTime}, {@code gas}, {@code isOn} and
- * {@code doesBurn} keys.</p>
+ * EnergyControl info hooks, the gas-flame particles, fire damage and sounds have no equivalent in
+ * this slice and are omitted. The pollution half of {@code FluidTrait.onRelease} is applied to
+ * both the vent and burn paths; the trait's radiation release half is still omitted. NBT keeps
+ * the original {@code powerTime}, {@code gas}, {@code isOn} and {@code doesBurn} keys.</p>
  */
 public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyProvider {
     /** {@code TileEntityMachineGasFlare.maxPower}. */
@@ -145,12 +148,16 @@ public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuPr
                     int eject = Math.min(MAX_VENT, this.tank.getFill());
                     this.fluidUsed = eject;
                     this.tank.setFill(this.tank.getFill() - eject);
+                    FluidTrait.onRelease(this.level, this.worldPosition, type, FluidReleaseType.SPILL,
+                            eject * PollutionSources.FLARE_RELEASE_MULTIPLIER);
                     changed = true;
                 }
             } else {
                 int eject = Math.min(MAX_BURN, this.tank.getFill());
                 this.fluidUsed = eject;
                 this.tank.setFill(this.tank.getFill() - eject);
+                FluidTrait.onRelease(this.level, this.worldPosition, type, FluidReleaseType.BURN,
+                        eject * PollutionSources.FLARE_RELEASE_MULTIPLIER);
 
                 int penalty = isGaseous(type) ? GAS_PENALTY : LIQUID_PENALTY;
                 long powerProd = type.getTrait(FT_Flammable.class).getHeatEnergy() * eject / 1_000L;

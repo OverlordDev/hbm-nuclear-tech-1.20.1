@@ -4,9 +4,12 @@ import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import com.hbm.port.pollution.PollutionHandler;
+import com.hbm.port.pollution.PollutionSources;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -192,6 +195,9 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         }
 
         this.power -= POWER_PER_OPERATION;
+        if (this.level.getGameTime() % 20 == 0) {
+            PollutionHandler.pollute(this.level, this.worldPosition, PollutionType.SOOT, PollutionSources.REFINERY_SOOT);
+        }
         return true;
     }
 

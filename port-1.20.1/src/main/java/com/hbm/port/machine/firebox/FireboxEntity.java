@@ -1,10 +1,13 @@
 package com.hbm.port.machine.firebox;
 
 import com.hbm.port.api.tile.IHeatSource;
+import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.ashpit.AshType;
 import com.hbm.port.machine.ashpit.AshpitEntity;
 import com.hbm.port.module.ModuleBurnTime;
+import com.hbm.port.pollution.PollutionSources;
+import com.hbm.port.pollution.TileEntityMachinePolluting;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -26,7 +29,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.common.capabilities.Capability;
@@ -36,12 +38,14 @@ import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
 /**
- * Port of {@code TileEntityFireboxBase} + {@code TileEntityHeaterFirebox}. The pollution,
- * smoke port and muffler/sound parts of the original base class are not ported; the ash
- * transfer to an ash pit below (including {@code getAshFromFuel}) is. Everything else (burn
- * module, heat production and decay, slots) follows the original code.
+ * Port of {@code TileEntityFireboxBase} + {@code TileEntityHeaterFirebox}. The smoke port,
+ * muffler/sound and the rest of the original base class are not ported; the ash transfer to an
+ * ash pit below (including {@code getAshFromFuel}) is. The pollution buffer is the ported
+ * {@code TileEntityMachinePolluting} base with the original 50 mB smoke tanks and
+ * {@code SOOT_PER_SECOND * 3} per 20 ticks. Everything else (burn module, heat production and
+ * decay, slots) follows the original code.
  */
-public class FireboxEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IHeatSource {
+public class FireboxEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IHeatSource {
     public static final int SLOT_FUEL_A = 0;
     public static final int SLOT_FUEL_B = 1;
     public static final int BASE_HEAT = 100;
@@ -93,7 +97,7 @@ public class FireboxEntity extends BlockEntity implements WorldlyContainer, Menu
 
     public FireboxEntity(BlockPos pos, BlockState state) { this(FireboxRegistration.FIREBOX_ENTITY.get(), pos, state); }
 
-    protected FireboxEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
+    protected FireboxEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state, 50); }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FireboxEntity firebox) { firebox.tick(level, pos, state); }
 
@@ -131,7 +135,10 @@ public class FireboxEntity extends BlockEntity implements WorldlyContainer, Menu
                 break;
             }
         } else {
-            if (heatEnergy < getMaxHeat()) burnTime--;
+            if (heatEnergy < getMaxHeat()) {
+                burnTime--;
+                if (level.getGameTime() % 20 == 0) this.emitPollution();
+            }
             this.wasOn = true;
         }
 
@@ -146,6 +153,11 @@ public class FireboxEntity extends BlockEntity implements WorldlyContainer, Menu
         if (state.getValue(FireboxBlock.LIT) != wasOn) {
             level.setBlock(pos, state.setValue(FireboxBlock.LIT, wasOn), 3);
         }
+    }
+
+    /** {@code TileEntityFireboxBase}'s {@code pollute(SOOT, SOOT_PER_SECOND * 3)} hook. */
+    public void emitPollution() {
+        this.pollute(PollutionType.SOOT, PollutionSources.FIREBOX_SOOT);
     }
 
     /** Opens the GUI counter of the original; only the server menu changes it. */
