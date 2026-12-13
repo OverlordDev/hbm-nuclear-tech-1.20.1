@@ -1,0 +1,14 @@
+{
+  "block.hbm.rbmk_control_auto": "Автоматические регулирующие стержни (РБМК)",
+  "block.hbm.rbmk_control_reasim": "Регулирующие стержни (РБМК-РеаСим)",
+  "block.hbm.rbmk_control_reasim_auto": "Автоматические регулирующие стержни (РБМК-РеаСим)",
+  "block.hbm.rbmk_rod_reasim": "Топливный канал (РБМК-РеаСим)",
+  "block.hbm.rbmk_rod_reasim_mod": "Замедляющий топливный канал (РБМК-РеаСим)",
+  "block.hbm.pribris": "Обломки РБМК",
+  "block.hbm.pribris_burning": "Горящие обломки РБМК",
+  "block.hbm.pribris_digamma": "Почерневшие обломки РБМК",
+  "block.hbm.pribris_radiating": "Тлеющие обломки РБМК",
+  "container.rbmkControlAuto": "Автоматические регулирующие стержни",
+  "container.rbmkControl": "Регулирующие стержни",
+  "container.rbmkReaSim": "Топливные стержни (РеаСим)"
+}

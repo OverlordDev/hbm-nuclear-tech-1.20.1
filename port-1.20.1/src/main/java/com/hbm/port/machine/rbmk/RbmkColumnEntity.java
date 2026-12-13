@@ -1,7 +1,13 @@
 package com.hbm.port.machine.rbmk;
 
+import com.hbm.port.radiation.RadiationData;
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
@@ -19,6 +25,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * dial still drives the neutron blocking check and the meltdown arithmetic, but there are no
  * dummy blocks, lids or covers. Heat only moves between the four horizontal neighbours, exactly
  * like the original.</p>
+ *
+ * <p>Stage 3 adds the original meltdown sequence: gather every connected column, melt each one
+ * with the original distance-to-border reduction, write the {@code pribris} shell over the
+ * column volume, throw the original debris entities and convert the shells around a melted DRX
+ * column to digamma. Chunk radiation is the original stream/rod contribution; see
+ * {@link RbmkNeutronStream} and {@link RbmkRodEntity}.</p>
  */
 public abstract class RbmkColumnEntity extends BlockEntity {
     public static final int MAX_WATER = 16_000;
@@ -32,6 +44,8 @@ public abstract class RbmkColumnEntity extends BlockEntity {
     /** {@code TileEntityRBMKBase.craneIndicator}: ticks left on the crane's column marker. */
     public int craneIndicator;
 
+    private boolean melting;
+
     protected RbmkColumnEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }
@@ -41,6 +55,14 @@ public abstract class RbmkColumnEntity extends BlockEntity {
         if (this.craneIndicator > 0) this.craneIndicator--;
         this.moveHeat();
         if (RBMKDials.getReasimBoilers(this.level)) this.boilWater();
+    }
+
+    /**
+     * {@code TileEntityRBMKBase.hasLid}: stage 1 has no lid or cover system, so every column is
+     * the original no-lid variant and all lid-gated radiation applies.
+     */
+    public boolean hasLid() {
+        return false;
     }
 
     /** Approximate melting point of steel, the original base value. */
@@ -132,14 +154,142 @@ public abstract class RbmkColumnEntity extends BlockEntity {
     }
 
     /**
-     * Stage 1 meltdown: the fuel item is destroyed and the column block is removed. The
-     * original corium/pribris/debris/particle sequence needs blocks and entities that are not
-     * ported yet; the reactor state transition is kept, the visuals are deferred.
+     * Adds the original {@code flux * 0.05} to the chunk radiation at this column. The 1.7.10
+     * rod and neutron stream both do this for every lid-less column; stage 1 columns are always
+     * lid-less, so the contribution is always active.
+     */
+    public void radiateFromFlux(ServerLevel level, double flux) {
+        RadiationData.increment(level, this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ(),
+                (float) (flux * 0.05F));
+    }
+
+    /**
+     * {@code TileEntityRBMKBase.onMelt}: replace the column volume with the pribris shell and, in
+     * the original, throw the lid. Stage 1 has no lid item, so only the shell remains.
+     */
+    public void onMelt(int reduce) {
+        this.standardMelt(reduce);
+    }
+
+    /**
+     * {@code TileEntityRBMKBase.standardMelt}: clamp the reduction to the column height, add the
+     * original one-in-three extra block, then write pribris from the column bottom up. The top of
+     * the reduced segment becomes {@code pribris_burning}; everything above is cleared.
+     */
+    protected void standardMelt(int reduce) {
+        if (!(this.level instanceof ServerLevel level)) return;
+        int h = RBMKDials.getColumnHeight(level);
+        reduce = Mth.clamp(reduce, 1, h);
+        if (level.random.nextInt(3) == 0) reduce++;
+
+        for (int i = h; i >= 0; i--) {
+            BlockPos pos = this.worldPosition.above(i);
+            if (i <= h + 1 - reduce) {
+                if (reduce > 1 && i == h + 1 - reduce) {
+                    level.setBlock(pos, RbmkStage3Registration.PRIBRIS_BURNING.get().defaultBlockState(), 3);
+                } else {
+                    level.setBlock(pos, RbmkStage3Registration.PRIBRIS.get().defaultBlockState(), 3);
+                }
+            } else {
+                level.removeBlock(pos, false);
+            }
+        }
+    }
+
+    /** {@code TileEntityRBMKBase.spawnDebris}: the original spawn point, velocity and lid damping. */
+    protected void spawnDebris(RbmkDebrisType type) {
+        if (!(this.level instanceof ServerLevel level)) return;
+        RbmkDebrisEntity debris = new RbmkDebrisEntity(level, this.worldPosition.getX() + 0.5D,
+                this.worldPosition.getY() + 4D, this.worldPosition.getZ() + 0.5D, type);
+        debris.setDeltaMovement(level.random.nextGaussian() * 0.25D,
+                0.25D + level.random.nextDouble() * 1.25D, level.random.nextGaussian() * 0.25D);
+        if (type == RbmkDebrisType.LID) {
+            debris.setDeltaMovement(debris.getDeltaMovement().x * 0.5D,
+                    debris.getDeltaMovement().y + 0.5D, debris.getDeltaMovement().z * 0.5D);
+        }
+        level.addFreshEntity(debris);
+    }
+
+    /**
+     * {@code TileEntityRBMKBase.meltdown}: flood-fill the connected columns, melt each with its
+     * distance to the reactor border plus one, then convert the shells around melted DRX columns
+     * to digamma at the original one-in-three chance.
+     *
+     * <p>The 1.7.10 corium corner conversion, the fluid-pipe overpressure event, the custom
+     * mushroom particle, the reactor boom achievement and the digamma spear are not ported: the
+     * corium block, RBMK pipes, particle type, achievement and spear entity do not exist in this
+     * stage. The shell and debris sequence is unchanged.</p>
      */
     public void meltdown() {
-        if (!(this.level instanceof ServerLevel server)) return;
-        if (this instanceof RbmkRodEntity rod) rod.destroyRod();
-        server.removeBlock(this.worldPosition, false);
+        if (!(this.level instanceof ServerLevel level) || this.melting) return;
+        this.melting = true;
+
+        Set<RbmkColumnEntity> columns = new LinkedHashSet<>();
+        gatherColumns(level, this, columns);
+
+        int minX = this.worldPosition.getX();
+        int maxX = this.worldPosition.getX();
+        int minZ = this.worldPosition.getZ();
+        int maxZ = this.worldPosition.getZ();
+
+        for (RbmkColumnEntity column : columns) {
+            minX = Math.min(minX, column.worldPosition.getX());
+            maxX = Math.max(maxX, column.worldPosition.getX());
+            minZ = Math.min(minZ, column.worldPosition.getZ());
+            maxZ = Math.max(maxZ, column.worldPosition.getZ());
+        }
+
+        List<RbmkColumnEntity> melted = new ArrayList<>(columns);
+        for (RbmkColumnEntity column : melted) {
+            int distFromMinX = column.worldPosition.getX() - minX;
+            int distFromMaxX = maxX - column.worldPosition.getX();
+            int distFromMinZ = column.worldPosition.getZ() - minZ;
+            int distFromMaxZ = maxZ - column.worldPosition.getZ();
+            int minDist = Math.min(distFromMinX, Math.min(distFromMaxX, Math.min(distFromMinZ, distFromMaxZ)));
+            column.onMelt(minDist + 1);
+        }
+
+        for (RbmkColumnEntity column : melted) {
+            if (column instanceof RbmkRodEntity rod && rod.digammaMelt) {
+                this.spreadDigamma(level, rod.worldPosition);
+            }
+        }
+
+        int smallDim = Math.min(maxX - minX, maxZ - minZ);
+        int avgX = minX + (maxX - minX) / 2;
+        int avgZ = minZ + (maxZ - minZ) / 2;
+        level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, avgX + 0.5D, this.worldPosition.getY() + 1D,
+                avgZ + 0.5D, Math.max(1, smallDim), 0D, 0D, 0D, 0D);
+
+        for (RbmkColumnEntity column : melted) column.melting = false;
+        this.melting = false;
+    }
+
+    /** The original 3x3x3 digamma corner pass, without the unported corium precondition. */
+    private void spreadDigamma(ServerLevel level, BlockPos center) {
+        for (int x = center.getX() - 1; x <= center.getX() + 1; x++) {
+            for (int y = center.getY() - 1; y <= center.getY() + 1; y++) {
+                for (int z = center.getZ() - 1; z <= center.getZ() + 1; z++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    BlockState state = level.getBlockState(pos);
+                    boolean shell = state.is(RbmkStage3Registration.PRIBRIS.get())
+                            || state.is(RbmkStage3Registration.PRIBRIS_BURNING.get());
+                    if (level.random.nextInt(3) == 0 && shell) {
+                        level.setBlock(pos, RbmkStage3Registration.PRIBRIS_DIGAMMA.get().defaultBlockState(), 3);
+                    }
+                }
+            }
+        }
+    }
+
+    /** {@code TileEntityRBMKBase.getFF}: four-way flood fill over RBMK column block entities. */
+    private static void gatherColumns(ServerLevel level, RbmkColumnEntity column, Set<RbmkColumnEntity> out) {
+        if (!out.add(column)) return;
+        BlockPos pos = column.worldPosition;
+        for (Direction dir : new Direction[] { Direction.NORTH, Direction.EAST, Direction.SOUTH, Direction.WEST }) {
+            BlockEntity be = level.getBlockEntity(pos.relative(dir));
+            if (be instanceof RbmkColumnEntity neighbour) gatherColumns(level, neighbour, out);
+        }
     }
 
     public RbmkType getRbmkType() {

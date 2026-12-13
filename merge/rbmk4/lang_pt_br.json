@@ -1,0 +1,14 @@
+{
+  "block.hbm.rbmk_control_auto": "Hastes de Controle Automáticas RBMK",
+  "block.hbm.rbmk_control_reasim": "Hastes de Controle RBMK (ReaSim)",
+  "block.hbm.rbmk_control_reasim_auto": "Hastes de Controle Automáticas RBMK (ReaSim)",
+  "block.hbm.rbmk_rod_reasim": "Canal de Combustível RBMK (ReaSim)",
+  "block.hbm.rbmk_rod_reasim_mod": "Canal de Combustível Moderado RBMK (ReaSim)",
+  "block.hbm.pribris": "Destroços de RBMK",
+  "block.hbm.pribris_burning": "Destroços de RBMK em Chamas",
+  "block.hbm.pribris_digamma": "Destroços de RBMK Enegrecidos",
+  "block.hbm.pribris_radiating": "Destroços de RBMK Fumegantes",
+  "container.rbmkControlAuto": "Hastes de Controle Automáticas RBMK",
+  "container.rbmkControl": "Hastes de Controle RBMK",
+  "container.rbmkReaSim": "Barra de Combustível RBMK (ReaSim)"
+}
