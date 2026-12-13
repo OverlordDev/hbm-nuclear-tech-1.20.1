@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_schrabidate"
+  },
+  "result": "hbm:ingot_schrabidate",
+  "experience": 5.0,
+  "cookingtime": 200
+}

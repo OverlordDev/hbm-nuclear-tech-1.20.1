@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:crystal_phosphorus"
+  },
+  "result": {
+    "item": "hbm:powder_fire",
+    "count": 6
+  },
+  "experience": 2.0,
+  "cookingtime": 200
+}

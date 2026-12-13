@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:crystal_lithium"
+  },
+  "result": {
+    "item": "hbm:lithium",
+    "count": 2
+  },
+  "experience": 2.0,
+  "cookingtime": 200
+}

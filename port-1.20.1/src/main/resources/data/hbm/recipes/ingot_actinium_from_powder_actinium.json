@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_actinium"
+  },
+  "result": "hbm:ingot_actinium",
+  "experience": 1.0,
+  "cookingtime": 200
+}

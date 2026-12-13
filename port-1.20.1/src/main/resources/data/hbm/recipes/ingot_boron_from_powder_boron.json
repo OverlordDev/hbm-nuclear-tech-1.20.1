@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_boron"
+  },
+  "result": "hbm:ingot_boron",
+  "experience": 1.0,
+  "cookingtime": 200
+}

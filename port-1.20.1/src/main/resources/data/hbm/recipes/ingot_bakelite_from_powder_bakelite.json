@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_bakelite"
+  },
+  "result": "hbm:ingot_bakelite",
+  "experience": 1.0,
+  "cookingtime": 200
+}
