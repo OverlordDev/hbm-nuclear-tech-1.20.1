@@ -4,6 +4,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.nuke.NukeExplosion;
+import com.hbm.port.nuke.NukeRegistration;
+import com.hbm.port.nuke.NukeTorex;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -216,6 +219,41 @@ public final class MissileEffects {
             }
         }
         return affected;
+    }
+
+    /**
+     * {@code EntityMissileTier4.EntityMissileNuclear}/{@code EntityMissileMirv}/
+     * {@code EntityMissileDoomsday}: spawn the MK5 explosion with the original radius and the
+     * original extra fallout, then the standard torex cloud.
+     */
+    public static void nuke(Level level, double x, double y, double z, float radius, int falloutAdd) {
+        NukeExplosion nuke = NukeExplosion.statFac(level, (int) radius, x, y, z);
+        if (falloutAdd != 0) nuke.moreFallout(falloutAdd);
+        level.addFreshEntity(nuke);
+        NukeTorex.statFacStandard(level, x, y, z, radius);
+    }
+
+    /**
+     * {@code EntityMissileTier4.EntityMissileVolcano}: the original
+     * {@code ExplosionLarge.explode(world, x, y, z, 10F, true, true, true)} - a vanilla 10F
+     * explosion with fire, then the 3 x 3 x 3 volcanic lava cube with the volcano core in the
+     * middle. The cloud/rubble/shrapnel arguments of {@code ExplosionLarge} belong to the unported
+     * particle entity set and are not spawned; the custom volcanic fluid is represented by vanilla
+     * lava (documented in {@code merge/nuke/NOTES.md}).
+     */
+    public static void volcano(Level level, double x, double y, double z, float radius) {
+        level.explode(null, x, y, z, radius, true, Level.ExplosionInteraction.TNT);
+        int bx = Mth.floor(x);
+        int by = Mth.floor(y);
+        int bz = Mth.floor(z);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    level.setBlockAndUpdate(new BlockPos(bx + dx, by + dy, bz + dz), Blocks.LAVA.defaultBlockState());
+                }
+            }
+        }
+        level.setBlockAndUpdate(new BlockPos(bx, by, bz), NukeRegistration.VOLCANO_CORE.get().defaultBlockState());
     }
 
     /**

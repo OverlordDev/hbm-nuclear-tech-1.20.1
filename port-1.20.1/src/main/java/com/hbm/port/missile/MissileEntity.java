@@ -180,6 +180,8 @@ public class MissileEntity extends Projectile {
                     profile.count(), this.getYRot(), this.getXRot());
             case BUSTER -> MissileEffects.buster(this.level(), x, y, z, profile.radius(), profile.count());
             case DRILL -> MissileEffects.drill(this.level(), x, y, z, profile.radius(), profile.count());
+            case NUKE, MIRV -> MissileEffects.nuke(this.level(), x, y, z, profile.radius(), profile.falloutAdd());
+            case VOLCANO -> MissileEffects.volcano(this.level(), x, y, z, profile.radius());
         }
         if (profile.igniteAll() > 0) {
             MissileEffects.igniteAll(this.level(), Mth.floor(x + 0.5F), Mth.floor(y + 0.5F),

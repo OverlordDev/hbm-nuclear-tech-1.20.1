@@ -58,4 +58,10 @@ public interface MissileProfile {
 
     /** Original {@code getDebrisRareDrop()}. */
     default ItemStack rareDrop() { return ItemStack.EMPTY; }
+
+    /**
+     * {@code moreFallout(n)} units added to the fallout radius of the MK5 explosion, 0 when the
+     * warhead does not call it. Only the tier 4 doomsday warhead uses the original value 100.
+     */
+    default int falloutAdd() { return 0; }
 }
