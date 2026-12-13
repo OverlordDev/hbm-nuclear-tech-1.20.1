@@ -1,0 +1,65 @@
+package com.hbm.port.machine.turret;
+
+import com.hbm.port.weapon.BulletConfig;
+import com.hbm.port.weapon.Guns8Registration;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+
+/**
+ * Port of {@code TileEntityTurretChekhov}: the .50 BMG heavy machine gun.
+ *
+ * <p>Exact values: elevation 45, max power 10,000, barrel length 3.5, firing inaccuracy 15, a two
+ * tick cycle after the original 20 tick spin-up ({@code timer > 20 && timer % 2 == 0}) and base
+ * damage 10. The original consumed one .50 BMG round per shot and played the Chekhov fire sound;
+ * the casing ejector and the muzzle "largeexplode" particle packet are cosmetic and not ported.</p>
+ */
+public class TurretChekhovEntity extends TurretEntity {
+    public static final long MAX_POWER = 10_000L;
+
+    /** Original {@code timer}; counts firing ticks and cools down without a target. */
+    public int timer;
+
+    public TurretChekhovEntity(BlockPos pos, BlockState state) {
+        this(TurretRegistration.TURRET_CHEKHOV_ENTITY.get(), pos, state);
+    }
+
+    protected TurretChekhovEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,
+            BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    @Override public String turretId() { return "turret_chekhov"; }
+    @Override @Nullable public List<BulletConfig> getAmmoList() { return TurretAmmo.CHEKHOV; }
+
+    @Override public double getTurretElevation() { return 45D; }
+    @Override public long getMaxPower() { return MAX_POWER; }
+    @Override public double getBarrelLength() { return 3.5D; }
+    @Override public double getAcceptableInaccuracy() { return 15D; }
+    @Override public float getBaseDamage() { return Guns8Registration.TURRET_CHEKHOV_DAMAGE; }
+
+    /** Original {@code getDelay}. */
+    public int getDelay() { return 2; }
+
+    @Override public void tick() {
+        super.tick();
+        if (this.level != null && !this.level.isClientSide && this.tPos == null) {
+            this.timer--;
+            if (this.timer > 20) this.timer = 20;
+            if (this.timer < 0) this.timer = 0;
+        }
+    }
+
+    /** Original {@code updateFiringTick}: spin-up, then one round every {@link #getDelay} ticks. */
+    @Override public void updateFiringTick() {
+        this.timer++;
+        if (this.timer > 20 && this.timer % this.getDelay() == 0) {
+            BulletConfig config = this.getFirstConfigLoaded();
+            if (config != null) {
+                this.spawnBullet(config);
+                this.consumeAmmo(config);
+            }
+        }
+    }
+}

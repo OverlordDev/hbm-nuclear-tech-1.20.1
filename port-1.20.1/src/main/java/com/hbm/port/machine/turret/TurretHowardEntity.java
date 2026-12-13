@@ -1,0 +1,85 @@
+package com.hbm.port.machine.turret;
+
+import com.hbm.port.weapon.BulletConfig;
+import com.hbm.port.weapon.Guns8Registration;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+
+/**
+ * Port of {@code TileEntityTurretHoward} on top of {@code TileEntityTurretRadarCommandBase}: the
+ * Goalkeeper twin chaingun CIWS.
+ *
+ * <p>Exact values: height offset 2.25, detector grace 3, yaw speed 12, pitch speed 8, elevation 90,
+ * depression 50, range 250, barrel length 3.25, max power 50,000, consumption 500 HE/tick, base
+ * damage 2 and the 50 percent {@code ciwsHitrate}. A 100 count burst is loaded from one
+ * {@code ammo_dgk} item, the burst fires in pairs of ticks and every second tick rolls the hit
+ * chance against the current target for {@code damage + rand(2)}. Howard fired no projectile, so
+ * neither does the port; the original shrapnel damage type is mapped to generic damage.</p>
+ *
+ * <p>The original's radar command receiver is not ported because the port has no radar network;
+ * Howard therefore acquires targets with the normal detector. Casings and sounds are omitted.</p>
+ */
+public class TurretHowardEntity extends TurretEntity {
+    public static final long MAX_POWER = 50_000L;
+    public static final long CONSUMPTION = 500L;
+    public static final int BURST = 100;
+
+    public int loaded;
+    public int timer;
+
+    public TurretHowardEntity(BlockPos pos, BlockState state) {
+        this(TurretRegistration.TURRET_HOWARD_ENTITY.get(), pos, state);
+    }
+
+    protected TurretHowardEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type,
+            BlockPos pos, BlockState state) {
+        super(type, pos, state);
+    }
+
+    @Override public String turretId() { return "turret_howard"; }
+    @Override @Nullable public List<BulletConfig> getAmmoList() { return TurretAmmo.HOWARD; }
+
+    @Override public double getHeightOffset() { return 2.25D; }
+    @Override public double getDecetorGrace() { return 3D; }
+    @Override public double getTurretYawSpeed() { return 12D; }
+    @Override public double getTurretPitchSpeed() { return 8D; }
+    @Override public double getTurretElevation() { return 90D; }
+    @Override public double getTurretDepression() { return 50D; }
+    @Override public double getDecetorRange() { return 250D; }
+    @Override public double getBarrelLength() { return 3.25D; }
+    @Override public long getMaxPower() { return MAX_POWER; }
+    @Override public long getConsumption() { return CONSUMPTION; }
+    @Override public float getBaseDamage() { return Guns8Registration.TURRET_HOWARD_DAMAGE; }
+
+    @Override public void tick() {
+        if (this.level != null && !this.level.isClientSide && this.loaded <= 0) {
+            BulletConfig config = this.getFirstConfigLoaded();
+            if (config != null) {
+                this.consumeAmmo(config);
+                this.loaded = BURST;
+            }
+        }
+        super.tick();
+    }
+
+    /** Original {@code updateFiringTick}: one hit roll every second tick of a loaded burst. */
+    @Override public void updateFiringTick() {
+        this.timer++;
+        if (this.loaded <= 0 || this.tPos == null) return;
+
+        if (this.timer % 2 == 0) {
+            this.loaded--;
+            if (this.level.random.nextInt(100) + 1 <= CIWS_HITRATE && this.target != null) {
+                this.attackIgnoreIFrame(this.target, this.level.damageSources().generic(),
+                        this.getBaseDamage() + this.level.random.nextInt(2));
+            }
+        }
+    }
+
+    @Override protected void loadTurret(CompoundTag tag) { this.loaded = tag.getInt("loaded"); }
+    @Override protected void saveTurret(CompoundTag tag) { tag.putInt("loaded", this.loaded); }
+}

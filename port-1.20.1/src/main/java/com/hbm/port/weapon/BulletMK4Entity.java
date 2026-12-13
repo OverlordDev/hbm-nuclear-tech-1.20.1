@@ -72,6 +72,23 @@ public class BulletMK4Entity extends Projectile {
         this.shoot(direction, config.velocity, spread);
     }
 
+    /**
+     * Original turret constructor
+     * {@code EntityBulletBaseMK4(World, BulletConfig, float, float, float yaw, float pitch)}: the
+     * angles are radians and the pitch is negated like in the original, and there is no thrower.
+     * The caller positions the projectile at the muzzle before it flies.
+     */
+    public BulletMK4Entity(Level level, BulletConfig config, float damage, float spread, float yaw,
+            float pitch) {
+        this(Guns2Registration.BULLET_MK4.get(), level);
+        this.setBulletConfig(config);
+        this.damage = damage;
+        this.life = config.expires;
+        Vec3 direction = new Vec3(-Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch),
+                Math.cos(yaw) * Math.cos(pitch));
+        this.shoot(direction, config.velocity, spread);
+    }
+
     /** {@code EntityThrowableNT.setThrowableHeading} with the MK4's {@code headingForceMult = 1.0}. */
     public void shoot(Vec3 direction, float velocity, float inaccuracy) {
         Vec3 motion = direction.normalize();
