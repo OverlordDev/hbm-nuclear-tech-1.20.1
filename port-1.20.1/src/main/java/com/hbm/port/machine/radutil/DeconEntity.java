@@ -2,6 +2,7 @@ package com.hbm.port.machine.radutil;
 
 import com.hbm.port.radiation.EntityRadiation;
 import com.hbm.port.radiation.RadiationRegistration;
+import com.hbm.port.radiation.contamination.Contamination;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
@@ -13,11 +14,11 @@ import net.minecraft.world.phys.AABB;
  * Port of {@code com.hbm.tileentity.machine.TileEntityDecon}.
  *
  * <p>The original ticks on the server only and, for every {@code EntityLivingBase} inside
- * {@code (x - 0.5, y, z - 0.5) .. (x + 1.5, y + 2, z + 1.5)}, subtracts exactly 0.5 RAD and removes
- * the radiation potion effect. That dose, box and per-tick rate are unchanged. The original
- * additionally called {@code HbmLivingProps.getCont(e).clear()}; the port has no separate
- * contamination map (radiation is the only contamination type in this slice), so that call has no
- * equivalent. The original's townaura particle packet is client-only cosmetics and is omitted.</p>
+ * {@code (x - 0.5, y, z - 0.5) .. (x + 1.5, y + 2, z + 1.5)}, subtracts exactly 0.5 RAD, removes
+ * the radiation potion effect and clears the entity's contamination effects
+ * ({@code HbmLivingProps.getCont(e).clear()}). That dose, box, per-tick rate and full-list clear
+ * are unchanged. The original's townaura particle packet is client-only cosmetics and is
+ * omitted.</p>
  *
  * <p>The original stores nothing in NBT and neither does this block entity.</p>
  */
@@ -44,6 +45,7 @@ public class DeconEntity extends BlockEntity {
         for (LivingEntity entity : this.level.getEntitiesOfClass(LivingEntity.class, box)) {
             EntityRadiation.incrementRadiation(entity, -RADIATION_PER_TICK);
             entity.removeEffect(RadiationRegistration.RADIATION_EFFECT.get());
+            Contamination.clearContamination(entity);
         }
     }
 }

@@ -1,6 +1,7 @@
 package com.hbm.port.radiation;
 
 import com.hbm.port.radiation.RadiationContamination.ContaminationType;
+import com.hbm.port.radiation.contamination.Contamination;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -13,11 +14,11 @@ import net.minecraft.world.level.Level;
 /**
  * Per-tick living entity radiation, the ported part of {@code EntityEffectHandler.onUpdate}.
  *
- * <p>Order is the original one: the 20-tick radEnv to radBuf rotation runs first, then the
- * sickness thresholds, then the ambient chunk exposure. Because exposure happens last, the
- * buffer always contains the previous second's environment. The nether minimum from
- * {@code RadiationConfig.hellRad} is applied before exposure. Particle, sound and vomiting
- * effects are not ported; only the potion rolls and the lethal threshold are.</p>
+ * <p>Order is the original one: the 20-tick radEnv to radBuf rotation runs first, then the timed
+ * contamination effects, then the sickness thresholds, then the ambient chunk exposure. Because
+ * exposure happens last, the buffer always contains the previous second's environment. The nether
+ * minimum from {@code RadiationConfig.hellRad} is applied before exposure. Particle, sound and
+ * vomiting effects are not ported; only the potion rolls and the lethal threshold are.</p>
  */
 public final class EntityRadiationHandler {
     /** {@code EntityEffectHandler.onUpdate} minus the unported systems. */
@@ -29,6 +30,7 @@ public final class EntityRadiationHandler {
             EntityRadiation.setRadEnv(entity, 0F);
         }
 
+        Contamination.tick(entity);
         handleRadiationEffect(entity);
         handleRadiationFX(entity);
     }
