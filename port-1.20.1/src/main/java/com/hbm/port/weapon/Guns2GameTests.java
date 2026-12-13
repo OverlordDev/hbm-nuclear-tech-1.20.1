@@ -18,6 +18,7 @@ import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
@@ -258,6 +259,10 @@ public class Guns2GameTests {
         player.setPos(base.getX() + 0.5D, base.getY(), base.getZ() + 0.5D);
         player.setYRot(0F);
         player.setXRot(0F);
+        for (int x = -5; x <= 5; x++)
+            for (int y = 0; y <= 4; y++)
+                for (int z = -5; z <= 5; z++)
+                    helper.getLevel().setBlockAndUpdate(new BlockPos(base.getX() + x, base.getY() + y, base.getZ() + z), Blocks.AIR.defaultBlockState());
 
         fireOnce(helper, player, Guns2Registration.GUN_PEPPERBOX.get(), 0, Guns2Registration.STONE, 6, 1);
         fireOnce(helper, player, Guns2Registration.GUN_PEPPERBOX.get(), 0, Guns2Registration.SHOT, 6, 6);

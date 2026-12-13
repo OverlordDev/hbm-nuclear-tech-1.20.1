@@ -311,7 +311,7 @@ public class RocketsGameTests {
     public static void rocketsFiringConsumesRocketAndSpawnsEntity(GameTestHelper helper) {
         Player player = helper.makeMockSurvivalPlayer();
         BlockPos base = helper.absolutePos(new BlockPos(1, 2, 1));
-        player.setPos(base.getX() + 0.5D, base.getY() + 10D, base.getZ() + 0.5D);
+        player.setPos(base.getX() + 0.5D, base.getY() + 340D, base.getZ() + 0.5D);
         player.setYRot(0F);
         player.setXRot(0F);
 
@@ -544,7 +544,7 @@ public class RocketsGameTests {
     public static void rocketsEmptyMagazinesDoNotFire(GameTestHelper helper) {
         Player player = helper.makeMockSurvivalPlayer();
         BlockPos base = helper.absolutePos(new BlockPos(1, 2, 1));
-        player.setPos(base.getX() + 0.5D, base.getY() + 10D, base.getZ() + 0.5D);
+        player.setPos(base.getX() + 0.5D, base.getY() + 340D, base.getZ() + 0.5D);
         player.getInventory().clearContent();
 
         for (GunExpect expect : GUNS) {
