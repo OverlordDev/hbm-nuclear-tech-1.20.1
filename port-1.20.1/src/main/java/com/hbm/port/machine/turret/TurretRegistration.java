@@ -126,6 +126,7 @@ public final class TurretRegistration {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         modBus.addListener(TurretRegistration::addCreativeItems);
+        Turret2Registration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
