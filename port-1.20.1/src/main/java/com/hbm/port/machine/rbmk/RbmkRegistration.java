@@ -19,6 +19,10 @@ import net.minecraftforge.registries.RegistryObject;
  * the fuel-rod items. The block ids are the original {@code ModBlocks} names; the column
  * blocks keep the original hardness 3 / resistance 30 iron material and are pickaxe blocks.
  *
+ * <p>Stage 2a panels, stage 2b auxiliary columns and stage 3 (automatic control, ReaSim and
+ * debris) are registered from here through their own slices; every slice keeps its own
+ * deferred registers so a later merge can move the calls without touching this class.</p>
+ *
  * <p>{@code HbmPort} is owned by the merge step and is not edited by this slice.
  * {@link RbmkRegistrationHook} receives the mod bus during mod construction and calls
  * {@link #register(IEventBus)}; the guard makes a later merge-time call harmless.</p>
@@ -82,6 +86,7 @@ public final class RbmkRegistration {
         RbmkItems.register(modBus);
         RbmkPanelRegistration.register(modBus);
         RbmkAuxRegistration.register(modBus);
+        RbmkStage3Registration.register(modBus);
         modBus.addListener(RbmkRegistration::addCreativeItems);
     }
 

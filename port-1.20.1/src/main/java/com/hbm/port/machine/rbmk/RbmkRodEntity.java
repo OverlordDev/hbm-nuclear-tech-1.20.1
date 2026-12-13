@@ -5,8 +5,10 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -28,11 +30,17 @@ public class RbmkRodEntity extends RbmkColumnEntity implements IRbmkFluxReceiver
 
     public boolean hasRod;
     public int rodColor;
+    /** Set when this column held {@code rbmk_fuel_drx} at meltdown; drives the digamma shell pass. */
+    public boolean digammaMelt;
 
     private final NonNullList<ItemStack> inventory = NonNullList.withSize(1, ItemStack.EMPTY);
 
     public RbmkRodEntity(BlockPos pos, BlockState state) {
-        super(RbmkRegistration.RBMK_ROD_ENTITY.get(), pos, state);
+        this(RbmkRegistration.RBMK_ROD_ENTITY.get(), pos, state);
+    }
+
+    protected RbmkRodEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     @Override
@@ -99,6 +107,8 @@ public class RbmkRodEntity extends RbmkColumnEntity implements IRbmkFluxReceiver
             rod.updateHeat(server, stack, 1.0D);
             this.heat += rod.provideHeat(server, stack, this.heat, 1.0D);
 
+            if (!this.hasLid()) this.radiateFromFlux(server, this.fluxQuantity);
+
             super.tickColumn();
 
             if (this.heat > this.maxHeat()) {
@@ -145,7 +155,7 @@ public class RbmkRodEntity extends RbmkColumnEntity implements IRbmkFluxReceiver
         };
     }
 
-    private void spreadFlux(double flux, double ratio) {
+    protected void spreadFlux(double flux, double ratio) {
         if (flux == 0D) return;
         if (!(this.level instanceof ServerLevel server)) return;
         RbmkSimulation simulation = RbmkSimulation.get(server);
@@ -180,6 +190,39 @@ public class RbmkRodEntity extends RbmkColumnEntity implements IRbmkFluxReceiver
         this.fluxQuantity = 0;
         this.fluxFastRatio = 0;
         this.setChanged();
+    }
+
+    /**
+     * {@code TileEntityRBMKRod.onMelt}. A loaded channel fills its column with corium in 1.7.10
+     * and throws one to three fuel chunks; the corium block is not ported, so the column uses the
+     * original pribris shell instead while keeping the fuel debris count. {@code rbmk_fuel_drx}
+     * still marks the meltdown as digamma, exactly like the original static flag.
+     */
+    @Override
+    public void onMelt(int reduce) {
+        boolean moderated = this.isModerated();
+        int h = Math.max(1, RBMKDials.getColumnHeight(this.level));
+        reduce = Mth.clamp(reduce, 1, h);
+        if (this.level.random.nextInt(3) == 0) reduce++;
+
+        ItemStack stack = this.inventory.get(0);
+        boolean corium = !stack.isEmpty() && stack.getItem() instanceof RbmkFuelRodItem;
+        if (corium && stack.is(RbmkItems.RBMK_FUEL_DRX.get())) this.digammaMelt = true;
+
+        this.destroyRod();
+        this.standardMelt(reduce);
+
+        if (corium) {
+            int count = 1 + this.level.random.nextInt(h);
+            for (int i = 0; i < count; i++) this.spawnDebris(RbmkDebrisType.FUEL);
+        }
+
+        if (moderated) {
+            int count = 2 + this.level.random.nextInt(2);
+            for (int i = 0; i < count; i++) this.spawnDebris(RbmkDebrisType.GRAPHITE);
+        }
+
+        this.spawnDebris(RbmkDebrisType.ELEMENT);
     }
 
     @Override

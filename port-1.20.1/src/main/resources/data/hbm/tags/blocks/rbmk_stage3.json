@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:rbmk_control_auto",
+    "hbm:rbmk_control_reasim",
+    "hbm:rbmk_control_reasim_auto",
+    "hbm:rbmk_rod_reasim",
+    "hbm:rbmk_rod_reasim_mod"
+  ]
+}

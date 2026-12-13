@@ -52,6 +52,11 @@ public final class RbmkSimulation {
         return this.tick;
     }
 
+    /** Test/diagnostic view of the streams waiting for the next step; not part of the original API. */
+    public List<RbmkNeutronStream> pendingStreams() {
+        return List.copyOf(this.streams);
+    }
+
     /** Called from every column ticker; only the first call in a game tick does work. */
     public void serverTick() {
         long now = this.level.getGameTime();

@@ -1,0 +1,14 @@
+{
+  "block.hbm.rbmk_control_auto": "RBMK - 自動制御棒",
+  "block.hbm.rbmk_control_reasim": "RBMK - 制御棒（ReaSim）",
+  "block.hbm.rbmk_control_reasim_auto": "RBMK - 自動制御棒 (ReaSim)",
+  "block.hbm.rbmk_rod_reasim": "RBMK - 燃料棒容器（ReaSim）",
+  "block.hbm.rbmk_rod_reasim_mod": "RBMK - 減速材付き燃料棒容器（ReaSim）",
+  "block.hbm.pribris": "RBMKの残骸",
+  "block.hbm.pribris_burning": "燃え盛るRBMKの残骸",
+  "block.hbm.pribris_digamma": "黒ずんだRBMKの残骸",
+  "block.hbm.pribris_radiating": "くすぶるRBMKの残骸",
+  "container.rbmkControlAuto": "RBMK - 自動制御棒",
+  "container.rbmkControl": "RBMK - 制御棒",
+  "container.rbmkReaSim": "RBMK - 燃料棒（ReaSim）"
+}

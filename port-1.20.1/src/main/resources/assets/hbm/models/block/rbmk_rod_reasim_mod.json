@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "side": "hbm:block/rbmk_element_reasim_mod_side",
+    "top": "hbm:block/rbmk_element_reasim_mod_top",
+    "bottom": "hbm:block/rbmk_element_reasim_mod_top"
+  }
+}

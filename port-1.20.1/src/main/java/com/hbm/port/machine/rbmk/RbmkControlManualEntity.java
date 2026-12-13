@@ -2,6 +2,7 @@ package com.hbm.port.machine.rbmk;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -16,7 +17,11 @@ public class RbmkControlManualEntity extends RbmkControlEntity {
     public int color = -1;
 
     public RbmkControlManualEntity(BlockPos pos, BlockState state) {
-        super(pos, state);
+        this(RbmkRegistration.RBMK_CONTROL_ENTITY.get(), pos, state);
+    }
+
+    protected RbmkControlManualEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
     }
 
     @Override

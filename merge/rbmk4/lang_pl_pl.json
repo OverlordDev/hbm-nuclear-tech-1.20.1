@@ -1,0 +1,14 @@
+{
+  "block.hbm.rbmk_control_auto": "RBMK Automatic Control Rods",
+  "block.hbm.rbmk_control_reasim": "RBMK Control Rods (ReaSim)",
+  "block.hbm.rbmk_control_reasim_auto": "RBMK Automatic Control Rods (ReaSim)",
+  "block.hbm.rbmk_rod_reasim": "RBMK Fuel Rod (ReaSim)",
+  "block.hbm.rbmk_rod_reasim_mod": "RBMK Moderated Fuel Rod (ReaSim)",
+  "block.hbm.pribris": "RBMK Debris",
+  "block.hbm.pribris_burning": "Flaming RBMK Debris",
+  "block.hbm.pribris_digamma": "Blackened RBMK Debris",
+  "block.hbm.pribris_radiating": "Smoldering RBMK Debris",
+  "container.rbmkControlAuto": "Automatyczne pręty kontrolne RBMK",
+  "container.rbmkControl": "Pręty kontrolne RBMK",
+  "container.rbmkReaSim": "Pręt paliwowy RBMK (ReaSim)"
+}

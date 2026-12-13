@@ -236,6 +236,7 @@
     "#hbm:oreproc_mineable",
     "#hbm:radutil_mineable",
     "#hbm:deco_pickaxe",
-    "#hbm:ore_pickaxe"
+    "#hbm:ore_pickaxe",
+    "#hbm:rbmk_stage3"
   ]
 }
