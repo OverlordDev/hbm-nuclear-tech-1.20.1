@@ -1,0 +1,10 @@
+{
+  "block.hbm.fusion_breeder": "核融合炉増殖室部",
+  "block.hbm.fusion_collector": "核融合炉収集室部",
+  "block.hbm.fusion_boiler": "核融合炉ボイラー部",
+  "block.hbm.fusion_mhdt": "[MHD]磁気流体力学タービン",
+  "block.hbm.fusion_coupler": "核融合炉プラズマ連結器",
+  "block.hbm.fusion_plasma_forge": "プラズマフォージ",
+  "container.hbm.fusion_breeder": "核融合炉増殖室部",
+  "container.hbm.fusion_plasma_forge": "プラズマフォージ"
+}

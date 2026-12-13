@@ -1,0 +1,10 @@
+{
+  "block.hbm.fusion_breeder": "Câmara de Reprodução do Reator de Fusão",
+  "block.hbm.fusion_collector": "Câmara Coletora do Reator de Fusão",
+  "block.hbm.fusion_boiler": "Caldeira do Reator de Fusão",
+  "block.hbm.fusion_mhdt": "Turbina MHD",
+  "block.hbm.fusion_coupler": "Acoplador de Plasma do Reator de Fusão",
+  "block.hbm.fusion_plasma_forge": "Forja de Plasma",
+  "container.hbm.fusion_breeder": "Reprodutor para Reator de Fusão",
+  "container.hbm.fusion_plasma_forge": "Forja de Plasma"
+}

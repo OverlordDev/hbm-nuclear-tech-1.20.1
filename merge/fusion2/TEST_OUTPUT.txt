@@ -1,0 +1,39 @@
+Command: .\gradlew.bat build runGameTestServer --console=plain
+Working directory: port-1.20.1 (run/world deleted before the run)
+----------------------------------------------------------------------------------------------------
+[02:48:31] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
+[02:48:31] [Server thread/INFO] [minecraft/GameTestServer]: 913 tests are now running!
+[02:48:31] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2232ms or 44 ticks behind
+[02:48:41] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+deco family counts: gneiss=4 cmb=2 meteor=9 jungle=3 ground=6 deco_metal=11 waste=17 total=52 (tool/loot pairs=11)
+[02:48:45] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (100 tests)...
+[02:48:53] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:4' (100 tests)...
+[02:49:00] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:5' (100 tests)...
+[02:49:06] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:6' (100 tests)...
+ore count table: scorched=3 schist=5 total=8 generated=5
+[02:49:13] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:7' (100 tests)...
+[02:49:19] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:8' (100 tests)...
+[02:49:26] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:9' (100 tests)...
+[02:49:27] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/5961, l='ServerLevel[world]', x=68.50, y=-57.50, z=2105.50] died, message: 'Villager blew up'
+[02:49:27] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/5964, l='ServerLevel[world]', x=70.50, y=-57.50, z=2105.50] died, message: 'Villager blew up'
+[02:49:28] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:10' (13 tests)...
+[02:49:28] [Server thread/INFO] [minecraft/GameTestServer]: ========= 913 GAME TESTS COMPLETE ======================
+[02:49:28] [Server thread/INFO] [minecraft/GameTestServer]: All 913 required tests passed :)
+[02:49:28] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[02:49:28] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[02:49:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[02:49:28] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[02:49:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:49:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:49:39] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:49:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[02:49:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02:49:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02:49:39] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[02:49:40] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-fusion2/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 52s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.

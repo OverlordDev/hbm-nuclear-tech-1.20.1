@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "hbm:block/fusion_plasma_forge"},
+    "facing=east": {"model": "hbm:block/fusion_plasma_forge", "y": 90},
+    "facing=south": {"model": "hbm:block/fusion_plasma_forge", "y": 180},
+    "facing=west": {"model": "hbm:block/fusion_plasma_forge", "y": 270}
+  }
+}

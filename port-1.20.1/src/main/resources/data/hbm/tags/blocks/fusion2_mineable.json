@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:fusion_breeder",
+    "hbm:fusion_collector",
+    "hbm:fusion_boiler",
+    "hbm:fusion_mhdt",
+    "hbm:fusion_coupler",
+    "hbm:fusion_plasma_forge"
+  ]
+}
