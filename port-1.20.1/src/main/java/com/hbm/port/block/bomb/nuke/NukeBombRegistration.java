@@ -123,6 +123,8 @@ public final class NukeBombRegistration {
         MENUS.register(modBus);
         modBus.addListener(NukeBombRegistration::addCreativeItems);
         modBus.addListener(NukeBombRegistration::clientSetup);
+        // Nuclear bomb stage 2 (nuke_custom .. nuke_fstbmb); HbmPort only knows this entry point.
+        NukeBomb2Registration.register(modBus);
     }
 
     private static RegistryObject<Block> bombBlock(NukeBombKind kind) {
