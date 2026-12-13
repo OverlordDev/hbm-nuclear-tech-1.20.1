@@ -4,6 +4,7 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.material.tool.ability.IToolAreaAbility;
 import com.hbm.port.material.tool.ability.IToolHarvestAbility;
 import com.hbm.port.material.tool.ability.IWeaponAbility;
+import com.hbm.port.material.tool.special.SpecialToolRegistration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -101,6 +102,7 @@ public final class ToolRegistration {
         if (registered) return;
         registered = true;
         ITEMS.register(modBus);
+        SpecialToolRegistration.register(modBus);
         modBus.addListener(ToolRegistration::addCreativeItems);
     }
 
