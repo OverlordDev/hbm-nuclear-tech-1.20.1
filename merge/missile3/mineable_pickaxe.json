@@ -1,0 +1,9 @@
+{
+  "_comment": "Slice-local pickaxe entries for the tier 3 pads. The merge step appends these ids to data/minecraft/tags/blocks/mineable/pickaxe.json; the shared tag is not edited by this slice.",
+  "values": [
+    "hbm:launch_pad_large",
+    "hbm:launch_pad_large_part",
+    "hbm:launch_pad_rusted",
+    "hbm:launch_pad_rusted_part"
+  ]
+}

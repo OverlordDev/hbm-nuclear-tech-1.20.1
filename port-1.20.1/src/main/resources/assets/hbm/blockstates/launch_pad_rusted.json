@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/launch_pad_rusted"
+    },
+    "facing=east": {
+      "model": "hbm:block/launch_pad_rusted"
+    },
+    "facing=south": {
+      "model": "hbm:block/launch_pad_rusted"
+    },
+    "facing=west": {
+      "model": "hbm:block/launch_pad_rusted"
+    }
+  }
+}

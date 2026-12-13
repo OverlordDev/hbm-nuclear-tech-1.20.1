@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "minecraft:block/air"
+    },
+    "part=1": {
+      "model": "minecraft:block/air"
+    },
+    "part=2": {
+      "model": "minecraft:block/air"
+    },
+    "part=3": {
+      "model": "minecraft:block/air"
+    },
+    "part=4": {
+      "model": "minecraft:block/air"
+    },
+    "part=5": {
+      "model": "minecraft:block/air"
+    },
+    "part=6": {
+      "model": "minecraft:block/air"
+    },
+    "part=7": {
+      "model": "minecraft:block/air"
+    }
+  }
+}

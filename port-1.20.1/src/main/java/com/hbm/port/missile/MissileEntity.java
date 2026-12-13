@@ -19,19 +19,25 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /**
- * Port of {@code com.hbm.entity.missile.EntityMissileBaseNT} for the conventional tier 0..2
- * warheads. The flight is the original one: spawn with {@code motionY = 2}, a horizontal heading
- * whose per-tick acceleration is {@code 1 / distance} and whose vertical deceleration is
- * {@code 2 / distance}, a speed multiplier that starts at 0 and rises by
- * {@code clamp(ticks / 60 * 0.05, 0, 0.05)} up to 4, and the post-apogee sign flip that steers the
- * missile back onto the target. Position advances by {@code motion * velocity} per tick and the
- * impact check is the original block-only hitscan; entities are not hit, exactly like
- * {@code doesImpactEntities() == false}.
+ * Port of {@code com.hbm.entity.missile.EntityMissileBaseNT} for the conventional warheads. The
+ * flight is the original one: spawn with {@code motionY = 2}, a horizontal heading whose per-tick
+ * acceleration is {@code 1 / distance} and whose vertical deceleration is {@code 2 / distance}, a
+ * speed multiplier that starts at 0 and rises by {@code clamp(ticks / 60 * 0.05, 0, 0.05)} up to
+ * 4, and the post-apogee sign flip that steers the missile back onto the target. Position advances
+ * by {@code motion * velocity} per tick and the impact check is the original block-only hitscan;
+ * entities are not hit, exactly like {@code doesImpactEntities() == false}.
+ *
+ * <p>The warhead is dispatched from the {@link MissileProfile} the entity carries, so the tier 0..2
+ * rows of {@link MissileType} and the tier 3 rows of {@link Missile3Type} share one entity type,
+ * one data watcher field and one {@code missile} NBT key (the {@link MissileProfiles} index, which
+ * for tier 0..2 is still the old enum ordinal).</p>
  *
  * <p>ForgeChunkManager does not exist on 1.20.1 and no entity ticket API replaces it, so the
  * original neighboring-chunk force-loading is not ported. Missiles fly inside the chunks already
  * loaded by the pad/player; this is documented in {@code merge/missiles/NOTES.md}. Contrail
  * particles are reduced to a cheap smoke plume; the original custom particle system is not ported.
+ * The original {@code ExplosionCreator.composeEffectLarge} call of the tier 3 warheads is part of
+ * that unported particle system and is therefore not reproduced.</p>
  */
 public class MissileEntity extends Projectile {
     /** {@code EntityMissileBaseNT.MAX_VELOCITY}, hardcoded in the original as 4. */
@@ -62,14 +68,14 @@ public class MissileEntity extends Projectile {
     }
 
     /** Original {@code EntityMissileBaseNT(World, float x, y, z, int targetX, int targetZ)}. */
-    public MissileEntity(Level level, double x, double y, double z, int targetX, int targetZ, MissileType type) {
+    public MissileEntity(Level level, double x, double y, double z, int targetX, int targetZ, MissileProfile profile) {
         this(MissileRegistration.MISSILE_ENTITY.get(), level);
         this.setPos(x, y, z);
         this.startX = (int) x;
         this.startZ = (int) z;
         this.targetX = targetX;
         this.targetZ = targetZ;
-        this.setMissileType(type);
+        this.setProfile(profile);
         this.setDeltaMovement(0D, 2D, 0D);
 
         double length = Math.sqrt((double) (targetX - this.startX) * (targetX - this.startX)
@@ -89,13 +95,26 @@ public class MissileEntity extends Projectile {
         this.xRotO = this.getXRot();
     }
 
-    @Override
-    protected void defineSynchedData() {
-        this.entityData.define(DATA_TYPE, MissileType.GENERIC.ordinal());
+    /** Tier 0..2 convenience constructor kept for the existing tests and call sites. */
+    public MissileEntity(Level level, double x, double y, double z, int targetX, int targetZ, MissileType type) {
+        this(level, x, y, z, targetX, targetZ, (MissileProfile) type);
     }
 
-    public MissileType getMissileType() { return MissileType.byId(this.entityData.get(DATA_TYPE)); }
-    public void setMissileType(MissileType type) { this.entityData.set(DATA_TYPE, type.ordinal()); }
+    @Override
+    protected void defineSynchedData() {
+        this.entityData.define(DATA_TYPE, MissileProfiles.indexOf(MissileType.GENERIC));
+    }
+
+    public MissileProfile getProfile() { return MissileProfiles.byIndex(this.entityData.get(DATA_TYPE)); }
+    public void setProfile(MissileProfile profile) { this.entityData.set(DATA_TYPE, MissileProfiles.indexOf(profile)); }
+
+    /** Tier 0..2 row of this missile, {@code null} when a tier 3 row is loaded. */
+    public MissileType getMissileType() {
+        MissileProfile profile = this.getProfile();
+        return profile instanceof MissileType type ? type : null;
+    }
+
+    public void setMissileType(MissileType type) { this.setProfile(type); }
 
     @Override
     public void tick() {
@@ -138,37 +157,54 @@ public class MissileEntity extends Projectile {
         float horizontal = Mth.sqrt((float) (motion.x * motion.x + motion.z * motion.z));
         this.setXRot((float) (Math.atan2(motion.y, horizontal) * 180D / Math.PI) - 90F);
 
-        if (motion.y < -1.5D && this.getMissileType().isCluster()) {
+        if (motion.y < -1.5D && this.getProfile().isCluster()) {
             this.onMissileImpact();
         }
     }
 
     /** Original {@code onMissileImpact} dispatch for the ported warhead kinds. */
     public void onMissileImpact() {
-        MissileType type = this.getMissileType();
+        MissileProfile profile = this.getProfile();
         double x = this.getX(), y = this.getY(), z = this.getZ();
-        switch (type.effect()) {
-            case SELLAFIELD -> MissileEffects.sellafield(this.level(), x, y, z, (int) type.radius());
+        switch (profile.effect()) {
+            case SELLAFIELD -> MissileEffects.sellafield(this.level(), x, y, z, (int) profile.radius());
             case STANDARD -> {
-                MissileEffects.standard(this.level(), x, y, z, type.radius(), type.resolution(), type.fire());
-                if (type == MissileType.INCENDIARY_STRONG) {
+                MissileEffects.standard(this.level(), x, y, z, profile.radius(), profile.resolution(), profile.fire());
+                if (profile == MissileType.INCENDIARY_STRONG) {
                     MissileEffects.igniteFlammable(this.level(), Mth.floor(x + 0.5F), Mth.floor(y + 0.5F),
                             Mth.floor(z + 0.5F), 25);
                 }
             }
-            case VANILLA -> MissileEffects.vanilla(this.level(), x, y, z, type.radius(), type.fire());
-            case CLUSTER -> MissileEffects.cluster(this.level(), x, y, z, type.radius(), type.fire(),
-                    type.count(), this.getYRot(), this.getXRot());
-            case BUSTER -> MissileEffects.buster(this.level(), x, y, z, type.radius(), type.count());
+            case VANILLA -> MissileEffects.vanilla(this.level(), x, y, z, profile.radius(), profile.fire());
+            case CLUSTER -> MissileEffects.cluster(this.level(), x, y, z, profile.radius(), profile.fire(),
+                    profile.count(), this.getYRot(), this.getXRot());
+            case BUSTER -> MissileEffects.buster(this.level(), x, y, z, profile.radius(), profile.count());
+            case DRILL -> MissileEffects.drill(this.level(), x, y, z, profile.radius(), profile.count());
+        }
+        if (profile.igniteAll() > 0) {
+            MissileEffects.igniteAll(this.level(), Mth.floor(x + 0.5F), Mth.floor(y + 0.5F),
+                    Mth.floor(z + 0.5F), profile.igniteAll());
+        }
+        if (profile.igniteFlammable() > 0) {
+            MissileEffects.igniteFlammable(this.level(), Mth.floor(x + 0.5F), Mth.floor(y + 0.5F),
+                    Mth.floor(z + 0.5F), profile.igniteFlammable());
         }
         this.discard();
     }
 
-    /** Original {@code killMissile}: the 5 block death explosion. */
+    /**
+     * Original {@code killMissile}: the 5 block death explosion, the shrapnel shower and
+     * {@code ExplosionLarge.spawnMissileDebris} with the profile's debris and rare drop. The
+     * shrapnel particles are part of the unported particle system; the item debris is spawned with
+     * the original counts and motion.
+     */
     public void killMissile() {
         if (!this.isRemoved()) {
             this.discard();
             MissileEffects.vanilla(this.level(), this.getX(), this.getY(), this.getZ(), 5F, false);
+            MissileProfile profile = this.getProfile();
+            MissileEffects.missileDebris(this.level(), this.getX(), this.getY(), this.getZ(),
+                    this.getDeltaMovement(), 0.25D, profile.debris(), profile.rareDrop());
         }
     }
 
@@ -207,7 +243,7 @@ public class MissileEntity extends Projectile {
         tag.putInt("sX", this.startX);
         tag.putInt("sZ", this.startZ);
         tag.putDouble("veloc", this.velocity);
-        tag.putInt("missile", this.getMissileType().ordinal());
+        tag.putInt("missile", MissileProfiles.indexOf(this.getProfile()));
         tag.putInt("health", this.health);
     }
 
@@ -223,7 +259,7 @@ public class MissileEntity extends Projectile {
         this.startX = tag.getInt("sX");
         this.startZ = tag.getInt("sZ");
         this.velocity = tag.getDouble("veloc");
-        this.setMissileType(MissileType.byId(tag.getInt("missile")));
+        this.setProfile(MissileProfiles.byIndex(tag.getInt("missile")));
         this.health = tag.contains("health") ? tag.getInt("health") : 50;
     }
 

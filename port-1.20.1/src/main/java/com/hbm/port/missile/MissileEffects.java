@@ -3,14 +3,18 @@ package com.hbm.port.missile;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import com.hbm.port.block.deco.DecoRegistration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -114,6 +118,134 @@ public final class MissileEffects {
                 }
             }
         }
+    }
+
+    /** {@code ExplosionChaos.igniteAllBlocks}: fire above every non-air block of the same sphere. */
+    public static void igniteAll(Level level, int x, int y, int z, int bound) {
+        int r2 = bound * bound;
+        int half = r2 / 2;
+        for (int xx = -bound; xx < bound; xx++) {
+            int xx2 = xx * xx;
+            for (int yy = -bound; yy < bound; yy++) {
+                int yy2 = xx2 + yy * yy;
+                for (int zz = -bound; zz < bound; zz++) {
+                    if (yy2 + zz * zz >= half) continue;
+                    BlockPos pos = new BlockPos(x + xx, y + yy, z + zz);
+                    if (!level.hasChunkAt(pos)) continue;
+                    BlockPos above = pos.above();
+                    if (level.getBlockState(pos).isAir()) continue;
+                    if (level.getBlockState(above).isAir()) level.setBlockAndUpdate(above, BaseFireBlock.getState(level, above));
+                }
+            }
+        }
+    }
+
+    /**
+     * {@code EntityMissileDrill}: {@code stages} {@code new ExplosionNT(world, this, x, y - i, z,
+     * strength)} explosions with {@code ExAttrib.ERRODE}, i.e. the vanilla-style 16^3 ray grid with
+     * the original 0.3 step, the 60% concrete erosion and the plain explosion damage.
+     */
+    public static void drill(Level level, double x, double y, double z, float strength, int stages) {
+        for (int i = 0; i < stages; i++) erode(level, x, y - i, z, strength);
+    }
+
+    private static void erode(Level level, double x, double y, double z, float strength) {
+        if (level.isClientSide) return;
+        Set<BlockPos> affected = allocateErode(level, x, y, z, strength, 16);
+        for (BlockPos pos : affected) {
+            BlockState state = level.getBlockState(pos);
+            if (state.isAir()) continue;
+            Block eroded = erodeTarget(state);
+            boolean erodes = eroded != null && level.random.nextFloat() < 0.6F;
+            if (!erodes && level.random.nextFloat() < 1F / strength) {
+                Block.dropResources(state, level, pos, level.getBlockEntity(pos));
+            }
+            level.removeBlock(pos, false);
+            if (erodes) level.setBlockAndUpdate(pos, eroded.defaultBlockState());
+        }
+        damageEntities(level, x, y, z, strength, 0D, 1F, 0F, false);
+    }
+
+    /** {@code ExplosionNT.errosion}: the four concrete conversions of the original static map. */
+    private static Block erodeTarget(BlockState state) {
+        if (state.is(DecoRegistration.CONCRETE.get()) || state.is(DecoRegistration.CONCRETE_SMOOTH.get())
+                || state.is(DecoRegistration.BRICK_CONCRETE_BROKEN.get())) {
+            return Blocks.GRAVEL;
+        }
+        if (state.is(DecoRegistration.BRICK_CONCRETE.get())) return DecoRegistration.BRICK_CONCRETE_BROKEN.get();
+        return null;
+    }
+
+    /** {@code ExplosionNT.doExplosionA} block collection including the {@code ERRODE} extension. */
+    private static Set<BlockPos> allocateErode(Level level, double x, double y, double z, float strength, int resolution) {
+        Set<BlockPos> affected = new HashSet<>();
+        for (int i = 0; i < resolution; i++) {
+            for (int j = 0; j < resolution; j++) {
+                for (int k = 0; k < resolution; k++) {
+                    if (i != 0 && i != resolution - 1 && j != 0 && j != resolution - 1
+                            && k != 0 && k != resolution - 1) continue;
+                    double d0 = (float) i / (resolution - 1F) * 2F - 1F;
+                    double d1 = (float) j / (resolution - 1F) * 2F - 1F;
+                    double d2 = (float) k / (resolution - 1F) * 2F - 1F;
+                    double length = Math.sqrt(d0 * d0 + d1 * d1 + d2 * d2);
+                    if (length == 0D) continue;
+                    d0 /= length;
+                    d1 /= length;
+                    d2 /= length;
+
+                    float power = strength * (0.7F + level.random.nextFloat() * 0.6F);
+                    double cx = x, cy = y, cz = z;
+                    while (power > 0F) {
+                        BlockPos pos = BlockPos.containing(cx, cy, cz);
+                        if (!level.isInWorldBounds(pos)) break;
+                        BlockState state = level.getBlockState(pos);
+                        if (!state.isAir()) {
+                            power -= (state.getExplosionResistance(level, pos, null) + 0.3F) * 0.3F;
+                        }
+                        if (!state.isAir() && power > 0F) {
+                            affected.add(pos.immutable());
+                        } else if (erodeTarget(state) != null) {
+                            affected.add(pos.immutable());
+                        }
+                        cx += d0 * 0.3D;
+                        cy += d1 * 0.3D;
+                        cz += d2 * 0.3D;
+                        power -= 0.3F * 0.75F;
+                    }
+                }
+            }
+        }
+        return affected;
+    }
+
+    /**
+     * {@code ExplosionLarge.spawnMissileDebris}: per debris stack a random count in
+     * {@code [0, size]} is thrown out, and the rare drop appears with a tenth of that motion on a
+     * one in ten roll.
+     */
+    public static void missileDebris(Level level, double x, double y, double z, Vec3 motion,
+            double deviation, List<ItemStack> debris, ItemStack rareDrop) {
+        for (ItemStack stack : debris) {
+            if (stack == null || stack.isEmpty()) continue;
+            int count = level.random.nextInt(stack.getCount() + 1);
+            for (int i = 0; i < count; i++) {
+                spawnDebrisItem(level, x, y, z, motion, deviation, stack.copy(), 0.85D);
+            }
+        }
+        if (rareDrop != null && !rareDrop.isEmpty() && level.random.nextInt(10) == 0) {
+            spawnDebrisItem(level, x, y, z, motion, deviation * 0.1D, rareDrop.copy(), 1D);
+        }
+    }
+
+    private static void spawnDebrisItem(Level level, double x, double y, double z, Vec3 motion,
+            double deviation, ItemStack stack, double scale) {
+        ItemEntity item = new ItemEntity(level, x, y, z, stack);
+        double mx = (motion.x + level.random.nextGaussian() * deviation) * scale;
+        double my = (motion.y + level.random.nextGaussian() * deviation) * scale;
+        double mz = (motion.z + level.random.nextGaussian() * deviation) * scale;
+        item.setDeltaMovement(mx, my, mz);
+        item.setPos(x + mx * 2D, y + my * 2D, z + mz * 2D);
+        level.addFreshEntity(item);
     }
 
     /**

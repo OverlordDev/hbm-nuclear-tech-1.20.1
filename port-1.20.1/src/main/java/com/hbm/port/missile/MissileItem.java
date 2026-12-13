@@ -18,28 +18,58 @@ import net.minecraft.world.level.Level;
  * <p>The tooltip copies the original lines: the tier (italic), the fuel with its colour and the
  * fuel capacity. 1.7.10 took the tier from a hardcoded {@code "Tier 0"} field; the port uses the
  * already-existing translation key {@code item.missile.tier.tierN}.</p>
+ *
+ * <p>An item carries a {@link MissileProfile}. The tier 0..2 items carry a {@link MissileType}
+ * (still exposed through {@link #missileType} for the existing tests) and the tier 3 items carry a
+ * {@link Missile3Type}. The third constructor builds an inert documentation item such as the
+ * damaged doomsday missile: original tier line, the original red "not launchable" line and no
+ * launch profile at all, so no pad will ever accept it.</p>
  */
 public class MissileItem extends Item {
-    public final MissileType missileType;
+    /** Tier 0..2 row, {@code null} for a tier 3 or inert item. */
+    @Nullable public final MissileType missileType;
+    /** The row this item launches, {@code null} for the inert documentation item. */
+    @Nullable public final MissileProfile profile;
+    /** Tier of an inert item, {@code null} otherwise; only used for the tooltip. */
+    @Nullable private final MissileTier inertTier;
 
     public MissileItem(MissileType type) {
+        this((MissileProfile) type);
+    }
+
+    public MissileItem(Missile3Type type) {
+        this((MissileProfile) type);
+    }
+
+    public MissileItem(MissileProfile profile) {
         super(new Item.Properties().stacksTo(1));
-        this.missileType = type;
+        this.profile = profile;
+        this.missileType = profile instanceof MissileType type ? type : null;
+        this.inertTier = null;
+    }
+
+    /** Original {@code notLaunchable()} items: a tier line and the red refusal, nothing else. */
+    public MissileItem(MissileTier tier) {
+        super(new Item.Properties().stacksTo(1));
+        this.profile = null;
+        this.missileType = null;
+        this.inertTier = tier;
     }
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.missile.tier." + this.missileType.tier().name().toLowerCase(Locale.ROOT))
+        MissileTier tier = this.profile != null ? this.profile.tier() : this.inertTier;
+        tooltip.add(Component.translatable("item.missile.tier." + tier.name().toLowerCase(Locale.ROOT))
                 .withStyle(ChatFormatting.ITALIC));
-        if (!this.missileType.launchable()) {
+        if (this.profile == null || !this.profile.launchable()) {
             tooltip.add(Component.translatable("item.missile.desc.notLaunchable").withStyle(ChatFormatting.RED));
             return;
         }
         tooltip.add(Component.translatable("item.missile.desc.fuel").append(": ")
-                .append(this.missileType.fuel().getDisplay()));
-        if (this.missileType.fuelCap() > 0) {
+                .append(this.profile.fuel().getDisplay()));
+        if (this.profile.fuelCap() > 0) {
             tooltip.add(Component.translatable("item.missile.desc.fuelCapacity")
-                    .append(": " + this.missileType.fuelCap() + "mB"));
+                    .append(": " + this.profile.fuelCap() + "mB"));
         }
     }
 
