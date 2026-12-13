@@ -1,0 +1,14 @@
+{
+    "item.hbm.cmb_sword":  "Меч зі сталі комбайнів",
+    "item.hbm.cmb_pickaxe":  "Кайло зі сталі комбайнів",
+    "item.hbm.cmb_axe":  "Сокира зі сталі комбайнів",
+    "item.hbm.cmb_shovel":  "Лопата зі сталі комбайнів",
+    "item.hbm.cmb_hoe":  "Мотика зі сталі комбайнів",
+    "item.hbm.desh_sword":  "Деш меч",
+    "item.hbm.desh_pickaxe":  "Деш кайло",
+    "item.hbm.desh_axe":  "Деш сокира",
+    "item.hbm.desh_shovel":  "Деш лопата",
+    "item.hbm.desh_hoe":  "Деш мотика",
+    "tool.ability.smelter":  "Автопереплавка",
+    "weapon.ability.vampire":  "Вампір"
+}

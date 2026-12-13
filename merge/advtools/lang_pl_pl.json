@@ -1,0 +1,14 @@
+{
+    "item.hbm.cmb_sword":  "CMB Steel Sword",
+    "item.hbm.cmb_pickaxe":  "CMB Steel Pickaxe",
+    "item.hbm.cmb_axe":  "CMB Steel Axe",
+    "item.hbm.cmb_shovel":  "CMB Steel Shovel",
+    "item.hbm.cmb_hoe":  "CMB Steel Hoe",
+    "item.hbm.desh_sword":  "Worker\u0027s Alloy Sword",
+    "item.hbm.desh_pickaxe":  "Worker\u0027s Alloy Pickaxe",
+    "item.hbm.desh_axe":  "Worker\u0027s Alloy Axe",
+    "item.hbm.desh_shovel":  "Worker\u0027s Alloy Shovel",
+    "item.hbm.desh_hoe":  "Worker\u0027s Alloy Hoe",
+    "tool.ability.smelter":  "Auto-Smelter",
+    "weapon.ability.vampire":  "Vampire"
+}

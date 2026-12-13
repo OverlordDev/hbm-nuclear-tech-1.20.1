@@ -1,18 +1,27 @@
 package com.hbm.port.material.tool.ability;
 
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * Port of {@code com.hbm.handler.ability.IToolHarvestAbility}.
  *
- * <p>SILK and LUCK are the two harvest abilities the steel/titanium/cobalt tools use, so they are
- * the two ported here. Both work exactly like the original: the enchantment is put on the held
- * stack for the duration of one harvest and removed afterwards. The original's SMELTER, SHREDDER,
- * CENTRIFUGE, CRYSTALLIZER and MERCURY abilities need recipe backends (and items) outside this
- * slice and no ported tool lists them; they are not ported.</p>
+ * <p>SILK, LUCK and SMELTER are the harvest abilities the ported tools use and all three work like
+ * the original. SILK and LUCK put the enchantment on the held stack for the duration of one harvest
+ * and remove it afterwards. SMELTER replaces each block drop with its furnace result and then breaks
+ * the block without the default drops. The original's SHREDDER, CENTRIFUGE, CRYSTALLIZER and MERCURY
+ * abilities need recipe backends (and items) outside this slice and no ported tool lists them; they
+ * are not ported.</p>
  */
 public interface IToolHarvestAbility extends IBaseAbility {
     default void preHarvestAll(int level, Level world, Player player) { }
@@ -72,9 +81,47 @@ public interface IToolHarvestAbility extends IBaseAbility {
             ToolAbilityBreaker.clearHarvestEnchantment(player, ToolAbilityBreaker.FORTUNE);
         }
     };
+
+    /** Original {@code IToolHarvestAbility.SMELTER}: breaks the block and drops its furnace result. */
+    IToolHarvestAbility SMELTER = new IToolHarvestAbility() {
+        @Override public String getName() { return "tool.ability.smelter"; }
+        @Override public boolean isAllowed() { return ToolAbilityConfig.abilityFurnace; }
+        @Override public int sortOrder() { return SORT_ORDER_BASE + 3; }
+
+        @Override
+        public void onHarvestBlock(int level, Level world, BlockPos pos, Player player, BlockState state,
+                BlockPos dropPos) {
+            if (!(world instanceof ServerLevel serverLevel)) return;
+
+            List<ItemStack> drops = new ArrayList<>(Block.getDrops(state, serverLevel, pos,
+                    serverLevel.getBlockEntity(pos)));
+            boolean doesSmelt = false;
+
+            for (int i = 0; i < drops.size(); i++) {
+                ItemStack input = drops.get(i).copy();
+                if (input.isEmpty()) continue;
+                SmeltingRecipe recipe = serverLevel.getRecipeManager()
+                        .getRecipeFor(RecipeType.SMELTING, new SimpleContainer(input), serverLevel)
+                        .orElse(null);
+                if (recipe == null) continue;
+                ItemStack result = recipe.getResultItem(serverLevel.registryAccess()).copy();
+                result.setCount(result.getCount() * input.getCount());
+                drops.set(i, result);
+                doesSmelt = true;
+            }
+
+            ToolAbilityBreaker.harvestBlock(doesSmelt, world, pos, player, player.getMainHandItem(), dropPos);
+
+            if (doesSmelt) {
+                for (ItemStack drop : drops) {
+                    if (!drop.isEmpty()) Block.popResource(world, dropPos, drop.copy());
+                }
+            }
+        }
+    };
     // endregion handlers
 
-    IToolHarvestAbility[] ABILITIES = { NONE, SILK, LUCK };
+    IToolHarvestAbility[] ABILITIES = { NONE, SILK, LUCK, SMELTER };
 
     static IToolHarvestAbility getByName(String name) {
         for (IToolHarvestAbility ability : ABILITIES) {
