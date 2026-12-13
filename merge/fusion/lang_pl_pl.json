@@ -1,0 +1,23 @@
+{
+  "block.hbm.fusion_component": "Superconducting BSCCO Coils",
+  "block.hbm.fusion_component.bscco_welded": "Welded BSCCO Coils",
+  "block.hbm.fusion_component.blanket": "Fusion Reactor Blanket",
+  "block.hbm.fusion_component.motor": "Fusion Reactor Piping",
+  "block.hbm.fusion_torus": "Fusion Reactor Vessel",
+  "block.hbm.fusion_klystron": "Klystron",
+  "block.hbm.fusion_klystron_creative": "Creative Klystron",
+  "block.hbm.fusion_hatch": "Duct Deco Block",
+  "block.hbm.struct_torus_core": "Fusion Reactor Vessel Core Component",
+  "container.hbm.fusion_torus": "Fusion Reactor Vessel",
+  "container.hbm.fusion_klystron": "Klystron",
+  "item.hbm.pellet_charged": "Ionized Particles",
+  "hbmfluid.air": "Compressed Air",
+  "hbmfluid.deuterium": "Deuter",
+  "hbmfluid.helium3": "Hel-3",
+  "hbmfluid.helium4": "Hel-4",
+  "hbmfluid.chlorine": "Gazowy chlor",
+  "hbmfluid.dhc": "Deuterated Hydrocarbon",
+  "hbmfluid.balefire": "Paliwo rakietowe BF",
+  "hbmfluid.amat": "Antymateria",
+  "hbmfluid.stellar_flux": "Stellar Flux"
+}

@@ -1,0 +1,23 @@
+{
+  "block.hbm.fusion_component": "Надпровідні котушки BSCCO",
+  "block.hbm.fusion_component.bscco_welded": "Заварені котушки BSCCO",
+  "block.hbm.fusion_component.blanket": "Ковдра термоядерного реактора",
+  "block.hbm.fusion_component.motor": "Трубопроводи термоядерного реактора",
+  "block.hbm.fusion_torus": "Камера термоядерного реактора",
+  "block.hbm.fusion_klystron": "Клістрон",
+  "block.hbm.fusion_klystron_creative": "Креативний клістрон",
+  "block.hbm.fusion_hatch": "Декоративний люк",
+  "block.hbm.struct_torus_core": "Основний компонент камери термоядерного реактора",
+  "container.hbm.fusion_torus": "Fusion Reactor Vessel",
+  "container.hbm.fusion_klystron": "Клістрон",
+  "item.hbm.pellet_charged": "Іонізовані частинки",
+  "hbmfluid.air": "Стиснене повітря",
+  "hbmfluid.deuterium": "Дейтерій",
+  "hbmfluid.helium3": "Гелій-3",
+  "hbmfluid.helium4": "Гелій-4",
+  "hbmfluid.chlorine": "Хлорний газ",
+  "hbmfluid.dhc": "Дейтерований вуглеводень",
+  "hbmfluid.balefire": "Ракетне BF паливо",
+  "hbmfluid.amat": "Антиматерія",
+  "hbmfluid.stellar_flux": "Зоряний флюс"
+}

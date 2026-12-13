@@ -1,0 +1,23 @@
+{
+  "block.hbm.fusion_component": "Supraleitende BSCCO-Spule",
+  "block.hbm.fusion_component.bscco_welded": "Verschweißte BSCCO-Spule",
+  "block.hbm.fusion_component.blanket": "Fusionsreaktor-Blanket",
+  "block.hbm.fusion_component.motor": "Fusionsreaktor-Verrohrung",
+  "block.hbm.fusion_torus": "Fusionsreaktor-Plasmagefäß",
+  "block.hbm.fusion_klystron": "Klystron",
+  "block.hbm.fusion_klystron_creative": "Kreativ-Klystron",
+  "block.hbm.fusion_hatch": "Fusionsreaktorzugriffsluke",
+  "block.hbm.struct_torus_core": "Fusionsreaktor-Plasmagefäß-Kernkomponente",
+  "container.hbm.fusion_torus": "Fusionsreaktor-Plasmagefäß",
+  "container.hbm.fusion_klystron": "Klystron",
+  "item.hbm.pellet_charged": "Ionisierte Partikel",
+  "hbmfluid.air": "Druckluft",
+  "hbmfluid.deuterium": "Deuterierter Kohlenwasserstoff",
+  "hbmfluid.helium3": "Helium-3",
+  "hbmfluid.helium4": "Helium-4",
+  "hbmfluid.chlorine": "Chlorgas",
+  "hbmfluid.dhc": "Deuterated Hydrocarbon",
+  "hbmfluid.balefire": "BF-Raketentreibstoff",
+  "hbmfluid.amat": "Antimaterie",
+  "hbmfluid.stellar_flux": "Sternenflux"
+}

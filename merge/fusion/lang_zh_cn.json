@@ -1,0 +1,23 @@
+{
+  "block.hbm.fusion_component": "BSCCO超导线圈",
+  "block.hbm.fusion_component.bscco_welded": "BSCCO超导线圈 (焊接)",
+  "block.hbm.fusion_component.blanket": "聚变反应堆内部覆层",
+  "block.hbm.fusion_component.motor": "聚变反应堆线路管道",
+  "block.hbm.fusion_torus": "聚变反应堆容器",
+  "block.hbm.fusion_klystron": "速调管",
+  "block.hbm.fusion_klystron_creative": "创造速调管",
+  "block.hbm.fusion_hatch": "聚变反应堆端口",
+  "block.hbm.struct_torus_core": "聚变反应堆容器核心组件",
+  "container.hbm.fusion_torus": "聚变反应堆容器",
+  "container.hbm.fusion_klystron": "速调管",
+  "item.hbm.pellet_charged": "电离粒子",
+  "hbmfluid.air": "压缩空气",
+  "hbmfluid.deuterium": "氘",
+  "hbmfluid.helium3": "氦-3",
+  "hbmfluid.helium4": "氦-4",
+  "hbmfluid.chlorine": "氯气",
+  "hbmfluid.dhc": "氘代烃",
+  "hbmfluid.balefire": "野火火箭燃料",
+  "hbmfluid.amat": "反物质",
+  "hbmfluid.stellar_flux": "星流浆"
+}

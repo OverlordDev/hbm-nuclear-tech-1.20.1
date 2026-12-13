@@ -56,7 +56,10 @@ import java.util.Map;
  * {@link #PERFLUOROMETHYL_COLD} is 36 and {@link #PERFLUOROMETHYL_HOT} is 37. DIESEL, the oil
  * fractions, the electrolyser fluids, the fractioning products and the cracking fluids are
  * appended instead of taking their original table slots so the ids of the already-ported fluids
- * stay stable; the two ZIRNOX coolant types are appended after PAIN for the same reason.</p>
+ * stay stable; the two ZIRNOX coolant types are appended after PAIN for the same reason.
+ * The fusion fluids appended by the fusion slice are {@link #AIR} 38, {@link #DEUTERIUM} 39,
+ * {@link #HELIUM3} 40, {@link #HELIUM4} 41, {@link #CHLORINE} 42, {@link #DHC} 43,
+ * {@link #BALEFIRE} 44, {@link #AMAT} 45 and {@link #STELLAR_FLUX} 46.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
@@ -275,6 +278,41 @@ public final class HbmFluids {
      */
     public static final HbmFluid PERFLUOROMETHYL_HOT = create("PERFLUOROMETHYL_HOT", 0xB899DE, 250);
 
+    /**
+     * {@code Fluids.AIR}: colour 0xE7EAEB, room temperature and GASEOUS. Id 38. Appended for the
+     * fusion klystron's compressed-air cooling tank (the original AIR -> AIRBLAST heating step is
+     * not ported, see the class comment).
+     */
+    public static final HbmFluid AIR = create("AIR", 0xE7EAEB, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.DEUTERIUM}: colour 0x0000FF, room temperature, FT_Flammable(5,000),
+     * FT_Combustible(HIGH, 10,000) and GASEOUS. Id 39, the fusion torus fuel.
+     */
+    public static final HbmFluid DEUTERIUM = create("DEUTERIUM", 0x0000FF, HbmFluid.ROOM_TEMPERATURE);
+    /** {@code Fluids.HELIUM3}: colour 0xFCF0C4, room temperature and GASEOUS. Id 40. */
+    public static final HbmFluid HELIUM3 = create("HELIUM3", 0xFCF0C4, HbmFluid.ROOM_TEMPERATURE);
+    /** {@code Fluids.HELIUM4}: colour 0xE54B0A, room temperature and GASEOUS. Id 41. */
+    public static final HbmFluid HELIUM4 = create("HELIUM4", 0xE54B0A, HbmFluid.ROOM_TEMPERATURE);
+    /** {@code Fluids.CHLORINE}: colour 0xBAB572, room temperature, GASEOUS and FT_Corrosive(25). Id 42. */
+    public static final HbmFluid CHLORINE = create("CHLORINE", 0xBAB572, HbmFluid.ROOM_TEMPERATURE);
+    /** {@code Fluids.DHC}: colour 0xD2AFFF, room temperature and GASEOUS. Id 43. */
+    public static final HbmFluid DHC = create("DHC", 0xD2AFFF, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.BALEFIRE}: colour 0x28e02e, 1,500 K, FT_Corrosive(50), FT_Flammable(1,000,000),
+     * FT_Combustible(HIGH, 2,500,000), LIQUID, VISCOUS and P_FUEL. Id 44.
+     */
+    public static final HbmFluid BALEFIRE = create("BALEFIRE", 0x28E02E, 1_500);
+    /**
+     * {@code Fluids.AMAT}: colour 0x010101, room temperature and GASEOUS. Id 45. The original
+     * antimatter trait ({@code Fluids.ANTI}) is not ported, so only the gas trait is applied.
+     */
+    public static final HbmFluid AMAT = create("AMAT", 0x010101, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.STELLAR_FLUX}: colour 0xE300FF, room temperature and GASEOUS. Id 46. The
+     * original antimatter trait is not ported, like {@link #AMAT}.
+     */
+    public static final HbmFluid STELLAR_FLUX = create("STELLAR_FLUX", 0xE300FF, HbmFluid.ROOM_TEMPERATURE);
+
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
     public static final FT_Viscous VISCOUS = new FT_Viscous();
@@ -369,6 +407,19 @@ public final class HbmFluids {
                 .addStep(300, 1, PERFLUOROMETHYL, 1));
         PERFLUOROMETHYL_HOT.addTraits(LIQUID, new FT_Coolable(PERFLUOROMETHYL, 1, 1, 300)
                 .setEff(CoolingType.HEATEXCHANGER, 1.0D));
+
+        // Fusion fluids, appended after the perfluoromethyl coolant trio so the ids above stay
+        // stable. Original constructor-table traits, except the antimatter trait which is not ported.
+        AIR.addTraits(GASEOUS);
+        DEUTERIUM.addTraits(new FT_Flammable(5_000), new FT_Combustible(FuelGrade.HIGH, 10_000), GASEOUS);
+        HELIUM3.addTraits(GASEOUS);
+        HELIUM4.addTraits(GASEOUS);
+        CHLORINE.addTraits(GASEOUS, new FT_Corrosive(25));
+        DHC.addTraits(GASEOUS);
+        BALEFIRE.addTraits(new FT_Corrosive(50), new FT_Flammable(1_000_000),
+                new FT_Combustible(FuelGrade.HIGH, 2_500_000), LIQUID, VISCOUS, P_FUEL);
+        AMAT.addTraits(GASEOUS);
+        STELLAR_FLUX.addTraits(GASEOUS);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

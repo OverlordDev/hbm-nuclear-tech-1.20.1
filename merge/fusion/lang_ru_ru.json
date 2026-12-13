@@ -1,0 +1,23 @@
+{
+  "block.hbm.fusion_component": "Сверхпроводящие катушки (ВСКОМ)",
+  "block.hbm.fusion_component.bscco_welded": "Сваренные катушки (ВСКОМ)",
+  "block.hbm.fusion_component.blanket": "Защитный слой термоядерного реактора",
+  "block.hbm.fusion_component.motor": "Жидкостная логистика (Термоядерный реактор)",
+  "block.hbm.fusion_torus": "Основная камера (Термоядерный реактор)",
+  "block.hbm.fusion_klystron": "Клистрон (Термоядерный реактор)",
+  "block.hbm.fusion_klystron_creative": "Творческий клистрон (Термоядерный реактор)",
+  "block.hbm.fusion_hatch": "Люк доступа термоядерного реактора",
+  "block.hbm.struct_torus_core": "Ядро основной камеры (Термоядерный реактор)",
+  "container.hbm.fusion_torus": "Термоядерный реактор",
+  "container.hbm.fusion_klystron": "Клистрон",
+  "item.hbm.pellet_charged": "Ионизированные частицы",
+  "hbmfluid.air": "Сжатый воздух",
+  "hbmfluid.deuterium": "Дейтерий",
+  "hbmfluid.helium3": "Гелий-3",
+  "hbmfluid.helium4": "Гелий-4",
+  "hbmfluid.chlorine": "Хлор",
+  "hbmfluid.dhc": "Дейтерированный углеводород",
+  "hbmfluid.balefire": "Ракетное жар-топливо",
+  "hbmfluid.amat": "Антиматерия",
+  "hbmfluid.stellar_flux": "Звёздная материя"
+}

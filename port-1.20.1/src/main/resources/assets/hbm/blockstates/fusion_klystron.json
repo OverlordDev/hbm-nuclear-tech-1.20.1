@@ -1,0 +1,8 @@
+{
+  "variants": {
+    "facing=north": {"model": "hbm:block/fusion_klystron"},
+    "facing=east": {"model": "hbm:block/fusion_klystron", "y": 90},
+    "facing=south": {"model": "hbm:block/fusion_klystron", "y": 180},
+    "facing=west": {"model": "hbm:block/fusion_klystron", "y": 270}
+  }
+}

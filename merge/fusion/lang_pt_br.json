@@ -1,0 +1,23 @@
+{
+  "block.hbm.fusion_component": "Bobinas BSCCO Supercondutoras",
+  "block.hbm.fusion_component.bscco_welded": "Bobinas BSCCO Soldadas",
+  "block.hbm.fusion_component.blanket": "Manta do Reator de Fusão",
+  "block.hbm.fusion_component.motor": "Tubulação do Reator de Fusão",
+  "block.hbm.fusion_torus": "Vaso do Reator de Fusão",
+  "block.hbm.fusion_klystron": "Klystron",
+  "block.hbm.fusion_klystron_creative": "Klystron Criativo",
+  "block.hbm.fusion_hatch": "Bloco Decorativo de Duto",
+  "block.hbm.struct_torus_core": "Componente Central do Vaso do Reator de Fusão",
+  "container.hbm.fusion_torus": "Vaso do Reator de Fusão",
+  "container.hbm.fusion_klystron": "Klystron",
+  "item.hbm.pellet_charged": "Partículas Ionizadas",
+  "hbmfluid.air": "Ar Comprimido",
+  "hbmfluid.deuterium": "Deutério",
+  "hbmfluid.helium3": "Hélio-3",
+  "hbmfluid.helium4": "Hélio-4",
+  "hbmfluid.chlorine": "Gás Cloro",
+  "hbmfluid.dhc": "Hidrocarboneto Deuterado",
+  "hbmfluid.balefire": "Combustível de Foguete BF",
+  "hbmfluid.amat": "Antimatéria",
+  "hbmfluid.stellar_flux": "Fluxo Estelar"
+}

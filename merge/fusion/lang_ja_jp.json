@@ -1,0 +1,23 @@
+{
+  "block.hbm.fusion_component": "超電導BSCCOコイル部品",
+  "block.hbm.fusion_component.bscco_welded": "溶接BSCCOコイル部品",
+  "block.hbm.fusion_component.blanket": "核融合炉用ブランケット部品",
+  "block.hbm.fusion_component.motor": "核融合炉用配管部品",
+  "block.hbm.fusion_torus": "核融合炉中心容器",
+  "block.hbm.fusion_klystron": "クライストロン",
+  "block.hbm.fusion_klystron_creative": "クリエイティブ専用クライストロン",
+  "block.hbm.fusion_hatch": "導管装飾ブロック",
+  "block.hbm.struct_torus_core": "核融合炉中心容器コア部品",
+  "container.hbm.fusion_torus": "核融合炉中心容器",
+  "container.hbm.fusion_klystron": "クライストロン",
+  "item.hbm.pellet_charged": "イオン化粒子",
+  "hbmfluid.air": "圧縮空気",
+  "hbmfluid.deuterium": "重水素",
+  "hbmfluid.helium3": "ヘリウム3",
+  "hbmfluid.helium4": "ヘリウム4",
+  "hbmfluid.chlorine": "塩素ガス",
+  "hbmfluid.dhc": "重水素化炭化水素",
+  "hbmfluid.balefire": "ベールファイアロケット燃料",
+  "hbmfluid.amat": "反物質",
+  "hbmfluid.stellar_flux": "恒星フラックス"
+}

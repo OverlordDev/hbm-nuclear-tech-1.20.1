@@ -1,0 +1,52 @@
+Fusion stage 1 verification
+Command: .\gradlew.bat build runGameTestServer --console=plain
+Worktree: C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-fusion/port-1.20.1
+Baseline before this slice: 862 tests (848 stage 1-2 + 14 RBMK stage 3)
+
+Key result lines:
+> [02:09:33] [Server thread/INFO] [minecraft/GameTestServer]: 874 tests are now running!
+> [02:10:13] [Server thread/INFO] [minecraft/GameTestServer]: ========= 874 GAME TESTS COMPLETE ======================
+> [02:10:13] [Server thread/INFO] [minecraft/GameTestServer]: All 874 required tests passed :)
+> BUILD SUCCESSFUL in 1m 31s
+
+Tail (progress bars removed):
+[02:09:28] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 90%
+[02:09:28] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 98%
+[02:09:28] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 10591 ms
+[02:09:28] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[02:09:28] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[02:09:33] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
+[02:09:33] [Server thread/INFO] [minecraft/GameTestServer]: 874 tests are now running!
+[02:09:33] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4669ms or 93 ticks behind
+[02:09:37] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+deco family counts: gneiss=4 cmb=2 meteor=9 jungle=3 ground=6 deco_metal=11 waste=17 total=52 (tool/loot pairs=11)
+[02:09:43] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (100 tests)...
+[02:09:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:4' (100 tests)...
+[02:09:54] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:5' (100 tests)...
+ore count table: scorched=3 schist=5 total=8 generated=5
+[02:09:58] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:6' (100 tests)...
+[02:10:03] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:7' (100 tests)...
+[02:10:08] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:8' (100 tests)...
+[02:10:12] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:9' (74 tests)...
+[02:10:13] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/7658, l='ServerLevel[world]', x=68.50, y=-57.50, z=1918.50] died, message: 'Villager blew up'
+[02:10:13] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/7661, l='ServerLevel[world]', x=70.50, y=-57.50, z=1918.50] died, message: 'Villager blew up'
+[02:10:13] [Server thread/INFO] [minecraft/GameTestServer]: ========= 874 GAME TESTS COMPLETE ======================
+[02:10:13] [Server thread/INFO] [minecraft/GameTestServer]: All 874 required tests passed :)
+[02:10:13] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[02:10:13] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[02:10:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[02:10:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[02:10:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:10:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:10:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:10:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[02:10:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02:10:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02:10:21] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[02:10:21] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-fusion/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 31s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.

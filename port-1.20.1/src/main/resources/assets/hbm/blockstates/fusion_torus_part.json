@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "variant=0": {"model": "hbm:block/fusion_component_bscco_welded"},
+    "variant=1": {"model": "hbm:block/fusion_component_blanket"},
+    "variant=2": {"model": "hbm:block/fusion_component_motor"}
+  }
+}
