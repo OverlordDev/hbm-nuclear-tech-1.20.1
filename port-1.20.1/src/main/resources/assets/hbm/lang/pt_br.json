@@ -1841,5 +1841,13 @@
   "hbmfluid.dhc": "Hidrocarboneto Deuterado",
   "hbmfluid.balefire": "Combustível de Foguete BF",
   "hbmfluid.amat": "Antimatéria",
-  "hbmfluid.stellar_flux": "Fluxo Estelar"
+  "hbmfluid.stellar_flux": "Fluxo Estelar",
+  "item.hbm.screwdriver": "Chave de Fenda",
+  "item.hbm.screwdriver_desh": "Chave de Fenda de Desh",
+  "item.hbm.hand_drill": "Perfuratriz Manual",
+  "item.hbm.hand_drill_desh": "Perfuratriz Manual de Desh",
+  "item.hbm.blowtorch": "Maçarico",
+  "item.hbm.acetylene_torch": "Maçarico de Solda de Acetileno",
+  "item.hbm.chainsaw": "Motosserra",
+  "weapon.ability.chainsaw": "Mataserra"
 }

@@ -1839,5 +1839,13 @@
   "hbmfluid.dhc": "重水素化炭化水素",
   "hbmfluid.balefire": "ベールファイアロケット燃料",
   "hbmfluid.amat": "反物質",
-  "hbmfluid.stellar_flux": "恒星フラックス"
+  "hbmfluid.stellar_flux": "恒星フラックス",
+  "item.hbm.screwdriver": "スクリュードライバー",
+  "item.hbm.screwdriver_desh": "デッシュのスクリュードライバー",
+  "item.hbm.hand_drill": "ハンドドリル",
+  "item.hbm.hand_drill_desh": "デッシュのハンドドリル",
+  "item.hbm.blowtorch": "溶接トーチ",
+  "item.hbm.acetylene_torch": "アセチレン溶接トーチ",
+  "item.hbm.chainsaw": "チェーンソー",
+  "weapon.ability.chainsaw": "痛いゾー"
 }

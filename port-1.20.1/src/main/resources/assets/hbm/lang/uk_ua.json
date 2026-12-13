@@ -1839,5 +1839,13 @@
   "hbmfluid.dhc": "Дейтерований вуглеводень",
   "hbmfluid.balefire": "Ракетне BF паливо",
   "hbmfluid.amat": "Антиматерія",
-  "hbmfluid.stellar_flux": "Зоряний флюс"
+  "hbmfluid.stellar_flux": "Зоряний флюс",
+  "item.hbm.screwdriver": "Викрутка",
+  "item.hbm.screwdriver_desh": "Деш викрутка",
+  "item.hbm.hand_drill": "Ручне свердло",
+  "item.hbm.hand_drill_desh": "Ручне деш свердло",
+  "item.hbm.blowtorch": "Паяльна лампа",
+  "item.hbm.acetylene_torch": "Ацетиленовий зварювальний пальник",
+  "item.hbm.chainsaw": "Бензопила",
+  "weapon.ability.chainsaw": "Болепила"
 }

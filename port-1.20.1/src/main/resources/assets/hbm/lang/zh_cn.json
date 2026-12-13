@@ -1839,5 +1839,13 @@
   "hbmfluid.dhc": "氘代烃",
   "hbmfluid.balefire": "野火火箭燃料",
   "hbmfluid.amat": "反物质",
-  "hbmfluid.stellar_flux": "星流浆"
+  "hbmfluid.stellar_flux": "星流浆",
+  "item.hbm.screwdriver": "螺丝刀",
+  "item.hbm.screwdriver_desh": "Desh螺丝刀",
+  "item.hbm.hand_drill": "手钻",
+  "item.hbm.hand_drill_desh": "Desh手钻",
+  "item.hbm.blowtorch": "喷灯",
+  "item.hbm.acetylene_torch": "乙炔焊罐",
+  "item.hbm.chainsaw": "链锯",
+  "weapon.ability.chainsaw": "痛苦面“锯”"
 }

@@ -1839,5 +1839,13 @@
   "hbmfluid.dhc": "Дейтерированный углеводород",
   "hbmfluid.balefire": "Ракетное жар-топливо",
   "hbmfluid.amat": "Антиматерия",
-  "hbmfluid.stellar_flux": "Звёздная материя"
+  "hbmfluid.stellar_flux": "Звёздная материя",
+  "item.hbm.screwdriver": "Отвёртка",
+  "item.hbm.screwdriver_desh": "Деш-отвёртка",
+  "item.hbm.hand_drill": "Ручная дрель",
+  "item.hbm.hand_drill_desh": "Ручная деш-дрель",
+  "item.hbm.blowtorch": "Паяльная лампа",
+  "item.hbm.acetylene_torch": "Ацетиленовая сварочная горелка",
+  "item.hbm.chainsaw": "Бензопила",
+  "weapon.ability.chainsaw": "Бензоболь"
 }

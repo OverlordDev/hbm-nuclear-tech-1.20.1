@@ -1828,5 +1828,13 @@
   "hbmfluid.dhc": "Deuterated Hydrocarbon",
   "hbmfluid.balefire": "Paliwo rakietowe BF",
   "hbmfluid.amat": "Antymateria",
-  "hbmfluid.stellar_flux": "Stellar Flux"
+  "hbmfluid.stellar_flux": "Stellar Flux",
+  "item.hbm.screwdriver": "Screwdriver",
+  "item.hbm.screwdriver_desh": "Desh Screwdriver",
+  "item.hbm.hand_drill": "Hand Drill",
+  "item.hbm.hand_drill_desh": "Desh Hand Drill",
+  "item.hbm.blowtorch": "Blowtorch",
+  "item.hbm.acetylene_torch": "Palnik acetylenowy",
+  "item.hbm.chainsaw": "Chainsaw",
+  "weapon.ability.chainsaw": "Painsaw"
 }

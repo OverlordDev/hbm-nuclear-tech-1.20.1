@@ -1819,5 +1819,13 @@
   "hbmfluid.dhc": "Deuterated Hydrocarbon",
   "hbmfluid.balefire": "BF Rocket Fuel",
   "hbmfluid.amat": "Antimatière",
-  "hbmfluid.stellar_flux": "Stellar Flux"
+  "hbmfluid.stellar_flux": "Stellar Flux",
+  "item.hbm.screwdriver": "Tournevis",
+  "item.hbm.screwdriver_desh": "Desh Screwdriver",
+  "item.hbm.hand_drill": "Hand Drill",
+  "item.hbm.hand_drill_desh": "Desh Hand Drill",
+  "item.hbm.blowtorch": "Blowtorch",
+  "item.hbm.acetylene_torch": "Acetylene Welding Torch",
+  "item.hbm.chainsaw": "Tronçonneuse",
+  "weapon.ability.chainsaw": "Painsaw"
 }
