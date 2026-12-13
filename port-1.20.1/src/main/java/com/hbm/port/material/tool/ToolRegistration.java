@@ -1,6 +1,7 @@
 package com.hbm.port.material.tool;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.item.bobmazon.BobmazonRegistration;
 import com.hbm.port.material.tool.ability.IToolAreaAbility;
 import com.hbm.port.material.tool.ability.IToolHarvestAbility;
 import com.hbm.port.material.tool.ability.IWeaponAbility;
@@ -103,6 +104,9 @@ public final class ToolRegistration {
         registered = true;
         ITEMS.register(modBus);
         SpecialToolRegistration.register(modBus);
+        // The original ItemCatalog lives in com.hbm.items.tool; the catalog slice is chained here
+        // because HbmPort is owned by the merge step.
+        BobmazonRegistration.register(modBus);
         modBus.addListener(ToolRegistration::addCreativeItems);
     }
 

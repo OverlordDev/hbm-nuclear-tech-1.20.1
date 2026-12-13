@@ -1,0 +1,185 @@
+package com.hbm.port.item.bobmazon;
+
+import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+/**
+ * Port of {@code com.hbm.handler.BobmazonOfferFactory}.
+ *
+ * <p>The two original lists are kept in their original order. So that no offer changes its
+ * meaning, every entry carries its original statement index in {@link #sourceIndex} and every
+ * offer whose item is not registered in the port is listed in {@link #STANDARD_SKIPPED} or
+ * {@link #SPECIAL_SKIPPED} with that same index. The retained offers are only the ones whose exact
+ * original item exists in the port; prices, stack sizes, ratings and requirements are unchanged.</p>
+ *
+ * <p>Pages are the original fixed three offers per page: {@code pageCount = (size - 1) / 3} in
+ * integer arithmetic, exactly like {@code GUIScreenBobmazon.getPageCount()}. Because removed
+ * offers close the gaps in the list, a retained offer can move to an earlier page than it had in
+ * the 1.7.10 catalog; the relative order is preserved and {@link Offer#sourceIndex()} records the
+ * original position.</p>
+ */
+public final class BobmazonOffers {
+    /** {@code GUIScreenBobmazon.Requirement}; the achievement behind each value is not ported. */
+    public enum Requirement { NONE, STEEL, ASSEMBLY, CHEMICS, OIL, NUCLEAR, HIDDEN }
+
+    /** The two original catalogs: {@code ModItems.bobmazon} and {@code ModItems.bobmazon_hidden}. */
+    public enum CatalogKind { STANDARD, SPECIAL }
+
+    /** One original offer: item id, stack size, requirement, price in caps and original rating. */
+    public record Offer(String itemId, int count, Requirement requirement, int cost, int rating,
+                        int sourceIndex) {
+        public Item item() {
+            ResourceLocation id = ResourceLocation.tryParse(this.itemId);
+            return id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
+        }
+
+        public ItemStack stack() {
+            return new ItemStack(this.item(), this.count);
+        }
+
+        /** The original {@code rating * 4 - 1} bar width; 0 (the default rating) gives -1. */
+        public int ratingBar() {
+            return this.rating * 4 - 1;
+        }
+
+        /** Original default text of the three-argument {@code Offer} constructor. */
+        public String comment() {
+            return "No Ratings";
+        }
+
+        public String author() {
+            return "";
+        }
+    }
+
+    /** One original offer omitted from the port, with the number of source entries it stands for. */
+    public record Skipped(int sourceIndex, String item, int offers, String reason) { }
+
+    public static final int PAGE_SIZE = 3;
+
+    /**
+     * Retained standard offers in original order: torch, MRE, nitra, geiger counter, jungle sapling.
+     * The other 29 standard entries need items or blocks the port does not have.
+     */
+    public static final List<Offer> STANDARD = List.of(
+            offer("minecraft:torch", 64, Requirement.NONE, 2, 0, 0),
+            offer("hbm:definitelyfood", 16, Requirement.NONE, 4, 0, 1),
+            offer("hbm:nitra", 4, Requirement.CHEMICS, 16, 0, 2),
+            offer("hbm:geiger_counter", 1, Requirement.NONE, 16, 0, 4),
+            offer("minecraft:jungle_sapling", 1, Requirement.STEEL, 12, 9, 10));
+
+    public static final List<Skipped> STANDARD_SKIPPED = List.of(
+            new Skipped(3, "gun_kit_1", 1, "item not ported"),
+            new Skipped(5, "matchstick", 1, "item not ported"),
+            new Skipped(6, "blueprint_folder:0", 1, "item not ported (the port has blueprints, not the two-subtype folder)"),
+            new Skipped(7, "blueprint_folder:1", 1, "item not ported (the port has blueprints, not the two-subtype folder)"),
+            new Skipped(8, "vending_machine:0", 1, "block not ported"),
+            new Skipped(9, "vending_machine:1", 1, "block not ported"),
+            new Skipped(11, "plant_flower:foxglove/tobacco/nightshade/weed/cd0", 5, "block not ported"),
+            new Skipped(16, "concrete_colored_ext x8", 8, "block not ported (only the 16 plain concrete colors exist)"),
+            new Skipped(17, "snowglobe x6", 6, "block not ported"),
+            new Skipped(18, "plushie x4", 4, "block not ported"));
+
+    /**
+     * Retained special offers in original order: the eight steel-tier ingots, tantalum, bismuth,
+     * schrabidium, dineutronium, U-235, Pu-239, the two hidden satellite items, the yharonite billet
+     * and electronium. Kits, loot crates, launcher structures and the custom NBT kits are omitted.
+     */
+    public static final List<Offer> SPECIAL = List.of(
+            offer("minecraft:iron_ingot", 64, Requirement.STEEL, 1, 0, 0),
+            offer("hbm:ingot_steel", 64, Requirement.STEEL, 1, 0, 1),
+            offer("hbm:ingot_copper", 64, Requirement.STEEL, 1, 0, 2),
+            offer("hbm:ingot_red_copper", 64, Requirement.STEEL, 1, 0, 3),
+            offer("hbm:ingot_titanium", 64, Requirement.STEEL, 1, 0, 4),
+            offer("hbm:ingot_tungsten", 64, Requirement.STEEL, 1, 0, 5),
+            offer("hbm:ingot_cobalt", 64, Requirement.STEEL, 1, 0, 6),
+            offer("hbm:ingot_desh", 64, Requirement.STEEL, 1, 0, 7),
+            offer("hbm:ingot_tantalium", 64, Requirement.STEEL, 5, 0, 8),
+            offer("hbm:ingot_bismuth", 16, Requirement.STEEL, 5, 0, 9),
+            offer("hbm:ingot_schrabidium", 16, Requirement.STEEL, 5, 0, 10),
+            offer("hbm:ingot_dineutronium", 1, Requirement.STEEL, 16, 0, 12),
+            offer("hbm:ingot_u235", 16, Requirement.STEEL, 1, 0, 15),
+            offer("hbm:ingot_pu239", 16, Requirement.STEEL, 1, 0, 16),
+            offer("hbm:sat_laser", 1, Requirement.HIDDEN, 8, 0, 41),
+            offer("hbm:sat_gerald", 1, Requirement.HIDDEN, 32, 0, 42),
+            offer("hbm:billet_yharonite", 4, Requirement.HIDDEN, 16, 0, 43),
+            offer("hbm:ingot_electronium", 1, Requirement.HIDDEN, 16, 0, 45));
+
+    public static final List<Skipped> SPECIAL_SKIPPED = List.of(
+            new Skipped(11, "ingot_euphemium", 1, "ingot not ported (only nugget, plate and powder exist)"),
+            new Skipped(13, "ingot_starmetal", 1, "item not ported"),
+            new Skipped(14, "ingot_semtex", 1, "item not ported"),
+            new Skipped(17, "ammo_container", 1, "item not ported"),
+            new Skipped(18, "nuke_starter_kit", 1, "kit item not ported"),
+            new Skipped(19, "nuke_advanced_kit", 1, "kit item not ported"),
+            new Skipped(20, "nuke_commercially_kit", 1, "kit item not ported"),
+            new Skipped(21, "boy_kit", 1, "kit item not ported"),
+            new Skipped(22, "prototype_kit", 1, "kit item not ported"),
+            new Skipped(23, "missile_kit", 1, "kit item not ported"),
+            new Skipped(24, "jetpack_vector", 1, "item not ported"),
+            new Skipped(25, "jetpack_tank", 1, "item not ported"),
+            new Skipped(26, "gun_kit_1", 1, "item not ported"),
+            new Skipped(27, "gun_kit_2", 1, "item not ported"),
+            new Skipped(28, "struct_launcher_core", 1, "block not ported"),
+            new Skipped(29, "struct_launcher_core_large", 1, "block not ported"),
+            new Skipped(30, "struct_launcher", 1, "block not ported"),
+            new Skipped(31, "struct_scaffold", 1, "block not ported"),
+            new Skipped(32, "loot_10", 1, "item not ported"),
+            new Skipped(33, "loot_15", 1, "item not ported"),
+            new Skipped(34, "loot_misc", 1, "item not ported"),
+            new Skipped(35, "crate_can", 1, "block not ported"),
+            new Skipped(36, "crate_ammo", 1, "block not ported"),
+            new Skipped(37, "crucible:3", 1, "damaged crucible sword not ported (the foundry crucible is a different block)"),
+            new Skipped(38, "spawn_chopper", 1, "item not ported"),
+            new Skipped(39, "spawn_worm", 1, "item not ported"),
+            new Skipped(40, "spawn_ufo", 1, "item not ported"),
+            new Skipped(44, "ingot_chainsteel", 1, "item not ported"),
+            new Skipped(46, "book_of_", 1, "item not ported"),
+            new Skipped(47, "mese_pickaxe", 1, "item not ported"),
+            new Skipped(48, "mysteryshovel", 1, "item not ported"),
+            new Skipped(49, "ntm_dirt", 1, "block not ported"),
+            new Skipped(50, "euphemium_kit", 1, "kit item not ported"),
+            new Skipped(51, "Fusion Man kit", 1, "ItemKitCustom with unported fusion, battery and red-power items"),
+            new Skipped(52, "Maid's Cleaning Utensils kit", 1, "ItemKitCustom with unported gun_m2 and ammo_standard"),
+            new Skipped(53, "The Nut Bucket kit", 1, "ItemKitNBT with unported rod_of_discord, canned_conserve and pipe_lead"),
+            new Skipped(54, "Frenchie's Reward kit", 1, "ItemKitNBT with unported RPA armour and gun_minigun_lacunae"));
+
+    private BobmazonOffers() { }
+
+    private static Offer offer(String itemId, int count, Requirement requirement, int cost, int rating,
+                               int sourceIndex) {
+        return new Offer(itemId, count, requirement, cost, rating, sourceIndex);
+    }
+
+    public static List<Offer> offers(CatalogKind kind) {
+        return kind == CatalogKind.STANDARD ? STANDARD : SPECIAL;
+    }
+
+    public static List<Skipped> skipped(CatalogKind kind) {
+        return kind == CatalogKind.STANDARD ? STANDARD_SKIPPED : SPECIAL_SKIPPED;
+    }
+
+    /** {@code GUIScreenBobmazon.getPageCount()}, including its integer division. */
+    public static int pageCount(CatalogKind kind) {
+        return (offers(kind).size() - 1) / PAGE_SIZE;
+    }
+
+    public static int pageOf(int index) {
+        return index / PAGE_SIZE;
+    }
+
+    public static int firstOfferOnPage(int page) {
+        return page * PAGE_SIZE;
+    }
+
+    /** Kept offers plus the source entries they replace; 34 standard and 55 special originally. */
+    public static int originalCount(CatalogKind kind) {
+        int count = offers(kind).size();
+        for (Skipped skipped : skipped(kind)) count += skipped.offers();
+        return count;
+    }
+}
