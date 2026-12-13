@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ball_dynamite"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:warhead_generic_small"
+  },
+  "duration": 100,
+  "power": 100
+}

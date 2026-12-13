@@ -1,0 +1,23 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/asbestos"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:string"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:asbestos_cloth",
+    "count": 4
+  },
+  "duration": 50,
+  "power": 100
+}

@@ -1,0 +1,30 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/tungsten"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/beryllium"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:fusion_component",
+    "count": 4,
+    "nbt": "{\"FusionVariant\":2,\"CustomModelData\":2}"
+  },
+  "duration": 100,
+  "power": 100
+}

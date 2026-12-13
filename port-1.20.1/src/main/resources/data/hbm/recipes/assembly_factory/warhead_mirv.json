@@ -1,0 +1,44 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_titanium"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_lead"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "hbm:billet_pu239"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ball_tatb"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller_advanced"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:warhead_mirv"
+  },
+  "duration": 600,
+  "power": 100,
+  "fluid_input": {
+    "fluid": "DEUTERIUM",
+    "amount": 4000
+  }
+}

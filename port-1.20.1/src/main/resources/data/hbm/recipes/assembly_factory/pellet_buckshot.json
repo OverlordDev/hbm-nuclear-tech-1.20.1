@@ -1,0 +1,16 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/lead"
+      },
+      "count": 6
+    }
+  ],
+  "output": {
+    "item": "hbm:pellet_buckshot"
+  },
+  "duration": 50,
+  "power": 100
+}

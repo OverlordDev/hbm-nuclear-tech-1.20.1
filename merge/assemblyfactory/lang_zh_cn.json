@@ -1,0 +1,7 @@
+{
+  "tile.machine_assembly_factory.name": "大型装配厂",
+  "tile.machine_assembly_factory.desc": "可处理四个配方的装配厂。$配方处理速度更快。$但也需要消耗更多电量。$需要水来运行。$会产生低压蒸汽。",
+  "container.machineAssemblyFactory": "大型装配厂",
+  "block.hbm.machine_assembly_factory": "大型装配厂",
+  "container.hbm.machineAssemblyFactory": "大型装配厂"
+}

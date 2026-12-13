@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_fluidtank"
+  },
+  "duration": 200,
+  "power": 100
+}
