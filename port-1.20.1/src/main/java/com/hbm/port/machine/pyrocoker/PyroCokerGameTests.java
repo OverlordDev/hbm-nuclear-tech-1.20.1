@@ -316,8 +316,9 @@ public class PyroCokerGameTests {
         if (CokerRecipes.all(level).size() != 7) {
             helper.fail("The coker loaded " + CokerRecipes.all(level).size() + " entries instead of 7"); return;
         }
-        if (CokerRecipes.find(level, HbmFluids.fromName("COALCREOSOTE")) != null
-                || !HbmFluids.fromName("COALCREOSOTE").isNone()) {
+        // COALCREOSOTE is ported by the utility-machine slice (combination oven) since this test
+        // was written; the coker still must not own a creosote recipe.
+        if (CokerRecipes.find(level, HbmFluids.fromName("COALCREOSOTE")) != null) {
             helper.fail("COALCREOSOTE was invented for the ported coker"); return;
         }
 

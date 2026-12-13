@@ -2,6 +2,7 @@ package com.hbm.port;
 
 import com.hbm.port.block.deco.Deco2Registration;
 import com.hbm.port.block.bomb.ExplosivesRegistration;
+import com.hbm.port.block.bomb.nuke.NukeBombRegistration;
 import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.deco.SlabRegistration;
 import com.hbm.port.block.deco.StairsRegistration;
@@ -88,6 +89,7 @@ import com.hbm.port.machine.radutil.RadUtilRegistration;
 import com.hbm.port.machine.satellite.SatelliteRegistration;
 import com.hbm.port.machine.silex.SilexRegistration;
 import com.hbm.port.machine.turret.TurretRegistration;
+import com.hbm.port.machine.utilmachines.UtilMachinesRegistration;
 import com.hbm.port.machine.workshop.WorkshopRegistration;
 import com.hbm.port.pollution.PollutionRegistration;
 import com.hbm.port.missile.MissileRegistration;
@@ -289,6 +291,7 @@ public class HbmPort {
         IronFurnaceRegistration.register(modBus);
         AnvilRegistration.register(modBus);
         ExplosivesRegistration.register(modBus);
+        NukeBombRegistration.register(modBus);
         DecoRegistration.register(modBus);
         Deco2Registration.register(modBus);
         SlabRegistration.register(modBus);
@@ -322,6 +325,7 @@ public class HbmPort {
         SatelliteRegistration.register(modBus);
         SilexRegistration.register(modBus);
         TurretRegistration.register(modBus);
+        UtilMachinesRegistration.register(modBus);
         WorkshopRegistration.register(modBus);
         PollutionRegistration.register(modBus);
         MissileRegistration.register(modBus);

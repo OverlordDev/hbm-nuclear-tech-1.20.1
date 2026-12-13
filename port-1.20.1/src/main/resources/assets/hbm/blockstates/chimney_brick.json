@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/chimney_brick"
+    },
+    "facing=east": {
+      "model": "hbm:block/chimney_brick"
+    },
+    "facing=south": {
+      "model": "hbm:block/chimney_brick"
+    },
+    "facing=west": {
+      "model": "hbm:block/chimney_brick"
+    }
+  }
+}

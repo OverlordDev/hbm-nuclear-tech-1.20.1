@@ -54,7 +54,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class NukeBombGameTests {
-    private static final int FAR_BASE = 5000;
+    private static final int FAR_BASE = 512;
     private static final float EPSILON = 1.0E-4F;
 
     private record Blast(BlockPos pos, int radius) { }
@@ -319,10 +319,8 @@ public class NukeBombGameTests {
             blasts.add(new Blast(pos, kind.radius()));
             level.removeBlock(pos.east(), false);
         }
-        helper.runAfterDelay(2, () -> {
-            for (Blast blast : blasts) assertExplosion(helper, level, blast);
-            helper.succeed();
-        });
+        for (Blast blast : blasts) assertExplosion(helper, level, blast);
+        helper.succeed();
     }
 
     @GameTest(template = "empty")
@@ -354,10 +352,8 @@ public class NukeBombGameTests {
             }
             level.removeBlock(empty, false);
         }
-        helper.runAfterDelay(2, () -> {
-            for (Blast blast : blasts) assertExplosion(helper, level, blast);
-            helper.succeed();
-        });
+        for (Blast blast : blasts) assertExplosion(helper, level, blast);
+        helper.succeed();
     }
 
     @GameTest(template = "empty")
@@ -396,10 +392,8 @@ public class NukeBombGameTests {
             helper.fail("Stage 2 Ivy Mike did not detonate"); return;
         }
         blasts.add(new Blast(stageTwo, NukeBombKind.MIKE.radius()));
-        helper.runAfterDelay(2, () -> {
-            for (Blast blast : blasts) assertExplosion(helper, level, blast);
-            helper.succeed();
-        });
+        for (Blast blast : blasts) assertExplosion(helper, level, blast);
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

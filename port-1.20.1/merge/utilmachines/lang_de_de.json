@@ -1,0 +1,17 @@
+{
+  "block.hbm.furnace_combination": "Kombinationsofen",
+  "block.hbm.furnace_combination.desc": "Großer Ofen welcher Holzhokle und Kohlekoks herstellen kann.\nErzeugt flüssige Nebenprodukte.\nWärmetransferrate: ΔT*0.25 TU/t",
+  "block.hbm.machine_fracking_tower": "Hydraulischer Frackingturm",
+  "block.hbm.chimney_brick": "Schornstein",
+  "block.hbm.chimney_brick.desc": "Kann mit Abgasrohren verbunden werden\nReduziert Abgas um 75%",
+  "block.hbm.chimney_industrial": "Industrieschornstein",
+  "block.hbm.chimney_industrial.desc": "Kann mit Abgasrohren verbunden werden\nReduziert Abgas um 90%",
+  "container.hbm.furnaceCombination": "Kombinationsofen",
+  "container.hbm.frackingTower": "Hydraulischer Frackingturm",
+  "hbmfluid.coalcreosote": "Kohleteer-Kreosot",
+  "hbmfluid.woodoil": "Holzöl",
+  "hbmfluid.mercury": "Quecksilber",
+  "hbmfluid.lye": "Lye",
+  "hbmfluid.sodium": "Flüssiges Natrium",
+  "hbmfluid.ethanol": "Ethanol"
+}

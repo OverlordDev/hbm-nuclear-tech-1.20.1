@@ -1,0 +1,17 @@
+{
+  "block.hbm.furnace_combination": "Коксовая печь",
+  "block.hbm.furnace_combination.desc": "Большая печь которая производит древесный уголь и угольный кокс.\nВыделяет жидкостные побочные продукты.\nСкорость теплопередачи: ΔT*0.25 TU/t",
+  "block.hbm.machine_fracking_tower": "Башня гидроразрыва пласта",
+  "block.hbm.chimney_brick": "Дымовая труба",
+  "block.hbm.chimney_brick.desc": "Подсоединяется с помощью выхлопных труб к машинам\nСокращает выбросы загрязняющих веществ на 75%",
+  "block.hbm.chimney_industrial": "Промышленная дымовая труба",
+  "block.hbm.chimney_industrial.desc": "Подсоединяется с помощью выхлопных труб к машинам\nСокращает выбросы загрязняющих веществ на 90%",
+  "container.hbm.furnaceCombination": "Коксовая печь",
+  "container.hbm.frackingTower": "Гидроразрыв",
+  "hbmfluid.coalcreosote": "Креозот из угольной смолы",
+  "hbmfluid.woodoil": "Древесное масло",
+  "hbmfluid.mercury": "Ртуть",
+  "hbmfluid.lye": "Щёлок",
+  "hbmfluid.sodium": "Жидкий натрий",
+  "hbmfluid.ethanol": "Этанол"
+}

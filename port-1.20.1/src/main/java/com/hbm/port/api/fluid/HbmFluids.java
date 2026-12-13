@@ -346,6 +346,37 @@ public final class HbmFluids {
      * coker's gaseous byproduct and the pyro oven's {@code GAS_COKER -> REFORMGAS} input.
      */
     public static final HbmFluid GAS_COKER = create("GAS_COKER", 0xDEF4CA, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.COALCREOSOTE}: colour 0x51694F, room temperature, LIQUID, VISCOUS and P_OIL.
+     * Id 54, the combination oven's coal byproduct. Appended after GAS_COKER so every earlier id
+     * stays stable.
+     */
+    public static final HbmFluid COALCREOSOTE = create("COALCREOSOTE", 0x51694F, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.WOODOIL}: colour 0x847D54, room temperature, LIQUID, VISCOUS and P_OIL. Id 55,
+     * the combination oven's wood byproduct.
+     */
+    public static final HbmFluid WOODOIL = create("WOODOIL", 0x847D54, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.MERCURY}: colour 0x808080, room temperature, LIQUID and the deprecated
+     * {@code FT_Poison(false, 2)}. Id 56, the cinnabar byproduct.
+     */
+    public static final HbmFluid MERCURY = create("MERCURY", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.LYE}: colour 0xFFECCC, room temperature, LIQUID, {@code FT_Corrosive(40)} and
+     * the original {@code EnumSymbol.ACID}. Id 57, the cryolite byproduct.
+     */
+    public static final HbmFluid LYE = create("LYE", 0xFFECCC, HbmFluid.ROOM_TEMPERATURE).withAcid();
+    /**
+     * {@code Fluids.SODIUM}: colour 0xCCD4D5, {@code setTemp(400)}, LIQUID and VISCOUS. Id 58, the
+     * sodium dust byproduct.
+     */
+    public static final HbmFluid SODIUM = create("SODIUM", 0xCCD4D5, 400);
+    /**
+     * {@code Fluids.ETHANOL}: colour 0xE0FFFF, room temperature, {@code FT_Flammable(75,000)},
+     * {@code FT_Combustible(HIGH, 200,000)}, LIQUID and P_FUEL. Id 59, the sugar cane byproduct.
+     */
+    public static final HbmFluid ETHANOL = create("ETHANOL", 0xE0FFFF, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -467,6 +498,15 @@ public final class HbmFluids {
         OIL_COKER.addTraits(LIQUID, VISCOUS, P_OIL);
         NAPHTHA_COKER.addTraits(LIQUID, VISCOUS, P_OIL);
         GAS_COKER.addTraits(GASEOUS, P_GAS);
+
+        // Combination oven byproducts, appended after the coker byproducts (original constructor
+        // table: Fluids.COALCREOSOTE, WOODOIL, MERCURY, LYE, SODIUM and ETHANOL).
+        COALCREOSOTE.addTraits(LIQUID, VISCOUS, P_OIL);
+        WOODOIL.addTraits(LIQUID, VISCOUS, P_OIL);
+        MERCURY.addTraits(LIQUID, new FT_Poison(false, 2));
+        LYE.addTraits(LIQUID, new FT_Corrosive(40));
+        SODIUM.addTraits(LIQUID, VISCOUS);
+        ETHANOL.addTraits(new FT_Flammable(75_000), new FT_Combustible(FuelGrade.HIGH, 200_000), LIQUID, P_FUEL);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

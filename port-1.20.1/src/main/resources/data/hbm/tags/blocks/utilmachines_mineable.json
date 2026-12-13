@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:furnace_combination",
+    "hbm:machine_fracking_tower",
+    "hbm:chimney_brick",
+    "hbm:chimney_industrial",
+    "hbm:furnace_combination_part",
+    "hbm:machine_fracking_tower_part",
+    "hbm:chimney_brick_part",
+    "hbm:chimney_industrial_part"
+  ]
+}
