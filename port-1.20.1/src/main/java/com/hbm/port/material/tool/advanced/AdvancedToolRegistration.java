@@ -22,8 +22,6 @@ import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
@@ -48,7 +46,6 @@ import net.minecraftforge.registries.RegisterEvent;
  * registry event, because 1.20.1 Forge creates an intrusive holder in the item constructor and the
  * registry is frozen outside that event.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class AdvancedToolRegistration {
     /** Vanilla 1.20.1 attack speed of the diamond tool of each class; 1.7.10 had no attack speed. */
     public static final float SWORD_SPEED = -2.4F;
@@ -128,7 +125,6 @@ public final class AdvancedToolRegistration {
         modBus.addListener(AdvancedToolRegistration::addCreativeItems);
     }
 
-    @SubscribeEvent
     public static void onRegister(RegisterEvent event) {
         if (!event.getRegistryKey().equals(Registries.ITEM) || itemsRegistered) return;
         itemsRegistered = true;
@@ -139,7 +135,6 @@ public final class AdvancedToolRegistration {
         }
     }
 
-    @SubscribeEvent
     public static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.COMBAT && !combatAdded) {
             combatAdded = true;
