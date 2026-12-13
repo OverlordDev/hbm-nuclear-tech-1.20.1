@@ -1559,5 +1559,17 @@
   "item.hbm.robes_plate": "Casual Sweater",
   "item.hbm.robes_legs": "Casual Pants",
   "item.hbm.robes_boots": "Field Boots",
-  "item.hbm.zirconium_legs": "Zirconium Pants"
+  "item.hbm.zirconium_legs": "Zirconium Pants",
+  "block.hbm.rbmk_control_auto": "RBMK Automatic Control Rods",
+  "block.hbm.rbmk_control_reasim": "RBMK Control Rods (ReaSim)",
+  "block.hbm.rbmk_control_reasim_auto": "RBMK Automatic Control Rods (ReaSim)",
+  "block.hbm.rbmk_rod_reasim": "RBMK Fuel Rod (ReaSim)",
+  "block.hbm.rbmk_rod_reasim_mod": "RBMK Moderated Fuel Rod (ReaSim)",
+  "block.hbm.pribris": "RBMK Debris",
+  "block.hbm.pribris_burning": "Flaming RBMK Debris",
+  "block.hbm.pribris_digamma": "Blackened RBMK Debris",
+  "block.hbm.pribris_radiating": "Smoldering RBMK Debris",
+  "container.rbmkControlAuto": "RBMK Automatic Control Rods",
+  "container.rbmkControl": "RBMK Control Rods",
+  "container.rbmkReaSim": "RBMK Fuel Rod (ReaSim)"
 }

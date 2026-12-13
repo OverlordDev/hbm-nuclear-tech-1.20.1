@@ -1565,5 +1565,17 @@
   "item.hbm.robes_plate": "休闲毛衣",
   "item.hbm.robes_legs": "休闲裤",
   "item.hbm.robes_boots": "战地靴",
-  "item.hbm.zirconium_legs": "锆质护腿"
+  "item.hbm.zirconium_legs": "锆质护腿",
+  "block.hbm.rbmk_control_auto": "RBMK反应堆自动控制棒",
+  "block.hbm.rbmk_control_reasim": "RBMK反应堆控制棒 (ReaSim)",
+  "block.hbm.rbmk_control_reasim_auto": "RBMK反应堆自动控制棒 (ReaSim)",
+  "block.hbm.rbmk_rod_reasim": "RBMK反应堆燃料通道(ReaSim)",
+  "block.hbm.rbmk_rod_reasim_mod": "RBMK反应堆慢化燃料通道(ReaSim)",
+  "block.hbm.pribris": "RBMK石墨式反应堆残骸",
+  "block.hbm.pribris_burning": "燃烧的RBMK反应堆残骸",
+  "block.hbm.pribris_digamma": "发黑的RBMK反应堆残骸",
+  "block.hbm.pribris_radiating": "阴燃的RBMK反应堆残骸",
+  "container.rbmkControlAuto": "RBMK石墨式反应堆自动控制棒",
+  "container.rbmkControl": "RBMK石墨式反应堆控制棒",
+  "container.rbmkReaSim": "RBMK石墨式反应堆燃料棒 (ReaSim)"
 }

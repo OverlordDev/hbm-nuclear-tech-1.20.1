@@ -1565,5 +1565,17 @@
   "item.hbm.robes_plate": "Повседневная кофта",
   "item.hbm.robes_legs": "Повседневные брюки",
   "item.hbm.robes_boots": "Полевые ботинки",
-  "item.hbm.zirconium_legs": "Циркониевые штаны"
+  "item.hbm.zirconium_legs": "Циркониевые штаны",
+  "block.hbm.rbmk_control_auto": "Автоматические регулирующие стержни (РБМК)",
+  "block.hbm.rbmk_control_reasim": "Регулирующие стержни (РБМК-РеаСим)",
+  "block.hbm.rbmk_control_reasim_auto": "Автоматические регулирующие стержни (РБМК-РеаСим)",
+  "block.hbm.rbmk_rod_reasim": "Топливный канал (РБМК-РеаСим)",
+  "block.hbm.rbmk_rod_reasim_mod": "Замедляющий топливный канал (РБМК-РеаСим)",
+  "block.hbm.pribris": "Обломки РБМК",
+  "block.hbm.pribris_burning": "Горящие обломки РБМК",
+  "block.hbm.pribris_digamma": "Почерневшие обломки РБМК",
+  "block.hbm.pribris_radiating": "Тлеющие обломки РБМК",
+  "container.rbmkControlAuto": "Автоматические регулирующие стержни",
+  "container.rbmkControl": "Регулирующие стержни",
+  "container.rbmkReaSim": "Топливные стержни (РеаСим)"
 }
