@@ -118,16 +118,17 @@ Auxiliary entities: `hbm:entity_waypoint` (0.6 x 1.8, tracking 250), `hbm:entity
 
 `GlyphidGameTests` (17 tests, all green in the recorded run): registration ids, spawn egg mapping
 and a functional spawn-egg placement, the full attribute table, hitboxes/scales/dig values, melee
-damage per variant plus the swing gate, scout/infected on-hit effects, bombardier salvo values,
-acid-bomb gravity-free flight, behemoth breath and death mist, acid damage types and i-frame
-bypass, meat drop counts and the actual item drop, armour threshold and plate break-off, NBT task
-and armour persistence, waypoint task hand-out, spawn/despawn rules, the scout light rule and the
-brawler leap / digger ground slam.
+damage per variant plus the swing gate, scout/infected on-hit effects, bombardier salvo values
+and the original acid projectile physics, behemoth breath and death mist, acid damage types and
+i-frame bypass, meat drop counts and the actual item drop, armour threshold and plate break-off,
+NBT task and armour persistence, waypoint task hand-out, spawn/despawn rules, the scout light
+rule and the brawler leap / digger ground slam.
 
-The pre-existing `fusevaluesandtriggersmatchoriginal` test (explosives stage) was observed to
-fail intermittently in runs of the enlarged suite and passed in the recorded final run. It touches
-no glyphid code: its TNT entities are spawned at the fixed `far()` coordinates from a
-`getChunk`-loaded chunk, which is sensitive to chunk ticket state.
+The pre-existing `fusevaluesandtriggersmatchoriginal` and `landminetableanddamagematchoriginal`
+tests (explosives stage) were observed to fail intermittently in runs of the enlarged suite and
+passed in the recorded runs. They touch no glyphid code: their entities are spawned at fixed
+`far()` coordinates from a `getChunk`-loaded chunk, which is sensitive to chunk ticket state and
+to server stalls during the remote chunk generation.
 
 ## Build / test command
 
@@ -137,6 +138,9 @@ Remove-Item -Recurse -Force run
 .\gradlew.bat build runGameTestServer --console=plain
 ```
 
-Final run: `1108 GAME TESTS COMPLETE`, `All 1108 required tests passed :)`, `BUILD SUCCESSFUL`
-(1091 pre-existing tests + 17 glyphid tests). The recorded tail is in `TEST_OUTPUT.txt`; progress
-bars longer than 120 characters are elided there.
+Recorded run: `1108 GAME TESTS COMPLETE`, `All 1108 required tests passed :)`,
+`BUILD SUCCESSFUL in 5m 40s` (1091 pre-existing tests + 17 glyphid tests). After the acid
+projectile physics values were moved into named constants, the same suite was run again and
+reported `All 1108 required tests passed :)` with `BUILD SUCCESSFUL in 4m 53s`; the tail recorded
+in `TEST_OUTPUT.txt` is the earlier run. Progress bars longer than 120 characters are elided
+there.
