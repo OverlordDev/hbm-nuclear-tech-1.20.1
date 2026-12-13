@@ -13,10 +13,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -114,13 +110,4 @@ public final class OreRegistration {
      * {@link FMLConstructModEvent}, which fires after mod construction and before the registry
      * events. The {@link #register(IEventBus)} guard keeps a later explicit call harmless.
      */
-    @Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class AutoRegistration {
-        @SubscribeEvent
-        public static void onConstruct(FMLConstructModEvent event) {
-            register(FMLJavaModLoadingContext.get().getModEventBus());
-        }
-
-        private AutoRegistration() { }
-    }
 }

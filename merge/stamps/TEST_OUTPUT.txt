@@ -1,6 +1,0 @@
-[00:39:29] [Server thread/INFO] [minecraft/GameTestServer]: 831 tests are now running!
-[00:40:10] [Server thread/INFO] [minecraft/GameTestServer]: ========= 831 GAME TESTS COMPLETE ======================
-[00:40:10] [Server thread/INFO] [minecraft/GameTestServer]: All 831 required tests passed :)
-BUILD SUCCESSFUL in 1m 50s
-6 actionable tasks: 1 executed, 5 up-to-date
-Configuration cache entry reused.

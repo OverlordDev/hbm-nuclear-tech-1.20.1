@@ -28,6 +28,7 @@ import com.hbm.port.material.waste.WasteRegistration;
 import com.hbm.port.radiation.RadiationRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
 import com.hbm.port.material.missing.MissingItemsRegistration;
+import com.hbm.port.material.ore.OreRegistration;
 import com.hbm.port.material.parts2.Parts2Registration;
 import com.hbm.port.material.zirnox.ZirnoxRodRegistration;
 import com.hbm.port.weapon.GunRegistration;
@@ -248,6 +249,7 @@ public class HbmPort {
         PartsRegistration.register(modBus);
         Parts2Registration.register(modBus);
         MissingItemsRegistration.register(modBus);
+        OreRegistration.register(modBus);
         FoodRegistration.register(modBus);
         CircuitRegistration.register(modBus);
         ExtraMaterialsRegistration.register(modBus);
