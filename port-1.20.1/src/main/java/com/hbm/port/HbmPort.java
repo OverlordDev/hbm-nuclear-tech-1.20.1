@@ -80,6 +80,7 @@ import com.hbm.port.machine.fusion.FusionRegistration;
 import com.hbm.port.machine.oreproc.OreProcRegistration;
 import com.hbm.port.machine.pwr.PwrRegistration;
 import com.hbm.port.machine.radutil.RadUtilRegistration;
+import com.hbm.port.machine.satellite.SatelliteRegistration;
 import com.hbm.port.machine.silex.SilexRegistration;
 import com.hbm.port.machine.workshop.WorkshopRegistration;
 import com.hbm.port.missile.MissileRegistration;
@@ -306,6 +307,7 @@ public class HbmPort {
         OreProcRegistration.register(modBus);
         PwrRegistration.register(modBus);
         RadUtilRegistration.register(modBus);
+        SatelliteRegistration.register(modBus);
         SilexRegistration.register(modBus);
         WorkshopRegistration.register(modBus);
         MissileRegistration.register(modBus);
