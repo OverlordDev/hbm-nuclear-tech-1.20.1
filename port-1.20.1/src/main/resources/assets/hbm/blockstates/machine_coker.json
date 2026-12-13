@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "north": {
+      "model": "hbm:block/machine_coker"
+    },
+    "east": {
+      "model": "hbm:block/machine_coker"
+    },
+    "south": {
+      "model": "hbm:block/machine_coker"
+    },
+    "west": {
+      "model": "hbm:block/machine_coker"
+    }
+  }
+}

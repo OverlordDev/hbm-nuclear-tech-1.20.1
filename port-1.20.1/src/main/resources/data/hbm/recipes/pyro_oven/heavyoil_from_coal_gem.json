@@ -1,0 +1,16 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 100,
+  "inputFluid": {
+    "fluid": "HYDROGEN",
+    "amount": 500
+  },
+  "inputItem": {
+    "tag": "forge:gems/coal"
+  },
+  "inputItemCount": 1,
+  "outputFluid": {
+    "fluid": "HEAVYOIL",
+    "amount": 1000
+  }
+}

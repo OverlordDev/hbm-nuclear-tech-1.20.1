@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_pyrooven": "熱分解炉",
+  "block.hbm.machine_coker": "コーカー装置",
+  "block.hbm.machine_coker.desc": "Cokes oil, creating fluid byproducts.\nRequires external heat source.\nHeat transfer rate: ΔT*0.25 TU/t",
+  "container.hbm.machinePyroOven": "熱分解炉",
+  "container.hbm.machineCoker": "コーカー装置",
+  "hbmfluid.oil_coker": "コーカー油",
+  "hbmfluid.naphtha_coker": "コーカーナフサ",
+  "hbmfluid.gas_coker": "コーカーガス",
+  "item.hbm.coke_coal": "石炭コークス",
+  "item.hbm.coke_lignite": "亜炭コークス",
+  "item.hbm.coke_petroleum": "石油コークス"
+}

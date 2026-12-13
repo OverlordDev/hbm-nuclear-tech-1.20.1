@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_pyrooven": "Forno de Pirólise",
+  "block.hbm.machine_coker": "Unidade de Coqueificação",
+  "block.hbm.machine_coker.desc": "Transforma óleo em coque, criando subprodutos líquidos.\nRequer fonte de calor externa.\nTaxa de transferência de calor: ΔT*0.25 TU/t",
+  "container.hbm.machinePyroOven": "Forno de Pirólise",
+  "container.hbm.machineCoker": "Unidade de Coqueificação",
+  "hbmfluid.oil_coker": "Petróleo de Coqueria",
+  "hbmfluid.naphtha_coker": "Nafta de Coqueria",
+  "hbmfluid.gas_coker": "Gás de Coqueria",
+  "item.hbm.coke_coal": "Coque de Carvão",
+  "item.hbm.coke_lignite": "Coque de Linhito",
+  "item.hbm.coke_petroleum": "Coque de Petróleo"
+}

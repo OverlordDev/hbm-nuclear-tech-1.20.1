@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_pyrooven": "Pyrolyseofen",
+  "block.hbm.machine_coker": "Koker-Anlage",
+  "block.hbm.machine_coker.desc": "Verkokt Öl, erzeugt fluides Nebenprodukt.\nBenötigt externe Hitzequelle.\nWärmestransferrate: ΔT*0.25 TU/t",
+  "container.hbm.machinePyroOven": "Pyrolyseofen",
+  "container.hbm.machineCoker": "Koker-Anlage",
+  "hbmfluid.oil_coker": "Koker-Öl",
+  "hbmfluid.naphtha_coker": "Koker-Naphtha",
+  "hbmfluid.gas_coker": "Koker-Gas",
+  "item.hbm.coke_coal": "Kohlekoks",
+  "item.hbm.coke_lignite": "Braunkohlekoks",
+  "item.hbm.coke_petroleum": "Petroleumkoks"
+}

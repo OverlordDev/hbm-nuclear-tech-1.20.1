@@ -1,0 +1,13 @@
+{
+  "block.hbm.machine_pyrooven": "Пиролизная печь",
+  "block.hbm.machine_coker": "Коксовая установка",
+  "block.hbm.machine_coker.desc": "Коксует жидкость, создавая жидкие побочные продукты.\nТребует внешний источник тепла.\nСкорость теплопередачи: ΔT*0.25 TU/t",
+  "container.hbm.machinePyroOven": "Пиролизная печь",
+  "container.hbm.machineCoker": "Коксовая установка",
+  "hbmfluid.oil_coker": "Коксовая нефть",
+  "hbmfluid.naphtha_coker": "Коксовая нафта",
+  "hbmfluid.gas_coker": "Коксовый газ",
+  "item.hbm.coke_coal": "Угольный кокс",
+  "item.hbm.coke_lignite": "Бурый кокс",
+  "item.hbm.coke_petroleum": "Нефтяной кокс"
+}

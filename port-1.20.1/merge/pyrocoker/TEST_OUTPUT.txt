@@ -1,0 +1,31 @@
+Pyrolysis Oven + Coker slice - verification
+
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Tail:
+
+[07:06:21] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1023 GAME TESTS COMPLETE ======================
+[07:06:21] [Server thread/INFO] [minecraft/GameTestServer]: All 1023 required tests passed :)
+[07:06:21] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[07:06:21] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[07:06:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[07:06:21] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[07:06:24] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[07:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[07:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[07:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[07:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[07:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[07:06:31] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[07:06:32] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-pyrocoker/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 11s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.
+
+The 1023 tests are the 1005 pre-existing tests plus the 18 of this slice
+(PyroCokerGameTests). The full log is pyrocoker_test_run.log in port-1.20.1.
