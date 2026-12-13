@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_combustion_engine"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_combustion_engine"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_combustion_engine"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_combustion_engine"
+    }
+  }
+}

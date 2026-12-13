@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_turbofan"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_turbofan"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_turbofan"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_turbofan"
+    }
+  }
+}

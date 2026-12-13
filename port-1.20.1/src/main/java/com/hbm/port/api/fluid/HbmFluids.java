@@ -61,7 +61,7 @@ import java.util.Map;
  * {@link #HELIUM3} 40, {@link #HELIUM4} 41, {@link #CHLORINE} 42, {@link #DHC} 43,
  * {@link #BALEFIRE} 44, {@link #AMAT} 45 and {@link #STELLAR_FLUX} 46. The three smoke-buffer
  * types appended for the pollution slice are {@link #SMOKE} 47, {@link #SMOKE_LEADED} 48 and
- * {@link #SMOKE_POISON} 49.</p>
+ * {@link #SMOKE_POISON} 49. The turbofan's gore tank uses {@link #BLOOD}, appended as id 50.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
@@ -325,6 +325,12 @@ public final class HbmFluids {
     public static final HbmFluid SMOKE_LEADED = create("SMOKE_LEADED", 0x808080, HbmFluid.ROOM_TEMPERATURE);
     /** {@code Fluids.SMOKE_POISON}: colour 0x808080, room temperature, GASEOUS and NOCON. Id 49. */
     public static final HbmFluid SMOKE_POISON = create("SMOKE_POISON", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    /**
+     * {@code Fluids.BLOOD}: colour 0xB22424, room temperature, LIQUID and VISCOUS. Id 50, the
+     * turbofan's 24,000 mB gore tank. The original {@code DELICIOUS} trait has no consumer in the
+     * port and is omitted, like the other food-related traits.
+     */
+    public static final HbmFluid BLOOD = create("BLOOD", 0xB22424, HbmFluid.ROOM_TEMPERATURE);
 
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
@@ -438,6 +444,9 @@ public final class HbmFluids {
         SMOKE.addTraits(GASEOUS, NOCON);
         SMOKE_LEADED.addTraits(GASEOUS, NOCON);
         SMOKE_POISON.addTraits(GASEOUS, NOCON);
+
+        // Turbofan gore fluid, appended after the smoke buffers.
+        BLOOD.addTraits(LIQUID, VISCOUS);
 
         // Fluids.setupCustom heating/cooling pass.
         double effSteamBoil = 1.0D;

@@ -12,7 +12,9 @@ public class MachineUpgradeItem extends Item {
         SPEED,
         EFFECT,
         POWER,
-        OVERDRIVE
+        OVERDRIVE,
+        /** {@code ItemMachineUpgrade.UpgradeType.AFTERBURN}, the turbofan's afterburner tier. */
+        AFTERBURN
     }
 
     private final UpgradeType type;
