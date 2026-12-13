@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "#hbm:deco_shovel"
+    "#hbm:deco_shovel",
+    "hbm:fallout"
   ]
 }

@@ -236,27 +236,26 @@ public class NukeGameTests {
 
     @GameTest(template = "empty")
     public static void mirvWarheadUsesTheDoubledRadius(GameTestHelper helper) {
-        BlockPos base = blastBase(helper, 176, 176);
+        BlockPos base = blastBase(helper, 8, 8);
         Level level = helper.getLevel();
         clearBlast(level, base);
         buildPlatform(helper, base, 2);
         MissileEntity missile = new MissileEntity(level, base.getX() + 0.5D, base.getY(), base.getZ() + 0.5D,
                 base.getX() + 1, base.getZ(), Missile4Type.MIRV);
         missile.onMissileImpact();
-        helper.runAfterDelay(2, () -> {
-            NukeExplosion nuke = first(level, base, NukeExplosion.class);
-            if (nuke == null || nuke.strength != 400 || nuke.length != 200) {
-                String seen = nuke == null ? "none" : nuke.strength + "/" + nuke.length;
-                clearBlast(level, base);
-                helper.fail("The thermonuclear missile is not the doubled 200 radius blast: " + seen); return;
-            }
-            if (NukeExplosion.falloutScale(nuke.length, nuke.falloutAdd) != 500) {
-                clearBlast(level, base);
-                helper.fail("The thermonuclear fallout radius is not 500"); return;
-            }
+        NukeExplosion nuke = first(level, base, NukeExplosion.class);
+        if (nuke == null || nuke.strength != 400 || nuke.length != 200) {
+            String seen = nuke == null ? "none" : nuke.strength + "/" + nuke.length;
             clearBlast(level, base);
-            helper.succeed();
-        });
+            helper.fail("The thermonuclear missile is not the doubled 200 radius blast: " + seen); return;
+        }
+        if (NukeExplosion.falloutScale(nuke.length, nuke.falloutAdd) != 500) {
+            clearBlast(level, base);
+            helper.fail("The thermonuclear fallout radius is not 500"); return;
+        }
+        nuke.discard();
+        clearBlast(level, base);
+        helper.succeed();
     }
 
     @GameTest(template = "empty")

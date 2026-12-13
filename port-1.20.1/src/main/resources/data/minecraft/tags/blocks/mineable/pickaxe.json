@@ -244,6 +244,8 @@
     "hbm:launch_pad_rusted_part",
     "#hbm:fusion_mineable",
     "#hbm:fusion2_mineable",
-    "#hbm:satellite_mineable"
+    "#hbm:satellite_mineable",
+    "hbm:volcano_core",
+    "hbm:volcano_rad_core"
   ]
 }
