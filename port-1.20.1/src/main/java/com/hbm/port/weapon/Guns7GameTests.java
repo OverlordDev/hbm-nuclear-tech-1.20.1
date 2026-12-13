@@ -165,8 +165,8 @@ public class Guns7GameTests {
 
     @GameTest(template = "empty")
     public static void guns7ItemsRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 59) {
-            helper.fail("Expected 59 ammo types after the .75 bolts, flamer fuels and accelerator rounds, got "
+        if (EnumAmmo.values().length != 72) {
+            helper.fail("Expected 72 ammo types after the .75 bolts, flamer fuels, accelerator rounds and 13 turret, catapult and Folly rounds, got "
                     + EnumAmmo.values().length); return;
         }
         if (Guns7Registration.creativeItems().size() != 17) {

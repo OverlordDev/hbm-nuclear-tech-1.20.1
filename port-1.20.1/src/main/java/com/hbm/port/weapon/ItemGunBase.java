@@ -88,7 +88,9 @@ public class ItemGunBase extends Item {
         RELOAD_END,
         EQUIP,
         INSPECT,
-        JAMMED
+        JAMMED,
+        /** {@code XFactoryFolly.LAMBDA_TOGGLE_AIM}: the Folly's 100 tick spin-up state. */
+        SPINUP
     }
 
     protected GunConfig[] configs;

@@ -3,14 +3,16 @@ package com.hbm.port.weapon;
 import net.minecraft.world.item.Item;
 
 /**
- * Port of the {@code GunFactory.EnumAmmo} constants used by the black-powder family, the 9mm family,
- * the 5.56mm family, the 7.62mm family, the energy weapons, the rocket launchers, the .75 bolt
- * rifles, the accelerator rounds and the flamethrower fuels. The original packed every calibre into
- * the metadata of the single {@code ammo_standard} item; 1.20.1 has no metadata, so each constant
- * owns one item id ({@code ammo_<id>}) with the original 64 stack size. The declaration order
- * follows the original enum for the ranges used here, except that the 9mm, 5.56mm, 7.62mm,
- * capacitor, rocket, .75 bolt, accelerator and flamer entries are appended so earlier ordinals
- * never move; the creative tab order is driven by the registration lists, not by this enum.
+ * Port of the {@code GunFactory.EnumAmmo}/{@code GunFactory.EnumAmmoSecret} constants used by the
+ * black-powder family, the 9mm family, the 5.56mm family, the 7.62mm family, the energy weapons, the
+ * rocket launchers, the .75 bolt rifles, the accelerator rounds, the flamethrower fuels, the 240mm
+ * turret shells, the mini-nukes and the Folly rounds. The original packed most calibres into the
+ * metadata of the single {@code ammo_standard} item; 1.20.1 has no metadata, so each constant owns
+ * one item id ({@code ammo_<id>}) with the original stack size. The 240mm shells and the secret
+ * Folly rounds keep the original {@code ammo_shell}/{@code ammo_secret} names and textures. The
+ * declaration order follows the original enum for the ranges used here, except that later families
+ * are appended so earlier ordinals never move; the creative tab order is driven by the registration
+ * lists, not by this enum.
  */
 public enum EnumAmmo {
     STONE("stone"),
@@ -79,13 +81,43 @@ public enum EnumAmmo {
     /* Accelerator rounds (XFactoryAccelerator); appended for the same reason. */
     TAU_URANIUM("tau_uranium"),
     COIL_TUNGSTEN("coil_tungsten"),
-    COIL_FERROURANIUM("coil_ferrouranium");
+    COIL_FERROURANIUM("coil_ferrouranium"),
+    /*
+     * 240mm shells (XFactoryTurret's Ammo240Shell enum); appended for the same reason. The
+     * original was a metadata item, so the names and textures keep its per-entry ids instead of
+     * the ammo_standard.<id> scheme.
+     */
+    SHELL_STOCK("shell", "item.ammo_shell.name", "ammo_shell", 64),
+    SHELL_EXPLOSIVE("shell_explosive", "item.ammo_shell_explosive.name", "ammo_shell_explosive", 64),
+    SHELL_APFSDS_T("shell_apfsds_t", "item.ammo_shell_apfsds_t.name", "ammo_shell_apfsds_t", 64),
+    SHELL_APFSDS_DU("shell_apfsds_du", "item.ammo_shell_apfsds_du.name", "ammo_shell_apfsds_du", 64),
+    SHELL_W9("shell_w9", "item.ammo_shell_w9.name", "ammo_shell_w9", 64),
+    /* Secret rounds (XFactoryFolly's EnumAmmoSecret); the original ammo_secret metadata item. */
+    FOLLY_SM("folly_sm", "item.ammo_secret.folly_sm.name", "ammo_secret.folly_sm", 64),
+    FOLLY_NUKE("folly_nuke", "item.ammo_secret.folly_nuke.name", "ammo_secret.folly_nuke", 64),
+    /* Catapult mini nukes (XFactoryCatapult); ordinary ammo_standard metadata entries. */
+    NUKE_STANDARD("nuke_standard"),
+    NUKE_DEMO("nuke_demo"),
+    NUKE_HIGH("nuke_high"),
+    NUKE_TOTS("nuke_tots"),
+    NUKE_HIVE("nuke_hive"),
+    NUKE_BALEFIRE("nuke_balefire");
 
     public final String id;
+    private final String langKey;
+    private final String texture;
+    private final int maxStack;
     private ItemAmmo item;
 
     EnumAmmo(String id) {
+        this(id, "item.ammo_standard." + id + ".name", "ammo_" + id, 64);
+    }
+
+    EnumAmmo(String id, String langKey, String texture, int maxStack) {
         this.id = id;
+        this.langKey = langKey;
+        this.texture = texture;
+        this.maxStack = maxStack;
     }
 
     /** Lazily built inside the item registry event; the same instance is reused everywhere after. */
@@ -97,7 +129,13 @@ public enum EnumAmmo {
     public String itemId() { return "ammo_" + id; }
 
     /** Original lang key of the metadata entry, e.g. {@code item.ammo_standard.m357_bp.name}. */
-    public String langKey() { return "item.ammo_standard." + id + ".name"; }
+    public String langKey() { return langKey; }
+
+    /** Original icon name, e.g. {@code ammo_m357_bp} or {@code ammo_secret.folly_sm}. */
+    public String texture() { return texture; }
+
+    /** Original stack size: 64 for every ammo_standard/ammo_shell/ammo_secret entry. */
+    public int maxStack() { return maxStack; }
 
     public static EnumAmmo byId(String id) {
         for (EnumAmmo ammo : values()) if (ammo.id.equals(id)) return ammo;

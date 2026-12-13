@@ -160,7 +160,27 @@ public class BulletConfig {
         /** {@code XFactoryFlamer.flame_daybreaker_napalm}: 7.5 block explosion and 6x2x300 diesel fire. */
         DAYBREAKER_NAPALM,
         /** {@code XFactoryFlamer.flame_daybreaker_balefire}: 5 block explosion and 7.5x2.5x400 balefire fire. */
-        DAYBREAKER_BALEFIRE
+        DAYBREAKER_BALEFIRE,
+        /** {@code XFactoryTurret.shell_normal} / {@code Lego.standardExplode(..., 10F)}: entity damage only. */
+        SHELL_STANDARD,
+        /** {@code XFactoryTurret.shell_explosive}: 10 block exploding shell. */
+        SHELL_EXPLOSIVE,
+        /** {@code XFactoryCatapult.LAMBDA_NUKE_STANDARD}: 10 block entity blast, 1 radiation unit, mushroom. */
+        NUKE_STANDARD,
+        /** {@code XFactoryCatapult.LAMBDA_NUKE_DEMO}: 15 block blast with fire, 1.5 radiation units. */
+        NUKE_DEMO,
+        /** {@code XFactoryCatapult.LAMBDA_NUKE_HIGH}: full 35 radius {@code EntityNukeExplosionMK5}. */
+        NUKE_HIGH,
+        /** {@code XFactoryCatapult.LAMBDA_NUKE_TINYTOT}: 5 block blast, 0.25 radiation units. */
+        NUKE_TINYTOT,
+        /** {@code XFactoryCatapult.LAMBDA_NUKE_HIVE}: 5 block blast, no radiation. */
+        NUKE_HIVE,
+        /** {@code XFactoryCatapult.LAMBDA_NUKE_BALEFIRE}: 10 block balefire blast, 1.5 radiation units. */
+        NUKE_BALEFIRE,
+        /** {@code XFactoryCatapult.LAMBDA_SUBMUNITION}: the 7.5 block cluster submunition blast. */
+        SUBMUNITION,
+        /** {@code XFactoryFolly.LAMBDA_NUKE_IMPACT}: the 100 radius Folly nuclear round. */
+        FOLLY_NUKE
     }
 
     /**
@@ -212,7 +232,13 @@ public class BulletConfig {
         LIGHTNING_SPLIT,
         FIRE,
         /** {@code XFactoryRocket.LAMBDA_LASER_HIT}: 1 block explosion, ufoBlast sound and plasma. */
-        ROCKET_LASER
+        ROCKET_LASER,
+        /**
+         * {@code XFactoryFolly.folly_sm}: the pseudo-entity's {@code onUpdate} lambda, which carved a
+         * 3x3x3 tunnel along the first 50 ticks and contaminated the shooter. No beam impact is run
+         * for this config; {@code BeamBulletEntity} performs the tunnel scan once on spawn.
+         */
+        FOLLY
     }
 
     /** Damage roll for one projectile, using the world's random like the original bullet did. */
