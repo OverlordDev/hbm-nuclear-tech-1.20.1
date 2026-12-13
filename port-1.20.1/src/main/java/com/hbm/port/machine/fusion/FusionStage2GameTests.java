@@ -4,6 +4,7 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.material.parts2.Parts2Registration;
 import com.hbm.port.material.welded.WeldedPlateRegistration;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -172,10 +173,22 @@ public class FusionStage2GameTests {
         if (!"LIGHTOIL_CRACK".equals(cracked.inputName()) || !"REFORMGAS".equals(cracked.outputName())) {
             helper.fail("The LIGHTOIL_CRACK -> REFORMGAS entry is not the original one"); return;
         }
-        // Neither SYNGAS nor REFORMGAS is ported, so no entry can be resolved yet.
-        if (!FusionBreederRecipes.all().isEmpty() || HbmFluids.fromName("SYNGAS") != HbmFluids.NONE
-                || HbmFluids.fromName("REFORMGAS") != HbmFluids.NONE) {
-            helper.fail("The fluid breeder resolved a recipe without the ported gases"); return;
+        // SYNGAS and REFORMGAS are registered fluid types since the fluid-table slice, so all
+        // three declared entries resolve with their original 1,000 mB amounts.
+        List<FusionBreederRecipes.Recipe> resolved = FusionBreederRecipes.all();
+        if (resolved.size() != 3) {
+            helper.fail("The fluid breeder resolved " + resolved.size() + " of the three entries"); return;
+        }
+        for (FusionBreederRecipes.Recipe recipe : resolved) {
+            if (recipe.inputAmount() != 1_000 || recipe.outputAmount() != 1_000) {
+                helper.fail("A resolved breeder entry changed the original 1,000 mB amounts"); return;
+            }
+        }
+        if (FusionBreederRecipes.getOutput(HbmFluids.GAS) == null
+                || FusionBreederRecipes.getOutput(HbmFluids.GAS).output() != HbmFluids.SYNGAS
+                || FusionBreederRecipes.getOutput(HbmFluids.LIGHTOIL).output() != HbmFluids.REFORMGAS
+                || FusionBreederRecipes.getOutput(HbmFluids.LIGHTOIL_CRACK).output() != HbmFluids.REFORMGAS) {
+            helper.fail("The resolved breeder table does not map the three original inputs"); return;
         }
         helper.succeed();
     }

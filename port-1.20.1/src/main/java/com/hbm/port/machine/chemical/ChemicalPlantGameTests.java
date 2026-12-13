@@ -500,13 +500,9 @@ public class ChemicalPlantGameTests {
         if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_nitricacid") != null) {
             helper.fail("A skipped recipe id exists in the recipe manager"); return;
         }
-        // COALCREOSOTE and ETHANOL are ported by the utility-machine slice since this test was
-        // written; the chemical plant recipes that need them stay skipped (checked above).
-        for (String fluid : new String[]{"SULFURIC_ACID", "LAVA"}) {
-            if (!HbmFluids.fromName(fluid).isNone()) {
-                helper.fail("Unported fluid " + fluid + " suddenly exists; the skip list is stale"); return;
-            }
-        }
+        // COALCREOSOTE, ETHANOL, SULFURIC_ACID and LAVA are registered fluid types since the
+        // utility-machine and fluid-table slices; the chemical plant recipes that need them stay
+        // skipped, which the SKIPPED_NAMES loop above enforces.
         if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 12) {
             helper.fail("A ported chemical plant recipe was given a blueprint pool"); return;
         }

@@ -8,13 +8,20 @@ import com.hbm.port.api.fluid.trait.FT_Corrosive;
 import com.hbm.port.api.fluid.trait.FT_Flammable;
 import com.hbm.port.api.fluid.trait.FT_Heatable;
 import com.hbm.port.api.fluid.trait.FT_Heatable.HeatingType;
+import com.hbm.port.api.fluid.trait.FT_Pheromone;
 import com.hbm.port.api.fluid.trait.FT_Poison;
 import com.hbm.port.api.fluid.trait.FT_Polluting;
+import com.hbm.port.api.fluid.trait.FT_PWRModerator;
 import com.hbm.port.api.fluid.trait.FT_VentRadiation;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Amat;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Delicious;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Gaseous_ART;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Liquid;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_LeadContainer;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_NoContainer;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_NoID;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Plasma;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Unsiphonable;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Viscous;
 import com.hbm.port.api.fluid.trait.PollutionType;
@@ -26,60 +33,58 @@ import java.util.Map;
 
 /**
  * Registry of the types used by the UNINOS fluid network: port of the type table and the trait
- * pass of {@code com.hbm.inventory.fluid.Fluids}, restricted to the fluids stage 1 needs.
+ * pass of {@code com.hbm.inventory.fluid.Fluids}.
  *
- * <p>{@link #NONE}, {@link #AIRBLAST}, {@link #FLUE}, {@link #WATER}, {@link #STEAM},
- * {@link #SPENTSTEAM}, {@link #OIL}, {@link #GAS}, {@link #DIESEL} and the five oil fractions
- * {@link #HOTOIL}, {@link #HEAVYOIL}, {@link #NAPHTHA}, {@link #LIGHTOIL} and {@link #PETROLEUM}
- * exist, plus the three electrolyser fluids {@link #HYDROGEN}, {@link #OXYGEN} and
- * {@link #NITRIC_ACID}, the mixer output {@link #FRACKSOL}, the two fractioning tower products
- * {@link #BITUMEN} and {@link #SMEAR} and the four catalytic cracking fluids
- * {@link #AROMATICS}, {@link #UNSATURATEDS}, {@link #KEROSENE} and {@link #CRACKOIL}, the two
- * ZIRNOX fluids {@link #CARBONDIOXIDE} and {@link #SUPERHOTSTEAM}, the RBMK steam stages
- * {@link #HOTSTEAM} and {@link #ULTRAHOTSTEAM}, the outgasser gas {@link #TRITIUM} and the
- * perfluoromethyl coolant trio {@link #PERFLUOROMETHYL}, {@link #PERFLUOROMETHYL_COLD} and
- * {@link #PERFLUOROMETHYL_HOT}. Adding the
- * full 1.7.10 table would
- * register ~150 ids that no ported machine can use yet; further fluids are added together with the
- * machines that consume them. Ids are assigned in declaration order and never reused, so
- * {@link #NONE} is 0, {@link #AIRBLAST} is
- * 1, {@link #FLUE} is 2, {@link #WATER} is 3, {@link #STEAM} is 4, {@link #SPENTSTEAM} is 5,
- * {@link #OIL} is 6, {@link #GAS} is 7, {@link #DIESEL} is 8, {@link #HOTOIL} is 9,
- * {@link #HEAVYOIL} is 10, {@link #NAPHTHA} is 11, {@link #LIGHTOIL} is 12, {@link #PETROLEUM} is
- * 13, {@link #HYDROGEN} is 14, {@link #OXYGEN} is 15, {@link #NITRIC_ACID} is 16,
- * {@link #FRACKSOL} is 17, {@link #BITUMEN} is 18, {@link #SMEAR} is 19,
- * {@link #AROMATICS} is 20, {@link #UNSATURATEDS} is 21, {@link #KEROSENE} is 22,
- * {@link #CRACKOIL} is 23, {@link #PEROXIDE} is 24, {@link #PAIN} is 25,
- * {@link #CARBONDIOXIDE} is 26, {@link #SUPERHOTSTEAM} is 27, {@link #COOLANT} is 28,
- * {@link #COOLANT_HOT} is 29, {@link #UF6} is 30, {@link #PUF6} is 31, {@link #HOTSTEAM} is 32,
- * {@link #ULTRAHOTSTEAM} is 33, {@link #TRITIUM} is 34, {@link #PERFLUOROMETHYL} is 35,
- * {@link #PERFLUOROMETHYL_COLD} is 36 and {@link #PERFLUOROMETHYL_HOT} is 37. DIESEL, the oil
- * fractions, the electrolyser fluids, the fractioning products and the cracking fluids are
- * appended instead of taking their original table slots so the ids of the already-ported fluids
- * stay stable; the two ZIRNOX coolant types are appended after PAIN for the same reason.
- * The fusion fluids appended by the fusion slice are {@link #AIR} 38, {@link #DEUTERIUM} 39,
- * {@link #HELIUM3} 40, {@link #HELIUM4} 41, {@link #CHLORINE} 42, {@link #DHC} 43,
- * {@link #BALEFIRE} 44, {@link #AMAT} 45 and {@link #STELLAR_FLUX} 46. The three smoke-buffer
- * types appended for the pollution slice are {@link #SMOKE} 47, {@link #SMOKE_LEADED} 48 and
- * {@link #SMOKE_POISON} 49. The turbofan's gore tank uses {@link #BLOOD}, appended as id 50.</p>
+ * <p>All 157 original {@code FluidType} entries are registered. The first sixty were appended by
+ * the earlier slices in the order those slices needed them: {@link #NONE} 0, {@link #AIRBLAST} 1,
+ * {@link #FLUE} 2, {@link #WATER} 3, {@link #STEAM} 4, {@link #SPENTSTEAM} 5, {@link #OIL} 6,
+ * {@link #GAS} 7, {@link #DIESEL} 8, {@link #HOTOIL} 9, {@link #HEAVYOIL} 10, {@link #NAPHTHA} 11,
+ * {@link #LIGHTOIL} 12, {@link #PETROLEUM} 13, {@link #HYDROGEN} 14, {@link #OXYGEN} 15,
+ * {@link #NITRIC_ACID} 16, {@link #FRACKSOL} 17, {@link #BITUMEN} 18, {@link #SMEAR} 19,
+ * {@link #AROMATICS} 20, {@link #UNSATURATEDS} 21, {@link #KEROSENE} 22, {@link #CRACKOIL} 23,
+ * {@link #PEROXIDE} 24, {@link #PAIN} 25, {@link #CARBONDIOXIDE} 26, {@link #SUPERHOTSTEAM} 27,
+ * {@link #COOLANT} 28, {@link #COOLANT_HOT} 29, {@link #UF6} 30, {@link #PUF6} 31,
+ * {@link #HOTSTEAM} 32, {@link #ULTRAHOTSTEAM} 33, {@link #TRITIUM} 34,
+ * {@link #PERFLUOROMETHYL} 35, {@link #PERFLUOROMETHYL_COLD} 36, {@link #PERFLUOROMETHYL_HOT} 37,
+ * {@link #AIR} 38, {@link #DEUTERIUM} 39, {@link #HELIUM3} 40, {@link #HELIUM4} 41,
+ * {@link #CHLORINE} 42, {@link #DHC} 43, {@link #BALEFIRE} 44, {@link #AMAT} 45,
+ * {@link #STELLAR_FLUX} 46, {@link #SMOKE} 47, {@link #SMOKE_LEADED} 48, {@link #SMOKE_POISON} 49,
+ * {@link #BLOOD} 50, {@link #OIL_COKER} 51, {@link #NAPHTHA_COKER} 52, {@link #GAS_COKER} 53,
+ * {@link #COALCREOSOTE} 54, {@link #WOODOIL} 55, {@link #MERCURY} 56, {@link #LYE} 57,
+ * {@link #SODIUM} 58 and {@link #ETHANOL} 59.</p>
+ *
+ * <p>The remaining 97 entries, {@link #LAVA} 60 through {@link #TITANIUM_TETRACHLORIDE} 156, are
+ * appended below in their original {@code Fluids} declaration order and keep the original name,
+ * colour, temperature, acid flag and constructor-table traits; {@code TITANIUM_TETRACHLORIDE}
+ * keeps its original forced id 156. The original ordinal of every one of them (for example LAVA 7,
+ * SAS3 31, ASCHRAB 34, FLUE 155) is listed in {@code merge/fluids/NOTES.md}; the ids cannot be kept
+ * because ids 0..59 were already allocated by the earlier slices, and append-only is what keeps
+ * existing worlds, duct NBT and recipe ids valid.</p>
  *
  * <p>Traits are applied from the original constructor table and the later {@code setupCustom}
  * pass, with the original values. Water keeps its {@code eff_steam_boil} 1.0 and
  * {@code eff_steam_heatex} 0.25 and steam its {@code eff_steam_turbine} 1.0 and
  * {@code eff_steam_cool} 0.5. The three higher-pressure WATER heating steps remain out of the
  * trait table because the ported heat-boiler contract expects exactly one step; the RBMK boiler
- * performs those stages with its own original compressor arithmetic instead. The HOTSTEAM,
- * SUPERHOTSTEAM and ULTRAHOTSTEAM cooling steps and the perfluoromethyl heating/cooling steps are
- * present with the original values. OIL now heats to HOTOIL (10 TU per 1 mB, 1 mB out) and HOTOIL
- * cools back to OIL in the heat exchanger, because the refinery needs the hot crude type.
- * AIRBLAST itself is only GASEOUS in the original; the 5 TU/1 mB AIR -> AIRBLAST heating step
- * belongs to {@code Fluids.AIR}, which is not ported.</p>
+ * performs those stages with its own original compressor arithmetic instead. OIL heats to HOTOIL
+ * (10 TU per 1 mB, 1 mB out) and HOTOIL cools back to OIL in the heat exchanger. CRACKOIL's
+ * original HOTCRACKOIL step stays out because {@code CrackerGameTests} asserts its absence; the new
+ * desulfurized pairs carry their steps. The original {@code registerCalculatedFuel} pass, which
+ * replaces some constructor values with spreadsheet values, is not ported, so the constructor
+ * values are the ones carried here.</p>
+ *
+ * <p>Traits whose classes are not ported are omitted: {@code FT_Toxin} (the later setup pass on
+ * CHLORINE, PHOSGENE, MUSTARDGAS, ESTRADIOL and REDMUD) and the container objects
+ * ({@code CD_Canister}/{@code CD_Gastank}, whose colours are container-layer data). The marker
+ * traits that are ported are now complete: ANTI for AMAT/ASCHRAB/STELLAR_FLUX, NOID for the smoke
+ * types, DELICIOUS for the food fluids and LEADCON for DEATH/REDMUD. {@code FT_Pheromone} is
+ * ported as data for PHEROMONE and PHEROMONE_M.</p>
  *
  * <p>This is not the Forge fluid registry. {@code com.hbm.port.fluid.HbmFluids} registers the
  * Forge {@code Fluid}/{@code FluidType} objects used by the blast furnace and by external pipes;
  * this class is the internal id used by {@link com.hbm.port.fluid.HbmFluidTank}, the network keys
- * and the duct NBT. The two layers are intentionally independent until a barrel/machine bridge
- * maps one onto the other.</p>
+ * and the duct NBT. The container items and the creative tab are built from {@link #all()}, so all
+ * appended fluids get the universal tank, lead tank and barrel variants automatically.</p>
  */
 public final class HbmFluids {
     private static final List<HbmFluid> FLUIDS = new ArrayList<>();
@@ -305,30 +310,28 @@ public final class HbmFluids {
      */
     public static final HbmFluid BALEFIRE = create("BALEFIRE", 0x28E02E, 1_500);
     /**
-     * {@code Fluids.AMAT}: colour 0x010101, room temperature and GASEOUS. Id 45. The original
-     * antimatter trait ({@code Fluids.ANTI}) is not ported, so only the gas trait is applied.
+     * {@code Fluids.AMAT}: colour 0x010101, room temperature, the original antimatter marker and
+     * GASEOUS. Id 45.
      */
     public static final HbmFluid AMAT = create("AMAT", 0x010101, HbmFluid.ROOM_TEMPERATURE);
     /**
-     * {@code Fluids.STELLAR_FLUX}: colour 0xE300FF, room temperature and GASEOUS. Id 46. The
-     * original antimatter trait is not ported, like {@link #AMAT}.
+     * {@code Fluids.STELLAR_FLUX}: colour 0xE300FF, room temperature, the antimatter marker and
+     * GASEOUS. Id 46.
      */
     public static final HbmFluid STELLAR_FLUX = create("STELLAR_FLUX", 0xE300FF, HbmFluid.ROOM_TEMPERATURE);
 
     /**
-     * {@code Fluids.SMOKE}: colour 0x808080, room temperature, GASEOUS and NOCON. Id 47, the
-     * soot buffer of {@code TileEntityMachinePolluting}. The original {@code NOID} trait has no
-     * consumer in the port.
+     * {@code Fluids.SMOKE}: colour 0x808080, room temperature, GASEOUS, NOID and NOCON. Id 47, the
+     * soot buffer of {@code TileEntityMachinePolluting}.
      */
     public static final HbmFluid SMOKE = create("SMOKE", 0x808080, HbmFluid.ROOM_TEMPERATURE);
-    /** {@code Fluids.SMOKE_LEADED}: colour 0x808080, room temperature, GASEOUS and NOCON. Id 48. */
+    /** {@code Fluids.SMOKE_LEADED}: colour 0x808080, room temperature, GASEOUS, NOID and NOCON. Id 48. */
     public static final HbmFluid SMOKE_LEADED = create("SMOKE_LEADED", 0x808080, HbmFluid.ROOM_TEMPERATURE);
-    /** {@code Fluids.SMOKE_POISON}: colour 0x808080, room temperature, GASEOUS and NOCON. Id 49. */
+    /** {@code Fluids.SMOKE_POISON}: colour 0x808080, room temperature, GASEOUS, NOID and NOCON. Id 49. */
     public static final HbmFluid SMOKE_POISON = create("SMOKE_POISON", 0x808080, HbmFluid.ROOM_TEMPERATURE);
     /**
-     * {@code Fluids.BLOOD}: colour 0xB22424, room temperature, LIQUID and VISCOUS. Id 50, the
-     * turbofan's 24,000 mB gore tank. The original {@code DELICIOUS} trait has no consumer in the
-     * port and is omitted, like the other food-related traits.
+     * {@code Fluids.BLOOD}: colour 0xB22424, room temperature, DELICIOUS, LIQUID and VISCOUS. Id 50,
+     * the turbofan's 24,000 mB gore tank.
      */
     public static final HbmFluid BLOOD = create("BLOOD", 0xB22424, HbmFluid.ROOM_TEMPERATURE);
     /**
@@ -378,6 +381,107 @@ public final class HbmFluids {
      */
     public static final HbmFluid ETHANOL = create("ETHANOL", 0xE0FFFF, HbmFluid.ROOM_TEMPERATURE);
 
+    /// Remaining {@code Fluids} constructor rows, appended in original declaration order. ///
+    /// Ids 60..156; every id from 0 to 59 above is untouched. The trait data lives in the static
+    /// block below; the original canister/gastank colours belong to the unported container layer.
+    public static final HbmFluid LAVA = create("LAVA", 0xFF3300, 1_200);
+    public static final HbmFluid HEATINGOIL = create("HEATINGOIL", 0x211806, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid RECLAIMED = create("RECLAIMED", 0x332B22, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid PETROIL = create("PETROIL", 0x44413D, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid LUBRICANT = create("LUBRICANT", 0x606060, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid LPG = create("LPG", 0x4747EA, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid BIOGAS = create("BIOGAS", 0xBFD37C, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid BIOFUEL = create("BIOFUEL", 0xEEF274, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid NITAN = create("NITAN", 0x8018AD, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid SAS3 = create("SAS3", 0x4FFFFC, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid SCHRABIDIC = create("SCHRABIDIC", 0x006B6B, HbmFluid.ROOM_TEMPERATURE).withAcid();
+    public static final HbmFluid ASCHRAB = create("ASCHRAB", 0xB50000, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid WATZ = create("WATZ", 0x86653E, HbmFluid.ROOM_TEMPERATURE).withAcid();
+    public static final HbmFluid CRYOGEL = create("CRYOGEL", 0x32FFFF, -170);
+    public static final HbmFluid XENON = create("XENON", 0xBA45E8, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid WASTEFLUID = create("WASTEFLUID", 0x544400, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid WASTEGAS = create("WASTEGAS", 0xB8B8B8, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid GASOLINE = create("GASOLINE", 0x445772, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid COALGAS = create("COALGAS", 0x445772, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid PLASMA_DT = create("PLASMA_DT", 0xF7AFDE, 3_250);
+    public static final HbmFluid PLASMA_HD = create("PLASMA_HD", 0xF0ADF4, 2_500);
+    public static final HbmFluid PLASMA_HT = create("PLASMA_HT", 0xD1ABF2, 3_000);
+    public static final HbmFluid PLASMA_XM = create("PLASMA_XM", 0xC6A5FF, 4_250);
+    public static final HbmFluid PLASMA_BF = create("PLASMA_BF", 0xA7F1A3, 8_500);
+    public static final HbmFluid PLASMA_DH3 = create("PLASMA_DH3", 0xFF83AA, 3_480);
+    public static final HbmFluid DEATH = create("DEATH", 0x717A88, 300).withAcid();
+    public static final HbmFluid HEAVYWATER = create("HEAVYWATER", 0x00A0B0, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid COALOIL = create("COALOIL", 0x020202, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid HOTCRACKOIL = create("HOTCRACKOIL", 0x300900, 350);
+    public static final HbmFluid NAPHTHA_CRACK = create("NAPHTHA_CRACK", 0x595744, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid LIGHTOIL_CRACK = create("LIGHTOIL_CRACK", 0x8C7451, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid DIESEL_CRACK = create("DIESEL_CRACK", 0xF2EED5, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid SALIENT = create("SALIENT", 0x457F2D, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid XPJUICE = create("XPJUICE", 0xBBFF09, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid ENDERJUICE = create("ENDERJUICE", 0x127766, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid PETROIL_LEADED = create("PETROIL_LEADED", 0x44413D, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid GASOLINE_LEADED = create("GASOLINE_LEADED", 0x445772, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid COALGAS_LEADED = create("COALGAS_LEADED", 0x445772, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid SULFURIC_ACID = create("SULFURIC_ACID", 0xB0AA64, HbmFluid.ROOM_TEMPERATURE).withAcid();
+    public static final HbmFluid MUG = create("MUG", 0x4B2D28, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid MUG_HOT = create("MUG_HOT", 0x6B2A20, 500);
+    public static final HbmFluid SEEDSLURRY = create("SEEDSLURRY", 0x7CC35E, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid SOLVENT = create("SOLVENT", 0xE4E3EF, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid BLOOD_HOT = create("BLOOD_HOT", 0xF22419, 666);
+    public static final HbmFluid SYNGAS = create("SYNGAS", 0x131313, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid OXYHYDROGEN = create("OXYHYDROGEN", 0x483FC1, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid RADIOSOLVENT = create("RADIOSOLVENT", 0xA4D7DD, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid HEAVYOIL_VACUUM = create("HEAVYOIL_VACUUM", 0x131214, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid REFORMATE = create("REFORMATE", 0x835472, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid LIGHTOIL_VACUUM = create("LIGHTOIL_VACUUM", 0x8C8851, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid SOURGAS = create("SOURGAS", 0xC9BE0D, HbmFluid.ROOM_TEMPERATURE).withAcid();
+    public static final HbmFluid XYLENE = create("XYLENE", 0x5C4E76, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid HEATINGOIL_VACUUM = create("HEATINGOIL_VACUUM", 0x211D06, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid DIESEL_REFORM = create("DIESEL_REFORM", 0xCDC3C6, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid DIESEL_CRACK_REFORM = create("DIESEL_CRACK_REFORM", 0xCDC3CC, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid KEROSENE_REFORM = create("KEROSENE_REFORM", 0xFFA5F3, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid REFORMGAS = create("REFORMGAS", 0x6362AE, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid COLLOID = create("COLLOID", 0x787878, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid PHOSGENE = create("PHOSGENE", 0xCFC4A4, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid MUSTARDGAS = create("MUSTARDGAS", 0xBAB572, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid IONGEL = create("IONGEL", 0xB8FFFF, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid EGG = create("EGG", 0xD2C273, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid CHOLESTEROL = create("CHOLESTEROL", 0xD6D2BD, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid ESTRADIOL = create("ESTRADIOL", 0xCDD5D8, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid FISHOIL = create("FISHOIL", 0x4B4A45, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid SUNFLOWEROIL = create("SUNFLOWEROIL", 0xCBAD45, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid NITROGLYCERIN = create("NITROGLYCERIN", 0x92ACA6, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid REDMUD = create("REDMUD", 0xD85638, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid CHLOROCALCITE_SOLUTION = create("CHLOROCALCITE_SOLUTION", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid CHLOROCALCITE_MIX = create("CHLOROCALCITE_MIX", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid CHLOROCALCITE_CLEANED = create("CHLOROCALCITE_CLEANED", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid POTASSIUM_CHLORIDE = create("POTASSIUM_CHLORIDE", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid CALCIUM_CHLORIDE = create("CALCIUM_CHLORIDE", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid CALCIUM_SOLUTION = create("CALCIUM_SOLUTION", 0x808080, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid HEAVYWATER_HOT = create("HEAVYWATER_HOT", 0x4D007B, 600);
+    public static final HbmFluid SODIUM_HOT = create("SODIUM_HOT", 0xE2ADC1, 1_200);
+    public static final HbmFluid THORIUM_SALT = create("THORIUM_SALT", 0x7A5542, 800);
+    public static final HbmFluid THORIUM_SALT_HOT = create("THORIUM_SALT_HOT", 0x3E3627, 1_600);
+    public static final HbmFluid THORIUM_SALT_DEPLETED = create("THORIUM_SALT_DEPLETED", 0x302D1C, 800);
+    public static final HbmFluid FULLERENE = create("FULLERENE", 0xFF7FED, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid PHEROMONE = create("PHEROMONE", 0x5FA6E8, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid PHEROMONE_M = create("PHEROMONE_M", 0x48C9B0, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid OIL_DS = create("OIL_DS", 0x121212, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid HOTOIL_DS = create("HOTOIL_DS", 0x3F180F, 350);
+    public static final HbmFluid CRACKOIL_DS = create("CRACKOIL_DS", 0x2A1C11, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid HOTCRACKOIL_DS = create("HOTCRACKOIL_DS", 0x3A1A28, 350);
+    public static final HbmFluid NAPHTHA_DS = create("NAPHTHA_DS", 0x63614E, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid LIGHTOIL_DS = create("LIGHTOIL_DS", 0x63543E, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid VITRIOL = create("VITRIOL", 0x6E5222, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid SLOP = create("SLOP", 0x929D45, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid LEAD = create("LEAD", 0x666672, 350);
+    public static final HbmFluid LEAD_HOT = create("LEAD_HOT", 0x776563, 1_500);
+    public static final HbmFluid SODIUM_ALUMINATE = create("SODIUM_ALUMINATE", 0xFFD191, HbmFluid.ROOM_TEMPERATURE).withAcid();
+    public static final HbmFluid BAUXITE_SOLUTION = create("BAUXITE_SOLUTION", 0xE2560F, HbmFluid.ROOM_TEMPERATURE).withAcid();
+    public static final HbmFluid ALUMINA = create("ALUMINA", 0xDDFFFF, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid CONCRETE = create("CONCRETE", 0xA2A2A2, HbmFluid.ROOM_TEMPERATURE);
+    public static final HbmFluid TITANIUM_TETRACHLORIDE = create("TITANIUM_TETRACHLORIDE", 0xDBF796, HbmFluid.ROOM_TEMPERATURE);
+
     /// Shared trait singletons, names from {@code Fluids}. ///
     public static final FT_Liquid LIQUID = new FT_Liquid();
     public static final FT_Viscous VISCOUS = new FT_Viscous();
@@ -385,10 +489,16 @@ public final class HbmFluids {
     public static final FT_Gaseous GASEOUS = new FT_Gaseous();
     public static final FT_NoContainer NOCON = new FT_NoContainer();
     public static final FT_Unsiphonable UNSIPHONABLE = new FT_Unsiphonable();
+    public static final FT_NoID NOID = new FT_NoID();
+    public static final FT_Plasma PLASMA = new FT_Plasma();
+    public static final FT_Amat ANTI = new FT_Amat();
+    public static final FT_LeadContainer LEADCON = new FT_LeadContainer();
+    public static final FT_Delicious DELICIOUS = new FT_Delicious();
 
     /// Pollution rates from {@code PollutionHandler}, and the trait instances derived from them. ///
     private static final float SOOT_PER_SECOND = 1F / 25F;
     private static final float POISON_PER_SECOND = 1F / 50F;
+    private static final float HEAVY_METAL_PER_SECOND = 1F / 50F;
     private static final float SOOT_UNREFINED_OIL = SOOT_PER_SECOND * 0.1F;
     private static final float SOOT_REFINED_OIL = SOOT_PER_SECOND * 0.025F;
     private static final float SOOT_GAS = SOOT_PER_SECOND * 0.005F;
@@ -397,13 +507,20 @@ public final class HbmFluids {
     private static final float POISON_EXTREME = POISON_PER_SECOND * 0.025F;
     /** {@code Fluids.POISON_MINOR}: {@code POISON_PER_SECOND * 0.001F}. */
     private static final float POISON_MINOR = POISON_PER_SECOND * 0.001F;
+    /** {@code Fluids.LEAD_FUEL}: {@code HEAVY_METAL_PER_SECOND * 0.025F}. */
+    private static final float LEAD_FUEL = HEAVY_METAL_PER_SECOND * 0.025F;
 
     public static final FT_Polluting P_OIL =
             new FT_Polluting().burn(PollutionType.SOOT, SOOT_UNREFINED_OIL).release(PollutionType.POISON, POISON_OIL);
     public static final FT_Polluting P_FUEL =
             new FT_Polluting().burn(PollutionType.SOOT, SOOT_REFINED_OIL).release(PollutionType.POISON, POISON_OIL);
+    public static final FT_Polluting P_FUEL_LEADED =
+            new FT_Polluting().burn(PollutionType.SOOT, SOOT_REFINED_OIL).burn(PollutionType.HEAVYMETAL, LEAD_FUEL)
+                    .release(PollutionType.POISON, POISON_OIL).release(PollutionType.HEAVYMETAL, LEAD_FUEL * 0.1F);
     public static final FT_Polluting P_GAS =
             new FT_Polluting().burn(PollutionType.SOOT, SOOT_GAS).release(PollutionType.POISON, POISON_OIL);
+    public static final FT_Polluting P_LIQUID_GAS =
+            new FT_Polluting().burn(PollutionType.SOOT, SOOT_GAS * 2F);
 
     static {
         // Fluids constructor table.
@@ -483,16 +600,16 @@ public final class HbmFluids {
         DHC.addTraits(GASEOUS);
         BALEFIRE.addTraits(new FT_Corrosive(50), new FT_Flammable(1_000_000),
                 new FT_Combustible(FuelGrade.HIGH, 2_500_000), LIQUID, VISCOUS, P_FUEL);
-        AMAT.addTraits(GASEOUS);
-        STELLAR_FLUX.addTraits(GASEOUS);
+        AMAT.addTraits(ANTI, GASEOUS);
+        STELLAR_FLUX.addTraits(ANTI, GASEOUS);
 
         // Smoke-buffer types appended for the pollution slice, original traits.
-        SMOKE.addTraits(GASEOUS, NOCON);
-        SMOKE_LEADED.addTraits(GASEOUS, NOCON);
-        SMOKE_POISON.addTraits(GASEOUS, NOCON);
+        SMOKE.addTraits(GASEOUS, NOID, NOCON);
+        SMOKE_LEADED.addTraits(GASEOUS, NOID, NOCON);
+        SMOKE_POISON.addTraits(GASEOUS, NOID, NOCON);
 
         // Turbofan gore fluid, appended after the smoke buffers.
-        BLOOD.addTraits(LIQUID, VISCOUS);
+        BLOOD.addTraits(DELICIOUS, LIQUID, VISCOUS);
 
         // Coker byproducts, appended after the turbofan gore fluid (original constructor table).
         OIL_COKER.addTraits(LIQUID, VISCOUS, P_OIL);
@@ -538,6 +655,163 @@ public final class HbmFluids {
                 .setEff(HeatingType.HEATEXCHANGER, 1.0D)
                 .addStep(10, 1, HOTOIL, 1));
         HOTOIL.addTrait(new FT_Coolable(OIL, 1, 1, 10).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+
+        // Constructor-table traits of the appended fluids, in the original declaration order.
+        // The original registerCalculatedFuel pass, which later replaces some flammable/combustible
+        // constructor values, stays unported like the rest of the fuel registry; the constructor
+        // values are the ones carried here, exactly like the earlier entries above.
+        LAVA.addTraits(LIQUID, VISCOUS);
+        HEATINGOIL.addTraits(new FT_Flammable(150_000), new FT_Combustible(FuelGrade.LOW, 100_000), LIQUID, VISCOUS, P_OIL);
+        RECLAIMED.addTraits(new FT_Flammable(100_000), new FT_Combustible(FuelGrade.LOW, 200_000), LIQUID, VISCOUS, P_FUEL);
+        PETROIL.addTraits(new FT_Flammable(125_000), new FT_Combustible(FuelGrade.MEDIUM, 300_000), LIQUID, P_FUEL);
+        LUBRICANT.addTraits(LIQUID, P_OIL);
+        LPG.addTraits(new FT_Flammable(200_000), new FT_Combustible(FuelGrade.HIGH, 400_000), LIQUID, P_LIQUID_GAS);
+        BIOGAS.addTraits(new FT_Flammable(25_000), GASEOUS, P_GAS);
+        BIOFUEL.addTraits(new FT_Flammable(150_000), new FT_Combustible(FuelGrade.HIGH, 400_000), LIQUID, P_FUEL);
+        NITAN.addTraits(new FT_Flammable(2_000_000), new FT_Combustible(FuelGrade.HIGH, 5_000_000), LIQUID, P_FUEL);
+        SAS3.addTraits(new FT_VentRadiation(1F), new FT_Corrosive(30), LIQUID);
+        SCHRABIDIC.addTraits(new FT_VentRadiation(1F), new FT_Corrosive(75), new FT_Poison(true, 2), LIQUID);
+        ASCHRAB.addTraits(ANTI, GASEOUS);
+        WATZ.addTraits(new FT_Corrosive(60), new FT_VentRadiation(0.1F), LIQUID, VISCOUS,
+                new FT_Polluting().release(PollutionType.POISON, POISON_EXTREME));
+        CRYOGEL.addTraits(LIQUID, VISCOUS);
+        XENON.addTraits(GASEOUS);
+        WASTEFLUID.addTraits(new FT_VentRadiation(0.5F), NOCON, LIQUID, VISCOUS);
+        WASTEGAS.addTraits(new FT_VentRadiation(0.5F), NOCON, GASEOUS);
+        GASOLINE.addTraits(new FT_Flammable(400_000), new FT_Combustible(FuelGrade.HIGH, 1_000_000), LIQUID, P_FUEL);
+        COALGAS.addTraits(new FT_Flammable(75_000), new FT_Combustible(FuelGrade.MEDIUM, 150_000), LIQUID, P_FUEL);
+
+        // Plasma types: no container, no identifier, deprecated FT_Plasma marker.
+        PLASMA_DT.addTraits(NOCON, NOID, PLASMA);
+        PLASMA_HD.addTraits(NOCON, NOID, PLASMA);
+        PLASMA_HT.addTraits(NOCON, NOID, PLASMA);
+        PLASMA_XM.addTraits(NOCON, NOID, PLASMA);
+        PLASMA_BF.addTraits(NOCON, NOID, PLASMA);
+        PLASMA_DH3.addTraits(NOCON, NOID, PLASMA);
+
+        // Osmiridic solution and heavy water, then the cracking and biological products.
+        DEATH.addTraits(new FT_Corrosive(80), new FT_Poison(true, 4), LEADCON, LIQUID, VISCOUS);
+        HEAVYWATER.addTraits(LIQUID);
+        COALOIL.addTraits(new FT_Flammable(10_000), LIQUID, VISCOUS, P_OIL);
+        HOTCRACKOIL.addTraits(LIQUID, VISCOUS, P_OIL);
+        NAPHTHA_CRACK.addTraits(new FT_Flammable(125_000), new FT_Combustible(FuelGrade.MEDIUM, 200_000), LIQUID, VISCOUS, P_FUEL);
+        LIGHTOIL_CRACK.addTraits(new FT_Flammable(200_000), new FT_Combustible(FuelGrade.MEDIUM, 500_000), LIQUID, P_FUEL);
+        DIESEL_CRACK.addTraits(new FT_Flammable(200_000), new FT_Combustible(FuelGrade.HIGH, 450_000), LIQUID, P_FUEL);
+        SALIENT.addTraits(DELICIOUS, LIQUID, VISCOUS);
+        XPJUICE.addTraits(LIQUID, VISCOUS);
+        ENDERJUICE.addTraits(LIQUID);
+
+        // Leaded fuels and sulfuric acid.
+        PETROIL_LEADED.addTraits(new FT_Flammable(125_000), new FT_Combustible(FuelGrade.MEDIUM, 450_000), LIQUID, P_FUEL_LEADED);
+        GASOLINE_LEADED.addTraits(new FT_Flammable(400_000), new FT_Combustible(FuelGrade.HIGH, 1_500_000), LIQUID, P_FUEL_LEADED);
+        COALGAS_LEADED.addTraits(new FT_Flammable(75_000), new FT_Combustible(FuelGrade.MEDIUM, 250_000), LIQUID, P_FUEL_LEADED);
+        SULFURIC_ACID.addTraits(new FT_Corrosive(50), LIQUID);
+
+        // Working fluids and solvents.
+        MUG.addTraits(DELICIOUS, LIQUID);
+        MUG_HOT.addTraits(DELICIOUS, LIQUID);
+        SEEDSLURRY.addTraits(LIQUID, VISCOUS);
+        SOLVENT.addTraits(LIQUID, new FT_Corrosive(30));
+        BLOOD_HOT.addTraits(LIQUID, VISCOUS);
+        SYNGAS.addTraits(GASEOUS);
+        OXYHYDROGEN.addTraits(GASEOUS);
+        RADIOSOLVENT.addTraits(LIQUID, new FT_Corrosive(50));
+
+        // Vacuum and reforming products.
+        HEAVYOIL_VACUUM.addTraits(LIQUID, VISCOUS, P_OIL);
+        REFORMATE.addTraits(LIQUID, VISCOUS, P_FUEL);
+        LIGHTOIL_VACUUM.addTraits(LIQUID, P_FUEL);
+        SOURGAS.addTraits(GASEOUS, new FT_Corrosive(10), new FT_Poison(false, 1),
+                new FT_Polluting().burn(PollutionType.SOOT, SOOT_GAS).release(PollutionType.POISON, POISON_EXTREME));
+        XYLENE.addTraits(LIQUID, VISCOUS, P_FUEL);
+        HEATINGOIL_VACUUM.addTraits(LIQUID, VISCOUS, P_OIL);
+        DIESEL_REFORM.addTraits(LIQUID, P_FUEL);
+        DIESEL_CRACK_REFORM.addTraits(LIQUID, P_FUEL);
+        KEROSENE_REFORM.addTraits(LIQUID, P_FUEL);
+        REFORMGAS.addTraits(GASEOUS, P_GAS);
+
+        // Chemical processing products.
+        COLLOID.addTraits(LIQUID, VISCOUS);
+        PHOSGENE.addTraits(GASEOUS, new FT_Polluting().release(PollutionType.POISON, POISON_EXTREME));
+        MUSTARDGAS.addTraits(GASEOUS, new FT_Polluting().release(PollutionType.POISON, POISON_EXTREME));
+        IONGEL.addTraits(LIQUID, VISCOUS);
+        EGG.addTraits(LIQUID);
+        CHOLESTEROL.addTraits(LIQUID);
+        ESTRADIOL.addTraits(LIQUID);
+        FISHOIL.addTraits(LIQUID, P_FUEL);
+        SUNFLOWEROIL.addTraits(LIQUID, P_FUEL);
+        NITROGLYCERIN.addTraits(LIQUID);
+        REDMUD.addTraits(LIQUID, VISCOUS, LEADCON, new FT_Corrosive(60), new FT_Flammable(1_000),
+                new FT_Polluting().release(PollutionType.POISON, POISON_EXTREME));
+
+        // Chlorocalcite process line.
+        CHLOROCALCITE_SOLUTION.addTraits(LIQUID, NOCON, new FT_Corrosive(60));
+        CHLOROCALCITE_MIX.addTraits(LIQUID, NOCON, new FT_Corrosive(60));
+        CHLOROCALCITE_CLEANED.addTraits(LIQUID, NOCON, new FT_Corrosive(60));
+        POTASSIUM_CHLORIDE.addTraits(LIQUID, NOCON, new FT_Corrosive(60));
+        CALCIUM_CHLORIDE.addTraits(LIQUID, NOCON, new FT_Corrosive(60));
+        CALCIUM_SOLUTION.addTraits(LIQUID, NOCON, new FT_Corrosive(60));
+
+        // Hot coolants, thorium salt and fullerene.
+        HEAVYWATER_HOT.addTraits(LIQUID, VISCOUS);
+        SODIUM_HOT.addTraits(LIQUID, VISCOUS);
+        THORIUM_SALT.addTraits(LIQUID, VISCOUS, new FT_Corrosive(65));
+        THORIUM_SALT_HOT.addTraits(LIQUID, VISCOUS, new FT_Corrosive(65));
+        THORIUM_SALT_DEPLETED.addTraits(LIQUID, VISCOUS, new FT_Corrosive(65));
+        FULLERENE.addTraits(LIQUID, new FT_Corrosive(65),
+                new FT_Polluting().release(PollutionType.POISON, POISON_MINOR));
+        PHEROMONE.addTraits(LIQUID, new FT_Pheromone(1));
+        PHEROMONE_M.addTraits(LIQUID, new FT_Pheromone(2));
+
+        // Desulfurized oil line.
+        OIL_DS.addTraits(LIQUID, VISCOUS, P_OIL);
+        HOTOIL_DS.addTraits(LIQUID, VISCOUS, P_OIL);
+        CRACKOIL_DS.addTraits(LIQUID, VISCOUS, P_OIL);
+        HOTCRACKOIL_DS.addTraits(LIQUID, VISCOUS, P_OIL);
+        NAPHTHA_DS.addTraits(LIQUID, VISCOUS, P_FUEL);
+        LIGHTOIL_DS.addTraits(LIQUID, P_FUEL);
+        VITRIOL.addTraits(LIQUID, VISCOUS);
+        SLOP.addTraits(LIQUID, VISCOUS);
+
+        // Liquid metals and the alumina line.
+        LEAD.addTraits(LIQUID, VISCOUS);
+        LEAD_HOT.addTraits(LIQUID, VISCOUS);
+        SODIUM_ALUMINATE.addTraits(new FT_Corrosive(30), LIQUID);
+        BAUXITE_SOLUTION.addTraits(new FT_Corrosive(40), LIQUID, VISCOUS);
+        ALUMINA.addTraits(LIQUID);
+        CONCRETE.addTraits(LIQUID);
+        TITANIUM_TETRACHLORIDE.addTraits(LIQUID);
+
+        // Fluids.setupCustom heating/cooling pass of the appended fluids; values unchanged. The
+        // steps on the earlier fluids are untouched on purpose: CRACKOIL -> HOTCRACKOIL is guarded
+        // by CrackerGameTests and AIR -> AIRBLAST by the class comment.
+        HEAVYWATER.addTrait(new FT_Heatable().setEff(HeatingType.PWR, 1.0D)
+                .addStep(300, 1, HEAVYWATER_HOT, 1));
+        HEAVYWATER.addTrait(new FT_PWRModerator(1.25D));
+        HOTCRACKOIL.addTrait(new FT_Coolable(CRACKOIL, 1, 1, 10).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+        MUG.addTrait(new FT_Heatable().setEff(HeatingType.HEATEXCHANGER, 1.0D)
+                .setEff(HeatingType.PWR, 1.0D).setEff(HeatingType.ICF, 1.25D)
+                .addStep(400, 1, MUG_HOT, 1));
+        MUG.addTrait(new FT_PWRModerator(1.15D));
+        MUG_HOT.addTrait(new FT_Coolable(MUG, 1, 1, 400).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+        BLOOD_HOT.addTrait(new FT_Coolable(BLOOD, 1, 1, 500).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+        HEAVYWATER_HOT.addTrait(new FT_Coolable(HEAVYWATER, 1, 1, 300).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+        SODIUM_HOT.addTrait(new FT_Coolable(SODIUM, 1, 1, 400).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+        THORIUM_SALT.addTrait(new FT_Heatable().setEff(HeatingType.PWR, 1.0D)
+                .addStep(400, 1, THORIUM_SALT_HOT, 1));
+        THORIUM_SALT.addTrait(new FT_PWRModerator(2.5D));
+        THORIUM_SALT_HOT.addTrait(new FT_Coolable(THORIUM_SALT_DEPLETED, 1, 1, 400)
+                .setEff(CoolingType.HEATEXCHANGER, 1.0D));
+        LEAD.addTrait(new FT_Heatable().setEff(HeatingType.PWR, 0.75D).setEff(HeatingType.ICF, 4.0D)
+                .addStep(800, 1, LEAD_HOT, 1));
+        LEAD.addTrait(new FT_PWRModerator(0.75D));
+        LEAD_HOT.addTrait(new FT_Coolable(LEAD, 1, 1, 680).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+        OIL_DS.addTrait(new FT_Heatable().setEff(HeatingType.BOILER, 1.0D)
+                .setEff(HeatingType.HEATEXCHANGER, 1.0D).addStep(10, 1, HOTOIL_DS, 1));
+        HOTOIL_DS.addTrait(new FT_Coolable(OIL_DS, 1, 1, 10).setEff(CoolingType.HEATEXCHANGER, 1.0D));
+        CRACKOIL_DS.addTrait(new FT_Heatable().setEff(HeatingType.BOILER, 1.0D)
+                .setEff(HeatingType.HEATEXCHANGER, 1.0D).addStep(10, 1, HOTCRACKOIL_DS, 1));
+        HOTCRACKOIL_DS.addTrait(new FT_Coolable(CRACKOIL_DS, 1, 1, 10).setEff(CoolingType.HEATEXCHANGER, 1.0D));
     }
 
     private HbmFluids() { }

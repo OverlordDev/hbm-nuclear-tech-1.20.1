@@ -245,9 +245,11 @@ public class ElectrolyserGameTests {
         }
         if (!water.byproducts().isEmpty()) { helper.fail("The water recipe invented item by-products"); return; }
 
+        // The seven fluids are registered types since the fluid-table slice; none of them has an
+        // electrolyser fluid recipe, only the single WATER recipe is loaded.
         for (String skipped : new String[]{"HEAVYWATER", "VITRIOL", "SLOP", "REDMUD", "ALUMINA", "POTASSIUM_CHLORIDE", "CALCIUM_CHLORIDE"}) {
-            if (!HbmFluids.fromName(skipped).isNone()) {
-                helper.fail("A recipe fluid was invented for " + skipped); return;
+            if (ElectrolyserFluidRecipe.find(helper.getLevel(), HbmFluids.fromName(skipped)) != null) {
+                helper.fail("A fluid electrolysis recipe was invented for " + skipped); return;
             }
         }
         if (ElectrolyserFluidRecipe.find(helper.getLevel(), HbmFluids.OIL) != null) {

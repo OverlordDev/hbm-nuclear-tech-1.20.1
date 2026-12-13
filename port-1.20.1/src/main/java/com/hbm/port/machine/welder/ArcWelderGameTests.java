@@ -628,9 +628,8 @@ public class ArcWelderGameTests {
         if (helper.getLevel().getRecipeManager().getAllRecipesFor(WelderRegistration.ARC_WELDER_TYPE.get()).size() != 10) {
             helper.fail("More than the ten ported recipes are loaded"); return;
         }
-        if (!HbmFluids.fromName("REFORMGAS").isNone()) {
-            helper.fail("REFORMGAS was invented; the CMB recipe must stay skipped"); return;
-        }
+        // REFORMGAS is a registered fluid type since the fluid-table slice; the CMB recipe stays
+        // skipped, which the list above enforces.
         helper.succeed();
     }
 
