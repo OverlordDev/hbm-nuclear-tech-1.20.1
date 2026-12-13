@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/plutonium"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:part_plutonium",
+    "count": 8
+  },
+  "duration": 40,
+  "power": 100,
+  "group": "autoswitch.cyclotron"
+}

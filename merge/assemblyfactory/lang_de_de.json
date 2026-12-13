@@ -1,0 +1,7 @@
+{
+  "tile.machine_assembly_factory.name": "Fertigungsfabrik",
+  "tile.machine_assembly_factory.desc": "Quadruple assembly machine.$Recipes process twice as fast,$but need twice as much power.$Needs to be cooled with water,$produces low-pressure steam.",
+  "container.machineAssemblyFactory": "Montagefabrik",
+  "block.hbm.machine_assembly_factory": "Fertigungsfabrik",
+  "container.hbm.machineAssemblyFactory": "Montagefabrik"
+}

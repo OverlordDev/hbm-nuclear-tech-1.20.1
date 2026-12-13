@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_copper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:pwr_heatex"
+  },
+  "duration": 200,
+  "power": 500
+}

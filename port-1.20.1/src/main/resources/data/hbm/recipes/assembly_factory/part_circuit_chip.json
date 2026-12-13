@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_polymer"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_silicon"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/gold"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:circuit_chip"
+  },
+  "duration": 50,
+  "power": 250
+}

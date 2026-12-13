@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly_factory",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_analog"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_compressor"
+  },
+  "duration": 200,
+  "power": 100
+}
