@@ -500,7 +500,7 @@ public class ChemicalPlantGameTests {
         if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_nitricacid") != null) {
             helper.fail("A skipped recipe id exists in the recipe manager"); return;
         }
-        for (String fluid : new String[]{"SULFURIC_ACID", "COALCREOSOTE", "LAVA", "AIR", "ETHANOL"}) {
+        for (String fluid : new String[]{"SULFURIC_ACID", "COALCREOSOTE", "LAVA", "ETHANOL"}) {
             if (!HbmFluids.fromName(fluid).isNone()) {
                 helper.fail("Unported fluid " + fluid + " suddenly exists; the skip list is stale"); return;
             }

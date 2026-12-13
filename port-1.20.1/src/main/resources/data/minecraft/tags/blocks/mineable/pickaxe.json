@@ -241,6 +241,7 @@
     "hbm:launch_pad_large",
     "hbm:launch_pad_large_part",
     "hbm:launch_pad_rusted",
-    "hbm:launch_pad_rusted_part"
+    "hbm:launch_pad_rusted_part",
+    "#hbm:fusion_mineable"
   ]
 }

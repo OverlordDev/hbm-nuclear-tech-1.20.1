@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:fusion_component",
+    "hbm:fusion_torus",
+    "hbm:fusion_torus_part",
+    "hbm:fusion_klystron",
+    "hbm:fusion_klystron_creative",
+    "hbm:fusion_hatch",
+    "hbm:struct_torus_core"
+  ]
+}
