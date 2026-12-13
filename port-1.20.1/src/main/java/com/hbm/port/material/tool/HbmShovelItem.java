@@ -26,7 +26,12 @@ public class HbmShovelItem extends ShovelItem implements IAbilityTool {
     private final AvailableAbilities abilities = new AvailableAbilities().addToolAbilities();
 
     public HbmShovelItem(Tier tier, float attackDamage, float attackSpeed) {
-        super(tier, attackDamage, attackSpeed, new Item.Properties());
+        this(tier, attackDamage, attackSpeed, new Item.Properties());
+    }
+
+    /** Overload for the advanced tools, whose 1.7.10 stack size of one is not implied by uses 0. */
+    public HbmShovelItem(Tier tier, float attackDamage, float attackSpeed, Item.Properties properties) {
+        super(tier, attackDamage, attackSpeed, properties);
     }
 
     @Override public AvailableAbilities abilities() { return abilities; }

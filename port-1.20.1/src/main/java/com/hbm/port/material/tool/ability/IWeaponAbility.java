@@ -19,9 +19,10 @@ import net.minecraft.world.level.Level;
 /**
  * Port of {@code com.hbm.handler.ability.IWeaponAbility}.
  *
- * <p>BEHEADER and STUN are the weapon abilities the steel/titanium/cobalt tools use. Both keep the
- * original triggers and numbers; the skull metadata ids of 1.7.10 became separate head items in
- * 1.20.1, and the player head stores a game profile instead of a {@code SkullOwner} string.</p>
+ * <p>BEHEADER and STUN are the weapon abilities the steel/titanium/cobalt tools use; VAMPIRE is the
+ * CMB sword's second ability. All three keep the original triggers and numbers. The skull metadata
+ * ids of 1.7.10 became separate head items in 1.20.1, and the player head stores a game profile
+ * instead of a {@code SkullOwner} string.</p>
  */
 public interface IWeaponAbility extends IBaseAbility {
     void onHit(int level, Level world, Player player, Entity victim, Item tool);
@@ -33,6 +34,25 @@ public interface IWeaponAbility extends IBaseAbility {
         @Override public String getName() { return ""; }
         @Override public int sortOrder() { return SORT_ORDER_BASE; }
         @Override public void onHit(int level, Level world, Player player, Entity victim, Item tool) { }
+    };
+
+    IWeaponAbility VAMPIRE = new IWeaponAbility() {
+        /** Original {@code amountAtLevel}. */
+        float[] amountAtLevel = { 2F, 3F, 5F, 10F, 50F };
+
+        @Override public String getName() { return "weapon.ability.vampire"; }
+        @Override public int levels() { return amountAtLevel.length; }
+        @Override public String getExtension(int level) { return " (" + amountAtLevel[level] + ")"; }
+        @Override public int sortOrder() { return SORT_ORDER_BASE + 2; }
+
+        @Override
+        public void onHit(int level, Level world, Player player, Entity victim, Item tool) {
+            if (!(victim instanceof LivingEntity living) || living.getHealth() <= 0.0F) return;
+            float amount = amountAtLevel[level];
+            living.setHealth(living.getHealth() - amount);
+            if (living.getHealth() <= 0.0F) living.die(world.damageSources().magic());
+            player.heal(amount);
+        }
     };
 
     IWeaponAbility STUN = new IWeaponAbility() {
@@ -91,7 +111,7 @@ public interface IWeaponAbility extends IBaseAbility {
     };
     // endregion handlers
 
-    IWeaponAbility[] ABILITIES = { NONE, STUN, BEHEADER };
+    IWeaponAbility[] ABILITIES = { NONE, VAMPIRE, STUN, BEHEADER };
 
     static IWeaponAbility getByName(String name) {
         for (IWeaponAbility ability : ABILITIES) {

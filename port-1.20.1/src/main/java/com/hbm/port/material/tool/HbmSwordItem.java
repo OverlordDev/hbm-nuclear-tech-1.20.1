@@ -38,7 +38,12 @@ public class HbmSwordItem extends SwordItem implements IAbilityTool {
     private final AvailableAbilities abilities = new AvailableAbilities();
 
     public HbmSwordItem(Tier tier, float attackDamageModifier, float attackSpeedModifier) {
-        super(tier, (int) attackDamageModifier, attackSpeedModifier, new Item.Properties());
+        this(tier, attackDamageModifier, attackSpeedModifier, new Item.Properties());
+    }
+
+    /** Overload for the advanced tools, whose 1.7.10 stack size of one is not implied by uses 0. */
+    public HbmSwordItem(Tier tier, float attackDamageModifier, float attackSpeedModifier, Item.Properties properties) {
+        super(tier, (int) attackDamageModifier, attackSpeedModifier, properties);
         this.attackDamageModifier = attackDamageModifier;
         this.attackSpeedModifier = attackSpeedModifier;
     }

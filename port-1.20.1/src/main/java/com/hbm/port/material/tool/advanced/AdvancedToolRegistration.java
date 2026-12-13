@@ -1,0 +1,217 @@
+package com.hbm.port.material.tool.advanced;
+
+import com.hbm.port.HbmPort;
+import com.hbm.port.material.missing2.MissingItems2Registration;
+import com.hbm.port.material.tool.HbmAxeItem;
+import com.hbm.port.material.tool.HbmPickaxeItem;
+import com.hbm.port.material.tool.HbmShovelItem;
+import com.hbm.port.material.tool.HbmSwordItem;
+import com.hbm.port.material.tool.ability.IToolAreaAbility;
+import com.hbm.port.material.tool.ability.IToolHarvestAbility;
+import com.hbm.port.material.tool.ability.IWeaponAbility;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.item.HoeItem;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.RegisterEvent;
+
+/**
+ * The CMB and desh tool sets from {@code ModItems.initializeItem2}, originally registered between
+ * lines 3931 and 4007.
+ *
+ * <p>Material values are the original {@code MainRegistry.tMatCMB} (level 3, 8500 uses, efficiency
+ * 40.0, enchantability 100) and {@code tMatDesh} (level 2, 0 uses, efficiency 7.5, enchantability
+ * 10). The damage values are the original {@code ItemSwordAbility}/{@code ItemToolAbility}
+ * constructor arguments; 1.20.1 adds the player's base 1, so the item modifier is the total minus
+ * one. The desh pickaxe, axe and shovel also keep the original {@code movement = -0.05} modifier.
+ * The desh material has 0 uses, which is unbreakable in both versions.</p>
+ *
+ * <p>Ability lists are exactly the original ones: CMB sword STUN 0 + VAMPIRE 0; CMB pickaxe/shovel
+ * RECURSION 2 + SMELTER 0 + SILK 0 + LUCK 2; CMB axe the same plus BEHEADER 0; desh sword STUN 0;
+ * desh pickaxe/shovel HAMMER 0 + HAMMER_FLAT 0 + RECURSION 0 + SILK 0 + LUCK 1; desh axe the same
+ * plus BEHEADER 0. Both hoes have no abilities.</p>
+ *
+ * <p>{@code HbmPort} is owned by the merge step, so this class subscribes itself to the mod bus with
+ * {@link Mod.EventBusSubscriber}; {@link #register(IEventBus)} is the usual explicit entry point and
+ * both paths are idempotent, which makes a later merge wiring safe. Items are created inside the
+ * registry event, because 1.20.1 Forge creates an intrusive holder in the item constructor and the
+ * registry is frozen outside that event.</p>
+ */
+@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+public final class AdvancedToolRegistration {
+    /** Vanilla 1.20.1 attack speed of the diamond tool of each class; 1.7.10 had no attack speed. */
+    public static final float SWORD_SPEED = -2.4F;
+    public static final float PICKAXE_SPEED = -2.8F;
+    public static final float AXE_SPEED = -3.0F;
+    public static final float SHOVEL_SPEED = -3.0F;
+    public static final float HOE_SPEED = 0.0F;
+
+    /** Original {@code MainRegistry.tMatCMB} repair item: {@code ingot_combine_steel}. */
+    public static final AdvancedToolMaterial CMB = new AdvancedToolMaterial("cmb", 8500, 40.0F, 100, 3,
+            () -> MissingItems2Registration.item("ingot_combine_steel"));
+    /** Original {@code MainRegistry.tMatDesh} repair item: {@code ingot_desh}. */
+    public static final AdvancedToolMaterial DESH = new AdvancedToolMaterial("desh", 0, 7.5F, 10, 2,
+            () -> MissingItems2Registration.item("ingot_desh"));
+
+    private static final Map<String, Supplier<Item>> FACTORIES = new LinkedHashMap<>();
+    private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
+    private static final List<String> SWORDS = new ArrayList<>();
+    private static final List<String> TOOLS = new ArrayList<>();
+    private static boolean busRegistered;
+    private static boolean itemsRegistered;
+    private static boolean combatAdded;
+    private static boolean toolsAdded;
+
+    static {
+        sword("cmb_sword", CMB, 35.0F, 0.0D, item -> item
+                .addAbility(IWeaponAbility.STUN, 0)
+                .addAbility(IWeaponAbility.VAMPIRE, 0));
+        pickaxe("cmb_pickaxe", CMB, 10.0F, 0.0D, item -> item
+                .addAbility(IToolAreaAbility.RECURSION, 2)
+                .addAbility(IToolHarvestAbility.SMELTER, 0)
+                .addAbility(IToolHarvestAbility.SILK, 0)
+                .addAbility(IToolHarvestAbility.LUCK, 2));
+        axe("cmb_axe", CMB, 30.0F, 0.0D, item -> item
+                .addAbility(IToolAreaAbility.RECURSION, 2)
+                .addAbility(IToolHarvestAbility.SMELTER, 0)
+                .addAbility(IToolHarvestAbility.SILK, 0)
+                .addAbility(IToolHarvestAbility.LUCK, 2)
+                .addAbility(IWeaponAbility.BEHEADER, 0));
+        shovel("cmb_shovel", CMB, 8.0F, 0.0D, item -> item
+                .addAbility(IToolAreaAbility.RECURSION, 2)
+                .addAbility(IToolHarvestAbility.SMELTER, 0)
+                .addAbility(IToolHarvestAbility.SILK, 0)
+                .addAbility(IToolHarvestAbility.LUCK, 2));
+        hoe("cmb_hoe", CMB);
+
+        sword("desh_sword", DESH, 12.5F, 0.0D, item -> item.addAbility(IWeaponAbility.STUN, 0));
+        pickaxe("desh_pickaxe", DESH, 5.0F, -0.05D, item -> item
+                .addAbility(IToolAreaAbility.HAMMER, 0)
+                .addAbility(IToolAreaAbility.HAMMER_FLAT, 0)
+                .addAbility(IToolAreaAbility.RECURSION, 0)
+                .addAbility(IToolHarvestAbility.SILK, 0)
+                .addAbility(IToolHarvestAbility.LUCK, 1));
+        axe("desh_axe", DESH, 7.5F, -0.05D, item -> item
+                .addAbility(IToolAreaAbility.HAMMER, 0)
+                .addAbility(IToolAreaAbility.HAMMER_FLAT, 0)
+                .addAbility(IToolAreaAbility.RECURSION, 0)
+                .addAbility(IToolHarvestAbility.SILK, 0)
+                .addAbility(IToolHarvestAbility.LUCK, 1)
+                .addAbility(IWeaponAbility.BEHEADER, 0));
+        shovel("desh_shovel", DESH, 4.0F, -0.05D, item -> item
+                .addAbility(IToolAreaAbility.HAMMER, 0)
+                .addAbility(IToolAreaAbility.HAMMER_FLAT, 0)
+                .addAbility(IToolAreaAbility.RECURSION, 0)
+                .addAbility(IToolHarvestAbility.SILK, 0)
+                .addAbility(IToolHarvestAbility.LUCK, 1));
+        hoe("desh_hoe", DESH);
+    }
+
+    private AdvancedToolRegistration() { }
+
+    /** Explicit wiring point for the merge step. Safe to call after or before the automatic one. */
+    public static void register(IEventBus modBus) {
+        if (busRegistered) return;
+        busRegistered = true;
+        modBus.addListener(AdvancedToolRegistration::onRegister);
+        modBus.addListener(AdvancedToolRegistration::addCreativeItems);
+    }
+
+    @SubscribeEvent
+    public static void onRegister(RegisterEvent event) {
+        if (!event.getRegistryKey().equals(Registries.ITEM) || itemsRegistered) return;
+        itemsRegistered = true;
+        for (Map.Entry<String, Supplier<Item>> entry : FACTORIES.entrySet()) {
+            Item item = entry.getValue().get();
+            ITEMS.put(entry.getKey(), item);
+            event.register(Registries.ITEM, new ResourceLocation(HbmPort.MOD_ID, entry.getKey()), () -> item);
+        }
+    }
+
+    @SubscribeEvent
+    public static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.COMBAT && !combatAdded) {
+            combatAdded = true;
+            items(SWORDS).forEach(event::accept);
+        } else if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES && !toolsAdded) {
+            toolsAdded = true;
+            items(TOOLS).forEach(event::accept);
+        }
+    }
+
+    private static void sword(String name, AdvancedToolMaterial material, float totalDamage, double movement,
+            Consumer<HbmSwordItem> abilities) {
+        FACTORIES.put(name, () -> {
+            HbmSwordItem item = new AdvancedSwordItem(material, totalDamage - 1F, SWORD_SPEED, movement);
+            abilities.accept(item);
+            return item;
+        });
+        SWORDS.add(name);
+    }
+
+    private static void pickaxe(String name, AdvancedToolMaterial material, float totalDamage, double movement,
+            Consumer<HbmPickaxeItem> abilities) {
+        FACTORIES.put(name, () -> {
+            HbmPickaxeItem item = new AdvancedPickaxeItem(material, totalDamage - 1F, PICKAXE_SPEED, movement);
+            abilities.accept(item);
+            return item;
+        });
+        TOOLS.add(name);
+    }
+
+    private static void axe(String name, AdvancedToolMaterial material, float totalDamage, double movement,
+            Consumer<HbmAxeItem> abilities) {
+        FACTORIES.put(name, () -> {
+            HbmAxeItem item = new AdvancedAxeItem(material, totalDamage - 1F, AXE_SPEED, movement);
+            abilities.accept(item);
+            return item;
+        });
+        TOOLS.add(name);
+    }
+
+    private static void shovel(String name, AdvancedToolMaterial material, float totalDamage, double movement,
+            Consumer<HbmShovelItem> abilities) {
+        FACTORIES.put(name, () -> {
+            HbmShovelItem item = new AdvancedShovelItem(material, totalDamage - 1F, SHOVEL_SPEED, movement);
+            abilities.accept(item);
+            return item;
+        });
+        TOOLS.add(name);
+    }
+
+    private static void hoe(String name, AdvancedToolMaterial material) {
+        FACTORIES.put(name, () -> new HoeItem(material, 0, HOE_SPEED, new Item.Properties().stacksTo(1)));
+        TOOLS.add(name);
+    }
+
+    public static Item item(String name) {
+        return ITEMS.get(name);
+    }
+
+    /** Everything this slice contributes to the creative tabs. */
+    public static List<Item> creativeItems() {
+        List<Item> items = new ArrayList<>(items(SWORDS));
+        items.addAll(items(TOOLS));
+        return items;
+    }
+
+    private static List<Item> items(List<String> names) {
+        List<Item> items = new ArrayList<>(names.size());
+        for (String name : names) {
+            Item item = ITEMS.get(name);
+            if (item != null) items.add(item);
+        }
+        return items;
+    }
+}
