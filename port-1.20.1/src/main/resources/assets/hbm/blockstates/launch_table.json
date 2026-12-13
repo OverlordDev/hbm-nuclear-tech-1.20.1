@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/launch_table"
+    },
+    "facing=east": {
+      "model": "hbm:block/launch_table"
+    },
+    "facing=south": {
+      "model": "hbm:block/launch_table"
+    },
+    "facing=west": {
+      "model": "hbm:block/launch_table"
+    }
+  }
+}

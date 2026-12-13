@@ -1,0 +1,247 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=1": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=2": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=3": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=4": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=5": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=6": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=7": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=8": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=9": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=10": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=11": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=12": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=13": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=14": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=15": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=16": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=17": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=18": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=19": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=20": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=21": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=22": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=23": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=24": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=25": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=26": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=27": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=28": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=29": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=30": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=31": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=32": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=33": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=34": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=35": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=36": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=37": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=38": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=39": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=40": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=41": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=42": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=43": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=44": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=45": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=46": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=47": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=48": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=49": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=50": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=51": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=52": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=53": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=54": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=55": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=56": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=57": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=58": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=59": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=60": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=61": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=62": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=63": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=64": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=65": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=66": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=67": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=68": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=69": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=70": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=71": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=72": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=73": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=74": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=75": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=76": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=77": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=78": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=79": {
+      "model": "hbm:block/launch_table_part"
+    },
+    "part=80": {
+      "model": "hbm:block/launch_table_part"
+    }
+  }
+}

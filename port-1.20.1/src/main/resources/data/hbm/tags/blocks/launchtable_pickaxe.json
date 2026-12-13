@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:launch_table",
+    "hbm:launch_table_part"
+  ]
+}
