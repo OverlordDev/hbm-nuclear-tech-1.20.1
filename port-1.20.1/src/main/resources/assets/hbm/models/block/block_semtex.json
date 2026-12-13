@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "hbm:block/block_semtex",
+    "bottom": "hbm:block/block_semtex",
+    "side": "hbm:block/block_semtex",
+    "front": "hbm:block/block_semtex_front"
+  }
+}

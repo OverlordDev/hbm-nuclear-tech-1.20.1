@@ -1,0 +1,30 @@
+﻿[08:10:54] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                          ]
+[08:11:05] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:8' (100 tests)...
+[08:11:14] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:9' (100 tests)...
+ore count table: scorched=3 schist=5 total=8 generated=5
+[08:11:24] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:10' (100 tests)...
+[08:11:26] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/10047, l='ServerLevel[world]', x=1.50, y=-57.50, z=2467.50] died, message: 'Villager blew up'
+[08:11:26] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/10050, l='ServerLevel[world]', x=3.50, y=-57.50, z=2467.50] died, message: 'Villager blew up'
+[08:11:28] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:11' (36 tests)...
+[08:11:32] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[08:11:33] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[08:11:33] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1046 GAME TESTS COMPLETE ======================
+[08:11:33] [Server thread/INFO] [minecraft/GameTestServer]: All 1046 required tests passed :)
+[08:11:33] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[08:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[08:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[08:11:33] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[08:11:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[08:11:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[08:11:47] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[08:11:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[08:11:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[08:11:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[08:11:47] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[08:11:47] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-explosives/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 3m 38s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.

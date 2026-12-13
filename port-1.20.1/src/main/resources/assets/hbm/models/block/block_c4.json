@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "hbm:block/block_c4",
+    "bottom": "hbm:block/block_c4",
+    "side": "hbm:block/block_c4",
+    "front": "hbm:block/block_c4_front"
+  }
+}

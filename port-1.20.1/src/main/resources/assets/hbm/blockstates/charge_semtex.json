@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/charge_semtex_plate"
+    },
+    "facing=south": {
+      "model": "hbm:block/charge_semtex_plate",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "hbm:block/charge_semtex_plate",
+      "y": 270
+    },
+    "facing=west": {
+      "model": "hbm:block/charge_semtex_plate",
+      "y": 90
+    },
+    "facing=up": {
+      "model": "hbm:block/charge_semtex_plate",
+      "x": 270
+    },
+    "facing=down": {
+      "model": "hbm:block/charge_semtex_plate",
+      "x": 90
+    }
+  }
+}
