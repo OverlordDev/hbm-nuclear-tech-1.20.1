@@ -4,6 +4,7 @@ import com.hbm.port.block.deco.Deco2Registration;
 import com.hbm.port.block.bomb.ExplosivesRegistration;
 import com.hbm.port.block.bomb.nuke.NukeBombRegistration;
 import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.block.deco.SlabRegistration;
 import com.hbm.port.block.deco.StairsRegistration;
 import com.hbm.port.block.colored.ColoredConcreteRegistration;
@@ -292,6 +293,7 @@ public class HbmPort {
         AnvilRegistration.register(modBus);
         ExplosivesRegistration.register(modBus);
         NukeBombRegistration.register(modBus);
+        GlyphidRegistration.register(modBus);
         DecoRegistration.register(modBus);
         Deco2Registration.register(modBus);
         SlabRegistration.register(modBus);

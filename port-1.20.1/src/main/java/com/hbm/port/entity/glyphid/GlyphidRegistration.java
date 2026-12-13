@@ -13,11 +13,7 @@ import net.minecraftforge.common.ForgeSpawnEggItem;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -38,7 +34,6 @@ import com.hbm.port.HbmPort;
  * self-registers from {@link FMLConstructModEvent} and also exposes the required
  * {@link #register(IEventBus)} entry point; the guard makes a second call harmless.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class GlyphidRegistration {
     private static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, HbmPort.MOD_ID);
@@ -127,12 +122,6 @@ public final class GlyphidRegistration {
         modBus.addListener(GlyphidRegistration::onAttributes);
         modBus.addListener(GlyphidRegistration::addCreativeItems);
         modBus.addListener(GlyphidRegistration::onCommonSetup);
-    }
-
-    /** Self-registration so the stage works although {@code HbmPort} is owned by the merge step. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static void onAttributes(EntityAttributeCreationEvent event) {
