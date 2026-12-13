@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/turret_steel"
+    },
+    "facing=east": {
+      "model": "hbm:block/turret_steel",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/turret_steel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:block/turret_steel",
+      "y": 270
+    }
+  }
+}

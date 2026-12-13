@@ -18,12 +18,14 @@ import net.minecraft.world.item.ItemStack;
  * {@link #clickMenuButton(Player, int)} with the original button ids 0..4.
  */
 public class TurretMenu extends AbstractContainerMenu {
-    public static final int DATA_COUNT = 10;
+    public static final int DATA_COUNT = 11;
     public static final int BUTTON_POWER = 0;
     public static final int BUTTON_PLAYERS = 1;
     public static final int BUTTON_ANIMALS = 2;
     public static final int BUTTON_MOBS = 3;
     public static final int BUTTON_MACHINES = 4;
+    /** Original {@code handleButtonPacket(value, 5)}: cycles the artillery mode. */
+    public static final int BUTTON_MODE = 5;
 
     private final Container container;
     private final ContainerData data;
@@ -76,6 +78,8 @@ public class TurretMenu extends AbstractContainerMenu {
     public boolean targetMachines() { return this.data.get(6) != 0; }
     /** Index into the port's turret texture list, for the client screen. */
     public int textureIndex() { return this.data.get(7); }
+    /** Current artillery mode index; 0 for every turret without modes. */
+    public int mode() { return this.data.get(10); }
 
     /** Original {@code GUI} button packets: toggles the matching turret flag. */
     @Override public boolean clickMenuButton(Player player, int id) {
@@ -86,6 +90,11 @@ public class TurretMenu extends AbstractContainerMenu {
             case BUTTON_ANIMALS -> this.turret.targetAnimals = !this.turret.targetAnimals;
             case BUTTON_MOBS -> this.turret.targetMobs = !this.turret.targetMobs;
             case BUTTON_MACHINES -> this.turret.targetMachines = !this.turret.targetMachines;
+            case BUTTON_MODE -> {
+                if (!(this.turret instanceof TurretArtilleryEntity artillery)) return false;
+                artillery.cycleMode(this.turret instanceof TurretHimarsEntity
+                        ? TurretHimarsEntity.MODE_MANUAL : TurretArtilleryEntity.MODE_MANUAL);
+            }
             default -> {
                 return false;
             }

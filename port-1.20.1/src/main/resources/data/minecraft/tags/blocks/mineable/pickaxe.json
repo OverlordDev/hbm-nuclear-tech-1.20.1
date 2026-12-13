@@ -250,6 +250,7 @@
     "#hbm:assemblyfactory_mineable",
     "#hbm:powergen_mineable",
     "#hbm:turret_mineable",
+    "#hbm:turret2_mineable",
     "#hbm:pyrocoker_mineable"
   ]
 }

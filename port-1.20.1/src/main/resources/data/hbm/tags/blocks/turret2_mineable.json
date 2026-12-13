@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:turret_arty",
+    "hbm:turret_himars",
+    "hbm:turret_tauon",
+    "hbm:turret_fritz",
+    "hbm:turret_sentry",
+    "hbm:turret_sentry_damaged"
+  ]
+}

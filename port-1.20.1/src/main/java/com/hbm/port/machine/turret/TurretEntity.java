@@ -472,8 +472,7 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
         return Component.translatable("container.hbm." + this.turretId());
     }
 
-    /** Index of the original GUI texture: base, friendly, cannon, richard, howard, damaged, maxwell. */
-    public int textureIndex() {
+    /** Index of the original GUI texture: base, friendly, cannon, richard, howard, damaged, maxwell. */    public int textureIndex() {
         return switch (this.turretId()) {
             case "turret_friendly" -> 1;
             case "turret_jeremy" -> 2;
@@ -481,9 +480,17 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
             case "turret_howard" -> 4;
             case "turret_howard_damaged" -> 5;
             case "turret_maxwell" -> 6;
+            case "turret_arty" -> 7;
+            case "turret_himars" -> 8;
+            case "turret_tauon" -> 9;
+            case "turret_fritz" -> 10;
+            case "turret_sentry" -> 11;
             default -> 0;
         };
     }
+
+    /** The turret's current mode index, 0 for every turret without modes. */
+    public int modeIndex() { return 0; }
 
     /** The menu's synced view: power, four target flags, texture index and max power. */
     public ContainerData containerData() {
@@ -502,11 +509,12 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
                     case 7 -> TurretEntity.this.textureIndex();
                     case 8 -> ShortSync.low(max);
                     case 9 -> ShortSync.high(max);
+                    case 10 -> TurretEntity.this.modeIndex();
                     default -> 0;
                 };
             }
             @Override public void set(int index, int value) { }
-            @Override public int getCount() { return 10; }
+            @Override public int getCount() { return 11; }
         };
     }
 

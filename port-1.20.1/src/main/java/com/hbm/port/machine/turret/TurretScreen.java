@@ -20,7 +20,12 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
             texture("gui_turret_richard"),
             texture("gui_turret_howard"),
             texture("gui_turret_base"),
-            texture("gui_turret_maxwell")};
+            texture("gui_turret_maxwell"),
+            texture("gui_turret_arty"),
+            texture("gui_turret_himars"),
+            texture("gui_turret_tau"),
+            texture("gui_turret_fritz"),
+            texture("gui_turret_sentry")};
 
     private static ResourceLocation texture(String name) {
         return new ResourceLocation("hbm", "textures/gui/weapon/" + name + ".png");
@@ -35,6 +40,25 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
     private ResourceLocation texture() {
         int index = this.menu.textureIndex();
         return TEXTURES[index < 0 || index >= TEXTURES.length ? 0 : index];
+    }
+
+    /** The two artillery turrets have the original mode lamp at (151, 16). */
+    private boolean hasMode() {
+        int index = this.menu.textureIndex();
+        return index == 7 || index == 8;
+    }
+
+    /** The original {@code turret.arty.*} strings, keyed by the synced mode index. */
+    private String modeKey() {
+        int mode = this.menu.mode();
+        if (this.menu.textureIndex() == 8) {
+            return mode == 0 ? "gui.hbm.turret.mode.artillery_rocket" : "gui.hbm.turret.mode.manual_rocket";
+        }
+        return switch (mode) {
+            case 1 -> "gui.hbm.turret.mode.cannon";
+            case 2 -> "gui.hbm.turret.mode.manual";
+            default -> "gui.hbm.turret.mode.artillery";
+        };
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
@@ -79,6 +103,13 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         tooltip(graphics, 22, 30, "gui.hbm.turret.animals", this.menu.targetAnimals(), mouseX, mouseY);
         tooltip(graphics, 36, 30, "gui.hbm.turret.mobs", this.menu.targetMobs(), mouseX, mouseY);
         tooltip(graphics, 50, 30, "gui.hbm.turret.machines", this.menu.targetMachines(), mouseX, mouseY);
+
+        if (hasMode() && isHovering(151, 16, 18, 18, mouseX, mouseY)) {
+            String[] lines = Component.translatable(modeKey()).getString().split("\\$");
+            for (int i = 0; i < lines.length; i++) {
+                graphics.drawString(this.font, lines[i], mouseX + 8, mouseY + 8 + i * 10, 0xFFFFFF, true);
+            }
+        }
     }
 
     private void tooltip(GuiGraphics graphics, int x, int y, String key, boolean on, int mouseX, int mouseY) {
@@ -105,6 +136,7 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         if (isHovering(22, 30, 10, 10, mouseX, mouseY)) return TurretMenu.BUTTON_ANIMALS;
         if (isHovering(36, 30, 10, 10, mouseX, mouseY)) return TurretMenu.BUTTON_MOBS;
         if (isHovering(50, 30, 10, 10, mouseX, mouseY)) return TurretMenu.BUTTON_MACHINES;
+        if (hasMode() && isHovering(151, 16, 18, 18, mouseX, mouseY)) return TurretMenu.BUTTON_MODE;
         return -1;
     }
 }

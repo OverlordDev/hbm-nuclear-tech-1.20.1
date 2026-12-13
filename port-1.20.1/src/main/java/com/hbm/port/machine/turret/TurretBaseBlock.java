@@ -46,11 +46,22 @@ public class TurretBaseBlock extends BaseEntityBlock {
 
     private final EntityFactory factory;
     private final boolean hasGui;
+    private final boolean dropsContents;
 
     public TurretBaseBlock(Properties properties, EntityFactory factory, boolean hasGui) {
+        this(properties, factory, hasGui, true);
+    }
+
+    /**
+     * @param dropsContents {@code false} for {@code turret_sentry_damaged}, whose original block
+     *     overrode no {@code breakBlock} and therefore lost its inventory silently.
+     */
+    public TurretBaseBlock(Properties properties, EntityFactory factory, boolean hasGui,
+            boolean dropsContents) {
         super(properties);
         this.factory = factory;
         this.hasGui = hasGui;
+        this.dropsContents = dropsContents;
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -98,7 +109,8 @@ public class TurretBaseBlock extends BaseEntityBlock {
     /** Original {@code BlockDummyable.breakBlock}: every slot is dropped. */
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock())) {
-            if (!level.isClientSide && level.getBlockEntity(pos) instanceof TurretEntity turret) {
+            if (!level.isClientSide && this.dropsContents
+                    && level.getBlockEntity(pos) instanceof TurretEntity turret) {
                 Containers.dropContents(level, pos, turret);
             }
             super.onRemove(state, level, pos, next, moving);
