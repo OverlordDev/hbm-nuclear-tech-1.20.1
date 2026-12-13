@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_radar",
+    "hbm:machine_radar_large",
+    "hbm:radar_screen",
+    "hbm:sat_dock",
+    "hbm:machine_satlinker",
+    "hbm:satellite_part"
+  ]
+}
