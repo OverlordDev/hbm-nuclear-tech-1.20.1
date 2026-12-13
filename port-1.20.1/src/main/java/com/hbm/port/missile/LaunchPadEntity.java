@@ -45,16 +45,17 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  *   <li>the original NBT keys for power, tanks, delay and redstone counters.</li>
  * </ul>
  *
- * <p>Deviations, all documented in {@code merge/missiles/NOTES.md}: the designator and battery
- * slots are inert because {@code IDesignatorItem}/{@code IBatteryItem} are not ported; the target is
- * a pair of block coordinates stored on the pad and edited in the GUI instead of being read from a
- * designator item; energy is received through the ported UNINOS power network and fluid through the
- * ported UNINOS fluid network; the original fluid-container loading is kept through the ported
- * container registry. The existing fluid audit pins {@code ETHANOL} and {@code KEROSENE_REFORM} as
- * absent, so the two unported fuel sides use {@code KEROSENE}; the missile fuel enum, capacities
- * and amounts stay original.</p>
+ * <p>Deviations, all documented in {@code merge/missiles/NOTES.md}: the battery slot stays inert
+ * because {@code IBatteryItem} is not ported; the designator slot now accepts the ported
+ * {@link Designator} items and a ready designator overrides the target, while a pad without a
+ * designator uses the coordinate pair stored on the pad and edited in the GUI (the original
+ * required a designator for every launch); energy is received through the ported UNINOS power
+ * network and fluid through the ported UNINOS fluid network; the original fluid-container loading
+ * is kept through the ported container registry. The existing fluid audit pins {@code ETHANOL} and
+ * {@code KEROSENE_REFORM} as absent, so the two unported fuel sides use {@code KEROSENE}; the
+ * missile fuel enum, capacities and amounts stay original.</p>
  */
-public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardReceiver, WorldlyContainer, MenuProvider {
+public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardReceiver, WorldlyContainer, MenuProvider, PadTargetHolder {
     public static final int SLOT_MISSILE = 0;
     public static final int SLOT_DESIGNATOR = 1;
     public static final int SLOT_BATTERY = 2;
@@ -155,7 +156,7 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
     public void setFuelFromMissile() {
         if (!this.isMissileValid()) return;
         MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
-        switch (item.missileType.fuel()) {
+        switch (item.profile.fuel()) {
             case ETHANOL_PEROXIDE -> {
                 /* The port's fluid table has no ETHANOL (ChemicalPlantGameTests pins that); kerosene
                    is the ported liquid hydrocarbon used for the original 4,000 mB ethanol side. */
@@ -184,7 +185,7 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
     }
 
     public boolean isMissileValid(ItemStack stack) {
-        return stack.getItem() instanceof MissileItem item && item.missileType.launchable();
+        return stack.getItem() instanceof MissileItem item && item.profile != null && item.profile.launchable();
     }
 
     /** Original {@code hasFuel}: 75,000 HE and both tanks at the missile's fuel capacity. */
@@ -192,7 +193,7 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
         if (this.power < LAUNCH_POWER) return false;
         if (this.isMissileValid()) {
             MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
-            int cap = item.missileType.fuelCap();
+            int cap = item.profile.fuelCap();
             return this.tanks[0].getFill() >= cap && this.tanks[1].getFill() >= cap;
         }
         return false;
@@ -208,7 +209,7 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
         MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
         return new MissileEntity(this.level, this.worldPosition.getX() + 0.5D,
                 this.worldPosition.getY() + 1D, this.worldPosition.getZ() + 0.5D,
-                targetX, targetZ, item.missileType);
+                targetX, targetZ, item.profile);
     }
 
     /** Original {@code finalizeLaunch}: consumes power, both fuel tanks and the missile item. */
@@ -217,7 +218,7 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
         this.power -= LAUNCH_POWER;
         if (this.isMissileValid()) {
             MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
-            int cap = item.missileType.fuelCap();
+            int cap = item.profile.fuelCap();
             this.tanks[0].setFill(this.tanks[0].getFill() - cap);
             this.tanks[1].setFill(this.tanks[1].getFill() - cap);
         }
@@ -227,8 +228,16 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
         this.setChanged();
     }
 
-    /** Original {@code launchFromDesignator} with the pad's stored target instead of a designator. */
+    /**
+     * Original {@code launchFromDesignator}: a ready designator in slot 1 supplies the coordinates,
+     * otherwise the target pair stored on the pad (the port's replacement for the designator-only
+     * targeting of the original) is used.
+     */
     public boolean launchFromTarget() {
+        ItemStack designator = this.items.get(SLOT_DESIGNATOR);
+        if (designator.getItem() instanceof Designator item && item.isReady(designator)) {
+            return this.launchToCoordinate(item.targetX(designator), item.targetZ(designator));
+        }
         return this.launchToCoordinate(this.targetX, this.targetZ);
     }
 
@@ -247,8 +256,8 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
     public int getGaugeState(int tank) {
         if (!this.isMissileValid()) return 0;
         MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
-        if (item.missileType.fuel() == MissileItem.MissileFuel.SOLID) return 0;
-        return this.tanks[tank].getFill() >= item.missileType.fuelCap() ? 1 : -1;
+        if (item.profile.fuel() == MissileItem.MissileFuel.SOLID) return 0;
+        return this.tanks[tank].getFill() >= item.profile.fuelCap() ? 1 : -1;
     }
 
     /** Original {@code FluidTank.loadTank} through the ported container registry. */
@@ -283,6 +292,9 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
     public int targetZ() { return this.targetZ; }
     public int redstonePower() { return this.redstonePower; }
 
+    @Override public BlockPos padPos() { return this.worldPosition; }
+
+    @Override
     public void setTarget(int x, int z) {
         this.targetX = x;
         this.targetZ = z;
@@ -327,6 +339,7 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         return switch (slot) {
             case SLOT_MISSILE -> this.isMissileValid(stack);
+            case SLOT_DESIGNATOR -> stack.getItem() instanceof Designator;
             case SLOT_FUEL_IN, SLOT_OXIDIZER_IN -> FluidContainerRegistry.getAmount(stack) > 0;
             default -> false;
         };

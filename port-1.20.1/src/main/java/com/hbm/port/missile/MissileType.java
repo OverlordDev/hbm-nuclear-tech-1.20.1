@@ -20,7 +20,7 @@ import com.hbm.port.missile.MissileItem.MissileTier;
  * the tier 3/4 family and every custom-assembly missile. They depend on systems this stage does
  * not port and are listed in {@code merge/missiles/NOTES.md}.</p>
  */
-public enum MissileType {
+public enum MissileType implements MissileProfile {
     /** {@code EntityMissileTest}: 50 block sellafield conversion, no explosion. */
     TEST("missile_test", MissileTier.TIER0, MissileFormFactor.MICRO, MissileFuel.SOLID,
             Effect.SELLAFIELD, 50F, 0, false, 0),
@@ -53,7 +53,7 @@ public enum MissileType {
             MissileFuel.KEROSENE_PEROXIDE, Effect.BUSTER, 7.5F, 0, true, 20);
 
     /** How the original {@code onMissileImpact} dispatches the warhead. */
-    public enum Effect { SELLAFIELD, STANDARD, VANILLA, CLUSTER, BUSTER }
+    public enum Effect { SELLAFIELD, STANDARD, VANILLA, CLUSTER, BUSTER, DRILL }
 
     private final String id;
     private final MissileTier tier;

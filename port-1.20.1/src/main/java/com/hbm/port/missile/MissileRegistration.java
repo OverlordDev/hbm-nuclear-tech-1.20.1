@@ -93,6 +93,7 @@ public final class MissileRegistration {
         MENUS.register(modBus);
         ENTITY_TYPES.register(modBus);
         MissileNetwork.register();
+        Missile3Registration.register(modBus);
         modBus.addListener(MissileRegistration::addCreativeItems);
     }
 

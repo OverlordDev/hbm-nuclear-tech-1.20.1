@@ -36,7 +36,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * {@code launch_pad_silo} OBJ model with its raised cross; the port deliberately ships a static
  * 3 x 3 platform instead of a 3D renderer, as allowed by the stage contract.</p>
  */
-public class LaunchPadBlock extends BaseEntityBlock {
+public class LaunchPadBlock extends BaseEntityBlock implements MissilePad {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 

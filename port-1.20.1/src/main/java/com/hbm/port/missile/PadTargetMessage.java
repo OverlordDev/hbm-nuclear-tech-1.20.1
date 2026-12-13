@@ -5,7 +5,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.network.NetworkEvent;
 
-/** Target-coordinate update of the launch pad GUI, replacing the original designator item. */
+/** Target-coordinate update of a launch pad GUI, used when no designator is installed. */
 public class PadTargetMessage {
     private final int targetX;
     private final int targetZ;
@@ -31,10 +31,10 @@ public class PadTargetMessage {
         if (player == null) return;
         if (!(player.containerMenu instanceof LaunchPadMenu menu)) return;
         if (!menu.stillValid(player)) return;
-        if (!(menu.padContainer() instanceof LaunchPadEntity pad)) return;
+        if (!(menu.padContainer() instanceof PadTargetHolder pad)) return;
         /* Do not trust coordinates from a GUI that is not the pad's own menu. */
-        if (player.distanceToSqr(pad.getBlockPos().getX() + 0.5D, pad.getBlockPos().getY() + 0.5D,
-                pad.getBlockPos().getZ() + 0.5D) > 64D) return;
+        if (player.distanceToSqr(pad.padPos().getX() + 0.5D, pad.padPos().getY() + 0.5D,
+                pad.padPos().getZ() + 0.5D) > 64D) return;
         pad.setTarget(message.targetX, message.targetZ);
     }
 }

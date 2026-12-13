@@ -42,7 +42,7 @@ public class LaunchPadMenu extends AbstractContainerMenu {
             }
         });
         addSlot(new Slot(container, LaunchPadEntity.SLOT_DESIGNATOR, 26, 72) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof Designator; }
         });
         addSlot(new Slot(container, LaunchPadEntity.SLOT_BATTERY, 107, 90) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
@@ -90,15 +90,15 @@ public class LaunchPadMenu extends AbstractContainerMenu {
     public int fuelState() {
         ItemStack stack = this.container.getItem(LaunchPadEntity.SLOT_MISSILE);
         if (!(stack.getItem() instanceof MissileItem item)) return 0;
-        if (item.missileType.fuel() == MissileItem.MissileFuel.SOLID) return 0;
-        return this.fuelFill() >= item.missileType.fuelCap() ? 1 : -1;
+        if (item.profile.fuel() == MissileItem.MissileFuel.SOLID) return 0;
+        return this.fuelFill() >= item.profile.fuelCap() ? 1 : -1;
     }
 
     public int oxidizerState() {
         ItemStack stack = this.container.getItem(LaunchPadEntity.SLOT_MISSILE);
         if (!(stack.getItem() instanceof MissileItem item)) return 0;
-        if (item.missileType.fuel() == MissileItem.MissileFuel.SOLID) return 0;
-        return this.oxidizerFill() >= item.missileType.fuelCap() ? 1 : -1;
+        if (item.profile.fuel() == MissileItem.MissileFuel.SOLID) return 0;
+        return this.oxidizerFill() >= item.profile.fuelCap() ? 1 : -1;
     }
 
     @Override public boolean stillValid(Player player) { return this.container.stillValid(player); }
