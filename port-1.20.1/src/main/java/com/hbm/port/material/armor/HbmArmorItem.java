@@ -29,6 +29,15 @@ public class HbmArmorItem extends ArmorItem {
         this.innerTexture = innerTexture;
     }
 
+    /**
+     * Armor whose 1.7.10 {@code ArmorFSB} carried one texture path for every slot, including the
+     * leggings. Several original sets (bismuth, liquidator, zirconium) do exactly that, so the
+     * per-slot outer/inner split must not be applied to them.
+     */
+    public HbmArmorItem(ArmorMaterial material, ArmorItem.Type type, String texture, Properties properties) {
+        this(material, type, texture, texture, properties);
+    }
+
     @Override
     public String getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot, String type) {
         return slot == EquipmentSlot.LEGS ? innerTexture : outerTexture;

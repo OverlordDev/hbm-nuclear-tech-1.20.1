@@ -19,7 +19,11 @@ import net.minecraft.world.item.crafting.Ingredient;
  * 770/1120/1050/910, exactly as the old material did.</p>
  *
  * <p>The repair item is supplied lazily because the ingots live in other deferred registers
- * that may not be filled yet while this class is loaded during mod construction.</p>
+ * that may not be filled yet while this class is loaded during mod construction. A {@code null}
+ * supplier means the original material never assigned {@code customCraftingMaterial}, so the
+ * armor has no repair item at all; {@link #getRepairIngredient()} then returns an empty
+ * ingredient, exactly like 1.7.10 {@code ItemArmor.getIsRepairable} falling through to
+ * {@code Item.getIsRepairable} and returning false.</p>
  */
 public final class HbmArmorMaterial implements ArmorMaterial {
     /** Vanilla per-type durability factors, identical to the 1.7.10 {@code maxDamageArray}. */
@@ -73,7 +77,7 @@ public final class HbmArmorMaterial implements ArmorMaterial {
 
     @Override
     public Ingredient getRepairIngredient() {
-        return Ingredient.of(repairItem.get());
+        return repairItem == null ? Ingredient.EMPTY : Ingredient.of(repairItem.get());
     }
 
     @Override
