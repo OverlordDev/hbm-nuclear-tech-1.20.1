@@ -202,6 +202,15 @@ public class BulletMK4Entity extends Projectile {
                 && this.tickCount < 3) {
             return false;
         }
+        /* XFactoryFolly.LAMBDA_NUKE_IMPACT: any entity hit during the first two ticks is ignored. */
+        if (config.impactEffect == BulletConfig.ImpactEffect.FOLLY_NUKE && this.tickCount < 2) {
+            return false;
+        }
+        /* Every XFactoryCatapult nuke lambda returns on a self-hit during the first three ticks. */
+        if (isNukeImpact(config.impactEffect) && hit == this.getOwner()
+                && this.tickCount < (config.impactEffect == BulletConfig.ImpactEffect.FOLLY_NUKE ? 2 : 3)) {
+            return false;
+        }
         switch (config.impactEffect) {
             case EXPLODE, TINY_EXPLODE -> {
                 this.setPos(hitVec);
@@ -241,6 +250,12 @@ public class BulletMK4Entity extends Projectile {
                 this.spawnLingeringFire(hitVec, 7.5F, 2.5F, 400, LingeringFireEntity.TYPE_BALEFIRE);
                 return true;
             }
+            case SHELL_STANDARD, SHELL_EXPLOSIVE, NUKE_STANDARD, NUKE_DEMO, NUKE_HIGH, NUKE_TINYTOT,
+                    NUKE_HIVE, NUKE_BALEFIRE, SUBMUNITION, FOLLY_NUKE -> {
+                this.setPos(hitVec);
+                this.applySliceImpact(hitVec, config);
+                return true;
+            }
             default -> { }
         }
         float dealt = this.damage;
@@ -271,6 +286,40 @@ public class BulletMK4Entity extends Projectile {
             }
         }
         return !config.doesPenetrate || this.damage < 0F;
+    }
+
+    /** {@code XFactoryTurret}/{@code XFactoryCatapult}/{@code XFactoryFolly} impact lambdas. */
+    private void applySliceImpact(Vec3 at, BulletConfig config) {
+        if (this.level().isClientSide) {
+            this.discard();
+            return;
+        }
+        LivingEntity thrower = this.getOwner() instanceof LivingEntity living ? living : null;
+        switch (config.impactEffect) {
+            case SHELL_STANDARD -> Guns8Impacts.shellStandard(this.level(), thrower, at, this.damage);
+            case SHELL_EXPLOSIVE -> Guns8Impacts.shellExplosive(this.level(), thrower, at, this.damage);
+            case NUKE_STANDARD -> Guns8Impacts.nukeStandard(this.level(), thrower, at, this.damage);
+            case NUKE_DEMO -> Guns8Impacts.nukeDemo(this.level(), thrower, at, this.damage);
+            case NUKE_HIGH -> Guns8Impacts.nukeHigh(this.level(), at);
+            case NUKE_TINYTOT -> Guns8Impacts.nukeTinytot(this.level(), thrower, at, this.damage);
+            case NUKE_HIVE -> Guns8Impacts.nukeHive(this.level(), thrower, at, this.damage);
+            case NUKE_BALEFIRE -> Guns8Impacts.nukeBalefire(this.level(), thrower, at, this.damage);
+            case SUBMUNITION -> Guns8Impacts.submunition(this.level(), thrower, at, this.damage);
+            case FOLLY_NUKE -> Guns8Impacts.follyNuke(this.level(), at);
+            default -> { }
+        }
+        this.discard();
+    }
+
+    /** The nuke lambdas that skip a self-hit during their first ticks. */
+    private static boolean isNukeImpact(BulletConfig.ImpactEffect effect) {
+        return effect == BulletConfig.ImpactEffect.NUKE_STANDARD
+                || effect == BulletConfig.ImpactEffect.NUKE_DEMO
+                || effect == BulletConfig.ImpactEffect.NUKE_HIGH
+                || effect == BulletConfig.ImpactEffect.NUKE_TINYTOT
+                || effect == BulletConfig.ImpactEffect.NUKE_HIVE
+                || effect == BulletConfig.ImpactEffect.NUKE_BALEFIRE
+                || effect == BulletConfig.ImpactEffect.FOLLY_NUKE;
     }
 
     /** Stops, ricochets or explodes the projectile on this block hit. */
@@ -312,6 +361,12 @@ public class BulletMK4Entity extends Projectile {
                 this.setPos(hit.getLocation());
                 this.explode(5F);
                 this.spawnLingeringFire(hit.getLocation(), 7.5F, 2.5F, 400, LingeringFireEntity.TYPE_BALEFIRE);
+                return;
+            }
+            case SHELL_STANDARD, SHELL_EXPLOSIVE, NUKE_STANDARD, NUKE_DEMO, NUKE_HIGH, NUKE_TINYTOT,
+                    NUKE_HIVE, NUKE_BALEFIRE, SUBMUNITION, FOLLY_NUKE -> {
+                this.setPos(hit.getLocation());
+                this.applySliceImpact(hit.getLocation(), config);
                 return;
             }
             default -> { }

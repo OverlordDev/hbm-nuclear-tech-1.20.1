@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import com.hbm.port.HbmPort;
+import com.hbm.port.radiation.EntityRadiation;
 import com.hbm.port.weapon.grenade.GrenadeExplosion;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,10 +26,12 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseFireBlock;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
@@ -120,6 +123,7 @@ public class BeamBulletEntity extends Projectile {
 
         this.setRotations(yaw, pitch);
         this.performHitscan(RANGE);
+        if (config.beamImpact == BulletConfig.BeamImpact.FOLLY) this.follyBeam();
     }
 
     /**
@@ -227,6 +231,7 @@ public class BeamBulletEntity extends Projectile {
                 if (entity instanceof LivingEntity living) living.setSecondsOnFire(5);
             }
             case ROCKET_LASER -> this.laserExplosion(hitVec);
+            case FOLLY -> { }
             default -> this.standardEntityImpact(entity, config);
         }
     }
@@ -245,6 +250,7 @@ public class BeamBulletEntity extends Projectile {
                         face.getStepZ() * 0.5D);
                 this.laserExplosion(point);
             }
+            case FOLLY -> { }
             default -> { }
         }
     }
@@ -326,6 +332,41 @@ public class BeamBulletEntity extends Projectile {
         BlockHitResult hit = this.level().clip(new ClipContext(from, to, ClipContext.Block.COLLIDER,
                 ClipContext.Fluid.NONE, this));
         return hit.getType() == HitResult.Type.MISS;
+    }
+
+    /**
+     * {@code XFactoryFolly.LAMBDA_SM_UPDATE}: on its spawn tick the original beam carved a 3x3x3
+     * tunnel every two blocks along its length and damaged every entity inside that volume, then
+     * contaminated the shooter with 150 RAD. The port performs that scan once when the beam spawns;
+     * the 50-tick plasma trail is replaced by the generic beam particles.
+     */
+    private void follyBeam() {
+        if (this.level().isClientSide) return;
+        Vec3 direction = new Vec3(this.headingX, this.headingY, this.headingZ).normalize();
+        double length = Math.max(this.getBeamLength(), 1D);
+        for (double distance = 1D; distance < length; distance += 2D) {
+            BlockPos center = BlockPos.containing(this.getX() + direction.x * distance,
+                    this.getY() + direction.y * distance, this.getZ() + direction.z * distance);
+            for (int ix = center.getX() - 1; ix <= center.getX() + 1; ix++) {
+                for (int iy = center.getY() - 1; iy <= center.getY() + 1; iy++) {
+                    for (int iz = center.getZ() - 1; iz <= center.getZ() + 1; iz++) {
+                        BlockPos pos = new BlockPos(ix, iy, iz);
+                        if (this.level().isInWorldBounds(pos)) {
+                            this.level().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+                        }
+                    }
+                }
+            }
+        }
+        AABB area = new AABB(this.position(), this.position().add(direction.scale(length))).inflate(2D);
+        for (Entity entity : this.level().getEntities(this, area)) {
+            if (entity == this.getOwner() || !entity.isAlive() || entity.isSpectator()) continue;
+            entity.hurt(this.level().damageSources().thrown(this, this.getOwner()), this.damage);
+        }
+        if (this.getOwner() instanceof LivingEntity thrower
+                && !(thrower instanceof Player player && player.isCreative())) {
+            EntityRadiation.incrementRadiation(thrower, 150F);
+        }
     }
 
     private void applyLightningPotion(Entity entity) {

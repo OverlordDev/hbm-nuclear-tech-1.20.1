@@ -159,5 +159,32 @@
         "stream": false
       }
     ]
+  },
+  "weapon.fire.fatman": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/fatman",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.fire.loudestnoiseonearth": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "weapon/fire/loudestNoiseOnEarth",
+        "stream": false
+      }
+    ]
+  },
+  "weapon.mukeexplosion": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "weapon/mukeExplosion",
+        "stream": false
+      }
+    ]
   }
 }

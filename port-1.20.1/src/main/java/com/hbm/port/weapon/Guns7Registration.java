@@ -282,6 +282,8 @@ public final class Guns7Registration {
         registered = true;
         ITEMS.register(modBus);
         modBus.addListener(Guns7Registration::addCreativeItems);
+        /* HbmPort must not be edited by this slice, so the next weapon slice chains from here. */
+        Guns8Registration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

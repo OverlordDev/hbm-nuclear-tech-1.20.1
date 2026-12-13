@@ -12,6 +12,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
@@ -122,9 +123,24 @@ public final class GrenadeExplosion {
      * the original {@code 1 / size} chance.
      */
     public static void destroyBlocks(Level level, double x, double y, double z, float size) {
+        destroyBlocks(level, x, y, z, size, 16, false);
+    }
+
+    /** {@code BlockAllocatorStandard(resolution)}; the 240mm demo/balefire shells used 64. */
+    public static void destroyBlocks(Level level, double x, double y, double z, float size, int resolution) {
+        destroyBlocks(level, x, y, z, size, resolution, false);
+    }
+
+    /** The same ray cast plus {@code BlockMutatorFire.mutatePost}: a third of the open floor catches fire. */
+    public static void destroyBlocksAndIgnite(Level level, double x, double y, double z, float size,
+            int resolution) {
+        destroyBlocks(level, x, y, z, size, resolution, true);
+    }
+
+    private static void destroyBlocks(Level level, double x, double y, double z, float size, int resolution,
+            boolean ignite) {
         if (level.isClientSide) return;
         Set<BlockPos> affected = new HashSet<>();
-        int resolution = 16;
         for (int i = 0; i < resolution; i++) {
             for (int j = 0; j < resolution; j++) {
                 for (int k = 0; k < resolution; k++) {
@@ -166,6 +182,14 @@ public final class GrenadeExplosion {
                 Block.dropResources(state, level, pos, level.getBlockEntity(pos));
             }
             level.destroyBlock(pos, false);
+        }
+        if (!ignite) return;
+        for (BlockPos pos : affected) {
+            if (!level.getBlockState(pos).isAir()) continue;
+            if (!level.getBlockState(pos.below()).isSolidRender(level, pos.below())) continue;
+            if (level.random.nextInt(3) == 0) {
+                level.setBlockAndUpdate(pos, BaseFireBlock.getState(level, pos));
+            }
         }
     }
 

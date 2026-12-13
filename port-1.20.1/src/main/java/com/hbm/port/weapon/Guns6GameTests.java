@@ -102,8 +102,8 @@ public class Guns6GameTests {
 
     @GameTest(template = "empty")
     public static void guns6ItemsRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 59) {
-            helper.fail("Expected 59 ammo types after the capacitors, rockets, .75 bolts, accelerator rounds and flamer fuels, got "
+        if (EnumAmmo.values().length != 72) {
+            helper.fail("Expected 72 ammo types after the capacitors, rockets, .75 bolts, accelerator rounds, flamer fuels and the 13 turret, catapult and Folly rounds, got "
                     + EnumAmmo.values().length); return;
         }
         if (Guns6Registration.creativeItems().size() != 8) {
