@@ -1,0 +1,14 @@
+{
+    "item.hbm.coal_eternal": "Eternal Coal",
+    "item.hbm.debris_element": "破壊されたジルノックス燃料棒の破片",
+    "item.hbm.debris_shrapnel": "歩道の破片",
+    "item.hbm.disperser_canister_empty": "投擲散布用キャニスター",
+    "item.hbm.glyphid_gland_empty": "グリフィドの液腺",
+    "item.hbm.holotape_damaged": "破損したホロテープ",
+    "item.hbm.nothing": "Nothing",
+    "item.hbm.part_lithium": "箱入りのリチウムの粉",
+    "item.hbm.stick_c4": "C4のスティック",
+    "item.hbm.stick_semtex": "セムテックスのスティック",
+    "item.hbm.stick_tnt": "TNTのスティック",
+    "item.hbm.template_folder": "機械設計図フォルダー"
+}
