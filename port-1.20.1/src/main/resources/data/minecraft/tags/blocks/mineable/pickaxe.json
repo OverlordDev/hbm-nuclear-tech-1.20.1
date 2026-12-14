@@ -274,6 +274,10 @@
     "#hbm:icfsystem_mineable",
     "#hbm:keyforgemisc_mineable",
     "#hbm:epresschamber_mineable",
-    "#hbm:ore2_pickaxe"
+    "#hbm:ore2_pickaxe",
+    "hbm:machine_reactor",
+    "hbm:machine_reactor_small",
+    "hbm:machine_reactor_part",
+    "hbm:machine_reactor_small_part"
   ]
 }

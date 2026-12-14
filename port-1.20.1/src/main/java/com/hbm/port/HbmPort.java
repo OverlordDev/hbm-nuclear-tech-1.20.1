@@ -105,6 +105,7 @@ import com.hbm.port.machine.powergen.PowerGenRegistration;
 import com.hbm.port.machine.pyrocoker.PyroCokerRegistration;
 import com.hbm.port.machine.pwr.PwrRegistration;
 import com.hbm.port.machine.radutil.RadUtilRegistration;
+import com.hbm.port.machine.reactorlegacy.ReactorLegacyRegistration;
 import com.hbm.port.machine.satellite.SatelliteRegistration;
 import com.hbm.port.machine.silex.SilexRegistration;
 import com.hbm.port.machine.slopperradiolysis.SlopperRadiolysisRegistration;
@@ -358,6 +359,7 @@ public class HbmPort {
         PowerGenRegistration.register(modBus);
         PyroCokerRegistration.register(modBus);
         PwrRegistration.register(modBus);
+        ReactorLegacyRegistration.register(modBus);
         RadUtilRegistration.register(modBus);
         SatelliteRegistration.register(modBus);
         SilexRegistration.register(modBus);
