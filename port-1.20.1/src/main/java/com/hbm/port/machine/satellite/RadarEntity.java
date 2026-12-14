@@ -51,9 +51,10 @@ import net.minecraftforge.network.NetworkHooks;
  *
  * <p>Not ported, documented in {@code merge/satellite/NOTES.md}: the digamma jammer check (no
  * digamma value in the port), the sonar ping sound, the rotating dish (client field still ticks),
- * the OpenComputers component, the RTTY satellite event reports, the turret command path
- * ({@code IRadarCommandReceiver} does not exist yet) and the launch-from-map hotkeys. The map is
- * still scanned and saved, and the GUI still shows it.</p>
+ * the OpenComputers component, the RTTY and ray-scan event reports (the satellite detector's MEDIUM
+ * burst report is ported), the turret command path ({@code IRadarCommandReceiver} does not exist
+ * yet) and the launch-from-map hotkeys. The map is still scanned and saved, and the GUI still shows
+ * it.</p>
  */
 public class RadarEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider {
     public static final int SLOT_COUNT = 10;
@@ -169,6 +170,10 @@ public class RadarEntity extends BlockEntity implements IEnergyReceiver, Worldly
 
         this.loaded = true;
         this.jammed = false;
+        if (this.level.getGameTime() % 20L == 0L) {
+            SatelliteDetector.reportEvent(this.level, SatelliteDetector.DURATION_MEDIUM,
+                    SatelliteDetector.BurstIntensity.MEDIUM, this.worldPosition.getX(), this.worldPosition.getZ());
+        }
         this.scanTargets();
 
         if (this.lastPower != this.getRedPower()) {

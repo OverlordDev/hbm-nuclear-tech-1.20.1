@@ -1,5 +1,7 @@
 package com.hbm.port.machine.satellite;
 
+import java.util.Map;
+import javax.annotation.Nullable;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
@@ -26,6 +28,10 @@ import net.minecraft.world.level.Level;
  * same seven types, exactly like the original {@code registerLaunchable(Class, Item)} block.
  * {@code satellite:12} (science assembler), {@code satellite:14} (science sensor) and
  * {@code satellite:15} (ASAT ammo) are parts, not launchable satellites, like the original.</p>
+ *
+ * <p>Ids 2 and 11 instantiate the plain {@link SatelliteBase}: the 1.7.10 {@code SatelliteRadar}
+ * and {@code SatelliteRayScan} command handlers read the radar target cache and the ray-event map,
+ * neither of which is part of this slice.</p>
  */
 public final class SatelliteRegistry {
     /** {@code TileEntityMachineSatLinker.SAT_ID_RANGE}. */
@@ -33,30 +39,43 @@ public final class SatelliteRegistry {
     /** {@code SatelliteRadar.MAX_SCAN_RANGE}. */
     public static final int MAX_SCAN_RANGE = 1_000;
 
-    private static final SatelliteType[] ID_TO_TYPE = {
-            SatelliteType.SPY, SatelliteType.SCANNER, SatelliteType.RADAR, SatelliteType.DEATH_RAY,
-            SatelliteType.XENIUM_RESONATOR, SatelliteType.RELAY, SatelliteType.MINER_ASTRO,
-            SatelliteType.MINER_LUNAR, null, SatelliteType.PRECISION_LASER, SatelliteType.DETECTOR,
-            SatelliteType.RAY_SCAN, SatelliteType.SCIENCE, SatelliteType.ASAT
-    };
-
     private SatelliteRegistry() { }
 
     /** {@code XSatelliteRegistry.createFromId}; null for an unknown id. */
+    @Nullable
     public static SatelliteBase createFromId(int id) {
-        if (id < 0 || id >= ID_TO_TYPE.length) return null;
-        SatelliteType type = ID_TO_TYPE[id];
-        if (type == null) return new SatelliteBase(id, "PAYLOAD_UNKNOWN");
-        return new SatelliteBase(id, type.typeName());
+        return switch (id) {
+            case 0 -> new SatelliteMapper();
+            case 1 -> new SatelliteScanner();
+            case 2 -> new SatelliteBase(2, "LEO_RADAR");
+            case 3 -> new SatelliteDeathRay();
+            case 4 -> new SatelliteResonator();
+            case 5 -> new SatelliteRelay();
+            case 6 -> new SatelliteMiner();
+            case 7 -> new SatelliteLunarMiner();
+            case 8 -> new SatelliteHorizons();
+            case 9 -> new SatellitePrecisionLaser();
+            case 10 -> new SatelliteDetector();
+            case 11 -> new SatelliteBase(11, "NB_RAY_SCANNER");
+            case 12 -> new SatelliteScience();
+            case 13 -> new SatelliteASAT();
+            default -> null;
+        };
     }
 
     /** {@code XSatelliteRegistry.createFromItem}; null when the stack launches no satellite. */
+    @Nullable
     public static SatelliteBase createFromItem(ItemStack stack) {
         /* sat_gerald is the original launchable id 8 (SatelliteHorizons, "PAYLOAD_UNKNOWN"). */
-        if (stack.is(SatelliteRegistration.SAT_GERALD.get())) return new SatelliteBase(8, "PAYLOAD_UNKNOWN");
+        if (stack.is(SatelliteRegistration.SAT_GERALD.get())) return new SatelliteHorizons();
         SatelliteType type = typeOf(stack);
-        if (type == null) return null;
-        return new SatelliteBase(idOf(type), type.typeName());
+        return type == null ? null : createFromType(type);
+    }
+
+    /** The satellite a type launches, with that type's registry id. */
+    @Nullable
+    public static SatelliteBase createFromType(SatelliteType type) {
+        return createFromId(idOf(type));
     }
 
     /** The type a launchable stack carries, or null for chips and non-satellite items. */
@@ -72,8 +91,35 @@ public final class SatelliteRegistry {
         return null;
     }
 
-    private static int idOf(SatelliteType type) {
-        for (int id = 0; id < ID_TO_TYPE.length; id++) if (ID_TO_TYPE[id] == type) return id;
+    /** {@code XSatelliteRegistry.idToClass.inverse()}: the registry id of a type, -1 if none. */
+    public static int idOf(SatelliteType type) {
+        return switch (type) {
+            case SPY -> 0;
+            case SCANNER -> 1;
+            case RADAR -> 2;
+            case DEATH_RAY -> 3;
+            case XENIUM_RESONATOR -> 4;
+            case RELAY -> 5;
+            case MINER_ASTRO -> 6;
+            case MINER_LUNAR -> 7;
+            case PRECISION_LASER -> 9;
+            case DETECTOR -> 10;
+            case RAY_SCAN -> 11;
+            case SCIENCE -> 12;
+            case ASAT -> 13;
+            case SCIENCE_ASSEMBLER, SCIENCE_SENSOR, ASAT_AMMO -> -1;
+        };
+    }
+
+    /**
+     * {@code XSatelliteRegistry.getFreqFromTargetId}: the frequency whose satellite reports this
+     * positional data, or -1.
+     */
+    public static int getFreqFromTargetId(Level level, String targetId) {
+        if (targetId == null || targetId.isEmpty()) return -1;
+        for (Map.Entry<Integer, SatelliteBase> entry : SatelliteSavedData.get(level).sats.entrySet()) {
+            if (targetId.equals(entry.getValue().getPositionData())) return entry.getKey();
+        }
         return -1;
     }
 

@@ -161,6 +161,7 @@ public final class SatelliteRegistration {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         SatelliteNetwork.register();
+        SatelliteFxRegistration.register(modBus);
         modBus.addListener(SatelliteRegistration::addCreativeItems);
     }
 
