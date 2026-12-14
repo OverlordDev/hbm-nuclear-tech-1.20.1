@@ -62,6 +62,7 @@ import com.hbm.port.machine.anvil.AnvilRegistration;
 import com.hbm.port.machine.ammopress.AmmoPressRegistration;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.machine.assemblyfactory.AssemblyFactoryRegistration;
+import com.hbm.port.machine.autosawicf.AutosawIcfRegistration;
 import com.hbm.port.machine.battery.BatteryRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
 import com.hbm.port.machine.centrifuge.CentrifugeRegistration;
@@ -318,6 +319,7 @@ public class HbmPort {
         CentrifugeRegistration.register(modBus);
         SteelFurnaceRegistration.register(modBus);
         AssemblyFactoryRegistration.register(modBus);
+        AutosawIcfRegistration.register(modBus);
         BatteryRegistration.register(modBus);
         BoilerRegistration.register(modBus);
         AmmoPressRegistration.register(modBus);

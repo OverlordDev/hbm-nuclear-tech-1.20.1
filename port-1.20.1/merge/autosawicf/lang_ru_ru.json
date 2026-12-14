@@ -1,0 +1,23 @@
+{
+  "block.hbm.machine_autosaw": "Автоматическая пила",
+  "block.hbm.machine_autosaw.desc": "Срубает ближайшие растения, пересаживает деревья\nПринимает:\n-Древесное масло\n-Этанол\n-Рыбное масло\n-Тяжёлую нефть\n-Креозот из угольной смолы",
+  "block.hbm.machine_autosaw.suspended": "Приостановлена",
+  "block.hbm.machine_icf_press": "Топливный пресс (ICF)",
+  "block.hbm.machine_icf_press.desc": "Наполняет топливные пеллеты ICF\nЛевый топливный слот принимается сверху/снизу, правый - по бокам\nМюоны и пеллеты могут подаваться с любой стороны",
+  "item.hbm.icf_pellet": "Топливная пеллета ICF",
+  "container.hbm.machineICFPress": "Топливный пресс (ICF)",
+  "death.attack.blender": "%1$s стал фаршем.",
+  "icffuel.hydrogen": "Водород",
+  "icffuel.deuterium": "Дейтерий",
+  "icffuel.tritium": "Тритий",
+  "icffuel.helium3": "Гелий-3",
+  "icffuel.helium4": "Гелий-4",
+  "icffuel.lithium": "Литий",
+  "icffuel.beryllium": "Бериллий",
+  "icffuel.boron": "Бор",
+  "icffuel.carbon": "Углерод",
+  "icffuel.oxygen": "Кислород",
+  "icffuel.sodium": "Натрий",
+  "icffuel.chlorine": "Хлор",
+  "icffuel.calcium": "Кальций"
+}

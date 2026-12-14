@@ -1,0 +1,23 @@
+{
+  "block.hbm.machine_autosaw": "Automatic Buzz Saw",
+  "block.hbm.machine_autosaw.desc": "Cuts down nearby plants, re-plants trees\nAccepts:\n-Wood oil\n-Ethanol\n-Fish oil\n-Heavy oil",
+  "block.hbm.machine_autosaw.suspended": "Suspended",
+  "block.hbm.machine_icf_press": "ICF Fuel Pellet Maker",
+  "block.hbm.machine_icf_press.desc": "Fills ICF Fuel pellets\nLeft fuel slot is accepted by top/bottom, right by the sides\nMuons and pellets may be supplied from any side",
+  "item.hbm.icf_pellet": "ICF Fuel Pellet",
+  "container.hbm.machineICFPress": "ICF Fuel Pellet Maker",
+  "death.attack.blender": "%1$s was chopped in small, bite-sized pieces.",
+  "icffuel.hydrogen": "Idrogeno",
+  "icffuel.deuterium": "Deuterio",
+  "icffuel.tritium": "Trizio",
+  "icffuel.helium3": "Elio-3",
+  "icffuel.helium4": "Elio-4",
+  "icffuel.lithium": "Litio",
+  "icffuel.beryllium": "Berillio",
+  "icffuel.boron": "Boro",
+  "icffuel.carbon": "Carbonio",
+  "icffuel.oxygen": "Ossigeno",
+  "icffuel.sodium": "Sodio",
+  "icffuel.chlorine": "Cloro",
+  "icffuel.calcium": "Calcio"
+}
