@@ -1,0 +1,11 @@
+{
+    "block.hbm.ladder_copper": "Copper Ladder",
+    "block.hbm.ladder_gold": "Golden Ladder",
+    "block.hbm.ladder_steel": "Steel Ladder",
+    "block.hbm.ladder_sturdy": "Sturdy Wooden Ladder",
+    "block.hbm.ladder_titanium": "Titanium Ladder",
+    "block.hbm.tile_lab": "Laboratory Tiles",
+    "block.hbm.tile_lab_cracked": "Cracked Laboratory Tiles",
+    "block.hbm.tile_lab_broken": "Broken Laboratory Tiles",
+    "block.hbm.deco_loot": "Loot Pile"
+}

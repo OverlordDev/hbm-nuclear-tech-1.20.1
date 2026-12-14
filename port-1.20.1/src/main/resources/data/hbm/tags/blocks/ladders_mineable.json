@@ -1,0 +1,9 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:tile_lab",
+        "hbm:tile_lab_cracked",
+        "hbm:tile_lab_broken",
+        "hbm:deco_loot"
+    ]
+}
