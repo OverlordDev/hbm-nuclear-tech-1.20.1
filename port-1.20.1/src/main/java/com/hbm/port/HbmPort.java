@@ -346,6 +346,7 @@ public class HbmPort {
         FluidUtilRegistration.register(modBus);
         FoundryRegistration.register(modBus);
         FusionRegistration.register(modBus);
+        IcfRegistration.register(modBus);
         IndustrialRegistration.register(modBus);
         MiningLaserRegistration.register(modBus);
         OrbusPrecassRegistration.register(modBus);
