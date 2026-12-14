@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_annihilator": "Утилизатор",
+  "container.hbm.annihilator": "Утилизатор",
+  "block.hbm.machine_forcefield": "Излучатель силового поля",
+  "container.hbm.forceField": "Излучатель силового поля"
+}

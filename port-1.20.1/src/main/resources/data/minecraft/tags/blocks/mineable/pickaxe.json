@@ -267,6 +267,7 @@
     "#hbm:turbinereformer_mineable",
     "#hbm:autosawicf_mineable",
     "#hbm:converters_mineable",
-    "#hbm:industrial_mineable"
+    "#hbm:industrial_mineable",
+    "#hbm:annihilator_mineable"
   ]
 }

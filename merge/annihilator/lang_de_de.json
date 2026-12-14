@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_annihilator": "Vernichter",
+  "container.hbm.annihilator": "Vernichter",
+  "block.hbm.machine_forcefield": "Kraftfeldgenerator",
+  "container.hbm.forceField": "Kraftfeldgenerator"
+}
