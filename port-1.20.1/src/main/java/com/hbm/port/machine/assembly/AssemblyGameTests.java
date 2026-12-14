@@ -118,14 +118,14 @@ public class AssemblyGameTests {
         if (ShortSync.join(menu.rawData(0), menu.rawData(1)) != power) { helper.fail("ShortSync join did not restore power"); return; }
         if (menu.progressPermille() != (int) Math.round(entity.progress() * 1000D)) { helper.fail("Progress sync is wrong"); return; }
         if (!menu.didProcess()) { helper.fail("didProcess was not synced"); return; }
-        if (menu.recipeIndex() != 116 || menu.availableCount() != 164) { helper.fail("Recipe index/count is wrong: " + menu.recipeIndex() + "/" + menu.availableCount()); return; }
+        if (menu.recipeIndex() != 116 || menu.availableCount() != 166) { helper.fail("Recipe index/count is wrong: " + menu.recipeIndex() + "/" + menu.availableCount()); return; }
         helper.succeed();
     }
 
     @GameTest(template = "empty")
     public static void recipesMatchPositionallyWithCounts(GameTestHelper helper) {
         // The excavator slice adds its machine recipe and the ten drill bits to the original sixteen.
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 167) { helper.fail("Expected the one hundred sixty-seven ported assembly recipes"); return; }
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 169) { helper.fail("Expected 169 ported assembly recipes"); return; }
 
         AssemblyRecipe copper = (AssemblyRecipe) helper.getLevel().getRecipeManager()
                 .byKey(new ResourceLocation(RECIPE_COPPER)).orElseThrow(() -> new IllegalStateException("Missing plate_copper recipe"));

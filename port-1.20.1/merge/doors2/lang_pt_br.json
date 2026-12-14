@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_door": "Porta de Carga",
+    "block.hbm.fire_door": "Porta Corta-Fogo",
+    "block.hbm.large_vehicle_door": "Portão Grande para Veículos",
+    "block.hbm.qe_containment": "Porta de Contenção QE",
+    "block.hbm.qe_sliding_door": "Porta Deslizante QE",
+    "block.hbm.round_airlock_door": "Porta Circular de Câmara de Descompressão",
+    "block.hbm.secure_access_door": "Porta de Acesso Seguro",
+    "block.hbm.silo_hatch": "Escotilha de Silo",
+    "block.hbm.silo_hatch_large": "Escotilha de Silo Grande"
+}

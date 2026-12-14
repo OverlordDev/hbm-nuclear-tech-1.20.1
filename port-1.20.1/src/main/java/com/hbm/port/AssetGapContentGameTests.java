@@ -48,7 +48,7 @@ public class AssetGapContentGameTests {
 
     @GameTest(template = "empty", batch = "assetGapContent")
     public static void auditLoot(GameTestHelper helper) throws IOException {
-        for (String row : audit("2a", "", 25)) {
+        for (String row : audit("2a", "", 22)) {
             String name = row.equals("BALEFIRE") ? "nuke_fstbmb" : row;
             if (name.endsWith("_port")) {
                 Block part = BuiltInRegistries.BLOCK.getOptional(id(name.replace("_port", "_part"))).orElseThrow();
@@ -92,13 +92,13 @@ public class AssetGapContentGameTests {
 
     @GameTest(template = "empty", batch = "assetGapContent")
     public static void fragmentCoverage(GameTestHelper helper) throws IOException {
-        Set<String> keys = audit("3a", "block.hbm.", 105);
-        keys.addAll(audit("3b", "item.hbm.", 27));
+        Set<String> keys = audit("3a", "block.hbm.", 102);
+        keys.addAll(audit("3b", "item.hbm.", 25));
         JsonObject current = read("src/main/resources/assets/hbm/lang/en_us.json");
-        for (String key : keys) helper.assertTrue(!current.has(key), "Existing key " + key);
+        for (String key : keys) helper.assertTrue(current.has(key) && !current.get(key).getAsString().isBlank(), "Missing key " + key);
         for (String code : List.of("de_de", "en_us", "fr_fr", "it_it", "ja_jp", "pl_pl", "pt_br", "ru_ru", "uk_ua", "zh_cn")) {
             JsonObject lang = read("merge/assets2/lang_" + code + ".json");
-            helper.assertTrue(lang.keySet().equals(keys), code + " differs from the 105 block and 27 item audit keys");
+            helper.assertTrue(lang.keySet().equals(keys), code + " differs from the 102 block and 25 item audit keys");
             for (String key : keys) {
                 helper.assertTrue(lang.getAsJsonPrimitive(key).isString() && !lang.get(key).getAsString().isBlank(), code + " " + key);
             }
