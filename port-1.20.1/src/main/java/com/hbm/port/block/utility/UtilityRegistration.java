@@ -24,7 +24,7 @@ public final class UtilityRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> TYPES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, HbmPort.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, HbmPort.MOD_ID);
-    static final Map<String, SoundEvent> AUDIO = new LinkedHashMap<>();
+    static final Map<String, String> AUDIO = new LinkedHashMap<>();
     static final Map<String, RegistryObject<Block>> ALL = new LinkedHashMap<>();
     static final Map<String, RegistryObject<BlockEntityType<UtilityEntity>>> ENTITIES = new LinkedHashMap<>();
     static final RegistryObject<MenuType<UtilityMenu>> MENU = MENUS.register("utility", () -> IForgeMenuType.create(UtilityMenu::new));
@@ -56,8 +56,12 @@ public final class UtilityRegistration {
                 {"geiger1", "item.geiger1"}, {"geiger2", "item.geiger2"}, {"geiger3", "item.geiger3"},
                 {"geiger4", "item.geiger4"}, {"geiger5", "item.geiger5"}, {"geiger6", "item.geiger6"}};
         for (String[] sound : sounds) {
-            AUDIO.put(sound[0], HbmSounds.get(sound[1]));
+            AUDIO.put(sound[0], sound[1]);
         }
+    }
+
+    static SoundEvent sound(String key) {
+        return HbmSounds.get(AUDIO.get(key));
     }
 
     private static void add(String id, int slots) {
