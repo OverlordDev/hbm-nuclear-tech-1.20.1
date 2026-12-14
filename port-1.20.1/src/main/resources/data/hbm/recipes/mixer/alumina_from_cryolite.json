@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "ALUMINA",
+    "amount": 300
+  },
+  "duration": 40,
+  "input1": {
+    "fluid": "SODIUM_ALUMINATE",
+    "amount": 150
+  },
+  "solid": {
+    "item": "hbm:chunk_cryolite"
+  },
+  "solid_count": 1
+}

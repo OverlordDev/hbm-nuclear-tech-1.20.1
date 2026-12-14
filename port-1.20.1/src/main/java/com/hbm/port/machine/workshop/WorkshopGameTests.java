@@ -45,7 +45,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the workshop slice: registrations, both multiblocks and their port tables,
- * the five soldering and two rotary recipes, the exact process times and power/steam costs, the
+ * the 22 soldering and two rotary recipes, the exact process times and power/steam costs, the
  * stop conditions, the upgrade formulas, the original NBT keys, both port networks and the two
  * menus.
  *
@@ -304,7 +304,7 @@ public class WorkshopGameTests {
     @GameTest(template = "empty")
     public static void solderingRecipesKeepOriginalValues(GameTestHelper helper) {
         List<SolderingRecipe> all = SolderingRecipes.all(helper.getLevel());
-        if (all.size() != 5) { helper.fail("Expected the five ported soldering recipes, got " + all.size()); return; }
+        if (all.size() != 22) { helper.fail("Expected the 22 ported soldering recipes, got " + all.size()); return; }
 
         SolderingRecipe analog = SolderingRecipes.byId(helper.getLevel(), new ResourceLocation(SOLDERING_ANALOG));
         if (analog == null) { helper.fail("Missing the analog circuit recipe"); return; }
@@ -360,10 +360,8 @@ public class WorkshopGameTests {
                 || !power.pcb().get(1).ingredient().test(new ItemStack(ExtraMaterialsRegistration.item("powder_gold")))) {
             helper.fail("The power upgrade recipe differs from the original"); return;
         }
-        for (String skipped : new String[]{"circuit_advanced", "circuit_bismoid", "circuit_quantum", "controller",
-                "controller_advanced", "controller_quantum", "sat_chip", "upgrade_effect_1", "upgrade_fortune_1",
-                "upgrade_afterburn_1", "upgrade_radius", "upgrade_health", "upgrade_speed_2", "upgrade_power_2",
-                "rtty_card"}) {
+        for (String skipped : new String[]{"upgrade_fortune_1", "upgrade_fortune_2", "upgrade_fortune_3",
+                "upgrade_radius", "upgrade_health", "rtty_card"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:soldering/" + skipped)).isPresent()) {
                 helper.fail("Invented skipped soldering recipe " + skipped); return;
             }

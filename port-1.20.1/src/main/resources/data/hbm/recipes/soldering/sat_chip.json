@@ -1,0 +1,39 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 2
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_pcb"
+      },
+      "count": 2
+    }
+  ],
+  "solder": [
+    {
+      "ingredient": {
+        "item": "hbm:wire_fine_lead"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:sat_chip",
+    "count": 1
+  },
+  "duration": 100,
+  "consumption": 100
+}

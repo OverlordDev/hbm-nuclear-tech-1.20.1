@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "FRACKSOL",
+    "amount": 1000
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 900
+  },
+  "input2": {
+    "fluid": "PETROLEUM",
+    "amount": 100
+  }
+}

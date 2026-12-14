@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "PHOSGENE",
+    "amount": 1000
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "UNSATURATEDS",
+    "amount": 500
+  },
+  "input2": {
+    "fluid": "CHLORINE",
+    "amount": 500
+  }
+}

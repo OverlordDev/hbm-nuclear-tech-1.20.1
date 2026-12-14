@@ -1,0 +1,55 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip_quantum"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip_bismoid"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_atomic_clock"
+      },
+      "count": 4
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_pcb"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "hbm:any_hardplastic_ingot"
+      },
+      "count": 4
+    }
+  ],
+  "solder": [
+    {
+      "ingredient": {
+        "item": "hbm:wire_fine_lead"
+      },
+      "count": 16
+    }
+  ],
+  "fluid": {
+    "fluid": "HELIUM4",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:circuit_quantum",
+    "count": 1
+  },
+  "duration": 400,
+  "consumption": 100000
+}

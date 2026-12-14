@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "LUBRICANT",
+    "amount": 1000
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "HEATINGOIL",
+    "amount": 500
+  },
+  "input2": {
+    "fluid": "UNSATURATEDS",
+    "amount": 500
+  }
+}

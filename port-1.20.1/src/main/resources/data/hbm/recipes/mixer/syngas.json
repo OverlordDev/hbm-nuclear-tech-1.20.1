@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "SYNGAS",
+    "amount": 1000
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "COALOIL",
+    "amount": 500
+  },
+  "input2": {
+    "fluid": "STEAM",
+    "amount": 500
+  }
+}

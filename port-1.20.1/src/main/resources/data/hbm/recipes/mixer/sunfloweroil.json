@@ -1,0 +1,12 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "SUNFLOWEROIL",
+    "amount": 100
+  },
+  "duration": 50,
+  "solid": {
+    "item": "minecraft:sunflower"
+  },
+  "solid_count": 1
+}

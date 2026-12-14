@@ -1,0 +1,12 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "BITUMEN",
+    "amount": 50
+  },
+  "duration": 20,
+  "solid": {
+    "item": "hbm:oil_tar"
+  },
+  "solid_count": 1
+}

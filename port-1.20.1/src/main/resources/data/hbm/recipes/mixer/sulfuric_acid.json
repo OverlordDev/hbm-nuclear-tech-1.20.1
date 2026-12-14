@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 500
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "PEROXIDE",
+    "amount": 800
+  },
+  "solid": {
+    "tag": "forge:dusts/sulfur"
+  },
+  "solid_count": 1
+}

@@ -45,7 +45,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the industrial mixer slice: the original 1 x 3 x 1 multiblock with its six
- * port connections, the three ported {@code hbm:mixer} recipes and the 47-entry skip list, the
+ * port connections, the 45 ported {@code hbm:mixer} recipes and the five-entry skip list, the
  * 20-tick FRACKSOL operation with its 50 HE/t draw and its stops, the original NBT keys, both port
  * networks, the FRACKSOL traits and the five-slot menu.
  *
@@ -189,8 +189,9 @@ public class MixerGameTests {
     @GameTest(template = "empty")
     public static void portedRecipeKeepsOriginalValues(GameTestHelper helper) {
         List<MixerRecipe> loaded = MixerRecipes.all(helper.getLevel());
-        if (loaded.size() != 3) { helper.fail("The port loaded " + loaded.size() + " mixer recipes instead of 3"); return; }
-        MixerRecipe recipe = loaded.get(0);
+        if (loaded.size() != 45) { helper.fail("The port loaded " + loaded.size() + " mixer recipes instead of 45"); return; }
+        MixerRecipe recipe = loaded.stream().filter(r -> r.getId().toString().equals(FRACKSOL)).findFirst().orElse(null);
+        if (recipe == null) { helper.fail("Missing the ported FRACKSOL recipe"); return; }
         if (!recipe.getId().toString().equals(FRACKSOL)) { helper.fail("The ported recipe id is " + recipe.getId()); return; }
         if (recipe.outputFluid() != HbmFluids.FRACKSOL || recipe.outputAmount() != 1_000) {
             helper.fail("The ported recipe is not 1000 mB FRACKSOL"); return;
@@ -460,14 +461,14 @@ public class MixerGameTests {
 
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
-        if (MixerRecipes.all(helper.getLevel()).size() != 3) {
-            helper.fail("The port loaded " + MixerRecipes.all(helper.getLevel()).size() + " mixer recipes instead of 3"); return;
+        if (MixerRecipes.all(helper.getLevel()).size() != 45) {
+            helper.fail("The port loaded " + MixerRecipes.all(helper.getLevel()).size() + " mixer recipes instead of 45"); return;
         }
-        if (MixerRecipes.SKIPPED_ENTRIES.size() != 47) {
-            helper.fail("The entry skip list has " + MixerRecipes.SKIPPED_ENTRIES.size() + " entries instead of 47"); return;
+        if (MixerRecipes.SKIPPED_ENTRIES.size() != 5) {
+            helper.fail("The entry skip list has " + MixerRecipes.SKIPPED_ENTRIES.size() + " entries instead of 5"); return;
         }
-        if (MixerRecipes.SKIPPED_OUTPUTS.size() != 37) {
-            helper.fail("The output skip list has " + MixerRecipes.SKIPPED_OUTPUTS.size() + " entries instead of 37"); return;
+        if (MixerRecipes.SKIPPED_OUTPUTS.size() != 5) {
+            helper.fail("The output skip list has " + MixerRecipes.SKIPPED_OUTPUTS.size() + " entries instead of 5"); return;
         }
         for (String name : MixerRecipes.SKIPPED_OUTPUTS) {
             HbmFluid fluid = HbmFluids.fromName(name);
@@ -475,12 +476,12 @@ public class MixerGameTests {
                 helper.fail("Skipped output " + name + " has a loaded recipe"); return;
             }
         }
-        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/colloid")).isPresent()
-                || helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/solvent")).isPresent()) {
+        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/petroil_leaded")).isPresent()
+                || helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/pheromone_m")).isPresent()) {
             helper.fail("A skipped recipe id exists in the recipe manager"); return;
         }
-        // COLLOID, FISHOIL, SUNFLOWEROIL and SULFURIC_ACID are registered fluid types since the
-        // fluid-table slice; the SKIPPED_OUTPUTS loop above still finds no recipe for any of them.
+        // The five skipped outputs are registered fluid types; the SKIPPED_OUTPUTS loop above
+        // still finds no recipe for any of them.
         helper.succeed();
     }
 
@@ -517,7 +518,7 @@ public class MixerGameTests {
             helper.fail("Player inventory is not at the original 176 x 204 coordinates"); return;
         }
         if (menu.power() != 9_999L || menu.maxPower() != 10_000L) { helper.fail("Menu power values are wrong"); return; }
-        if (menu.progress() != 13 || menu.processTime() != 20 || !menu.wasOn() || menu.recipeIndex() != 0 || menu.recipeCount() != 1) {
+        if (menu.progress() != 13 || menu.processTime() != 20 || !menu.wasOn() || menu.recipeIndex() != 0 || menu.recipeCount() != 2) {
             helper.fail("Menu progress/process/recipe values are wrong"); return;
         }
         int[] fills = {1_000, 100, 500};

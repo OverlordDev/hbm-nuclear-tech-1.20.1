@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "CRYOGEL",
+    "amount": 2000
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "COOLANT",
+    "amount": 1800
+  },
+  "solid": {
+    "item": "hbm:powder_ice"
+  },
+  "solid_count": 1
+}

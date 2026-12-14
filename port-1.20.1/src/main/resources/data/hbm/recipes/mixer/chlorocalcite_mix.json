@@ -1,0 +1,20 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "CHLOROCALCITE_MIX",
+    "amount": 1000
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "CHLOROCALCITE_SOLUTION",
+    "amount": 500
+  },
+  "input2": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 500
+  },
+  "solid": {
+    "item": "hbm:powder_flux"
+  },
+  "solid_count": 1
+}

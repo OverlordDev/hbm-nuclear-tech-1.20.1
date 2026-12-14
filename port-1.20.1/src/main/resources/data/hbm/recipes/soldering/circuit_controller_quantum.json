@@ -1,0 +1,55 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip_quantum"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip_bismoid"
+      },
+      "count": 48
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_atomic_clock"
+      },
+      "count": 8
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller_advanced"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:upgrade_speed_3"
+      },
+      "count": 1
+    }
+  ],
+  "solder": [
+    {
+      "ingredient": {
+        "item": "hbm:wire_fine_lead"
+      },
+      "count": 32
+    }
+  ],
+  "fluid": {
+    "fluid": "PERFLUOROMETHYL_COLD",
+    "amount": 6000
+  },
+  "output": {
+    "item": "hbm:circuit_controller_quantum",
+    "count": 1
+  },
+  "duration": 600,
+  "consumption": 250000
+}

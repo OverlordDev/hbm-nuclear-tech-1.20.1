@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "NITROGLYCERIN",
+    "amount": 1000
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "PETROLEUM",
+    "amount": 1000
+  },
+  "input2": {
+    "fluid": "NITRIC_ACID",
+    "amount": 1000
+  }
+}

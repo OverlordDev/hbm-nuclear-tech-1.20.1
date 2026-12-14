@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "BIOFUEL",
+    "amount": 250
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "FISHOIL",
+    "amount": 500
+  },
+  "input2": {
+    "fluid": "WOODOIL",
+    "amount": 500
+  }
+}
