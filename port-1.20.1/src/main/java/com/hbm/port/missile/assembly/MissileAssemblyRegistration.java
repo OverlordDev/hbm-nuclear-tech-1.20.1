@@ -72,6 +72,7 @@ public final class MissileAssemblyRegistration {
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
         LaunchTableRegistration.register(modBus);
+        CompactLauncherRegistration.register(modBus);
         modBus.addListener(MissileAssemblyRegistration::addCreativeItems);
         modBus.addListener(MissileAssemblyRegistration::clientSetup);
     }
