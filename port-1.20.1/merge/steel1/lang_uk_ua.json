@@ -1,0 +1,14 @@
+{
+    "block.hbm.steel_wall": "Сталева стіна",
+    "block.hbm.steel_corner": "Сталевий стіновий кут",
+    "block.hbm.steel_roof": "Плоский сталевий дах",
+    "block.hbm.steel_poles": "Сталевий стовп",
+    "block.hbm.steel_grate_wide": "Предметна решітка",
+    "block.hbm.fence_metal": "Огорожа рабиця",
+    "block.hbm.fence_metal_post": "Огорожа рабиця стовп",
+    "block.hbm.steel_scaffold": "Сталеві риштування",
+    "block.hbm.steel_scaffold_red": "Сталеві риштування",
+    "block.hbm.steel_scaffold_white": "Сталеві риштування",
+    "block.hbm.steel_scaffold_yellow": "Сталеві риштування",
+    "block.hbm.steel_grate_wide.desc": "Дозволяє випасти предметам та досвіду"
+}

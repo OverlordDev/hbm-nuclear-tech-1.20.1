@@ -1,0 +1,16 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:steel_wall",
+        "hbm:steel_corner",
+        "hbm:steel_roof",
+        "hbm:steel_poles",
+        "hbm:steel_grate_wide",
+        "hbm:fence_metal",
+        "hbm:fence_metal_post",
+        "hbm:steel_scaffold",
+        "hbm:steel_scaffold_red",
+        "hbm:steel_scaffold_white",
+        "hbm:steel_scaffold_yellow"
+    ]
+}

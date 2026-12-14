@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/blocks/steel1_scaffold.obj",
+    "mtl_override": "hbm:models/blocks/steel_scaffold_white.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "particle": "hbm:block/scaffold_white"
+    }
+}

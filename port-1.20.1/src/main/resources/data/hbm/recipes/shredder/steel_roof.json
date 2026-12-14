@@ -1,0 +1,12 @@
+{
+    "type": "hbm:shredder",
+    "ingredient": {
+        "item": "hbm:steel_roof"
+    },
+    "outputs": [
+        {
+            "item": "hbm:powder_steel_tiny",
+            "count": 9
+        }
+    ]
+}

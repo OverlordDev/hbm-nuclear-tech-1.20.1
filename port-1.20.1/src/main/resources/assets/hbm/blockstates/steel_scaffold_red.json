@@ -1,0 +1,21 @@
+{
+    "variants": {
+        "frame=0": {
+            "model": "hbm:block/steel_scaffold_red",
+            "x": 0,
+            "y": 90
+        },
+        "frame=2": {
+            "model": "hbm:block/steel_scaffold_red",
+            "x": 0,
+            "y": 180
+        },
+        "frame=1": {
+            "model": "hbm:block/steel_scaffold_red_flat"
+        },
+        "frame=3": {
+            "model": "hbm:block/steel_scaffold_red_flat",
+            "y": 90
+        }
+    }
+}

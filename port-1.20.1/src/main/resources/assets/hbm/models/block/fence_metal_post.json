@@ -1,0 +1,41 @@
+{
+    "parent": "minecraft:block/block",
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "particle": "hbm:block/fence_metal_post"
+    },
+    "elements": [
+        {
+            "from": [
+                6,
+                0,
+                6
+            ],
+            "to": [
+                10,
+                16,
+                10
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#particle"
+                },
+                "east": {
+                    "texture": "#particle"
+                },
+                "south": {
+                    "texture": "#particle"
+                },
+                "west": {
+                    "texture": "#particle"
+                },
+                "up": {
+                    "texture": "#particle"
+                },
+                "down": {
+                    "texture": "#particle"
+                }
+            }
+        }
+    ]
+}

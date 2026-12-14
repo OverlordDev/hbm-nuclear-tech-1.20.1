@@ -1,0 +1,29 @@
+{
+    "parent": "minecraft:block/block",
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "particle": "hbm:block/fence_metal"
+    },
+    "elements": [
+        {
+            "from": [
+                8,
+                0,
+                0
+            ],
+            "to": [
+                8,
+                16,
+                8
+            ],
+            "faces": {
+                "east": {
+                    "texture": "#particle"
+                },
+                "west": {
+                    "texture": "#particle"
+                }
+            }
+        }
+    ]
+}

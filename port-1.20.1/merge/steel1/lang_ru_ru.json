@@ -1,0 +1,14 @@
+{
+    "block.hbm.steel_wall": "Стальная стенка",
+    "block.hbm.steel_corner": "Стальной угол",
+    "block.hbm.steel_roof": "Плоская стальная крыша",
+    "block.hbm.steel_poles": "Стальные опоры",
+    "block.hbm.steel_grate_wide": "Предметная решётка",
+    "block.hbm.fence_metal": "Проволочная сетка",
+    "block.hbm.fence_metal_post": "Столб проволочной сетки",
+    "block.hbm.steel_scaffold": "Стальной подмосток",
+    "block.hbm.steel_scaffold_red": "Стальной подмосток",
+    "block.hbm.steel_scaffold_white": "Стальной подмосток",
+    "block.hbm.steel_scaffold_yellow": "Стальной подмосток",
+    "block.hbm.steel_grate_wide.desc": "Позволяет опыту и предметам падать через неё"
+}
