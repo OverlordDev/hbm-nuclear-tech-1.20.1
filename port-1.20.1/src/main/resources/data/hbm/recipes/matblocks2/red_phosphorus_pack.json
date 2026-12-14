@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:powder_fire"
+        }
+    },
+    "result": {
+        "item": "hbm:block_red_phosphorus",
+        "count": 1
+    }
+}

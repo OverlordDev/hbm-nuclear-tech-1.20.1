@@ -8,6 +8,7 @@ import com.hbm.port.missile.assembly.ItemCustomMissilePart.PartSize;
 import com.hbm.port.missile.assembly.ItemCustomMissilePart.WarheadType;
 import com.hbm.port.nuke.NukeExplosion;
 import com.hbm.port.nuke.NukeTorex;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,10 +17,12 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BlockItem;
@@ -528,20 +531,30 @@ public class LaunchTableGameTests {
         missile.impact(type, strength);
 
         AABB area = new AABB(pos).inflate(4D);
+        ServerLevel level = helper.getLevel();
         if (type == WarheadType.BALEFIRE) {
-            List<NukeBalefireExplosion> craters = helper.getLevel().getEntitiesOfClass(NukeBalefireExplosion.class, area);
+            List<NukeBalefireExplosion> craters = entitiesNear(level, NukeBalefireExplosion.class, area);
             boolean ok = craters.size() == 1 && craters.get(0).destructionRange == (int) strength;
             craters.forEach(NukeBalefireExplosion::discard);
-            helper.getLevel().getEntitiesOfClass(NukeTorex.class, area).forEach(NukeTorex::discard);
-            helper.getLevel().setChunkForced(chunkX, chunkZ, false);
+            entitiesNear(level, NukeTorex.class, area).forEach(NukeTorex::discard);
+            level.setChunkForced(chunkX, chunkZ, false);
             return ok;
         }
-        List<NukeExplosion> blasts = helper.getLevel().getEntitiesOfClass(NukeExplosion.class, area);
+        List<NukeExplosion> blasts = entitiesNear(level, NukeExplosion.class, area);
         boolean ok = blasts.size() == 1 && blasts.get(0).strength == expectedStrength
                 && blasts.get(0).fallout == expectedFallout;
         blasts.forEach(NukeExplosion::discard);
-        helper.getLevel().getEntitiesOfClass(NukeTorex.class, area).forEach(NukeTorex::discard);
-        helper.getLevel().setChunkForced(chunkX, chunkZ, false);
+        entitiesNear(level, NukeTorex.class, area).forEach(NukeTorex::discard);
+        level.setChunkForced(chunkX, chunkZ, false);
         return ok;
+    }
+
+    /** Same-tick safe lookup: scans every entity, including sections whose chunk is not yet entity-tracked. */
+    private static <T extends Entity> List<T> entitiesNear(ServerLevel level, Class<T> type, AABB box) {
+        List<T> found = new ArrayList<>();
+        for (Entity entity : level.getAllEntities()) {
+            if (type.isInstance(entity) && box.contains(entity.position())) found.add(type.cast(entity));
+        }
+        return found;
     }
 }

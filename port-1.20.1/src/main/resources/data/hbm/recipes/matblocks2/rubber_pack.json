@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:ingot_rubber"
+        }
+    },
+    "result": {
+        "item": "hbm:block_rubber",
+        "count": 1
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "block.hbm.block_lithium": "锂块",
+    "block.hbm.block_magnetized_tungsten": "磁化钨块",
+    "block.hbm.block_polymer": "聚合物块",
+    "block.hbm.block_red_phosphorus": "红磷块",
+    "block.hbm.block_rubber": "橡胶块",
+    "block.hbm.block_schrabidate": "Sa酸铁块",
+    "block.hbm.block_schrabidium": "Sa326块",
+    "block.hbm.block_schrabidium_cluster": "Sa326团",
+    "block.hbm.block_schrabidium_fuel": "Sa326燃料块",
+    "block.hbm.block_schraranium": "低丰度Sa326块",
+    "block.hbm.block_solinium": "Sa327块",
+    "block.hbm.block_starmetal": "星辉块",
+    "block.hbm.block_tcalloy": "锝钢块",
+    "block.hbm.block_tritium": "氚单元块",
+    "block.hbm.block_white_phosphorus": "白磷块",
+    "block.hbm.block_yellowcake": "黄饼块"
+}

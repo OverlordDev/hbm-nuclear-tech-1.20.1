@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:block_tcalloy"
+        }
+    },
+    "result": {
+        "item": "hbm:ingot_tcalloy",
+        "count": 9
+    }
+}

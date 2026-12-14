@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "axis=y": {
+            "model": "hbm:block/block_tritium"
+        },
+        "axis=x": {
+            "model": "hbm:block/block_tritium",
+            "x": 90,
+            "y": 90
+        },
+        "axis=z": {
+            "model": "hbm:block/block_tritium",
+            "x": 90
+        }
+    }
+}

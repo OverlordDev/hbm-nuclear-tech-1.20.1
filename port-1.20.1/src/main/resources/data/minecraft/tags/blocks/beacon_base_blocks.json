@@ -34,6 +34,7 @@
     "hbm:block_tantalium",
     "hbm:block_bismuth",
     "hbm:block_zirconium",
-    "hbm:block_coltan"
+    "hbm:block_coltan",
+    "#hbm:matblocks2_beacon"
   ]
 }
