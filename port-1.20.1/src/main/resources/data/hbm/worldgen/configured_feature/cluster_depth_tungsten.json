@@ -1,0 +1,10 @@
+{
+    "type": "hbm:depth_deposit",
+    "config": {
+        "ore": "hbm:cluster_depth_tungsten",
+        "filler": "hbm:stone_depth",
+        "target": "minecraft:stone",
+        "size": 5,
+        "fill": 0.6
+    }
+}

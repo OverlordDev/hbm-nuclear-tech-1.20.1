@@ -1,0 +1,10 @@
+{
+    "type": "forge:add_features",
+    "biomes": "#minecraft:is_overworld",
+    "features": [
+        "hbm:cluster_depth_iron",
+        "hbm:cluster_depth_titanium",
+        "hbm:cluster_depth_tungsten"
+    ],
+    "step": "underground_ores"
+}

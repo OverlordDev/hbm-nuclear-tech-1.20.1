@@ -1,0 +1,23 @@
+{
+    "block.hbm.cluster_aluminium": "Aluminiumerzcluster",
+    "block.hbm.cluster_copper": "Kupfererzcluster",
+    "block.hbm.cluster_iron": "Eisenerzcluster",
+    "block.hbm.cluster_titanium": "Titanerzcluster",
+    "block.hbm.cluster_depth_iron": "Tiefen-Eisenerzcluster",
+    "block.hbm.cluster_depth_titanium": "Tiefen-Titanerzcluster",
+    "block.hbm.cluster_depth_tungsten": "Tiefen-Wolframerzcluster",
+    "block.hbm.depth_brick": "Tiefenziegel",
+    "block.hbm.depth_dnt": "DNT-Verstärkte Tiefenziegel",
+    "block.hbm.depth_nether_brick": "Nether-Tiefenziegel",
+    "block.hbm.depth_nether_tiles": "Nether-Tiefenfliesen",
+    "block.hbm.depth_tiles": "Tiefenfliesen",
+    "block.hbm.block_meteor_treasure": "Meteoritenschatz",
+    "item.hbm.ingot_starmetal": "§9Sternenmetallbarren§r",
+    "item.hbm.crate_can": "Konservenkiste",
+    "item.hbm.serum": "Serum",
+    "item.hbm.heart_piece": "Herzteil",
+    "item.hbm.scrumpy": "Flasche Scrumpy",
+    "item.hbm.gem_alexandrite": "Alexandrit",
+    "item.hbm.blueprint_folder_discover": "Blaupausenbuch",
+    "trait.tile.depth": "Kann nur durch Explosionen zerstört werden"
+}
