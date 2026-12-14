@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:stone_depth",
+    "hbm:stone_depth_nether"
+  ]
+}

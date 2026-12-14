@@ -1,0 +1,9 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "hbm:ore_depth_nether_neodymium",
+    "hbm:ore_depth_nether_neodymium_high"
+  ],
+  "step": "underground_ores"
+}

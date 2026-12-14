@@ -1,0 +1,6 @@
+{
+  "block.hbm.stone_depth": "深层岩石",
+  "block.hbm.stone_depth_nether": "下界深层岩石",
+  "tile.stone_depth.name": "深层岩石",
+  "tile.stone_depth_nether.name": "下界深层岩石"
+}
