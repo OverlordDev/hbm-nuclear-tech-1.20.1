@@ -2,6 +2,7 @@ package com.hbm.port.material.armor;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.material.CobaltMaterials;
+import com.hbm.port.material.armor.powered.PoweredArmorRegistration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -55,6 +56,7 @@ public final class ArmorRegistration {
         ITEMS.register(modBus);
         modBus.addListener(ArmorRegistration::addCreativeItems);
         ArmorSetRegistration.register(modBus);
+        PoweredArmorRegistration.register(modBus);
     }
 
     private static HbmArmorMaterial material(String name, int durabilityMultiplier, int enchantmentValue,

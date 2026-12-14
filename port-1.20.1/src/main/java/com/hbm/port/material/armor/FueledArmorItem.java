@@ -32,7 +32,12 @@ public class FueledArmorItem extends HbmArmorItem {
 
     public FueledArmorItem(HbmArmorMaterial material, ArmorItem.Type type, String texture,
             ArmorAbilities abilities, int maxFuel, int fillRate, int consumption, int drain) {
-        super(material, type, texture, abilities, new Item.Properties().stacksTo(1));
+        this(material, type, texture, texture, abilities, maxFuel, fillRate, consumption, drain);
+    }
+
+    public FueledArmorItem(HbmArmorMaterial material, ArmorItem.Type type, String outerTexture, String innerTexture,
+            ArmorAbilities abilities, int maxFuel, int fillRate, int consumption, int drain) {
+        super(material, type, outerTexture, innerTexture, abilities, new Item.Properties().stacksTo(1));
         this.maxFuel = maxFuel;
         this.fillRate = fillRate;
         this.consumption = consumption;
