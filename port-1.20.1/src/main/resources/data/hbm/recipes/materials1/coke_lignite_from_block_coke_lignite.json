@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:block_coke_lignite"
+        }
+    },
+    "result": {
+        "item": "hbm:coke_lignite",
+        "count": 9
+    }
+}

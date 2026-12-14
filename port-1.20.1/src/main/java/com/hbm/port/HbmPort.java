@@ -6,6 +6,7 @@ import com.hbm.port.block.bomb.multi.BombMultiRegistration;
 import com.hbm.port.block.bomb.nuke.NukeBombRegistration;
 import com.hbm.port.block.conveyor.ConveyorRegistration;
 import com.hbm.port.block.crate.CrateRegistration;
+import com.hbm.port.block.materials.MaterialBlocksRegistration;
 import com.hbm.port.block.geology.GeologyRegistration;
 import com.hbm.port.block.utility.UtilityRegistration;
 import com.hbm.port.block.depth.DepthRegistration;
@@ -302,6 +303,7 @@ public class HbmPort {
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);
         GeologyRegistration.register(modBus);
+        MaterialBlocksRegistration.register(modBus);
         CrateRegistration.register(modBus);
         FoodRegistration.register(modBus);
         CircuitRegistration.register(modBus);

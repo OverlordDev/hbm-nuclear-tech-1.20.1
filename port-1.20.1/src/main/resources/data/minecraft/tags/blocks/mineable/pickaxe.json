@@ -286,6 +286,7 @@
     "#hbm:utility_mineable",
     "#hbm:geology_mineable",
     "#hbm:wiring_mineable",
-    "#hbm:crates_mineable"
+    "#hbm:crates_mineable",
+    "#hbm:materials_mineable"
   ]
 }

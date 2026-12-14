@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:coke_coal"
+        }
+    },
+    "result": {
+        "item": "hbm:block_coke",
+        "count": 1
+    }
+}

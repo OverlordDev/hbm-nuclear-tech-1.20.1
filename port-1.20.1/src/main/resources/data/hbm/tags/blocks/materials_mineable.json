@@ -1,0 +1,21 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:block_actinium",
+        "hbm:block_australium",
+        "hbm:block_bakelite",
+        "hbm:block_boron",
+        "hbm:block_cadmium",
+        "hbm:block_cdalloy",
+        "hbm:block_coke",
+        "hbm:block_coke_lignite",
+        "hbm:block_coke_petroleum",
+        "hbm:block_combine_steel",
+        "hbm:block_desh",
+        "hbm:block_dineutronium",
+        "hbm:block_dura_steel",
+        "hbm:block_euphemium",
+        "hbm:block_euphemium_cluster",
+        "hbm:block_lanthanium"
+    ]
+}

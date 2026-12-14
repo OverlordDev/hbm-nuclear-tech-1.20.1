@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:block_combine_steel"
+        }
+    },
+    "result": {
+        "item": "hbm:ingot_combine_steel",
+        "count": 9
+    }
+}

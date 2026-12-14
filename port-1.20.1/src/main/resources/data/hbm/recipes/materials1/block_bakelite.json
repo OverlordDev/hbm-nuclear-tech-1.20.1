@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:ingot_bakelite"
+        }
+    },
+    "result": {
+        "item": "hbm:block_bakelite",
+        "count": 1
+    }
+}
