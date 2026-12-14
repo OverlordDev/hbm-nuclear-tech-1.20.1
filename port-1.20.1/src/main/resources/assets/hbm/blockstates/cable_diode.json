@@ -1,0 +1,34 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/cable_diode",
+            "x": 0,
+            "y": 0
+        },
+        "facing=south": {
+            "model": "hbm:block/cable_diode",
+            "x": 0,
+            "y": 180
+        },
+        "facing=east": {
+            "model": "hbm:block/cable_diode",
+            "x": 0,
+            "y": 90
+        },
+        "facing=west": {
+            "model": "hbm:block/cable_diode",
+            "x": 0,
+            "y": 270
+        },
+        "facing=up": {
+            "model": "hbm:block/cable_diode",
+            "x": 270,
+            "y": 0
+        },
+        "facing=down": {
+            "model": "hbm:block/cable_diode",
+            "x": 90,
+            "y": 0
+        }
+    }
+}

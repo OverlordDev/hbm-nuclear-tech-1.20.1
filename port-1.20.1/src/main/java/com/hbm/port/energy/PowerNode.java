@@ -1,5 +1,7 @@
 package com.hbm.port.energy;
 
+import com.hbm.port.api.energy.IEnergyHandler;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
@@ -16,6 +18,9 @@ import net.minecraft.core.Direction;
 public class PowerNode {
     public final BlockPos pos;
     public final Direction[] connections;
+    /** Reciprocal, non-adjacent wire links and optional machine port owned by this node. */
+    public Set<BlockPos> wireLinks = Set.of();
+    public IEnergyHandler port;
     public PowerNet net;
     public boolean expired;
     public boolean recentlyChanged = true;

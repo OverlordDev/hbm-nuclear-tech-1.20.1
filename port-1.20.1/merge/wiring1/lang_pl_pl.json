@@ -1,0 +1,13 @@
+{
+    "block.hbm.machine_transformer": "10k-20Hz Transformer",
+    "block.hbm.substation": "Substation",
+    "block.hbm.red_connector": "Electricity Connector",
+    "block.hbm.red_connector_super": "Heavy Duty Electricity Connector",
+    "block.hbm.red_pylon": "Electricity Pole",
+    "block.hbm.red_pylon_steel": "Steel Electricity Pylon",
+    "block.hbm.cable_switch": "Power Switch",
+    "block.hbm.cable_diode": "Red Copper Diode",
+    "block.hbm.cable_detector": "Redstone Power Switch",
+    "block.hbm.network_separator": "Network Separator",
+    "item.hbm.wiring_red_copper": "Cable Drum"
+}

@@ -1,0 +1,40 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "hbm:block/red_connector"
+    },
+    "elements": [
+        {
+            "from": [
+                5,
+                5,
+                0
+            ],
+            "to": [
+                11,
+                11,
+                16
+            ],
+            "faces": {
+                "up": {
+                    "texture": "#particle"
+                },
+                "down": {
+                    "texture": "#particle"
+                },
+                "east": {
+                    "texture": "#particle"
+                },
+                "west": {
+                    "texture": "#particle"
+                },
+                "north": {
+                    "texture": "#particle"
+                },
+                "south": {
+                    "texture": "#particle"
+                }
+            }
+        }
+    ]
+}

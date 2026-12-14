@@ -1,0 +1,15 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:machine_transformer",
+        "hbm:substation",
+        "hbm:red_connector",
+        "hbm:red_connector_super",
+        "hbm:red_pylon",
+        "hbm:red_pylon_steel",
+        "hbm:cable_switch",
+        "hbm:cable_diode",
+        "hbm:cable_detector",
+        "hbm:network_separator"
+    ]
+}

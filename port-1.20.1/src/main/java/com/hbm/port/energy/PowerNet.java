@@ -57,6 +57,10 @@ public class PowerNet {
         return receivers.size();
     }
 
+    public Iterable<IEnergyReceiver> receivers() {
+        return java.util.Collections.unmodifiableSet(receivers);
+    }
+
     public boolean hasLinks() {
         return !providers.isEmpty() || !receivers.isEmpty();
     }
