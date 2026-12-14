@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_industrial_boiler",
+    "hbm:machine_industrial_boiler_part",
+    "hbm:machine_industrial_generator",
+    "hbm:machine_hydrotreater",
+    "hbm:machine_hydrotreater_part"
+  ]
+}

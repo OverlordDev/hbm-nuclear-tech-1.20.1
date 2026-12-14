@@ -1,0 +1,9 @@
+{
+  "block.hbm.machine_industrial_boiler": "Промисловий бойлер",
+  "block.hbm.machine_industrial_boiler.desc": "Великий бойлер, який може кип'ятити воду або нагрівати нафту.\nПотрібне зовнішнє джерело тепла.\nШвидкість теплопередачі: ΔT*0.01 TU/t\nНе може вибухнути",
+  "block.hbm.machine_industrial_generator": "Industrial Generator",
+  "block.hbm.machine_hydrotreater": "Гідроочисник",
+  "container.hbm.hydrotreater": "Гідроочисник",
+  "container.hbm.iGenerator": "Промисловий генератор",
+  "item.hbm.catalytic_converter": "Каталітичний нейтралізатор"
+}

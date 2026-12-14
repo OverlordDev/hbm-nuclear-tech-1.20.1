@@ -1,0 +1,9 @@
+{
+  "block.hbm.machine_industrial_boiler": "工業用ボイラー",
+  "block.hbm.machine_industrial_boiler.desc": "Large boiler that can boil water or heat up oil.\nRequires external heat source.\nHeat transfer rate: ΔT*0.1 TU/t\nCannot explode",
+  "block.hbm.machine_industrial_generator": "工業用発電機",
+  "block.hbm.machine_hydrotreater": "水素化処理装置",
+  "container.hbm.hydrotreater": "水素化処理装置",
+  "container.hbm.iGenerator": "工業用発電機",
+  "item.hbm.catalytic_converter": "触媒コンバーター"
+}

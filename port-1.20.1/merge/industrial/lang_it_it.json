@@ -1,0 +1,9 @@
+{
+  "block.hbm.machine_industrial_boiler": "Industrial Boiler",
+  "block.hbm.machine_industrial_boiler.desc": "Large boiler that can boil water or heat up oil.\nRequires external heat source.\nHeat transfer rate: ΔT*0.01 TU/t\nCannot explode",
+  "block.hbm.machine_industrial_generator": "Industrial Generator",
+  "block.hbm.machine_hydrotreater": "Hydrotreater",
+  "container.hbm.hydrotreater": "Hydrotreater",
+  "container.hbm.iGenerator": "Industrial Generator",
+  "item.hbm.catalytic_converter": "Catalytic Converter"
+}

@@ -1,0 +1,9 @@
+{
+  "block.hbm.machine_industrial_boiler": "工业锅炉",
+  "block.hbm.machine_industrial_boiler.desc": "可以烧水或加热油的大型锅炉\n需要外部热源\n传热率：ΔT*0.1 TU/T\n不会爆炸",
+  "block.hbm.machine_industrial_generator": "工业发电机",
+  "block.hbm.machine_hydrotreater": "加氢装置",
+  "container.hbm.hydrotreater": "加氢装置",
+  "container.hbm.iGenerator": "工业发电机",
+  "item.hbm.catalytic_converter": "催化转化器"
+}

@@ -1,0 +1,9 @@
+{
+  "block.hbm.machine_industrial_boiler": "Industrieller Boiler",
+  "block.hbm.machine_industrial_boiler.desc": "Großer Boiler zum Verdampfen von Wasser oder\nErhitzen von Öl. Benötigt externe Hitzequelle.\nWärmestransferrate: ΔT*0.1 TU/t\nÜberdrucksicher",
+  "block.hbm.machine_industrial_generator": "Industrieller Generator",
+  "block.hbm.machine_hydrotreater": "Hydrotreater",
+  "container.hbm.hydrotreater": "Hydrotreater",
+  "container.hbm.iGenerator": "Industrieller Generator",
+  "item.hbm.catalytic_converter": "Katalytischer Konverter"
+}

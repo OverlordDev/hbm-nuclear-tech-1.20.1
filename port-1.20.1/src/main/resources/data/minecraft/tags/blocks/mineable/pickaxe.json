@@ -261,6 +261,7 @@
     "#hbm:battery_mineable",
     "#hbm:cyclotron_mineable",
     "#hbm:excavator_mineable",
-    "#hbm:mininglaser_mineable"
+    "#hbm:mininglaser_mineable",
+    "#hbm:industrial_mineable"
   ]
 }

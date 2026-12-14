@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "north": {
+      "model": "hbm:block/machine_industrial_boiler"
+    },
+    "east": {
+      "model": "hbm:block/machine_industrial_boiler"
+    },
+    "south": {
+      "model": "hbm:block/machine_industrial_boiler"
+    },
+    "west": {
+      "model": "hbm:block/machine_industrial_boiler"
+    }
+  }
+}

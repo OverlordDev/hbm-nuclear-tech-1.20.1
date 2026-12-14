@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "north": {
+      "model": "hbm:block/machine_hydrotreater"
+    },
+    "east": {
+      "model": "hbm:block/machine_hydrotreater"
+    },
+    "south": {
+      "model": "hbm:block/machine_hydrotreater"
+    },
+    "west": {
+      "model": "hbm:block/machine_hydrotreater"
+    }
+  }
+}
