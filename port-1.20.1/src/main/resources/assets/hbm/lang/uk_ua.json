@@ -2479,5 +2479,17 @@
   "block.hbm.launch_table": "Великий стартовий майданчик",
   "container.launchTable": "Великий стартовий майданіще",
   "block.hbm.compact_launcher": "Компактний стартовий майданчик",
-  "container.compactLauncher": "Компактний стартовий майданчик"
+  "container.compactLauncher": "Компактний стартовий майданчик",
+  "block.hbm.glyphid_base": "Блок вулика гліфідів",
+  "block.hbm.glyphid_base_infested": "Блок вулика гліфідів",
+  "block.hbm.glyphid_base_rad": "Блок вулика гліфідів",
+  "block.hbm.glyphid_spawner": "Спавнер вулика гліфідів",
+  "block.hbm.glyphid_spawner_infested": "Спавнер вулика гліфідів",
+  "block.hbm.glyphid_spawner_rad": "Спавнер вулика гліфідів",
+  "entity.hbm.entity_glyphid_blaster": "Гліфід Бластер",
+  "entity.hbm.entity_glyphid_brenda": "Бренда",
+  "entity.hbm.entity_glyphid_nuclear": "Великий Джонсон",
+  "item.hbm.glyphid_blaster_spawn_egg": "Glyphid Blaster Spawn Egg",
+  "item.hbm.glyphid_brenda_spawn_egg": "Brenda Spawn Egg",
+  "item.hbm.glyphid_nuclear_spawn_egg": "Big Man Johnson Spawn Egg"
 }

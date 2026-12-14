@@ -2468,5 +2468,17 @@
   "block.hbm.launch_table": "Large Launch Pad",
   "container.launchTable": "Duża platforma startowa",
   "block.hbm.compact_launcher": "Compact Launch Pad",
-  "container.compactLauncher": "Kompaktowa platforma startowa"
+  "container.compactLauncher": "Kompaktowa platforma startowa",
+  "block.hbm.glyphid_base": "Glyphid Hive Block",
+  "block.hbm.glyphid_base_infested": "Glyphid Hive Block",
+  "block.hbm.glyphid_base_rad": "Glyphid Hive Block",
+  "block.hbm.glyphid_spawner": "Glyphid Hive Spawner",
+  "block.hbm.glyphid_spawner_infested": "Glyphid Hive Spawner",
+  "block.hbm.glyphid_spawner_rad": "Glyphid Hive Spawner",
+  "entity.hbm.entity_glyphid_blaster": "Glyfid Blaster",
+  "entity.hbm.entity_glyphid_brenda": "Brenda",
+  "entity.hbm.entity_glyphid_nuclear": "Big Men Dżonson",
+  "item.hbm.glyphid_blaster_spawn_egg": "Glyphid Blaster Spawn Egg",
+  "item.hbm.glyphid_brenda_spawn_egg": "Brenda Spawn Egg",
+  "item.hbm.glyphid_nuclear_spawn_egg": "Big Man Johnson Spawn Egg"
 }
