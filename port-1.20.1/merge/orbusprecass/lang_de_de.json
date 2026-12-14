@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_orbus": "Schwerer Magnetischer Lagerbehälter",
+  "block.hbm.machine_precass": "Präzisions-Montagemaschine",
+  "container.hbm.orbus": "Schwerer Magnetischer Lagerbehälter",
+  "container.hbm.machine_precass": "Präzisions-Montagemaschine",
+  "item.hbm.broken_item": "Defekter Gegenstand",
+  "item.hbm.broken_item.prefix": "%s (Defekt)",
+  "precass.recycle": "Recyclen von %s",
+  "tile.machine_orbus.name": "Schwerer Magnetischer Lagerbehälter",
+  "tile.machine_precass.name": "Präzisions-Montagemaschine"
+}

@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_orbus": "重磁力収容タンク",
+  "block.hbm.machine_precass": "精密組立装置",
+  "container.hbm.orbus": "重反物質保管装置",
+  "container.hbm.machine_precass": "精密組立装置",
+  "item.hbm.broken_item": "Broken Item",
+  "item.hbm.broken_item.prefix": "Broken %s",
+  "precass.recycle": "%sの再処理",
+  "tile.machine_orbus.name": "重磁力収容タンク",
+  "tile.machine_precass.name": "精密組立装置"
+}

@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_orbus": "Тяжёлый магнитный контейнер",
+  "block.hbm.machine_precass": "Прецизионный сборщик",
+  "container.hbm.orbus": "Тяжёлый магнитный контейнер",
+  "container.hbm.machine_precass": "Прецизионный сборщик",
+  "item.hbm.broken_item": "Бракованный предмет",
+  "item.hbm.broken_item.prefix": "%s (Брак)",
+  "precass.recycle": "Переработка: %s",
+  "tile.machine_orbus.name": "Тяжёлый магнитный контейнер",
+  "tile.machine_precass.name": "Прецизионный сборщик"
+}
