@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " B ",
+        "BGB",
+        " B "
+    ],
+    "key": {
+        "B": {
+            "item": "hbm:cm_block_alloy"
+        },
+        "G": {
+            "tag": "forge:glass"
+        }
+    },
+    "result": {
+        "item": "hbm:cm_tank_alloy",
+        "count": 4
+    }
+}

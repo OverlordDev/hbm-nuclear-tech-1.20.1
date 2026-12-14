@@ -300,6 +300,7 @@
     "#hbm:jungle1_mineable",
     "#hbm:ladders_mineable",
     "#hbm:deco2_mineable",
-    "#hbm:crate2_mineable"
+    "#hbm:crate2_mineable",
+    "#hbm:cm1_mineable"
   ]
 }

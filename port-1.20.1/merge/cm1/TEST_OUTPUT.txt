@@ -1,0 +1,46 @@
+cm1 (custom machine component blocks) - verification
+
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Result: 1727 game tests complete, all 1727 required tests passed, BUILD SUCCESSFUL in 6m 46s.
+13 new tests are in batch cm1:1 (CustomMachineGameTests); 1714 pre-existing tests also passed.
+Full log: port-1.20.1/cm1_test_run.log. Both built JARs contain the 26 blockstates, 26 block models,
+26 item models, 26 loot tables, 22 recipes, the tag and 28 PNGs SHA-256-identical to the originals.
+
+Tail (batch lines and server summary; progress bars trimmed):
+
+[22:55:49] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:17' (20 tests)...
+[22:55:49] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+[22:55:49] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'cm1:1' (13 tests)...
+[22:55:50] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mininglaser:1' (11 tests)...
+[22:55:51] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'lighting:1' (9 tests)...
+[22:55:54] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'deco2Props:1' (10 tests)...
+[22:55:55] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[22:55:55] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'orbusprecass:1' (12 tests)...
+[22:55:55] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'ladders1:1' (8 tests)...
+[22:55:56] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'assetGaps:1' (2 tests)...
+[22:55:57] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[22:55:58] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'plain3:1' (2 tests)...
+[22:55:58] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+[22:55:58] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1727 GAME TESTS COMPLETE ======================
+[22:55:58] [Server thread/INFO] [minecraft/GameTestServer]: All 1727 required tests passed :)
+[22:55:58] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[22:55:58] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:55:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:55:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:56:03] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:56:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[22:56:14] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[22:56:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[22:56:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:56:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:56:14] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:56:15] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-cm1/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 6m 46s
+6 actionable tasks: 3 executed, 3 up-to-date
+Configuration cache entry reused.

@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "PCP",
+        "PCP",
+        "PCP"
+    ],
+    "key": {
+        "C": {
+            "tag": "forge:ingots/copper"
+        },
+        "P": {
+            "item": "hbm:plate_polymer"
+        }
+    },
+    "result": {
+        "item": "hbm:cm_heat",
+        "count": 1
+    }
+}

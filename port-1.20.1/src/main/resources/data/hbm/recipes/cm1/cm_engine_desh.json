@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " I ",
+        "IMI",
+        " I "
+    ],
+    "key": {
+        "I": {
+            "tag": "forge:ingots/steel"
+        },
+        "M": {
+            "item": "hbm:motor_desh"
+        }
+    },
+    "result": {
+        "item": "hbm:cm_engine_desh",
+        "count": 1
+    }
+}
