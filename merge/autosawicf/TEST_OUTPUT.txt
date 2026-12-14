@@ -1,0 +1,38 @@
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Slice: com.hbm.port.machine.autosawicf (machine_autosaw, machine_icf_press, icf_pellet).
+Tests: AutosawIcfGameTests, 17 new tests; the 1253 pre-existing tests stay green.
+
+Tail (progress bars stripped):
+
+[08:19:17] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:11' (100 tests)...
+[08:19:37] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:12' (100 tests)...
+[08:19:45] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:13' (60 tests)...
+[08:19:46] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/10739, l='ServerLevel[world]', x=1.50, y=-57.50, z=3090.50] died, message: 'Villager blew up'
+[08:19:47] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/10742, l='ServerLevel[world]', x=3.50, y=-57.50, z=3090.50] died, message: 'Villager blew up'
+[08:19:55] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[08:19:55] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1270 GAME TESTS COMPLETE ======================
+[08:19:55] [Server thread/INFO] [minecraft/GameTestServer]: All 1270 required tests passed :)
+[08:19:55] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[08:19:55] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[08:19:55] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[08:19:55] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[08:20:02] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[08:20:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[08:20:17] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[08:20:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[08:20:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[08:20:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[08:20:17] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[08:20:19] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-autosawicf/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 10m 37s
+6 actionable tasks: 3 executed, 3 up-to-date
+Configuration cache entry reused.
+
+The 1270 tests are the 1253 pre-existing tests plus the 17 of this slice
+(AutosawIcfGameTests). The full log is autosawicf_test_run.log in port-1.20.1.

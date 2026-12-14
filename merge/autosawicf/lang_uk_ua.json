@@ -1,0 +1,23 @@
+{
+  "block.hbm.machine_autosaw": "Автоматична пила",
+  "block.hbm.machine_autosaw.desc": "Вирубує рослини поруч, заново висажує дерева\nПриймає:\n-Деревну смолу\n-Етанол\n-Риб'ячий жир\n-Важку нафту",
+  "block.hbm.machine_autosaw.suspended": "Припинено",
+  "block.hbm.machine_icf_press": "Виробник паливних гранул ICF",
+  "block.hbm.machine_icf_press.desc": "Заповнює паливні гранули ICF\nЛівий паливний отвір встановлюється зверху/знизу, правий - з боків\nМюони та гранули можуть подаватися з будь-якого боку",
+  "item.hbm.icf_pellet": "Паливна гранула ICF",
+  "container.hbm.machineICFPress": "Виробник паливних гранул ICF",
+  "death.attack.blender": "%1$s перетворився на фарш.",
+  "icffuel.hydrogen": "Водень",
+  "icffuel.deuterium": "Дейтерій",
+  "icffuel.tritium": "Тритій",
+  "icffuel.helium3": "Гелій-3",
+  "icffuel.helium4": "Гелій-4",
+  "icffuel.lithium": "Літій",
+  "icffuel.beryllium": "Берилій",
+  "icffuel.boron": "Бор",
+  "icffuel.carbon": "Вуглець",
+  "icffuel.oxygen": "Кисень",
+  "icffuel.sodium": "Натрій",
+  "icffuel.chlorine": "Хлор",
+  "icffuel.calcium": "Кальцій"
+}

@@ -1,0 +1,23 @@
+{
+  "block.hbm.machine_autosaw": "自動丸ノコギリ",
+  "block.hbm.machine_autosaw.desc": "Cuts down nearby plants, re-plants trees\nAccepts:\n-Wood oil\n-Ethanol\n-Fish oil\n-Heavy oil\n-Coal Tar Creosote",
+  "block.hbm.machine_autosaw.suspended": "Suspended",
+  "block.hbm.machine_icf_press": "ICF燃料ペレット作成機",
+  "block.hbm.machine_icf_press.desc": "Fills ICF Fuel pellets\nLeft fuel slot is accepted by top/bottom, right by the sides\nMuons and pellets may be supplied from any side",
+  "item.hbm.icf_pellet": "ICF燃料ペレット",
+  "container.hbm.machineICFPress": "ICF燃料ペレット作成機",
+  "death.attack.blender": "%1$sは刻まれてサイコロステーキになった",
+  "icffuel.hydrogen": "水素",
+  "icffuel.deuterium": "重水素",
+  "icffuel.tritium": "三重水素",
+  "icffuel.helium3": "ヘリウム3",
+  "icffuel.helium4": "ヘリウム4",
+  "icffuel.lithium": "リチウム",
+  "icffuel.beryllium": "ベリリウム",
+  "icffuel.boron": "ホウ素",
+  "icffuel.carbon": "炭素",
+  "icffuel.oxygen": "酸素",
+  "icffuel.sodium": "ナトリウム",
+  "icffuel.chlorine": "塩素",
+  "icffuel.calcium": "カルシウム"
+}

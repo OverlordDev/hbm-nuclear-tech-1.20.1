@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_autosaw",
+    "hbm:machine_icf_press"
+  ]
+}
