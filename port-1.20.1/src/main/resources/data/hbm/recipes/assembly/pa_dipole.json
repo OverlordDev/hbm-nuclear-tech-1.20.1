@@ -1,0 +1,39 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:pa_beamline"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "item": "hbm:plate_cast_steel"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": [
+                {
+                    "item": "hbm:ingot_pc"
+                },
+                {
+                    "item": "hbm:ingot_pvc"
+                }
+            ],
+            "count": 32
+        },
+        {
+            "ingredient": {
+                "item": "hbm:circuit_bismoid"
+            },
+            "count": 4
+        }
+    ],
+    "output": {
+        "item": "hbm:pa_dipole"
+    },
+    "duration": 400,
+    "power": 100
+}

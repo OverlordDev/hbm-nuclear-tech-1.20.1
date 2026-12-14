@@ -9,6 +9,7 @@ import com.hbm.port.block.crate.Crate2Registration;
 import com.hbm.port.block.crate.CrateRegistration;
 import com.hbm.port.block.stairs1.Stairs1Registration;
 import com.hbm.port.block.matblocks2.MatBlocks2Registration;
+import com.hbm.port.block.pa.PARegistration;
 import com.hbm.port.block.pneumatic.PneumaticRegistration;
 import com.hbm.port.block.cm.CustomMachineRegistration;
 import com.hbm.port.block.coils.HadronCoilsRegistration;
@@ -336,6 +337,7 @@ public class HbmPort {
         HadronCoilsRegistration.register(modBus);
         CustomMachineRegistration.register(modBus);
         PneumaticRegistration.register(modBus);
+        PARegistration.register(modBus);
         MatBlocks2Registration.register(modBus);
         Stairs1Registration.register(modBus);
         CrateRegistration.register(modBus);

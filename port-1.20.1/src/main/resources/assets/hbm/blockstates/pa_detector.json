@@ -1,0 +1,20 @@
+{
+    "variants": {
+        "pa_facing=east": {
+            "model": "hbm:block/pa_detector",
+            "y": 0
+        },
+        "pa_facing=south": {
+            "model": "hbm:block/pa_detector",
+            "y": 90
+        },
+        "pa_facing=west": {
+            "model": "hbm:block/pa_detector",
+            "y": 180
+        },
+        "pa_facing=north": {
+            "model": "hbm:block/pa_detector",
+            "y": 270
+        }
+    }
+}

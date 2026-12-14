@@ -304,6 +304,7 @@
     "#hbm:fluidvalves_mineable",
     "#hbm:coils1_mineable",
     "#hbm:cm1_mineable",
-    "#hbm:pneumatic1_mineable"
+    "#hbm:pneumatic1_mineable",
+    "#hbm:pa1_mineable"
   ]
 }

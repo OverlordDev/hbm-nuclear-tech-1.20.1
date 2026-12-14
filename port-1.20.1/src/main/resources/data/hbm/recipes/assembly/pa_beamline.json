@@ -1,0 +1,28 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:plate_cast_steel"
+            },
+            "count": 8
+        },
+        {
+            "ingredient": {
+                "item": "hbm:plate_copper"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "item": "hbm:wire_dense_gold"
+            },
+            "count": 4
+        }
+    ],
+    "output": {
+        "item": "hbm:pa_beamline"
+    },
+    "duration": 200,
+    "power": 100
+}
