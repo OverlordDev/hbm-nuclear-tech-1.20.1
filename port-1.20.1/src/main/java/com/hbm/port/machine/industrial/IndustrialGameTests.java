@@ -435,6 +435,10 @@ public class IndustrialGameTests {
 
     @GameTest(template = "oil_layout")
     public static void hydrotreaterRunsOneRecipe(GameTestHelper helper) {
+        if (helper.getLevel().getGameTime() % 2 != 0) {
+            helper.runAfterDelay(1, () -> hydrotreaterRunsOneRecipe(helper));
+            return;
+        }
         HydrotreaterEntity hydrotreater = buildHydrotreater(helper, CORE, FACING);
         if (hydrotreater == null) { helper.fail("Hydrotreater core was not created"); return; }
 
@@ -462,6 +466,10 @@ public class IndustrialGameTests {
 
     @GameTest(template = "oil_layout")
     public static void hydrotreaterStopsWithoutCatalystInputPowerOrSpace(GameTestHelper helper) {
+        if (helper.getLevel().getGameTime() % 2 != 0) {
+            helper.runAfterDelay(1, () -> hydrotreaterStopsWithoutCatalystInputPowerOrSpace(helper));
+            return;
+        }
         HydrotreaterEntity hydrotreater = buildHydrotreater(helper, CORE, FACING);
         if (hydrotreater == null) { helper.fail("Hydrotreater core was not created"); return; }
 
@@ -675,9 +683,8 @@ public class IndustrialGameTests {
 
     /** Runs one tick that hits {@code getGameTime() % 2 == 0}, so {@code reform()} is invoked exactly once. */
     private static void tickOnReformTick(GameTestHelper helper, HydrotreaterEntity hydrotreater) {
-        // The entity gates reform() on level.getGameTime() % 2 == 0, which a same-tick GameTest cannot advance;
-        // call the original operation body directly (the recipe/catalyst/power/space checks live there).
-        hydrotreater.reform();
+        helper.assertTrue(helper.getLevel().getGameTime() % 2 == 0, "Expected an even reform tick");
+        hydrotreater.tick();
     }
 
     private static IndustrialBoilerEntity buildBoiler(GameTestHelper helper, BlockPos core, Direction facing) {

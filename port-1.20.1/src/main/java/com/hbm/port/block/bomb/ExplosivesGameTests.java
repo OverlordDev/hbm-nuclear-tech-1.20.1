@@ -173,11 +173,10 @@ public class ExplosivesGameTests {
         if (!primed.isRemoved()) { helper.fail("The 80 tick fuse did not fire"); return; }
 
         BlockState tntState = ExplosivesRegistration.TNT.get().defaultBlockState();
-        ((ExplosiveTntBlock) ExplosivesRegistration.TNT.get()).onBlownUp(level, pos, tntState);
-        // 1.20.1 only exposes newly spawned entities through the level entity getter once the
-        // entity section is tracked, so the original same-tick getEntitiesOfClass queries are
-        // replaced with a scan of every registered entity; the assertions are unchanged.
-        List<PrimedExplosiveEntity> chained = primedNear(level, pos);
+        // Same-tick queries require an entity-tracked chunk. The remote chunk may only be loaded.
+        BlockPos tracked = helper.absolutePos(new BlockPos(1, 1, 1));
+        ((ExplosiveTntBlock) ExplosivesRegistration.TNT.get()).onBlownUp(level, tracked, tntState);
+        List<PrimedExplosiveEntity> chained = primedNear(level, tracked);
         if (chained.size() != 1 || chained.get(0).fuse < 10 || chained.get(0).fuse > 29) {
             helper.fail("The pop fuse must be rand(20) + 10"); return;
         }
@@ -448,7 +447,8 @@ public class ExplosivesGameTests {
         }
 
         ServerLevel level = helper.getLevel();
-        BlockPos center = far(70, 0, 0, 0);
+        // The golem must be queryable immediately, before the next chunk tracking update.
+        BlockPos center = helper.absolutePos(new BlockPos(1, 1, 1)).atY(220);
         level.setBlockAndUpdate(center.below(), Blocks.STONE.defaultBlockState());
         IronGolem golem = new IronGolem(EntityType.IRON_GOLEM, level);
         golem.moveTo(center.getX() + 1.5D, center.getY(), center.getZ() + 0.5D, 0F, 0F);
