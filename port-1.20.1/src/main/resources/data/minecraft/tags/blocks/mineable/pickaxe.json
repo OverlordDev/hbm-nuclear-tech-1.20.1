@@ -292,6 +292,7 @@
     "#hbm:stairs1_mineable",
     "#hbm:radiationblocks_mineable",
     "#hbm:doors2_mineable",
-    "#hbm:signals_mineable"
+    "#hbm:signals_mineable",
+    "#hbm:decopipes_mineable"
   ]
 }
