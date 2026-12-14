@@ -3155,5 +3155,14 @@
   "block.hbm.spotlight_halogen_off": "Галогенний прожектор",
   "block.hbm.lamp_demon": "Ядро-демон лампа",
   "block.hbm.lantern": "Ліхтар",
-  "block.hbm.lantern_behemoth": "Старий ліхтар"
+  "block.hbm.lantern_behemoth": "Старий ліхтар",
+  "block.hbm.cargo_door": "Вантажні двері",
+  "block.hbm.fire_door": "Протипожежні двері",
+  "block.hbm.large_vehicle_door": "Великі двері для транспортного засобу",
+  "block.hbm.qe_containment": "QE Стримуючі двері",
+  "block.hbm.qe_sliding_door": "QE Розсувні двері ",
+  "block.hbm.round_airlock_door": "Круглі двері гідрошлюзу",
+  "block.hbm.secure_access_door": "Двері доступу персоналу",
+  "block.hbm.silo_hatch": "Люк пускової шахти",
+  "block.hbm.silo_hatch_large": "Великий люк пускової шахти"
 }

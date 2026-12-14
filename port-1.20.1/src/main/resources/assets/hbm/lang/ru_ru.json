@@ -3155,5 +3155,14 @@
   "block.hbm.spotlight_halogen_off": "Галогенный прожектор",
   "block.hbm.lamp_demon": "Лампа из заряда-демона",
   "block.hbm.lantern": "Светильник",
-  "block.hbm.lantern_behemoth": "Старый светильник"
+  "block.hbm.lantern_behemoth": "Старый светильник",
+  "block.hbm.cargo_door": "Грузовая дверь",
+  "block.hbm.fire_door": "Пожарная дверь",
+  "block.hbm.large_vehicle_door": "Дверь для крупногабаритных автомобилей",
+  "block.hbm.qe_containment": "QE Дверь биологического сдерживания",
+  "block.hbm.qe_sliding_door": "QE Раздвижная дверь",
+  "block.hbm.round_airlock_door": "Круглый шлюз",
+  "block.hbm.secure_access_door": "Дверь с изолированным доступом",
+  "block.hbm.silo_hatch": "Люк ракетной шахты",
+  "block.hbm.silo_hatch_large": "Большой люк ракетной шахты"
 }

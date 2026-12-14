@@ -3144,5 +3144,14 @@
   "block.hbm.spotlight_halogen_off": "Halogen Floodlight",
   "block.hbm.lamp_demon": "Demon Core Lamp",
   "block.hbm.lantern": "Lantern",
-  "block.hbm.lantern_behemoth": "Old Lantern"
+  "block.hbm.lantern_behemoth": "Old Lantern",
+  "block.hbm.cargo_door": "Cargo Door",
+  "block.hbm.fire_door": "Fire Door",
+  "block.hbm.large_vehicle_door": "Large Vehicle Door",
+  "block.hbm.qe_containment": "QE Containment Door",
+  "block.hbm.qe_sliding_door": "QE Sliding Door",
+  "block.hbm.round_airlock_door": "Round Airlock Door",
+  "block.hbm.secure_access_door": "Secure Access Door",
+  "block.hbm.silo_hatch": "Silo Hatch",
+  "block.hbm.silo_hatch_large": "Large Silo Hatch"
 }
