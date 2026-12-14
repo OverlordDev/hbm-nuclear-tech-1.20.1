@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EEE",
+    "EIE"
+  ],
+  "key": {
+    "E": {
+      "item": "hbm:asbestos_cloth"
+    },
+    "I": {
+      "tag": "forge:plates/gold"
+    }
+  },
+  "result": {
+    "item": "hbm:asbestos_helmet",
+    "count": 1
+  }
+}

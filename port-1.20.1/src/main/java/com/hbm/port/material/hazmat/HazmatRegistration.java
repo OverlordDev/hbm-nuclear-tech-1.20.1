@@ -1,11 +1,14 @@
 package com.hbm.port.material.hazmat;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.material.armor.ArmorAbilities.HazardClass;
 import com.hbm.port.material.armor.HbmArmorMaterial;
+import com.hbm.port.material.armor.mask.MaskFilterItem;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.ArmorItem;
@@ -83,16 +86,17 @@ public final class HazmatRegistration {
                 () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON))));
         ITEM_MAP.put("gas_mask", ITEMS.register("gas_mask", () -> new HazmatGasMaskItem(GAS_MASK_RESISTANCE)));
         ITEM_MAP.put("gas_mask_filter", ITEMS.register("gas_mask_filter",
-                () -> new Item(new Item.Properties().stacksTo(1).durability(20000))));
+                () -> new MaskFilterItem(Set.of(HazardClass.PARTICLE_COARSE, HazardClass.PARTICLE_FINE,
+                        HazardClass.GAS_LUNG, HazardClass.GAS_BLISTERING, HazardClass.BACTERIA))));
 
         set(new String[]{"hazmat_helmet", "hazmat_plate", "hazmat_legs", "hazmat_boots"},
-                HAZMAT, HAZMAT_OUTER, HAZMAT_INNER, HAZMAT_RESISTANCE);
+                HAZMAT, HAZMAT_OUTER, HAZMAT_INNER, HAZMAT_RESISTANCE, Set.of(HazardClass.SAND));
         set(new String[]{"hazmat_helmet_red", "hazmat_plate_red", "hazmat_legs_red", "hazmat_boots_red"},
-                HAZMAT_RED, RED_OUTER, RED_INNER, RED_RESISTANCE);
+                HAZMAT_RED, RED_OUTER, RED_INNER, RED_RESISTANCE, Set.of(HazardClass.SAND));
         set(new String[]{"hazmat_helmet_grey", "hazmat_plate_grey", "hazmat_legs_grey", "hazmat_boots_grey"},
-                HAZMAT_GREY, GREY_OUTER, GREY_INNER, GREY_RESISTANCE);
+                HAZMAT_GREY, GREY_OUTER, GREY_INNER, GREY_RESISTANCE, Set.of(HazardClass.SAND));
         set(new String[]{"hazmat_paa_helmet", "hazmat_paa_plate", "hazmat_paa_legs", "hazmat_paa_boots"},
-                PAA, PAA_OUTER, PAA_INNER, PAA_RESISTANCE);
+                PAA, PAA_OUTER, PAA_INNER, PAA_RESISTANCE, Set.of(HazardClass.LIGHT, HazardClass.SAND));
     }
 
     private HazmatRegistration() { }
@@ -123,17 +127,17 @@ public final class HazmatRegistration {
     }
 
     private static void set(String[] names, HbmArmorMaterial material, String outer, String inner,
-            double fullSetResistance) {
-        piece(names[0], material, ArmorItem.Type.HELMET, outer, inner, fullSetResistance);
-        piece(names[1], material, ArmorItem.Type.CHESTPLATE, outer, inner, fullSetResistance);
-        piece(names[2], material, ArmorItem.Type.LEGGINGS, outer, inner, fullSetResistance);
-        piece(names[3], material, ArmorItem.Type.BOOTS, outer, inner, fullSetResistance);
+            double fullSetResistance, Set<HazardClass> helmetHazards) {
+        piece(names[0], material, ArmorItem.Type.HELMET, outer, inner, fullSetResistance, helmetHazards);
+        piece(names[1], material, ArmorItem.Type.CHESTPLATE, outer, inner, fullSetResistance, helmetHazards);
+        piece(names[2], material, ArmorItem.Type.LEGGINGS, outer, inner, fullSetResistance, helmetHazards);
+        piece(names[3], material, ArmorItem.Type.BOOTS, outer, inner, fullSetResistance, helmetHazards);
     }
 
     private static void piece(String name, HbmArmorMaterial material, ArmorItem.Type type, String outer,
-            String inner, double fullSetResistance) {
+            String inner, double fullSetResistance, Set<HazardClass> helmetHazards) {
         ITEM_MAP.put(name, ITEMS.register(name,
-                () -> new HazmatArmorItem(material, type, outer, inner, fullSetResistance)));
+                () -> new HazmatArmorItem(material, type, outer, inner, fullSetResistance, helmetHazards)));
     }
 
     public static Item item(String name) {
