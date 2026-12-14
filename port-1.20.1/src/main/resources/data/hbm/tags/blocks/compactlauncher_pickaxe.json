@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:compact_launcher",
+    "hbm:compact_launcher_part"
+  ]
+}

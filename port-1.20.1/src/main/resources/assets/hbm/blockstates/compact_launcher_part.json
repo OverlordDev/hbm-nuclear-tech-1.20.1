@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "part=0": {
+      "model": "hbm:block/compact_launcher_part"
+    },
+    "part=1": {
+      "model": "hbm:block/compact_launcher_part"
+    },
+    "part=2": {
+      "model": "hbm:block/compact_launcher_part"
+    },
+    "part=3": {
+      "model": "hbm:block/compact_launcher_part"
+    },
+    "part=4": {
+      "model": "hbm:block/compact_launcher_part"
+    },
+    "part=5": {
+      "model": "hbm:block/compact_launcher_part"
+    },
+    "part=6": {
+      "model": "hbm:block/compact_launcher_part"
+    },
+    "part=7": {
+      "model": "hbm:block/compact_launcher_part"
+    }
+  }
+}
