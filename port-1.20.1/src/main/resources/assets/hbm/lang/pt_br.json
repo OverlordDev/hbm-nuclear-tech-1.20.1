@@ -2637,5 +2637,16 @@
   "icffuel.oxygen": "Oxigênio",
   "icffuel.sodium": "Sódio",
   "icffuel.chlorine": "Cloro",
-  "icffuel.calcium": "Cálcio"
+  "icffuel.calcium": "Cálcio",
+  "satellite.assemblers": "Assemblers installed: %s",
+  "satellite.cooldown": "Cooldown: %s",
+  "satellite.data": "DATA AVAILABLE",
+  "satellite.minerprogress": "Mining progress: %s",
+  "satellite.missilesLoaded": "Missiles loaded: %s",
+  "satellite.pending": "Measurements pending: %s",
+  "satellite.progress": "Assembly progress: %s",
+  "satellite.queue": "Recipes queued: %s",
+  "satellite.ready": "READY",
+  "satellite.sensors": "Sensor Relays installed: %s",
+  "satellite.spent": "SPENT"
 }
