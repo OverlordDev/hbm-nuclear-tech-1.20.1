@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:ingot_schrabidium_fuel"
+        }
+    },
+    "result": {
+        "item": "hbm:block_schrabidium_fuel",
+        "count": 1
+    }
+}

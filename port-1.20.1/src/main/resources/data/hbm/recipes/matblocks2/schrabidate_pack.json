@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:ingot_schrabidate"
+        }
+    },
+    "result": {
+        "item": "hbm:block_schrabidate",
+        "count": 1
+    }
+}

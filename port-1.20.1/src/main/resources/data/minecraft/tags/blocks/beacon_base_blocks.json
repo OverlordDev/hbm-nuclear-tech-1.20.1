@@ -35,6 +35,7 @@
     "hbm:block_bismuth",
     "hbm:block_zirconium",
     "hbm:block_coltan",
-    "#hbm:materials_beacon_bases"
+    "#hbm:materials_beacon_bases",
+    "#hbm:matblocks2_beacon"
   ]
 }

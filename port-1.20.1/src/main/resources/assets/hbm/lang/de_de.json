@@ -3090,5 +3090,21 @@
   "block.hbm.block_euphemium_cluster": "Euphemiumgeätzter Schrabidium-Cluster",
   "block.hbm.block_fiberglass": "Fiberglasrolle",
   "block.hbm.block_insulator": "Isolatorrolle",
-  "block.hbm.block_lanthanium": "Lanthanblock"
+  "block.hbm.block_lanthanium": "Lanthanblock",
+  "block.hbm.block_lithium": "Lithiumblock",
+  "block.hbm.block_magnetized_tungsten": "Magnetisierter Wolframblock",
+  "block.hbm.block_polymer": "Polymerblock",
+  "block.hbm.block_red_phosphorus": "Roter Phosphorblock",
+  "block.hbm.block_rubber": "Gummiblock",
+  "block.hbm.block_schrabidate": "Eisenschrabidatblock",
+  "block.hbm.block_schrabidium": "Schrabidiumblock",
+  "block.hbm.block_schrabidium_cluster": "Schrabidium-Cluster",
+  "block.hbm.block_schrabidium_fuel": "Schrabidiumkernbrennstoffblock",
+  "block.hbm.block_schraranium": "Schraraniumblock",
+  "block.hbm.block_solinium": "Soliniumblock",
+  "block.hbm.block_starmetal": "§9Sternenmetallblock§r",
+  "block.hbm.block_tcalloy": "Technetiumstahlblock",
+  "block.hbm.block_tritium": "Tritiumzellenblock",
+  "block.hbm.block_white_phosphorus": "Weißer Phosphorblock",
+  "block.hbm.block_yellowcake": "Yellowcakeblock"
 }

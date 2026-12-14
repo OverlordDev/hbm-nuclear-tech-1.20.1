@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:block_white_phosphorus"
+        }
+    },
+    "result": {
+        "item": "hbm:ingot_phosphorus",
+        "count": 9
+    }
+}

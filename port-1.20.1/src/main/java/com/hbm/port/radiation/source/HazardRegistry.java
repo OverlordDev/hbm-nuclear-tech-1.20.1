@@ -96,6 +96,7 @@ public final class HazardRegistry {
         ResourceLocation key = BuiltInRegistries.BLOCK.getKey(block);
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         String path = key.getPath();
+        if (path.equals("block_yellowcake")) return U * BLOCK * POWDER;
         if (path.startsWith("block_")) return getMaterialRadiation(path.substring(6)) * BLOCK;
         if (!path.startsWith("ore_")) return 0F;
         return getMaterialRadiation(oreMaterial(path.substring(4))) * ORE;
@@ -146,6 +147,10 @@ public final class HazardRegistry {
             case "polonium" -> PO210;
             case "ra226" -> RA226;
             case "schrabidium" -> SA326;
+            case "schrabidate", "schraranium" -> SA326 * 0.1F;
+            case "solinium" -> SA327;
+            case "schrabidium_fuel" -> 5.85F;
+            case "yellowcake" -> U;
             case "technetium" -> TC99;
             case "co60" -> CO60;
             case "sr90" -> SR90;

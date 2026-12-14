@@ -3090,5 +3090,21 @@
   "block.hbm.block_euphemium_cluster": "Кластер шрабідію, витравленого евфемієм",
   "block.hbm.block_fiberglass": "Рулон склопластику",
   "block.hbm.block_insulator": "Рулон ізолятора",
-  "block.hbm.block_lanthanium": "Блок лантану"
+  "block.hbm.block_lanthanium": "Блок лантану",
+  "block.hbm.block_lithium": "Блок літію",
+  "block.hbm.block_magnetized_tungsten": "Блок намагніченого вольфраму",
+  "block.hbm.block_polymer": "Блок полімеру",
+  "block.hbm.block_red_phosphorus": "Блок червоного фосфору",
+  "block.hbm.block_rubber": "Блок гуми",
+  "block.hbm.block_schrabidate": "Блок ферошрабідату",
+  "block.hbm.block_schrabidium": "Блок шрабідію",
+  "block.hbm.block_schrabidium_cluster": "Кластер шрабідію",
+  "block.hbm.block_schrabidium_fuel": "Блок шрабідієвого палива",
+  "block.hbm.block_schraranium": "Блок шраранію",
+  "block.hbm.block_solinium": "Блок солінію",
+  "block.hbm.block_starmetal": "§9Блок зіркового металу§r",
+  "block.hbm.block_tcalloy": "Блок технецієвої сталі",
+  "block.hbm.block_tritium": "Блок трітієвих пробірок",
+  "block.hbm.block_white_phosphorus": "Блок білого фосфору",
+  "block.hbm.block_yellowcake": "Блок Єлоукейку"
 }

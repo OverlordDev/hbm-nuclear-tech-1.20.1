@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:ingot_solinium"
+        }
+    },
+    "result": {
+        "item": "hbm:block_solinium",
+        "count": 1
+    }
+}

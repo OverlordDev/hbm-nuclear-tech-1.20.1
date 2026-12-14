@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:ingot_polymer"
+        }
+    },
+    "result": {
+        "item": "hbm:block_polymer",
+        "count": 1
+    }
+}

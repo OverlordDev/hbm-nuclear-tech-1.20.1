@@ -1,0 +1,18 @@
+{
+    "block.hbm.block_lithium": "リチウムブロック",
+    "block.hbm.block_magnetized_tungsten": "磁シュラビ化タングステンブロック",
+    "block.hbm.block_polymer": "ポリマーブロック",
+    "block.hbm.block_red_phosphorus": "赤リンブロック",
+    "block.hbm.block_rubber": "ゴムブロック",
+    "block.hbm.block_schrabidate": "シュラビ酸化鉄ブロック",
+    "block.hbm.block_schrabidium": "シュラビジウムブロック",
+    "block.hbm.block_schrabidium_cluster": "シュラビジウムクラスター",
+    "block.hbm.block_schrabidium_fuel": "シュラビジウム核燃料ブロック",
+    "block.hbm.block_schraranium": "シュララニウムブロック",
+    "block.hbm.block_solinium": "ソリニウムブロック",
+    "block.hbm.block_starmetal": "§9スターメタルブロック§r",
+    "block.hbm.block_tcalloy": "テクネチウム鋼ブロック",
+    "block.hbm.block_tritium": "三重水素セルブロック",
+    "block.hbm.block_white_phosphorus": "白リンブロック",
+    "block.hbm.block_yellowcake": "イエローケーキブロック"
+}
