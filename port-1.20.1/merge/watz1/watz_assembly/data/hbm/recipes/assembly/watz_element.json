@@ -1,0 +1,40 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:plate_cast_steel"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "item": "hbm:ingot_zirconium"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "item": "hbm:ingot_saturnite"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": [
+                {
+                    "item": "hbm:ingot_pc"
+                },
+                {
+                    "item": "hbm:ingot_pvc"
+                }
+            ],
+            "count": 4
+        }
+    ],
+    "output": {
+        "item": "hbm:watz_element",
+        "count": 3
+    },
+    "duration": 200,
+    "power": 100
+}

@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#",
+        "#"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:ingot_dura_steel"
+        }
+    },
+    "result": {
+        "item": "hbm:bolt_dura_steel",
+        "count": 16
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "bolted=false": {
+            "model": "hbm:block/watz_end"
+        },
+        "bolted=true": {
+            "model": "hbm:block/watz_end_bolted"
+        }
+    }
+}
