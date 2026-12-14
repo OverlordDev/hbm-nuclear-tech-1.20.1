@@ -2863,5 +2863,7 @@
   "death.attack.taint": "%1$s morreu por tumores de fluxo.",
   "death.attack.euthanized": "%1$s foi eutanasiado por %2$s.",
   "death.attack.euthanizedSelf": "%1$s praticou eutanásia em si mesmo. Que gênio...",
-  "death.attack.euthanizedSelf2": "%1$s ganhou o Prêmio Abacaxi."
+  "death.attack.euthanizedSelf2": "%1$s ganhou o Prêmio Abacaxi.",
+  "block.hbm.bomb_multi": "Bomba Multiuso",
+  "container.hbm.bomb_multi": "Bomba Multiuso"
 }

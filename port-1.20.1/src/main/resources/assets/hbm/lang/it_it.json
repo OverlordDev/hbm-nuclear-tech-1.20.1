@@ -2855,5 +2855,7 @@
   "death.attack.taint": "%1$s died from flux tumors.",
   "death.attack.euthanized": "%1$s was euthanized by %2$s.",
   "death.attack.euthanizedSelf": "%1$s euthanized himself, what a dork.",
-  "death.attack.euthanizedSelf2": "%1$s wins the Darwin Award."
+  "death.attack.euthanizedSelf2": "%1$s wins the Darwin Award.",
+  "block.hbm.bomb_multi": "Multi Purpose Bomb",
+  "container.hbm.bomb_multi": "Multi Purpose Bomb"
 }

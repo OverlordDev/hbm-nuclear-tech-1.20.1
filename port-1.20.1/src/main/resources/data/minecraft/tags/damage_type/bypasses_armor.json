@@ -3,6 +3,7 @@
   "values": [
     "hbm:radiation",
     "hbm:euthanized",
-    "hbm:taint"
+    "hbm:taint",
+    "hbm:cloud"
   ]
 }

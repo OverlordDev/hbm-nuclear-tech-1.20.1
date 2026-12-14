@@ -2861,5 +2861,7 @@
   "death.attack.taint": "%1$s умер от невероятного количества опухолей.",
   "death.attack.euthanized": "%1$s был усыплён %2$s.",
   "death.attack.euthanizedSelf": "%1$s нашёл путь к лучшей жизни в России.",
-  "death.attack.euthanizedSelf2": "%1$s выиграл премию Дарвина."
+  "death.attack.euthanizedSelf2": "%1$s выиграл премию Дарвина.",
+  "block.hbm.bomb_multi": "Многоцелевая бомба",
+  "container.hbm.bomb_multi": "Многоцелевая бомба"
 }

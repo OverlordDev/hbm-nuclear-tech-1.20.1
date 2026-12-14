@@ -2861,5 +2861,7 @@
   "death.attack.taint": "%1$s starb an Flux-Tumoren.",
   "death.attack.euthanized": "%1$s wurde von %2$s eingeschläfert.",
   "death.attack.euthanizedSelf": "%1$s hat sich selbst eingeschläfert, was für ein Vollpfosten.",
-  "death.attack.euthanizedSelf2": "%1$s gewinnt den Darwin Award."
+  "death.attack.euthanizedSelf2": "%1$s gewinnt den Darwin Award.",
+  "block.hbm.bomb_multi": "Mehrzweckbombe",
+  "container.hbm.bomb_multi": "Mehrzweckbombe"
 }

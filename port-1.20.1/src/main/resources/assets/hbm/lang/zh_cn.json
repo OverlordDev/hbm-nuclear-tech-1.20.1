@@ -2861,5 +2861,7 @@
   "death.attack.taint": "%1$s 死于恶性肿瘤",
   "death.attack.euthanized": "%1$s 被 %2$s 安乐死",
   "death.attack.euthanizedSelf": "%1$s 把自己安乐死了，可真傻",
-  "death.attack.euthanizedSelf2": "%1$s 获得了达尔文奖"
+  "death.attack.euthanizedSelf2": "%1$s 获得了达尔文奖",
+  "block.hbm.bomb_multi": "多功能炸弹",
+  "container.hbm.bomb_multi": "多用途炸弹"
 }

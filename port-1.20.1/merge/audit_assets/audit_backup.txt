@@ -159,7 +159,13 @@ def substitute_params(expr, bindings):
             j = i
             while j < n and (expr[j].isalnum() or expr[j] == '_'): j += 1
             word = expr[i:j]
-            out.append('(' + bindings[word] + ')' if word in bindings else word)
+            # an identifier right after '.' is a member name, not a variable: never substitute
+            k = i - 1
+            while k >= 0 and expr[k].isspace(): k -= 1
+            if k >= 0 and expr[k] == '.':
+                out.append(word)
+            else:
+                out.append('(' + bindings[word] + ')' if word in bindings else word)
             i = j; continue
         out.append(c); i += 1
     return ''.join(out)
@@ -347,7 +353,9 @@ class Ctx:
                     p = re.sub(r'@\w+(?:\([^)]*\))?\s*', '', p).strip()
                     toks = p.rsplit(None, 1)
                     if len(toks) == 2:
-                        typ, pname = toks[0].strip().replace('...', ''), toks[1].strip()
+                        typ, pname = toks[0].strip(), toks[1].strip()
+                        if '...' in typ:
+                            typ = typ.replace('...', '').strip() + '...'
                     elif len(toks) == 1:
                         typ, pname = '', toks[0]
                     else:
@@ -1370,8 +1378,12 @@ def find_call_sites(ctx, meth, include_inside_others=False):
                 if recv not in ('this', 'super') and recv[:1].islower():
                     continue
         args, _ = extract_args(ctx.text, ctx.masked, mm.end() - 1)
-        if len(args) != len(meth.params) and meth.params:
-            continue
+        if meth.params:
+            _varargs = meth.params[-1][0].endswith('...')
+            if _varargs:
+                if len(args) < len(meth.params) - 1: continue
+            elif len(args) != len(meth.params):
+                continue
         out.append((pos, args))
     return out
 

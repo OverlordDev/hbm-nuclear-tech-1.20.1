@@ -2861,5 +2861,7 @@
   "death.attack.taint": "%1$sはフラックス腫瘍で死亡した",
   "death.attack.euthanized": "%1$sは%2$sによって安楽死させられてしまった",
   "death.attack.euthanizedSelf": "%1$sは安楽死した。間抜けな野郎だ",
-  "death.attack.euthanizedSelf2": "%1$sはダーウィン賞を受賞するだろう"
+  "death.attack.euthanizedSelf2": "%1$sはダーウィン賞を受賞するだろう",
+  "block.hbm.bomb_multi": "多目的爆弾",
+  "container.hbm.bomb_multi": "多目的爆弾"
 }

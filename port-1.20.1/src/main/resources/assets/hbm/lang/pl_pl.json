@@ -2850,5 +2850,7 @@
   "death.attack.taint": "%1$s zmarł z powodu guzów strumieniowych.",
   "death.attack.euthanized": "%1$s został poddany eutanazji przez %2$s.",
   "death.attack.euthanizedSelf": "%1$s dokonał eutanazji na samym sobie. Kretyn.",
-  "death.attack.euthanizedSelf2": "%1$s zdobywa nagrodę Darwina."
+  "death.attack.euthanizedSelf2": "%1$s zdobywa nagrodę Darwina.",
+  "block.hbm.bomb_multi": "Multi Purpose Bomb",
+  "container.hbm.bomb_multi": "Bomba wielozadaniowa"
 }

@@ -2861,5 +2861,7 @@
   "death.attack.taint": "%1$s died from flux tumors.",
   "death.attack.euthanized": "%1$s евтанізований %2$s.",
   "death.attack.euthanizedSelf": "%1$s зробив собі евтаназію, який придурок.",
-  "death.attack.euthanizedSelf2": "%1$s отримує премію Дарвіна."
+  "death.attack.euthanizedSelf2": "%1$s отримує премію Дарвіна.",
+  "block.hbm.bomb_multi": "Багатоцільова бомба",
+  "container.hbm.bomb_multi": "Багатоцільова бомба"
 }

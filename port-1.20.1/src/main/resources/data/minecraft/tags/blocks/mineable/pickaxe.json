@@ -280,6 +280,7 @@
     "hbm:machine_reactor_part",
     "hbm:machine_reactor_small_part",
     "#hbm:cranes_mineable",
-    "#hbm:conveyors_mineable"
+    "#hbm:conveyors_mineable",
+    "#hbm:bombmulti_mineable"
   ]
 }
