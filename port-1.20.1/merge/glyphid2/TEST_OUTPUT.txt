@@ -1,0 +1,64 @@
+Command:
+  cd port-1.20.1
+  Remove-Item -Recurse -Force run
+  .\gradlew.bat build runGameTestServer --console=plain
+
+Baseline in this worktree before the glyphid stage 2 slice: 1128 tests.
+Added by this slice: 9 tests in Glyphid2GameTests.
+Result: 1137 tests, all required tests passed, BUILD SUCCESSFUL.
+
+[01:08:37] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 95%
+[01:08:38] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 16956 ms
+[01:08:38] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[01:08:38] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[01:08:44] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
+[01:08:45] [Server thread/INFO] [minecraft/GameTestServer]: 1137 tests are now running!
+[01:08:45] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 7424ms or 148 ticks behind
+[01:09:12] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+[progress bar elided]
+[progress bar elided]
+[01:09:59] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (100 tests)...
+[progress bar elided]
+[01:10:08] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:4' (100 tests)...
+[01:10:25] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:5' (100 tests)...
+[01:10:42] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:6' (100 tests)...
+[01:10:53] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:7' (100 tests)...
+deco family counts: gneiss=4 cmb=2 meteor=9 jungle=3 ground=6 deco_metal=11 waste=17 total=52 (tool/loot pairs=11)
+[01:11:15] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:8' (100 tests)...
+[progress bar elided]
+[progress bar elided]
+[progress bar elided]
+[progress bar elided]
+[progress bar elided]
+[progress bar elided]
+[progress bar elided]
+[01:12:50] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:9' (100 tests)...
+ore count table: scorched=3 schist=5 total=8 generated=5
+[01:13:01] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:10' (100 tests)...
+[progress bar elided]
+[01:13:15] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:11' (100 tests)...
+[01:13:17] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/9984, l='ServerLevel[world]', x=47.50, y=-57.50, z=2676.50] died, message: 'Villager blew up'
+[01:13:17] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/9987, l='ServerLevel[world]', x=49.50, y=-57.50, z=2676.50] died, message: 'Villager blew up'
+[01:13:29] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:12' (27 tests)...
+[01:13:31] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[progress bar elided]
+[01:13:32] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1137 GAME TESTS COMPLETE ======================
+[01:13:32] [Server thread/INFO] [minecraft/GameTestServer]: All 1137 required tests passed :)
+[01:13:32] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[01:13:32] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[01:13:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[01:13:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[01:13:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[01:13:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[01:13:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[01:13:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[01:13:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[01:13:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[01:13:45] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[01:13:46] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-glyphid2/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 5m 58s
+6 actionable tasks: 1 executed, 5 up-to-date
+Configuration cache entry reused.

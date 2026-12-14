@@ -1,0 +1,14 @@
+{
+  "block.hbm.glyphid_base": "异虫蜂巢块",
+  "block.hbm.glyphid_base_infested": "异虫蜂巢块",
+  "block.hbm.glyphid_base_rad": "异虫蜂巢块",
+  "block.hbm.glyphid_spawner": "异虫蜂巢繁殖方块",
+  "block.hbm.glyphid_spawner_infested": "异虫蜂巢繁殖方块",
+  "block.hbm.glyphid_spawner_rad": "异虫蜂巢繁殖方块",
+  "entity.hbm.entity_glyphid_blaster": "爆破异虫",
+  "entity.hbm.entity_glyphid_brenda": "布伦达",
+  "entity.hbm.entity_glyphid_nuclear": "大个子强森",
+  "item.hbm.glyphid_blaster_spawn_egg": "Glyphid Blaster Spawn Egg",
+  "item.hbm.glyphid_brenda_spawn_egg": "Brenda Spawn Egg",
+  "item.hbm.glyphid_nuclear_spawn_egg": "Big Man Johnson Spawn Egg"
+}

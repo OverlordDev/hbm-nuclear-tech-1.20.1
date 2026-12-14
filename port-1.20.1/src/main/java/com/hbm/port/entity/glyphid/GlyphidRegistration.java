@@ -117,6 +117,7 @@ public final class GlyphidRegistration {
     public static void register(IEventBus modBus) {
         if (registered) return;
         registered = true;
+        Glyphid2Registration.register(modBus);
         ENTITY_TYPES.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(GlyphidRegistration::onAttributes);
