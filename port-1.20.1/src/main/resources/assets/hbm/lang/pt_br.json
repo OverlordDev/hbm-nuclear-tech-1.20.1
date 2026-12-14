@@ -3380,5 +3380,14 @@
   "item.hbm.drone_linker": "Vinculador de Drones de Transporte",
   "container.hbm.droneDock": "Doca",
   "container.hbm.droneProvider": "Fornecedor",
-  "container.hbm.droneRequester": "Solicitador"
+  "container.hbm.droneRequester": "Solicitador",
+  "block.hbm.machine_controller": "Bloco de Controle Remoto do Reator",
+  "block.hbm.rbmk_loader": "Conector de Vapor RBMK",
+  "block.hbm.machine_uf6_tank": "Tanque de Hexafluoreto de Urânio",
+  "block.hbm.machine_rtg_furnace_off": "Forno RTG",
+  "block.hbm.zirnox_destroyed": "ZIRNOX Destruído",
+  "block.hbm.fusion_heater": "Componente Aquecedor de Plasma",
+  "block.hbm.machine_rtg_furnace_on": "Forno RTG",
+  "container.rtgFurnace": "Fornalha RTG",
+  "block.hbm.rbmk_loader.desc": "Permite que RBMKs tenham conexões de água e vapor na parte inferior$Coloque um tubo de água abaixo da coluna RBMK, depois o conector,$e então conecte o duto de vapor ao conector."
 }

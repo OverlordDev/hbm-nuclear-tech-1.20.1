@@ -3379,5 +3379,14 @@
   "item.hbm.drone_linker": "Transportdronen-Linker",
   "container.hbm.droneDock": "Dock",
   "container.hbm.droneProvider": "Anbieter",
-  "container.hbm.droneRequester": "Abnehmer"
+  "container.hbm.droneRequester": "Abnehmer",
+  "block.hbm.machine_controller": "Reaktorfernsteuerung",
+  "block.hbm.rbmk_loader": "RBMK-Dampfadapter",
+  "block.hbm.machine_uf6_tank": "Uranhexafluorid-Tank",
+  "block.hbm.machine_rtg_furnace_off": "RTG-Ofen",
+  "block.hbm.zirnox_destroyed": "Zerstörter ZINOX",
+  "block.hbm.fusion_heater": "Plasmaerhitzer-Komponente",
+  "block.hbm.machine_rtg_furnace_on": "RTG-Ofen",
+  "container.rtgFurnace": "RTG-Ofen",
+  "block.hbm.rbmk_loader.desc": "Allows RBMKs to have both water and steam connections at the bottom$Place one water pipe below the RBMK column, then the connector,$then connect the steam duct to the connector."
 }

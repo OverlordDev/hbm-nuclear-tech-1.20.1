@@ -3379,5 +3379,14 @@
   "item.hbm.drone_linker": "輸送用ドローンリンク機",
   "container.hbm.droneDock": "ドック",
   "container.hbm.droneProvider": "供給器",
-  "container.hbm.droneRequester": "要求器"
+  "container.hbm.droneRequester": "要求器",
+  "block.hbm.machine_controller": "Reactor Remote Control Block",
+  "block.hbm.rbmk_loader": "RBMK用蒸気接続器",
+  "block.hbm.machine_uf6_tank": "六フッ化ウラン用タンク",
+  "block.hbm.machine_rtg_furnace_off": "RTG Furnace（廃止）",
+  "block.hbm.zirnox_destroyed": "破壊されたジルノックス",
+  "block.hbm.fusion_heater": "プラズマ加熱機部品",
+  "block.hbm.machine_rtg_furnace_on": "RTG Furnace（廃止）",
+  "container.rtgFurnace": "RTG Furnace（廃止）",
+  "block.hbm.rbmk_loader.desc": "Allows RBMKs to have both water and steam connections at the bottom$Place one water pipe below the RBMK column, then the connector,$then connect the steam duct to the connector."
 }
