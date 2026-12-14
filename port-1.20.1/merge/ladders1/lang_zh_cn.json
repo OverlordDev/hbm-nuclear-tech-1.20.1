@@ -1,0 +1,11 @@
+{
+    "block.hbm.ladder_copper": "铜制梯子",
+    "block.hbm.ladder_gold": "金制梯子",
+    "block.hbm.ladder_steel": "钢制梯子",
+    "block.hbm.ladder_sturdy": "坚固木头制梯子",
+    "block.hbm.ladder_titanium": "钛制梯子",
+    "block.hbm.tile_lab": "实验室瓷砖",
+    "block.hbm.tile_lab_cracked": "开裂实验室瓷砖",
+    "block.hbm.tile_lab_broken": "破损实验室瓷砖",
+    "block.hbm.deco_loot": "战利品堆"
+}

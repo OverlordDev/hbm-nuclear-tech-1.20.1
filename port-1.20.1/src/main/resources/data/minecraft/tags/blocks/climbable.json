@@ -1,0 +1,10 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:ladder_copper",
+        "hbm:ladder_gold",
+        "hbm:ladder_steel",
+        "hbm:ladder_sturdy",
+        "hbm:ladder_titanium"
+    ]
+}

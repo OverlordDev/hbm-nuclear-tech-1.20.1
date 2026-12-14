@@ -1,0 +1,20 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/ladder_sturdy",
+            "y": 0
+        },
+        "facing=east": {
+            "model": "hbm:block/ladder_sturdy",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "hbm:block/ladder_sturdy",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "hbm:block/ladder_sturdy",
+            "y": 270
+        }
+    }
+}

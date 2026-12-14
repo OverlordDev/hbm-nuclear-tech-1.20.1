@@ -1,0 +1,11 @@
+{
+    "block.hbm.ladder_copper": "Медная лестница",
+    "block.hbm.ladder_gold": "Золотая лестница",
+    "block.hbm.ladder_steel": "Стальная лестница",
+    "block.hbm.ladder_sturdy": "Прочная деревянная лестница",
+    "block.hbm.ladder_titanium": "Титановая лестница",
+    "block.hbm.tile_lab": "Лабораторная плитка",
+    "block.hbm.tile_lab_cracked": "Треснувшая лабораторная плитка",
+    "block.hbm.tile_lab_broken": "Разбитая лабораторная плитка",
+    "block.hbm.deco_loot": "Кучка предметов"
+}

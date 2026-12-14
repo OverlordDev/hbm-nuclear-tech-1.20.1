@@ -1,0 +1,11 @@
+{
+    "block.hbm.ladder_copper": "Мадна драбина",
+    "block.hbm.ladder_gold": "Золота драбина",
+    "block.hbm.ladder_steel": "Сталева драбина",
+    "block.hbm.ladder_sturdy": "Міцна дерев'яна драбина",
+    "block.hbm.ladder_titanium": "Титанова драбина",
+    "block.hbm.tile_lab": "Лабораторна плитка",
+    "block.hbm.tile_lab_cracked": "Тріснута лабораторна плитка",
+    "block.hbm.tile_lab_broken": "Розбита лабораторна плитка",
+    "block.hbm.deco_loot": "Купа скарбів"
+}
