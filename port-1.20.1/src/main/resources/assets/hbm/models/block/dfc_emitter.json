@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/blocks/dfc_emitter.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/dfc_emitter"
+    },
+    "mtl_override": "hbm:models/blocks/dfc_emitter.mtl"
+}
