@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_empty"
+    },
+    {
+      "item": "hbm:billet_uranium"
+    },
+    {
+      "item": "hbm:billet_uranium"
+    }
+  ],
+  "result": {
+    "item": "hbm:rod_dual_uranium"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "tag": "minecraft:mineable/pickaxe",
+  "entries": [
+    "hbm:machine_reactor",
+    "hbm:machine_reactor_small",
+    "hbm:machine_reactor_part",
+    "hbm:machine_reactor_small_part"
+  ],
+  "note": "The four blocks are Material.iron with hardness 5.0F / resistance 10.0F in the original. The slice may not edit the shared mineable/pickaxe tag, so requiresCorrectToolForDrops is not set on the blocks; add these ids to the tag and set the flag at merge time."
+}

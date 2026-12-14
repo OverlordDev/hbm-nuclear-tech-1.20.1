@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_pu238"
+    }
+  ],
+  "result": {
+    "item": "hbm:billet_pu238"
+  }
+}

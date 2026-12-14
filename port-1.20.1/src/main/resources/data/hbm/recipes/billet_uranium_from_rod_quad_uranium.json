@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_uranium"
+    }
+  ],
+  "result": {
+    "item": "hbm:billet_uranium",
+    "count": 4
+  }
+}
