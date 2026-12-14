@@ -1,0 +1,37 @@
+﻿Crane logistics slice - verification
+
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Tail:
+
+[16:20:35] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/12797, l='ServerLevel[world]', x=77.50, y=-57.50, z=3577.50] died, message: 'Villager blew up'
+[16:20:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:15' (27 tests)...
+[16:20:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[16:20:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mininglaser:1' (11 tests)...
+[16:20:49] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[16:20:50] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'orbusprecass:1' (12 tests)...
+[16:20:51] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1472 GAME TESTS COMPLETE ======================
+[16:20:51] [Server thread/INFO] [minecraft/GameTestServer]: All 1472 required tests passed :)
+[16:20:51] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[16:20:51] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:20:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:20:51] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:20:59] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:21:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:21:11] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:21:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[16:21:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:21:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:21:11] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:21:12] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-cranes/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 6m 16s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.
+
+The 1472 tests are the 1460 pre-existing tests plus the 12 of this slice
+(CraneGameTests). The full log is cranes_test_run.log in port-1.20.1.

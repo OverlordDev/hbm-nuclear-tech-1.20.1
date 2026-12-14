@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "hbm:block/crane_unboxer_down"
+    },
+    "facing=up": {
+      "model": "hbm:block/crane_unboxer_up"
+    },
+    "facing=north": {
+      "model": "hbm:block/crane_unboxer"
+    },
+    "facing=south": {
+      "model": "hbm:block/crane_unboxer_south"
+    },
+    "facing=west": {
+      "model": "hbm:block/crane_unboxer_west"
+    },
+    "facing=east": {
+      "model": "hbm:block/crane_unboxer_east"
+    }
+  }
+}

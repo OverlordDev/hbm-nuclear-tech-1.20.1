@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "hbm:block/crane_router"
+    },
+    "facing=up": {
+      "model": "hbm:block/crane_router"
+    },
+    "facing=north": {
+      "model": "hbm:block/crane_router"
+    },
+    "facing=south": {
+      "model": "hbm:block/crane_router"
+    },
+    "facing=west": {
+      "model": "hbm:block/crane_router"
+    },
+    "facing=east": {
+      "model": "hbm:block/crane_router"
+    }
+  }
+}

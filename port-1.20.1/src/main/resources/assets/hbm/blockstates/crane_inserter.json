@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "hbm:block/crane_inserter_down"
+    },
+    "facing=up": {
+      "model": "hbm:block/crane_inserter_up"
+    },
+    "facing=north": {
+      "model": "hbm:block/crane_inserter"
+    },
+    "facing=south": {
+      "model": "hbm:block/crane_inserter_south"
+    },
+    "facing=west": {
+      "model": "hbm:block/crane_inserter_west"
+    },
+    "facing=east": {
+      "model": "hbm:block/crane_inserter_east"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "hbm:block/crane_grabber_top",
+    "up": "hbm:block/crane_grabber_top",
+    "north": "hbm:block/crane_side_pull",
+    "south": "hbm:block/crane_side_pull",
+    "west": "hbm:block/crane_side_out",
+    "east": "hbm:block/crane_side_pull",
+    "particle": "hbm:block/crane_grabber_top"
+  }
+}

@@ -1,0 +1,10 @@
+de_de: 28 keys, 0 en_US fallbacks
+en_us: 28 keys, 0 en_US fallbacks
+fr_fr: 28 keys, 28 en_US fallbacks (tile.crane_extractor.name, tile.crane_extractor.desc, tile.crane_inserter.name, tile.crane_inserter.desc, tile.crane_grabber.name, tile.crane_grabber.desc, tile.crane_router.name, tile.crane_router.desc, tile.crane_boxer.name, tile.crane_boxer.desc, tile.crane_unboxer.name, tile.crane_unboxer.desc, tile.crane_splitter.name, tile.crane_splitter.desc, tile.crane_partitioner.name, tile.crane_partitioner.desc, container.craneExtractor, container.craneInserter, container.craneGrabber, container.craneRouter, container.craneBoxer, container.craneUnboxer, item.upgrade_stack_1.name, item.upgrade_stack_2.name, item.upgrade_stack_3.name, item.upgrade_ejector_1.name, item.upgrade_ejector_2.name, item.upgrade_ejector_3.name)
+it_it: 28 keys, 2 en_US fallbacks (tile.crane_partitioner.name, tile.crane_partitioner.desc)
+ja_jp: 28 keys, 8 en_US fallbacks (tile.crane_extractor.desc, tile.crane_inserter.desc, tile.crane_grabber.desc, tile.crane_router.desc, tile.crane_boxer.desc, tile.crane_unboxer.desc, tile.crane_splitter.desc, tile.crane_partitioner.desc)
+pl_pl: 28 keys, 9 en_US fallbacks (tile.crane_extractor.desc, tile.crane_inserter.desc, tile.crane_grabber.desc, tile.crane_router.desc, tile.crane_boxer.desc, tile.crane_unboxer.desc, tile.crane_splitter.desc, tile.crane_partitioner.name, tile.crane_partitioner.desc)
+pt_br: 28 keys, 0 en_US fallbacks
+ru_ru: 28 keys, 0 en_US fallbacks
+uk_ua: 28 keys, 0 en_US fallbacks
+zh_cn: 28 keys, 0 en_US fallbacks

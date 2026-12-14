@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "up": "hbm:block/crane_splitter_top_left",
+    "down": "hbm:block/crane_side",
+    "north": "hbm:block/crane_splitter_front_left",
+    "south": "hbm:block/crane_splitter_back_left",
+    "west": "hbm:block/crane_splitter_left",
+    "east": "hbm:block/crane_splitter_right",
+    "particle": "hbm:block/crane_splitter_top_left"
+  }
+}
