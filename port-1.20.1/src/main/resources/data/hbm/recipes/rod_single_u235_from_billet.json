@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_empty"
+    },
+    {
+      "item": "hbm:billet_u235"
+    }
+  ],
+  "result": {
+    "item": "hbm:rod_u235"
+  }
+}

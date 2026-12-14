@@ -1,0 +1,20 @@
+[15:13:32] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1451 GAME TESTS COMPLETE ======================
+[15:13:32] [Server thread/INFO] [minecraft/GameTestServer]: All 1451 required tests passed :)
+[15:13:32] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[15:13:32] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[15:13:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[15:13:32] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[15:13:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[15:13:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[15:13:50] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[15:13:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[15:13:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[15:13:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[15:13:50] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[15:13:51] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-reactorlegacy/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 6m 59s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.

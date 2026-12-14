@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "item": "hbm:billet_actinium"
+    },
+    {
+      "item": "hbm:billet_actinium"
+    },
+    {
+      "item": "hbm:billet_actinium"
+    },
+    {
+      "item": "hbm:billet_actinium"
+    }
+  ],
+  "result": {
+    "item": "hbm:rod_quad_ac227"
+  }
+}

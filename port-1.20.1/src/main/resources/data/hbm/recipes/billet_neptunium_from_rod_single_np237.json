@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_np237"
+    }
+  ],
+  "result": {
+    "item": "hbm:billet_neptunium"
+  }
+}

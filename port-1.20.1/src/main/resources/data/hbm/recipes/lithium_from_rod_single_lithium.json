@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_lithium"
+    }
+  ],
+  "result": {
+    "item": "hbm:lithium"
+  }
+}

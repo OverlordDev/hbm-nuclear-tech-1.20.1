@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_quad_empty"
+    },
+    {
+      "item": "hbm:billet_neptunium"
+    },
+    {
+      "item": "hbm:billet_neptunium"
+    },
+    {
+      "item": "hbm:billet_neptunium"
+    },
+    {
+      "item": "hbm:billet_neptunium"
+    }
+  ],
+  "result": {
+    "item": "hbm:rod_quad_np237"
+  }
+}
