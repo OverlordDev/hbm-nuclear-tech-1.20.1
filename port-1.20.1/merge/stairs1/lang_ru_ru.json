@@ -1,0 +1,20 @@
+{
+    "block.hbm.asphalt_stairs": "Ступеньки из асфальта",
+    "block.hbm.brick_asbestos_stairs": "Ступеньки из асбестовых кирпичей",
+    "block.hbm.brick_compound_stairs": "Ступеньки из композитной сетки",
+    "block.hbm.brick_ducrete_stairs": "Ступеньки из дюкретовых кирпичей",
+    "block.hbm.brick_fire_stairs": "Ступеньки из шамотных кирпичей",
+    "block.hbm.brick_light_stairs": "Ступеньки из лёгких кирпичей",
+    "block.hbm.brick_obsidian_stairs": "Ступеньки из обсидиановых кирпичей",
+    "block.hbm.concrete_asbestos_stairs": "Ступеньки из асбестобетона",
+    "block.hbm.ducrete_smooth_stairs": "Ступеньки из дюкрета",
+    "block.hbm.ducrete_stairs": "Ступеньки из дюкретовой плитки",
+    "block.hbm.lightstone_bricks_stairs": "Ступеньки из светлокаменного кирпича",
+    "block.hbm.lightstone_tile_stairs": "Ступеньки из плитки светлокамня",
+    "block.hbm.reinforced_brick_stairs": "Ступеньки из усиленного бетона",
+    "block.hbm.pink_log": "Розовое дерево",
+    "block.hbm.pink_planks": "Розовые доски",
+    "block.hbm.pink_stairs": "Ступеньки из розового дерева",
+    "block.hbm.pink_slab": "Плита из розового дерева",
+    "block.hbm.pink_double_slab": "Плита из розового дерева"
+}

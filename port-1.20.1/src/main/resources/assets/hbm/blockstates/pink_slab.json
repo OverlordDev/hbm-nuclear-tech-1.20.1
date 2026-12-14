@@ -1,0 +1,13 @@
+{
+    "variants": {
+        "type=bottom": {
+            "model": "hbm:block/pink_slab"
+        },
+        "type=double": {
+            "model": "hbm:block/pink_planks"
+        },
+        "type=top": {
+            "model": "hbm:block/pink_slab_top"
+        }
+    }
+}
