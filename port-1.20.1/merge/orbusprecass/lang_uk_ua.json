@@ -1,0 +1,11 @@
+{
+  "block.hbm.machine_orbus": "Важка магнітна цистерна",
+  "block.hbm.machine_precass": "Прецизійна збиральна машина",
+  "container.hbm.orbus": "Важка магнітна цистерна",
+  "container.hbm.machine_precass": "Прецизійна збиральна машина",
+  "item.hbm.broken_item": "Зламаний предмет",
+  "item.hbm.broken_item.prefix": "Зламаний %s",
+  "precass.recycle": "Переробка of %s",
+  "tile.machine_orbus.name": "Важка магнітна цистерна",
+  "tile.machine_precass.name": "Прецизійна збиральна машина"
+}

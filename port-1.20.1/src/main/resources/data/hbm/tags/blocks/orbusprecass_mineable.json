@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_orbus",
+    "hbm:machine_precass",
+    "hbm:machine_orbus_part",
+    "hbm:machine_precass_part"
+  ]
+}
