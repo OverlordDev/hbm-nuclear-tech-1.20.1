@@ -1,0 +1,8 @@
+{
+  "block.hbm.door_metal": "金属のドア",
+  "block.hbm.door_office": "オフィスのドア",
+  "block.hbm.door_bunker": "バンカーのドア",
+  "block.hbm.door_red": "赤いドア",
+  "block.hbm.trapdoor_steel": "鋼鉄のトラップドア",
+  "block.hbm.blast_door": "スライド式耐爆ドア"
+}

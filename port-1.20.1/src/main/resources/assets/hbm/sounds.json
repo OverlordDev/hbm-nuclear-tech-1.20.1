@@ -204,5 +204,36 @@
         "stream": false
       }
     ]
+  },
+  "block.open_door": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "block/door_open_1",
+        "stream": false
+      },
+      {
+        "name": "block/door_open_2",
+        "stream": false
+      }
+    ]
+  },
+  "block.reactor_start": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "block/reactorStart",
+        "stream": false
+      }
+    ]
+  },
+  "block.reactor_stop": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "block/reactorStop",
+        "stream": false
+      }
+    ]
   }
 }
