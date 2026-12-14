@@ -1,0 +1,15 @@
+{
+    "block.hbm.lamp_tritium_blue_on": "Синяя тритиевая лампа",
+    "block.hbm.lamp_tritium_blue_off": "Синяя тритиевая лампа",
+    "block.hbm.lamp_tritium_green_on": "Зелёная тритиевая лампа",
+    "block.hbm.lamp_tritium_green_off": "Зелёная тритиевая лампа",
+    "block.hbm.spotlight_fluoro": "Флюоресцентная лампа",
+    "block.hbm.spotlight_fluoro_off": "Флюоресцентная лампа",
+    "block.hbm.spotlight_incandescent": "Лампа в клетке",
+    "block.hbm.spotlight_incandescent_off": "Лампа в клетке",
+    "block.hbm.spotlight_halogen": "Галогенный прожектор",
+    "block.hbm.spotlight_halogen_off": "Галогенный прожектор",
+    "block.hbm.lamp_demon": "Лампа из заряда-демона",
+    "block.hbm.lantern": "Светильник",
+    "block.hbm.lantern_behemoth": "Старый светильник"
+}

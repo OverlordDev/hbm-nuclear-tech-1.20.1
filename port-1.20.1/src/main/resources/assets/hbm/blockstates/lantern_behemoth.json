@@ -1,0 +1,22 @@
+{
+    "variants": {
+        "part=1": {
+            "model": "hbm:block/lantern_behemoth_part"
+        },
+        "part=2": {
+            "model": "hbm:block/lantern_behemoth_part"
+        },
+        "part=3": {
+            "model": "hbm:block/lantern_behemoth_part"
+        },
+        "part=4": {
+            "model": "hbm:block/lantern_behemoth_part"
+        },
+        "part=0,broken=true": {
+            "model": "hbm:block/lantern_behemoth_broken"
+        },
+        "part=0,broken=false": {
+            "model": "hbm:block/lantern_behemoth"
+        }
+    }
+}

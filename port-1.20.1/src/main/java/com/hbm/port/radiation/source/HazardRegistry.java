@@ -96,6 +96,7 @@ public final class HazardRegistry {
         ResourceLocation key = BuiltInRegistries.BLOCK.getKey(block);
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         String path = key.getPath();
+        if (path.equals("lamp_demon")) return 100_000F;
         if (path.startsWith("block_")) return getMaterialRadiation(path.substring(6)) * BLOCK;
         if (!path.startsWith("ore_")) return 0F;
         return getMaterialRadiation(oreMaterial(path.substring(4))) * ORE;

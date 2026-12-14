@@ -1,0 +1,15 @@
+{
+    "block.hbm.lamp_tritium_blue_on": "青色のトリチウムランプ",
+    "block.hbm.lamp_tritium_blue_off": "青色のトリチウムランプ",
+    "block.hbm.lamp_tritium_green_on": "緑色のトリチウムランプ",
+    "block.hbm.lamp_tritium_green_off": "緑色のトリチウムランプ",
+    "block.hbm.spotlight_fluoro": "蛍光灯",
+    "block.hbm.spotlight_fluoro_off": "蛍光灯",
+    "block.hbm.spotlight_incandescent": "ケージランプ",
+    "block.hbm.spotlight_incandescent_off": "ケージランプ",
+    "block.hbm.spotlight_halogen": "ハロゲン投光照明",
+    "block.hbm.spotlight_halogen_off": "ハロゲン投光照明",
+    "block.hbm.lamp_demon": "デーモンコアランプ",
+    "block.hbm.lantern": "ランタン",
+    "block.hbm.lantern_behemoth": "古びたランタン"
+}

@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/lighting/cage_lamp.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/cage_lamp"
+    },
+    "mtl_override": "hbm:models/lighting/cage_lamp.mtl"
+}

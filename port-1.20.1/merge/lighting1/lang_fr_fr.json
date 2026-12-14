@@ -1,0 +1,15 @@
+{
+    "block.hbm.lamp_tritium_blue_on": "Blue Tritium Lamp",
+    "block.hbm.lamp_tritium_blue_off": "Blue Tritium Lamp",
+    "block.hbm.lamp_tritium_green_on": "Green Tritium Lamp",
+    "block.hbm.lamp_tritium_green_off": "Green Tritium Lamp",
+    "block.hbm.spotlight_fluoro": "Fluorescent Light",
+    "block.hbm.spotlight_fluoro_off": "Fluorescent Light",
+    "block.hbm.spotlight_incandescent": "Cage Lamp",
+    "block.hbm.spotlight_incandescent_off": "Cage Lamp",
+    "block.hbm.spotlight_halogen": "Halogen Floodlight",
+    "block.hbm.spotlight_halogen_off": "Halogen Floodlight",
+    "block.hbm.lamp_demon": "Demon Core Lamp",
+    "block.hbm.lantern": "Lantern",
+    "block.hbm.lantern_behemoth": "Old Lantern"
+}

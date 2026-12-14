@@ -1,0 +1,21 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "result": {
+        "item": "hbm:lamp_tritium_blue_off",
+        "count": 1
+    },
+    "ingredients": [
+        {
+            "tag": "forge:glass"
+        },
+        {
+            "item": "hbm:powder_fire"
+        },
+        {
+            "item": "hbm:cell_tritium"
+        },
+        {
+            "tag": "forge:dusts/aluminum"
+        }
+    ]
+}

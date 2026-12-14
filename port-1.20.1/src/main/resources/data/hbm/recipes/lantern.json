@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:lantern",
+        "count": 1
+    },
+    "pattern": [
+        "PGP",
+        " S ",
+        " S "
+    ],
+    "key": {
+        "P": {
+            "tag": "forge:glass_panes"
+        },
+        "G": {
+            "item": "minecraft:glowstone_dust"
+        },
+        "S": {
+            "item": "hbm:steel_beam"
+        }
+    }
+}
