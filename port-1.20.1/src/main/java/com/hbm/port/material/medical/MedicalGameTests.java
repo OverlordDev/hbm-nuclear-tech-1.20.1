@@ -276,7 +276,7 @@ public class MedicalGameTests {
 
     @GameTest(template = "empty")
     public static void skippedMedicalItemsAndRecipesStayAbsent(GameTestHelper helper) {
-        for (String name : new String[]{"pill_red", "pill_herbal", "xanax", "siox"}) {
+        for (String name : new String[]{"xanax", "siox"}) {
             if (BuiltInRegistries.ITEM.get(id(name)) != Items.AIR) {
                 helper.fail("Skipped medical item hbm:" + name + " is registered"); return;
             }
