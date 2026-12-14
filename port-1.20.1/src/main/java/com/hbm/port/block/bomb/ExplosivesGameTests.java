@@ -163,6 +163,7 @@ public class ExplosivesGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos pos = far(1, 0, 0, 0);
         level.getChunk(pos.getX() >> 4, pos.getZ() >> 4);
+        primedNear(level, pos).forEach(PrimedExplosiveEntity::discard);
         PrimedExplosiveEntity primed = new PrimedExplosiveEntity(level, pos.getX() + 0.5D,
                 pos.getY() + 0.5D, pos.getZ() + 0.5D, null, ExplosivesRegistration.TNT.get());
         level.addFreshEntity(primed);
