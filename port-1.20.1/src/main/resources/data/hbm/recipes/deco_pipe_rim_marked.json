@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:deco_pipe_rim_marked",
+        "count": 8
+    },
+    "pattern": [
+        "PPP",
+        "PCP",
+        "PPP"
+    ],
+    "key": {
+        "P": {
+            "item": "hbm:deco_pipe_rim_green"
+        },
+        "C": {
+            "tag": "forge:dyes/green"
+        }
+    }
+}

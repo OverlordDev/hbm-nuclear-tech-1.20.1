@@ -1,0 +1,12 @@
+newmtl side
+Kd 1 1 1
+map_Kd hbm:block/pipe_side_rusty
+newmtl top
+Kd 1 1 1
+map_Kd hbm:block/pipe_top_rusty
+newmtl frame
+Kd 1 1 1
+map_Kd hbm:block/pipe_frame
+newmtl mesh
+Kd 1 1 1
+map_Kd hbm:block/pipe_mesh
