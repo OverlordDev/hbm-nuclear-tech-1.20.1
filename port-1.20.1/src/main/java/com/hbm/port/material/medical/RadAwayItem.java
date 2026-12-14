@@ -1,5 +1,6 @@
 package com.hbm.port.material.medical;
 
+import com.hbm.port.sound.HbmSounds;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffect;
@@ -18,8 +19,7 @@ import net.minecraft.world.level.Level;
  * at amplifier 0.
  *
  * <p>{@code HbmPotion.performEffect} removed one RAD per tick for as long as the effect lasted,
- * so the reduction is gradual here as well. The empty IV bag container and the sound event are
- * not ported in this slice; the stack is still consumed.</p>
+ * so the reduction is gradual here as well. The empty IV bag container is not ported.</p>
  */
 public class RadAwayItem extends Item {
     private final int duration;
@@ -33,6 +33,7 @@ public class RadAwayItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide) {
+            HbmSounds.playAt(player, "item.radaway", 1F, 1F);
             addOrExtend(player, MedicalRegistration.RADAWAY_EFFECT.get(), duration, 0);
             stack.shrink(1);
         }
