@@ -2813,5 +2813,9 @@
   "block.hbm.conveyor_chute": "Calha Transportadora",
   "block.hbm.conveyor_chute.desc": "Move itens para baixo\nA calha mais inferior funciona como uma esteira comum",
   "block.hbm.conveyor_lift": "Elevador de Corrente Transportadora",
-  "block.hbm.conveyor_lift.desc": "Move itens para cima\nRequer pelo menos dois blocos empilhados para funcionar corretamente"
+  "block.hbm.conveyor_lift.desc": "Move itens para cima\nRequer pelo menos dois blocos empilhados para funcionar corretamente",
+  "block.hbm.stone_depth": "Rocha das Profundezas",
+  "block.hbm.stone_depth_nether": "Rocha das Profundezas do Nether",
+  "tile.stone_depth.name": "Rocha das Profundezas",
+  "tile.stone_depth_nether.name": "Rocha das Profundezas do Nether"
 }

@@ -2811,5 +2811,9 @@
   "block.hbm.conveyor_chute": "Förderschütte",
   "block.hbm.conveyor_chute.desc": "Bewegt Items nach unten\nDie unterste Schütte verhält sich wie ein normales Förderband",
   "block.hbm.conveyor_lift": "Kettenaufzug",
-  "block.hbm.conveyor_lift.desc": "Bewegt Items nach oben\nBenötigt mindestens zwei Aufzüge übereinander um richtig zu funktionieren"
+  "block.hbm.conveyor_lift.desc": "Bewegt Items nach oben\nBenötigt mindestens zwei Aufzüge übereinander um richtig zu funktionieren",
+  "block.hbm.stone_depth": "Tiefenfels",
+  "block.hbm.stone_depth_nether": "Nether-Tiefenfels",
+  "tile.stone_depth.name": "Tiefenfels",
+  "tile.stone_depth_nether.name": "Nether-Tiefenfels"
 }

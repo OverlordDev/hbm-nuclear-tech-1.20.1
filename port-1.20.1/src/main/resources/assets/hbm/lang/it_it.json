@@ -2805,5 +2805,9 @@
   "block.hbm.conveyor_chute": "Conveyor Chute",
   "block.hbm.conveyor_chute.desc": "Moves items down\nThe bottom-most chute will act like a regular conveyor belt",
   "block.hbm.conveyor_lift": "Conveyor Chain Lift",
-  "block.hbm.conveyor_lift.desc": "Moves items up\nRequires at least two blocks on top of each other to work properly"
+  "block.hbm.conveyor_lift.desc": "Moves items up\nRequires at least two blocks on top of each other to work properly",
+  "block.hbm.stone_depth": "Depth Rock",
+  "block.hbm.stone_depth_nether": "Nether Depth Rock",
+  "tile.stone_depth.name": "Depth Rock",
+  "tile.stone_depth_nether.name": "Nether Depth Rock"
 }

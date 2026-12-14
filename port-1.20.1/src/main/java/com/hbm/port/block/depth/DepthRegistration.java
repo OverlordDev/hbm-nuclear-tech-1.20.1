@@ -12,10 +12,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
@@ -33,12 +29,9 @@ import net.minecraftforge.registries.RegistryObject;
  * slice-local {@code hbm:depth_pickaxe} tag; the shared {@code minecraft:mineable/pickaxe} tag is
  * not edited here.</p>
  *
- * <p>{@code HbmPort} is merge-owned and is not edited: this class self-registers from
- * {@link FMLConstructModEvent} through {@code @Mod.EventBusSubscriber} and also exposes the
- * required {@link #register(IEventBus)} entry point; the guard makes a later merge call from
- * {@code HbmPort} harmless.</p>
+ * <p>{@code HbmPort} is merge-owned; the merge step calls {@link #register(IEventBus)} directly
+ * next to {@code OreRegistration}.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class DepthRegistration {
     /** One {@code HbmWorldGen} {@code DepthDeposit.generateCondition*} call, with its placed-feature height band. */
     public record DepthDeposit(String id, String ore, String filler, String target, int size, double fill,
@@ -80,12 +73,6 @@ public final class DepthRegistration {
         if (id.equals("stone_depth")) return STONE_DEPTH.get();
         if (id.equals("stone_depth_nether")) return STONE_DEPTH_NETHER.get();
         return null;
-    }
-
-    /** Self-registration for this isolated worktree; the merge call is covered by the guard. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static void register(IEventBus modBus) {
