@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_epress": "電気式プレス機",
+  "block.hbm.machine_exposure_chamber": "粒子露光室",
+  "container.hbm.epress": "電気式プレス機",
+  "container.hbm.exposureChamber": "粒子露光室"
+}

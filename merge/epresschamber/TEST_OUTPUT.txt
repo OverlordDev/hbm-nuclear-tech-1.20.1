@@ -1,0 +1,29 @@
+Electric press / exposure chamber slice - verification
+
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Tail:
+
+[13:38:36] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1430 GAME TESTS COMPLETE ======================
+[13:38:36] [Server thread/INFO] [minecraft/GameTestServer]: All 1430 required tests passed :)
+[13:38:36] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[13:38:36] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[13:38:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[13:38:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[13:38:41] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:38:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:38:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:38:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[13:38:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:38:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:38:52] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:38:53] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+BUILD SUCCESSFUL in 6m 35s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.
+
+The 1430 tests are the 1418 pre-existing tests plus the 12 of this slice
+(EPressChamberGameTests). The full log is epresschamber_test_run.log in port-1.20.1.

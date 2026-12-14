@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_epress": "Electric Press",
+  "block.hbm.machine_exposure_chamber": "Exposure Chamber",
+  "container.hbm.epress": "Electric Press",
+  "container.hbm.exposureChamber": "Exposure Chamber"
+}

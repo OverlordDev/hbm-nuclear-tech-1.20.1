@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_epress": "Prensa Elétrica",
+  "block.hbm.machine_exposure_chamber": "Câmara de Exposição",
+  "container.hbm.epress": "Prensa Elétrica",
+  "container.hbm.exposureChamber": "Câmara de Exposição"
+}

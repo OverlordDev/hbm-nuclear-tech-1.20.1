@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_epress": "电动锻压机",
+  "block.hbm.machine_exposure_chamber": "辐照舱",
+  "container.hbm.epress": "电动锻压机",
+  "container.hbm.exposureChamber": "辐照舱"
+}
