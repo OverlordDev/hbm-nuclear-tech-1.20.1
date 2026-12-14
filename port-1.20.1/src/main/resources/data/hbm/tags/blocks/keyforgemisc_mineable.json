@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_keyforge",
+    "hbm:machine_microwave",
+    "hbm:machine_rtg"
+  ]
+}

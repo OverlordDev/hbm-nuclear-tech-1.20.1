@@ -1,0 +1,15 @@
+{
+  "tile.machine_keyforge.name": "锁匠桌",
+  "tile.machine_microwave.name": "微波炉",
+  "tile.machine_rtg_grey.name": "放射性同位素发电机",
+  "container.keyForge": "锁匠桌",
+  "container.microwave": "微波炉",
+  "container.rtg": "放射性同位素发电机",
+  "desc.gui.keyforge.key": "第一个槽位将复制钥匙或者锁的弹子配置\n并将其复制到第二个槽位。",
+  "desc.gui.keyforge.random": "第三个槽位则会随机化锁或者钥匙的弹子配置。",
+  "desc.gui.rtg.heat": "§e当前热等级：%s",
+  "desc.gui.rtg.pellets": "接受的靶丸：",
+  "desc.gui.rtg.pelletPower": "%s (%s HE/刻)",
+  "item.hbm.key": "钥匙",
+  "item.hbm.key_fake": "伪造钥匙"
+}

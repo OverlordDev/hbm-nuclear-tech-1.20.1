@@ -271,6 +271,7 @@
     "#hbm:industrial_mineable",
     "#hbm:annihilator_mineable",
     "#hbm:deuterium_mineable",
-    "#hbm:icfsystem_mineable"
+    "#hbm:icfsystem_mineable",
+    "#hbm:keyforgemisc_mineable"
   ]
 }

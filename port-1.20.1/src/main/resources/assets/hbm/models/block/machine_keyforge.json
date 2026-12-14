@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "hbm:block/machine_keyforge_bottom",
+    "top": "hbm:block/machine_keyforge_top",
+    "side": "hbm:block/machine_keyforge_side"
+  }
+}

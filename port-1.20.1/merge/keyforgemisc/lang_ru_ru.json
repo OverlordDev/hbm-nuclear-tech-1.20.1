@@ -1,0 +1,15 @@
+{
+  "tile.machine_keyforge.name": "Стол мастера по замкам",
+  "tile.machine_microwave.name": "Микроволновка",
+  "tile.machine_rtg_grey.name": "РИТЭГ-генератор",
+  "container.keyForge": "Стол мастера по замкам",
+  "container.microwave": "Микроволновка",
+  "container.rtg": "РИТЭГ-генератор",
+  "desc.gui.keyforge.key": "§bПривязка§r\nПервый слот скопирует пин ключа/замка\nи вставит значение во второй слот.",
+  "desc.gui.keyforge.random": "§2Настройка§r\nВ третьем слоте будет выбран пин\nключа/замка случайным образом.",
+  "desc.gui.rtg.heat": "§eТекущий уровень тепла: %s",
+  "desc.gui.rtg.pellets": "Принимаемые пеллеты:",
+  "desc.gui.rtg.pelletPower": "%s (%s HE/t)",
+  "item.hbm.key": "Ключ",
+  "item.hbm.key_fake": "Поддельный ключ"
+}
