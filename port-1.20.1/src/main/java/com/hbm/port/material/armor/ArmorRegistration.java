@@ -23,8 +23,9 @@ import net.minecraftforge.registries.RegistryObject;
  * <p>Three {@link HbmArmorMaterial}s carry the original durability factor, defense per slot,
  * enchantability and repair ingot; the twelve {@link HbmArmorItem}s keep the original item and
  * armor layer textures and stack to one. The original sets were plain {@code ArmorFSB} pieces
- * with no configured effects, overlay, step sound or full-set bonus, so no FSB machinery is
- * ported (the omitted extra surface is documented in {@link HbmArmorItem}).</p>
+ * with no configured effects, overlay, step sound or full-set bonus, so they carry
+ * {@link ArmorAbilities#NONE}: they take part in full-set detection like every other
+ * {@code ArmorFSB} set, but there is no bonus to apply.</p>
  *
  * <p>HbmPort calls {@link #register(IEventBus)}.</p>
  */
