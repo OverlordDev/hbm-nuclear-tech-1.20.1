@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "hbm:block/battery_dineutronium_front",
+    "top": "hbm:block/battery_dineutronium_top",
+    "bottom": "hbm:block/battery_dineutronium_top",
+    "side": "hbm:block/battery_dineutronium_side"
+  }
+}

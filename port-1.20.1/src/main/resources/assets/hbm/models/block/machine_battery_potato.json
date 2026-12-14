@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "hbm:block/battery_potato_front",
+    "top": "hbm:block/battery_potato_top",
+    "bottom": "hbm:block/battery_potato_top",
+    "side": "hbm:block/battery_potato_side"
+  }
+}

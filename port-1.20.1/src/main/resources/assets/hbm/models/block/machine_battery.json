@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "hbm:block/battery_front_alt",
+    "top": "hbm:block/battery_top",
+    "bottom": "hbm:block/battery_top",
+    "side": "hbm:block/battery_side_alt"
+  }
+}

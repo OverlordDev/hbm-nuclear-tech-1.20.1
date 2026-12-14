@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PRP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "R": {
+      "tag": "forge:ingots/mingrade"
+    }
+  },
+  "result": {
+    "item": "hbm:machine_battery_socket"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_battery",
+    "hbm:machine_battery_potato",
+    "hbm:machine_lithium_battery",
+    "hbm:machine_schrabidium_battery",
+    "hbm:machine_dineutronium_battery",
+    "hbm:machine_battery_socket",
+    "hbm:machine_battery_redd",
+    "hbm:machine_bat9000",
+    "hbm:battery_part"
+  ]
+}
