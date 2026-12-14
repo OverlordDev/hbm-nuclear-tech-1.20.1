@@ -35,7 +35,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 @PrefixGameTestTemplate(false)
 public class AnvilRecipePortGameTests {
     /** 11 pre-existing construction recipes (6 machines and 5 stamps) plus 23 from the two batches, the parts2 gold wire recipe and the deuterium extractor. */
-    private static final int TOTAL_CONSTRUCTION = 47;
+    private static final int TOTAL_CONSTRUCTION = 89;
 
     private static final List<Expected> SINGLE_OUTPUT = List.of(
             // AnvilRecipes 143-150: ingot to plate, tier 3, preferred plate of the tag.

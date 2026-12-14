@@ -1,8 +1,13 @@
 package com.hbm.port.machine.anvil;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.item.HbmStamps;
+import com.hbm.port.item.food.FoodRegistration;
+import com.hbm.port.machine.annihilator.AnnihilatorRegistration;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
+import com.hbm.port.machine.autosawicf.AutosawIcfRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
 import com.hbm.port.machine.deuterium.DeuteriumRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
@@ -10,16 +15,22 @@ import com.hbm.port.machine.foundry.FoundryRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.rbmk.RbmkAuxRegistration;
 import com.hbm.port.machine.rbmk.RbmkRegistration;
+import com.hbm.port.machine.rbmk.RbmkStage3Registration;
+import com.hbm.port.machine.reactorlegacy.ReactorLegacyRegistration;
 import com.hbm.port.machine.sawmill.SawmillRegistration;
 import com.hbm.port.machine.steelfurnace.SteelFurnaceRegistration;
+import com.hbm.port.machine.utilmachines.UtilMachinesRegistration;
 import com.hbm.port.machine.workshop.WorkshopRegistration;
 import com.hbm.port.material.Components;
 import com.hbm.port.material.ExtraMaterialsRegistration;
 import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.circuit.CircuitType;
+import com.hbm.port.material.missing.MissingItemsRegistration;
+import com.hbm.port.material.missing2.MissingItems2Registration;
 import com.hbm.port.material.parts.PartsRegistration;
 import com.hbm.port.material.parts2.Parts2Registration;
+import com.hbm.port.material.zirc.ZirconiumRegistration;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.item.Item;
@@ -30,7 +41,8 @@ import net.minecraft.world.level.block.Block;
 /**
  * Port of the anvil recipe registry ({@code com.hbm.inventory.recipes.anvil.AnvilRecipes}).
  * Only recipes whose ingredients and outputs exist in the port are registered here; the
- * hot, rename, mold, desh and remaining construction recipes are deliberately absent.
+ * hot, rename, mold, desh and remaining construction recipes whose inputs or outputs are
+ * not ported are deliberately absent.
  */
 public final class AnvilRecipes {
     private static final List<AnvilSmithingRecipe> SMITHING = new ArrayList<>();
@@ -136,6 +148,7 @@ public final class AnvilRecipes {
         registerPortedRecycling();
         registerPortedShellConstruction();
         registerPortedRbmkRecycling();
+        registerRemainingConstruction();
     }
 
     /**
@@ -304,6 +317,176 @@ public final class AnvilRecipes {
                 new AnvilIngredient(new ItemStack(Parts2Registration.item("plate_cast_copper"), 6)),
                 new AnvilIngredient(new ItemStack(CircuitRegistration.item(CircuitType.BASIC)), 2)
         }, new AnvilOutput(new ItemStack(DeuteriumRegistration.MACHINE_DEUTERIUM_EXTRACTOR_ITEM.get()))).setTier(2));
+    }
+
+    /**
+     * Remaining construction and recycling entries whose inputs and outputs all exist in the port.
+     * Appended after every earlier recipe so first-match lookups keep resolving to the original
+     * entries. Ore-dictionary inputs keep their forge tag; entries needing a missing item, block,
+     * tag or pipe stay absent (see {@code merge/anvil2/NOTES.md}).
+     */
+    private static void registerRemainingConstruction() {
+        // AnvilRecipes lines 174-176: 16 stone bricks, 16 firebricks, 8 iron ingots, 8 copper ingots.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.STONE_BRICKS), 16),
+                new AnvilIngredient(new ItemStack(HbmPort.INGOT_FIREBRICK.get()), 16),
+                AnvilIngredient.tag("forge:ingots/iron", 8),
+                AnvilIngredient.tag("forge:ingots/copper", 8)
+        }, new AnvilOutput(new ItemStack(AnnihilatorRegistration.MACHINE_ANNIHILATOR_ITEM.get()))).setTier(2));
+
+        // Lines 178-185: one ingot to four deco blocks, tier 1, construction overlay. The platemetal entry is absent in the port.
+        decoBlock("forge:ingots/aluminum", DecoRegistration.DECO_ALUMINIUM.get());
+        decoBlock("forge:ingots/beryllium", DecoRegistration.DECO_BERYLLIUM.get());
+        decoBlock("forge:ingots/lead", DecoRegistration.DECO_LEAD.get());
+        decoBlock("forge:ingots/mingrade", DecoRegistration.DECO_RED_COPPER.get());
+        decoBlock("forge:ingots/steel", DecoRegistration.DECO_STEEL.get());
+        decoBlock("forge:ingots/titanium", DecoRegistration.DECO_TITANIUM.get());
+        decoBlock("forge:ingots/tungsten", DecoRegistration.DECO_TUNGSTEN.get());
+
+        // Lines 314-320: 8 stone bricks, 16 logs, 2 cast copper plates, 16 bricks. KEY_BRICK is minecraft:brick in the port.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.STONE_BRICKS), 8),
+                AnvilIngredient.tag("minecraft:logs", 16),
+                AnvilIngredient.tag("forge:plates/cast_copper", 2),
+                new AnvilIngredient(new ItemStack(Items.BRICK), 16)
+        }, new AnvilOutput(new ItemStack(UtilMachinesRegistration.FURNACE_COMBINATION_ITEM.get()))).setTier(2));
+
+        // Lines 403-410: 4 steel plates, 12 iron ingots, 2 copper ingots, 2 vacuum tubes, 1 sawblade.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/steel", 4),
+                AnvilIngredient.tag("forge:ingots/iron", 12),
+                AnvilIngredient.tag("forge:ingots/copper", 2),
+                new AnvilIngredient(new ItemStack(CircuitRegistration.item(CircuitType.VACUUM_TUBE)), 2),
+                new AnvilIngredient(new ItemStack(SawmillRegistration.SAWBLADE.get()), 1)
+        }, new AnvilOutput(new ItemStack(AutosawIcfRegistration.MACHINE_AUTOSAW_ITEM.get()))).setTier(2));
+
+        // Lines 490-496: 4 steel plates, 16 bricks, 2 steel grates.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/steel", 4),
+                new AnvilIngredient(new ItemStack(Items.BRICKS), 16),
+                new AnvilIngredient(new ItemStack(SteelFurnaceRegistration.STEEL_GRATE.get()), 2)
+        }, new AnvilOutput(new ItemStack(UtilMachinesRegistration.CHIMNEY_BRICK_ITEM.get()))).setTier(2));
+
+        // Lines 534-539: titanium armor plate, then the niobium ajr plate.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/titanium", 2),
+                AnvilIngredient.tag("forge:ingots/steel", 1),
+                AnvilIngredient.tag("forge:bolts/steel", 4)
+        }, new AnvilOutput(new ItemStack(MissingItems2Registration.item("plate_armor_titanium")))).setTier(2));
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/iron", 6),
+                AnvilIngredient.tag("forge:ingots/niobium", 1),
+                new AnvilIngredient(new ItemStack(MissingItems2Registration.item("plate_armor_titanium")), 1)
+        }, new AnvilOutput(new ItemStack(MissingItems2Registration.item("plate_armor_ajr"), 2))).setTier(3));
+
+        // Lines 549-551: 4 dineutronium plates, 1 sparkticle, 6 fau armor plates.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(MissingItemsRegistration.item("plate_dineutronium")), 4),
+                new AnvilIngredient(new ItemStack(MissingItems2Registration.item("particle_sparkticle")), 1),
+                new AnvilIngredient(new ItemStack(MissingItems2Registration.item("plate_armor_fau")), 6)
+        }, new AnvilOutput(new ItemStack(MissingItems2Registration.item("plate_armor_dnt")))).setTier(7));
+
+        // Lines 579-605: the wire and circuit stamp conversions, plus the desh stamps.
+        stamp(HbmStamps.STAMP_STONE_FLAT.get(), HbmStamps.STAMP_STONE_WIRE.get(), 1);
+        stamp(HbmStamps.STAMP_STONE_FLAT.get(), HbmStamps.STAMP_STONE_CIRCUIT.get(), 1);
+        stamp(HbmStamps.STAMP_IRON_FLAT.get(), HbmStamps.STAMP_IRON_WIRE.get(), 1);
+        stamp(HbmStamps.STAMP_IRON_FLAT.get(), HbmStamps.STAMP_IRON_CIRCUIT.get(), 1);
+        stamp(HbmStamps.STAMP_STEEL_FLAT.get(), HbmStamps.STAMP_STEEL_WIRE.get(), 2);
+        stamp(HbmStamps.STAMP_STEEL_FLAT.get(), HbmStamps.STAMP_STEEL_CIRCUIT.get(), 2);
+        stamp(HbmStamps.STAMP_TITANIUM_FLAT.get(), HbmStamps.STAMP_TITANIUM_WIRE.get(), 2);
+        stamp(HbmStamps.STAMP_TITANIUM_FLAT.get(), HbmStamps.STAMP_TITANIUM_CIRCUIT.get(), 2);
+        stamp(HbmStamps.STAMP_OBSIDIAN_FLAT.get(), HbmStamps.STAMP_OBSIDIAN_WIRE.get(), 2);
+        stamp(HbmStamps.STAMP_OBSIDIAN_FLAT.get(), HbmStamps.STAMP_OBSIDIAN_CIRCUIT.get(), 2);
+        stamp(HbmStamps.STAMP_DESH_FLAT.get(), HbmStamps.STAMP_DESH_PLATE.get(), 3);
+        stamp(HbmStamps.STAMP_DESH_FLAT.get(), HbmStamps.STAMP_DESH_WIRE.get(), 3);
+        stamp(HbmStamps.STAMP_DESH_FLAT.get(), HbmStamps.STAMP_DESH_CIRCUIT.get(), 3);
+
+        // Lines 650-657: four deco blocks (eight rusty steel) back to one ingot, tier 1.
+        decoRecycling(DecoRegistration.DECO_TITANIUM.get(), 4, HbmPort.INGOT_TITANIUM.get());
+        decoRecycling(DecoRegistration.DECO_RED_COPPER.get(), 4, HbmPort.INGOT_RED_COPPER.get());
+        decoRecycling(DecoRegistration.DECO_TUNGSTEN.get(), 4, HbmPort.INGOT_TUNGSTEN.get());
+        decoRecycling(DecoRegistration.DECO_ALUMINIUM.get(), 4, HbmPort.INGOT_ALUMINIUM.get());
+        decoRecycling(DecoRegistration.DECO_STEEL.get(), 4, HbmPort.INGOT_STEEL.get());
+        decoRecycling(DecoRegistration.DECO_RUSTY_STEEL.get(), 8, HbmPort.INGOT_STEEL.get());
+        decoRecycling(DecoRegistration.DECO_LEAD.get(), 4, HbmPort.INGOT_LEAD.get());
+        decoRecycling(DecoRegistration.DECO_BERYLLIUM.get(), 4, HbmPort.INGOT_BERYLLIUM.get());
+
+        registerRemainingRbmkRecycling();
+
+        // Lines 976-982: glyphid egg to meat, bone and experience bottles, tier 1.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(GlyphidRegistration.EGG_GLYPHID.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(FoodRegistration.item("glyphid_meat"), 2)),
+                        new AnvilOutput(new ItemStack(FoodRegistration.item("glyphid_meat"), 1), 0.5F),
+                        new AnvilOutput(new ItemStack(Items.BONE, 1), 0.75F),
+                        new AnvilOutput(new ItemStack(Items.EXPERIENCE_BOTTLE, 1), 0.5F)
+                }).setTier(1));
+    }
+
+    /** AnvilRecipes lines 871-880, 881-888, 893-904 and 949-959: the remaining RBMK recycling entries. */
+    private static void registerRemainingRbmkRecycling() {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkRegistration.RBMK_ABSORBER_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(MissingItemsRegistration.item("ingot_boron"), 8))
+                }).setTier(4));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkRegistration.RBMK_REFLECTOR_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(MissingItemsRegistration.item("neutron_reflector"), 8))
+                }).setTier(4));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkRegistration.RBMK_CONTROL_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_ABSORBER_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(MissingItemsRegistration.item("ingot_graphite"), 2)),
+                        new AnvilOutput(new ItemStack(PartsRegistration.item("motor"), 2))
+                }).setTier(4));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkStage3Registration.RBMK_CONTROL_AUTO_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_CONTROL_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(CircuitRegistration.item(CircuitType.ADVANCED), 1)),
+                        new AnvilOutput(new ItemStack(Parts2Registration.item("crt_display"), 1))
+                }).setTier(4));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkStage3Registration.RBMK_ROD_REASIM_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(ZirconiumRegistration.item("ingot_zirconium"), 4)),
+                        new AnvilOutput(new ItemStack(Parts2Registration.item("shell_steel"), 2))
+                }).setTier(4));
+
+        // The research reactor block is machine_reactor_small in the port.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(ReactorLegacyRegistration.MACHINE_REACTOR_SMALL_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(HbmPort.INGOT_STEEL.get(), 8)),
+                        new AnvilOutput(new ItemStack(FoundryRegistration.INGOT_TCALLOY, 4)),
+                        new AnvilOutput(new ItemStack(MissingItemsRegistration.item("motor_desh"), 2)),
+                        new AnvilOutput(new ItemStack(MissingItemsRegistration.item("ingot_boron"), 5)),
+                        new AnvilOutput(new ItemStack(HbmPort.PLATE_LEAD.get(), 8)),
+                        new AnvilOutput(new ItemStack(Parts2Registration.item("crt_display"), 3)),
+                        new AnvilOutput(new ItemStack(CircuitRegistration.item(CircuitType.BASIC), 1)),
+                        new AnvilOutput(new ItemStack(CircuitRegistration.item(CircuitType.BASIC), 1), 0.5F)
+                }).setTier(4));
+    }
+
+    private static void decoBlock(String ingotTag, Block block) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag(ingotTag, 1),
+                new AnvilOutput(new ItemStack(block, 4))).setTier(1).setOverlay(OverlayType.CONSTRUCTION));
+    }
+
+    private static void decoRecycling(Block block, int count, Item ingot) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(new ItemStack(block), count),
+                new AnvilOutput[] {new AnvilOutput(new ItemStack(ingot, 1))}).setTier(1));
     }
 
     private static void shell(String plateMaterial, Item shell) {
