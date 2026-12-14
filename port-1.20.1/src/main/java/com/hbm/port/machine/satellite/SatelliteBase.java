@@ -1,28 +1,35 @@
 package com.hbm.port.machine.satellite;
 
+import java.util.List;
 import java.util.Locale;
 import java.util.Random;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
  * Port of {@code com.hbm.saveddata.satellites.SatelliteBase}: the orbit registry entry with its
- * target pair, positional data for intercepts, the requestable item slots and the original
- * {@code settarget}/{@code gettarget}/{@code gettargetx}/{@code gettargetz}/{@code
+ * target pair, positional data for intercepts, the requestable item slots, the data-drive pair and
+ * the original {@code settarget}/{@code gettarget}/{@code gettargetx}/{@code gettargetz}/{@code
  * getpositiondata} commands.
  *
- * <p>The net-new behaviours of the 1.7.10 subclasses are not in this slice: no satellite here has
- * an orbital effect (laser, death ray, resonator, miner, scanner, ASAT), so one concrete class is
- * enough. The four satellites with an {@code onCoordAction} ({@code SatelliteDeathRay},
- * {@code SatellitePrecisionLaser}, {@code SatelliteHorizons}, {@code SatelliteResonator}) are
- * exactly the out-of-scope ones; the coord item still delivers the action to
- * {@link #onCoordAction}, which does nothing here. The drive/data exchange with the RTTY system
- * and the cargo pod of {@code tryRequestItems} are not ported either.</p>
+ * <p>The effect subclasses live next to this class, one per 1.7.10 class: {@link SatelliteMapper},
+ * {@link SatelliteScanner}, {@link SatelliteDeathRay}, {@link SatelliteResonator},
+ * {@link SatelliteRelay}, {@link SatelliteMiner}, {@link SatelliteLunarMiner},
+ * {@link SatelliteHorizons}, {@link SatellitePrecisionLaser}, {@link SatelliteDetector},
+ * {@link SatelliteScience} and {@link SatelliteASAT}. {@code SatelliteRadar} (registry id 2) and
+ * {@code SatelliteRayScan} (id 11) stay plain instances of this class: their 1.7.10 command
+ * handlers read the radar target cache and the ray-event map, neither of which is part of this
+ * slice.</p>
+ *
+ * <p>{@link #tryRequestItems} spawns the ported cargo lander ({@link SatelliteCargoPodEntity}) that
+ * the original used: a pod from y 300 that descends, brakes near the calling pad and unloads into
+ * the {@link SatDockEntity} after the original 100-tick landing timer.</p>
  */
 public class SatelliteBase {
     public static final Random RAND = new Random();
@@ -47,8 +54,11 @@ public class SatelliteBase {
     public int posX;
     public int posY;
     public int posZ;
-    /** Items the satellite will send down to a cargo landing pad; empty in this slice. */
+    /** Items the satellite will send down to a cargo landing pad; empty until a miner fills it. */
     public ItemStack[] requestableSlots = new ItemStack[0];
+    /** The original {@code EnumDriveType} pair of the science satellite; null when unused. */
+    public SatelliteDriveType driveInput;
+    public SatelliteDriveType driveOutput;
 
     private String typeName = "UNKNOWN";
 
@@ -69,6 +79,9 @@ public class SatelliteBase {
     /** If this satellite can be detected by tracking radar and targetable by ASAT weapons. */
     public boolean isTrackable() { return true; }
 
+    /** {@code SatelliteBase.getInfo(World)}: the original status lines of the link terminal. */
+    public List<Component> getInfo(Level level) { return List.of(); }
+
     public void writeToNBT(CompoundTag tag) {
         tag.putInt("targetX", this.targetX);
         tag.putInt("targetZ", this.targetZ);
@@ -76,6 +89,8 @@ public class SatelliteBase {
         tag.putInt("posX", this.posX);
         tag.putInt("posY", this.posY);
         tag.putInt("posZ", this.posZ);
+        if (this.driveInput != null) tag.putInt("driveInput", this.driveInput.ordinal());
+        if (this.driveOutput != null) tag.putInt("driveOutput", this.driveOutput.ordinal());
 
         tag.putInt("itemCount", this.requestableSlots.length);
         ListTag items = new ListTag();
@@ -101,6 +116,8 @@ public class SatelliteBase {
         } else {
             this.generateNewPositionInfo();
         }
+        this.driveInput = tag.contains("driveInput") ? SatelliteDriveType.byOrdinal(tag.getInt("driveInput")) : null;
+        this.driveOutput = tag.contains("driveOutput") ? SatelliteDriveType.byOrdinal(tag.getInt("driveOutput")) : null;
 
         int itemCount = tag.getInt("itemCount");
         ListTag items = tag.getList("requestableSlots", Tag.TAG_COMPOUND);
@@ -110,6 +127,25 @@ public class SatelliteBase {
             int slot = itemTag.getByte("slot") & 255;
             if (slot >= 0 && slot < this.requestableSlots.length) this.requestableSlots[slot] = ItemStack.of(itemTag);
         }
+    }
+
+    /** The check for if there's data available, may also call produceData if a cooldown elapsed. */
+    public boolean hasData(Level level) {
+        return this.driveInput != null && this.driveOutput != null;
+    }
+
+    public SatelliteDriveType getOutputData(SatelliteDriveType input) {
+        return input == this.driveInput ? this.driveOutput : null;
+    }
+
+    public void produceData(SatelliteDriveType input, SatelliteDriveType output) {
+        this.driveInput = input;
+        this.driveOutput = output;
+    }
+
+    public void consumeData() {
+        this.driveInput = null;
+        this.driveOutput = null;
     }
 
     /** When a satellite is created, i.e. this frequency is occupied for the first time. */
@@ -124,12 +160,21 @@ public class SatelliteBase {
     public void onUpdateTick(Level level) { }
 
     /**
-     * Original {@code tryRequestItems}: spawn a cargo pod above the pad and clear the requestable
-     * slots. The pod entity is not part of this slice and no ported satellite fills the slots, so
-     * the method reports "nothing to send" instead of spawning anything.
+     * Original {@code tryRequestItems}: a cargo pod starts at y 300 above the pad, descends and
+     * unloads the requestable slots into the dock. The pod keeps the original array reference, so
+     * the satellite is emptied exactly like the original {@code new ItemStack[0]}.
      */
     public boolean tryRequestItems(Level level, BlockPos pos) {
-        return false;
+        if (level.isClientSide || this.requestableSlots == null || this.requestableSlots.length <= 0) return false;
+
+        SatelliteCargoPodEntity pod = new SatelliteCargoPodEntity(level);
+        pod.setup(pos.getY(), this.requestableSlots);
+        pod.setPos(pos.getX() + 0.5D, SatelliteCargoPodEntity.SPAWN_HEIGHT, pos.getZ() + 0.5D);
+        if (!level.addFreshEntity(pod)) return false;
+
+        this.requestableSlots = new ItemStack[0];
+        this.markDirty();
+        return true;
     }
 
     public void onCommand(Level level, String... command) {
@@ -175,7 +220,7 @@ public class SatelliteBase {
 
     public void onCommandImpl(Level level, String... command) { }
 
-    /** Original {@code onCoordAction}; only the four out-of-scope satellites overrode it. */
+    /** Original {@code onCoordAction}; the designator and coord items deliver their clicks here. */
     public void onCoordAction(Level level, Player player, int x, int y, int z) { }
 
     public void markDirty() { this.isDirty = true; }
@@ -190,12 +235,32 @@ public class SatelliteBase {
         return this.posX + "-" + this.posY + "-" + this.posZ;
     }
 
+    /** The original {@code ModItems.satellite.getUnlocalizedName(...) + ".name"} line. */
+    protected static Component itemName(SatelliteType type) {
+        return Component.translatable(SatelliteRegistration.satellite(type).getDescriptionId());
+    }
+
     /** {@code IRORInteractive.parseInt} without the range clamp: malformed input reads as 0. */
     private static int parseInt(String value) {
         try {
             return Integer.parseInt(value.trim());
         } catch (RuntimeException exception) {
             return 0;
+        }
+    }
+
+    /**
+     * {@code IRORInteractive.parseInt(value, min, max)} for the indexed replies. The original threw
+     * a {@code RORFunctionException} on malformed or out-of-range input, which the RTTY terminal
+     * turned into an error reply; the port has no ROR system, so an invalid index reads as -1 and
+     * the indexed getters reply with an empty string instead.
+     */
+    protected static int parseIndex(String value, int min, int max) {
+        try {
+            int parsed = Integer.parseInt(value.trim());
+            return parsed >= min && parsed <= max ? parsed : -1;
+        } catch (RuntimeException exception) {
+            return -1;
         }
     }
 

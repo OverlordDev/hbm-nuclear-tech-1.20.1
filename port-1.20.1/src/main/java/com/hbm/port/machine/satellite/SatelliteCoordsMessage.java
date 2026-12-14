@@ -46,7 +46,8 @@ public class SatelliteCoordsMessage {
             if (!(stack.getItem() instanceof SatCoordItem)) stack = player.getOffhandItem();
             if (!(stack.getItem() instanceof SatCoordItem)) return;
             SatelliteBase satellite = SatelliteSavedData.get(player.level()).getSatFromFreq(SatChip.frequency(stack));
-            if (satellite != null) satellite.onCoordAction(player.level(), player, message.x, message.hasY ? message.y : -1, message.z);
+            if (satellite != null) SatelliteControl.coordinateAction(player.level(), satellite, player,
+                    message.x, message.hasY ? message.y : -1, message.z);
         });
         context.setPacketHandled(true);
     }

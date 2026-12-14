@@ -39,7 +39,7 @@ public class SatDesignatorItem extends Item implements SatChip {
                 if (hit instanceof BlockHitResult blockHit) {
                     Direction side = blockHit.getDirection();
                     BlockPos pos = blockHit.getBlockPos().offset(side.getStepX(), side.getStepY(), side.getStepZ());
-                    satellite.onCoordAction(level, player, pos.getX(), pos.getY(), pos.getZ());
+                    SatelliteControl.coordinateAction(level, satellite, player, pos.getX(), pos.getY(), pos.getZ());
                 }
             }
         }

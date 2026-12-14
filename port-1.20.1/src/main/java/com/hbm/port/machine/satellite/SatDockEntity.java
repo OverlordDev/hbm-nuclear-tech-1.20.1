@@ -31,9 +31,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * (the rocket is not in this slice): it orbits a satellite stack under its own frequency at the
  * dock position through {@link SatelliteRegistry#orbit}.</p>
  *
- * <p>The cargo delivery pod of {@code SatelliteBase.tryRequestItems} is not ported, so no ported
- * satellite fills the storage; the request call is kept and documented in
- * {@code merge/satellite/NOTES.md}.</p>
+ * <p>The cargo delivery pod of {@code SatelliteBase.tryRequestItems} is ported as
+ * {@link SatelliteCargoPodEntity}: a miner that has filled its requestable slots spawns the pod,
+ * the pod descends from y 300, brakes, waits the original 100 ticks and unloads into slots 0..14
+ * of this dock. {@link #sendCommand(String...)} and
+ * {@link #coordinateAction(Player, int, int, int)} are the ported satellite terminal: the original
+ * input was the unported {@code TileEntityMachineSatLink} RoR functions, so the dock forwards the
+ * original command strings and coordinate clicks through {@link SatelliteControl}.</p>
  */
 public class SatDockEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
     public static final int SLOT_COUNT = 16;
@@ -109,6 +113,22 @@ public class SatDockEntity extends BlockEntity implements WorldlyContainer, Menu
         if (this.level == null || this.level.isClientSide || stack.isEmpty()) return null;
         return SatelliteRegistry.orbit(this.level, stack, SatChip.frequency(stack),
                 this.worldPosition.getX(), this.worldPosition.getY(), this.worldPosition.getZ());
+    }
+
+    /**
+     * Server-authoritative satellite command over this dock's chip frequency. The original input was
+     * the unported {@code TileEntityMachineSatLink} RoR {@code tx}/{@code txrx} function and its
+     * OpenComputers callbacks; this dock is the ported terminal and forwards the original command
+     * strings ({@code fire}, {@code canfire}, {@code survey}, ...) through
+     * {@link SatelliteControl#command(net.minecraft.world.level.Level, SatelliteBase, String...)}.
+     */
+    public boolean sendCommand(String... command) {
+        return SatelliteControl.command(this.level, this.linkedSatellite(), command);
+    }
+
+    /** Server-authoritative coordinate click for the linked satellite, the designator path. */
+    public boolean coordinateAction(Player player, int x, int y, int z) {
+        return SatelliteControl.coordinateAction(this.level, this.linkedSatellite(), player, x, y, z);
     }
 
     public ContainerData data() { return this.data; }

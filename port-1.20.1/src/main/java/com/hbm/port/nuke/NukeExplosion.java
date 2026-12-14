@@ -1,5 +1,6 @@
 package com.hbm.port.nuke;
 
+import com.hbm.port.machine.satellite.SatelliteDetector;
 import com.hbm.port.radiation.RadiationContamination;
 import com.hbm.port.radiation.RadiationContamination.ContaminationType;
 import com.hbm.port.radiation.RadiationData;
@@ -43,7 +44,8 @@ import net.minecraft.world.phys.Vec3;
  *       is replaced by {@link ServerLevel#setChunkForced}, released when the entity is removed.</li>
  *   <li>the original {@code triggerAchievement(MainRegistry.achManhattan)} has no equivalent in
  *       this port (the advancement system is not part of the slice) and is omitted.</li>
- *   <li>{@code SatelliteDetector.reportEvent} is not ported and is omitted.</li>
+ *   <li>{@code SatelliteDetector.reportEvent} is ported and called where the original called it, on
+ *       the tick that builds the explosion ray.</li>
  *   <li>the original only persisted {@code ticksExisted}; a reloaded 1.7.10 explosion therefore had
  *       {@code strength == 0} and died immediately. The port saves the full state so the entity
  *       survives a save/load cycle.</li>
@@ -102,6 +104,8 @@ public class NukeExplosion extends Entity {
             this.explosion = new NukeRay(this.level(), Mth.floor(this.getX()), Mth.floor(this.getY()),
                     Mth.floor(this.getZ()), this.strength, this.speed, this.length);
             if (this.fallout) this.depositChunkRadiation();
+            SatelliteDetector.reportEvent(this.level(), SatelliteDetector.DURATION_HIGH,
+                    SatelliteDetector.BurstIntensity.HIGH, this.getX(), this.getZ());
         }
 
         if (!this.explosion.isComplete()) {
