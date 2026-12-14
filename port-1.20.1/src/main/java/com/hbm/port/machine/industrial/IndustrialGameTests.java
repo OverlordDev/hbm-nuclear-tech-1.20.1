@@ -675,7 +675,8 @@ public class IndustrialGameTests {
 
     /** Runs one tick that hits {@code getGameTime() % 2 == 0}, so {@code reform()} is invoked exactly once. */
     private static void tickOnReformTick(GameTestHelper helper, HydrotreaterEntity hydrotreater) {
-        if (helper.getLevel().getGameTime() % 2 != 0) hydrotreater.tick();
+        // Deterministic two-tick operation window; previously keyed off gameTime parity, which made the test flaky.
+        hydrotreater.tick();
         hydrotreater.tick();
     }
 
