@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_deuterium_extractor": "Экстрактор дейтерия",
+  "block.hbm.machine_deuterium_tower": "Башня экстракции дейтерия Гирдлера",
+  "block.hbm.machine_puf6_tank": "Бочка гексафторида плутония",
+  "block.hbm.machine_bigasstank": "Цистернище",
+  "container.hbm.bigass_tank": "Цистернище"
+}

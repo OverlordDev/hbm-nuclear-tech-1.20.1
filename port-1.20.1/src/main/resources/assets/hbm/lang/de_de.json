@@ -2650,5 +2650,10 @@
   "block.hbm.machine_annihilator": "Vernichter",
   "container.hbm.annihilator": "Vernichter",
   "block.hbm.machine_forcefield": "Kraftfeldgenerator",
-  "container.hbm.forceField": "Kraftfeldgenerator"
+  "container.hbm.forceField": "Kraftfeldgenerator",
+  "block.hbm.machine_deuterium_extractor": "Deuteriumextraktor",
+  "block.hbm.machine_deuterium_tower": "Deuteriumextraktionsturm",
+  "block.hbm.machine_puf6_tank": "Plutoniumhexafluorid-Tank",
+  "block.hbm.machine_bigasstank": "Big-Ass Tank",
+  "container.hbm.bigass_tank": "Big-Ass Tank"
 }

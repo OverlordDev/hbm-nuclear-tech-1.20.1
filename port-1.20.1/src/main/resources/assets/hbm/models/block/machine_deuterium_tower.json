@@ -1,0 +1,11 @@
+{
+  "loader": "forge:obj",
+  "model": "hbm:models/machines/machine_deuterium_tower.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "hbm:block/concrete"
+  },
+  "mtl_override": "hbm:models/machines/deuterium_tower.mtl"
+}

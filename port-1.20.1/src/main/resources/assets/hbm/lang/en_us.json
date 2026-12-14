@@ -2650,5 +2650,10 @@
   "block.hbm.machine_annihilator": "Annihilator",
   "container.hbm.annihilator": "Annihilator",
   "block.hbm.machine_forcefield": "Forcefield Emitter",
-  "container.hbm.forceField": "Forcefield Emitter"
+  "container.hbm.forceField": "Forcefield Emitter",
+  "block.hbm.machine_deuterium_extractor": "Deuterium Extractor",
+  "block.hbm.machine_deuterium_tower": "Deuterium Extraction Tower",
+  "block.hbm.machine_puf6_tank": "Plutonium Hexafluoride Tank",
+  "block.hbm.machine_bigasstank": "Big-Ass Tank",
+  "container.hbm.bigass_tank": "Big-Ass Tank"
 }

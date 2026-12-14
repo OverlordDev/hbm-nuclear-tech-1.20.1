@@ -2650,5 +2650,10 @@
   "block.hbm.machine_annihilator": "解体機",
   "container.hbm.annihilator": "解体機",
   "block.hbm.machine_forcefield": "フォースフィールド投影機",
-  "container.hbm.forceField": "フォースフィールド投影機"
+  "container.hbm.forceField": "フォースフィールド投影機",
+  "block.hbm.machine_deuterium_extractor": "重水素抽出器",
+  "block.hbm.machine_deuterium_tower": "重水素抽出塔",
+  "block.hbm.machine_puf6_tank": "六フッ化プルトニウム用タンク",
+  "block.hbm.machine_bigasstank": "クソデカタンク",
+  "container.hbm.bigass_tank": "クソデカタンク"
 }

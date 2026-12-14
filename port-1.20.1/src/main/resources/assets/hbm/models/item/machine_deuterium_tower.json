@@ -1,0 +1,36 @@
+{
+  "parent": "hbm:block/machine_deuterium_tower",
+  "display": {
+    "gui": {
+      "rotation": [
+        20,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        -8,
+        0
+      ],
+      "scale": [
+        0.08,
+        0.08,
+        0.08
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.08,
+        0.08,
+        0.08
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.08,
+        0.08,
+        0.08
+      ]
+    }
+  }
+}

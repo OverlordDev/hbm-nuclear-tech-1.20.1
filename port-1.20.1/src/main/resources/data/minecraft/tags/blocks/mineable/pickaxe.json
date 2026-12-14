@@ -268,6 +268,7 @@
     "#hbm:autosawicf_mineable",
     "#hbm:converters_mineable",
     "#hbm:industrial_mineable",
-    "#hbm:annihilator_mineable"
+    "#hbm:annihilator_mineable",
+    "#hbm:deuterium_mineable"
   ]
 }

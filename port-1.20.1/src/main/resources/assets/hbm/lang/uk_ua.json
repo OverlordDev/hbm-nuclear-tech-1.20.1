@@ -2650,5 +2650,10 @@
   "block.hbm.machine_annihilator": "Аннігілятор",
   "container.hbm.annihilator": "Анігілятор",
   "block.hbm.machine_forcefield": "Випромінювач силового поля",
-  "container.hbm.forceField": "Випромінювач силового поля"
+  "container.hbm.forceField": "Випромінювач силового поля",
+  "block.hbm.machine_deuterium_extractor": "Екстрактор дейтерію",
+  "block.hbm.machine_deuterium_tower": "Вежа видобутку дейтерію",
+  "block.hbm.machine_puf6_tank": "Цистерна гексафториду плутонію",
+  "block.hbm.machine_bigasstank": "Big-Ass Цистерна",
+  "container.hbm.bigass_tank": "Big-Ass цистерна"
 }
