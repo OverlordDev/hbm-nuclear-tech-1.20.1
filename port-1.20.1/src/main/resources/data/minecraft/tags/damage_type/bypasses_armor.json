@@ -4,6 +4,7 @@
     "hbm:radiation",
     "hbm:euthanized",
     "hbm:taint",
-    "hbm:cloud"
+    "hbm:cloud",
+    "hbm:pc"
   ]
 }

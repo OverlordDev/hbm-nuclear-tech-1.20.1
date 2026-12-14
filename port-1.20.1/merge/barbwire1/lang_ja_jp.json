@@ -1,0 +1,12 @@
+{
+    "block.hbm.barbed_wire": "有刺鉄線",
+    "block.hbm.barbed_wire_acid": "腐食性の有刺鉄線",
+    "block.hbm.barbed_wire_fire": "炎上性の有刺鉄線",
+    "block.hbm.barbed_wire_poison": "有毒性の有刺鉄線",
+    "block.hbm.barbed_wire_ultradeath": "放射性の有刺鉄線",
+    "block.hbm.barbed_wire_wither": "衰弱性の有刺鉄線",
+    "block.hbm.sandbags": "土嚢",
+    "block.hbm.rebar": "鉄筋",
+    "block.hbm.dungeon_chain": "金属チェーン",
+    "death.attack.pc": "%1$sは桃色の雲の中で水たまりへと変貌した"
+}

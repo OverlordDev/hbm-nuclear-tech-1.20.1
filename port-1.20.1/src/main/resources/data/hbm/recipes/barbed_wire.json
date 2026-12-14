@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "AIA",
+        "I I",
+        "AIA"
+    ],
+    "key": {
+        "A": {
+            "tag": "forge:wires/fine/steel"
+        },
+        "I": {
+            "tag": "forge:ingots/iron"
+        }
+    },
+    "result": {
+        "item": "hbm:barbed_wire",
+        "count": 16
+    }
+}

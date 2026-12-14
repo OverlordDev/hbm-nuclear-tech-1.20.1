@@ -1,0 +1,13 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:barbed_wire",
+        "hbm:barbed_wire_acid",
+        "hbm:barbed_wire_fire",
+        "hbm:barbed_wire_poison",
+        "hbm:barbed_wire_ultradeath",
+        "hbm:barbed_wire_wither",
+        "hbm:rebar",
+        "hbm:dungeon_chain"
+    ]
+}

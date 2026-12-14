@@ -1,0 +1,40 @@
+{
+    "variants": {
+        "facing=down,end=true": {
+            "model": "hbm:block/dungeon_chain_end"
+        },
+        "facing=north,end=true": {
+            "model": "hbm:block/dungeon_chain_end_wall"
+        },
+        "facing=east,end=true": {
+            "model": "hbm:block/dungeon_chain_end_wall",
+            "y": 90
+        },
+        "facing=south,end=true": {
+            "model": "hbm:block/dungeon_chain_end_wall",
+            "y": 180
+        },
+        "facing=west,end=true": {
+            "model": "hbm:block/dungeon_chain_end_wall",
+            "y": 270
+        },
+        "facing=down,end=false": {
+            "model": "hbm:block/dungeon_chain"
+        },
+        "facing=north,end=false": {
+            "model": "hbm:block/dungeon_chain_wall"
+        },
+        "facing=east,end=false": {
+            "model": "hbm:block/dungeon_chain_wall",
+            "y": 90
+        },
+        "facing=south,end=false": {
+            "model": "hbm:block/dungeon_chain_wall",
+            "y": 180
+        },
+        "facing=west,end=false": {
+            "model": "hbm:block/dungeon_chain_wall",
+            "y": 270
+        }
+    }
+}

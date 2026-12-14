@@ -1,0 +1,12 @@
+{
+    "block.hbm.barbed_wire": "Колючий дріт",
+    "block.hbm.barbed_wire_acid": "Їдкий колючий дріт",
+    "block.hbm.barbed_wire_fire": "Підпалюючий колючий дріт",
+    "block.hbm.barbed_wire_poison": "Отруєний колючий дріт",
+    "block.hbm.barbed_wire_ultradeath": "Радіоактивний колючий дріт",
+    "block.hbm.barbed_wire_wither": "Висушуючий колючий дріт",
+    "block.hbm.sandbags": "Мішки з піском",
+    "block.hbm.rebar": "Арматура",
+    "block.hbm.dungeon_chain": "Металевий ланцюг",
+    "death.attack.pc": "%1$s перетворився на калюжу в рожевій хмарі."
+}
