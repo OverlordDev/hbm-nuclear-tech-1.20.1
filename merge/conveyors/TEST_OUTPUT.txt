@@ -1,0 +1,34 @@
+Command: gradlew.bat build runGameTestServer --console=plain
+Worktree: port-1.20.1 (run/world deleted before the run)
+
+[16:27:16] [Server thread/INFO] [minecraft/MinecraftServer]: Horizons has been activated.
+[16:27:17] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/13408, l='ServerLevel[world]', x=47.50, y=-57.50, z=3598.50] died, message: 'Villager blew up'
+[16:27:17] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/13411, l='ServerLevel[world]', x=49.50, y=-57.50, z=3598.50] died, message: 'Villager blew up'
+[16:27:27] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:15' (25 tests)...
+[16:27:28] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[16:27:29] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mininglaser:1' (11 tests)...
+[16:27:29] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[16:27:30] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'orbusprecass:1' (12 tests)...
+[16:27:31] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1470 GAME TESTS COMPLETE ======================
+[16:27:31] [Server thread/INFO] [minecraft/GameTestServer]: All 1470 required tests passed :)
+[16:27:31] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[16:27:31] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[16:27:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[16:27:31] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[16:27:36] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[16:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[16:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[16:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[16:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:27:46] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:27:47] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-conveyors/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 4m 56s
+6 actionable tasks: 3 executed, 3 up-to-date
+Configuration cache entry reused.
+
+The 1470 tests are the 1460 pre-existing tests plus the 10 of this slice
+(ConveyorGameTests). Full log: port-1.20.1/conveyors_final_run.log.
