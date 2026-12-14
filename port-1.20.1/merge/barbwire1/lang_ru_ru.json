@@ -1,0 +1,12 @@
+{
+    "block.hbm.barbed_wire": "Колючая проволока",
+    "block.hbm.barbed_wire_acid": "Кислотная колючая проволока",
+    "block.hbm.barbed_wire_fire": "Пылающая колючая проволока",
+    "block.hbm.barbed_wire_poison": "Отравленная колючая проволока",
+    "block.hbm.barbed_wire_ultradeath": "Радиоактивная колючая проволока",
+    "block.hbm.barbed_wire_wither": "Иссушающая колючая проволока",
+    "block.hbm.sandbags": "Мешки с песком",
+    "block.hbm.rebar": "Арматура",
+    "block.hbm.dungeon_chain": "Металлическая цепь",
+    "death.attack.pc": "%1$s стал лужицей внутри розового облака."
+}

@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/blocks/barbed_wire.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/barbed_wire_fire_model"
+    },
+    "mtl_override": "hbm:models/blocks/barbed_wire_fire.mtl"
+}

@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "BB",
+        "BB"
+    ],
+    "key": {
+        "B": {
+            "tag": "forge:bolts/steel"
+        }
+    },
+    "result": {
+        "item": "hbm:rebar",
+        "count": 8
+    }
+}

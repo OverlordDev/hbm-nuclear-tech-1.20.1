@@ -8,6 +8,7 @@ import com.hbm.port.block.conveyor.ConveyorRegistration;
 import com.hbm.port.block.crate.CrateRegistration;
 import com.hbm.port.block.stairs1.Stairs1Registration;
 import com.hbm.port.block.matblocks2.MatBlocks2Registration;
+import com.hbm.port.block.barbwire.BarbwireRegistration;
 import com.hbm.port.block.decopipes.DecoPipesRegistration;
 import com.hbm.port.block.signals.SignalsRegistration;
 import com.hbm.port.block.lighting.LightingRegistration;
@@ -315,6 +316,7 @@ public class HbmPort {
         LightingRegistration.register(modBus);
         SignalsRegistration.register(modBus);
         DecoPipesRegistration.register(modBus);
+        BarbwireRegistration.register(modBus);
         MatBlocks2Registration.register(modBus);
         Stairs1Registration.register(modBus);
         CrateRegistration.register(modBus);

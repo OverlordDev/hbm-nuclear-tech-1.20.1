@@ -1,6 +1,7 @@
 {
   "replace": false,
   "values": [
-    "hbm:cloud"
+    "hbm:cloud",
+    "hbm:pc"
   ]
 }

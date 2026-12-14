@@ -3195,5 +3195,15 @@
   "block.hbm.deco_pipe_rim_green": "Tubo de Aço Verde (Com Borda)",
   "block.hbm.deco_pipe_rim_green_rusted": "Tubo de Aço Verde Enferrujado (Com Borda)",
   "block.hbm.deco_pipe_rim_red": "Tubo de Aço Vermelho (Com Borda)",
-  "block.hbm.deco_pipe_rim_marked": "Tubo de Gás (Com Borda)"
+  "block.hbm.deco_pipe_rim_marked": "Tubo de Gás (Com Borda)",
+  "block.hbm.barbed_wire": "Arame Farpado",
+  "block.hbm.barbed_wire_acid": "Arame Farpado Cáustico",
+  "block.hbm.barbed_wire_fire": "Arame Farpado em Chamas",
+  "block.hbm.barbed_wire_poison": "Arame Farpado Envenenado",
+  "block.hbm.barbed_wire_ultradeath": "Arame Farpado Radioativo",
+  "block.hbm.barbed_wire_wither": "Arame Farpado Murchante",
+  "block.hbm.sandbags": "Sacos de Areia",
+  "block.hbm.rebar": "Vergalhão",
+  "block.hbm.dungeon_chain": "Corrente de Metal",
+  "death.attack.pc": "%1$s foi reduzido a uma poça na nuvem rosa."
 }

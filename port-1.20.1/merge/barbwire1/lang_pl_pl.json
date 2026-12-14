@@ -1,0 +1,12 @@
+{
+    "block.hbm.barbed_wire": "Barbed Wire",
+    "block.hbm.barbed_wire_acid": "Caustic Barbed Wire",
+    "block.hbm.barbed_wire_fire": "Flaming Barbed Wire",
+    "block.hbm.barbed_wire_poison": "Poisoned Barbed Wire",
+    "block.hbm.barbed_wire_ultradeath": "Cloud Barbed Wire",
+    "block.hbm.barbed_wire_wither": "Withered Barbed Wire",
+    "block.hbm.sandbags": "Sandbags",
+    "block.hbm.rebar": "Rebar",
+    "block.hbm.dungeon_chain": "Metal Chain",
+    "death.attack.pc": "%1$s został zredukowany do kałuży w różowej chmurze."
+}

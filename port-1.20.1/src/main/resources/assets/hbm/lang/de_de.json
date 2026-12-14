@@ -3195,5 +3195,15 @@
   "block.hbm.deco_pipe_rim_green": "Grünes Stahlrohr mit Rand",
   "block.hbm.deco_pipe_rim_green_rusted": "Rostiges grünes Stahlrohr mit Rand",
   "block.hbm.deco_pipe_rim_red": "Rotes Stahlrohr mit Rand",
-  "block.hbm.deco_pipe_rim_marked": "Gasrohr mit Rand"
+  "block.hbm.deco_pipe_rim_marked": "Gasrohr mit Rand",
+  "block.hbm.barbed_wire": "Stacheldraht",
+  "block.hbm.barbed_wire_acid": "Ätzender Stacheldraht",
+  "block.hbm.barbed_wire_fire": "Flammender Stacheldraht",
+  "block.hbm.barbed_wire_poison": "Vergifteter Stacheldraht",
+  "block.hbm.barbed_wire_ultradeath": "Strahlen-Stacheldraht",
+  "block.hbm.barbed_wire_wither": "Withernder Stacheldraht",
+  "block.hbm.sandbags": "Sandsäcke",
+  "block.hbm.rebar": "Armierungseisen",
+  "block.hbm.dungeon_chain": "Metallkette",
+  "death.attack.pc": "%1$s wurde zu einer Pfütze in der pinken Wolke."
 }

@@ -1,0 +1,5 @@
+{
+    "type": "hbm:shredder",
+    "ingredient": { "item": "hbm:dungeon_chain" },
+    "outputs": [{ "item": "hbm:powder_steel_tiny" }]
+}

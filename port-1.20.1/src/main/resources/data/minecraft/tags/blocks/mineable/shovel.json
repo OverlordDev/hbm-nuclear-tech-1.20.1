@@ -4,6 +4,7 @@
     "#hbm:deco_shovel",
     "hbm:fallout",
     "hbm:block_red_phosphorus",
-    "hbm:block_yellowcake"
+    "hbm:block_yellowcake",
+    "hbm:sandbags"
   ]
 }
