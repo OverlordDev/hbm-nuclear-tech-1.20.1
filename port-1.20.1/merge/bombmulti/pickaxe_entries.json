@@ -1,0 +1,9 @@
+{
+  "tag": "minecraft:mineable/pickaxe",
+  "slice_tag": "hbm:bombmulti_mineable",
+  "entries": [
+    "hbm:bomb_multi"
+  ],
+  "applied": true,
+  "note": "Already applied in this branch: data/hbm/tags/blocks/bombmulti_mineable.json lists hbm:bomb_multi, and '#hbm:bombmulti_mineable' is appended as the last value of data/minecraft/tags/blocks/mineable/pickaxe.json. No merge-time pickaxe edit is needed for bomb_multi."
+}

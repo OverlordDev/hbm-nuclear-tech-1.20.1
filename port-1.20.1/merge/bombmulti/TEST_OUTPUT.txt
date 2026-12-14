@@ -1,0 +1,20 @@
+== multi purpose bomb (bomb_multi) - final verification ==
+workdir: port-1.20.1
+command: .\gradlew.bat build runGameTestServer --console=plain
+run/world deleted before the run
+
+[17:24:59] [Server thread/INFO] [minecraft/GameTestServer]: 1470 tests are now running!
+[17:39:52] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1470 GAME TESTS COMPLETE ======================
+[17:39:52] [Server thread/INFO] [minecraft/GameTestServer]: All 1470 required tests passed :)
+[17:39:52] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[17:39:52] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:39:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:39:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:40:26] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+BUILD SUCCESSFUL in 17m 17s
+6 actionable tasks: 3 executed, 3 up-to-date
+
+The 1470 tests are the 1460 pre-existing tests plus the 10 tests of this slice
+(BombMultiGameTests). The full log is TEST_OUTPUT_full.txt (copy of
+bombmulti_test_run2.log in port-1.20.1).
