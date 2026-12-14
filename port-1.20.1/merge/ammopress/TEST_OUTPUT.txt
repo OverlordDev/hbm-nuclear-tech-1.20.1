@@ -1,0 +1,32 @@
+Ammo press / automatic crafting table slice - verification
+
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Tail:
+
+[03:24:14] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:12' (81 tests)...
+[03:24:15] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/10489, l='ServerLevel[world]', x=47.50, y=-57.50, z=2795.50] died, message: 'Villager blew up'
+[03:24:15] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/10492, l='ServerLevel[world]', x=49.50, y=-57.50, z=2795.50] died, message: 'Villager blew up'
+[03:24:25] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[03:24:25] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1191 GAME TESTS COMPLETE ======================
+[03:24:25] [Server thread/INFO] [minecraft/GameTestServer]: All 1191 required tests passed :)
+[03:24:25] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[03:24:25] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[03:24:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[03:24:25] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[03:24:29] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[03:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[03:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[03:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[03:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[03:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[03:24:38] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[03:24:39] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-ammopress/port-1.20.1/build/reports/problems/problems-report.html
+BUILD SUCCESSFUL in 5m 9s
+6 actionable tasks: 1 executed, 5 up-to-date
+Configuration cache entry reused.
+
+The 1191 tests are the 1177 pre-existing tests plus the 14 AmmoPressGameTests of this slice.

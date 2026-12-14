@@ -1,0 +1,10 @@
+{
+  "block.hbm.machine_ammo_press": "弾薬作業台",
+  "block.hbm.machine_autocrafter": "自動作業台",
+  "container.hbm.ammo_press": "弾薬作業台",
+  "container.hbm.autocrafter": "自動作業台",
+  "tile.machine_ammo_press.name": "弾薬作業台",
+  "tile.machine_autocrafter.name": "自動作業台",
+  "container.machineAmmoPress": "弾薬作業台",
+  "container.autocrafter": "自動作業台"
+}

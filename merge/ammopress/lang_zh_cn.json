@@ -1,0 +1,10 @@
+{
+  "block.hbm.machine_ammo_press": "压弹机",
+  "block.hbm.machine_autocrafter": "自动工作台",
+  "container.hbm.ammo_press": "压弹机",
+  "container.hbm.autocrafter": "自动工作台",
+  "tile.machine_ammo_press.name": "压弹机",
+  "tile.machine_autocrafter.name": "自动工作台",
+  "container.machineAmmoPress": "压弹机",
+  "container.autocrafter": "自动工作台"
+}

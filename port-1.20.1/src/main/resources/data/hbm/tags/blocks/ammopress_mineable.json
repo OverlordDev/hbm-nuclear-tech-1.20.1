@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_ammo_press",
+    "hbm:machine_ammo_press_part",
+    "hbm:machine_autocrafter"
+  ]
+}

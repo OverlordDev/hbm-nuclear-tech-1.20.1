@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "along_z=false": {
+      "model": "hbm:block/machine_ammo_press"
+    },
+    "along_z=true": {
+      "model": "hbm:block/machine_ammo_press"
+    }
+  }
+}

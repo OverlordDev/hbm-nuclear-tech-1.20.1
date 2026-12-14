@@ -255,6 +255,7 @@
     "#hbm:explosives_mineable",
     "#hbm:nukebombs_mineable",
     "#hbm:utilmachines_mineable",
+    "#hbm:ammopress_mineable",
     "#hbm:compactlauncher_pickaxe"
   ]
 }

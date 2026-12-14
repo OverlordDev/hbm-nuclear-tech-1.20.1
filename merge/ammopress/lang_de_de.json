@@ -1,0 +1,10 @@
+{
+  "block.hbm.machine_ammo_press": "Munitionspresse",
+  "block.hbm.machine_autocrafter": "Automatische Werkbank",
+  "container.hbm.ammo_press": "Munitionspresse",
+  "container.hbm.autocrafter": "Automatische Werkbank",
+  "tile.machine_ammo_press.name": "Munitionspresse",
+  "tile.machine_autocrafter.name": "Automatische Werkbank",
+  "container.machineAmmoPress": "Munitionspresse",
+  "container.autocrafter": "Automatische Werkbank"
+}
