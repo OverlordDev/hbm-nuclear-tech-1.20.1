@@ -3350,5 +3350,14 @@
   "pa.crash_norecipe": "No recipe!",
   "pa.crash_norecipe.desc": "The particle entered a detector$with an invalid set of inputs.$Ensure the particle source inputs$match a valid recipe.",
   "pa.crash_underspeed": "Underspeed!",
-  "pa.crash_underspeed.desc": "The particle entered a detector$with insufficient speed to perform$the current recipe. Ensure the$accelerator is configured$correctly for the recipe."
+  "pa.crash_underspeed.desc": "The particle entered a detector$with insufficient speed to perform$the current recipe. Ensure the$accelerator is configured$correctly for the recipe.",
+  "block.hbm.drone_dock": "Logistics Drone Dock",
+  "block.hbm.drone_crate_provider": "Logistics Provider Crate",
+  "block.hbm.drone_crate_requester": "Logistics Requester Crate",
+  "block.hbm.drone_waypoint": "Transport Drone Waypoint",
+  "block.hbm.drone_waypoint_request": "Logistics Drone Waypoint",
+  "item.hbm.drone_linker": "Transport Drone Linker",
+  "container.hbm.droneDock": "Dock",
+  "container.hbm.droneProvider": "Provider",
+  "container.hbm.droneRequester": "Requester"
 }

@@ -3371,5 +3371,14 @@
   "pa.crash_norecipe": "Sem receita!",
   "pa.crash_norecipe.desc": "A partícula entrou em um detector$com um conjunto inválido de entradas.$Certifique-se de que as entradas da$fonte de partículas correspondem a uma$receita válida.",
   "pa.crash_underspeed": "Velocidade insuficiente!",
-  "pa.crash_underspeed.desc": "A partícula entrou em um detector$com velocidade insuficiente para realizar$a receita atual. Certifique-se de que$o acelerador está configurado$corretamente para a receita."
+  "pa.crash_underspeed.desc": "A partícula entrou em um detector$com velocidade insuficiente para realizar$a receita atual. Certifique-se de que$o acelerador está configurado$corretamente para a receita.",
+  "block.hbm.drone_dock": "Docagem de Drone Logístico",
+  "block.hbm.drone_crate_provider": "Caixa Provedora Logística",
+  "block.hbm.drone_crate_requester": "Caixa Solicitadora Logística",
+  "block.hbm.drone_waypoint": "Ponto de Rota de Drone de Transporte",
+  "block.hbm.drone_waypoint_request": "Ponto de Rota de Drone Logístico",
+  "item.hbm.drone_linker": "Vinculador de Drones de Transporte",
+  "container.hbm.droneDock": "Doca",
+  "container.hbm.droneProvider": "Fornecedor",
+  "container.hbm.droneRequester": "Solicitador"
 }

@@ -305,6 +305,7 @@
     "#hbm:coils1_mineable",
     "#hbm:cm1_mineable",
     "#hbm:pneumatic1_mineable",
-    "#hbm:pa1_mineable"
+    "#hbm:pa1_mineable",
+    "#hbm:drone1_mineable"
   ]
 }
