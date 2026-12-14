@@ -1,0 +1,7 @@
+Annihilator / force field lang fragments
+Source: 1.7.10 assets/hbm/lang/*.lang, keys tile.machine_annihilator.name,
+container.annihilator, tile.machine_forcefield.name, container.forceField.
+
+fr_fr: en_US fallback for block.hbm.machine_annihilator (tile.machine_annihilator.name), container.hbm.annihilator (container.annihilator), block.hbm.machine_forcefield (tile.machine_forcefield.name), container.hbm.forceField (container.forceField)
+it_it: en_US fallback for block.hbm.machine_annihilator (tile.machine_annihilator.name), container.hbm.annihilator (container.annihilator)
+pl_pl: en_US fallback for block.hbm.machine_annihilator (tile.machine_annihilator.name), container.hbm.annihilator (container.annihilator)

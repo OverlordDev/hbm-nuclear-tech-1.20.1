@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_annihilator"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_annihilator"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_annihilator"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_annihilator"
+    }
+  }
+}

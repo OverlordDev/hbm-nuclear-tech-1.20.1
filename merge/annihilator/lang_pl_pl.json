@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_annihilator": "Annihilator",
+  "container.hbm.annihilator": "Annihilator",
+  "block.hbm.machine_forcefield": "Forcefield Emitter",
+  "container.hbm.forceField": "Emiter pola siłowego"
+}
