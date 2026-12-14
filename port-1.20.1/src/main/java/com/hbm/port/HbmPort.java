@@ -97,6 +97,7 @@ import com.hbm.port.machine.pwr.PwrRegistration;
 import com.hbm.port.machine.radutil.RadUtilRegistration;
 import com.hbm.port.machine.satellite.SatelliteRegistration;
 import com.hbm.port.machine.silex.SilexRegistration;
+import com.hbm.port.machine.slopperradiolysis.SlopperRadiolysisRegistration;
 import com.hbm.port.machine.turret.TurretRegistration;
 import com.hbm.port.machine.utilmachines.UtilMachinesRegistration;
 import com.hbm.port.machine.workshop.WorkshopRegistration;
@@ -341,6 +342,7 @@ public class HbmPort {
         RadUtilRegistration.register(modBus);
         SatelliteRegistration.register(modBus);
         SilexRegistration.register(modBus);
+        SlopperRadiolysisRegistration.register(modBus);
         TurretRegistration.register(modBus);
         UtilMachinesRegistration.register(modBus);
         WorkshopRegistration.register(modBus);

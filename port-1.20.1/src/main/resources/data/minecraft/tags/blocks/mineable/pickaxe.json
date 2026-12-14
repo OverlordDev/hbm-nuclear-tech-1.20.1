@@ -262,6 +262,7 @@
     "#hbm:cyclotron_mineable",
     "#hbm:excavator_mineable",
     "#hbm:mininglaser_mineable",
-    "#hbm:chemfactory_mineable"
+    "#hbm:chemfactory_mineable",
+    "#hbm:slopper_radiolysis_mineable"
   ]
 }
