@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "COLLOID",
+    "amount": 500
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "WATER",
+    "amount": 500
+  },
+  "solid": {
+    "item": "hbm:dust"
+  },
+  "solid_count": 1
+}

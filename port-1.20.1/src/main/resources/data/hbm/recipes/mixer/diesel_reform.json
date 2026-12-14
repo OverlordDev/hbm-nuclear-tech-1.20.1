@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "DIESEL_REFORM",
+    "amount": 1000
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "DIESEL",
+    "amount": 900
+  },
+  "input2": {
+    "fluid": "REFORMATE",
+    "amount": 100
+  }
+}

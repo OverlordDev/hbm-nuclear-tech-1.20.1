@@ -1,0 +1,23 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "FISHOIL",
+    "amount": 100
+  },
+  "duration": 50,
+  "solid": [
+    {
+      "item": "minecraft:cod"
+    },
+    {
+      "item": "minecraft:salmon"
+    },
+    {
+      "item": "minecraft:tropical_fish"
+    },
+    {
+      "item": "minecraft:pufferfish"
+    }
+  ],
+  "solid_count": 1
+}

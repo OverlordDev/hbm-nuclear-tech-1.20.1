@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "ALUMINA",
+    "amount": 200
+  },
+  "duration": 40,
+  "input1": {
+    "fluid": "SODIUM_ALUMINATE",
+    "amount": 150
+  },
+  "solid": {
+    "tag": "forge:dusts/fluorite"
+  },
+  "solid_count": 3
+}

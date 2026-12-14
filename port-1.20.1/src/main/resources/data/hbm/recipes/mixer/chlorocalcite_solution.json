@@ -1,0 +1,20 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "CHLOROCALCITE_SOLUTION",
+    "amount": 500
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "WATER",
+    "amount": 250
+  },
+  "input2": {
+    "fluid": "NITRIC_ACID",
+    "amount": 250
+  },
+  "solid": {
+    "item": "hbm:powder_chlorocalcite"
+  },
+  "solid_count": 1
+}

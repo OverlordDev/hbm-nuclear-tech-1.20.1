@@ -1,0 +1,20 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "MUSTARDGAS",
+    "amount": 1000
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "REFORMGAS",
+    "amount": 750
+  },
+  "input2": {
+    "fluid": "CHLORINE",
+    "amount": 250
+  },
+  "solid": {
+    "tag": "forge:dusts/sulfur"
+  },
+  "solid_count": 1
+}

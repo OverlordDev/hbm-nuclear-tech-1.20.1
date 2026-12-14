@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "LUBRICANT",
+    "amount": 1000
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "SUNFLOWEROIL",
+    "amount": 800
+  },
+  "input2": {
+    "fluid": "ETHANOL",
+    "amount": 200
+  }
+}

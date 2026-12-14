@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "OXYHYDROGEN",
+    "amount": 1000
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "HYDROGEN",
+    "amount": 500
+  },
+  "input2": {
+    "fluid": "OXYGEN",
+    "amount": 500
+  }
+}

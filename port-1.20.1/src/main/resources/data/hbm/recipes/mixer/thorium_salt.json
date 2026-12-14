@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "THORIUM_SALT",
+    "amount": 1000
+  },
+  "duration": 30,
+  "input1": {
+    "fluid": "CHLORINE",
+    "amount": 1000
+  },
+  "solid": {
+    "tag": "forge:dusts/thorium"
+  },
+  "solid_count": 1
+}

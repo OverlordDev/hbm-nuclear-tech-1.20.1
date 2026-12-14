@@ -1,0 +1,20 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "SCHRABIDIC",
+    "amount": 16000
+  },
+  "duration": 100,
+  "input1": {
+    "fluid": "SAS3",
+    "amount": 8000
+  },
+  "input2": {
+    "fluid": "PEROXIDE",
+    "amount": 6000
+  },
+  "solid": {
+    "item": "hbm:pellet_charged"
+  },
+  "solid_count": 1
+}

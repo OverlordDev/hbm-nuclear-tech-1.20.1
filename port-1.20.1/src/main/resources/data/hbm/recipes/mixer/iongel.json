@@ -1,0 +1,20 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "IONGEL",
+    "amount": 1000
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "WATER",
+    "amount": 1000
+  },
+  "input2": {
+    "fluid": "HYDROGEN",
+    "amount": 200
+  },
+  "solid": {
+    "item": "hbm:pellet_charged"
+  },
+  "solid_count": 1
+}

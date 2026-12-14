@@ -1,0 +1,55 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor_tantalium"
+      },
+      "count": 16
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller_chassis"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 4
+    }
+  ],
+  "solder": [
+    {
+      "ingredient": {
+        "item": "hbm:wire_fine_lead"
+      },
+      "count": 16
+    }
+  ],
+  "fluid": {
+    "fluid": "PERFLUOROMETHYL",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:circuit_controller",
+    "count": 1
+  },
+  "duration": 400,
+  "consumption": 15000
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "NITAN",
+    "amount": 1000
+  },
+  "duration": 50,
+  "input1": {
+    "fluid": "KEROSENE",
+    "amount": 600
+  },
+  "input2": {
+    "fluid": "MERCURY",
+    "amount": 200
+  },
+  "solid": {
+    "item": "hbm:powder_nitan_mix"
+  },
+  "solid_count": 1
+}

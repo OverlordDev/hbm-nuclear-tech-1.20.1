@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "SALIENT",
+    "amount": 1000
+  },
+  "duration": 20,
+  "input1": {
+    "fluid": "SEEDSLURRY",
+    "amount": 500
+  },
+  "input2": {
+    "fluid": "BLOOD",
+    "amount": 500
+  }
+}

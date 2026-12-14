@@ -1,0 +1,49 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 4
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_pcb"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 2
+    }
+  ],
+  "solder": [
+    {
+      "ingredient": {
+        "item": "hbm:wire_fine_lead"
+      },
+      "count": 8
+    }
+  ],
+  "fluid": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:circuit_advanced",
+    "count": 1
+  },
+  "duration": 300,
+  "consumption": 1000
+}
