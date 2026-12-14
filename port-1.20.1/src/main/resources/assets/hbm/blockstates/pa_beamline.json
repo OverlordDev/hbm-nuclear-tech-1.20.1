@@ -1,0 +1,36 @@
+{
+    "variants": {
+        "pa_facing=east,window=false": {
+            "model": "hbm:block/pa_beamline",
+            "y": 0
+        },
+        "pa_facing=south,window=false": {
+            "model": "hbm:block/pa_beamline",
+            "y": 90
+        },
+        "pa_facing=west,window=false": {
+            "model": "hbm:block/pa_beamline",
+            "y": 180
+        },
+        "pa_facing=north,window=false": {
+            "model": "hbm:block/pa_beamline",
+            "y": 270
+        },
+        "pa_facing=east,window=true": {
+            "model": "hbm:block/pa_beamline_window",
+            "y": 0
+        },
+        "pa_facing=south,window=true": {
+            "model": "hbm:block/pa_beamline_window",
+            "y": 90
+        },
+        "pa_facing=west,window=true": {
+            "model": "hbm:block/pa_beamline_window",
+            "y": 180
+        },
+        "pa_facing=north,window=true": {
+            "model": "hbm:block/pa_beamline_window",
+            "y": 270
+        }
+    }
+}

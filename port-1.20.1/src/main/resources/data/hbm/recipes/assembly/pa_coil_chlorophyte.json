@@ -1,0 +1,28 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:wire_dense_copper"
+            },
+            "count": 64
+        },
+        {
+            "ingredient": {
+                "item": "hbm:wire_dense_copper"
+            },
+            "count": 64
+        },
+        {
+            "ingredient": {
+                "item": "hbm:powder_chlorophyte"
+            },
+            "count": 16
+        }
+    ],
+    "output": {
+        "item": "hbm:pa_coil_chlorophyte"
+    },
+    "duration": 400,
+    "power": 100
+}

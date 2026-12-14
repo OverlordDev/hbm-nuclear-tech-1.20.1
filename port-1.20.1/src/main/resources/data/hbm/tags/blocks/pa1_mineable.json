@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:pa_source",
+        "hbm:pa_detector",
+        "hbm:pa_dipole",
+        "hbm:pa_quadrupole",
+        "hbm:pa_rfc",
+        "hbm:pa_beamline",
+        "hbm:pa_part"
+    ]
+}

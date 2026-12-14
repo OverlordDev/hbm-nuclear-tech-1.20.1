@@ -1,0 +1,45 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:pa_beamline"
+            },
+            "count": 3
+        },
+        {
+            "ingredient": {
+                "item": "hbm:plate_cast_steel"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "item": "hbm:plate_copper"
+            },
+            "count": 64
+        },
+        {
+            "ingredient": [
+                {
+                    "item": "hbm:ingot_pc"
+                },
+                {
+                    "item": "hbm:ingot_pvc"
+                }
+            ],
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "item": "hbm:magnetron"
+            },
+            "count": 16
+        }
+    ],
+    "output": {
+        "item": "hbm:pa_rfc"
+    },
+    "duration": 400,
+    "power": 100
+}

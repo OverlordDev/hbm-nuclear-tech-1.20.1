@@ -1,0 +1,22 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:wire_dense_gold"
+            },
+            "count": 64
+        },
+        {
+            "ingredient": {
+                "item": "hbm:wire_dense_gold"
+            },
+            "count": 64
+        }
+    ],
+    "output": {
+        "item": "hbm:pa_coil_gold"
+    },
+    "duration": 400,
+    "power": 100
+}
