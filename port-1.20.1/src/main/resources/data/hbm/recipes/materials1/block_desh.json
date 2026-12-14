@@ -1,0 +1,17 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "###",
+        "###",
+        "###"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:ingot_desh"
+        }
+    },
+    "result": {
+        "item": "hbm:block_desh",
+        "count": 1
+    }
+}

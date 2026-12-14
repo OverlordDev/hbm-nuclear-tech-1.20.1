@@ -70,6 +70,7 @@ public final class HazardRegistry {
     public static final float TC99 = 2.75F;
     public static final float CO60 = 30.0F;
     public static final float SR90 = 15.0F;
+    public static final float AC227 = 30.0F;
 
     /** HOT hazard added to every hot PWR fuel rod in {@code registerPWRFuel}. */
     public static final float PWR_HOT = 5.0F;
@@ -148,6 +149,7 @@ public final class HazardRegistry {
             case "technetium" -> TC99;
             case "co60" -> CO60;
             case "sr90" -> SR90;
+            case "actinium" -> AC227;
             case "nuclear_waste" -> WASTE;
             default -> 0F;
         };

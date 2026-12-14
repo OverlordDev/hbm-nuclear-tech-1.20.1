@@ -1,0 +1,10 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["SSS", "DTD", "SSS"],
+    "key": {
+        "S": {"tag": "forge:ingots/steel"},
+        "D": {"tag": "forge:storage_blocks/desh"},
+        "T": {"tag": "forge:storage_blocks/tungsten"}
+    },
+    "result": {"item": "hbm:shimmer_head"}
+}

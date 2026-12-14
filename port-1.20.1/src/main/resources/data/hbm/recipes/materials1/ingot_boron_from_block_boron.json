@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:block_boron"
+        }
+    },
+    "result": {
+        "item": "hbm:ingot_boron",
+        "count": 9
+    }
+}

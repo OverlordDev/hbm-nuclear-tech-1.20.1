@@ -1,0 +1,15 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "#"
+    ],
+    "key": {
+        "#": {
+            "item": "hbm:block_fiberglass"
+        }
+    },
+    "result": {
+        "item": "hbm:ingot_fiberglass",
+        "count": 9
+    }
+}
