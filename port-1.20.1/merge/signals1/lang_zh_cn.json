@@ -1,0 +1,9 @@
+{
+    "block.hbm.radio_torch_controller": "无线红石信号控制器",
+    "block.hbm.radio_torch_counter": "无线红石物品计数器",
+    "block.hbm.radio_torch_logic": "无线红石逻辑接收器",
+    "block.hbm.radio_torch_reader": "无线红石信号读取器",
+    "block.hbm.radio_torch_receiver": "无线红石信号接收器",
+    "block.hbm.radio_torch_relay": "Redstone-over-Radio Calculation Relay",
+    "block.hbm.radio_torch_sender": "无线红石信号发射器"
+}

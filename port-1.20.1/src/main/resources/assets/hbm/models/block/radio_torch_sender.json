@@ -1,0 +1,6 @@
+{
+    "parent": "hbm:block/radio_torch",
+    "textures": {
+        "torch": "hbm:block/rtty_sender_off"
+    }
+}

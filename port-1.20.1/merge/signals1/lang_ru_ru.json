@@ -1,0 +1,9 @@
+{
+    "block.hbm.radio_torch_controller": "Редстоун-по-радио контроллер",
+    "block.hbm.radio_torch_counter": "Редстоун-по-радио счётчик предметов",
+    "block.hbm.radio_torch_logic": "Редстоун-по-радио логический приёмник",
+    "block.hbm.radio_torch_reader": "Редстоун-по-радио считыватель",
+    "block.hbm.radio_torch_receiver": "Редстоун-по-радио приёмник",
+    "block.hbm.radio_torch_relay": "Редстоун-по-радио расчётный ретранслятор",
+    "block.hbm.radio_torch_sender": "Редстоун-по-радио передатчик"
+}

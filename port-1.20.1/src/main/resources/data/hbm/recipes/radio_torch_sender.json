@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "G",
+        "R",
+        "I"
+    ],
+    "key": {
+        "G": {
+            "tag": "forge:dusts/glowstone"
+        },
+        "R": {
+            "item": "minecraft:redstone_torch"
+        },
+        "I": {
+            "tag": "forge:gems/quartz"
+        }
+    },
+    "result": {
+        "item": "hbm:radio_torch_sender",
+        "count": 4
+    }
+}

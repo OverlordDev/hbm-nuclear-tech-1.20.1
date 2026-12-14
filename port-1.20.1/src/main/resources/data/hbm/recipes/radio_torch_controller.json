@@ -1,0 +1,22 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " G ",
+        "IRI"
+    ],
+    "key": {
+        "G": {
+            "tag": "forge:dusts/glowstone"
+        },
+        "R": {
+            "item": "minecraft:redstone_torch"
+        },
+        "I": {
+            "item": "hbm:circuit_chip"
+        }
+    },
+    "result": {
+        "item": "hbm:radio_torch_controller",
+        "count": 4
+    }
+}

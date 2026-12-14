@@ -1,0 +1,9 @@
+{
+    "block.hbm.radio_torch_controller": "Redstone-over-Radio Controller",
+    "block.hbm.radio_torch_counter": "Redstone-over-Radio Itemzähler",
+    "block.hbm.radio_torch_logic": "Redstone-over-Radio Logikempfänger",
+    "block.hbm.radio_torch_reader": "Redstone-over-Radio Leser",
+    "block.hbm.radio_torch_receiver": "Redstone-over-Radio Empfänger",
+    "block.hbm.radio_torch_relay": "Redstone-over-Radio Berechnungsrelais",
+    "block.hbm.radio_torch_sender": "Redstone-over-Radio Sender"
+}

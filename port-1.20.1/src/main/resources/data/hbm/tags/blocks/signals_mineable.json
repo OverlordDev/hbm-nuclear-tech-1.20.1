@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:radio_torch_controller",
+        "hbm:radio_torch_counter",
+        "hbm:radio_torch_logic",
+        "hbm:radio_torch_reader",
+        "hbm:radio_torch_receiver",
+        "hbm:radio_torch_relay",
+        "hbm:radio_torch_sender"
+    ]
+}
