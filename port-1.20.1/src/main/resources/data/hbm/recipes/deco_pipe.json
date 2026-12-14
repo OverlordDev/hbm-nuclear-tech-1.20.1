@@ -1,0 +1,24 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:deco_pipe",
+        "count": 6
+    },
+    "pattern": [
+        "PP"
+    ],
+    "key": {
+        "P": {
+            "tag": "forge:pipes/steel"
+        }
+    },
+    "conditions": [
+        {
+            "type": "forge:not",
+            "value": {
+                "type": "forge:tag_empty",
+                "tag": "forge:pipes/steel"
+            }
+        }
+    ]
+}

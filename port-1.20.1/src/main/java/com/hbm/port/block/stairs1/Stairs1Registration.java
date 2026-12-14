@@ -49,15 +49,15 @@ public final class Stairs1Registration {
 
     static {
         visible("asphalt_stairs", AsphaltStairs::new);
-        stairs("brick_compound", Deco2Registration.BRICK_COMPOUND);
-        stairs("brick_ducrete", Deco2Registration.BRICK_DUCRETE);
-        stairs("brick_fire", HbmPort.BRICK_FIRE);
-        stairs("brick_light", Deco2Registration.BRICK_LIGHT);
-        stairs("brick_obsidian", Deco2Registration.BRICK_OBSIDIAN);
-        stairs("concrete_asbestos", Deco2Registration.CONCRETE_ASBESTOS);
-        stairs("ducrete_smooth", Deco2Registration.DUCRETE_SMOOTH);
-        stairs("ducrete", Deco2Registration.DUCRETE);
-        stairs("reinforced_brick", Deco2Registration.REINFORCED_BRICK);
+        stairs("brick_compound", 15F, 400F);
+        stairs("brick_ducrete", 15F, 750F);
+        stairs("brick_fire", 5F, 35F);
+        stairs("brick_light", 5F, 20F);
+        stairs("brick_obsidian", 15F, 120F);
+        stairs("concrete_asbestos", 15F, 150F);
+        stairs("ducrete_smooth", 20F, 500F);
+        stairs("ducrete", 20F, 500F);
+        stairs("reinforced_brick", 15F, 300F);
         visible("brick_asbestos_stairs", () -> new StoneStairs(5, 1000));
         visible("lightstone_bricks_stairs", () -> new StoneStairs(2, 15));
         visible("lightstone_tile_stairs", () -> new StoneStairs(2, 15));
@@ -77,8 +77,8 @@ public final class Stairs1Registration {
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) VISIBLE.forEach(event::accept);
     }
 
-    private static void stairs(String id, RegistryObject<Block> base) {
-        visible(id + "_stairs", () -> new StairBlock(() -> base.get().defaultBlockState(), Properties.copy(base.get())));
+    private static void stairs(String id, float hardness, float resistance) {
+        visible(id + "_stairs", () -> new StoneStairs(hardness, resistance));
     }
 
     private static void visible(String id, Supplier<Block> factory) {
@@ -123,8 +123,12 @@ public final class Stairs1Registration {
 
     static final class AsphaltStairs extends StairBlock {
         AsphaltStairs() {
-            super(() -> Deco2Registration.ASPHALT.get().defaultBlockState(), Properties.copy(Deco2Registration.ASPHALT.get()));
+            // Do not touch Deco2Registration.ASPHALT here: registry entry order between mods' DeferredRegisters is not fixed.
+            super(Blocks.STONE::defaultBlockState, Properties.of().strength(15F, 120F).sound(SoundType.STONE)
+                    .requiresCorrectToolForDrops());
         }
+
+        @Override public float getExplosionResistance() { return 120F; }
 
         @Override
         public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {

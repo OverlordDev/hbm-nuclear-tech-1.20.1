@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "axis=y": {
+            "model": "hbm:block/deco_pipe_marked"
+        },
+        "axis=x": {
+            "model": "hbm:block/deco_pipe_marked",
+            "x": 90,
+            "y": 90
+        },
+        "axis=z": {
+            "model": "hbm:block/deco_pipe_marked",
+            "x": 90
+        }
+    }
+}

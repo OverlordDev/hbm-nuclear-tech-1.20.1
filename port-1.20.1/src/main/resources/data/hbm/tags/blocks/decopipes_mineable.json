@@ -1,0 +1,29 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:deco_pipe",
+        "hbm:deco_pipe_rusted",
+        "hbm:deco_pipe_green",
+        "hbm:deco_pipe_green_rusted",
+        "hbm:deco_pipe_red",
+        "hbm:deco_pipe_marked",
+        "hbm:deco_pipe_rim",
+        "hbm:deco_pipe_rim_rusted",
+        "hbm:deco_pipe_rim_green",
+        "hbm:deco_pipe_rim_green_rusted",
+        "hbm:deco_pipe_rim_red",
+        "hbm:deco_pipe_rim_marked",
+        "hbm:deco_pipe_quad",
+        "hbm:deco_pipe_quad_rusted",
+        "hbm:deco_pipe_quad_green",
+        "hbm:deco_pipe_quad_green_rusted",
+        "hbm:deco_pipe_quad_red",
+        "hbm:deco_pipe_quad_marked",
+        "hbm:deco_pipe_framed",
+        "hbm:deco_pipe_framed_rusted",
+        "hbm:deco_pipe_framed_green",
+        "hbm:deco_pipe_framed_green_rusted",
+        "hbm:deco_pipe_framed_red",
+        "hbm:deco_pipe_framed_marked"
+    ]
+}

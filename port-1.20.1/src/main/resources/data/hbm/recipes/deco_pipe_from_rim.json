@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "result": {
+        "item": "hbm:deco_pipe",
+        "count": 1
+    },
+    "ingredients": [
+        {
+            "item": "hbm:deco_pipe_rim"
+        }
+    ]
+}

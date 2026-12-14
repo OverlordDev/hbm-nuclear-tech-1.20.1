@@ -1,0 +1,12 @@
+{
+    "type": "hbm:shredder",
+    "ingredient": {
+        "item": "hbm:deco_pipe"
+    },
+    "outputs": [
+        {
+            "item": "hbm:powder_steel",
+            "count": 1
+        }
+    ]
+}

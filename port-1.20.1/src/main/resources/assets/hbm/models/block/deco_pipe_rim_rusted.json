@@ -1,0 +1,13 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/blocks/deco_pipe_rim.obj",
+    "mtl_override": "hbm:models/blocks/deco_pipe_rusted.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "particle": "hbm:block/pipe_side_rusty"
+    }
+}

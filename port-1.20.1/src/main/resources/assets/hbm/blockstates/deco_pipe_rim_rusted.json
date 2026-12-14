@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "axis=y": {
+            "model": "hbm:block/deco_pipe_rim_rusted"
+        },
+        "axis=x": {
+            "model": "hbm:block/deco_pipe_rim_rusted",
+            "x": 90,
+            "y": 90
+        },
+        "axis=z": {
+            "model": "hbm:block/deco_pipe_rim_rusted",
+            "x": 90
+        }
+    }
+}
