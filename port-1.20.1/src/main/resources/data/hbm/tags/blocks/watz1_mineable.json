@@ -1,0 +1,11 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:watz",
+        "hbm:watz_element",
+        "hbm:watz_cooler",
+        "hbm:watz_end",
+        "hbm:watz_pump",
+        "hbm:struct_watz_core"
+    ]
+}

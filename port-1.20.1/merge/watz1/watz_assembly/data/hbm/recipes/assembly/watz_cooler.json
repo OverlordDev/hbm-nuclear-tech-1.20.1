@@ -1,0 +1,29 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:plate_cast_steel"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "item": "hbm:plate_cast_copper"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "item": "hbm:ingot_rubber"
+            },
+            "count": 2
+        }
+    ],
+    "output": {
+        "item": "hbm:watz_cooler",
+        "count": 3
+    },
+    "duration": 200,
+    "power": 100
+}

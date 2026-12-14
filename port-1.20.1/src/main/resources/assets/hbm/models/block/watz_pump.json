@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/watz_pump.obj",
+    "mtl_override": "hbm:models/block/watz_pump.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/block_steel"
+    }
+}
