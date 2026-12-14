@@ -1,0 +1,13 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/deco2/deco_toaster_wood.obj",
+    "mtl_override": "hbm:models/block/deco2/deco_toaster_wood.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/deco2/toaster_wood"
+    },
+    "render_type": "minecraft:cutout"
+}

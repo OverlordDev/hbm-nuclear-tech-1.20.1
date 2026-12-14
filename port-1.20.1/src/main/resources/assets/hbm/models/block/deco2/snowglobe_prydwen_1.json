@@ -1,0 +1,13 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/deco2/snowglobe_prydwen_1.obj",
+    "mtl_override": "hbm:models/block/deco2/snowglobe_prydwen_1.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/deco2/snowglobe"
+    },
+    "render_type": "minecraft:translucent"
+}

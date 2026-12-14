@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " P ",
+        "PIP",
+        " P "
+    ],
+    "key": {
+        "P": {
+            "tag": "forge:plates/steel"
+        },
+        "I": {
+            "item": "hbm:plate_polymer"
+        }
+    },
+    "result": {
+        "item": "hbm:filing_cabinet_steel"
+    }
+}

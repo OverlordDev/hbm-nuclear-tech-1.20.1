@@ -1,0 +1,20 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/deco2/deco_crt_broken",
+            "y": 0
+        },
+        "facing=east": {
+            "model": "hbm:block/deco2/deco_crt_broken",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "hbm:block/deco2/deco_crt_broken",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "hbm:block/deco2/deco_crt_broken",
+            "y": 270
+        }
+    }
+}

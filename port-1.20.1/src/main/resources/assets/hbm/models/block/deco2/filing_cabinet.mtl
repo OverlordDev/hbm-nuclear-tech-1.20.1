@@ -1,0 +1,12 @@
+newmtl Cabinet
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hbm:block/deco2/file_cabinet
+newmtl LowerDrawer
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hbm:block/deco2/file_cabinet
+newmtl UpperDrawer
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hbm:block/deco2/file_cabinet

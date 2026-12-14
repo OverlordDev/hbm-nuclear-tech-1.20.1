@@ -1,0 +1,21 @@
+{
+    "block.hbm.deco_crt": "老CRT显示屏",
+    "block.hbm.deco_crt_broken": "老CRT显示屏",
+    "block.hbm.deco_crt_blinking": "老CRT显示屏",
+    "block.hbm.deco_crt_bsod": "老CRT显示屏",
+    "block.hbm.deco_toaster": "坏掉的烤面包机",
+    "block.hbm.deco_toaster_steel": "坏掉的烤面包机",
+    "block.hbm.deco_toaster_wood": "坏掉的烤面包机",
+    "block.hbm.deco_computer": "IBM个人电脑300PL",
+    "block.hbm.filing_cabinet": "蒙尘的文件柜",
+    "block.hbm.filing_cabinet_steel": "钢制文件柜",
+    "block.hbm.skeleton_holder": "哦，那家伙已经死了",
+    "block.hbm.snowglobe": "雪景球",
+    "block.hbm.snowglobe_rivetcity": "雪景球",
+    "block.hbm.snowglobe_tenpennytower": "雪景球",
+    "block.hbm.snowglobe_lucky38": "雪景球",
+    "block.hbm.snowglobe_sierramadre": "雪景球",
+    "block.hbm.snowglobe_prydwen": "雪景球",
+    "block.hbm.pedestal": "物品基座",
+    "container.hbm.file_cabinet": "文件柜"
+}

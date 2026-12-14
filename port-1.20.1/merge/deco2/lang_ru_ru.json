@@ -1,0 +1,21 @@
+{
+    "block.hbm.deco_crt": "Старый ЭЛТ-экран",
+    "block.hbm.deco_crt_broken": "Старый ЭЛТ-экран",
+    "block.hbm.deco_crt_blinking": "Старый ЭЛТ-экран",
+    "block.hbm.deco_crt_bsod": "Старый ЭЛТ-экран",
+    "block.hbm.deco_toaster": "Сломанный тостер",
+    "block.hbm.deco_toaster_steel": "Сломанный тостер",
+    "block.hbm.deco_toaster_wood": "Сломанный тостер",
+    "block.hbm.deco_computer": "Персональный компьютер IBM 300PL",
+    "block.hbm.filing_cabinet": "Пыльный картотечный шкафчик",
+    "block.hbm.filing_cabinet_steel": "Стальной картотечный шкафчик",
+    "block.hbm.skeleton_holder": "О, это мёртвый парень",
+    "block.hbm.snowglobe": "Снежный шар",
+    "block.hbm.snowglobe_rivetcity": "Снежный шар",
+    "block.hbm.snowglobe_tenpennytower": "Снежный шар",
+    "block.hbm.snowglobe_lucky38": "Снежный шар",
+    "block.hbm.snowglobe_sierramadre": "Снежный шар",
+    "block.hbm.snowglobe_prydwen": "Снежный шар",
+    "block.hbm.pedestal": "Пьедестал",
+    "container.hbm.file_cabinet": "Картотечный шкафчик"
+}

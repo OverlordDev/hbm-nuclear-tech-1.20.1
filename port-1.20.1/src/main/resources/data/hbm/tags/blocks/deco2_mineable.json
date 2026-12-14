@@ -1,0 +1,17 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:deco_crt",
+        "hbm:deco_crt_broken",
+        "hbm:deco_crt_blinking",
+        "hbm:deco_crt_bsod",
+        "hbm:deco_toaster",
+        "hbm:deco_toaster_steel",
+        "hbm:deco_toaster_wood",
+        "hbm:deco_computer",
+        "hbm:filing_cabinet",
+        "hbm:filing_cabinet_steel",
+        "hbm:skeleton_holder",
+        "hbm:pedestal"
+    ]
+}
