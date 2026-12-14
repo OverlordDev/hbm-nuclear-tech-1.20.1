@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "side": "hbm:block/playground/nullstone_demo_2_wip",
+        "end": "hbm:block/playground/nullstone_demo_1_wip"
+    }
+}

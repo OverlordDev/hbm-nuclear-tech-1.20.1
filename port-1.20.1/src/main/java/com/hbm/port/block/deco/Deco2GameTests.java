@@ -460,11 +460,8 @@ public class Deco2GameTests {
             helper.fail("brick_asbestos needs the unported BlockOutgas system and must stay absent");
             return;
         }
-        if (BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(HbmPort.MOD_ID, "brick_forgotten"))) {
-            helper.fail("brick_forgotten needs the unported forgotten-brick mechanics and must stay absent");
-            return;
-        }
         Object[][] existing = {
+                {"brick_forgotten", com.hbm.port.block.jungle.JungleRegistration.FORGOTTEN.get()},
                 {"reinforced_stone", DecoRegistration.REINFORCED_STONE.get()},
                 {"concrete", DecoRegistration.CONCRETE.get()},
                 {"concrete_smooth", DecoRegistration.CONCRETE_SMOOTH.get()},

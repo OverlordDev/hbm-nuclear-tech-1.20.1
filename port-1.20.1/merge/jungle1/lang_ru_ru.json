@@ -1,0 +1,13 @@
+{
+    "block.hbm.brick_forgotten": "Блок",
+    "block.hbm.brick_jungle_circle": "Круг Механиста",
+    "block.hbm.brick_jungle_fragile": "Хрупкие энаргитовые кирпичи",
+    "block.hbm.brick_jungle_glyph": "Энаргитовые кирпичи с глифами",
+    "block.hbm.brick_jungle_mystic": "Магические энаргитовые кирпичи",
+    "block.hbm.brick_jungle_ooze": "Радиоактивные энаргитовые кирпичи",
+    "block.hbm.brick_jungle_trap": "Энаргитовые кирпичи-ловушка",
+    "block.hbm.brick_red": "Кирпичи красной комнаты",
+    "item.hbm.key_red": "Красный ключ",
+    "item.hbm.key_red_cracked": "Сломанный ключ",
+    "item.hbm.mech_key": "Большой серебряный ключ"
+}

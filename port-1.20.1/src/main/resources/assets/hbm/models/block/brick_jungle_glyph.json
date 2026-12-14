@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "side": "hbm:block/brick_jungle_glyph_0",
+        "end": "hbm:block/brick_jungle"
+    }
+}
