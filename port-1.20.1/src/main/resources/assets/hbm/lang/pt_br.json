@@ -2684,5 +2684,9 @@
   "block.hbm.icf_laser_component.turbo": "Turboalimentador de Laser ICF",
   "block.hbm.struct_icf_core": "Componente Central do Reator de Fusão por Confinamento Inercial",
   "container.hbm.machineICF": "ICF",
-  "hbmfluid.trait.coolantICF": "Refrigerante do ICF"
+  "hbmfluid.trait.coolantICF": "Refrigerante do ICF",
+  "block.hbm.machine_epress": "Prensa Elétrica",
+  "block.hbm.machine_exposure_chamber": "Câmara de Exposição",
+  "container.hbm.epress": "Prensa Elétrica",
+  "container.hbm.exposureChamber": "Câmara de Exposição"
 }

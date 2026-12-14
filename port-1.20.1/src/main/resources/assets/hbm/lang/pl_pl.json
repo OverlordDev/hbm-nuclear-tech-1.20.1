@@ -2671,5 +2671,9 @@
   "block.hbm.icf_laser_component.turbo": "ICF Laser Turbocharger",
   "block.hbm.struct_icf_core": "Inertial Confinement Fusion Reactor Core Component",
   "container.hbm.machineICF": "ICF",
-  "hbmfluid.trait.coolantICF": "ICF Coolant"
+  "hbmfluid.trait.coolantICF": "ICF Coolant",
+  "block.hbm.machine_epress": "Electric Press",
+  "block.hbm.machine_exposure_chamber": "Exposure Chamber",
+  "container.hbm.epress": "Prasa elektryczna",
+  "container.hbm.exposureChamber": "Exposure Chamber"
 }

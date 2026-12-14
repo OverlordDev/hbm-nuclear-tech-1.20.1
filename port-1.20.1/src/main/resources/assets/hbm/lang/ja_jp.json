@@ -2682,5 +2682,9 @@
   "block.hbm.icf_laser_component.turbo": "ICFレーザー用高速充電部品",
   "block.hbm.struct_icf_core": "慣性閉じ込め核融合炉（ICF）コア部品",
   "container.hbm.machineICF": "ICF",
-  "hbmfluid.trait.coolantICF": "ICF冷却材"
+  "hbmfluid.trait.coolantICF": "ICF冷却材",
+  "block.hbm.machine_epress": "電気式プレス機",
+  "block.hbm.machine_exposure_chamber": "粒子露光室",
+  "container.hbm.epress": "電気式プレス機",
+  "container.hbm.exposureChamber": "粒子露光室"
 }

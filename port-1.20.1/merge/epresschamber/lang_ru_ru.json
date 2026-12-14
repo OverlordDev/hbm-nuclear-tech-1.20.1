@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_epress": "Электрический пресс",
+  "block.hbm.machine_exposure_chamber": "Камера облучения частицами",
+  "container.hbm.epress": "Электрический пресс",
+  "container.hbm.exposureChamber": "Камера облучения частицами"
+}

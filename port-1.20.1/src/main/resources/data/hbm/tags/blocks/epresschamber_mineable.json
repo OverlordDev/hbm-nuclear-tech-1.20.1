@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_epress",
+    "hbm:machine_epress_part",
+    "hbm:machine_exposure_chamber",
+    "hbm:machine_exposure_chamber_part"
+  ]
+}

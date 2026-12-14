@@ -2682,5 +2682,9 @@
   "block.hbm.icf_laser_component.turbo": "ICF-Laser-Turbolader",
   "block.hbm.struct_icf_core": "Trägheitsfusionsreaktor-Kernkomponente",
   "container.hbm.machineICF": "ICF",
-  "hbmfluid.trait.coolantICF": "ICF Coolant"
+  "hbmfluid.trait.coolantICF": "ICF Coolant",
+  "block.hbm.machine_epress": "Hydraulische Presse",
+  "block.hbm.machine_exposure_chamber": "Bestrahlungskammer",
+  "container.hbm.epress": "Hydraulische Presse",
+  "container.hbm.exposureChamber": "Bestrahlungskammer"
 }

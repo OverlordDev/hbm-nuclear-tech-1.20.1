@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_exposure_chamber"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_exposure_chamber"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_exposure_chamber"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_exposure_chamber"
+    }
+  }
+}

@@ -2682,5 +2682,9 @@
   "block.hbm.icf_laser_component.turbo": "ICF激光器涡轮增压器",
   "block.hbm.struct_icf_core": "ICF反应堆核心组件",
   "container.hbm.machineICF": "ICF反应堆",
-  "hbmfluid.trait.coolantICF": "ICF反应堆冷却剂"
+  "hbmfluid.trait.coolantICF": "ICF反应堆冷却剂",
+  "block.hbm.machine_epress": "电动锻压机",
+  "block.hbm.machine_exposure_chamber": "辐照舱",
+  "container.hbm.epress": "电动锻压机",
+  "container.hbm.exposureChamber": "辐照舱"
 }

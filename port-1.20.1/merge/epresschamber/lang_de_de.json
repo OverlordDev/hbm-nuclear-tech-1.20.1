@@ -1,0 +1,6 @@
+{
+  "block.hbm.machine_epress": "Hydraulische Presse",
+  "block.hbm.machine_exposure_chamber": "Bestrahlungskammer",
+  "container.hbm.epress": "Hydraulische Presse",
+  "container.hbm.exposureChamber": "Bestrahlungskammer"
+}

@@ -2682,5 +2682,9 @@
   "block.hbm.icf_laser_component.turbo": "Турбопідсилювач лазера ICF",
   "block.hbm.struct_icf_core": "Основний компонент термоядерного реактора з інерційним утриманням плазми",
   "container.hbm.machineICF": "ICF",
-  "hbmfluid.trait.coolantICF": "Охолоджувач ICF"
+  "hbmfluid.trait.coolantICF": "Охолоджувач ICF",
+  "block.hbm.machine_epress": "Електричний прес",
+  "block.hbm.machine_exposure_chamber": "Камера опромінювання частинками",
+  "container.hbm.epress": "Електричний прес",
+  "container.hbm.exposureChamber": "Камера опромінювання частинками"
 }

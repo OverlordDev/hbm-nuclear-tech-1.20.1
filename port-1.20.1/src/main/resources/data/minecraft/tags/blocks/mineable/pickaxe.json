@@ -272,6 +272,7 @@
     "#hbm:annihilator_mineable",
     "#hbm:deuterium_mineable",
     "#hbm:icfsystem_mineable",
-    "#hbm:keyforgemisc_mineable"
+    "#hbm:keyforgemisc_mineable",
+    "#hbm:epresschamber_mineable"
   ]
 }
