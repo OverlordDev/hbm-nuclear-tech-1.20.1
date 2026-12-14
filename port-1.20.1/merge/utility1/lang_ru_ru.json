@@ -1,0 +1,16 @@
+{
+  "block.hbm.rad_absorber": "Поглотитель радиации",
+  "block.hbm.rad_absorber_red": "Усовершенствованный поглотитель радиации",
+  "block.hbm.rad_absorber_green": "Элитный поглотитель радиации",
+  "block.hbm.rad_absorber_pink": "Продвинутый поглотитель радиации",
+  "block.hbm.crate_steel": "Стальной ящик",
+  "block.hbm.machine_waste_drum": "Бочка с отработанным топливом",
+  "block.hbm.mass_storage": "Накопительный блок",
+  "block.hbm.mass_storage_desh": "Накопительный блок",
+  "block.hbm.mass_storage_alloy": "Накопительный блок",
+  "block.hbm.mass_storage_wood": "Накопительный блок",
+  "block.hbm.machine_well": "Нефтяная вышка",
+  "block.hbm.heater_electric": "Электрический нагреватель",
+  "block.hbm.heater_oilburner": "Жидкостный нагреватель",
+  "block.hbm.geiger": "Счётчик Гейгера"
+}

@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:rad_absorber",
+    "hbm:rad_absorber_red",
+    "hbm:rad_absorber_green",
+    "hbm:rad_absorber_pink",
+    "hbm:crate_steel",
+    "hbm:machine_waste_drum",
+    "hbm:mass_storage",
+    "hbm:mass_storage_desh",
+    "hbm:mass_storage_alloy",
+    "hbm:mass_storage_wood",
+    "hbm:machine_well",
+    "hbm:heater_electric",
+    "hbm:heater_oilburner",
+    "hbm:geiger",
+    "hbm:utility_part"
+  ]
+}

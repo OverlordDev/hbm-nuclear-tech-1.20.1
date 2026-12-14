@@ -1,0 +1,10 @@
+{
+  "loader": "forge:obj",
+  "model": "hbm:models/utility/heater_electric.obj",
+  "mtl_override": "hbm:models/utility/heater_electric.mtl",
+  "automatic_culling": false,
+  "flip_v": true,
+  "textures": {
+    "particle": "hbm:block/utility/electric_heater"
+  }
+}

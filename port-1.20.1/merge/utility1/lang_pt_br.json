@@ -1,0 +1,16 @@
+{
+  "block.hbm.rad_absorber": "Absorvedor de Radiação",
+  "block.hbm.rad_absorber_red": "Absorvedor de Radiação Aprimorado",
+  "block.hbm.rad_absorber_green": "Absorvedor de Radiação Avançado",
+  "block.hbm.rad_absorber_pink": "Absorvedor de Radiação de Elite",
+  "block.hbm.crate_steel": "Caixa de Aço",
+  "block.hbm.machine_waste_drum": "Tambor de Piscina de Combustível Gasto",
+  "block.hbm.mass_storage": "Unidade de Armazenamento de Massa",
+  "block.hbm.mass_storage_desh": "Unidade de Armazenamento de Massa",
+  "block.hbm.mass_storage_alloy": "Unidade de Armazenamento de Massa",
+  "block.hbm.mass_storage_wood": "Unidade de Armazenamento de Massa",
+  "block.hbm.machine_well": "Torre de Extração de Petróleo",
+  "block.hbm.heater_electric": "Aquecedor Elétrico",
+  "block.hbm.heater_oilburner": "Queimador de Fluidos",
+  "block.hbm.geiger": "Contador Geiger"
+}

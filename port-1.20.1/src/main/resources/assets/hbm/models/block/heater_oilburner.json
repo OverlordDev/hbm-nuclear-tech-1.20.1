@@ -1,0 +1,10 @@
+{
+  "loader": "forge:obj",
+  "model": "hbm:models/utility/heater_oilburner.obj",
+  "mtl_override": "hbm:models/utility/heater_oilburner.mtl",
+  "automatic_culling": false,
+  "flip_v": true,
+  "textures": {
+    "particle": "hbm:block/utility/oilburner"
+  }
+}

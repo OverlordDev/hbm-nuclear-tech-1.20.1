@@ -244,5 +244,70 @@
         "stream": false
       }
     ]
+  },
+  "utility.crateopen": {
+    "sounds": [
+      "hbm:utility/crateopen"
+    ]
+  },
+  "utility.crateclose": {
+    "sounds": [
+      "hbm:utility/crateclose"
+    ]
+  },
+  "utility.storageopen": {
+    "sounds": [
+      "hbm:utility/storageopen"
+    ]
+  },
+  "utility.storageclose": {
+    "sounds": [
+      "hbm:utility/storageclose"
+    ]
+  },
+  "utility.electrichum": {
+    "sounds": [
+      "hbm:utility/electrichum"
+    ]
+  },
+  "utility.techboop": {
+    "sounds": [
+      "hbm:utility/techboop"
+    ]
+  },
+  "utility.upgradeplug": {
+    "sounds": [
+      "hbm:utility/upgradeplug"
+    ]
+  },
+  "utility.geiger1": {
+    "sounds": [
+      "hbm:utility/geiger1"
+    ]
+  },
+  "utility.geiger2": {
+    "sounds": [
+      "hbm:utility/geiger2"
+    ]
+  },
+  "utility.geiger3": {
+    "sounds": [
+      "hbm:utility/geiger3"
+    ]
+  },
+  "utility.geiger4": {
+    "sounds": [
+      "hbm:utility/geiger4"
+    ]
+  },
+  "utility.geiger5": {
+    "sounds": [
+      "hbm:utility/geiger5"
+    ]
+  },
+  "utility.geiger6": {
+    "sounds": [
+      "hbm:utility/geiger6"
+    ]
   }
 }
