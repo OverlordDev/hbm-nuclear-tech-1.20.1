@@ -1,0 +1,7 @@
+newmtl anvil
+Kd 1.000000 1.000000 1.000000
+map_Kd hbm:block/anvil_steel
+
+newmtl top
+Kd 1.000000 1.000000 1.000000
+map_Kd hbm:block/anvil_murky

@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "UUU",
+        "UAU",
+        "UUU"
+    ],
+    "key": {
+        "U": {
+            "item": "hbm:undefined"
+        },
+        "A": {
+            "item": "hbm:anvil_steel"
+        }
+    },
+    "result": {
+        "item": "hbm:anvil_murky"
+    }
+}

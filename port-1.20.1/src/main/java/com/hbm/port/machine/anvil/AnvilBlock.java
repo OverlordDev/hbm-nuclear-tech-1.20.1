@@ -35,6 +35,13 @@ import net.minecraftforge.network.NetworkHooks;
 public class AnvilBlock extends FallingBlock {
     public static final int TIER_IRON = 1;
     public static final int TIER_STEEL = 2;
+    public static final int TIER_OIL = 3;
+    public static final int TIER_NUCLEAR = 4;
+    public static final int TIER_RBMK = 5;
+    public static final int TIER_FUSION = 6;
+    public static final int TIER_PARTICLE = 7;
+    public static final int TIER_GERALD = 8;
+    public static final int TIER_MURKY = 1916169;
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape SHAPE_NS = Shapes.box(0.0D, 0.0D, 0.25D, 1.0D, 0.75D, 0.75D);
     private static final VoxelShape SHAPE_EW = Shapes.box(0.25D, 0.0D, 0.0D, 0.75D, 0.75D, 1.0D);
