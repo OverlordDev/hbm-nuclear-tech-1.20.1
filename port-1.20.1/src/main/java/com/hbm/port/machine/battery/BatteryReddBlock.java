@@ -1,0 +1,50 @@
+package com.hbm.port.machine.battery;
+
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
+/**
+ * Port of {@code com.hbm.blocks.network.MachineBatteryREDD}: the 10 x 5 x 9 dummyable FEnSU core.
+ * {@code ModBlocks.machine_battery_redd} is Material.iron, hardness 5, resistance 10 and uses the
+ * {@code block_steel} texture; the original spinning TESR is not ported (the exact rotation speed
+ * formula is kept as {@link BatteryReddEntity#getSpeed()}).
+ */
+public class BatteryReddBlock extends BatteryMultiblockBlock {
+
+    public BatteryReddBlock(Properties properties) {
+        super(BatteryLayout.Kind.REDD, properties);
+    }
+
+    @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+
+    @Override @Nullable public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new BatteryReddEntity(pos, state);
+    }
+
+    @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? null
+                : createTickerHelper(type, BatteryRegistration.BATTERY_REDD_ENTITY.get(), BatteryReddEntity::serverTick);
+    }
+
+    @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        if (player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof BatteryReddEntity redd) player.openMenu(redd);
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    @Override public boolean hasAnalogOutputSignal(BlockState state) { return true; }
+
+    @Override public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof BatteryReddEntity redd ? redd.getComparatorPower() : 0;
+    }
+}

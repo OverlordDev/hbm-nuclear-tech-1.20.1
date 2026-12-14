@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "hbm:block/battery_schrabidium_front",
+    "top": "hbm:block/battery_schrabidium_top",
+    "bottom": "hbm:block/battery_schrabidium_top",
+    "side": "hbm:block/battery_schrabidium_side"
+  }
+}
