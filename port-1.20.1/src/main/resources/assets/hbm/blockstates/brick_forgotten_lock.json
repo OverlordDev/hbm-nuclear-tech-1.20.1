@@ -1,0 +1,13 @@
+{
+    "variants": {
+        "meta=0": {
+            "model": "hbm:block/brick_forgotten_lock"
+        },
+        "meta=1": {
+            "model": "hbm:block/brick_forgotten_lock_1"
+        },
+        "meta=2": {
+            "model": "hbm:block/brick_forgotten_lock_2"
+        }
+    }
+}

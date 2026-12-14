@@ -1,0 +1,41 @@
+{
+    "parent": "hbm:block/brick_forgotten",
+    "overrides": [
+        {
+            "predicate": {
+                "hbm:meta": 0.06666666666666667
+            },
+            "model": "hbm:block/brick_forgotten_1"
+        },
+        {
+            "predicate": {
+                "hbm:meta": 0.13333333333333333
+            },
+            "model": "hbm:block/brick_forgotten_2"
+        },
+        {
+            "predicate": {
+                "hbm:meta": 0.2
+            },
+            "model": "hbm:block/brick_forgotten_3"
+        },
+        {
+            "predicate": {
+                "hbm:meta": 0.26666666666666666
+            },
+            "model": "hbm:block/brick_forgotten_4"
+        },
+        {
+            "predicate": {
+                "hbm:meta": 0.3333333333333333
+            },
+            "model": "hbm:block/brick_forgotten_5"
+        },
+        {
+            "predicate": {
+                "hbm:meta": 0.4
+            },
+            "model": "hbm:block/brick_forgotten_6"
+        }
+    ]
+}

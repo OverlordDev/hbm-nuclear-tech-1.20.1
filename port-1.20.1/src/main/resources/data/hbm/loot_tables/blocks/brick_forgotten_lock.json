@@ -1,0 +1,28 @@
+{
+    "type": "minecraft:block",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "hbm:brick_forgotten_lock",
+                    "functions": [
+                        {
+                            "function": "minecraft:copy_state",
+                            "block": "hbm:brick_forgotten_lock",
+                            "properties": [
+                                "meta"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "conditions": [
+                {
+                    "condition": "minecraft:survives_explosion"
+                }
+            ]
+        }
+    ]
+}

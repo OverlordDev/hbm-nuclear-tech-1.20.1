@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:block/cube_all",
+    "textures": {
+        "all": "hbm:block/playground/nullstone_demo_1_wip"
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:brick_forgotten",
+        "hbm:brick_forgotten_lock",
+        "hbm:brick_jungle_circle",
+        "hbm:brick_jungle_fragile",
+        "hbm:brick_jungle_glyph",
+        "hbm:brick_jungle_mystic",
+        "hbm:brick_jungle_ooze",
+        "hbm:brick_jungle_trap",
+        "hbm:brick_red"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "block.hbm.brick_forgotten": "Block",
+    "block.hbm.brick_jungle_circle": "機械工のサークル",
+    "block.hbm.brick_jungle_fragile": "脆い硫砒レンガ",
+    "block.hbm.brick_jungle_glyph": "硫砒刻印レンガ",
+    "block.hbm.brick_jungle_mystic": "神秘の硫砒レンガ",
+    "block.hbm.brick_jungle_ooze": "放射の硫砒レンガ",
+    "block.hbm.brick_jungle_trap": "トラップ硫砒レンガ",
+    "block.hbm.brick_red": "レッドルームレンガ",
+    "item.hbm.key_red": "赤いカギ",
+    "item.hbm.key_red_cracked": "割れたカギ",
+    "item.hbm.mech_key": "大きな銀のカギ"
+}

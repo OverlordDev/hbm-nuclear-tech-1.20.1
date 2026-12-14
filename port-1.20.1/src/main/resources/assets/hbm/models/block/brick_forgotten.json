@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "side": "hbm:block/brick_forgotten",
+        "end": "hbm:block/brick_forgotten_top"
+    }
+}

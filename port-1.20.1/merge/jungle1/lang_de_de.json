@@ -1,0 +1,13 @@
+{
+    "block.hbm.brick_forgotten": "Block",
+    "block.hbm.brick_jungle_circle": "Mechanistenzirkel",
+    "block.hbm.brick_jungle_fragile": "Brüchige Enargitziegel",
+    "block.hbm.brick_jungle_glyph": "Enargit-Glyphenziegel",
+    "block.hbm.brick_jungle_mystic": "Arkane Enargitziegel",
+    "block.hbm.brick_jungle_ooze": "Radioaktive Enargitziegel",
+    "block.hbm.brick_jungle_trap": "Enargit-Falle",
+    "block.hbm.brick_red": "Ziegel (Roter Raum)",
+    "item.hbm.key_red": "Roter Schlüssel",
+    "item.hbm.key_red_cracked": "Zerbrochener Schlüssel",
+    "item.hbm.mech_key": "Großer Silberschlüssel"
+}

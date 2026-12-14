@@ -1,0 +1,52 @@
+{
+    "variants": {
+        "meta=0": {
+            "model": "hbm:block/brick_jungle_glyph"
+        },
+        "meta=1": {
+            "model": "hbm:block/brick_jungle_glyph_1"
+        },
+        "meta=2": {
+            "model": "hbm:block/brick_jungle_glyph_2"
+        },
+        "meta=3": {
+            "model": "hbm:block/brick_jungle_glyph_3"
+        },
+        "meta=4": {
+            "model": "hbm:block/brick_jungle_glyph_4"
+        },
+        "meta=5": {
+            "model": "hbm:block/brick_jungle_glyph_5"
+        },
+        "meta=6": {
+            "model": "hbm:block/brick_jungle_glyph_6"
+        },
+        "meta=7": {
+            "model": "hbm:block/brick_jungle_glyph_7"
+        },
+        "meta=8": {
+            "model": "hbm:block/brick_jungle_glyph_8"
+        },
+        "meta=9": {
+            "model": "hbm:block/brick_jungle_glyph_9"
+        },
+        "meta=10": {
+            "model": "hbm:block/brick_jungle_glyph_10"
+        },
+        "meta=11": {
+            "model": "hbm:block/brick_jungle_glyph_11"
+        },
+        "meta=12": {
+            "model": "hbm:block/brick_jungle_glyph_12"
+        },
+        "meta=13": {
+            "model": "hbm:block/brick_jungle_glyph_13"
+        },
+        "meta=14": {
+            "model": "hbm:block/brick_jungle_glyph_14"
+        },
+        "meta=15": {
+            "model": "hbm:block/brick_jungle_glyph_15"
+        }
+    }
+}
