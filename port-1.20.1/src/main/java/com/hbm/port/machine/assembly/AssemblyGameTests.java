@@ -118,13 +118,14 @@ public class AssemblyGameTests {
         if (ShortSync.join(menu.rawData(0), menu.rawData(1)) != power) { helper.fail("ShortSync join did not restore power"); return; }
         if (menu.progressPermille() != (int) Math.round(entity.progress() * 1000D)) { helper.fail("Progress sync is wrong"); return; }
         if (!menu.didProcess()) { helper.fail("didProcess was not synced"); return; }
-        if (menu.recipeIndex() != 9 || menu.availableCount() != 16) { helper.fail("Recipe index/count is wrong: " + menu.recipeIndex() + "/" + menu.availableCount()); return; }
+        if (menu.recipeIndex() != 20 || menu.availableCount() != 27) { helper.fail("Recipe index/count is wrong: " + menu.recipeIndex() + "/" + menu.availableCount()); return; }
         helper.succeed();
     }
 
     @GameTest(template = "empty")
     public static void recipesMatchPositionallyWithCounts(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 16) { helper.fail("Expected the sixteen ported assembly recipes"); return; }
+        // The excavator slice adds its machine recipe and the ten drill bits to the original sixteen.
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 27) { helper.fail("Expected the twenty-seven ported assembly recipes"); return; }
 
         AssemblyRecipe copper = (AssemblyRecipe) helper.getLevel().getRecipeManager()
                 .byKey(new ResourceLocation(RECIPE_COPPER)).orElseThrow(() -> new IllegalStateException("Missing plate_copper recipe"));
@@ -307,7 +308,7 @@ public class AssemblyGameTests {
         if (!"null".equals(entity.getRecipeId())) { helper.fail("A recipe from another blueprint pool was accepted"); return; }
 
         entity.setItem(AssemblyEntity.SLOT_BLUEPRINT, BlueprintItem.make(AssemblyRecipes.POOL_PLATES));
-        if (!entity.getRecipeId().endsWith("assembly/hazcloth")) { helper.fail("A matching blueprint did not select the first available recipe"); return; }
+        if (!entity.getRecipeId().endsWith("assembly/drillbit_desh")) { helper.fail("A matching blueprint did not select the first available recipe"); return; }
         tick(helper, entity);
         entity.setRecipe(RECIPE_COPPER);
         tick(helper, entity);
@@ -388,9 +389,10 @@ public class AssemblyGameTests {
         AssemblyEntity entity = setup(helper);
         entity.setRecipe(null);
         entity.cycleRecipe(1);
-        if (!entity.getRecipeId().endsWith("assembly/hazcloth")) { helper.fail("First cycled recipe is " + entity.getRecipeId()); return; }
+        // The excavator slice adds ten unpooled drill-bit recipes, so they sort ahead of hazcloth.
+        if (!entity.getRecipeId().endsWith("assembly/drillbit_desh")) { helper.fail("First cycled recipe is " + entity.getRecipeId()); return; }
         entity.cycleRecipe(1);
-        if (!entity.getRecipeId().endsWith("machine_assembly_machine")) { helper.fail("Second cycled recipe is " + entity.getRecipeId()); return; }
+        if (!entity.getRecipeId().endsWith("assembly/drillbit_desh_diamond")) { helper.fail("Second cycled recipe is " + entity.getRecipeId()); return; }
         entity.setRecipe(RECIPE_COPPER);
         entity.setItem(AssemblyEntity.SLOT_INPUT, new ItemStack(HbmPort.INGOT_COPPER.get()));
         entity.setPower(100_000L);
@@ -402,7 +404,7 @@ public class AssemblyGameTests {
         Player player = helper.makeMockPlayer();
         AssemblyMenu menu = new AssemblyMenu(0, player.getInventory(), entity, entity.data());
         if (!menu.clickMenuButton(player, 0)) { helper.fail("The menu selector button was rejected"); return; }
-        if (menu.recipeIndex() != 9) { helper.fail("The menu selector button did not cycle to copper"); return; }
+        if (menu.recipeIndex() != 20) { helper.fail("The menu selector button did not cycle to copper"); return; }
         helper.succeed();
     }
 

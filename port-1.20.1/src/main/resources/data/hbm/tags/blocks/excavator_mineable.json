@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_excavator",
+    "hbm:machine_excavator_part"
+  ]
+}

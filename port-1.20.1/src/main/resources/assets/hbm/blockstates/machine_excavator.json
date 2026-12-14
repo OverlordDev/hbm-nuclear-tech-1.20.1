@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_excavator"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_excavator",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_excavator",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_excavator",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:drillbit_tcalloy"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_diamond"
+      },
+      "count": 48
+    }
+  ],
+  "output": {
+    "item": "hbm:drillbit_tcalloy_diamond"
+  },
+  "duration": 100,
+  "power": 100
+}

@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ingot_desh"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/niobium"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:drillbit_desh"
+  },
+  "duration": 100,
+  "power": 100
+}

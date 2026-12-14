@@ -1,0 +1,19 @@
+{
+  "block.hbm.machine_excavator": "Большой горный бур",
+  "block.hbm.barricade": "Мешки с песком",
+  "item.hbm.drillbit_steel": "Головка бура из стали",
+  "item.hbm.drillbit_steel_diamond": "Головка бура из стали (с алмазным напылением)",
+  "item.hbm.drillbit_hss": "Головка бура из быстрорежущей стали",
+  "item.hbm.drillbit_hss_diamond": "Головка бура из быстрорежущей стали (с алмазным напылением)",
+  "item.hbm.drillbit_desh": "Деш-головка бура",
+  "item.hbm.drillbit_desh_diamond": "Деш-головка бура (с алмазным напылением)",
+  "item.hbm.drillbit_tcalloy": "Головка бура из технециевой стали",
+  "item.hbm.drillbit_tcalloy_diamond": "Головка бура из технециевой стали (с алмазным напылением)",
+  "item.hbm.drillbit_ferro": "Головка бура из ферроурана",
+  "item.hbm.drillbit_ferro_diamond": "Головка бура из ферроурана (с алмазным напылением)",
+  "excavator.drill": "Включить бур",
+  "excavator.crusher": "Включить измельчение",
+  "excavator.walling": "Включить постройку стен",
+  "excavator.veinminer": "Включить жилковый майнер",
+  "excavator.silktouch": "Включить шёлковое касание"
+}
