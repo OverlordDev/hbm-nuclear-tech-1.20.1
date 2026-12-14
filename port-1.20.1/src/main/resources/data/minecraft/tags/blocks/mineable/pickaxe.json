@@ -301,6 +301,7 @@
     "#hbm:ladders_mineable",
     "#hbm:deco2_mineable",
     "#hbm:crate2_mineable",
-    "#hbm:fluidvalves_mineable"
+    "#hbm:fluidvalves_mineable",
+    "#hbm:coils1_mineable"
   ]
 }
