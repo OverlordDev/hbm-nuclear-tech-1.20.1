@@ -27,6 +27,7 @@ import com.hbm.port.material.NuclearMaterials;
 import com.hbm.port.material.armor.ArmorRegistration;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.coltan.ColtanRegistration;
+import com.hbm.port.material.armor.mask.MaskRegistration;
 import com.hbm.port.material.hazmat.HazmatRegistration;
 import com.hbm.port.material.medical.MedicalRegistration;
 import com.hbm.port.material.pwr.PwrFuelRegistration;
@@ -307,6 +308,7 @@ public class HbmPort {
         RocketsRegistration.register(modBus);
         ArmorRegistration.register(modBus);
         HazmatRegistration.register(modBus);
+        MaskRegistration.register(modBus);
         RadiationRegistration.register(modBus);
         MedicalRegistration.register(modBus);
         PwrFuelRegistration.register(modBus);
