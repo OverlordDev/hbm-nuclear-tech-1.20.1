@@ -1,0 +1,14 @@
+{
+    "block.hbm.crate_supply": "Caixa de Suprimentos",
+    "block.hbm.crate_tungsten": "Caixa de Tungstênio",
+    "block.hbm.crate_weapon": "Caixa de Armas",
+    "block.hbm.drone_crate": "Caixa de Drone de Transporte",
+    "tile.crate_supply.name": "Caixa de Suprimentos",
+    "tile.crate_tungsten.name": "Caixa de Tungstênio",
+    "tile.crate_weapon.name": "Caixa de Armas",
+    "tile.drone_crate.name": "Caixa de Drone de Transporte",
+    "container.hbm.crateTungsten": "Caixote de Tungstênio",
+    "container.crateTungsten": "Caixote de Tungstênio",
+    "container.hbm.droneCrate": "Caixote de Drone de Transporte",
+    "container.droneCrate": "Caixote de Drone de Transporte"
+}

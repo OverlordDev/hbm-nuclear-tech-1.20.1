@@ -22,7 +22,7 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
-final class BlockStorageCrate extends Block implements EntityBlock {
+class BlockStorageCrate extends Block implements EntityBlock {
     final int size;
 
     BlockStorageCrate(Properties properties, int size) {

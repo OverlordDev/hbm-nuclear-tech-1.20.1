@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "hot=false": {
+            "model": "hbm:block/crate_tungsten"
+        },
+        "hot=true": {
+            "model": "hbm:block/crate_tungsten"
+        }
+    }
+}
