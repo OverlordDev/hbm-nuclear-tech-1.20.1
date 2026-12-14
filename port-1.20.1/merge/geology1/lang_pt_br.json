@@ -1,0 +1,23 @@
+{
+    "block.hbm.cluster_aluminium": "Aglomerado de Minério de Alumínio",
+    "block.hbm.cluster_copper": "Aglomerado de Minério de Cobre",
+    "block.hbm.cluster_iron": "Aglomerado de Minério de Ferro",
+    "block.hbm.cluster_titanium": "Aglomerado de Minério de Titânio",
+    "block.hbm.cluster_depth_iron": "Aglomerado de Minério de Ferro Profundo",
+    "block.hbm.cluster_depth_titanium": "Aglomerado de Minério de Titânio Profundo",
+    "block.hbm.cluster_depth_tungsten": "Aglomerado de Minério de Tungstênio Profundo",
+    "block.hbm.depth_brick": "Tijolos Profundos",
+    "block.hbm.depth_dnt": "Tijolos Profundos Reforçados com DNT",
+    "block.hbm.depth_nether_brick": "Tijolos Profundos do Nether",
+    "block.hbm.depth_nether_tiles": "Azulejos Profundos do Nether",
+    "block.hbm.depth_tiles": "Azulejos Profundos",
+    "block.hbm.block_meteor_treasure": "Bloco de Tesouro de Meteorito",
+    "item.hbm.ingot_starmetal": "§9Lingote de Metal Estelar§r",
+    "item.hbm.crate_can": "Caixa de Conservas",
+    "item.hbm.serum": "Soro",
+    "item.hbm.heart_piece": "Fragmento de Coração",
+    "item.hbm.scrumpy": "Garrafa de Scrumpy",
+    "item.hbm.gem_alexandrite": "Alexandrita",
+    "item.hbm.blueprint_folder_discover": "Livro de Projetos",
+    "trait.tile.depth": "Só pode ser destruído por explosões"
+}

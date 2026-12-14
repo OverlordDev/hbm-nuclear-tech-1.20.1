@@ -1,0 +1,18 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:cluster_aluminium",
+        "hbm:cluster_copper",
+        "hbm:cluster_iron",
+        "hbm:cluster_titanium",
+        "hbm:cluster_depth_iron",
+        "hbm:cluster_depth_titanium",
+        "hbm:cluster_depth_tungsten",
+        "hbm:depth_brick",
+        "hbm:depth_dnt",
+        "hbm:depth_nether_brick",
+        "hbm:depth_nether_tiles",
+        "hbm:depth_tiles",
+        "hbm:block_meteor_treasure"
+    ]
+}

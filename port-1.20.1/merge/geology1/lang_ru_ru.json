@@ -1,0 +1,23 @@
+{
+    "block.hbm.cluster_aluminium": "Алюминиевый рудный кластер",
+    "block.hbm.cluster_copper": "Медный рудный кластер",
+    "block.hbm.cluster_iron": "Железорудный кластер",
+    "block.hbm.cluster_titanium": "Титановый рудный кластер",
+    "block.hbm.cluster_depth_iron": "Глубинный железорудный кластер",
+    "block.hbm.cluster_depth_titanium": "Глубинный титановый рудный кластер",
+    "block.hbm.cluster_depth_tungsten": "Глубинный вольфрамовый рудный кластер",
+    "block.hbm.depth_brick": "Глубинные кирпичи",
+    "block.hbm.depth_dnt": "ДНТ-усиленные глубинные кирпичи",
+    "block.hbm.depth_nether_brick": "Адские глубинные кирпичи",
+    "block.hbm.depth_nether_tiles": "Адская глубинная плитка",
+    "block.hbm.depth_tiles": "Глубинная плитка",
+    "block.hbm.block_meteor_treasure": "Блок метеоритных сокровищ",
+    "item.hbm.ingot_starmetal": "§9Звёздный металл§r",
+    "item.hbm.crate_can": "Ящик с консервами",
+    "item.hbm.serum": "Сыворотка",
+    "item.hbm.heart_piece": "Частичка сердца",
+    "item.hbm.scrumpy": "Бутылка \"Скрампи\"",
+    "item.hbm.gem_alexandrite": "Александрит",
+    "item.hbm.blueprint_folder_discover": "Буклет чертежей",
+    "trait.tile.depth": "Может быть добыт только взрывом"
+}

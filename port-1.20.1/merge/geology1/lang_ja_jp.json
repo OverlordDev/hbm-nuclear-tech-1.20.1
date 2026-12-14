@@ -1,0 +1,23 @@
+{
+    "block.hbm.cluster_aluminium": "アルミニウム鉱石クラスター",
+    "block.hbm.cluster_copper": "銅鉱石クラスター",
+    "block.hbm.cluster_iron": "鉄鉱石クラスター",
+    "block.hbm.cluster_titanium": "チタン鉱石クラスター",
+    "block.hbm.cluster_depth_iron": "深底鉄鉱石クラスター",
+    "block.hbm.cluster_depth_titanium": "深底チタン鉱石クラスター",
+    "block.hbm.cluster_depth_tungsten": "深底タングステン鉱石クラスター",
+    "block.hbm.depth_brick": "深底レンガ",
+    "block.hbm.depth_dnt": "DNT強化深底レンガ",
+    "block.hbm.depth_nether_brick": "ネザー深底レンガ",
+    "block.hbm.depth_nether_tiles": "ネザー深底タイル",
+    "block.hbm.depth_tiles": "深底タイル",
+    "block.hbm.block_meteor_treasure": "メテオライト宝物ブロック",
+    "item.hbm.ingot_starmetal": "§9スターメタルインゴット§r",
+    "item.hbm.crate_can": "保護物資クレート",
+    "item.hbm.serum": "血清",
+    "item.hbm.heart_piece": "ハートピース",
+    "item.hbm.scrumpy": "スクランピーの瓶",
+    "item.hbm.gem_alexandrite": "アレキサンドライト",
+    "item.hbm.blueprint_folder_discover": "設計図の本",
+    "trait.tile.depth": "爆発でのみ破壊可能"
+}

@@ -1,0 +1,23 @@
+{
+    "block.hbm.cluster_aluminium": "铝矿簇",
+    "block.hbm.cluster_copper": "铜矿簇",
+    "block.hbm.cluster_iron": "铁矿簇",
+    "block.hbm.cluster_titanium": "钛矿簇",
+    "block.hbm.cluster_depth_iron": "深层铁矿簇",
+    "block.hbm.cluster_depth_titanium": "深层钛矿簇",
+    "block.hbm.cluster_depth_tungsten": "深层钨矿簇",
+    "block.hbm.depth_brick": "深层岩石砖",
+    "block.hbm.depth_dnt": "DNT加固深层岩石砖",
+    "block.hbm.depth_nether_brick": "下界深层岩石砖",
+    "block.hbm.depth_nether_tiles": "下界深层岩石瓷砖",
+    "block.hbm.depth_tiles": "深层岩石瓷砖",
+    "block.hbm.block_meteor_treasure": "宝藏陨石块",
+    "item.hbm.ingot_starmetal": "§9星辉锭§r",
+    "item.hbm.crate_can": "罐头补给箱",
+    "item.hbm.serum": "血清",
+    "item.hbm.heart_piece": "心之碎片",
+    "item.hbm.scrumpy": "一瓶烈性苹果酒",
+    "item.hbm.gem_alexandrite": "亚历山大变石",
+    "item.hbm.blueprint_folder_discover": "蓝图册",
+    "trait.tile.depth": "只能被爆炸破坏"
+}

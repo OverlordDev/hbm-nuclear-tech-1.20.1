@@ -1,0 +1,23 @@
+{
+    "block.hbm.cluster_aluminium": "Кластер алюмінієвої руди",
+    "block.hbm.cluster_copper": "Кластер мідної руди",
+    "block.hbm.cluster_iron": "Кластер залізної руди",
+    "block.hbm.cluster_titanium": "Кластер титанової руди",
+    "block.hbm.cluster_depth_iron": "Глибинний кластер залізної руди",
+    "block.hbm.cluster_depth_titanium": "Глибинний кластер титанової руди",
+    "block.hbm.cluster_depth_tungsten": "Глибинний кластер вольфрамової руди",
+    "block.hbm.depth_brick": "Глибинна цегла",
+    "block.hbm.depth_dnt": "Посилена динейтронієм глибинна цегла",
+    "block.hbm.depth_nether_brick": "Пекельна глибинна цегла",
+    "block.hbm.depth_nether_tiles": "Пекельна глибинна плитка",
+    "block.hbm.depth_tiles": "Глибинна плитка",
+    "block.hbm.block_meteor_treasure": "Блок метеоритних скарбів",
+    "item.hbm.ingot_starmetal": "§9Зливок зіркового металу§r",
+    "item.hbm.crate_can": "Ящик з консервами",
+    "item.hbm.serum": "Сироватка",
+    "item.hbm.heart_piece": "Частинка серця",
+    "item.hbm.scrumpy": "Пляшка Скрампі",
+    "item.hbm.gem_alexandrite": "Александрит",
+    "item.hbm.blueprint_folder_discover": "Буклет з кресленнями",
+    "trait.tile.depth": "Можна зламати тільки вибухом"
+}

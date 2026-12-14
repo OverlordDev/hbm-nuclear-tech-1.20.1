@@ -1,0 +1,23 @@
+{
+    "block.hbm.cluster_aluminium": "Aluminium Ore Cluster",
+    "block.hbm.cluster_copper": "Copper Ore Cluster",
+    "block.hbm.cluster_iron": "Iron Ore Cluster",
+    "block.hbm.cluster_titanium": "Titanium Ore Cluster",
+    "block.hbm.cluster_depth_iron": "Depth Iron Ore Cluster",
+    "block.hbm.cluster_depth_titanium": "Depth Titanium Ore Cluster",
+    "block.hbm.cluster_depth_tungsten": "Depth Tungsten Ore Cluster",
+    "block.hbm.depth_brick": "Depth Bricks",
+    "block.hbm.depth_dnt": "DNT-Reinforced Depth Bricks",
+    "block.hbm.depth_nether_brick": "Nether Depth Bricks",
+    "block.hbm.depth_nether_tiles": "Nether Depth Tiles",
+    "block.hbm.depth_tiles": "Depth Tiles",
+    "block.hbm.block_meteor_treasure": "Bloc au trésors de météorites",
+    "item.hbm.ingot_starmetal": "Lingot starmetal",
+    "item.hbm.crate_can": "Conserve Crate",
+    "item.hbm.serum": "Serum",
+    "item.hbm.heart_piece": "Heart Piece",
+    "item.hbm.scrumpy": "Bottle of Scrumpy",
+    "item.hbm.gem_alexandrite": "Alexandrite",
+    "item.hbm.blueprint_folder_discover": "Blueprint Booklet",
+    "trait.tile.depth": "Can only be destroyed by explosions"
+}
