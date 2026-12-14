@@ -2609,5 +2609,10 @@
   "excavator.crusher": "Brecher",
   "excavator.walling": "Verschalung",
   "excavator.veinminer": "Erzadern-Miner",
-  "excavator.silktouch": "Behutsamkeit"
+  "excavator.silktouch": "Behutsamkeit",
+  "block.hbm.machine_large_turbine": "Industrielle Dampfturbine (LEGACY)",
+  "block.hbm.machine_large_turbine.desc": "Effizienz: 100%",
+  "block.hbm.machine_catalytic_reformer": "Katalytischer Reformer",
+  "container.hbm.machineLargeTurbine": "Industrielle Dampfturbine",
+  "container.hbm.catalyticReformer": "Katalytischer Reformer"
 }

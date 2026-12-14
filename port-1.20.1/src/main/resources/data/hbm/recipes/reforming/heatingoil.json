@@ -1,0 +1,18 @@
+{
+  "type": "hbm:reforming",
+  "input": {
+    "fluid": "HEATINGOIL"
+  },
+  "output1": {
+    "fluid": "NAPHTHA",
+    "amount": 50
+  },
+  "output2": {
+    "fluid": "PETROLEUM",
+    "amount": 15
+  },
+  "output3": {
+    "fluid": "HYDROGEN",
+    "amount": 10
+  }
+}

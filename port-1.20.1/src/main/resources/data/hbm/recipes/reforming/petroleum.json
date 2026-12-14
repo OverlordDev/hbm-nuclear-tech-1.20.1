@@ -1,0 +1,18 @@
+{
+  "type": "hbm:reforming",
+  "input": {
+    "fluid": "PETROLEUM"
+  },
+  "output1": {
+    "fluid": "UNSATURATEDS",
+    "amount": 85
+  },
+  "output2": {
+    "fluid": "REFORMGAS",
+    "amount": 10
+  },
+  "output3": {
+    "fluid": "HYDROGEN",
+    "amount": 5
+  }
+}

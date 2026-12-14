@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_large_turbine"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_large_turbine"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_large_turbine"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_large_turbine"
+    }
+  }
+}

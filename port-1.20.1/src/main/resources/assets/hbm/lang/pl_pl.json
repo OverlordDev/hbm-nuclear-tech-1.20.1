@@ -2598,5 +2598,10 @@
   "excavator.crusher": "Przełącz kruszarkę",
   "excavator.walling": "Przełącz murowanie",
   "excavator.veinminer": "Przełącz kopacza żył",
-  "excavator.silktouch": "Przełącz Jedwabny dotyk"
+  "excavator.silktouch": "Przełącz Jedwabny dotyk",
+  "block.hbm.machine_large_turbine": "Industrial Steam Turbine",
+  "block.hbm.machine_large_turbine.desc": "Efficiency: 100%",
+  "block.hbm.machine_catalytic_reformer": "Catalytic Reformer",
+  "container.hbm.machineLargeTurbine": "Przemysłowa turbina parowa",
+  "container.hbm.catalyticReformer": "Reformator katalityczny"
 }

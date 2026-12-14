@@ -1,0 +1,18 @@
+{
+  "type": "hbm:reforming",
+  "input": {
+    "fluid": "SOURGAS"
+  },
+  "output1": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 75
+  },
+  "output2": {
+    "fluid": "PETROLEUM",
+    "amount": 10
+  },
+  "output3": {
+    "fluid": "HYDROGEN",
+    "amount": 15
+  }
+}

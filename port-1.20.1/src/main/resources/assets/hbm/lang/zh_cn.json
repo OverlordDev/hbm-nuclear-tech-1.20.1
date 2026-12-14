@@ -2609,5 +2609,10 @@
   "excavator.crusher": "粉碎开关",
   "excavator.walling": "填充开关",
   "excavator.veinminer": "连锁挖矿开关",
-  "excavator.silktouch": "精准采集开关"
+  "excavator.silktouch": "精准采集开关",
+  "block.hbm.machine_large_turbine": "工业汽轮机（遗留）",
+  "block.hbm.machine_large_turbine.desc": "效率: 100%",
+  "block.hbm.machine_catalytic_reformer": "催化重整器",
+  "container.hbm.machineLargeTurbine": "工业汽轮机",
+  "container.hbm.catalyticReformer": "催化重整器"
 }

@@ -2611,5 +2611,10 @@
   "excavator.crusher": "Alternar Britador",
   "excavator.walling": "Alternar Construção de Paredes",
   "excavator.veinminer": "Alternar Minerador de Veias",
-  "excavator.silktouch": "Alternar Toque Suave"
+  "excavator.silktouch": "Alternar Toque Suave",
+  "block.hbm.machine_large_turbine": "Turbina a Vapor Industrial (LEGADO)",
+  "block.hbm.machine_large_turbine.desc": "Eficiência: 100%",
+  "block.hbm.machine_catalytic_reformer": "Reformador Catalítico",
+  "container.hbm.machineLargeTurbine": "Turbina Industrial a Vapor",
+  "container.hbm.catalyticReformer": "Reformador Catalítico"
 }

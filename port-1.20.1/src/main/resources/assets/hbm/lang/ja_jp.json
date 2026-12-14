@@ -2609,5 +2609,10 @@
   "excavator.crusher": "粉砕器切り替え",
   "excavator.walling": "壁張り切り替え",
   "excavator.veinminer": "一括破壊切り替え",
-  "excavator.silktouch": "シルクタッチ切り替え"
+  "excavator.silktouch": "シルクタッチ切り替え",
+  "block.hbm.machine_large_turbine": "Industrial Steam Turbine（廃止）",
+  "block.hbm.machine_large_turbine.desc": "効率：100%",
+  "block.hbm.machine_catalytic_reformer": "触媒式改質装置",
+  "container.hbm.machineLargeTurbine": "工業用蒸気タービン発電機（廃止）",
+  "container.hbm.catalyticReformer": "触媒式改質装置"
 }
