@@ -447,9 +447,10 @@ def build_ctxs():
 # ---------------- enums & records ----------------
 
 class EnumDef:
-    def __init__(self, name, ctx, constants, ctor_params, field_to_param, accessors):
+    def __init__(self, name, ctx, constants, ctor_params, field_to_param, accessors, field_inits=None):
         self.name, self.ctx, self.constants = name, ctx, constants
         self.ctor_params, self.field_to_param, self.accessors = ctor_params, field_to_param, accessors
+        self.field_inits = field_inits or {}
 
 enums_by_name = collections.defaultdict(list)
 records_by_name = collections.defaultdict(list)
