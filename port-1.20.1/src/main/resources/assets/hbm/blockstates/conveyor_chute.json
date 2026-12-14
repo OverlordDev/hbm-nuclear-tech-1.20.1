@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:conveyor_chute",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "hbm:conveyor_chute",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "hbm:conveyor_chute",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:conveyor_chute",
+      "y": 270
+    }
+  }
+}

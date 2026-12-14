@@ -1,0 +1,14 @@
+{
+  "block.hbm.conveyor": "Esteira Transportadora",
+  "block.hbm.conveyor.desc": "Move itens deixados sobre ela\nPode ser girada no sentido horário com uma chave de fenda\nSegure Shift e clique com a chave de fenda para dobrar",
+  "block.hbm.conveyor_express": "Esteira Transportadora Expressa",
+  "block.hbm.conveyor_express.desc": "Move itens deixados sobre ela muito rapidamente\nPode ser girada no sentido horário com uma chave de fenda\nSegure Shift e clique com a chave de fenda para dobrar",
+  "block.hbm.conveyor_double": "Esteira Transportadora de Duas Faixas",
+  "block.hbm.conveyor_double.desc": "Move itens deixados sobre ela\nPode ser girada no sentido horário com uma chave de fenda\nSegure Shift e clique com a chave de fenda para dobrar",
+  "block.hbm.conveyor_triple": "Esteira Transportadora de Três Faixas",
+  "block.hbm.conveyor_triple.desc": "Move itens deixados sobre ela\nPode ser girada no sentido horário com uma chave de fenda\nSegure Shift e clique com a chave de fenda para dobrar",
+  "block.hbm.conveyor_chute": "Calha Transportadora",
+  "block.hbm.conveyor_chute.desc": "Move itens para baixo\nA calha mais inferior funciona como uma esteira comum",
+  "block.hbm.conveyor_lift": "Elevador de Corrente Transportadora",
+  "block.hbm.conveyor_lift.desc": "Move itens para cima\nRequer pelo menos dois blocos empilhados para funcionar corretamente"
+}

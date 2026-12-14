@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:conveyor",
+    "hbm:conveyor_express",
+    "hbm:conveyor_double",
+    "hbm:conveyor_triple",
+    "hbm:conveyor_chute",
+    "hbm:conveyor_lift"
+  ]
+}
