@@ -1,0 +1,14 @@
+{
+  "block.hbm.glyphid_base": "Bloco de Colmeia Glyphid",
+  "block.hbm.glyphid_base_infested": "Bloco de Colmeia Glyphid",
+  "block.hbm.glyphid_base_rad": "Bloco de Colmeia Glyphid",
+  "block.hbm.glyphid_spawner": "Gerador de Glyphids",
+  "block.hbm.glyphid_spawner_infested": "Gerador de Glyphids",
+  "block.hbm.glyphid_spawner_rad": "Gerador de Glyphids",
+  "entity.hbm.entity_glyphid_blaster": "Glifídeo Lançador",
+  "entity.hbm.entity_glyphid_brenda": "Brenda",
+  "entity.hbm.entity_glyphid_nuclear": "Grandão Johnson",
+  "item.hbm.glyphid_blaster_spawn_egg": "Glyphid Blaster Spawn Egg",
+  "item.hbm.glyphid_brenda_spawn_egg": "Brenda Spawn Egg",
+  "item.hbm.glyphid_nuclear_spawn_egg": "Big Man Johnson Spawn Egg"
+}

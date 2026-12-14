@@ -20,10 +20,16 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import com.hbm.port.HbmPort;
+import com.hbm.port.block.glyphid.GlyphidHive;
+import com.hbm.port.block.glyphid.GlyphidBaseBlock;
+import com.hbm.port.block.deco.DecoRegistration;
 
 /**
  * Port of {@code com.hbm.entity.mob.glyphid.EntityGlyphidScout}, tier 0 of the hive.
@@ -33,12 +39,16 @@ import com.hbm.port.HbmPort;
  * targeting, a 10 block player search and the original light rule (light level at most 7, without
  * the vanilla random roll).</p>
  *
- * <p>The hive construction itself needs {@code GlyphidHive.generateSmall} and the
- * {@code glyphid_base} / {@code glyphid_spawner} blocks, which belong to the hive stage, so
- * {@link #expandHive()} returns false and a scout never starts the five-step build sequence; the
- * task state machine, the retreat handling and {@link #canBuildHiveHere()} are ported so the hive
- * stage only has to fill in the structure. {@code hasNuclearGlyphidNearby} always returns false
- * for the same reason (Big Man Johnson is not part of this stage).</p>
+ * <p>The full hive sequence is ported: {@link #expandHive()} searches the original 45 block
+ * radius around the home position for a solid spot, marks basalt as a large hive, creates the
+ * radius-5 nest waypoint and hands the build hive task around. Every tenth tick at the
+ * destination the timer advances: one creates the retreat waypoint at home (1200 ticks, radius 6)
+ * and slowness X for 40 seconds, five builds {@code GlyphidHive.generateSmall} after the original
+ * power-5 non-destructive explosion. A Big Man Johnson within eight blocks switches the scout to
+ * the terraform task (60 block radius, 20 block minimum hive distance).
+ *
+ * <p>{@code canBuildHiveHere()} still finds the base block by registry name so the check works
+ * for all three hive subtypes.</p>
  */
 public class EntityGlyphidScout extends EntityGlyphid {
     boolean hasTarget;
@@ -92,11 +102,62 @@ public class EntityGlyphidScout extends EntityGlyphid {
         // The original condition is a tautology ((task != A || task != B) is always true), so the
         // build task is re-asserted whenever the scout has no waypoint.
         if (this.taskWaypoint == null) setCurrentTask(TASK_BUILD_HIVE, null);
-        if ((getCurrentTask() == TASK_BUILD_HIVE || getCurrentTask() == TASK_TERRAFORM)
-                && !this.level().isClientSide && !this.hasTarget) {
-            if (expandHive()) {
-                addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 180 * 20, 1));
-                this.hasTarget = true;
+
+        if (getCurrentTask() == TASK_BUILD_HIVE || getCurrentTask() == TASK_TERRAFORM) {
+            if (!this.level().isClientSide && !this.hasTarget) {
+                // A Big Man Johnson nearby switches the scout into its terraforming task.
+                if (this.scoutingRange != 60 && hasNuclearGlyphidNearby()) {
+                    setCurrentTask(TASK_TERRAFORM, null);
+                }
+                if (expandHive()) {
+                    addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 180 * 20, 1));
+                    this.hasTarget = true;
+                }
+            }
+            // Fixes the edge case where glyphids have no task and yet hasTarget is true.
+            if (this.taskWaypoint == null && this.hasTarget) this.hasTarget = false;
+
+            if (getCurrentTask() == TASK_TERRAFORM && super.isAtDestination() && canBuildHiveHere()) {
+                communicate(TASK_TERRAFORM, this.taskWaypoint);
+            }
+
+            if (this.tickCount % 10 == 0 && isAtDestination()) {
+                tickHiveBuild();
+            }
+        }
+    }
+
+    /** The five-step hive timer: retreat waypoint, reinforcement calls, then the hive itself. */
+    public void tickHiveBuild() {
+        this.timer++;
+
+        if (!this.level().isClientSide && canBuildHiveHere()) {
+            if (this.timer == 1) {
+                GlyphidWaypoint additional = new GlyphidWaypoint(GlyphidRegistration.WAYPOINT.get(), this.level());
+                additional.moveTo(getX(), getY(), getZ(), 0F, 0F);
+                additional.setWaypointType(TASK_IDLE);
+
+                // First, go home and get reinforcements.
+                GlyphidWaypoint home = new GlyphidWaypoint(GlyphidRegistration.WAYPOINT.get(), this.level());
+                home.setWaypointType(TASK_RETREAT_FOR_REINFORCEMENTS);
+                home.setAdditionalWaypoint(additional);
+                home.moveTo(this.homeX, this.homeY, this.homeZ, 0F, 0F);
+                home.maxAge = 1_200;
+                home.radius = 6;
+                this.level().addFreshEntity(home);
+
+                this.taskWaypoint = home;
+                addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40 * 20, 10));
+                communicate(TASK_RETREAT_FOR_REINFORCEMENTS, this.taskWaypoint);
+            } else if (this.timer >= 5) {
+                this.level().explode(this, getX(), getY(), getZ(), 5F,
+                        Level.ExplosionInteraction.NONE);
+                GlyphidHive.generateSmall(this.level(), (int) Math.floor(getX()),
+                        (int) Math.floor(getY()), (int) Math.floor(getZ()), this.random,
+                        getSubtype() != TYPE_NORMAL, false);
+                discard();
+            } else {
+                communicate(TASK_FOLLOW, this.taskWaypoint);
             }
         }
     }
@@ -127,15 +188,59 @@ public class EntityGlyphidScout extends EntityGlyphid {
         return getCurrentTask() == TASK_BUILD_HIVE && super.isAtDestination();
     }
 
-    /** {@code hasNuclearGlyphidNearby}; Big Man Johnson is not part of this stage. */
+    /** {@code hasNuclearGlyphidNearby}: a Big Man Johnson within eight blocks. */
     public boolean hasNuclearGlyphidNearby() {
-        return false;
+        int radius = 8;
+        AABB box = new AABB(getX() - radius, getY() - radius, getZ() - radius,
+                getX() + radius, getY() + radius, getZ() + radius);
+        return !this.level().getEntitiesOfClass(EntityGlyphidNuclear.class, box).isEmpty();
     }
 
-    /** {@code expandHive}: needs the hive world feature, which belongs to a later stage. */
+    /**
+     * {@code expandHive}: picks a nest around the home position, requires a solid block below it
+     * and at least {@code minDistanceToHive} blocks of distance, then creates the build-hive
+     * waypoint (radius 5, high priority for a basalt large hive) and hands the task around.
+     * Basalt switches to the large hive and applies speed IV for a minute.
+     */
     @Override
     public boolean expandHive() {
-        return false;
+        int nestX = this.random.nextInt((this.homeX + this.scoutingRange) - (this.homeX - this.scoutingRange))
+                + (this.homeX - this.scoutingRange);
+        int nestZ = this.random.nextInt((this.homeZ + this.scoutingRange) - (this.homeZ - this.scoutingRange))
+                + (this.homeZ - this.scoutingRange);
+        int nestY = this.level().getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, nestX, nestZ);
+        BlockPos below = new BlockPos(nestX, nestY - 1, nestZ);
+        BlockState belowState = this.level().getBlockState(below);
+
+        boolean distanceCheck = new Vec3(nestX - this.homeX, nestY - this.homeY,
+                nestZ - this.homeZ).length() > this.minDistanceToHive;
+
+        if (!distanceCheck || belowState.isAir() || !belowState.isRedstoneConductor(this.level(), below)
+                || belowState.getBlock() instanceof GlyphidBaseBlock) {
+            return false;
+        }
+
+        if (belowState.is(DecoRegistration.BASALT.get())) {
+            this.useLargeHive = true;
+            this.largeHiveChance /= 2;
+            addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60 * 20, 3));
+        }
+
+        if (!this.level().isClientSide) {
+            GlyphidWaypoint nest = new GlyphidWaypoint(GlyphidRegistration.WAYPOINT.get(), this.level());
+            nest.setWaypointType(getCurrentTask());
+            nest.radius = 5;
+            if (this.useLargeHive) nest.setHighPriority();
+            nest.moveTo(nestX, nestY, nestZ, 0F, 0F);
+            this.level().addFreshEntity(nest);
+
+            this.taskWaypoint = nest;
+            // Updates the task coordinates.
+            setCurrentTask(getCurrentTask(), this.taskWaypoint);
+            communicate(TASK_BUILD_HIVE, this.taskWaypoint);
+        }
+
+        return true;
     }
 
     @Override

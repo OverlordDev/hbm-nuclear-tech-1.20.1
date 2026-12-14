@@ -17,10 +17,11 @@ import net.minecraft.world.phys.AABB;
  * <p>Registry id {@code hbm:entity_waypoint}, tracking range 250, no spawn egg, exactly like
  * {@code EntityMappings.addEntity(EntityWaypoint.class, "entity_waypoint", 250, false)}.</p>
  *
- * <p>Substitutions: the original checks {@code EntityGlyphidNuclear} among the exceptions, but
- * Big Man Johnson belongs to a later stage, so only scouts are excepted. The debug particle tower
- * ({@code MainRegistry.proxy.effectNT}, gated behind {@code MobConfig.waypointDebug}) is not
- * ported because that particle system does not exist yet.</p>
+ * <p>Substitutions: the original checks {@code EntityGlyphidNuclear} among the exceptions, and
+ * Big Man Johnson is now part of the hive stage, so the nuclear check is restored; the debug
+ * particle tower ({@code MainRegistry.proxy.effectNT}, gated behind
+ * {@code MobConfig.waypointDebug}) is not ported because that particle system does not
+ * exist.</p>
  */
 public class GlyphidWaypoint extends Entity {
     private static final EntityDataAccessor<Integer> DATA_TYPE =
@@ -85,7 +86,8 @@ public class GlyphidWaypoint extends Entity {
                 this.level().addFreshEntity(this.additional);
                 this.hasSpawned = true;
             }
-            boolean exceptions = bug.getWaypoint() != this || bug instanceof EntityGlyphidScout;
+            boolean exceptions = bug.getWaypoint() != this || bug instanceof EntityGlyphidScout
+                    || bug instanceof EntityGlyphidNuclear;
             if (!exceptions) bug.setCurrentTask(getWaypointType(), this.additional);
             if (getWaypointType() != EntityGlyphid.TASK_BUILD_HIVE || bug instanceof EntityGlyphidScout) {
                 this.discard();

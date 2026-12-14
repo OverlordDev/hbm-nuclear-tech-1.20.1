@@ -33,6 +33,41 @@ public final class GlyphidConfig {
     public static final double TARGETING_THRESHOLD = 1D;
     /** {@code MobConfig.enableHives}: the hive world feature lives in a later stage. */
     public static final boolean ENABLE_HIVES = true;
+    /** {@code MobConfig.hiveSpawn}: average chunks per worldgen hive. */
+    public static final int HIVE_SPAWN = 256;
+
+    /* Hive spawner, all values are the MobConfig runtime defaults the configuration applies. */
+    /** {@code MobConfig.scoutThreshold}. */
+    public static final double SCOUT_THRESHOLD = 1D;
+    /** {@code MobConfig.scoutSwarmSpawnChance}. */
+    public static final int SCOUT_SWARM_SPAWN_CHANCE = 3;
+    /** {@code MobConfig.swarmCooldown}: 120 seconds in ticks. */
+    public static final int SWARM_COOLDOWN = 120 * 20;
+    /** {@code MobConfig.baseSwarmSize}. */
+    public static final int BASE_SWARM_SIZE = 5;
+    /** {@code MobConfig.swarmScalingMult}. */
+    public static final double SWARM_SCALING_MULT = 1.2D;
+    /** {@code MobConfig.sootStep}. */
+    public static final int SOOT_STEP = 50;
+    /** {@code MobConfig.spawnMax}. */
+    public static final double SPAWN_MAX = 50D;
+
+    /** {@code MobConfig.glyphidChance}: base chance, soot modifier, minimum soot. */
+    public static final int[] GLYPHID_CHANCE = {50, -45, 0};
+    /** {@code MobConfig.brawlerChance}. */
+    public static final int[] BRAWLER_CHANCE = {10, 30, 1};
+    /** {@code MobConfig.bombardierChance}. */
+    public static final int[] BOMBARDIER_CHANCE = {20, -15, 1};
+    /** {@code MobConfig.blasterChance}. */
+    public static final int[] BLASTER_CHANCE = {-5, 40, 5};
+    /** {@code MobConfig.diggerChance}. */
+    public static final int[] DIGGER_CHANCE = {-15, 25, 5};
+    /** {@code MobConfig.behemothChance}. */
+    public static final int[] BEHEMOTH_CHANCE = {-30, 45, 10};
+    /** {@code MobConfig.brendaChance}. */
+    public static final int[] BRENDA_CHANCE = {-50, 60, 20};
+    /** {@code MobConfig.johnsonChance}. */
+    public static final int[] JOHNSON_CHANCE = {-50, 60, 50};
 
     private GlyphidConfig() { }
 }
