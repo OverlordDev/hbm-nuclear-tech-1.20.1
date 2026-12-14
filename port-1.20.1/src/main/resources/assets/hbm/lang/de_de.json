@@ -2655,5 +2655,14 @@
   "block.hbm.machine_deuterium_tower": "Deuteriumextraktionsturm",
   "block.hbm.machine_puf6_tank": "Plutoniumhexafluorid-Tank",
   "block.hbm.machine_bigasstank": "Big-Ass Tank",
-  "container.hbm.bigass_tank": "Big-Ass Tank"
+  "container.hbm.bigass_tank": "Big-Ass Tank",
+  "block.hbm.machine_orbus": "Schwerer Magnetischer Lagerbehälter",
+  "block.hbm.machine_precass": "Präzisions-Montagemaschine",
+  "container.hbm.orbus": "Schwerer Magnetischer Lagerbehälter",
+  "container.hbm.machine_precass": "Präzisions-Montagemaschine",
+  "item.hbm.broken_item": "Defekter Gegenstand",
+  "item.hbm.broken_item.prefix": "%s (Defekt)",
+  "precass.recycle": "Recyclen von %s",
+  "tile.machine_orbus.name": "Schwerer Magnetischer Lagerbehälter",
+  "tile.machine_precass.name": "Präzisions-Montagemaschine"
 }

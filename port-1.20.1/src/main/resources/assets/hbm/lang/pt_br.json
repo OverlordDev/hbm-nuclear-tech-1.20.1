@@ -2657,5 +2657,14 @@
   "block.hbm.machine_deuterium_tower": "Torre de Extração de Deutério",
   "block.hbm.machine_puf6_tank": "Tanque de Hexafluoreto de Plutônio",
   "block.hbm.machine_bigasstank": "Tanque Fudidamente Grande",
-  "container.hbm.bigass_tank": "Tanque Fudidamente Grande"
+  "container.hbm.bigass_tank": "Tanque Fudidamente Grande",
+  "block.hbm.machine_orbus": "Tanque de Armazenamento Magnético Pesado",
+  "block.hbm.machine_precass": "Máquina de Montagem de Precisão",
+  "container.hbm.orbus": "Armazenamento de Antimatéria Pesada",
+  "container.hbm.machine_precass": "Máquina de Montagem de Precisão",
+  "item.hbm.broken_item": "Item Quebrado",
+  "item.hbm.broken_item.prefix": "%s Quebrado",
+  "precass.recycle": "Reciclagem de %s",
+  "tile.machine_orbus.name": "Tanque de Armazenamento Magnético Pesado",
+  "tile.machine_precass.name": "Máquina de Montagem de Precisão"
 }

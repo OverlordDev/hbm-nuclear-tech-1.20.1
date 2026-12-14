@@ -2655,5 +2655,14 @@
   "block.hbm.machine_deuterium_tower": "Вежа видобутку дейтерію",
   "block.hbm.machine_puf6_tank": "Цистерна гексафториду плутонію",
   "block.hbm.machine_bigasstank": "Big-Ass Цистерна",
-  "container.hbm.bigass_tank": "Big-Ass цистерна"
+  "container.hbm.bigass_tank": "Big-Ass цистерна",
+  "block.hbm.machine_orbus": "Важка магнітна цистерна",
+  "block.hbm.machine_precass": "Прецизійна збиральна машина",
+  "container.hbm.orbus": "Важка магнітна цистерна",
+  "container.hbm.machine_precass": "Прецизійна збиральна машина",
+  "item.hbm.broken_item": "Зламаний предмет",
+  "item.hbm.broken_item.prefix": "Зламаний %s",
+  "precass.recycle": "Переробка of %s",
+  "tile.machine_orbus.name": "Важка магнітна цистерна",
+  "tile.machine_precass.name": "Прецизійна збиральна машина"
 }

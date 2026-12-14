@@ -2655,5 +2655,14 @@
   "block.hbm.machine_deuterium_tower": "氘萃取塔",
   "block.hbm.machine_puf6_tank": "六氟化钚储罐",
   "block.hbm.machine_bigasstank": "“巨尻”超大型储罐",
-  "container.hbm.bigass_tank": "“巨尻”超大型储罐"
+  "container.hbm.bigass_tank": "“巨尻”超大型储罐",
+  "block.hbm.machine_orbus": "重型磁约束储罐",
+  "block.hbm.machine_precass": "精密装配机",
+  "container.hbm.orbus": "重型反物质储罐",
+  "container.hbm.machine_precass": "精密装配机",
+  "item.hbm.broken_item": "损坏的物品",
+  "item.hbm.broken_item.prefix": "破损 %s",
+  "precass.recycle": "回收率 %s",
+  "tile.machine_orbus.name": "重型磁约束储罐",
+  "tile.machine_precass.name": "精密装配机"
 }
