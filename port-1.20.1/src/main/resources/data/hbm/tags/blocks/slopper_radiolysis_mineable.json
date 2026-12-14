@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_ore_slopper",
+    "hbm:machine_ore_slopper_part",
+    "hbm:machine_radiolysis",
+    "hbm:machine_radiolysis_part"
+  ]
+}

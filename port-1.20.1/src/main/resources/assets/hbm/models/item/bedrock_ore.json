@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hbm:item/bedrock_ore_base_light"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "hbm:item/bedrock_ore_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "hbm:item/bedrock_ore_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "hbm:item/bedrock_ore_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "hbm:item/bedrock_ore_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "hbm:item/bedrock_ore_crystal"
+    }
+  ]
+}
