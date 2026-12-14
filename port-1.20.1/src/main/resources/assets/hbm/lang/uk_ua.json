@@ -3142,5 +3142,18 @@
   "block.hbm.sellafield.3": "Палаючий селлафіт",
   "block.hbm.sellafield.4": "Пекельний селлафіт",
   "block.hbm.sellafield.5": "Селлафіт-коріум",
-  "item.hbm.trinitite": "Тринітит"
+  "item.hbm.trinitite": "Тринітит",
+  "block.hbm.lamp_tritium_blue_on": "Синя тритієва лампа",
+  "block.hbm.lamp_tritium_blue_off": "Синя тритієва лампа",
+  "block.hbm.lamp_tritium_green_on": "Зелена тритієва лампа",
+  "block.hbm.lamp_tritium_green_off": "Зелена тритієва лампа",
+  "block.hbm.spotlight_fluoro": "Флуоресцентна лампа",
+  "block.hbm.spotlight_fluoro_off": "Флуоресцентна лампа",
+  "block.hbm.spotlight_incandescent": "Лампа в клітці",
+  "block.hbm.spotlight_incandescent_off": "Лампа в клітці",
+  "block.hbm.spotlight_halogen": "Галогенний прожектор",
+  "block.hbm.spotlight_halogen_off": "Галогенний прожектор",
+  "block.hbm.lamp_demon": "Ядро-демон лампа",
+  "block.hbm.lantern": "Ліхтар",
+  "block.hbm.lantern_behemoth": "Старий ліхтар"
 }

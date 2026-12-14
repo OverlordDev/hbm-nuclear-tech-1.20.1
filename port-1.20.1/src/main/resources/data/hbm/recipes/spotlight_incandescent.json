@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:spotlight_incandescent",
+        "count": 8
+    },
+    "pattern": [
+        "G",
+        "M",
+        "B"
+    ],
+    "key": {
+        "G": {
+            "tag": "forge:glass_panes"
+        },
+        "M": {
+            "tag": "forge:wires/fine/tungsten"
+        },
+        "B": {
+            "tag": "forge:ingots/iron"
+        }
+    }
+}

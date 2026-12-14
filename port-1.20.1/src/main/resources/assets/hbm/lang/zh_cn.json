@@ -3142,5 +3142,18 @@
   "block.hbm.sellafield.3": "灼热的放射性熔融凝固物",
   "block.hbm.sellafield.4": "地狱般的放射性熔融凝固物",
   "block.hbm.sellafield.5": "放射性熔融凝固物核心",
-  "item.hbm.trinitite": "玻璃石"
+  "item.hbm.trinitite": "玻璃石",
+  "block.hbm.lamp_tritium_blue_on": "蓝色氚灯",
+  "block.hbm.lamp_tritium_blue_off": "蓝色氚灯",
+  "block.hbm.lamp_tritium_green_on": "绿色氚灯",
+  "block.hbm.lamp_tritium_green_off": "绿色氚灯",
+  "block.hbm.spotlight_fluoro": "荧光灯",
+  "block.hbm.spotlight_fluoro_off": "荧光灯",
+  "block.hbm.spotlight_incandescent": "罩灯",
+  "block.hbm.spotlight_incandescent_off": "罩灯",
+  "block.hbm.spotlight_halogen": "卤素泛光灯",
+  "block.hbm.spotlight_halogen_off": "卤素泛光灯",
+  "block.hbm.lamp_demon": "恶魔核心灯",
+  "block.hbm.lantern": "路灯",
+  "block.hbm.lantern_behemoth": "旧路灯"
 }

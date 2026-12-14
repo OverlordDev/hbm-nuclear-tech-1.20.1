@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/lighting/fluorescent_lamp_fluorocap0.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/fluorescent_lamp"
+    },
+    "mtl_override": "hbm:models/lighting/fluorescent_lamp.mtl"
+}

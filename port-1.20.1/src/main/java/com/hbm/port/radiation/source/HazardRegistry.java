@@ -105,6 +105,7 @@ public final class HazardRegistry {
         if (path.equals("block_waste") || path.equals("block_waste_painted")) return WASTE * BLOCK;
         if (path.equals("block_waste_vitrified")) return WASTE_VITRIFIED * BLOCK;
         if (path.equals("block_trinitite")) return TRINITITE * BLOCK;
+        if (path.equals("lamp_demon")) return 100_000F;
         if (path.startsWith("block_")) return getMaterialRadiation(path.substring(6)) * BLOCK;
         if (!path.startsWith("ore_")) return 0F;
         return getMaterialRadiation(oreMaterial(path.substring(4))) * ORE;
