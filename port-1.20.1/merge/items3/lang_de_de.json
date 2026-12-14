@@ -1,0 +1,14 @@
+{
+    "item.hbm.coal_eternal": "Ewige Kohle",
+    "item.hbm.debris_element": "Zerstörtes ZIRNOX-Brennstoffelement",
+    "item.hbm.debris_shrapnel": "Wartungssteg-Schrapnell",
+    "item.hbm.disperser_canister_empty": " Disperser Canister",
+    "item.hbm.glyphid_gland_empty": " Glyphid's Fluid Gland",
+    "item.hbm.holotape_damaged": "Beschädigtes Holoband",
+    "item.hbm.nothing": "Leer",
+    "item.hbm.part_lithium": "Lithiumstaubkiste",
+    "item.hbm.stick_c4": "Stange C4",
+    "item.hbm.stick_semtex": "Stange Semtex",
+    "item.hbm.stick_tnt": "Stange TNT",
+    "item.hbm.template_folder": "Produktionsvorlagen-Zeichenmappe"
+}

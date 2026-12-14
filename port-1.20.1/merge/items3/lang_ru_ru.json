@@ -1,0 +1,14 @@
+{
+    "item.hbm.coal_eternal": "Вечный уголь",
+    "item.hbm.debris_element": "Повреждённый топливный элемент",
+    "item.hbm.debris_shrapnel": "Металлическая шрапнель",
+    "item.hbm.disperser_canister_empty": " Канистра рассеивателя",
+    "item.hbm.glyphid_gland_empty": " Пустая железа глифида",
+    "item.hbm.holotape_damaged": "Повреждённый голодиск",
+    "item.hbm.nothing": "Ничего",
+    "item.hbm.part_lithium": "Коробка литиевой пыли",
+    "item.hbm.stick_c4": "Шашка С-4",
+    "item.hbm.stick_semtex": "Шашка семтекса",
+    "item.hbm.stick_tnt": "Шашка ТНТ",
+    "item.hbm.template_folder": "Папка шаблонов машин"
+}
