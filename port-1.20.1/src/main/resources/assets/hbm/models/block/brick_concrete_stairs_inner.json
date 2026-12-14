@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/inner_stairs",
   "textures": {
-    "bottom": "hbm:brick_concrete",
-    "top": "hbm:brick_concrete",
-    "side": "hbm:brick_concrete"
+    "bottom": "hbm:block/brick_concrete",
+    "top": "hbm:block/brick_concrete",
+    "side": "hbm:block/brick_concrete"
   }
 }
