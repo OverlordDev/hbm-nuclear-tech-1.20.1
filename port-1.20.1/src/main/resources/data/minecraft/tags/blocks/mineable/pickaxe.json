@@ -265,6 +265,7 @@
     "#hbm:chemfactory_mineable",
     "#hbm:slopper_radiolysis_mineable",
     "#hbm:turbinereformer_mineable",
-    "#hbm:autosawicf_mineable"
+    "#hbm:autosawicf_mineable",
+    "#hbm:converters_mineable"
   ]
 }

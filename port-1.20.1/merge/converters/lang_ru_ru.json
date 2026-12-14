@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_converter_he_rf": "Конвертер энергии HE в RF",
+  "block.hbm.machine_converter_rf_he": "Конвертер энергии RF в HE",
+  "block.hbm.machine_drain": "Сливная труба",
+  "block.hbm.machine_funnel": "Комбинаторная воронка",
+  "block.hbm.machine_funnel.desc": "Автоматически собирает предметы в 2х2 или 3х3 сетке крафта\nВерх: вход\nНиз: выход\nСторона: выход для прочищения излишков",
+  "container.hbm.machineFunnel": "Комбинаторная воронка"
+}

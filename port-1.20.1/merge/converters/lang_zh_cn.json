@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_converter_he_rf": "HE→RF转换器",
+  "block.hbm.machine_converter_rf_he": "RF→HE转换器",
+  "block.hbm.machine_drain": "排液管",
+  "block.hbm.machine_funnel": "组合漏斗",
+  "block.hbm.machine_funnel.desc": "自动在2x2或3x3的合成格中压缩内部物品\n顶面：输入\n底面：输出\n侧面：输出内部原料",
+  "container.hbm.machineFunnel": "组合漏斗"
+}

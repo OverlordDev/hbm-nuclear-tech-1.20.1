@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_converter_he_rf",
+    "hbm:machine_converter_rf_he",
+    "hbm:machine_drain",
+    "hbm:machine_funnel"
+  ]
+}

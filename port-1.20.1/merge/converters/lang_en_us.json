@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_converter_he_rf": "HE to RF Converter",
+  "block.hbm.machine_converter_rf_he": "RF to HE Converter",
+  "block.hbm.machine_drain": "Drainage Pipe",
+  "block.hbm.machine_funnel": "Combinator Funnel",
+  "block.hbm.machine_funnel.desc": "Automatically compresses items in a 2x2 or 3x3 crafting grid\nTop: Input\nBottom: Output\nSide: Output for clearing ingredients",
+  "container.hbm.machineFunnel": "Combinator Funnel"
+}
