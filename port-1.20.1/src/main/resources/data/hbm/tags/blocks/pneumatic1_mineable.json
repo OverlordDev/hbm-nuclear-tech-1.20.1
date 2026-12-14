@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:pneumatic_tube",
+        "hbm:pneumatic_tube_paintable",
+        "hbm:pneumatic_storage_access",
+        "hbm:pneumatic_storage_clutter",
+        "hbm:pneumatic_storage_exporter",
+        "hbm:pneumatic_storage_importer",
+        "hbm:pneumatic_storage_mono"
+    ]
+}

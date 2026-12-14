@@ -1,0 +1,15 @@
+{
+    "block.hbm.pneumatic_tube": "气动物流管道",
+    "block.hbm.pneumatic_tube_paintable": "可涂漆气动物流管道",
+    "block.hbm.pneumatic_storage_access": "气动储存网络 - 访问终端",
+    "block.hbm.pneumatic_storage_clutter": "气动储存网络 - 杂项储存",
+    "block.hbm.pneumatic_storage_exporter": "气动储存网络 - 导出器",
+    "block.hbm.pneumatic_storage_importer": "气动储存网络 - 导入器",
+    "block.hbm.pneumatic_storage_mono": "气动储存网络 - 大宗储存",
+    "container.pneumoStorageAccess": "PSN访问终端",
+    "container.pneumoStorageClutter": "PSN杂项储存",
+    "container.pneumoStorageExporter": "PSN导出器",
+    "container.pneumoStorageImporter": "PSN导入器",
+    "container.pneumoStorageMono": "PSN大宗储存",
+    "container.pneumoTube": "气动物流管道"
+}

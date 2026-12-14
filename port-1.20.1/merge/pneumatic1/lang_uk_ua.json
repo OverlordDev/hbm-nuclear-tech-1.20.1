@@ -1,0 +1,15 @@
+{
+    "block.hbm.pneumatic_tube": "Пневматична труба",
+    "block.hbm.pneumatic_tube_paintable": "Пневматична труба, яку можна пофарбувати",
+    "block.hbm.pneumatic_storage_access": "Пневматична мережа зберігання - Термінал доступу",
+    "block.hbm.pneumatic_storage_clutter": "Пневматична мережа зберігання - Загальне сховище",
+    "block.hbm.pneumatic_storage_exporter": "Пневматична мережа зберігання - Експортер",
+    "block.hbm.pneumatic_storage_importer": "Пневматична мережа зберігання - Імпортер",
+    "block.hbm.pneumatic_storage_mono": "Пневматична мережа зберігання - Масивне сховище",
+    "container.pneumoStorageAccess": "PSN Access Terminal",
+    "container.pneumoStorageClutter": "PSN Clutter Storage",
+    "container.pneumoStorageExporter": "PSN Exporter",
+    "container.pneumoStorageImporter": "PSN Importer",
+    "container.pneumoStorageMono": "PSN Bulk Storage",
+    "container.pneumoTube": "Пневматична труба"
+}

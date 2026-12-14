@@ -1,0 +1,8 @@
+{
+    "parent": "minecraft:block/orientable",
+    "textures": {
+        "front": "hbm:block/pneumatic_storage_access_front",
+        "side": "hbm:block/pneumatic_storage_access",
+        "top": "hbm:block/pneumatic_storage_access"
+    }
+}
