@@ -36,7 +36,7 @@ public class AnvilSmithingRecipe {
     }
 
     public boolean doesStackMatch(ItemStack input, AnvilIngredient recipe) {
-        return recipe.matches(input);
+        return input.getCount() >= recipe.stacksize && recipe.matches(input);
     }
 
     public ItemStack getSimpleOutput() {

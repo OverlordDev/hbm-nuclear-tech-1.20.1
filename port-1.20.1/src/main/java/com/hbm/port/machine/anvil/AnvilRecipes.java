@@ -87,6 +87,22 @@ public final class AnvilRecipes {
         for (Block anvil : anvils) {
             SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_STEEL.get()),
                     new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/steel", 10)));
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_DESH.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/desh", 10)));
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_SATURNITE.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/saturnite", 10)));
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_FERROURANIUM.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), new AnvilIngredient(new ItemStack(FoundryRegistration.INGOT_FERROURANIUM, 10))));
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_BISMUTH_BRONZE.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/bismuth_bronze", 10)));
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_ARSENIC_BRONZE.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/arsenic_bronze", 10)));
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_SCHRABIDATE.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/schrabidate", 10)));
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_DNT.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/dineutronium", 10)));
+            SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_OSMIRIDIUM.get()),
+                    new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/osmiridium", 10)));
         }
     }
 
