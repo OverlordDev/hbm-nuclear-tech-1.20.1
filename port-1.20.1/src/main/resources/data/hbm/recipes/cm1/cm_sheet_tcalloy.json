@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "BB",
+        "BB"
+    ],
+    "key": {
+        "B": {
+            "item": "hbm:cm_block_tcalloy"
+        }
+    },
+    "result": {
+        "item": "hbm:cm_sheet_tcalloy",
+        "count": 16
+    }
+}

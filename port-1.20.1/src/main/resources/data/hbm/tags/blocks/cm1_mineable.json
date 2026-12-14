@@ -1,0 +1,31 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:cm_block",
+        "hbm:cm_block_alloy",
+        "hbm:cm_block_desh",
+        "hbm:cm_block_tcalloy",
+        "hbm:cm_sheet",
+        "hbm:cm_sheet_alloy",
+        "hbm:cm_sheet_desh",
+        "hbm:cm_sheet_tcalloy",
+        "hbm:cm_engine",
+        "hbm:cm_engine_desh",
+        "hbm:cm_engine_bismuth",
+        "hbm:cm_tank",
+        "hbm:cm_tank_alloy",
+        "hbm:cm_tank_desh",
+        "hbm:cm_tank_tcalloy",
+        "hbm:cm_circuit",
+        "hbm:cm_circuit_copper",
+        "hbm:cm_circuit_red_copper",
+        "hbm:cm_circuit_gold",
+        "hbm:cm_circuit_schrabidium",
+        "hbm:cm_port",
+        "hbm:cm_port_alloy",
+        "hbm:cm_port_desh",
+        "hbm:cm_port_tcalloy",
+        "hbm:cm_flux",
+        "hbm:cm_heat"
+    ]
+}

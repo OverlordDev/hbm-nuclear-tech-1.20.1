@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "end": "hbm:block/cm_heat_top",
+        "side": "hbm:block/cm_heat_side"
+    }
+}

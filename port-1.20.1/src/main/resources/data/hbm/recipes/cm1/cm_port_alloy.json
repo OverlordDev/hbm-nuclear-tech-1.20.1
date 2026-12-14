@@ -1,0 +1,20 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "P",
+        "B",
+        "P"
+    ],
+    "key": {
+        "B": {
+            "item": "hbm:cm_block_alloy"
+        },
+        "P": {
+            "tag": "forge:plates/iron"
+        }
+    },
+    "result": {
+        "item": "hbm:cm_port_alloy",
+        "count": 1
+    }
+}
