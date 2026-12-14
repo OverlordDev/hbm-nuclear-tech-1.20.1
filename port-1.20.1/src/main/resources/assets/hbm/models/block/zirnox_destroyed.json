@@ -1,0 +1,11 @@
+{
+    "loader": "forge:obj",
+    "model": "hbm:models/zirnox_destroyed.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "mtl_override": "hbm:models/zirnox_destroyed.mtl",
+    "textures": {
+        "particle": "hbm:block/block_steel"
+    }
+}

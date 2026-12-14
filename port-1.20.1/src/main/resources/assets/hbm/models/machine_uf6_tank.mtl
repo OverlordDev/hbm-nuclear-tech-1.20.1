@@ -1,0 +1,3 @@
+newmtl machine_uf6_tank
+Kd 1.0 1.0 1.0
+map_Kd hbm:models/uf6tank

@@ -1,5 +1,6 @@
 package com.hbm.port.fluid;
 
+import com.hbm.port.block.reactorleft.RbmkLoaderBlock;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.IFluidProvider;
 import com.hbm.port.api.fluid.IFluidReceiver;
@@ -318,13 +319,17 @@ public final class FluidNodespace {
                 BlockPos neighbour = connection.target();
                 if (!level.hasChunkAt(neighbour)) continue;
                 BlockEntity be = level.getBlockEntity(neighbour);
-                if (be == null || be.isRemoved()) continue;
-                IFluidUser user = resolveUser(be);
-                if (user == null || !user.isLoaded()) continue;
                 // A direction-less connection (pipe anchor link or pump self reference) exposes no
                 // block face; implementations that accept it get side == null.
                 Direction side = connection.dir() == null ? null : connection.dir().getOpposite();
-                if (!user.canConnect(node.fluid, side)) continue;
+                IFluidUser user;
+                if (be == null && level.getBlockState(neighbour).getBlock() instanceof RbmkLoaderBlock loader) {
+                    user = loader.resolve(level, neighbour, node.fluid, side);
+                } else {
+                    if (be == null || be.isRemoved()) continue;
+                    user = resolveUser(be);
+                }
+                if (user == null || !user.isLoaded() || !user.canConnect(node.fluid, side)) continue;
                 if (user instanceof IFluidProvider provider) providers.add(provider);
                 if (user instanceof IFluidReceiver receiver) receivers.add(receiver);
             }

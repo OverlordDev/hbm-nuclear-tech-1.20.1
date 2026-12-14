@@ -1,0 +1,11 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:machine_controller",
+        "hbm:rbmk_loader",
+        "hbm:machine_uf6_tank",
+        "hbm:machine_rtg_furnace_off",
+        "hbm:zirnox_destroyed",
+        "hbm:fusion_heater"
+    ]
+}

@@ -1,5 +1,6 @@
 package com.hbm.port.machine.zirnox;
 
+import com.hbm.port.block.reactorleft.ReactorLeftRegistration;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -55,7 +56,7 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>Deviations, all documented in {@code merge/zirnox/NOTES.md}: the tilt check, the satellite
  * scan report, redstone-over-radio, OpenComputers and EnergyControl hooks, the debris entity, the
- * {@code zirnox_destroyed} shell block (out of this slice's block list), the waste placement, the
+ * waste placement, the
  * sound file and the achievement/radMark handling are omitted. Meltdown still clears the rods,
  * removes the multiblock and creates the original power-12 explosion.</p>
  */
@@ -261,7 +262,7 @@ public class ZirnoxEntity extends BlockEntity implements WorldlyContainer, MenuP
     }
 
     /**
-     * The original meltdown, minus the debris entity, the {@code zirnox_destroyed} shell, waste
+     * The original meltdown, minus the debris entity, waste
      * placement and the achievement/radMark handling: clear the rods, remove the multiblock and
      * create the original power-12 explosion at the core.
      */
@@ -272,8 +273,9 @@ public class ZirnoxEntity extends BlockEntity implements WorldlyContainer, MenuP
 
         this.level.playSound(null, core.getX() + 0.5D, core.getY() + 2.5D, core.getZ() + 0.5D,
                 SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 10.0F, 1.0F);
+        Direction facing = getBlockState().getValue(ZirnoxBlock.FACING);
         ZirnoxBlock.dismantle(this.level, core, false);
-        this.level.removeBlock(core, false);
+        ReactorLeftRegistration.WRECK.get().build(this.level, core, facing);
         this.level.explode(null, core.getX() + 0.5D, core.getY() + 3.5D, core.getZ() + 0.5D, 12.0F,
                 Level.ExplosionInteraction.TNT);
     }

@@ -1,0 +1,167 @@
+{
+    "variants": {
+        "facing=north,cell=0": {
+            "model": "hbm:block/zirnox_destroyed",
+            "y": 270
+        },
+        "facing=east,cell=0": {
+            "model": "hbm:block/zirnox_destroyed",
+            "y": 0
+        },
+        "facing=south,cell=0": {
+            "model": "hbm:block/zirnox_destroyed",
+            "y": 90
+        },
+        "facing=west,cell=0": {
+            "model": "hbm:block/zirnox_destroyed",
+            "y": 180
+        },
+        "cell=1": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=2": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=3": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=4": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=5": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=6": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=7": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=8": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=9": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=10": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=11": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=12": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=13": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=14": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=15": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=16": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=17": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=18": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=19": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=20": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=21": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=22": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=23": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=24": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=25": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=26": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=27": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=28": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=29": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=30": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=31": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=32": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=33": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=34": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=35": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=36": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=37": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=38": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=39": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=40": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=41": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=42": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=43": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=44": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=45": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=46": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=47": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=48": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        },
+        "cell=49": {
+            "model": "hbm:block/zirnox_destroyed_part"
+        }
+    }
+}
