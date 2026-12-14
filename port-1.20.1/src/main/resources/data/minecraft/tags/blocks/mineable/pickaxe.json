@@ -294,6 +294,8 @@
     "#hbm:doors2_mineable",
     "#hbm:signals_mineable",
     "#hbm:decopipes_mineable",
-    "#hbm:barbwire_mineable"
+    "#hbm:barbwire_mineable",
+    "#hbm:glass_mineable",
+    "#hbm:steel1_mineable"
   ]
 }
