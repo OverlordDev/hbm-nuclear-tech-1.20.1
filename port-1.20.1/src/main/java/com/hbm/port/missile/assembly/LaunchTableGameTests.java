@@ -519,6 +519,10 @@ public class LaunchTableGameTests {
     /** Asserts one dispatched nuclear-family warhead and cleans it up; {@code strength 0} means balefire. */
     private static boolean nukeDispatch(GameTestHelper helper, BlockPos pos, WarheadType type, float strength,
             int expectedStrength, boolean expectedFallout) {
+        int chunkX = pos.getX() >> 4;
+        int chunkZ = pos.getZ() >> 4;
+        helper.getLevel().setChunkForced(chunkX, chunkZ, true);
+        helper.getLevel().getChunk(chunkX, chunkZ);
         MissileCustomEntity missile = new MissileCustomEntity(helper.getLevel(),
                 pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, pos.getX(), pos.getZ(), null);
         missile.impact(type, strength);
@@ -529,6 +533,7 @@ public class LaunchTableGameTests {
             boolean ok = craters.size() == 1 && craters.get(0).destructionRange == (int) strength;
             craters.forEach(NukeBalefireExplosion::discard);
             helper.getLevel().getEntitiesOfClass(NukeTorex.class, area).forEach(NukeTorex::discard);
+            helper.getLevel().setChunkForced(chunkX, chunkZ, false);
             return ok;
         }
         List<NukeExplosion> blasts = helper.getLevel().getEntitiesOfClass(NukeExplosion.class, area);
@@ -536,6 +541,7 @@ public class LaunchTableGameTests {
                 && blasts.get(0).fallout == expectedFallout;
         blasts.forEach(NukeExplosion::discard);
         helper.getLevel().getEntitiesOfClass(NukeTorex.class, area).forEach(NukeTorex::discard);
+        helper.getLevel().setChunkForced(chunkX, chunkZ, false);
         return ok;
     }
 }
