@@ -1,0 +1,13 @@
+{
+    "block.hbm.machine_transformer": "10k-20Hz変圧器",
+    "block.hbm.substation": "変電所",
+    "block.hbm.red_connector": "電気接続端子",
+    "block.hbm.red_connector_super": "頑丈な電気接続端子",
+    "block.hbm.red_pylon": "配電柱",
+    "block.hbm.red_pylon_steel": "鋼鉄製配電鉄塔",
+    "block.hbm.cable_switch": "電力切り替えスイッチ",
+    "block.hbm.cable_diode": "アカ銅のダイオード",
+    "block.hbm.cable_detector": "レッドストーン制御電力切り替えスイッチ",
+    "block.hbm.network_separator": "Network Separator",
+    "item.hbm.wiring_red_copper": "ケーブルドラム"
+}

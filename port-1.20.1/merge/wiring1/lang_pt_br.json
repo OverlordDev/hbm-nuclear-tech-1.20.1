@@ -1,0 +1,13 @@
+{
+    "block.hbm.machine_transformer": "Transformador 10k-20Hz",
+    "block.hbm.substation": "Subestação",
+    "block.hbm.red_connector": "Conector Elétrico",
+    "block.hbm.red_connector_super": "Conector Elétrico Reforçado",
+    "block.hbm.red_pylon": "Torre de Energia",
+    "block.hbm.red_pylon_steel": "Poste de Eletricidade de Aço",
+    "block.hbm.cable_switch": "Interruptor de Energia",
+    "block.hbm.cable_diode": "Diodo de Cobre Vermelho",
+    "block.hbm.cable_detector": "Interruptor de Energia Redstone",
+    "block.hbm.network_separator": "Network Separator",
+    "item.hbm.wiring_red_copper": "Carretel de Cabo"
+}

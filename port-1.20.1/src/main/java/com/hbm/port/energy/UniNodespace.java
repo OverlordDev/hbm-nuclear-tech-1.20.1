@@ -176,6 +176,10 @@ public final class UniNodespace {
      * a fresh one so they can re-check their neighbours on the following pass.
      */
     private static void checkNodeConnection(ServerLevel level, PowerNode node) {
+        for (BlockPos target : node.wireLinks) {
+            PowerNode other = getNode(level, target);
+            if (other != null && other.wireLinks.contains(node.pos)) connectToNode(level, node, other);
+        }
         for (Direction dir : node.connections) {
             BlockPos target = node.pos.relative(dir);
             PowerNode neighbour = getNode(level, target);
@@ -308,6 +312,8 @@ public final class UniNodespace {
         Set<IEnergyReceiver> receivers = new LinkedHashSet<>();
 
         for (PowerNode node : record.links) {
+            if (node.port instanceof IEnergyProvider provider && provider.isLoaded()) providers.add(provider);
+            if (node.port instanceof IEnergyReceiver receiver && receiver.isLoaded()) receivers.add(receiver);
             for (Direction dir : node.connections) {
                 BlockPos neighbour = node.pos.relative(dir);
                 if (!level.hasChunkAt(neighbour)) continue;

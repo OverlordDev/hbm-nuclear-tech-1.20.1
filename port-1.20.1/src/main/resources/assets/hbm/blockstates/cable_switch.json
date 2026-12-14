@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "powered=false": {
+            "model": "hbm:block/cable_switch"
+        },
+        "powered=true": {
+            "model": "hbm:block/cable_switch_on"
+        }
+    }
+}

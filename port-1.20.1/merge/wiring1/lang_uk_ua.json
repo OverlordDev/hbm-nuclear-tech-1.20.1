@@ -1,0 +1,13 @@
+{
+    "block.hbm.machine_transformer": "10k-20Hz трансформатор",
+    "block.hbm.substation": "Підстанція",
+    "block.hbm.red_connector": "Конектор електропередач",
+    "block.hbm.red_connector_super": "Промисловий конектор електропередач",
+    "block.hbm.red_pylon": "Опора лінії електропередач",
+    "block.hbm.red_pylon_steel": "Сталева опора лінії електропередач",
+    "block.hbm.cable_switch": "Перемикач живлення",
+    "block.hbm.cable_diode": "Червономідний діод",
+    "block.hbm.cable_detector": "Редстоун перемикач живлення",
+    "block.hbm.network_separator": "Network Separator",
+    "item.hbm.wiring_red_copper": "Кабельна котушка"
+}

@@ -1,0 +1,13 @@
+{
+    "block.hbm.machine_transformer": "Трансформатор 10k-20Гц",
+    "block.hbm.substation": "Подстанция",
+    "block.hbm.red_connector": "Электрический коннектор",
+    "block.hbm.red_connector_super": "Мощный электрический коннектор",
+    "block.hbm.red_pylon": "Малая опора ЛЭП (Дерево)",
+    "block.hbm.red_pylon_steel": "Малая опора ЛЭП (Сталь)",
+    "block.hbm.cable_switch": "Рубильник",
+    "block.hbm.cable_diode": "Диод из красной меди",
+    "block.hbm.cable_detector": "Редстоун-рубильник",
+    "block.hbm.network_separator": "Сетевой преобразователь",
+    "item.hbm.wiring_red_copper": "Моток провода"
+}
