@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.dhc",
+  "duration": 400,
+  "power": 500,
+  "fluid_inputs": [
+    {
+      "fluid": "DEUTERIUM",
+      "amount": 500
+    },
+    {
+      "fluid": "REFORMGAS",
+      "amount": 250
+    },
+    {
+      "fluid": "SYNGAS",
+      "amount": 250
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "DHC",
+      "amount": 500
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.schrabidate",
+  "duration": 150,
+  "power": 5000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_iron"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "SCHRABIDIC",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:powder_schrabidate",
+      "count": 1
+    }
+  ]
+}

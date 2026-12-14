@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.heavylube",
+  "duration": 40,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "HEAVYOIL",
+      "amount": 2000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "LUBRICANT",
+      "amount": 1000
+    }
+  ]
+}

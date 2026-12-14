@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.rustysteel",
+  "duration": 40,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:deco_steel"
+      },
+      "count": 8
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:deco_rusty_steel",
+      "count": 8
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.schrabidic",
+  "duration": 60,
+  "power": 5000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:pellet_charged"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "SAS3",
+      "amount": 2000
+    },
+    {
+      "fluid": "PEROXIDE",
+      "amount": 2000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "SCHRABIDIC",
+      "amount": 2000
+    }
+  ]
+}

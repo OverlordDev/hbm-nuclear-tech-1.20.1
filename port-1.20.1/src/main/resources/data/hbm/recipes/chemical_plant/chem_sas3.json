@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.sas3",
+  "duration": 200,
+  "power": 5000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_schrabidium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/sulfur"
+      },
+      "count": 2
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "PEROXIDE",
+      "amount": 2000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "SAS3",
+      "amount": 1000
+    }
+  ]
+}

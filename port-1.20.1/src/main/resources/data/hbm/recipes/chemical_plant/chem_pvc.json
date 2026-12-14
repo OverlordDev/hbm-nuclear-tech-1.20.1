@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.pvc",
+  "duration": 100,
+  "power": 1000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_cadmium"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "UNSATURATEDS",
+      "amount": 250,
+      "pressure": 2
+    },
+    {
+      "fluid": "CHLORINE",
+      "amount": 250,
+      "pressure": 2
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ingot_pvc",
+      "count": 2
+    }
+  ]
+}

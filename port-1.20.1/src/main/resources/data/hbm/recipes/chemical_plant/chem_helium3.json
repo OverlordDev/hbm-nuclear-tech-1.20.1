@@ -1,0 +1,20 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.helium3",
+  "duration": 25,
+  "power": 2000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:moon_turf"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "HELIUM3",
+      "amount": 500
+    }
+  ]
+}

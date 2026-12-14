@@ -57,18 +57,10 @@ public final class ChemicalPlantRecipes {
 
     /** Ids that the original machine had but that cannot be expressed with the ported content. */
     public static final List<String> SKIPPED_NAMES = List.of(
-            "chem.hydrogencoke", "chem.oxygen", "chem.xenon", "chem.xenonoxy", "chem.helium3",
-            "chem.cccentrifuge", "chem.ticl4", "chem.ethanol", "chem.biogas",
-            "chem.biofuel", "chem.reoil", "chem.gasoline", "chem.coallube", "chem.heavylube", "chem.tarsand",
-            "chem.tel", "chem.deicer", "chem.cobble", "chem.stone", "chem.obsidian", "chem.concrete",
-            "chem.concreteasbestos", "chem.ducrete", "chem.liquidconk", "chem.batterylead",
-            "chem.batterylithium", "chem.batterysodium", "chem.batteryschrabidium", "chem.batteryquantum",
-            "chem.desh", "chem.deshcracked", "chem.polymer", "chem.bakelite", "chem.rubber", "chem.hardplastic",
-            "chem.pvc", "chem.kevlar", "chem.lightconstruction", "chem.carboncarbon", "chem.meth", "chem.epearl",
-            "chem.meatprocessing", "chem.rustysteel", "chem.biosolidfuel", "chem.biooilsolidfuel",
-            "chem.oilelectrodes", "chem.lubeelectrodes", "chem.sulfuricacid", "chem.nitricacid",
-            "chem.birkeland", "chem.schrabidic", "chem.schrabidate", "chem.cordite", "chem.rocketfuel", "chem.dynamite", "chem.tnt", "chem.tatb",
-            "chem.c4", "chem.napalm", "chem.laminate", "chem.polarized", "chem.sas3", "chem.balefire",
-            "chem.dhc", "chem.agar", "chem.anthraxrecycling",
-            "chem.growinertanthrax", "chem.growmutatedanthrax", "chem.mutateanthrax", "chem.osmiridiumdeath");
+            "chem.ticl4", "chem.tarsand", "chem.tel", "chem.deicer",
+            "chem.concrete", "chem.concreteasbestos", "chem.ducrete", "chem.liquidconk",
+            "chem.batterylead", "chem.batterylithium", "chem.batterysodium", "chem.batteryschrabidium",
+            "chem.batteryquantum", "chem.lightconstruction", "chem.carboncarbon", "chem.meth",
+            "chem.c4", "chem.polarized", "chem.agar", "chem.anthraxrecycling",
+            "chem.growinertanthrax", "chem.growmutatedanthrax", "chem.mutateanthrax");
 }

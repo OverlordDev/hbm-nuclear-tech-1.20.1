@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.reoil",
+  "duration": 40,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "SMEAR",
+      "amount": 1000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "RECLAIMED",
+      "amount": 800
+    }
+  ]
+}

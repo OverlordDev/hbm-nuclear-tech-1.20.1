@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.dynamite",
+  "duration": 50,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/saltpeter"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:sand"
+      },
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ball_dynamite",
+      "count": 2
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.hardplastic",
+  "duration": 100,
+  "power": 1000,
+  "fluid_inputs": [
+    {
+      "fluid": "XYLENE",
+      "amount": 500,
+      "pressure": 2
+    },
+    {
+      "fluid": "PHOSGENE",
+      "amount": 500,
+      "pressure": 2
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ingot_pc",
+      "count": 1
+    }
+  ]
+}

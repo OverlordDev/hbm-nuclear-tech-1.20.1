@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.xenon",
+  "duration": 300,
+  "power": 1000,
+  "fluid_inputs": [
+    {
+      "fluid": "AIR",
+      "amount": 16000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "XENON",
+      "amount": 50
+    }
+  ]
+}

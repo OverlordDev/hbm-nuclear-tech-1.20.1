@@ -1,0 +1,27 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.rubber",
+  "duration": 100,
+  "power": 200,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/sulfur"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "UNSATURATEDS",
+      "amount": 500,
+      "pressure": 2
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ingot_rubber",
+      "count": 2
+    }
+  ]
+}

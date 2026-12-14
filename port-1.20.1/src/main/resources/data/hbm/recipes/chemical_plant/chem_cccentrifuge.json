@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.cccentrifuge",
+  "duration": 200,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "CHLOROCALCITE_CLEANED",
+      "amount": 500
+    },
+    {
+      "fluid": "SULFURIC_ACID",
+      "amount": 8000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "POTASSIUM_CHLORIDE",
+      "amount": 250
+    },
+    {
+      "fluid": "CALCIUM_CHLORIDE",
+      "amount": 250
+    }
+  ]
+}

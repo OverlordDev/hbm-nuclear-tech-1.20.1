@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.cordite",
+  "duration": 40,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/saltpeter"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_sawdust"
+      },
+      "count": 2
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "GAS",
+      "amount": 200
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:cordite",
+      "count": 4
+    }
+  ]
+}
