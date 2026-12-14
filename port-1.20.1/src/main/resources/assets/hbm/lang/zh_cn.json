@@ -2799,5 +2799,17 @@
   "item.hbm.upgrade_stack_3": "三级堆叠弹出升级",
   "item.hbm.upgrade_ejector_1": "一级弹射速度升级",
   "item.hbm.upgrade_ejector_2": "二级弹射速度升级",
-  "item.hbm.upgrade_ejector_3": "三级弹射速度升级"
+  "item.hbm.upgrade_ejector_3": "三级弹射速度升级",
+  "block.hbm.conveyor": "输送带",
+  "block.hbm.conveyor.desc": "移动掉在上面的物品\n可以用螺丝刀顺时针旋转\n用螺丝刀按住Shift键单击以转弯",
+  "block.hbm.conveyor_express": "快速输送带",
+  "block.hbm.conveyor_express.desc": "快速移动掉在上面的物品\n可以用螺丝刀顺时针旋转\n用螺丝刀按Shift键转弯",
+  "block.hbm.conveyor_double": "双轨道输送带",
+  "block.hbm.conveyor_double.desc": "移动掉在上面的物品\n可以用螺丝刀顺时针旋转\n用螺丝刀按住Shift键单击以转弯",
+  "block.hbm.conveyor_triple": "三轨道输送带",
+  "block.hbm.conveyor_triple.desc": "移动掉在上面的物品\n可以用螺丝刀顺时针旋转\n用螺丝刀按住Shift键单击以转弯",
+  "block.hbm.conveyor_chute": "输送带滑槽",
+  "block.hbm.conveyor_chute.desc": "向下移动物品\n最底部的滑槽将起到普通传送带的作用",
+  "block.hbm.conveyor_lift": "垂直输送带",
+  "block.hbm.conveyor_lift.desc": "向上移动物品\n至少需要两个块才能正常工作"
 }

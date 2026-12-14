@@ -2793,5 +2793,17 @@
   "item.hbm.upgrade_stack_3": "Stack Ejection Upgrade Mk.III",
   "item.hbm.upgrade_ejector_1": "Ejection Speed Upgrade Mk.I",
   "item.hbm.upgrade_ejector_2": "Ejection Speed Upgrade Mk.II",
-  "item.hbm.upgrade_ejector_3": "Ejection Speed Upgrade Mk.III"
+  "item.hbm.upgrade_ejector_3": "Ejection Speed Upgrade Mk.III",
+  "block.hbm.conveyor": "Conveyor Belt",
+  "block.hbm.conveyor.desc": "Moves items dropped on it\nCan be rotated clockwise with a screwdriver\nShift-click with screwdriver to bend",
+  "block.hbm.conveyor_express": "Express Conveyor Belt",
+  "block.hbm.conveyor_express.desc": "Moves items dropped on it very fast\nCan be rotated clockwise with a screwdriver\nShift-click with screwdriver to bend",
+  "block.hbm.conveyor_double": "Double-Lane Conveyor Belt",
+  "block.hbm.conveyor_double.desc": "Moves items dropped on it\nCan be rotated clockwise with a screwdriver\nShift-click with screwdriver to bend",
+  "block.hbm.conveyor_triple": "Triple-Lane Conveyor Belt",
+  "block.hbm.conveyor_triple.desc": "Moves items dropped on it\nCan be rotated clockwise with a screwdriver\nShift-click with screwdriver to bend",
+  "block.hbm.conveyor_chute": "Conveyor Chute",
+  "block.hbm.conveyor_chute.desc": "Moves items down\nThe bottom-most chute will act like a regular conveyor belt",
+  "block.hbm.conveyor_lift": "Conveyor Chain Lift",
+  "block.hbm.conveyor_lift.desc": "Moves items up\nRequires at least two blocks on top of each other to work properly"
 }

@@ -3,6 +3,7 @@ package com.hbm.port;
 import com.hbm.port.block.deco.Deco2Registration;
 import com.hbm.port.block.bomb.ExplosivesRegistration;
 import com.hbm.port.block.bomb.nuke.NukeBombRegistration;
+import com.hbm.port.block.conveyor.ConveyorRegistration;
 import com.hbm.port.block.crane.CraneRegistration;
 import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.door.DoorRegistration;
@@ -319,6 +320,7 @@ public class HbmPort {
         ExplosivesRegistration.register(modBus);
         NukeBombRegistration.register(modBus);
         GlyphidRegistration.register(modBus);
+        ConveyorRegistration.register(modBus);
         CraneRegistration.register(modBus);
         DecoRegistration.register(modBus);
         DoorRegistration.register(modBus);
