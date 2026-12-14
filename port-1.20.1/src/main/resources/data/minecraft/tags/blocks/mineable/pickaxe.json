@@ -288,6 +288,7 @@
     "#hbm:wiring_mineable",
     "#hbm:crates_mineable",
     "#hbm:materials_mineable",
-    "#hbm:matblocks2_mineable"
+    "#hbm:matblocks2_mineable",
+    "#hbm:stairs1_mineable"
   ]
 }
