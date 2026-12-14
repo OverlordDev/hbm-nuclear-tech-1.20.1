@@ -291,6 +291,7 @@
     "#hbm:matblocks2_mineable",
     "#hbm:stairs1_mineable",
     "#hbm:radiationblocks_mineable",
-    "#hbm:doors2_mineable"
+    "#hbm:doors2_mineable",
+    "#hbm:signals_mineable"
   ]
 }

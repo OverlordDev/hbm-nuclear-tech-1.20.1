@@ -3164,5 +3164,12 @@
   "block.hbm.round_airlock_door": "Porta Circular de Câmara de Descompressão",
   "block.hbm.secure_access_door": "Porta de Acesso Seguro",
   "block.hbm.silo_hatch": "Escotilha de Silo",
-  "block.hbm.silo_hatch_large": "Escotilha de Silo Grande"
+  "block.hbm.silo_hatch_large": "Escotilha de Silo Grande",
+  "block.hbm.radio_torch_controller": "Controlador de Redstone por Rádio",
+  "block.hbm.radio_torch_counter": "Contador de Itens por Redstone via Rádio",
+  "block.hbm.radio_torch_logic": "Receptor Lógico de Redstone por Rádio",
+  "block.hbm.radio_torch_reader": "Leitor de Redstone por Rádio",
+  "block.hbm.radio_torch_receiver": "Receptor de Redstone por Rádio",
+  "block.hbm.radio_torch_relay": "Redstone-over-Radio Calculation Relay",
+  "block.hbm.radio_torch_sender": "Transmissor de Redstone por Rádio"
 }

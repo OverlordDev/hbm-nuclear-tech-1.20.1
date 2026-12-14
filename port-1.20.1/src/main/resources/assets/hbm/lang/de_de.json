@@ -3164,5 +3164,12 @@
   "block.hbm.round_airlock_door": "Round Airlock Door",
   "block.hbm.secure_access_door": "Secure Access Door",
   "block.hbm.silo_hatch": "Siloluke",
-  "block.hbm.silo_hatch_large": "Große Siloluke"
+  "block.hbm.silo_hatch_large": "Große Siloluke",
+  "block.hbm.radio_torch_controller": "Redstone-over-Radio Controller",
+  "block.hbm.radio_torch_counter": "Redstone-over-Radio Itemzähler",
+  "block.hbm.radio_torch_logic": "Redstone-over-Radio Logikempfänger",
+  "block.hbm.radio_torch_reader": "Redstone-over-Radio Leser",
+  "block.hbm.radio_torch_receiver": "Redstone-over-Radio Empfänger",
+  "block.hbm.radio_torch_relay": "Redstone-over-Radio Berechnungsrelais",
+  "block.hbm.radio_torch_sender": "Redstone-over-Radio Sender"
 }

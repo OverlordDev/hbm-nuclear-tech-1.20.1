@@ -3164,5 +3164,12 @@
   "block.hbm.round_airlock_door": "Круглі двері гідрошлюзу",
   "block.hbm.secure_access_door": "Двері доступу персоналу",
   "block.hbm.silo_hatch": "Люк пускової шахти",
-  "block.hbm.silo_hatch_large": "Великий люк пускової шахти"
+  "block.hbm.silo_hatch_large": "Великий люк пускової шахти",
+  "block.hbm.radio_torch_controller": "Редстоун-радіо контролер",
+  "block.hbm.radio_torch_counter": "Редстоун-радіо лічильник предметів",
+  "block.hbm.radio_torch_logic": "Редстоун-радіо логічний приймач",
+  "block.hbm.radio_torch_reader": "Редстоун-радіо зчитувач",
+  "block.hbm.radio_torch_receiver": "Редстоун-радіо приймач",
+  "block.hbm.radio_torch_relay": "Redstone-over-Radio Calculation Relay",
+  "block.hbm.radio_torch_sender": "Редстоун-радіо передавач"
 }

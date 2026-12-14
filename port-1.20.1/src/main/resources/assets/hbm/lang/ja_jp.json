@@ -3164,5 +3164,12 @@
   "block.hbm.round_airlock_door": "円形エアロックドア",
   "block.hbm.secure_access_door": "セキュリティアクセスドア",
   "block.hbm.silo_hatch": "サイロハッチ",
-  "block.hbm.silo_hatch_large": "大型サイロハッチ"
+  "block.hbm.silo_hatch_large": "大型サイロハッチ",
+  "block.hbm.radio_torch_controller": "レッドストーン・オーバー・ラジオ - 制御器",
+  "block.hbm.radio_torch_counter": "レッドストーン・オーバー・ラジオ - アイテム計数器",
+  "block.hbm.radio_torch_logic": "レッドストーン・オーバー・ラジオ - 論理受信器",
+  "block.hbm.radio_torch_reader": "レッドストーン・オーバー・ラジオ - 読取器",
+  "block.hbm.radio_torch_receiver": "レッドストーン・オーバー・ラジオ - 受信器",
+  "block.hbm.radio_torch_relay": "Redstone-over-Radio Calculation Relay",
+  "block.hbm.radio_torch_sender": "レッドストーン・オーバー・ラジオ - 送信器"
 }
