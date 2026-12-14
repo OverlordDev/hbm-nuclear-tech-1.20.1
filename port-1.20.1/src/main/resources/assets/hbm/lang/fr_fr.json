@@ -2987,5 +2987,14 @@
   "item.hbm.mp_s_20": "Size 20 Flat Fins",
   "item.hbm.pollution_detector": "Pollution Detector",
   "item.hbm.gun_b92": "§9B92 Energy Pistol§r",
-  "item.hbm.gun_b92_ammo": "§9B92 Cellule d'energie"
+  "item.hbm.gun_b92_ammo": "§9B92 Cellule d'energie",
+  "block.hbm.anvil_desh": "Desh Anvil",
+  "block.hbm.anvil_saturnite": "Saturnite Anvil",
+  "block.hbm.anvil_ferrouranium": "Ferrouranium Anvil",
+  "block.hbm.anvil_bismuth_bronze": "Bismuth Bronze Anvil",
+  "block.hbm.anvil_arsenic_bronze": "Arsenic Bronze Anvil",
+  "block.hbm.anvil_schrabidate": "Ferric Schrabidate Anvil",
+  "block.hbm.anvil_dnt": "Dineutronium Anvil",
+  "block.hbm.anvil_osmiridium": "Osmiridium Anvil",
+  "block.hbm.anvil_murky": "Murky Anvil"
 }

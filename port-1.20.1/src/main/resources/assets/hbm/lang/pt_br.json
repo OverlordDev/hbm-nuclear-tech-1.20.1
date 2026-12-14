@@ -3007,5 +3007,14 @@
   "item.hbm.mp_s_20": "MP-S 20 (DEBUG)",
   "item.hbm.pollution_detector": "Detector de Poluição",
   "item.hbm.gun_b92": "§9Pistola de Energia B92§r",
-  "item.hbm.gun_b92_ammo": "§9Célula de Energia B92§r"
+  "item.hbm.gun_b92_ammo": "§9Célula de Energia B92§r",
+  "block.hbm.anvil_desh": "Bigorna de Desh",
+  "block.hbm.anvil_saturnite": "Bigorna de Saturnite",
+  "block.hbm.anvil_ferrouranium": "Bigorna de Ferrourânio",
+  "block.hbm.anvil_bismuth_bronze": "Bigorna de Bronze de Bismuto",
+  "block.hbm.anvil_arsenic_bronze": "Bigorna de Bronze de Arsênio",
+  "block.hbm.anvil_schrabidate": "Bigorna de Schrabidato Férrico",
+  "block.hbm.anvil_dnt": "Bigorna de Dineutrônio",
+  "block.hbm.anvil_osmiridium": "Bigorna de Osmirídio",
+  "block.hbm.anvil_murky": "Bigorna Sombria"
 }

@@ -3007,5 +3007,14 @@
   "item.hbm.mp_s_20": "Size 20 Flat Fins",
   "item.hbm.pollution_detector": "汚染検出器",
   "item.hbm.gun_b92": "§9B92 エナジーピストル§r",
-  "item.hbm.gun_b92_ammo": "§9B92 エナジーセル§r"
+  "item.hbm.gun_b92_ammo": "§9B92 エナジーセル§r",
+  "block.hbm.anvil_desh": "デッシュの加工用金床",
+  "block.hbm.anvil_saturnite": "サターナイトの加工用金床",
+  "block.hbm.anvil_ferrouranium": "フェロウランの加工用金床",
+  "block.hbm.anvil_bismuth_bronze": "ビスマス青銅の加工用金床",
+  "block.hbm.anvil_arsenic_bronze": "ヒ素青銅の加工用金床",
+  "block.hbm.anvil_schrabidate": "シュラビ酸化鉄の加工用金床",
+  "block.hbm.anvil_dnt": "ダイニュートロニウムの加工用金床",
+  "block.hbm.anvil_osmiridium": "オスミリジウムの加工用金床",
+  "block.hbm.anvil_murky": "濁った加工用金床"
 }

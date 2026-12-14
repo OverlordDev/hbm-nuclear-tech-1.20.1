@@ -3007,5 +3007,14 @@
   "item.hbm.mp_s_20": "Size 20 Flat Fins",
   "item.hbm.pollution_detector": "Детектор забруднення",
   "item.hbm.gun_b92": "§9B92 Енергетичний пістолет§r",
-  "item.hbm.gun_b92_ammo": "§9B92 Енергетичний елемент§r"
+  "item.hbm.gun_b92_ammo": "§9B92 Енергетичний елемент§r",
+  "block.hbm.anvil_desh": "Деш ковадло",
+  "block.hbm.anvil_saturnite": "Сатурнітове ковадло",
+  "block.hbm.anvil_ferrouranium": "Фероуранове ковадло",
+  "block.hbm.anvil_bismuth_bronze": "Ковадло з вісмутової бронзи",
+  "block.hbm.anvil_arsenic_bronze": "Ковадло з миш'якової бронзи",
+  "block.hbm.anvil_schrabidate": "Ферошрабідатове ковадло",
+  "block.hbm.anvil_dnt": "Динейтронієве ковадло",
+  "block.hbm.anvil_osmiridium": "Ковадло з ссмистого іридію",
+  "block.hbm.anvil_murky": "Похмуре ковадло"
 }

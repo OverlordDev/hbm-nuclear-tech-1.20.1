@@ -3007,5 +3007,14 @@
   "item.hbm.mp_s_20": "Size 20 Flat Fins",
   "item.hbm.pollution_detector": "污染探测器",
   "item.hbm.gun_b92": "§9B92能量手枪§r",
-  "item.hbm.gun_b92_ammo": "§9B92能量单元§r"
+  "item.hbm.gun_b92_ammo": "§9B92能量单元§r",
+  "block.hbm.anvil_desh": "Desh砧",
+  "block.hbm.anvil_saturnite": "土星砧",
+  "block.hbm.anvil_ferrouranium": "铀铁合金砧",
+  "block.hbm.anvil_bismuth_bronze": "铋青铜砧",
+  "block.hbm.anvil_arsenic_bronze": "砷青铜砧",
+  "block.hbm.anvil_schrabidate": "Sa酸铁砧",
+  "block.hbm.anvil_dnt": "双聚中子态素砧",
+  "block.hbm.anvil_osmiridium": "铱锇合金砧",
+  "block.hbm.anvil_murky": "暗黑砧"
 }
