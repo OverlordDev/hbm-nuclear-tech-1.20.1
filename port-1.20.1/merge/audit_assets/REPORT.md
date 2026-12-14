@@ -6,34 +6,33 @@ Scope: `port-1.20.1/src/main/java/com/hbm/port/**` registrations vs `port-1.20.1
 
 | Category | Count |
 |---|---:|
-| Registered blocks (extracted) | 486 |
-| Registered items (extracted, incl. BlockItems) | 1510 |
-| BlockItems (item id also a block id) | 399 |
+| Registered blocks (extracted) | 554 |
+| Registered items (extracted, incl. BlockItems) | 1998 |
+| BlockItems (item id also a block id) | 468 |
 | Blockstate files present | 544 |
-| Item model files present | 1969 |
+| Item model files present | 1979 |
 | Block model files present | 619 |
 | Block PNGs present | 516 |
-| Item PNGs present | 1311 |
+| Item PNGs present | 1321 |
 | Block loot tables present | 443 |
-| `en_us.json` keys: `block.hbm.*` / `item.hbm.*` | 500 / 1560 |
-| Blocks missing blockstate | 11 |
+| `en_us.json` keys: `block.hbm.*` / `item.hbm.*` | 500 / 1570 |
+| Blocks missing blockstate | 10 |
 | Blocks whose blockstate references a missing block model | 6 |
-| Items missing item model | 106 |
+| Items missing item model | 108 |
 | Items whose model (chain) references a missing `hbm:` parent model | 6 |
 | Items referencing a missing texture PNG | 17 |
 | Blocks referencing a missing texture PNG (via block models) | 14 |
-| Blocks missing loot table — genuine gap | 25 |
+| Blocks missing loot table — genuine gap | 24 |
 | Blocks missing loot table — check / likely by design | 87 |
-| Blocks missing `block.hbm.<id>` lang | 105 |
-| Pure items missing `item.hbm.<id>` lang | 27 |
-| Unresolved non-helper register sites (excluded; see Methodology) | 19 |
-| Unresolved top-level helper call sites (excluded) | 85 |
+| Blocks missing `block.hbm.<id>` lang | 104 |
+| Pure items missing `item.hbm.<id>` lang | 30 |
+| Unresolved non-helper register sites (excluded; see Methodology) | 0 |
+| Unresolved top-level helper call sites (excluded) | 0 |
 
 IDs are grouped by registration source file. Line numbers are the first registration site found for that id.
 
-## 1a. Blocks missing blockstate `assets/hbm/blockstates/<id>.json` (11)
+## 1a. Blocks missing blockstate `assets/hbm/blockstates/<id>.json` (10)
 
-- `block/bomb/nuke/NukeBomb2Registration.java`: `BALEFIRE`
 - `block/conveyor/ConveyorRegistration.java`: `conveyor_test_enterable`
 - `fluid/FluidRegistration.java`: `fluid_test_provider`, `fluid_test_receiver`
 - `machine/electrolyser/ElectrolyserRegistration.java`: `machine_electrolyser_part`
@@ -49,9 +48,8 @@ IDs are grouped by registration source file. Line numbers are the first registra
   `conveyor_express` (conveyor_express, conveyor_express_curve_left, conveyor_express_curve_right), `conveyor_lift` (conveyor_lift),
   `conveyor_triple` (conveyor_triple, conveyor_triple_curve_left, conveyor_triple_curve_right)
 
-## 1c. Items missing item model `assets/hbm/models/item/<id>.json` (106)
+## 1c. Items missing item model `assets/hbm/models/item/<id>.json` (108)
 
-- `block/bomb/nuke/NukeBomb2Registration.java`: `BALEFIRE`
 - `entity/glyphid/Glyphid2Registration.java`: `glyphid_blaster_spawn_egg`, `glyphid_brenda_spawn_egg`, `glyphid_nuclear_spawn_egg`
 - `entity/glyphid/GlyphidRegistration.java`: `egg_glyphid`, `glyphid_behemoth_spawn_egg`, `glyphid_bombardier_spawn_egg`, `glyphid_brawler_spawn_egg`,
   `glyphid_digger_spawn_egg`, `glyphid_scout_spawn_egg`, `glyphid_spawn_egg`
@@ -59,7 +57,7 @@ IDs are grouped by registration source file. Line numbers are the first registra
 - `machine/excavator/ExcavatorRegistration.java`: `barricade`, `machine_excavator`
 - `machine/foundry/FoundryRegistration.java`: `foundry_basin`, `foundry_channel`, `foundry_mold`, `foundry_outlet`, `foundry_slagtap`, `foundry_tank`, `machine_crucible`,
   `slag`
-- `machine/reactorlegacy/ReactorLegacyRegistration.java`: `machine_reactor_part`, `machine_reactor_small_part`, `reactor_breeding`, `reactor_research`
+- `machine/reactorlegacy/ReactorLegacyRegistration.java`: `reactor_breeding`, `reactor_research`, `rod_`, `rod_dual_`, `rod_quad_`
 - `machine/turret/TurretRegistration.java`: `ammo_bmg50_ap`, `ammo_bmg50_du`, `ammo_bmg50_fmj`, `ammo_bmg50_jhp`, `ammo_bmg50_sp`
 - `material/CobaltMaterials.java`: `billet_cobalt`, `ingot_cobalt`, `nugget_cobalt`, `powder_cobalt`, `powder_cobalt_tiny`
 - `material/NuclearMaterials.java`: `billet_am241`, `billet_mox_fuel`, `billet_neptunium`, `billet_plutonium`, `billet_plutonium_fuel`, `billet_polonium`, `billet_pu238`,
@@ -69,6 +67,7 @@ IDs are grouped by registration source file. Line numbers are the first registra
   `ingot_uranium`, `ingot_uranium_fuel`, `nugget_am241`, `nugget_mox_fuel`, `nugget_neptunium`, `nugget_plutonium`, `nugget_plutonium_fuel`, `nugget_polonium`,
   `nugget_pu238`, `nugget_pu239`, `nugget_pu240`, `nugget_pu241`, `nugget_ra226`, `nugget_technetium`, `nugget_th232`, `nugget_thorium_fuel`, `nugget_u233`, `nugget_u235`,
   `nugget_u238`, `nugget_uranium`, `nugget_uranium_fuel`, `powder_neptunium`, `powder_plutonium`, `powder_polonium`, `powder_ra226`, `powder_thorium`, `powder_uranium`
+- `material/hazmat/HazmatRegistration.java`: `machine_hydrotreater_part`, `machine_industrial_boiler_part`
 - `material/parts/PartsRegistration.java`: `wire_dense_aluminium`, `wire_dense_lead`, `wire_dense_steel`, `wire_fine_titanium`
 - `missile/Missile3Registration.java`: `launch_pad_large`, `launch_pad_rusted`
 - `pollution/PollutionRegistration.java`: `pollution_detector`
@@ -98,10 +97,9 @@ IDs are grouped by registration source file. Line numbers are the first registra
   `brick_concrete_mossy_stairs` (brick_concrete_mossy.png), `brick_concrete_stairs` (brick_concrete.png), `concrete_smooth_stairs` (concrete.png),
   `concrete_stairs` (concrete_tile.png), `reinforced_stone_stairs` (reinforced_stone.png)
 
-## 2a. Blocks missing loot table — genuine gap (25)
+## 2a. Blocks missing loot table — genuine gap (24)
 
 - `block/bomb/ExplosivesRegistration.java`: `charge_c4`, `charge_dynamite`, `charge_miner`, `charge_semtex`, `mine_ap`, `mine_fat`, `mine_he`, `mine_naval`, `mine_shrap`
-- `block/bomb/nuke/NukeBomb2Registration.java`: `BALEFIRE`
 - `entity/glyphid/Glyphid2Registration.java`: `glyphid_base`, `glyphid_base_infested`, `glyphid_base_rad`, `glyphid_spawner`, `glyphid_spawner_infested`,
   `glyphid_spawner_rad`
 - `machine/industrial/IndustrialRegistration.java`: `machine_hydrotreater_port`, `machine_industrial_boiler_port`
@@ -179,10 +177,9 @@ Breakdown: explicit `.noLootTable()` near the id literal in code: 81; `_part` sh
 - `missile/assembly/CompactLauncherRegistration.java`: `compact_launcher_part` (noLootTable in code; _part)
 - `missile/assembly/LaunchTableRegistration.java`: `launch_table_part` (noLootTable in code; _part)
 
-## 3a. Blocks missing lang key `block.hbm.<id>` (105)
+## 3a. Blocks missing lang key `block.hbm.<id>` (104)
 
 - `HbmPort.java`: `blast_furnace_part`
-- `block/bomb/nuke/NukeBomb2Registration.java`: `BALEFIRE`
 - `block/conveyor/ConveyorRegistration.java`: `conveyor_test_enterable`
 - `block/door/DoorRegistration.java`: `blast_door_part`
 - `energy/EnergyRegistration.java`: `power_test_provider`, `power_test_receiver`
@@ -250,11 +247,11 @@ Breakdown: explicit `.noLootTable()` near the id literal in code: 81; `_part` sh
 
 Of those, 0 have an `item.hbm.<id>` key instead (BlockItem description id is the `block.*` key, so the visible name is still missing):
 
-## 3b. Pure items (not BlockItems) missing lang key `item.hbm.<id>` (27)
+## 3b. Pure items (not BlockItems) missing lang key `item.hbm.<id>` (30)
 
 - `machine/keyforgemisc/KeyForgeMiscRegistration.java`: `key`, `key_fake`
 - `machine/rbmk/RbmkItems.java`: `rbmk_fuel_test`
-- `machine/reactorlegacy/ReactorLegacyRegistration.java`: `reactor_breeding`, `reactor_research`
+- `machine/reactorlegacy/ReactorLegacyRegistration.java`: `reactor_breeding`, `reactor_research`, `rod_`, `rod_dual_`, `rod_quad_`
 - `machine/slopperradiolysis/SlopperRadiolysisRegistration.java`: `bedrock_ore`, `bedrock_ore_base`, `pellet_rtg`, `pellet_rtg_actinium`, `pellet_rtg_americium`,
   `pellet_rtg_cobalt`, `pellet_rtg_depleted`, `pellet_rtg_gold`, `pellet_rtg_lead`, `pellet_rtg_polonium`, `pellet_rtg_radium`, `pellet_rtg_strontium`, `pellet_rtg_weak`
 - `material/MiscMaterials.java`: `ingot_mercury`
@@ -270,7 +267,7 @@ Definition: PNG under `assets/hbm/textures/block|item` whose `block/<name>` / `i
 | Directory | PNGs | Orphan by model scan | Still orphan after code-text scan |
 |---|---:|---:|---:|
 | `textures/block` | 516 | 11 | 10 |
-| `textures/item` | 1311 | 88 | 88 |
+| `textures/item` | 1321 | 88 | 88 |
 
 Block examples (strict orphans): `blast_furnace`, `foundry_basin_inner`, `foundry_channel_inner`, `foundry_mold_inner`, `foundry_outlet_front`, `foundry_outlet_inner`, `foundry_slagtap_front`, `foundry_slagtap_inner`, `foundry_tank_inner`, `pipe_neo_overlay`
 
@@ -286,51 +283,51 @@ Ranked by player visibility: missing blockstate/block model > missing item model
 
 | # | Kind | ID | Why | Source |
 |---:|---|---|---|---|
-| 1 | block | `BALEFIRE` | no blockstate; has BlockItem; no loot table; no lang | `block/bomb/nuke/NukeBomb2Registration.java:68` |
-| 2 | block | `machine_hydrotreater_port` | no blockstate; no loot table; no lang | `machine/industrial/IndustrialRegistration.java:94` |
-| 3 | block | `machine_industrial_boiler_port` | no blockstate; no loot table; no lang | `machine/industrial/IndustrialRegistration.java:94` |
-| 4 | item | `pollution_detector` | no item model; no lang | `pollution/PollutionRegistration.java:37` |
-| 5 | item | `reactor_breeding` | no item model; no lang | `machine/reactorlegacy/ReactorLegacyRegistration.java:68` |
-| 6 | item | `reactor_research` | no item model; no lang | `machine/reactorlegacy/ReactorLegacyRegistration.java:71` |
-| 7 | item | `wire_dense_aluminium` | no item model; no lang | `material/parts/PartsRegistration.java:38` |
-| 8 | item | `wire_dense_lead` | no item model; no lang | `material/parts/PartsRegistration.java:38` |
-| 9 | item | `wire_dense_steel` | no item model; no lang | `material/parts/PartsRegistration.java:38` |
-| 10 | item | `wire_fine_titanium` | no item model; no lang | `material/parts/PartsRegistration.java:37` |
-| 11 | item | `ammo_bmg50_ap` | no item model | `machine/turret/TurretRegistration.java:87` |
-| 12 | item | `ammo_bmg50_du` | no item model | `machine/turret/TurretRegistration.java:88` |
-| 13 | item | `ammo_bmg50_fmj` | no item model | `machine/turret/TurretRegistration.java:85` |
-| 14 | item | `ammo_bmg50_jhp` | no item model | `machine/turret/TurretRegistration.java:86` |
-| 15 | item | `ammo_bmg50_sp` | no item model | `machine/turret/TurretRegistration.java:84` |
-| 16 | item | `billet_am241` | no item model | `material/NuclearMaterials.java:56` |
-| 17 | item | `billet_cobalt` | no item model | `material/CobaltMaterials.java:28` |
-| 18 | item | `billet_mox_fuel` | no item model | `material/NuclearMaterials.java:56` |
-| 19 | item | `billet_neptunium` | no item model | `material/NuclearMaterials.java:56` |
-| 20 | item | `billet_plutonium` | no item model | `material/NuclearMaterials.java:56` |
-| 21 | item | `billet_plutonium_fuel` | no item model | `material/NuclearMaterials.java:56` |
-| 22 | item | `billet_polonium` | no item model | `material/NuclearMaterials.java:56` |
-| 23 | item | `billet_pu238` | no item model | `material/NuclearMaterials.java:56` |
-| 24 | item | `billet_pu239` | no item model | `material/NuclearMaterials.java:56` |
-| 25 | item | `billet_pu240` | no item model | `material/NuclearMaterials.java:56` |
-| 26 | item | `billet_pu241` | no item model | `material/NuclearMaterials.java:56` |
-| 27 | item | `billet_ra226` | no item model | `material/NuclearMaterials.java:56` |
-| 28 | item | `billet_technetium` | no item model | `material/NuclearMaterials.java:56` |
-| 29 | item | `billet_th232` | no item model | `material/NuclearMaterials.java:56` |
-| 30 | item | `billet_thorium_fuel` | no item model | `material/NuclearMaterials.java:56` |
-| 31 | item | `billet_u233` | no item model | `material/NuclearMaterials.java:56` |
-| 32 | item | `billet_u235` | no item model | `material/NuclearMaterials.java:56` |
-| 33 | item | `billet_u238` | no item model | `material/NuclearMaterials.java:56` |
-| 34 | item | `billet_uranium` | no item model | `material/NuclearMaterials.java:56` |
-| 35 | item | `billet_uranium_fuel` | no item model | `material/NuclearMaterials.java:56` |
-| 36 | item | `bobmazon_hidden` | no item model | `item/bobmazon/BobmazonRegistration.java:40` |
-| 37 | block | `conveyor` | block model missing | `block/conveyor/ConveyorRegistration.java:37` |
-| 38 | block | `conveyor_chute` | block model missing | `block/conveyor/ConveyorRegistration.java:43` |
-| 39 | block | `conveyor_double` | block model missing | `block/conveyor/ConveyorRegistration.java:39` |
-| 40 | block | `conveyor_express` | block model missing | `block/conveyor/ConveyorRegistration.java:38` |
+| 1 | block | `machine_hydrotreater_port` | no blockstate; no loot table; no lang | `machine/industrial/IndustrialRegistration.java:94` |
+| 2 | block | `machine_industrial_boiler_port` | no blockstate; no loot table; no lang | `machine/industrial/IndustrialRegistration.java:94` |
+| 3 | item | `pollution_detector` | no item model; no lang | `pollution/PollutionRegistration.java:37` |
+| 4 | item | `reactor_breeding` | no item model; no lang | `machine/reactorlegacy/ReactorLegacyRegistration.java:68` |
+| 5 | item | `reactor_research` | no item model; no lang | `machine/reactorlegacy/ReactorLegacyRegistration.java:71` |
+| 6 | item | `rod_` | no item model; no lang | `machine/reactorlegacy/ReactorLegacyRegistration.java:90` |
+| 7 | item | `rod_dual_` | no item model; no lang | `machine/reactorlegacy/ReactorLegacyRegistration.java:91` |
+| 8 | item | `rod_quad_` | no item model; no lang | `machine/reactorlegacy/ReactorLegacyRegistration.java:92` |
+| 9 | item | `wire_dense_aluminium` | no item model; no lang | `material/parts/PartsRegistration.java:38` |
+| 10 | item | `wire_dense_lead` | no item model; no lang | `material/parts/PartsRegistration.java:38` |
+| 11 | item | `wire_dense_steel` | no item model; no lang | `material/parts/PartsRegistration.java:38` |
+| 12 | item | `wire_fine_titanium` | no item model; no lang | `material/parts/PartsRegistration.java:37` |
+| 13 | item | `ammo_bmg50_ap` | no item model | `machine/turret/TurretRegistration.java:87` |
+| 14 | item | `ammo_bmg50_du` | no item model | `machine/turret/TurretRegistration.java:88` |
+| 15 | item | `ammo_bmg50_fmj` | no item model | `machine/turret/TurretRegistration.java:85` |
+| 16 | item | `ammo_bmg50_jhp` | no item model | `machine/turret/TurretRegistration.java:86` |
+| 17 | item | `ammo_bmg50_sp` | no item model | `machine/turret/TurretRegistration.java:84` |
+| 18 | item | `billet_am241` | no item model | `material/NuclearMaterials.java:56` |
+| 19 | item | `billet_cobalt` | no item model | `material/CobaltMaterials.java:28` |
+| 20 | item | `billet_mox_fuel` | no item model | `material/NuclearMaterials.java:56` |
+| 21 | item | `billet_neptunium` | no item model | `material/NuclearMaterials.java:56` |
+| 22 | item | `billet_plutonium` | no item model | `material/NuclearMaterials.java:56` |
+| 23 | item | `billet_plutonium_fuel` | no item model | `material/NuclearMaterials.java:56` |
+| 24 | item | `billet_polonium` | no item model | `material/NuclearMaterials.java:56` |
+| 25 | item | `billet_pu238` | no item model | `material/NuclearMaterials.java:56` |
+| 26 | item | `billet_pu239` | no item model | `material/NuclearMaterials.java:56` |
+| 27 | item | `billet_pu240` | no item model | `material/NuclearMaterials.java:56` |
+| 28 | item | `billet_pu241` | no item model | `material/NuclearMaterials.java:56` |
+| 29 | item | `billet_ra226` | no item model | `material/NuclearMaterials.java:56` |
+| 30 | item | `billet_technetium` | no item model | `material/NuclearMaterials.java:56` |
+| 31 | item | `billet_th232` | no item model | `material/NuclearMaterials.java:56` |
+| 32 | item | `billet_thorium_fuel` | no item model | `material/NuclearMaterials.java:56` |
+| 33 | item | `billet_u233` | no item model | `material/NuclearMaterials.java:56` |
+| 34 | item | `billet_u235` | no item model | `material/NuclearMaterials.java:56` |
+| 35 | item | `billet_u238` | no item model | `material/NuclearMaterials.java:56` |
+| 36 | item | `billet_uranium` | no item model | `material/NuclearMaterials.java:56` |
+| 37 | item | `billet_uranium_fuel` | no item model | `material/NuclearMaterials.java:56` |
+| 38 | item | `bobmazon_hidden` | no item model | `item/bobmazon/BobmazonRegistration.java:40` |
+| 39 | block | `conveyor` | block model missing | `block/conveyor/ConveyorRegistration.java:37` |
+| 40 | block | `conveyor_chute` | block model missing | `block/conveyor/ConveyorRegistration.java:43` |
 
 ## Methodology and caveats
 
 - Registration extraction: all `DeferredRegister<Block|Item>` vars (`BLOCKS`, `BLOCKS_REG`, `ITEMS`, `items`) in `com/hbm/port/**`; literal ids, string concatenation, `String[]`/`List` loops, enum/record `id()`/`itemId()`/`item()` accessors (constructor-field mapping per enum), spec-list loops (`List.of(spec("…"))`), map-entry loops, helper methods (parameterised `register(name/id/…)` and delegating helpers, incl. cross-file qualified calls), and `RegisterEvent`/`RegisterHelper` registrations (ChemFactory, Pollution, Foundry/Industrial `reg(Registries.BLOCK|ITEM, …)`, Container `add(helper, …)`, AdvancedTool `FACTORIES.entrySet()`). Two passes so `RegistryObject.getId().getPath()` BlockItem helpers resolve from field registrations.
-- Unresolved: 19 direct register sites and 85 top-level helper call sites could not be resolved to ids and are excluded from the counts above (they can only hide further gaps, not create false ones). Files/lines are recorded in the audit working notes (`unresolved.txt` next to this report) if present.
+- Unresolved: 0 direct register sites and 0 top-level helper call sites could not be resolved to ids and are excluded from the counts above (they can only hide further gaps, not create false ones). Files/lines are recorded in the audit working notes (`unresolved.txt` next to this report) if present.
 - Block models/textures are only judged "where needed": a block model is required when the blockstate (or an item-model parent chain) references it; textures are those referenced by the resolved model chain (transitive `hbm:` parents). `minecraft:` parents/textures are ignored.
 - Lang check: blocks require `block.hbm.<id>`; pure items require `item.hbm.<id>`. BlockItems are covered by the block key (section 3a notes ids that only have an `item.*` key).
 - Loot "by design" heuristic (section 2b): `.noLootTable()` within ~900 chars of the block id literal in registration code, `_part` ids, fluid-like ids, or `test` ids. Everything else missing a loot table is listed as a genuine gap (in 1.20.1 such a block drops nothing).
