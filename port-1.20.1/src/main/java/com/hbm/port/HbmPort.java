@@ -96,6 +96,7 @@ import com.hbm.port.machine.foundry.FoundryRegistration;
 import com.hbm.port.machine.fusion.FusionRegistration;
 import com.hbm.port.machine.icf.IcfRegistration;
 import com.hbm.port.machine.industrial.IndustrialRegistration;
+import com.hbm.port.machine.keyforgemisc.KeyForgeMiscRegistration;
 import com.hbm.port.machine.mininglaser.MiningLaserRegistration;
 import com.hbm.port.machine.orbusprecass.OrbusPrecassRegistration;
 import com.hbm.port.machine.oreproc.OreProcRegistration;
@@ -348,6 +349,7 @@ public class HbmPort {
         FusionRegistration.register(modBus);
         IcfRegistration.register(modBus);
         IndustrialRegistration.register(modBus);
+        KeyForgeMiscRegistration.register(modBus);
         MiningLaserRegistration.register(modBus);
         OrbusPrecassRegistration.register(modBus);
         OreProcRegistration.register(modBus);
