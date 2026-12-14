@@ -1,0 +1,39 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_polymer"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_silicon"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:nugget_bismuth"
+        },
+        {
+          "item": "hbm:nugget_arsenic"
+        }
+      ],
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/gold"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:circuit_chip_bismoid"
+  },
+  "duration": 100,
+  "power": 1500
+}

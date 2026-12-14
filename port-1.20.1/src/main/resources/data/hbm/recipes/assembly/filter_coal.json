@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/coal"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:string"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:paper"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:filter_coal"
+  },
+  "duration": 50,
+  "power": 100
+}

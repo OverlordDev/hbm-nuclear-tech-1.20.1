@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/aluminum"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:coil_copper"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_solidifier"
+  },
+  "duration": 200,
+  "power": 100
+}

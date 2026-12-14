@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ingot_desh"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:powder_polymer"
+        },
+        {
+          "item": "hbm:powder_bakelite"
+        }
+      ],
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/durasteel"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_desh",
+    "count": 4
+  },
+  "duration": 200,
+  "power": 100
+}

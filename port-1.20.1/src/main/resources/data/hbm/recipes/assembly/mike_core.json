@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/u238"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/lead"
+      },
+      "count": 6
+    }
+  ],
+  "output": {
+    "item": "hbm:mike_core"
+  },
+  "duration": 1200,
+  "power": 100
+}

@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:seg_10"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 3
+    }
+  ],
+  "output": {
+    "item": "hbm:mp_fuselage_10_solid"
+  },
+  "duration": 100,
+  "power": 100
+}

@@ -1,0 +1,18 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ingot_gunmetal"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_gunmetal"
+  },
+  "duration": 60,
+  "power": 100,
+  "pool": "alt.plates",
+  "group": "autoswitch.plates"
+}

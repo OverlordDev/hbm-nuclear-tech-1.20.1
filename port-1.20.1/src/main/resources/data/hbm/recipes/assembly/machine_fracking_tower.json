@@ -1,0 +1,52 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "item": "hbm:pipes_steel"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:concrete_smooth"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "hbm:drill_titanium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor_desh"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_desh"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_fracking_tower"
+  },
+  "duration": 600,
+  "power": 100
+}

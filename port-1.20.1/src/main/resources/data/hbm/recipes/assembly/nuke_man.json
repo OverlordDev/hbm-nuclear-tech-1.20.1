@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:sphere_steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:fins_big_steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:yellow_dye"
+      },
+      "count": 6
+    }
+  ],
+  "output": {
+    "item": "hbm:nuke_man"
+  },
+  "duration": 300,
+  "power": 100
+}

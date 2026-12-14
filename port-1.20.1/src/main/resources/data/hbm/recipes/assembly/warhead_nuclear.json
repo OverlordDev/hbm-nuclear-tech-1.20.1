@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_titanium"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_lead"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "hbm:billet_u235"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "hbm:cordite"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:warhead_nuclear"
+  },
+  "duration": 400,
+  "power": 100
+}

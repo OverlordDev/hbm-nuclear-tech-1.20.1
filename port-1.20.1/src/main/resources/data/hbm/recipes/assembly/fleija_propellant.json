@@ -1,0 +1,27 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ball_tnt"
+        },
+        {
+          "item": "hbm:ball_tatb"
+        }
+      ],
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_schrabidium"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:fleija_propellant"
+  },
+  "duration": 300,
+  "power": 100
+}

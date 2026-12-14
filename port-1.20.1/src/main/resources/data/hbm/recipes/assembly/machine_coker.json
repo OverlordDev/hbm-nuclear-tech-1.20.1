@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/niobium"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_coker"
+  },
+  "duration": 200,
+  "power": 100
+}

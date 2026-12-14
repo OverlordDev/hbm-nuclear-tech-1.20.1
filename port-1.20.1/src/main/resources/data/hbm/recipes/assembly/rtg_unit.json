@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_lead"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:thermo_element"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:rtg_unit"
+  },
+  "duration": 100,
+  "power": 100
+}

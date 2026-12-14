@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:warhead_generic_large"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_fire"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:warhead_incendiary_large"
+  },
+  "duration": 400,
+  "power": 100
+}

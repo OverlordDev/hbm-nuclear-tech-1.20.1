@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/aluminum"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/titanium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rocket_fuel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:missile_assembly"
+  },
+  "duration": 200,
+  "power": 100
+}

@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_dura_steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:pipes_steel"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor_desh"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:drill_titanium"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_pumpjack"
+  },
+  "duration": 400,
+  "power": 100
+}

@@ -1,0 +1,51 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:upgrade_overdrive_2"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:upgrade_speed_3"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:upgrade_effect_3"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_bismuth_bronze"
+        },
+        {
+          "item": "hbm:ingot_arsenic_bronze"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_cft"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_bismoid"
+      },
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "hbm:upgrade_overdrive_3"
+  },
+  "duration": 1200,
+  "power": 100
+}

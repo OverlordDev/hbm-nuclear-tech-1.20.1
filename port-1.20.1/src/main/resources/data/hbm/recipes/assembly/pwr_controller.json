@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_lead"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:pwr_controller"
+  },
+  "duration": 200,
+  "power": 500
+}

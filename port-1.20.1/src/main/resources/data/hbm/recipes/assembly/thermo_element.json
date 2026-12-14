@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/mingrade"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_quartz"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:thermo_element"
+  },
+  "duration": 60,
+  "power": 100
+}

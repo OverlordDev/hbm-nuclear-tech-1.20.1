@@ -1,0 +1,16 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/gold"
+      },
+      "count": 24
+    }
+  ],
+  "output": {
+    "item": "hbm:gadget_wireing"
+  },
+  "duration": 200,
+  "power": 100
+}

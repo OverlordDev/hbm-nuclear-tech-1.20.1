@@ -1,0 +1,33 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ball_tnt"
+        },
+        {
+          "item": "hbm:ball_tatb"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_advanced"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:warhead_generic_large"
+  },
+  "duration": 400,
+  "power": 100
+}

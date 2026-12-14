@@ -1,0 +1,91 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/lead"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:concrete"
+        },
+        {
+          "item": "hbm:concrete_smooth"
+        },
+        {
+          "item": "hbm:concrete_asbestos"
+        },
+        {
+          "item": "hbm:ducrete"
+        },
+        {
+          "item": "hbm:ducrete_smooth"
+        },
+        {
+          "item": "hbm:concrete_colored_white"
+        },
+        {
+          "item": "hbm:concrete_colored_orange"
+        },
+        {
+          "item": "hbm:concrete_colored_magenta"
+        },
+        {
+          "item": "hbm:concrete_colored_light_blue"
+        },
+        {
+          "item": "hbm:concrete_colored_yellow"
+        },
+        {
+          "item": "hbm:concrete_colored_lime"
+        },
+        {
+          "item": "hbm:concrete_colored_pink"
+        },
+        {
+          "item": "hbm:concrete_colored_gray"
+        },
+        {
+          "item": "hbm:concrete_colored_silver"
+        },
+        {
+          "item": "hbm:concrete_colored_cyan"
+        },
+        {
+          "item": "hbm:concrete_colored_purple"
+        },
+        {
+          "item": "hbm:concrete_colored_blue"
+        },
+        {
+          "item": "hbm:concrete_colored_brown"
+        },
+        {
+          "item": "hbm:concrete_colored_green"
+        },
+        {
+          "item": "hbm:concrete_colored_red"
+        },
+        {
+          "item": "hbm:concrete_colored_black"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:pipes_steel"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:pwr_port",
+    "count": 4
+  },
+  "duration": 200,
+  "power": 500
+}

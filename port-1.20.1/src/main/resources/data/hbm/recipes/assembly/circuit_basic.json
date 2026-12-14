@@ -1,0 +1,29 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/iron"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/copper"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:circuit_basic"
+  },
+  "duration": 300,
+  "power": 20000,
+  "pool": "alt..circuit"
+}

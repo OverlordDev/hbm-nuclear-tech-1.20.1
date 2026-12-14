@@ -1,0 +1,29 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_boron"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:pwr_control",
+    "count": 4
+  },
+  "duration": 200,
+  "power": 500
+}

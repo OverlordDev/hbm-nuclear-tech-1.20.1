@@ -1,0 +1,27 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:fluid_pack_empty"
+  },
+  "duration": 40,
+  "power": 100
+}

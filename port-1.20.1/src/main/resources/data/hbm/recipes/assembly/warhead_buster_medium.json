@@ -1,0 +1,27 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:warhead_generic_medium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ball_tnt"
+        },
+        {
+          "item": "hbm:ball_tatb"
+        }
+      ],
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:warhead_buster_medium"
+  },
+  "duration": 200,
+  "power": 100
+}

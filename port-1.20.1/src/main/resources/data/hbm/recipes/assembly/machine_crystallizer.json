@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/titanium"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_desh"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_crystallizer"
+  },
+  "duration": 200,
+  "power": 100
+}

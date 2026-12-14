@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/u235"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/neptunium"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/beryllium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:coil_copper"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:fleija_core"
+  },
+  "duration": 600,
+  "power": 100
+}
