@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_rockmill": "Rock Mill",
+    "block.hbm.machine_strand_caster": "Fundidor Contínuo",
+    "block.hbm.machine_thresher": "Debulhadora Automática",
+    "block.hbm.machine_intake": "Entrada de Ar",
+    "block.hbm.press_preheater": "Pré-aquecedor da Prensa a Combustão",
+    "block.hbm.vending_machine": "Máquina de Vendas",
+    "block.hbm.machine_thresher.suspended": "Suspensa",
+    "block.hbm.machine_thresher.desc": "Colhe e replanta culturas.\nAceita:\n-Óleo de Madeira\n-Etanol\n-Óleo de Peixe\n-Óleo Pesado\n-Creosoto de Alcatrão de Carvão"
+}

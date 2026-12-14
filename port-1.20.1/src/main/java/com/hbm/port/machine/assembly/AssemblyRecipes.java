@@ -33,9 +33,13 @@ public final class AssemblyRecipes {
      */
     public static List<AssemblyRecipe> available(Level level, @Nullable String pool) {
         String actualPool = pool == null ? "" : pool;
-        return all(level).stream()
+        var available = all(level).stream()
                 .filter(recipe -> recipe.pool() == null || recipe.pool().equals(actualPool))
                 .toList();
+        if (level == null || !actualPool.isEmpty()) return available;
+        var recipes = new java.util.ArrayList<>(available);
+        recipes.add(com.hbm.port.block.machines3.Machines3Registration.strandRecipe());
+        return List.copyOf(recipes);
     }
 
     public static List<AssemblyRecipe> inGroup(Level level, @Nullable String group) {

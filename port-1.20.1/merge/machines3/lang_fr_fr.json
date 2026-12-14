@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_rockmill": "Rock Mill",
+    "block.hbm.machine_strand_caster": "Strand Caster",
+    "block.hbm.machine_thresher": "Automatic Thresher",
+    "block.hbm.machine_intake": "Air Intake",
+    "block.hbm.press_preheater": "Burner Press Preheater",
+    "block.hbm.vending_machine": "Vending Machine",
+    "block.hbm.machine_thresher.suspended": "Suspended",
+    "block.hbm.machine_thresher.desc": "Harvests and re-plants crops.\nAccepts:\n-Wood oil\n-Ethanol\n-Fish oil\n-Heavy oil\n-Coal Tar Creosote"
+}

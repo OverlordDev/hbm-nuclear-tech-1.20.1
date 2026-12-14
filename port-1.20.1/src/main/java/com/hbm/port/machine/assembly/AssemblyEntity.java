@@ -227,6 +227,9 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
         if (level == null || recipe == null || recipe.isEmpty() || "null".equals(recipe)) return null;
         try {
             ResourceLocation id = new ResourceLocation(recipe);
+            if (id.equals(com.hbm.port.block.machines3.Machines3Registration.STRAND_RECIPE)) {
+                return com.hbm.port.block.machines3.Machines3Registration.strandRecipe();
+            }
             return level.getRecipeManager().byKey(id)
                     .filter(candidate -> candidate instanceof AssemblyRecipe)
                     .map(candidate -> (AssemblyRecipe) candidate)

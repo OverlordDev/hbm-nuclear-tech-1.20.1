@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_rockmill": "Жерновая мельница",
+    "block.hbm.machine_strand_caster": "Машина непрерывного литья заготовок",
+    "block.hbm.machine_thresher": "Автоматическая молотилка",
+    "block.hbm.machine_intake": "Воздухозаборник",
+    "block.hbm.press_preheater": "Внешний нагреватель пресса",
+    "block.hbm.vending_machine": "Торговый автомат",
+    "block.hbm.machine_thresher.suspended": "Приостановлена",
+    "block.hbm.machine_thresher.desc": "Сбор урожая и повторная посадка культур.\nПринимает:\n-Древесное масло\n-Этанол\n-Рыбное масло\n-Тяжёлую нефть\n-Креозот из угольной смолы"
+}

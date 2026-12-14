@@ -1,0 +1,25 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "CCC",
+        "SLS",
+        "TST"
+    ],
+    "key": {
+        "C": {
+            "tag": "forge:plates/copper"
+        },
+        "S": {
+            "item": "minecraft:stone"
+        },
+        "L": {
+            "item": "minecraft:lava_bucket"
+        },
+        "T": {
+            "tag": "forge:ingots/tungsten"
+        }
+    },
+    "result": {
+        "item": "hbm:press_preheater"
+    }
+}
