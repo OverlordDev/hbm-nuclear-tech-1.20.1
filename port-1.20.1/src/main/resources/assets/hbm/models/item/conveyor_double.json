@@ -1,3 +1,3 @@
 {
-  "parent": "hbm:conveyor_double"
+  "parent": "hbm:block/conveyor_double"
 }

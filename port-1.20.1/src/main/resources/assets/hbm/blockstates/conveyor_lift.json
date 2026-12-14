@@ -1,19 +1,19 @@
 {
   "variants": {
     "facing=north": {
-      "model": "hbm:conveyor_lift",
+      "model": "hbm:block/conveyor_lift",
       "y": 0
     },
     "facing=east": {
-      "model": "hbm:conveyor_lift",
+      "model": "hbm:block/conveyor_lift",
       "y": 90
     },
     "facing=south": {
-      "model": "hbm:conveyor_lift",
+      "model": "hbm:block/conveyor_lift",
       "y": 180
     },
     "facing=west": {
-      "model": "hbm:conveyor_lift",
+      "model": "hbm:block/conveyor_lift",
       "y": 270
     }
   }

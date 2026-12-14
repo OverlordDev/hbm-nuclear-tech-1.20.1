@@ -1,51 +1,51 @@
 {
   "variants": {
     "facing=north,curve=straight": {
-      "model": "hbm:conveyor",
+      "model": "hbm:block/conveyor",
       "y": 0
     },
     "facing=north,curve=left": {
-      "model": "hbm:conveyor_curve_left",
+      "model": "hbm:block/conveyor_curve_left",
       "y": 0
     },
     "facing=north,curve=right": {
-      "model": "hbm:conveyor_curve_right",
+      "model": "hbm:block/conveyor_curve_right",
       "y": 0
     },
     "facing=east,curve=straight": {
-      "model": "hbm:conveyor",
+      "model": "hbm:block/conveyor",
       "y": 90
     },
     "facing=east,curve=left": {
-      "model": "hbm:conveyor_curve_left",
+      "model": "hbm:block/conveyor_curve_left",
       "y": 90
     },
     "facing=east,curve=right": {
-      "model": "hbm:conveyor_curve_right",
+      "model": "hbm:block/conveyor_curve_right",
       "y": 90
     },
     "facing=south,curve=straight": {
-      "model": "hbm:conveyor",
+      "model": "hbm:block/conveyor",
       "y": 180
     },
     "facing=south,curve=left": {
-      "model": "hbm:conveyor_curve_left",
+      "model": "hbm:block/conveyor_curve_left",
       "y": 180
     },
     "facing=south,curve=right": {
-      "model": "hbm:conveyor_curve_right",
+      "model": "hbm:block/conveyor_curve_right",
       "y": 180
     },
     "facing=west,curve=straight": {
-      "model": "hbm:conveyor",
+      "model": "hbm:block/conveyor",
       "y": 270
     },
     "facing=west,curve=left": {
-      "model": "hbm:conveyor_curve_left",
+      "model": "hbm:block/conveyor_curve_left",
       "y": 270
     },
     "facing=west,curve=right": {
-      "model": "hbm:conveyor_curve_right",
+      "model": "hbm:block/conveyor_curve_right",
       "y": 270
     }
   }
