@@ -1,0 +1,10 @@
+{
+    "parent": "hbm:block/zirnox_destroyed",
+    "display": {
+        "gui": {"rotation": [25, 45, 0], "translation": [0, -2, 0], "scale": [0.12, 0.12, 0.12]},
+        "ground": {"scale": [0.1, 0.1, 0.1]},
+        "fixed": {"scale": [0.12, 0.12, 0.12]},
+        "firstperson_righthand": {"scale": [0.1, 0.1, 0.1]},
+        "thirdperson_righthand": {"scale": [0.1, 0.1, 0.1]}
+    }
+}

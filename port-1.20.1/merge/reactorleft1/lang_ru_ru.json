@@ -1,0 +1,11 @@
+{
+    "block.hbm.machine_controller": "Блок удалённого доступа к реактору",
+    "block.hbm.rbmk_loader": "Паровой проводник (РБМК)",
+    "block.hbm.machine_uf6_tank": "Uranium Hexafluoride Tank",
+    "block.hbm.machine_rtg_furnace_off": "RTG Furnace",
+    "block.hbm.zirnox_destroyed": "Разрушенный Цирнокс",
+    "block.hbm.fusion_heater": "Компонент нагревателя плазмы",
+    "block.hbm.machine_rtg_furnace_on": "RTG Furnace",
+    "container.rtgFurnace": "RTG Furnace",
+    "block.hbm.rbmk_loader.desc": "Позволяет РБМК иметь внизу соединения для воды и пара$Поместите одну водную трубу под колонной РБМК, затем проводник,$потом подключите паропровод к проводнику."
+}

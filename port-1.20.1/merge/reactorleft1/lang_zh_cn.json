@@ -1,0 +1,11 @@
+{
+    "block.hbm.machine_controller": "反应堆遥控模块",
+    "block.hbm.rbmk_loader": "RBMK反应堆蒸汽导出器",
+    "block.hbm.machine_uf6_tank": "六氟化铀储罐",
+    "block.hbm.machine_rtg_furnace_off": "放射性同位素热力炉[RTG]",
+    "block.hbm.zirnox_destroyed": "损毁的ZIRNOX",
+    "block.hbm.fusion_heater": "等离子加热器",
+    "block.hbm.machine_rtg_furnace_on": "放射性同位素热力炉[RTG]",
+    "container.rtgFurnace": "放射性同位素热力炉[RTG]",
+    "block.hbm.rbmk_loader.desc": "让RBMK反应堆在底部同时拥有水接口和蒸汽接口$在RBMK蒸汽管道下方放置水管道，再在下面放置蒸汽导出器$最后将管道连接至蒸汽导出器即可"
+}

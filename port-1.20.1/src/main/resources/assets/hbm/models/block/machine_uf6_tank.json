@@ -1,0 +1,11 @@
+{
+    "loader": "forge:obj",
+    "model": "hbm:models/machine_uf6_tank.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "mtl_override": "hbm:models/machine_uf6_tank.mtl",
+    "textures": {
+        "particle": "hbm:block/machine_uf6_tank"
+    }
+}

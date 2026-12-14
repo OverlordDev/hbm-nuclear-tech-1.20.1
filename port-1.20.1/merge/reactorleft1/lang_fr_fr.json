@@ -1,0 +1,11 @@
+{
+    "block.hbm.machine_controller": "Reactor Remote Control Block",
+    "block.hbm.rbmk_loader": "RBMK Steam Connector",
+    "block.hbm.machine_uf6_tank": "Réservoir d'hexafluorure d'uranium",
+    "block.hbm.machine_rtg_furnace_off": "Four RTG",
+    "block.hbm.zirnox_destroyed": "Destroyed ZIRNOX",
+    "block.hbm.fusion_heater": "Chauffeur de plasma",
+    "block.hbm.machine_rtg_furnace_on": "Four RTG",
+    "container.rtgFurnace": "Four RTG",
+    "block.hbm.rbmk_loader.desc": "Allows RBMKs to have both water and steam connections at the bottom$Place one water pipe below the RBMK column, then the connector,$then connect the steam duct to the connector."
+}

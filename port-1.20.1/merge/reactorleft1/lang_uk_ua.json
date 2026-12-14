@@ -1,0 +1,11 @@
+{
+    "block.hbm.machine_controller": "Блок дистанційного керування реактором",
+    "block.hbm.rbmk_loader": "Паровий конектор РБМК",
+    "block.hbm.machine_uf6_tank": "Цистерна гексафториду урану",
+    "block.hbm.machine_rtg_furnace_off": "РІТЕГ піч",
+    "block.hbm.zirnox_destroyed": "Знищений ЦИРНОКС",
+    "block.hbm.fusion_heater": "Компонент нагрівача плазми",
+    "block.hbm.machine_rtg_furnace_on": "РІТЕГ піч",
+    "container.rtgFurnace": "РІТЕГ піч",
+    "block.hbm.rbmk_loader.desc": "Дозволяє мати підключення для води та пари в нижній частині реакторів РБМК$Розмістіть одну водопровідну трубу під колоною РБМК, потім з'єднувач,$а потім підключіть паропровід до з'єднувача."
+}
