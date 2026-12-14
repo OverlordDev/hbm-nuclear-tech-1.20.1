@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:icf",
+    "hbm:icf_part",
+    "hbm:icf_controller",
+    "hbm:struct_icf_core",
+    "hbm:icf_component",
+    "hbm:icf_laser_component",
+    "hbm:icf_block"
+  ]
+}

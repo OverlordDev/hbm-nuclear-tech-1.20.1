@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/icf"
+    },
+    "facing=east": {
+      "model": "hbm:block/icf"
+    },
+    "facing=south": {
+      "model": "hbm:block/icf"
+    },
+    "facing=west": {
+      "model": "hbm:block/icf"
+    }
+  }
+}

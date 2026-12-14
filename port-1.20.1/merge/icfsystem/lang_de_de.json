@@ -1,0 +1,20 @@
+{
+  "block.hbm.icf": "Trägheitsfusionsreaktor (ICF)",
+  "block.hbm.icf_block": "ICF-Laser",
+  "block.hbm.icf_component": "ICF-Stabilitätselement",
+  "block.hbm.icf_component.vessel": "ICF-Eindämmungsgefäß",
+  "block.hbm.icf_component.vessel_welded": "ICF-Eindämmungsgefäß (Verschwißt)",
+  "block.hbm.icf_component.structure": "ICF-Gehäuse",
+  "block.hbm.icf_component.structure_bolted": "ICF-Gehäuse (Genietet)",
+  "block.hbm.icf_controller": "ICF-Lasersteuerung",
+  "block.hbm.icf_laser_component": "ICF-Laser-Gehäuse",
+  "block.hbm.icf_laser_component.casing": "ICF-Laser-Gehäuse",
+  "block.hbm.icf_laser_component.port": "ICF-Laser-Anschluss",
+  "block.hbm.icf_laser_component.cell": "ICF-Laser-Zelle",
+  "block.hbm.icf_laser_component.emitter": "ICF-Laser-Blitzröhre",
+  "block.hbm.icf_laser_component.capacitor": "ICF-Laser-Kondensator",
+  "block.hbm.icf_laser_component.turbo": "ICF-Laser-Turbolader",
+  "block.hbm.struct_icf_core": "Trägheitsfusionsreaktor-Kernkomponente",
+  "container.hbm.machineICF": "ICF",
+  "hbmfluid.trait.coolantICF": "ICF Coolant"
+}
