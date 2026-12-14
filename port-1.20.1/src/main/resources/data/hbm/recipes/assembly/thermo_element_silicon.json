@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/gold"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:billet_silicon"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:thermo_element"
+  },
+  "duration": 60,
+  "power": 100
+}

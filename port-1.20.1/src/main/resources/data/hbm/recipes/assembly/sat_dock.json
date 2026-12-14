@@ -1,0 +1,33 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/tcalloy"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_pc"
+        },
+        {
+          "item": "hbm:ingot_pvc"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:sat_dock"
+  },
+  "duration": 100,
+  "power": 5000
+}

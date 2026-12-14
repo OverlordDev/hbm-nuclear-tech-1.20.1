@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:seg_10"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_dura_steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:arc_electrode"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:mp_thruster_10_xenon"
+  },
+  "duration": 100,
+  "power": 100
+}

@@ -1,0 +1,23 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:pipes_steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:pwr_channel",
+    "count": 4
+  },
+  "duration": 200,
+  "power": 500
+}

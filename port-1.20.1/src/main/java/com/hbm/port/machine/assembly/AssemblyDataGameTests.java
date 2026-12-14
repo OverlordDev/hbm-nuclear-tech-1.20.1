@@ -31,12 +31,12 @@ public class AssemblyDataGameTests {
     @GameTest(template = "empty")
     public static void portedRecipesLoadAndCarryOriginalValues(GameTestHelper helper) {
         // Sixteen recipes predate the excavator slice, which adds the machine plus ten drill bits.
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 27) {
-            helper.fail("Expected twenty-seven assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 167) {
+            helper.fail("Expected one hundred sixty-seven assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 27) {
-            helper.fail("The plate blueprint pool does not expose all twenty-seven available recipes");
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 164) {
+            helper.fail("The plate blueprint pool does not expose all one hundred sixty-four available recipes");
             return;
         }
 
@@ -185,13 +185,13 @@ public class AssemblyDataGameTests {
 
     @GameTest(template = "empty")
     public static void documentedSkippedRecipesAreAbsent(GameTestHelper helper) {
-        for (String skipped : new String[]{"machine_pumpjack", "machine_centrifuge", "part_carbon"}) {
+        for (String skipped : new String[]{"machine_purex"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/" + skipped)).isPresent()) {
                 helper.fail("Skipped recipe " + skipped + " was added to the assembly recipe type");
                 return;
             }
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 27) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 167) {
             helper.fail("Unexpected assembly recipe count: " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }

@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_pcb"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/tungsten"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/niobium"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:circuit_analog"
+  },
+  "duration": 200,
+  "power": 250,
+  "pool": "alt..circuit"
+}

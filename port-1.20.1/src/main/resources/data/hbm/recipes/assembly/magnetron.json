@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/tungsten"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:magnetron"
+  },
+  "duration": 40,
+  "power": 100
+}

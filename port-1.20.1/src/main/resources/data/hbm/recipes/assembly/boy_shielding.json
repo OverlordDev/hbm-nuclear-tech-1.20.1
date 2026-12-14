@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:neutron_reflector"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:boy_shielding"
+  },
+  "duration": 200,
+  "power": 100
+}

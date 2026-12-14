@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/copper"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/gold"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:canister_empty"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_combustion_engine"
+  },
+  "duration": 300,
+  "power": 100
+}

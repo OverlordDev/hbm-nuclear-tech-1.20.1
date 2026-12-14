@@ -1,0 +1,58 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_steel"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/niobium"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/tcalloy"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:pipes_steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_bismoid"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_catalytic_reformer"
+  },
+  "duration": 200,
+  "power": 100
+}

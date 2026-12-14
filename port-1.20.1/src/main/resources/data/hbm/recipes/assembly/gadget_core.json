@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/pu239"
+      },
+      "count": 7
+    },
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/u238"
+      },
+      "count": 3
+    }
+  ],
+  "output": {
+    "item": "hbm:gadget_core"
+  },
+  "duration": 1200,
+  "power": 100
+}

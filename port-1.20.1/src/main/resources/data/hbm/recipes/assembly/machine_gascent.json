@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:centrifuge_element"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_desh"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_advanced"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_gascent"
+  },
+  "duration": 400,
+  "power": 100
+}

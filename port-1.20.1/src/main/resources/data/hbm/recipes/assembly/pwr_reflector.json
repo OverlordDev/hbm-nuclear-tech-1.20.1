@@ -1,0 +1,23 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:neutron_reflector"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:pwr_reflector",
+    "count": 4
+  },
+  "duration": 200,
+  "power": 500
+}

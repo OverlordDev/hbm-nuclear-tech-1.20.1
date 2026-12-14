@@ -1,0 +1,16 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/u235"
+      },
+      "count": 9
+    }
+  ],
+  "output": {
+    "item": "hbm:boy_bullet"
+  },
+  "duration": 200,
+  "power": 100
+}

@@ -1,0 +1,29 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:neutron_reflector"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_saturnite"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:plate_mixed",
+    "count": 4
+  },
+  "duration": 50,
+  "power": 100
+}

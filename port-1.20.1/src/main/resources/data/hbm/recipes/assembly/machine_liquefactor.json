@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:oil_tar"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:coil_tungsten"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_liquefactor"
+  },
+  "duration": 200,
+  "power": 100
+}

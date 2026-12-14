@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:cordite"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/iron"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/aluminum"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/mingrade"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:boy_propellant"
+  },
+  "duration": 200,
+  "power": 100
+}

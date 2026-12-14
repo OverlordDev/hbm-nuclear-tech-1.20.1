@@ -1,0 +1,35 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_cs137"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:circuit_atomic_clock",
+    "count": 4
+  },
+  "duration": 300,
+  "power": 20000,
+  "pool": "alt..circuit"
+}

@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:magnetron"
+      },
+      "count": 5
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:crt_display"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_radar"
+  },
+  "duration": 300,
+  "power": 100
+}

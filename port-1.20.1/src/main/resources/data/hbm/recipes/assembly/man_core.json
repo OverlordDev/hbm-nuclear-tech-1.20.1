@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/pu239"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:nuggets/beryllium"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:man_core"
+  },
+  "duration": 1200,
+  "power": 100
+}

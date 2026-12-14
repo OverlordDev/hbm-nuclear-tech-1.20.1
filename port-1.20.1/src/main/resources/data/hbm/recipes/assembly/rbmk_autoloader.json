@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_lead"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_boron"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 3
+    }
+  ],
+  "output": {
+    "item": "hbm:rbmk_autoloader"
+  },
+  "duration": 100,
+  "power": 100
+}

@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:sphere_steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/aluminum"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller_advanced"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:light_gray_dye"
+      },
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "hbm:nuke_mike"
+  },
+  "duration": 600,
+  "power": 100
+}

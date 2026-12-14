@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_advanced"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/gold"
+      },
+      "count": 24
+    }
+  ],
+  "output": {
+    "item": "hbm:man_igniter"
+  },
+  "duration": 200,
+  "power": 100
+}

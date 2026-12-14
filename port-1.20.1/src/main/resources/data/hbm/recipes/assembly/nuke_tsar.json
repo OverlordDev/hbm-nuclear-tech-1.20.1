@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:sphere_steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/titanium"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:fins_tri_steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller_advanced"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:black_dye"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:nuke_tsar"
+  },
+  "duration": 1200,
+  "power": 100
+}

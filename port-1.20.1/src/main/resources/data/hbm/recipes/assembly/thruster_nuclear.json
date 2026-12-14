@@ -1,0 +1,34 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/durasteel"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_boron"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/lead"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:pipes_steel"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:thruster_nuclear"
+  },
+  "duration": 600,
+  "power": 100
+}
