@@ -25,7 +25,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.registries.ForgeRegistries;
 
 enum CrateLoot {
-    SUPPLY, LEAD, METAL, RED, AMMO, CAN;
+    SUPPLY, LEAD, METAL, RED, AMMO, CAN, WEAPON;
 
     private static final String[] AMMUNITION = ("p9_sp p9_fmj m357_sp m357_fmj m44_sp m44_fmj r556_sp r556_fmj "
             + "r762_sp r762_fmj g12 g12_slug g40_he rocket_he").split(" ");
@@ -77,6 +77,8 @@ enum CrateLoot {
                 }
                 add(pool, "can_smart can_creature can_redbomb can_mrsugar can_overcharge can_luna can_breen can_bepis pudding");
             }
+            case WEAPON -> add(pool, "gun_light_revolver gun_maresleg gun_heavy_revolver gun_greasegun "
+                    + "gun_liberator gun_flaregun gun_panzerschreck gun_fliegerfaust", 10, 7, 5, 5, 2, 8, 1, 2);
             case AMMO -> throw new IllegalStateException("Independent rolls");
         }
         return pool;
@@ -97,9 +99,23 @@ enum CrateLoot {
         }
         List<ItemStack> pool = pool();
         if (this == RED || pool.isEmpty()) return pool;
-        int count = this == CAN ? 5 + random.nextInt(4) : 3 + random.nextInt(3);
+        int count;
+        if (this == WEAPON) {
+            count = 1 + random.nextInt(2);
+            if (random.nextInt(100) == 34) count = 25;
+        } else {
+            count = this == CAN ? 5 + random.nextInt(4) : 3 + random.nextInt(3);
+        }
         for (int i = 0; i < count; i++) result.add(pool.get(random.nextInt(pool.size())).copy());
         return result;
+    }
+
+    /** Original {@code Block.spawnAsEntity}: random offset inside one block, small upward bounce. */
+    static void eject(Level level, BlockPos pos, RandomSource random, ItemStack item) {
+        ItemEntity entity = new ItemEntity(level, pos.getX() + .1 + random.nextFloat() * .8,
+                pos.getY() + .1 + random.nextFloat() * .8, pos.getZ() + .1 + random.nextFloat() * .8, item);
+        entity.setDeltaMovement(random.nextGaussian() * .05, random.nextGaussian() * .05 + .2, random.nextGaussian() * .05);
+        level.addFreshEntity(entity);
     }
 
     InteractionResult open(Level level, BlockPos pos, Player player, InteractionHand hand) {
@@ -108,12 +124,7 @@ enum CrateLoot {
             RandomSource random = level.random;
             for (ItemStack item : contents(random)) {
                 if (this == AMMO || this == CAN) Block.popResource(level, pos, item);
-                else {
-                    ItemEntity entity = new ItemEntity(level, pos.getX() + .1 + random.nextFloat() * .8,
-                            pos.getY() + .1 + random.nextFloat() * .8, pos.getZ() + .1 + random.nextFloat() * .8, item);
-                    entity.setDeltaMovement(random.nextGaussian() * .05, random.nextGaussian() * .05 + .2, random.nextGaussian() * .05);
-                    level.addFreshEntity(entity);
-                }
+                else eject(level, pos, random, item);
             }
             level.removeBlock(pos, false);
             HbmSounds.play(level, pos.getX(), pos.getY(), pos.getZ(), "block.crateBreak", .5F, 1);

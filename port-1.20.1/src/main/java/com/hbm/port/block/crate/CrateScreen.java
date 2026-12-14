@@ -15,6 +15,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 @Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
     private final ResourceLocation texture;
+    private final ResourceLocation hotTexture;
+    private final boolean tungsten;
 
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
@@ -24,11 +26,14 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
     private CrateScreen(CrateMenu menu, Inventory player, Component title) {
         super(menu, player, title);
         boolean desh = menu.size == 104;
+        tungsten = menu.size == 27;
         imageWidth = desh ? 248 : 176;
-        imageHeight = desh ? 256 : 186;
+        imageHeight = desh ? 256 : tungsten ? 168 : 186;
         inventoryLabelX = desh ? 44 : 8;
-        inventoryLabelY = desh ? 163 : 92;
-        texture = new ResourceLocation("hbm", "textures/gui/storage/gui_crate_" + (desh ? "desh" : "iron") + ".png");
+        inventoryLabelY = desh ? 163 : tungsten ? 74 : 92;
+        String base = "textures/gui/storage/gui_crate_" + (desh ? "desh" : tungsten ? "tungsten" : "iron");
+        texture = new ResourceLocation("hbm", base + ".png");
+        hotTexture = tungsten ? new ResourceLocation("hbm", base + "_hot.png") : texture;
     }
 
     @Override protected void init() {
@@ -37,7 +42,7 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
     }
 
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int x, int y) {
-        graphics.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
+        graphics.blit(tungsten && menu.isHot() ? hotTexture : texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
     }
 
     @Override public void render(GuiGraphics graphics, int x, int y, float partialTick) {

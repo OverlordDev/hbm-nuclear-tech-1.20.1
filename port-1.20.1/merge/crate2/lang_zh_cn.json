@@ -1,0 +1,14 @@
+{
+    "block.hbm.crate_supply": "补给箱",
+    "block.hbm.crate_tungsten": "钨箱",
+    "block.hbm.crate_weapon": "武器补给箱",
+    "block.hbm.drone_crate": "运输无人机坞",
+    "tile.crate_supply.name": "补给箱",
+    "tile.crate_tungsten.name": "钨箱",
+    "tile.crate_weapon.name": "武器补给箱",
+    "tile.drone_crate.name": "运输无人机坞",
+    "container.hbm.crateTungsten": "钨箱",
+    "container.crateTungsten": "钨箱",
+    "container.hbm.droneCrate": "运输无人机坞",
+    "container.droneCrate": "运输无人机坞"
+}

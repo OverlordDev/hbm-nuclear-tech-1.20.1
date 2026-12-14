@@ -15,6 +15,7 @@ import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.capabilities.Capability;
@@ -22,7 +23,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
-final class CrateEntity extends BlockEntity implements WorldlyContainer {
+class CrateEntity extends BlockEntity implements WorldlyContainer {
     private final SimpleContainer inventory;
     private final int[] slots;
     private final CompoundTag flags = new CompoundTag();
@@ -31,7 +32,11 @@ final class CrateEntity extends BlockEntity implements WorldlyContainer {
     private LazyOptional<SidedInvWrapper> handler = LazyOptional.of(() -> new SidedInvWrapper(this, Direction.UP));
 
     CrateEntity(BlockPos pos, BlockState state) {
-        super(CrateRegistration.ENTITY.get(), pos, state);
+        this(CrateRegistration.ENTITY.get(), pos, state);
+    }
+
+    CrateEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
         inventory = new SimpleContainer(((BlockStorageCrate) state.getBlock()).size);
         slots = IntStream.range(0, inventory.getContainerSize()).toArray();
         inventory.addListener(ignored -> setChanged());
@@ -100,12 +105,16 @@ final class CrateEntity extends BlockEntity implements WorldlyContainer {
         }
     }
 
+    Component defaultTitle() {
+        return getBlockState().getBlock().getName();
+    }
+
     void open(Player player, InteractionHand hand) {
         if (locked()) {
             if (!StorageCrateItem.matchesKey(player.getItemInHand(hand), flags, true)) return;
             HbmSounds.playAt(player, "block.lockOpen", 1, 1);
         }
-        Component title = name != null ? name : getBlockState().getBlock().getName();
+        Component title = name != null ? name : defaultTitle();
         CrateMenu.open(player, this, title, -1);
         spiders(player, Vec3.atLowerCornerOf(worldPosition), flags);
         setChanged();

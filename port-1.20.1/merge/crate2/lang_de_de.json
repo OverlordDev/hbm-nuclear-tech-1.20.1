@@ -1,0 +1,14 @@
+{
+    "block.hbm.crate_supply": "Vorratskiste",
+    "block.hbm.crate_tungsten": "Wolframkiste",
+    "block.hbm.crate_weapon": "Waffenkiste",
+    "block.hbm.drone_crate": "Transportdronen-Kiste",
+    "tile.crate_supply.name": "Vorratskiste",
+    "tile.crate_tungsten.name": "Wolframkiste",
+    "tile.crate_weapon.name": "Waffenkiste",
+    "tile.drone_crate.name": "Transportdronen-Kiste",
+    "container.hbm.crateTungsten": "Wolframkiste",
+    "container.crateTungsten": "Wolframkiste",
+    "container.hbm.droneCrate": "Transportdronen-Kiste",
+    "container.droneCrate": "Transportdronen-Kiste"
+}

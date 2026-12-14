@@ -1,0 +1,14 @@
+{
+    "block.hbm.crate_supply": "Ящик з припасами",
+    "block.hbm.crate_tungsten": "Вольфрамовий ящик",
+    "block.hbm.crate_weapon": "Ящик зі зброєю",
+    "block.hbm.drone_crate": "Ящик для транспортних дронів",
+    "tile.crate_supply.name": "Ящик з припасами",
+    "tile.crate_tungsten.name": "Вольфрамовий ящик",
+    "tile.crate_weapon.name": "Ящик зі зброєю",
+    "tile.drone_crate.name": "Ящик для транспортних дронів",
+    "container.hbm.crateTungsten": "Вольфрамовий ящик",
+    "container.crateTungsten": "Вольфрамовий ящик",
+    "container.hbm.droneCrate": "Ящик для транспортних дронів",
+    "container.droneCrate": "Ящик для транспортних дронів"
+}
