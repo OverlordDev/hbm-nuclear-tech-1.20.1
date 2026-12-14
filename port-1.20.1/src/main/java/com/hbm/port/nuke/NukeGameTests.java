@@ -260,7 +260,8 @@ public class NukeGameTests {
 
     @GameTest(template = "empty")
     public static void doomsdayWarheadAddsOneHundredFalloutUnits(GameTestHelper helper) {
-        BlockPos base = blastBase(helper, 224, 128);
+        // Keep the delayed entity lookup over the test's tracked chunk.
+        BlockPos base = blastBase(helper, 0, 0);
         Level level = helper.getLevel();
         clearBlast(level, base);
         buildPlatform(helper, base, 2);
