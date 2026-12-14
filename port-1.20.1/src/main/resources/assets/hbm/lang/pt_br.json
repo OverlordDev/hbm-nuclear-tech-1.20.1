@@ -3225,5 +3225,17 @@
   "block.hbm.steel_scaffold_red": "Andaime de Aço",
   "block.hbm.steel_scaffold_white": "Andaime de Aço",
   "block.hbm.steel_scaffold_yellow": "Andaime de Aço",
-  "block.hbm.steel_grate_wide.desc": "Permite que itens derrubados e XP caiam através dela"
+  "block.hbm.steel_grate_wide.desc": "Permite que itens derrubados e XP caiam através dela",
+  "block.hbm.brick_forgotten": "Tijolo Esquecido (DEBUG)",
+  "block.hbm.brick_forgotten_lock": "Tijolo Esquecido com Trava (DEBUG)",
+  "block.hbm.brick_jungle_circle": "Círculo do Mecanicista",
+  "block.hbm.brick_jungle_fragile": "Tijolos de Enargita Frágeis",
+  "block.hbm.brick_jungle_glyph": "Tijolos de Enargita com Glifos",
+  "block.hbm.brick_jungle_mystic": "Tijolos de Enargita Arcanos",
+  "block.hbm.brick_jungle_ooze": "Tijolos de Enargita Radioativos",
+  "block.hbm.brick_jungle_trap": "Tijolos de Enargita com Armadilha",
+  "block.hbm.brick_red": "Tijolo da Sala Vermelha",
+  "item.hbm.key_red": "Chave Vermelha",
+  "item.hbm.key_red_cracked": "Chave Rachada",
+  "item.hbm.mech_key": "Chave Grande de Prata"
 }

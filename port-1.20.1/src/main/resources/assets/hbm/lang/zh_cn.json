@@ -3225,5 +3225,16 @@
   "block.hbm.steel_scaffold_red": "钢脚手架",
   "block.hbm.steel_scaffold_white": "钢脚手架",
   "block.hbm.steel_scaffold_yellow": "钢脚手架",
-  "block.hbm.steel_grate_wide.desc": "只会让物品和经验球掉落下去"
+  "block.hbm.steel_grate_wide.desc": "只会让物品和经验球掉落下去",
+  "block.hbm.brick_forgotten": "块",
+  "block.hbm.brick_jungle_circle": "机械师之环",
+  "block.hbm.brick_jungle_fragile": "粉碎硫砷钢砖块",
+  "block.hbm.brick_jungle_glyph": "硫砷钢石雕砖块",
+  "block.hbm.brick_jungle_mystic": "奥术硫砷钢砖块",
+  "block.hbm.brick_jungle_ooze": "放射硫砷钢砖块",
+  "block.hbm.brick_jungle_trap": "陷阱硫砷钢砖块",
+  "block.hbm.brick_red": "红房间砖块",
+  "item.hbm.key_red": "红色钥匙",
+  "item.hbm.key_red_cracked": "破碎的钥匙",
+  "item.hbm.mech_key": "大号银钥匙"
 }

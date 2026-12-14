@@ -3214,5 +3214,16 @@
   "block.hbm.steel_scaffold_red": "Steel Scaffold",
   "block.hbm.steel_scaffold_white": "Steel Scaffold",
   "block.hbm.steel_scaffold_yellow": "Steel Scaffold",
-  "block.hbm.steel_grate_wide.desc": "Lets dropped items and XP fall through"
+  "block.hbm.steel_grate_wide.desc": "Lets dropped items and XP fall through",
+  "block.hbm.brick_forgotten": "Block",
+  "block.hbm.brick_jungle_circle": "Mechanist's Circle",
+  "block.hbm.brick_jungle_fragile": "Brittle Enargite Bricks",
+  "block.hbm.brick_jungle_glyph": "Enargite Glyph Bricks",
+  "block.hbm.brick_jungle_mystic": "Arcane Enargite Bricks",
+  "block.hbm.brick_jungle_ooze": "Radioactive Enargite Bricks",
+  "block.hbm.brick_jungle_trap": "Trapped Enargite Bricks",
+  "block.hbm.brick_red": "Red Room Brick",
+  "item.hbm.key_red": "Red Key",
+  "item.hbm.key_red_cracked": "Cracked Key",
+  "item.hbm.mech_key": "Large Silver Key"
 }

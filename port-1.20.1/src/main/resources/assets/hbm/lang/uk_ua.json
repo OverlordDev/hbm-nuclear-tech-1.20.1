@@ -3225,5 +3225,16 @@
   "block.hbm.steel_scaffold_red": "Сталеві риштування",
   "block.hbm.steel_scaffold_white": "Сталеві риштування",
   "block.hbm.steel_scaffold_yellow": "Сталеві риштування",
-  "block.hbm.steel_grate_wide.desc": "Дозволяє випасти предметам та досвіду"
+  "block.hbm.steel_grate_wide.desc": "Дозволяє випасти предметам та досвіду",
+  "block.hbm.brick_forgotten": "Блок",
+  "block.hbm.brick_jungle_circle": "Коло Механіста",
+  "block.hbm.brick_jungle_fragile": "Крихка енаргітова цегла",
+  "block.hbm.brick_jungle_glyph": "Енаргітова цегла з гліфом",
+  "block.hbm.brick_jungle_mystic": "Таємнича енаргітова цегла",
+  "block.hbm.brick_jungle_ooze": "Радіоактивна енаргітова цегла",
+  "block.hbm.brick_jungle_trap": "Енаргітова цегла з пасткою",
+  "block.hbm.brick_red": "Цегла червоної кімнати",
+  "item.hbm.key_red": "Червоний ключ",
+  "item.hbm.key_red_cracked": "Зламаний ключ",
+  "item.hbm.mech_key": "Великий срібний ключ"
 }
