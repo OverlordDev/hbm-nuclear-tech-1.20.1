@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_large_turbine": "Industrial Steam Turbine (LEGACY)",
+  "block.hbm.machine_large_turbine.desc": "Эффективность: 100%",
+  "block.hbm.machine_catalytic_reformer": "Каталитический реформер",
+  "container.hbm.machineLargeTurbine": "Промышленная паровая турбина",
+  "container.hbm.catalyticReformer": "Каталитический реформер",
+  "item.hbm.catalytic_converter": "Каталитический конвертер"
+}

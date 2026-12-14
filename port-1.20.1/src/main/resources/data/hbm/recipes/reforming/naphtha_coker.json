@@ -1,0 +1,18 @@
+{
+  "type": "hbm:reforming",
+  "input": {
+    "fluid": "NAPHTHA_COKER"
+  },
+  "output1": {
+    "fluid": "REFORMATE",
+    "amount": 50
+  },
+  "output2": {
+    "fluid": "REFORMGAS",
+    "amount": 10
+  },
+  "output3": {
+    "fluid": "HYDROGEN",
+    "amount": 5
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_catalytic_reformer"
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_catalytic_reformer"
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_catalytic_reformer"
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_catalytic_reformer"
+    }
+  }
+}

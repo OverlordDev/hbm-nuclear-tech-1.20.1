@@ -1,0 +1,18 @@
+{
+  "type": "hbm:reforming",
+  "input": {
+    "fluid": "LIGHTOIL"
+  },
+  "output1": {
+    "fluid": "AROMATICS",
+    "amount": 50
+  },
+  "output2": {
+    "fluid": "REFORMGAS",
+    "amount": 10
+  },
+  "output3": {
+    "fluid": "HYDROGEN",
+    "amount": 15
+  }
+}

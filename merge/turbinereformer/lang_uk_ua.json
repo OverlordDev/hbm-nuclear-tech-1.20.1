@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_large_turbine": "Промислова парова турбіна (LEGACY)",
+  "block.hbm.machine_large_turbine.desc": "Ефективність: 100%",
+  "block.hbm.machine_catalytic_reformer": "Каталітичний риформер",
+  "container.hbm.machineLargeTurbine": "Промислова парова турбіна",
+  "container.hbm.catalyticReformer": "Каталітичний риформер",
+  "item.hbm.catalytic_converter": "Каталітичний нейтралізатор"
+}

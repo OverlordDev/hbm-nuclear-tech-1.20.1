@@ -1,0 +1,18 @@
+{
+  "type": "hbm:reforming",
+  "input": {
+    "fluid": "CHOLESTEROL"
+  },
+  "output1": {
+    "fluid": "ESTRADIOL",
+    "amount": 50
+  },
+  "output2": {
+    "fluid": "REFORMGAS",
+    "amount": 35
+  },
+  "output3": {
+    "fluid": "HYDROGEN",
+    "amount": 15
+  }
+}
