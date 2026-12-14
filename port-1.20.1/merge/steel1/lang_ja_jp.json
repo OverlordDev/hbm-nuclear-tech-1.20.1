@@ -1,0 +1,14 @@
+{
+    "block.hbm.steel_wall": "鋼鉄の壁",
+    "block.hbm.steel_corner": "鋼鉄の壁の角",
+    "block.hbm.steel_roof": "平面の鋼鉄の屋根",
+    "block.hbm.steel_poles": "鋼鉄のポール",
+    "block.hbm.steel_grate_wide": "アイテム通り抜け格子",
+    "block.hbm.fence_metal": "金網フェンス",
+    "block.hbm.fence_metal_post": "金網フェンスの柱",
+    "block.hbm.steel_scaffold": "鋼鉄の足場",
+    "block.hbm.steel_scaffold_red": "鋼鉄の足場",
+    "block.hbm.steel_scaffold_white": "鋼鉄の足場",
+    "block.hbm.steel_scaffold_yellow": "鋼鉄の足場",
+    "block.hbm.steel_grate_wide.desc": "ドロップアイテムや経験値を通過させる"
+}

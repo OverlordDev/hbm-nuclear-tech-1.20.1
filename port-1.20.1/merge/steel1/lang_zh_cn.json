@@ -1,0 +1,14 @@
+{
+    "block.hbm.steel_wall": "钢墙",
+    "block.hbm.steel_corner": "钢墙角",
+    "block.hbm.steel_roof": "钢天花顶",
+    "block.hbm.steel_poles": "钢杆",
+    "block.hbm.steel_grate_wide": "物品格栅",
+    "block.hbm.fence_metal": "铁丝网围栏",
+    "block.hbm.fence_metal_post": "铁丝网围栏立柱",
+    "block.hbm.steel_scaffold": "钢脚手架",
+    "block.hbm.steel_scaffold_red": "钢脚手架",
+    "block.hbm.steel_scaffold_white": "钢脚手架",
+    "block.hbm.steel_scaffold_yellow": "钢脚手架",
+    "block.hbm.steel_grate_wide.desc": "只会让物品和经验球掉落下去"
+}

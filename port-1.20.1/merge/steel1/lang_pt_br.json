@@ -1,0 +1,14 @@
+{
+    "block.hbm.steel_wall": "Parede de Aço",
+    "block.hbm.steel_corner": "Canto de Parede de Aço",
+    "block.hbm.steel_roof": "Telhado Plano de Aço",
+    "block.hbm.steel_poles": "Poste de Aço",
+    "block.hbm.steel_grate_wide": "Grade para Itens",
+    "block.hbm.fence_metal": "Cerca de Corrente Metálica",
+    "block.hbm.fence_metal_post": "Poste de Cerca de Corrente Metálica",
+    "block.hbm.steel_scaffold": "Andaime de Aço",
+    "block.hbm.steel_scaffold_red": "Andaime de Aço",
+    "block.hbm.steel_scaffold_white": "Andaime de Aço",
+    "block.hbm.steel_scaffold_yellow": "Andaime de Aço",
+    "block.hbm.steel_grate_wide.desc": "Permite que itens derrubados e XP caiam através dela"
+}

@@ -1,0 +1,14 @@
+{
+    "block.hbm.steel_wall": "Steel Wall",
+    "block.hbm.steel_corner": "Steel Wall Corner",
+    "block.hbm.steel_roof": "Flat Steel Roof",
+    "block.hbm.steel_poles": "Steel Pole",
+    "block.hbm.steel_grate_wide": "Item Grate",
+    "block.hbm.fence_metal": "Chainlink Fence",
+    "block.hbm.fence_metal_post": "Chainlink Fence Post",
+    "block.hbm.steel_scaffold": "Steel Scaffold",
+    "block.hbm.steel_scaffold_red": "Steel Scaffold",
+    "block.hbm.steel_scaffold_white": "Steel Scaffold",
+    "block.hbm.steel_scaffold_yellow": "Steel Scaffold",
+    "block.hbm.steel_grate_wide.desc": "Lets dropped items and XP fall through"
+}

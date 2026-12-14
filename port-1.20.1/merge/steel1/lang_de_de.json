@@ -1,0 +1,14 @@
+{
+    "block.hbm.steel_wall": "Stahlwand",
+    "block.hbm.steel_corner": "Stahlwand (Ecke)",
+    "block.hbm.steel_roof": "Flaches Stachldach",
+    "block.hbm.steel_poles": "Stahlmasten",
+    "block.hbm.steel_grate_wide": "Itemgitter",
+    "block.hbm.fence_metal": "Maschendrahtzaun",
+    "block.hbm.fence_metal_post": "Maschendrahtzaun-Pfahl",
+    "block.hbm.steel_scaffold": "Stahlgerüst",
+    "block.hbm.steel_scaffold_red": "Stahlgerüst",
+    "block.hbm.steel_scaffold_white": "Stahlgerüst",
+    "block.hbm.steel_scaffold_yellow": "Stahlgerüst",
+    "block.hbm.steel_grate_wide.desc": "Lässt Gegenstände und XP durchfallen"
+}
