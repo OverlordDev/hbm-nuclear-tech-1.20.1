@@ -528,6 +528,18 @@ public class LaunchTableGameTests {
         int chunkZ = pos.getZ() >> 4;
         helper.getLevel().setChunkForced(chunkX, chunkZ, true);
         helper.getLevel().getChunk(chunkX, chunkZ);
+        if (type == WarheadType.NUCLEAR) {
+            NukeExplosion probe = NukeExplosion.statFac(helper.getLevel(), (int) strength,
+                    pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D);
+            boolean probeAdded = helper.getLevel().addFreshEntity(probe);
+            System.out.println("NUKEDIAG2 probeAdded=" + probeAdded + " removed=" + probe.isRemoved()
+                    + " pos=" + probe.getX() + "," + probe.getY() + "," + probe.getZ()
+                    + " chunkLoaded=" + helper.getLevel().isLoaded(probe.blockPosition())
+                    + " near=" + entitiesNear(helper.getLevel(), NukeExplosion.class, new AABB(pos).inflate(4D)).size()
+                    + " gec=" + helper.getLevel().getEntitiesOfClass(NukeExplosion.class, new AABB(pos).inflate(4D)).size()
+                    + " hasChunk=" + helper.getLevel().getChunkSource().hasChunk(chunkX, chunkZ));
+            probe.discard();
+        }
         MissileCustomEntity missile = new MissileCustomEntity(helper.getLevel(),
                 pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, pos.getX(), pos.getZ(), null);
         missile.impact(type, strength);
