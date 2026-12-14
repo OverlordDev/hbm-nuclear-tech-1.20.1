@@ -36,6 +36,7 @@ import com.hbm.port.material.ore.OreRegistration;
 import com.hbm.port.material.parts2.Parts2Registration;
 import com.hbm.port.material.zirnox.ZirnoxRodRegistration;
 import com.hbm.port.weapon.GunRegistration;
+import com.hbm.port.worldgen.hive.HiveWorldgen;
 import com.hbm.port.weapon.Guns2Registration;
 import com.hbm.port.weapon.Guns3Registration;
 import com.hbm.port.weapon.Guns4Registration;
@@ -283,6 +284,7 @@ public class HbmPort {
         ZirnoxRodRegistration.register(modBus);
         ZirconiumRegistration.register(modBus);
         GunRegistration.register(modBus);
+        HiveWorldgen.register(modBus);
         Guns2Registration.register(modBus);
         Guns3Registration.register(modBus);
         Guns4Registration.register(modBus);

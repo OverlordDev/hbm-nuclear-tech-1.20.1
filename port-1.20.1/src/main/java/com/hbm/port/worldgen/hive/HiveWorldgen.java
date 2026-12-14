@@ -4,8 +4,7 @@ import com.hbm.port.HbmPort;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
@@ -18,7 +17,6 @@ import net.minecraftforge.registries.RegisterEvent;
  * {@code HbmPort} is owned by the merge step and must not be edited. The guard makes a second
  * event harmless.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class HiveWorldgen {
     public static final ResourceLocation FEATURE_ID =
             new ResourceLocation(HbmPort.MOD_ID, "glyphid_hive");
@@ -27,7 +25,11 @@ public final class HiveWorldgen {
 
     private static boolean registered;
 
-    @SubscribeEvent
+    /** Explicit wiring point for {@code HbmPort}. */
+    public static void register(IEventBus modBus) {
+        modBus.addListener(HiveWorldgen::onRegister);
+    }
+
     public static void onRegister(RegisterEvent event) {
         if (registered || !event.getRegistryKey().equals(Registries.FEATURE)) return;
         registered = true;
