@@ -259,6 +259,7 @@
     "#hbm:doors_pickaxe",
     "#hbm:ammopress_mineable",
     "#hbm:battery_mineable",
-    "#hbm:cyclotron_mineable"
+    "#hbm:cyclotron_mineable",
+    "#hbm:mininglaser_mineable"
   ]
 }
