@@ -270,6 +270,7 @@
     "#hbm:converters_mineable",
     "#hbm:industrial_mineable",
     "#hbm:annihilator_mineable",
-    "#hbm:deuterium_mineable"
+    "#hbm:deuterium_mineable",
+    "#hbm:icfsystem_mineable"
   ]
 }

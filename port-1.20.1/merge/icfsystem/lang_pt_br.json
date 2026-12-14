@@ -1,0 +1,20 @@
+{
+  "block.hbm.icf": "Reator de Fusão por Confinamento Inercial (ICF)",
+  "block.hbm.icf_block": "Laser ICF",
+  "block.hbm.icf_component": "Elemento de Estabilidade ICF",
+  "block.hbm.icf_component.vessel": "Parede do Vaso de Contenção ICF",
+  "block.hbm.icf_component.vessel_welded": "Parede do Vaso de Contenção ICF (Soldada)",
+  "block.hbm.icf_component.structure": "Revestimento ICF",
+  "block.hbm.icf_component.structure_bolted": "Revestimento ICF (Rebitado)",
+  "block.hbm.icf_controller": "Controlador de Laser ICF",
+  "block.hbm.icf_laser_component": "Carcaça de Laser ICF",
+  "block.hbm.icf_laser_component.casing": "Carcaça de Laser ICF",
+  "block.hbm.icf_laser_component.port": "Porta de Laser ICF",
+  "block.hbm.icf_laser_component.cell": "Célula de Laser ICF",
+  "block.hbm.icf_laser_component.emitter": "Tubo Flash de Laser ICF",
+  "block.hbm.icf_laser_component.capacitor": "Capacitor de Laser ICF",
+  "block.hbm.icf_laser_component.turbo": "Turboalimentador de Laser ICF",
+  "block.hbm.struct_icf_core": "Componente Central do Reator de Fusão por Confinamento Inercial",
+  "container.hbm.machineICF": "ICF",
+  "hbmfluid.trait.coolantICF": "Refrigerante do ICF"
+}

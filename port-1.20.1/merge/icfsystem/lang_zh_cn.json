@@ -1,0 +1,20 @@
+{
+  "block.hbm.icf": "惯性约束聚变反应堆(ICF)",
+  "block.hbm.icf_block": "ICF激光器",
+  "block.hbm.icf_component": "ICF稳定元件",
+  "block.hbm.icf_component.vessel": "ICF密封容器壁",
+  "block.hbm.icf_component.vessel_welded": "ICF密封容器壁（焊接）",
+  "block.hbm.icf_component.structure": "ICF外壳",
+  "block.hbm.icf_component.structure_bolted": "ICF外壳（铆接）",
+  "block.hbm.icf_controller": "ICF激光器控制器",
+  "block.hbm.icf_laser_component": "ICF激光器外壳",
+  "block.hbm.icf_laser_component.casing": "ICF激光器外壳",
+  "block.hbm.icf_laser_component.port": "ICF激光器端口",
+  "block.hbm.icf_laser_component.cell": "ICF激光器单元",
+  "block.hbm.icf_laser_component.emitter": "ICF激光器闪光管",
+  "block.hbm.icf_laser_component.capacitor": "ICF激光器电容",
+  "block.hbm.icf_laser_component.turbo": "ICF激光器涡轮增压器",
+  "block.hbm.struct_icf_core": "ICF反应堆核心组件",
+  "container.hbm.machineICF": "ICF反应堆",
+  "hbmfluid.trait.coolantICF": "ICF反应堆冷却剂"
+}

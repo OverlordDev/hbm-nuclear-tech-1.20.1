@@ -94,6 +94,7 @@ import com.hbm.port.machine.oil.RefineryRegistration;
 import com.hbm.port.machine.fluidutil.FluidUtilRegistration;
 import com.hbm.port.machine.foundry.FoundryRegistration;
 import com.hbm.port.machine.fusion.FusionRegistration;
+import com.hbm.port.machine.icf.IcfRegistration;
 import com.hbm.port.machine.industrial.IndustrialRegistration;
 import com.hbm.port.machine.mininglaser.MiningLaserRegistration;
 import com.hbm.port.machine.orbusprecass.OrbusPrecassRegistration;
