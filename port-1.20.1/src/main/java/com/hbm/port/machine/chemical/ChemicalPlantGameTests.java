@@ -35,9 +35,8 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the chemical plant slice: the original 3 x 3 x 3 multiblock with its twelve
- * port connections, the ten ported {@code hbm:chemical_plant} recipes (the two base ones, the
- * three coltan ones, peroxide, asphalt and the three uranium fuel chain ones), the 72-recipe skip
- * list, the 20-tick water/coal-to-hydrogen operation and its stops, the original NBT keys, both
+ * port connections, the 59 ported {@code hbm:chemical_plant} recipes, the 23-recipe skip list,
+ * the 20-tick water/coal-to-hydrogen operation and its stops, the original NBT keys, both
  * port networks and the 22-slot menu.
  *
  * <p>The template is the 17 x 16 x 17 all-air {@code oil_layout}. The core sits at relative y 6 so
@@ -485,9 +484,9 @@ public class ChemicalPlantGameTests {
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
         List<ChemicalPlantRecipe> loaded = ChemicalPlantRecipes.all(helper.getLevel());
-        if (loaded.size() != 12) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 12"); return; }
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 70) {
-            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 70"); return;
+        if (loaded.size() != 59) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 59"); return; }
+        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 23) {
+            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 23"); return;
         }
         if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_peroxide") == null) {
             helper.fail("chem.peroxide is not loaded"); return;
@@ -497,13 +496,13 @@ public class ChemicalPlantGameTests {
                 helper.fail("Skipped recipe " + name + " was loaded anyway"); return;
             }
         }
-        if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_nitricacid") != null) {
+        if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_tarsand") != null) {
             helper.fail("A skipped recipe id exists in the recipe manager"); return;
         }
-        // COALCREOSOTE, ETHANOL, SULFURIC_ACID and LAVA are registered fluid types since the
-        // utility-machine and fluid-table slices; the chemical plant recipes that need them stay
-        // skipped, which the SKIPPED_NAMES loop above enforces.
-        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 12) {
+        // The remaining skipped recipes need items the port does not register (powder_cement,
+        // battery_pack, fuel_additive, part_generic, bacteria, ingot_c4, chocolate, chunk_ore) or
+        // the full anyTar group, which the SKIPPED_NAMES loop above enforces.
+        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 59) {
             helper.fail("A ported chemical plant recipe was given a blueprint pool"); return;
         }
         helper.succeed();

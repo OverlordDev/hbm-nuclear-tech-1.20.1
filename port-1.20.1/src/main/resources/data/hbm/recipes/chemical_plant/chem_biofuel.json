@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.biofuel",
+  "duration": 60,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "BIOGAS",
+      "amount": 1500
+    },
+    {
+      "fluid": "ETHANOL",
+      "amount": 250
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "BIOFUEL",
+      "amount": 1000
+    }
+  ]
+}

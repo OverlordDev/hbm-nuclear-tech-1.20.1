@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.desh",
+  "duration": 100,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_desh_mix"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "LIGHTOIL",
+      "amount": 200
+    },
+    {
+      "fluid": "MERCURY",
+      "amount": 200
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ingot_desh",
+      "count": 1
+    }
+  ]
+}

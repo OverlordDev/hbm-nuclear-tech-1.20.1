@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.biooilsolidfuel",
+  "duration": 40,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:biomass_compressed"
+      },
+      "count": 2
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "HEATINGOIL",
+      "amount": 100
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:solid_fuel",
+      "count": 1
+    }
+  ]
+}

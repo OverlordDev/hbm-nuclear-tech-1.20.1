@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.oxygen",
+  "duration": 20,
+  "power": 400,
+  "fluid_inputs": [
+    {
+      "fluid": "AIR",
+      "amount": 8000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "OXYGEN",
+      "amount": 500
+    }
+  ]
+}

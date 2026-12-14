@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.xenonoxy",
+  "duration": 20,
+  "power": 1000,
+  "fluid_inputs": [
+    {
+      "fluid": "AIR",
+      "amount": 8000
+    },
+    {
+      "fluid": "OXYGEN",
+      "amount": 250
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "XENON",
+      "amount": 50
+    }
+  ]
+}

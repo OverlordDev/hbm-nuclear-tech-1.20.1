@@ -1,0 +1,30 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.sulfuricacid",
+  "duration": 50,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/sulfur"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "PEROXIDE",
+      "amount": 1000
+    },
+    {
+      "fluid": "WATER",
+      "amount": 1000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "SULFURIC_ACID",
+      "amount": 2000
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.ethanol",
+  "duration": 50,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:sugar"
+      },
+      "count": 10
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "ETHANOL",
+      "amount": 1000
+    }
+  ]
+}

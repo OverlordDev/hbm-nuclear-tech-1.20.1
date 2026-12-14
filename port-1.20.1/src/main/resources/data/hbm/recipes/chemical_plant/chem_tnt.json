@@ -1,0 +1,27 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.tnt",
+  "duration": 100,
+  "power": 1000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/saltpeter"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "AROMATICS",
+      "amount": 500,
+      "pressure": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ball_tnt",
+      "count": 4
+    }
+  ]
+}

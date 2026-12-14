@@ -1,0 +1,39 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.osmiridiumdeath",
+  "duration": 240,
+  "power": 1000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_paleogenite"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/fluorite"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:nugget_bismuth"
+      },
+      "count": 4
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "PEROXIDE",
+      "amount": 1000,
+      "pressure": 5
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "DEATH",
+      "amount": 1000
+    }
+  ]
+}

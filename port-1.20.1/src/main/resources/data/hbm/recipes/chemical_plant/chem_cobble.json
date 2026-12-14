@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.cobble",
+  "duration": 20,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 1000
+    },
+    {
+      "fluid": "LAVA",
+      "amount": 25
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "minecraft:cobblestone",
+      "count": 1
+    }
+  ]
+}

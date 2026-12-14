@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.oilelectrodes",
+  "duration": 600,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "HEATINGOIL",
+      "amount": 4000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:arc_electrode",
+      "count": 1
+    }
+  ]
+}

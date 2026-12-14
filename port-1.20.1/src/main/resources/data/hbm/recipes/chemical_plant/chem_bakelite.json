@@ -1,0 +1,24 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.bakelite",
+  "duration": 100,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "AROMATICS",
+      "amount": 500,
+      "pressure": 1
+    },
+    {
+      "fluid": "PETROLEUM",
+      "amount": 500,
+      "pressure": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ingot_bakelite",
+      "count": 1
+    }
+  ]
+}

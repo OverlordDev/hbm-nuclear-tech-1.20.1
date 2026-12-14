@@ -1,0 +1,34 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.hydrogencoke",
+  "duration": 20,
+  "power": 400,
+  "item_inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:coke_coal"
+        },
+        {
+          "item": "hbm:coke_lignite"
+        },
+        {
+          "item": "hbm:coke_petroleum"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 8000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "HYDROGEN",
+      "amount": 500
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.balefire",
+  "duration": 100,
+  "power": 10000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:egg_balefire_shard"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "KEROSENE",
+      "amount": 6000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:powder_balefire",
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "BALEFIRE",
+      "amount": 8000
+    }
+  ]
+}

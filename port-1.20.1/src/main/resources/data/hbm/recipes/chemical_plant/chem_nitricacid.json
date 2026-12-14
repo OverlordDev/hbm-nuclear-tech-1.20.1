@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.nitricacid",
+  "duration": 50,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/saltpeter"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "SULFURIC_ACID",
+      "amount": 500
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "NITRIC_ACID",
+      "amount": 1000
+    }
+  ]
+}

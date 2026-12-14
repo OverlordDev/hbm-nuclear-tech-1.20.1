@@ -1,0 +1,41 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.meatprocessing",
+  "duration": 200,
+  "power": 200,
+  "item_inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:glyphid_meat"
+        },
+        {
+          "item": "hbm:glyphid_meat_grilled"
+        }
+      ],
+      "count": 3
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:sulfur",
+      "count": 4
+    },
+    {
+      "item": "hbm:niter",
+      "count": 3
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "SALIENT",
+      "amount": 250
+    }
+  ]
+}

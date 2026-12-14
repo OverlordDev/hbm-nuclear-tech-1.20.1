@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.biogas",
+  "duration": 60,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:biomass"
+      },
+      "count": 16
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "AIR",
+      "amount": 4000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "BIOGAS",
+      "amount": 2000
+    }
+  ]
+}

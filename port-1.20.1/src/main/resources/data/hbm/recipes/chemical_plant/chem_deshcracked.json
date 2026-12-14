@@ -1,0 +1,31 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.deshcracked",
+  "duration": 100,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_desh_mix"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "LIGHTOIL_CRACK",
+      "amount": 500,
+      "pressure": 1
+    },
+    {
+      "fluid": "MERCURY",
+      "amount": 100
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ingot_desh",
+      "count": 1
+    }
+  ]
+}

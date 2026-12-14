@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.gasoline",
+  "duration": 40,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "NAPHTHA",
+      "amount": 1000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "GASOLINE",
+      "amount": 800
+    }
+  ]
+}

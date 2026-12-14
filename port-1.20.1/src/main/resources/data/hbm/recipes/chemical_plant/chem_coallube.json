@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.coallube",
+  "duration": 40,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "COALCREOSOTE",
+      "amount": 1000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "LUBRICANT",
+      "amount": 1000
+    }
+  ]
+}

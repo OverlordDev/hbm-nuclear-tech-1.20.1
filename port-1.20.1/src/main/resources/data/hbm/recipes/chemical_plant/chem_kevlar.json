@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.kevlar",
+  "duration": 60,
+  "power": 300,
+  "fluid_inputs": [
+    {
+      "fluid": "AROMATICS",
+      "amount": 200
+    },
+    {
+      "fluid": "NITRIC_ACID",
+      "amount": 100
+    },
+    {
+      "fluid": "PHOSGENE",
+      "amount": 100
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:plate_kevlar",
+      "count": 4
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.lubeelectrodes",
+  "duration": 600,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "LUBRICANT",
+      "amount": 8000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:arc_electrode",
+      "count": 1
+    }
+  ]
+}

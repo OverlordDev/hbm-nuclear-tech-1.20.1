@@ -1,0 +1,36 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.laminate",
+  "duration": 20,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:glass"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:bolts/steel"
+      },
+      "count": 4
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "XYLENE",
+      "amount": 50
+    },
+    {
+      "fluid": "PHOSGENE",
+      "amount": 50
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:reinforced_laminate",
+      "count": 1
+    }
+  ]
+}

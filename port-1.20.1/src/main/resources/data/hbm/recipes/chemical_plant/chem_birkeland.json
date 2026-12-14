@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.birkeland",
+  "duration": 200,
+  "power": 5000,
+  "fluid_inputs": [
+    {
+      "fluid": "AIR",
+      "amount": 8000
+    },
+    {
+      "fluid": "WATER",
+      "amount": 2000
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "NITRIC_ACID",
+      "amount": 1000
+    }
+  ]
+}
