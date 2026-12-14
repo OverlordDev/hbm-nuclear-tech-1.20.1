@@ -1,0 +1,20 @@
+{
+    "block.hbm.asphalt_stairs": "Asphalttreppe",
+    "block.hbm.brick_asbestos_stairs": "Asbestziegeltreppe",
+    "block.hbm.brick_compound_stairs": "Verbundtreppe",
+    "block.hbm.brick_ducrete_stairs": "Ducreteziegeltreppe",
+    "block.hbm.brick_fire_stairs": "Schamottsteintreppe",
+    "block.hbm.brick_light_stairs": "Helle Ziegeltreppe",
+    "block.hbm.brick_obsidian_stairs": "Obsidianziegeltreppe",
+    "block.hbm.concrete_asbestos_stairs": "Asbestbetontreppe",
+    "block.hbm.ducrete_smooth_stairs": "Ducretetreppe",
+    "block.hbm.ducrete_stairs": "Ducretefliesentreppe",
+    "block.hbm.lightstone_bricks_stairs": "Lightstone Brick Stairs",
+    "block.hbm.lightstone_tile_stairs": "Lightstone Tile Stairs",
+    "block.hbm.reinforced_brick_stairs": "Verstärkte Steintreppe",
+    "block.hbm.pink_log": "Pinkes Holz",
+    "block.hbm.pink_planks": "Pinke Holzbretter",
+    "block.hbm.pink_stairs": "Pinke Holztreppen",
+    "block.hbm.pink_slab": "Pinke Holzstufe",
+    "block.hbm.pink_double_slab": "Pinke Holzstufe"
+}

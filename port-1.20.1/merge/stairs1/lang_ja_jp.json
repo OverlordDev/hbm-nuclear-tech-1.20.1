@@ -1,0 +1,20 @@
+{
+    "block.hbm.asphalt_stairs": "アスファルトの階段",
+    "block.hbm.brick_asbestos_stairs": "アスベストレンガの階段",
+    "block.hbm.brick_compound_stairs": "複合メッシュの階段",
+    "block.hbm.brick_ducrete_stairs": "デュークリートレンガの階段",
+    "block.hbm.brick_fire_stairs": "耐火レンガの階段",
+    "block.hbm.brick_light_stairs": "ライトレンガの階段",
+    "block.hbm.brick_obsidian_stairs": "黒曜石レンガの階段",
+    "block.hbm.concrete_asbestos_stairs": "アスベストコンクリートの階段",
+    "block.hbm.ducrete_smooth_stairs": "デュークリートの階段",
+    "block.hbm.ducrete_stairs": "デュークリートタイルの階段",
+    "block.hbm.lightstone_bricks_stairs": "ライトストーンレンガの階段",
+    "block.hbm.lightstone_tile_stairs": "ライトストーンタイルの階段",
+    "block.hbm.reinforced_brick_stairs": "強化石の階段",
+    "block.hbm.pink_log": "ピンクの原木",
+    "block.hbm.pink_planks": "ピンクの木の板材",
+    "block.hbm.pink_stairs": "ピンクの木の階段",
+    "block.hbm.pink_slab": "ピンクの木のハーフブロック",
+    "block.hbm.pink_double_slab": "ピンクの木のハーフブロック"
+}

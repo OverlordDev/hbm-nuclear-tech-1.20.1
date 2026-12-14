@@ -1,0 +1,18 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:asphalt_stairs",
+        "hbm:brick_asbestos_stairs",
+        "hbm:brick_compound_stairs",
+        "hbm:brick_ducrete_stairs",
+        "hbm:brick_fire_stairs",
+        "hbm:brick_light_stairs",
+        "hbm:brick_obsidian_stairs",
+        "hbm:concrete_asbestos_stairs",
+        "hbm:ducrete_smooth_stairs",
+        "hbm:ducrete_stairs",
+        "hbm:lightstone_bricks_stairs",
+        "hbm:lightstone_tile_stairs",
+        "hbm:reinforced_brick_stairs"
+    ]
+}
