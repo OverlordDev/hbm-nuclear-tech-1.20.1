@@ -1,0 +1,9 @@
+en_US fallbacks used because the locale does not define the original key:
+fr_fr: tile.machine_deuterium_extractor.name
+fr_fr: tile.machine_deuterium_tower.name
+fr_fr: tile.machine_bigasstank.name
+fr_fr: container.bigAssTank
+it_it: tile.machine_bigasstank.name
+it_it: container.bigAssTank
+pl_pl: tile.machine_bigasstank.name
+pl_pl: container.bigAssTank

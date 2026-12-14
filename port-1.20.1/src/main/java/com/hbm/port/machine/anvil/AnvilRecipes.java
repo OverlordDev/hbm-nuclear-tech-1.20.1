@@ -4,6 +4,7 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
+import com.hbm.port.machine.deuterium.DeuteriumRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.foundry.FoundryRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
@@ -293,6 +294,16 @@ public final class AnvilRecipes {
                         new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
                         new AnvilOutput(new ItemStack(Parts2Registration.item("shell_steel"), 2))
                 }).setTier(4));
+
+        // AnvilRecipes 354-361: deuterium extractor, tier 2, 12 sulfur, 4 steel shells,
+        // 6 cast copper plates and 2 basic circuits. The tower recipe (line 463) also needs
+        // 16 steel scaffolds, which the port does not have, so it stays creative-only.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(HbmPort.SULFUR.get()), 12),
+                new AnvilIngredient(new ItemStack(Parts2Registration.item("shell_steel"), 4)),
+                new AnvilIngredient(new ItemStack(Parts2Registration.item("plate_cast_copper"), 6)),
+                new AnvilIngredient(new ItemStack(CircuitRegistration.item(CircuitType.BASIC)), 2)
+        }, new AnvilOutput(new ItemStack(DeuteriumRegistration.MACHINE_DEUTERIUM_EXTRACTOR_ITEM.get()))).setTier(2));
     }
 
     private static void shell(String plateMaterial, Item shell) {

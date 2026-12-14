@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_deuterium_extractor",
+    "hbm:machine_deuterium_tower",
+    "hbm:machine_deuterium_tower_part",
+    "hbm:machine_puf6_tank",
+    "hbm:machine_bigasstank",
+    "hbm:machine_bigasstank_part"
+  ]
+}

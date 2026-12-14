@@ -1,0 +1,11 @@
+{
+  "loader": "forge:obj",
+  "model": "hbm:models/machines/bigasstank.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  },
+  "mtl_override": "hbm:models/machines/bigasstank.mtl"
+}

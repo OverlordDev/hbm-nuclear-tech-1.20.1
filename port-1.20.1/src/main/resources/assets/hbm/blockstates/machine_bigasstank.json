@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/machine_bigasstank",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "hbm:block/machine_bigasstank",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "hbm:block/machine_bigasstank",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "hbm:block/machine_bigasstank",
+      "y": 0
+    }
+  }
+}
