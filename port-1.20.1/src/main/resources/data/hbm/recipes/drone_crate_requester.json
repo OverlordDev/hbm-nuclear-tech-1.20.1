@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "A",
+        "B",
+        "C"
+    ],
+    "key": {
+        "A": {
+            "item": "hbm:drone_waypoint_request"
+        },
+        "B": {
+            "item": "hbm:crate_steel"
+        },
+        "C": {
+            "tag": "forge:dyes/yellow"
+        }
+    },
+    "result": {
+        "item": "hbm:drone_crate_requester",
+        "count": 1
+    }
+}

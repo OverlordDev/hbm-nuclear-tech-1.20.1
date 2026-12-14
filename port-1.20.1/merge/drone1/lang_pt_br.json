@@ -1,0 +1,11 @@
+{
+    "block.hbm.drone_dock": "Docagem de Drone Logístico",
+    "block.hbm.drone_crate_provider": "Caixa Provedora Logística",
+    "block.hbm.drone_crate_requester": "Caixa Solicitadora Logística",
+    "block.hbm.drone_waypoint": "Ponto de Rota de Drone de Transporte",
+    "block.hbm.drone_waypoint_request": "Ponto de Rota de Drone Logístico",
+    "item.hbm.drone_linker": "Vinculador de Drones de Transporte",
+    "container.hbm.droneDock": "Doca",
+    "container.hbm.droneProvider": "Fornecedor",
+    "container.hbm.droneRequester": "Solicitador"
+}

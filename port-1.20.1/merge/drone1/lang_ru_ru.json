@@ -1,0 +1,11 @@
+{
+    "block.hbm.drone_dock": "Дрон-станция",
+    "block.hbm.drone_crate_provider": "Ящик снабжения для дронов",
+    "block.hbm.drone_crate_requester": "Ящик запроса для дронов",
+    "block.hbm.drone_waypoint": "Путевая точка для дронов",
+    "block.hbm.drone_waypoint_request": "Логистическая путевая точка для дронов",
+    "item.hbm.drone_linker": "Соединитель пассивных ящиков для дронов",
+    "container.hbm.droneDock": "Дрон-станция",
+    "container.hbm.droneProvider": "Ящик снабжения для дронов",
+    "container.hbm.droneRequester": "Ящик запроса для дронов"
+}

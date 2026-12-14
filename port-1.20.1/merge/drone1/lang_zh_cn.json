@@ -1,0 +1,11 @@
+{
+    "block.hbm.drone_dock": "物流无人机坞",
+    "block.hbm.drone_crate_provider": "物流供应箱",
+    "block.hbm.drone_crate_requester": "物流请求箱",
+    "block.hbm.drone_waypoint": "运输无人机航路点",
+    "block.hbm.drone_waypoint_request": "物流无人机航路点",
+    "item.hbm.drone_linker": "运输无人机链接器",
+    "container.hbm.droneDock": "物流无人机坞",
+    "container.hbm.droneProvider": "供应箱",
+    "container.hbm.droneRequester": "请求箱"
+}
