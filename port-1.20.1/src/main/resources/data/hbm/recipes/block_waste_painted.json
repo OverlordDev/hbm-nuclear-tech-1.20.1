@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "item": "hbm:block_waste"
+        },
+        {
+            "tag": "forge:dyes/yellow"
+        }
+    ],
+    "result": {
+        "item": "hbm:block_waste_painted"
+    }
+}

@@ -284,6 +284,7 @@
     "#hbm:bombmulti_mineable",
     "#hbm:anvils_mineable",
     "#hbm:utility_mineable",
-    "#hbm:geology_mineable"
+    "#hbm:geology_mineable",
+    "#hbm:radiationblocks_mineable"
   ]
 }

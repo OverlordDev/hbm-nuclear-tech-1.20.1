@@ -217,8 +217,8 @@ public class WasteGameTests {
     @GameTest(template = "empty")
     public static void skippedWasteRecipesStayAbsent(GameTestHelper helper) {
         for (String block : new String[]{"block_waste", "block_waste_painted", "block_waste_vitrified"}) {
-            if (BuiltInRegistries.ITEM.get(id(block)) != Items.AIR) {
-                helper.fail("Skipped waste block is registered: " + block);
+            if (BuiltInRegistries.ITEM.get(id(block)) == Items.AIR) {
+                helper.fail("Missing waste block item: " + block);
                 return;
             }
         }
@@ -235,8 +235,8 @@ public class WasteGameTests {
             String path = BuiltInRegistries.ITEM.getKey(result.getItem()).getPath();
             if (WasteRegistration.allItems().containsKey(path)) wasteRecipes++;
         }
-        if (wasteRecipes != 67) {
-            helper.fail("Expected 67 crafting recipes for waste items, found " + wasteRecipes);
+        if (wasteRecipes != 69) {
+            helper.fail("Expected 69 crafting recipes including both waste block conversions, found " + wasteRecipes);
             return;
         }
         for (String cold : WasteRegistration.DEPLETED_FUEL) {

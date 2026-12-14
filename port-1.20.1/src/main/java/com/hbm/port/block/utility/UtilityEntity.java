@@ -144,7 +144,7 @@ class UtilityEntity extends BlockEntity implements WorldlyContainer, MenuProvide
     }
 
     void sound(String key, float volume) {
-        level.playSound(null, worldPosition, UtilityRegistration.AUDIO.get(key), SoundSource.BLOCKS, volume,
+        level.playSound(null, worldPosition, UtilityRegistration.sound(key), SoundSource.BLOCKS, volume,
                 this instanceof SteelCrateItem.Held ? 0.8F : 1F);
     }
 

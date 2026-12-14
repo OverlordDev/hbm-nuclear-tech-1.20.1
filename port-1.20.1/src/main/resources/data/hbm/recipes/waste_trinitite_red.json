@@ -1,0 +1,14 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "item": "hbm:trinitite"
+        },
+        {
+            "item": "minecraft:red_sand"
+        }
+    ],
+    "result": {
+        "item": "hbm:waste_trinitite_red"
+    }
+}

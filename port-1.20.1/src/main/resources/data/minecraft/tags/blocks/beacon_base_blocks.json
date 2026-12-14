@@ -34,6 +34,10 @@
     "hbm:block_tantalium",
     "hbm:block_bismuth",
     "hbm:block_zirconium",
-    "hbm:block_coltan"
+    "hbm:block_coltan",
+    "hbm:block_trinitite",
+    "hbm:block_waste",
+    "hbm:block_waste_painted",
+    "hbm:block_waste_vitrified"
   ]
 }

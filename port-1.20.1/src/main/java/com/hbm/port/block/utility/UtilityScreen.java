@@ -126,7 +126,7 @@ public final class UtilityScreen extends AbstractContainerScreen<UtilityMenu> {
 
     static void hum(Level level, BlockPos pos, BlockState state) {
         Minecraft.getInstance().getSoundManager().play(new AbstractTickableSoundInstance(
-                UtilityRegistration.AUDIO.get("electrichum"), SoundSource.BLOCKS, RandomSource.create()) {
+                UtilityRegistration.sound("electrichum"), SoundSource.BLOCKS, RandomSource.create()) {
             {
                 looping = true;
                 volume = 0.25F;

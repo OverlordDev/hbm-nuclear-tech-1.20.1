@@ -1,0 +1,20 @@
+{
+    "block.hbm.block_corium": "Corium",
+    "block.hbm.block_corium_cobble": "Pedregulho de Corium",
+    "block.hbm.block_trinitite": "Bloco de Trinitita",
+    "block.hbm.block_waste": "Bloco de Resíduo Nuclear",
+    "block.hbm.block_waste_painted": "Bloco Pintado de Resíduo Nuclear",
+    "block.hbm.block_waste_vitrified": "Bloco Vitrificado de Resíduo Nuclear",
+    "block.hbm.crystal_hardened": "Cristal Sombrio Endurecido",
+    "block.hbm.sellafield": "Sellafita",
+    "block.hbm.waste_leaves": "Folhas Mortas",
+    "block.hbm.waste_trinitite": "Minério de Trinitita",
+    "block.hbm.waste_trinitite_red": "Minério de Trinitita Vermelha",
+    "block.hbm.sellafield.0": "Sellafita",
+    "block.hbm.sellafield.1": "Sellafita Quente",
+    "block.hbm.sellafield.2": "Sellafita Fervente",
+    "block.hbm.sellafield.3": "Sellafita Incandescente",
+    "block.hbm.sellafield.4": "Sellafita Infernal",
+    "block.hbm.sellafield.5": "Sellafita-Cório",
+    "item.hbm.trinitite": "Trinitita"
+}
