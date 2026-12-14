@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:door_metal",
+    "hbm:door_office",
+    "hbm:door_bunker",
+    "hbm:door_red",
+    "hbm:trapdoor_steel",
+    "hbm:blast_door",
+    "hbm:blast_door_part"
+  ]
+}

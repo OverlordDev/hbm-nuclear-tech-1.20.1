@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "hbm:block/blast_door"
+    },
+    "facing=north": {
+      "model": "hbm:block/blast_door",
+      "y": 90
+    }
+  }
+}

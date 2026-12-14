@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "II",
+    "SS",
+    "II"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:plates/steel"
+    },
+    "S": {
+      "tag": "forge:plates/lead"
+    }
+  },
+  "result": {
+    "item": "hbm:door_bunker"
+  }
+}
