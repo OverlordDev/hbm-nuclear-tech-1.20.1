@@ -542,7 +542,13 @@ public class LaunchTableGameTests {
             level.setChunkForced(chunkX, chunkZ, false);
             return ok;
         }
-        List<NukeExplosion> blasts = entitiesNear(level, NukeExplosion.class, area);
+        List<NukeExplosion> blasts = new ArrayList<>(entitiesNear(level, NukeExplosion.class, area));
+        for (NukeExplosion found : level.getEntitiesOfClass(NukeExplosion.class, area)) {
+            if (!blasts.contains(found)) blasts.add(found);
+        }
+        System.out.println("NUKEDIAG type=" + type + " expected=" + expectedStrength + "/" + expectedFallout
+                + " blasts=" + blasts.size()
+                + (blasts.isEmpty() ? "" : " got=" + blasts.get(0).strength + "/" + blasts.get(0).fallout));
         boolean ok = blasts.size() == 1 && blasts.get(0).strength == expectedStrength
                 && blasts.get(0).fallout == expectedFallout;
         blasts.forEach(NukeExplosion::discard);
