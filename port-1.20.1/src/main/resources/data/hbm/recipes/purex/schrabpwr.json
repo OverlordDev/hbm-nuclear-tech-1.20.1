@@ -1,0 +1,40 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.schrabpwr",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:pwr_fuel_depleted_mep"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "SOLVENT",
+      "amount": 4000
+    },
+    {
+      "fluid": "SCHRABIDIC",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:powder_schrabidium",
+      "count": 1
+    },
+    {
+      "item": "hbm:nugget_technetium",
+      "count": 3
+    },
+    {
+      "item": "hbm:nuclear_waste_tiny",
+      "count": 4
+    }
+  ],
+  "duration": 200,
+  "power": 50000,
+  "auto_switch": "autoswitch.schrab",
+  "name_wrapper": "purex.schrab"
+}

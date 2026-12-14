@@ -235,5 +235,14 @@
         "stream": false
       }
     ]
+  },
+  "item.upgradeplug": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "tool/upgradePlug",
+        "stream": false
+      }
+    ]
   }
 }

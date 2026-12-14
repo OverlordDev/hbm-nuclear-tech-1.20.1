@@ -258,6 +258,7 @@
     "#hbm:compactlauncher_pickaxe",
     "#hbm:doors_pickaxe",
     "#hbm:ammopress_mineable",
-    "#hbm:battery_mineable"
+    "#hbm:battery_mineable",
+    "#hbm:cyclotron_mineable"
   ]
 }

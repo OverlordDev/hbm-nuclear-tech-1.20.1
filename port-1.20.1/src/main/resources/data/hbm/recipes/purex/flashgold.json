@@ -1,0 +1,32 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.flashgold",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:billet_au198"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:pellet_charged"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "AMAT",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:billet_balefire_gold",
+      "count": 2
+    }
+  ],
+  "duration": 600,
+  "power": 1000
+}

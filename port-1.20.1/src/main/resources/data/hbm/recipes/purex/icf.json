@@ -1,0 +1,35 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.icf",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:icf_pellet_depleted"
+      },
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:icf_pellet_empty",
+      "count": 1
+    },
+    {
+      "item": "hbm:pellet_charged",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_iron",
+      "count": 1
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "HELIUM4",
+      "amount": 1250
+    }
+  ],
+  "duration": 300,
+  "power": 10000,
+  "name_wrapper": "purex.recycle"
+}

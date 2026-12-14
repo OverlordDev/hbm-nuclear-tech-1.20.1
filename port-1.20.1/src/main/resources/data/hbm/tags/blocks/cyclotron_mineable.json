@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_cyclotron",
+    "hbm:machine_cyclotron_part",
+    "hbm:machine_purex",
+    "hbm:machine_purex_part"
+  ]
+}
