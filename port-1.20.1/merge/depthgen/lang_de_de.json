@@ -1,0 +1,6 @@
+{
+  "block.hbm.stone_depth": "Tiefenfels",
+  "block.hbm.stone_depth_nether": "Nether-Tiefenfels",
+  "tile.stone_depth.name": "Tiefenfels",
+  "tile.stone_depth_nether.name": "Nether-Tiefenfels"
+}

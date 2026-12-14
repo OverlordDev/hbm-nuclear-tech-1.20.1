@@ -1,0 +1,9 @@
+{
+  "tag": "hbm:depth_pickaxe",
+  "file": "data/hbm/tags/blocks/depth_pickaxe.json",
+  "values": [
+    "hbm:stone_depth",
+    "hbm:stone_depth_nether"
+  ],
+  "note": "Local slice tag only. The shared minecraft:mineable/pickaxe tag is not edited by this slice; both blocks are unbreakable (BlockDepth hardness -1) in the original, so no vanilla pickaxe entry is added either."
+}

@@ -44,7 +44,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 /**
  * Game tests for the second ore pass: registration and assets, drops and fortune, hardness,
  * resistance, sound and pickaxe tags, the schrabidium radiation hazard, the three shipped worldgen
- * features plus the documented depth-deposit skip, smelting and blasting, the original ore
+ * features plus the depth deposits shipped by DepthRegistration, smelting and blasting, the original ore
  * dictionary tags, the count table and the documented absent ids.
  */
 @GameTestHolder(HbmPort.MOD_ID)
@@ -334,7 +334,8 @@ public class Ores2GameTests {
             }
         }
         for (Ore2Definition ore : Ores2Registration.ORES) {
-            if (ore.hasWorldgen()) continue;
+            // Depth ores generate through DepthRegistration's custom deposit feature, not an Ore2Definition vein.
+            if (ore.hasWorldgen() || ore.group().equals("depth")) continue;
             if (placedRegistry.getOptional(id(ore.id())).isPresent()
                     || configured.getOptional(id(ore.id())).isPresent()) {
                 helper.fail("Non-generating ore has a feature: " + ore.id());
@@ -342,12 +343,8 @@ public class Ores2GameTests {
             }
         }
         for (Ores2Registration.DepthDepositDef deposit : Ores2Registration.DEPTH_DEPOSITS) {
-            if (BuiltInRegistries.BLOCK.get(new ResourceLocation(deposit.host())) != Blocks.AIR) {
-                helper.fail("The depth host stratum is suddenly ported, ship its feature: " + deposit.host());
-                return;
-            }
-            if (placedRegistry.getOptional(id(deposit.ore())).isPresent()) {
-                helper.fail("A depth ore has a feature without its host stratum: " + deposit.ore());
+            if (BuiltInRegistries.BLOCK.get(new ResourceLocation(deposit.host())) == Blocks.AIR) {
+                helper.fail("The depth host stratum is missing: " + deposit.host());
                 return;
             }
         }
