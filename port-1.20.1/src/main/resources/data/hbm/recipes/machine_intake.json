@@ -1,0 +1,25 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "GGG",
+        "PMP",
+        "PTP"
+    ],
+    "key": {
+        "G": {
+            "item": "hbm:steel_grate"
+        },
+        "P": {
+            "tag": "forge:plates/steel"
+        },
+        "M": {
+            "item": "hbm:motor"
+        },
+        "T": {
+            "item": "hbm:tank_steel"
+        }
+    },
+    "result": {
+        "item": "hbm:machine_intake"
+    }
+}

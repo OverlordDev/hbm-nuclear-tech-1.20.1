@@ -9,6 +9,7 @@ import com.hbm.port.block.crate.Crate2Registration;
 import com.hbm.port.block.crate.CrateRegistration;
 import com.hbm.port.block.stairs1.Stairs1Registration;
 import com.hbm.port.block.matblocks2.MatBlocks2Registration;
+import com.hbm.port.block.machines3.Machines3Registration;
 import com.hbm.port.block.watz.WatzRegistration;
 import com.hbm.port.block.reactorleft.ReactorLeftRegistration;
 import com.hbm.port.block.drone.DroneRegistration;
@@ -344,6 +345,7 @@ public class HbmPort {
         DroneRegistration.register(modBus);
         ReactorLeftRegistration.register(modBus);
         WatzRegistration.register(modBus);
+        Machines3Registration.register(modBus);
         MatBlocks2Registration.register(modBus);
         Stairs1Registration.register(modBus);
         CrateRegistration.register(modBus);

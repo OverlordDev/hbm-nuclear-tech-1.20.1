@@ -35,7 +35,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
 /**
  * Port of TileEntityMachinePress. Slots: 0 fuel, 1 stamp, 2 input, 3 output, 4..12 storage.
- * The press preheater block is not ported, so speed always rises by one instead of four.
+ * An adjacent burner press preheater quadruples acceleration.
  */
 public class PressEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
     public static final int MAX_SPEED = 400;
@@ -74,7 +74,14 @@ public class PressEntity extends BlockEntity implements WorldlyContainer, MenuPr
         int oldSpeed = speed, oldBurnTime = burnTime, oldPress = press;
         boolean canProcess = canProcess();
         if ((canProcess || isRetracting) && burnTime >= 200) {
-            speed += 1; // preheated would be +4, the preheater block is not ported
+            int acceleration = 1;
+            for (Direction direction : Direction.values()) {
+                if (level.getBlockState(worldPosition.relative(direction)).is(com.hbm.port.block.machines3.Machines3Registration.PREHEATER.get())) {
+                    acceleration = 4;
+                    break;
+                }
+            }
+            speed += acceleration;
             if (speed > MAX_SPEED) speed = MAX_SPEED;
         } else if (speed > 0) {
             speed -= 1;

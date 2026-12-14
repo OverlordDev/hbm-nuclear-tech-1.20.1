@@ -3421,5 +3421,13 @@
   "item.hbm.watz_pellet_nqr": "硅岩金属化合物 Watz靶丸",
   "item.hbm.watz_pellet_depleted_nqr": "硅岩金属化合物 Watz靶丸（枯竭）",
   "item.hbm.boltgun": "气动射钉枪",
-  "item.hbm.bolt_dura_steel": "高速钢螺栓"
+  "item.hbm.bolt_dura_steel": "高速钢螺栓",
+  "block.hbm.machine_rockmill": "石磨",
+  "block.hbm.machine_strand_caster": "连续铸造机",
+  "block.hbm.machine_thresher": "自动脱粒机",
+  "block.hbm.machine_intake": "进气口",
+  "block.hbm.press_preheater": "锻压机压力预热器",
+  "block.hbm.vending_machine": "  自动售货机",
+  "block.hbm.machine_thresher.suspended": "暂停",
+  "block.hbm.machine_thresher.desc": "收割并重新种植作物，\n可接受:\n-木油\n-乙醇\n-鱼油\n-重油\n-煤焦杂酚油"
 }

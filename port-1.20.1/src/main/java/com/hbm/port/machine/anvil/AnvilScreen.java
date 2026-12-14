@@ -43,7 +43,7 @@ public class AnvilScreen extends AbstractContainerScreen<AnvilMenu> {
         this.imageHeight = 222;
         this.inventoryLabelY = this.imageHeight - 94;
 
-        for (AnvilConstructionRecipe recipe : AnvilRecipes.availableRecipes()) {
+        for (AnvilConstructionRecipe recipe : AnvilRecipes.selectableRecipes()) {
             if (recipe.isTierValid(this.tier)) this.originList.add(recipe);
         }
         this.regenerateRecipes();

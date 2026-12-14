@@ -3422,5 +3422,13 @@
   "item.hbm.watz_pellet_nqr": "Pastilha Watz de Naquadria",
   "item.hbm.watz_pellet_depleted_nqr": "Pastilha Watz de Naquadria (Esgotada)",
   "item.hbm.boltgun": "Pistola Pneumática de Rebites",
-  "item.hbm.bolt_dura_steel": "Parafuso de Aço de Alta Velocidade"
+  "item.hbm.bolt_dura_steel": "Parafuso de Aço de Alta Velocidade",
+  "block.hbm.machine_rockmill": "Rock Mill",
+  "block.hbm.machine_strand_caster": "Fundidor Contínuo",
+  "block.hbm.machine_thresher": "Debulhadora Automática",
+  "block.hbm.machine_intake": "Entrada de Ar",
+  "block.hbm.press_preheater": "Pré-aquecedor da Prensa a Combustão",
+  "block.hbm.vending_machine": "Máquina de Vendas",
+  "block.hbm.machine_thresher.suspended": "Suspensa",
+  "block.hbm.machine_thresher.desc": "Colhe e replanta culturas.\nAceita:\n-Óleo de Madeira\n-Etanol\n-Óleo de Peixe\n-Óleo Pesado\n-Creosoto de Alcatrão de Carvão"
 }

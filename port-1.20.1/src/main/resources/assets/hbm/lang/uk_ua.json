@@ -3421,5 +3421,13 @@
   "item.hbm.watz_pellet_nqr": "Naquadria Watz Pellet",
   "item.hbm.watz_pellet_depleted_nqr": "Naquadria Watz Pellet (Depleted)",
   "item.hbm.boltgun": "Пневматичний заклепочник",
-  "item.hbm.bolt_dura_steel": "Болт Швидкорізальна сталь"
+  "item.hbm.bolt_dura_steel": "Болт Швидкорізальна сталь",
+  "block.hbm.machine_rockmill": "Rock Mill",
+  "block.hbm.machine_strand_caster": "Установка безперервного лиття",
+  "block.hbm.machine_thresher": "Автоматичний комбайн",
+  "block.hbm.machine_intake": "Забірник повітря",
+  "block.hbm.press_preheater": "Підігрівач твердопаливного преса",
+  "block.hbm.vending_machine": "Торговий автомат",
+  "block.hbm.machine_thresher.suspended": "Призупинено",
+  "block.hbm.machine_thresher.desc": "Збирає врожай і висаджує культури.\nПриймає:\n-Деревну смолу\n-Етанол\n-Риб'ячий жир\n-Важку нафту\n-Креозот з вугільної смоли"
 }

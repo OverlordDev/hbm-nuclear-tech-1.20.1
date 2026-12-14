@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_rockmill": "Steinmühle",
+    "block.hbm.machine_strand_caster": "Stranggießanlage",
+    "block.hbm.machine_thresher": "Automatischer Mähdrescher",
+    "block.hbm.machine_intake": "Lufteinlass",
+    "block.hbm.press_preheater": "Presse-Vorheizer",
+    "block.hbm.vending_machine": "Automat",
+    "block.hbm.machine_thresher.suspended": "Angehalten",
+    "block.hbm.machine_thresher.desc": "Erntet Feldpflanzen und pflanzt sie nach.\nAkzeptiert:\n-Holzöl\n-Ethanol\n-Fischöl\n-Schweröl\n-Kohleteer-Kreosot"
+}

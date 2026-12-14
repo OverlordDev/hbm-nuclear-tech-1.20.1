@@ -1,0 +1,11 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:machine_rockmill",
+        "hbm:machine_strand_caster",
+        "hbm:machine_thresher",
+        "hbm:machine_intake",
+        "hbm:press_preheater",
+        "hbm:vending_machine"
+    ]
+}

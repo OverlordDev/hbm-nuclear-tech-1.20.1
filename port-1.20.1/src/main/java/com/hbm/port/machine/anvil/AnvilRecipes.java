@@ -77,16 +77,28 @@ public final class AnvilRecipes {
 
     private static final class Available {
         static final List<AnvilConstructionRecipe> RECIPES = combine();
+        static final List<AnvilConstructionRecipe> SELECTABLE = withMachines();
 
         private static List<AnvilConstructionRecipe> combine() {
             List<AnvilConstructionRecipe> recipes = new ArrayList<>(getConstruction());
             recipes.addAll(PropRecycling.recipes());
             return List.copyOf(recipes);
         }
+
+        private static List<AnvilConstructionRecipe> withMachines() {
+            List<AnvilConstructionRecipe> recipes = new ArrayList<>(RECIPES);
+            recipes.add(com.hbm.port.block.machines3.Machines3Registration.thresherRecipe());
+            return List.copyOf(recipes);
+        }
+    }
+
+    /** Shared by the screen and server. Machine recipes follow all legacy packet indices. */
+    public static List<AnvilConstructionRecipe> selectableRecipes() {
+        return Available.SELECTABLE;
     }
 
     public static int indexOf(AnvilConstructionRecipe recipe) {
-        return availableRecipes().indexOf(recipe);
+        return selectableRecipes().indexOf(recipe);
     }
 
     public static void register() {

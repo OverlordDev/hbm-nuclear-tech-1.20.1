@@ -308,6 +308,7 @@
     "#hbm:pa1_mineable",
     "#hbm:drone1_mineable",
     "#hbm:reactorleft1_mineable",
-    "#hbm:watz1_mineable"
+    "#hbm:watz1_mineable",
+    "#hbm:machines3_mineable"
   ]
 }

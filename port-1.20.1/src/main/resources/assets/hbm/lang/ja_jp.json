@@ -3421,5 +3421,13 @@
   "item.hbm.watz_pellet_nqr": "ナクアドリア ワッズ用燃料ペレット",
   "item.hbm.watz_pellet_depleted_nqr": "ナクアドリア ワッズ用燃料ペレット（劣化）",
   "item.hbm.boltgun": "空気圧リベットガン",
-  "item.hbm.bolt_dura_steel": "ハイス鋼 Bolt"
+  "item.hbm.bolt_dura_steel": "ハイス鋼 Bolt",
+  "block.hbm.machine_rockmill": "岩石粉砕機",
+  "block.hbm.machine_strand_caster": "ストランド鋳造機",
+  "block.hbm.machine_thresher": "自動脱穀機",
+  "block.hbm.machine_intake": "空気吸気口",
+  "block.hbm.press_preheater": "燃焼プレス機予熱器",
+  "block.hbm.vending_machine": "自動販売機",
+  "block.hbm.machine_thresher.suspended": "Suspended",
+  "block.hbm.machine_thresher.desc": "Harvests and re-plants crops.\nAccepts:\n-Wood oil\n-Ethanol\n-Fish oil\n-Heavy oil\n-Coal Tar Creosote"
 }
