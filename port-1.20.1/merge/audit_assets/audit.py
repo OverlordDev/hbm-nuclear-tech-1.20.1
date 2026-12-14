@@ -224,6 +224,13 @@ class Ctx:
         self.deferred_vars = {}
         for mm in re.finditer(r'DeferredRegister\s*<\s*(Block|Item)\s*>\s+(\w+)', self.masked):
             self.deferred_vars[mm.group(2)] = mm.group(1).lower()
+        self.all_deferred_vars = set(self.deferred_vars.keys())
+        for mm in re.finditer(r'DeferredRegister\s*<', self.masked):
+            _open = mm.end() - 1
+            _close = find_matching(self.masked, _open, '<', '>')
+            if _close == -1: continue
+            _vm = re.match(r'\s+(\w+)', self.masked[_close+1:_close+40])
+            if _vm: self.all_deferred_vars.add(_vm.group(1))
         self.simple_constants = {}
         self.resource_raw = {}
         self.resource_values = {}
@@ -1085,10 +1092,11 @@ def elements_of_base(base_raw, ctx, pos):
             if els is not None: return els
         if base_raw in instance_constants and base_raw == base_raw.upper():
             return instance_constants[base_raw]
-        for (cn, an), (elem_raws, ectx) in qualified_elem_arrays.items():
-            if an == base_raw:
-                els = parse_list_elements(elem_raws, None, ectx, 0)
-                if els: return els
+        if ctx is not None:
+            for (cn, an), (elem_raws, ectx) in qualified_elem_arrays.items():
+                if an == base_raw and cn in ctx.class_names:
+                    els = parse_list_elements(elem_raws, None, ectx, 0)
+                    if els: return els
         return None
     _parts = base_raw.split('.')
     if len(_parts) == 2 and (_parts[0], _parts[1]) in qualified_elem_arrays:
@@ -1355,6 +1363,35 @@ def eval_method_call(base, meth, args_raw, ctx, pos, depth, env, _fallback):
 
 # ---------------- helpers (methods that register) ----------------
 
+def receiver_before(masked, pos):
+    """Receiver identifier immediately before the '.' at pos-1 (skipping a balanced <...> group), or None if unqualified."""
+    i = pos - 1
+    while i >= 0 and masked[i].isspace(): i -= 1
+    if i < 0 or masked[i] != '.': return None
+    i -= 1
+    while i >= 0 and masked[i].isspace(): i -= 1
+    if i >= 0 and masked[i] == '>':
+        depth = 0
+        while i >= 0:
+            if masked[i] == '>': depth += 1
+            elif masked[i] == '<':
+                depth -= 1
+                if depth == 0: break
+            i -= 1
+        i -= 1
+        while i >= 0 and masked[i].isspace(): i -= 1
+    j = i
+    while j >= 0 and (masked[j].isalnum() or masked[j] == '_'): j -= 1
+    if j == i: return ''
+    return masked[j+1:i+1]
+
+def is_deferred_call(ctx, pos):
+    recv = receiver_before(ctx.masked, pos)
+    if recv is None: return False
+    if recv in ctx.deferred_vars or recv in ctx.all_deferred_vars: return True
+    if recv not in ('this', 'super') and recv[:1].islower(): return True
+    return False
+
 def find_call_sites(ctx, meth, include_inside_others=False):
     out = []
     for mm in re.finditer(r'\b' + re.escape(meth.name) + r'\s*\(', ctx.masked):
@@ -1365,18 +1402,8 @@ def find_call_sites(ctx, meth, include_inside_others=False):
             if om.name_pos == pos and om.name == meth.name:
                 is_def = True; break
         if is_def: continue
-        pre = ctx.masked[:pos].rstrip()
-        if pre.endswith('.'):
-            seg = ctx.masked[max(0, pos-120):pos]
-            rm = None
-            for cand in re.finditer(r'(\w+)\s*(?:<.*>\s*)?\.\s*$', seg, re.S):
-                rm = cand
-            if rm:
-                recv = rm.group(1)
-                if recv in ctx.deferred_vars:
-                    continue
-                if recv not in ('this', 'super') and recv[:1].islower():
-                    continue
+        if is_deferred_call(ctx, pos):
+            continue
         args, _ = extract_args(ctx.text, ctx.masked, mm.end() - 1)
         if meth.params:
             _varargs = meth.params[-1][0].endswith('...')
@@ -1418,7 +1445,7 @@ def method_templates(ctx, meth):
             if len(args) >= 2:
                 a0 = args[0]
                 rt = None; dyn = None
-                if 'Registries.BLOCK' in a0 or 'Keys.BLOCKS' in a0: rt = 'block'
+                if re.search(r'Registries\.BLOCK\b', a0) or 'Keys.BLOCKS' in a0: rt = 'block'
                 elif 'Registries.ITEM' in a0 or 'Keys.ITEMS' in a0: rt = 'item'
                 elif re.fullmatch(r'\w+', a0.strip()): dyn = a0.strip()
                 else: continue
@@ -1484,6 +1511,7 @@ def build_helpers():
                 for (hname, harity) in helper_name_arity:
                     if hname == meth.name and harity == len(meth.params): continue
                     for mm in re.finditer(r'\b' + re.escape(hname) + r'\s*\(', body_m):
+                        if is_deferred_call(ctx, meth.body_start + mm.start()): continue
                         args, _ = extract_args(ctx.text[meth.body_start:meth.body_end], body_m, mm.end() - 1)
                         if len(args) != harity: continue
                         deleg.append({'name': hname, 'arity': harity, 'args': args, 'pos': meth.body_start + mm.start()})
@@ -1503,6 +1531,7 @@ def build_helpers():
                 for (hname, harity) in helper_name_arity:
                     if hname == meth.name and harity == len(meth.params): continue
                     for mm in re.finditer(r'\b' + re.escape(hname) + r'\s*\(', body_m):
+                        if is_deferred_call(ctx, meth.body_start + mm.start()): continue
                         args, _ = extract_args(body_o, body_m, mm.end() - 1)
                         if len(args) != harity: continue
                         deleg.append({'name': hname, 'arity': harity, 'args': args, 'pos': meth.body_start + mm.start()})
@@ -1579,7 +1608,7 @@ def resolve_helper(meth, arg_raws, call_ctx, call_pos, visited, depth=0):
         regtype = tpl.get('regtype')
         if regtype == 'dynamic':
             dyn_raw = bindings.get(tpl.get('dynamic_param'), '')
-            if 'Registries.BLOCK' in dyn_raw or 'Keys.BLOCKS' in dyn_raw: regtype = 'block'
+            if re.search(r'Registries\.BLOCK\b', dyn_raw) or 'Keys.BLOCKS' in dyn_raw: regtype = 'block'
             elif 'Registries.ITEM' in dyn_raw or 'Keys.ITEMS' in dyn_raw: regtype = 'item'
             else: continue
         if regtype not in ('block', 'item'): continue
@@ -1631,7 +1660,7 @@ def find_register_event_sites(ctx, meth_filter=None):
             if re.match(r'\s*(?:\([\w\s,]*\)|\w+)\s*->', mask_text(args[1])): continue
             a0 = args[0]
             rt = None
-            if 'Registries.BLOCK' in a0 or 'Keys.BLOCKS' in a0: rt = 'block'
+            if re.search(r'Registries\.BLOCK\b', a0) or 'Keys.BLOCKS' in a0: rt = 'block'
             elif 'Registries.ITEM' in a0 or 'Keys.ITEMS' in a0: rt = 'item'
             else: continue
             sites.append({'regtype': rt, 'id_expr': args[1], 'pos': meth.body_start + mm.start(), 'method': meth})
@@ -1670,8 +1699,7 @@ def extraction_pass():
                 for other in CTXS:
                     if other is defctx: continue
                     for mm in pat.finditer(other.masked):
-                        window = other.masked[max(0, mm.start()-100):mm.start()]
-                        if not re.search(r'\b' + re.escape(cn) + r'\s*\.\s*(?:<.*>\s*\.\s*)?$', window, re.S):
+                        if receiver_before(other.masked, mm.start()) != cn:
                             continue
                         args, _ = extract_args(other.text, other.masked, mm.end() - 1)
                         if len(args) != len(helper.params): continue
@@ -2001,7 +2029,9 @@ def write_report():
     else:
         L.append('None.')
     L.append('')
-    section('3a. Blocks missing lang key `block.hbm.<id>`', len(lang_block_missing),
+    _part_lang = sum(1 for b in lang_block_missing if b.endswith('_part') or '_part_' in b)
+    _test_lang = sum(1 for b in lang_block_missing if 'test' in b)
+    section(f'3a. Blocks missing lang key `block.hbm.<id>` ({_part_lang} of them `_part` shells with no item, {_test_lang} test blocks)', len(lang_block_missing),
             grouped_lines(lang_block_missing, 'block'))
     L.append(f"Of those, {len(blockitem_only_itemkey)} have an `item.hbm.<id>` key instead (BlockItem description id is the `block.*` key, so the visible name is still missing):")
     L.append('')
