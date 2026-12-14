@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hbm:ore_meteor_aluminium"
+  },
+  "result": {
+    "item": "hbm:chunk_cryolite",
+    "count": 16
+  },
+  "experience": 10.0,
+  "cookingtime": 100
+}

@@ -45,13 +45,13 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 public class OreGameTests {
     private static final float EPSILON = 1.0E-4F;
     private static final String[] TAGS = {"uranium", "asbestos", "copper", "iron", "gold"};
-    /** The ores that the audit keeps out, with the reason recorded in {@code merge/ores/NOTES.md}. */
+    /**
+     * The ores that the audit keeps out, with the reason recorded in {@code merge/ores/NOTES.md}
+     * and {@code merge/ores2/NOTES.md}. The second ore pass removed the ids it added.
+     */
     private static final String[] ABSENT = {
-            "ore_tikite", "ore_meteor", "ore_basalt", "ore_rare", "ore_australium", "ore_schrabidium",
-            "ore_nether_coal", "ore_nether_smoldering", "ore_nether_fire", "ore_nether_schrabidium",
-            "ore_gneiss_lithium", "ore_gneiss_gas", "ore_gneiss_rare", "ore_gneiss_schrabidium",
-            "ore_depth_cinnebar", "ore_depth_borax", "ore_depth_nether_neodymium", "ore_alexandrite",
-            "ore_bedrock_oil", "ore_volcano"};
+            "ore_tikite", "ore_rare", "ore_nether_coal", "ore_nether_smoldering", "ore_nether_fire",
+            "ore_gneiss_rare", "ore_alexandrite", "ore_bedrock_oil", "ore_volcano"};
 
     @GameTest(template = "empty")
     public static void everyOreIsRegisteredWithOriginalIdsAndAssets(GameTestHelper helper) {

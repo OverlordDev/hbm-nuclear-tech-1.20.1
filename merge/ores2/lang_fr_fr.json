@@ -1,0 +1,21 @@
+{
+  "block.hbm.ore_schrabidium": "Minerais de schrabidium",
+  "block.hbm.ore_nether_schrabidium": "Minerais de Schrabidium",
+  "block.hbm.ore_gneiss_schrabidium": "Schist Schrabidium Ore",
+  "block.hbm.ore_australium": "Minerais d'Australium",
+  "block.hbm.ore_gneiss_lithium": "Schist Lithium Ore",
+  "block.hbm.ore_gneiss_gas": "Gas Shale",
+  "block.hbm.ore_depth_cinnebar": "Depth Cinnabar Ore",
+  "block.hbm.ore_depth_borax": "Depth Borax Ore",
+  "block.hbm.ore_depth_nether_neodymium": "Nether Depth Neodymium Ore",
+  "block.hbm.ore_basalt_sulfur": "Sulfur-Rich Basalt",
+  "block.hbm.ore_basalt_fluorite": "Fluorite-Rich Basalt",
+  "block.hbm.ore_basalt_asbestos": "Asbestos-Rich Basalt",
+  "block.hbm.ore_basalt_gem": "Gem-Rich Basalt",
+  "block.hbm.ore_basalt_molysite": "Molysite-Rich Basalt",
+  "block.hbm.ore_meteor_iron": "Meteor Iron Ore",
+  "block.hbm.ore_meteor_copper": "Meteor Copper Ore",
+  "block.hbm.ore_meteor_aluminium": "Meteor Aluminium Ore",
+  "block.hbm.ore_meteor_rareearth": "Meteor Rare Earth Ore",
+  "block.hbm.ore_meteor_cobalt": "Meteor Cobalt Ore"
+}

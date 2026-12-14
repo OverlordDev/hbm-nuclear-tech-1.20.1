@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "hbm:block/ore_basalt_fluorite_top",
+    "bottom": "hbm:block/ore_basalt_fluorite_top",
+    "side": "hbm:block/ore_basalt_fluorite",
+    "particle": "hbm:block/ore_basalt_fluorite"
+  }
+}

@@ -273,6 +273,7 @@
     "#hbm:deuterium_mineable",
     "#hbm:icfsystem_mineable",
     "#hbm:keyforgemisc_mineable",
-    "#hbm:epresschamber_mineable"
+    "#hbm:epresschamber_mineable",
+    "#hbm:ore2_pickaxe"
   ]
 }

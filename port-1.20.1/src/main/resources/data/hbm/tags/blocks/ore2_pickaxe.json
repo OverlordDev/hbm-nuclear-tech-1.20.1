@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:ore_schrabidium",
+    "hbm:ore_nether_schrabidium",
+    "hbm:ore_gneiss_schrabidium",
+    "hbm:ore_australium",
+    "hbm:ore_gneiss_lithium",
+    "hbm:ore_gneiss_gas",
+    "hbm:ore_basalt_sulfur",
+    "hbm:ore_basalt_fluorite",
+    "hbm:ore_basalt_asbestos",
+    "hbm:ore_basalt_gem",
+    "hbm:ore_basalt_molysite",
+    "hbm:ore_meteor_iron",
+    "hbm:ore_meteor_copper",
+    "hbm:ore_meteor_aluminium",
+    "hbm:ore_meteor_rareearth",
+    "hbm:ore_meteor_cobalt"
+  ]
+}

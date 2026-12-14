@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:ore_meteor_iron"
+  },
+  "result": {
+    "item": "minecraft:iron_ingot",
+    "count": 16
+  },
+  "experience": 10.0,
+  "cookingtime": 200
+}

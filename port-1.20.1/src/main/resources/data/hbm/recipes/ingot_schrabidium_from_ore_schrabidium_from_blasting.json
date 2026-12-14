@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hbm:ore_schrabidium"
+  },
+  "result": "hbm:ingot_schrabidium",
+  "experience": 128.0,
+  "cookingtime": 100
+}

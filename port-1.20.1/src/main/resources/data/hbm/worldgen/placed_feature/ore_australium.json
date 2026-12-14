@@ -1,0 +1,40 @@
+{
+  "feature": "hbm:ore_australium",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": {
+        "type": "minecraft:uniform",
+        "value": {
+          "min_inclusive": 0,
+          "max_inclusive": 3
+        }
+      }
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "min_inclusive": {
+          "absolute": 15
+        },
+        "max_inclusive": {
+          "absolute": 29
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    },
+    {
+      "type": "hbm:within_square",
+      "min_x": -450,
+      "max_x": -350,
+      "min_z": -450,
+      "max_z": -350
+    }
+  ]
+}
