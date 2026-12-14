@@ -260,6 +260,7 @@
     "#hbm:ammopress_mineable",
     "#hbm:battery_mineable",
     "#hbm:cyclotron_mineable",
+    "#hbm:chemfactory_mineable",
     "#hbm:excavator_mineable"
   ]
 }

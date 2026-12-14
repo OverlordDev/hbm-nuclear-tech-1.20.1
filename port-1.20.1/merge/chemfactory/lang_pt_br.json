@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_chemical_factory": "Fábrica Química",
+  "tile.machine_chemical_factory.name": "Fábrica Química",
+  "block.hbm.machine_chemical_factory.desc": "Planta química quádrupla.\nReceitas processam duas vezes mais rápido,\nmas precisam do dobro de energia.\nPrecisa ser resfriada com água,\nproduz vapor de baixa pressão.",
+  "tile.machine_chemical_factory.desc": "Planta química quádrupla.\nReceitas processam duas vezes mais rápido,\nmas precisam do dobro de energia.\nPrecisa ser resfriada com água,\nproduz vapor de baixa pressão.",
+  "container.machineChemicalFactory": "Fábrica Química",
+  "container.hbm.machineChemicalFactory": "Fábrica Química"
+}

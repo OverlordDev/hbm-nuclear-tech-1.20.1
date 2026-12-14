@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_chemical_factory",
+    "hbm:machine_chemical_factory_part"
+  ]
+}
