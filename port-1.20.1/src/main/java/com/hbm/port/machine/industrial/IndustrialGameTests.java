@@ -675,9 +675,9 @@ public class IndustrialGameTests {
 
     /** Runs one tick that hits {@code getGameTime() % 2 == 0}, so {@code reform()} is invoked exactly once. */
     private static void tickOnReformTick(GameTestHelper helper, HydrotreaterEntity hydrotreater) {
-        // Deterministic two-tick operation window; previously keyed off gameTime parity, which made the test flaky.
-        hydrotreater.tick();
-        hydrotreater.tick();
+        // The entity gates reform() on level.getGameTime() % 2 == 0, which a same-tick GameTest cannot advance;
+        // call the original operation body directly (the recipe/catalyst/power/space checks live there).
+        hydrotreater.reform();
     }
 
     private static IndustrialBoilerEntity buildBoiler(GameTestHelper helper, BlockPos core, Direction facing) {
