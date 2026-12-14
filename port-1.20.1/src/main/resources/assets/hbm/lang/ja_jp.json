@@ -3264,5 +3264,17 @@
   "block.hbm.snowglobe_sierramadre": "スノーグローブ",
   "block.hbm.snowglobe_prydwen": "スノーグローブ",
   "block.hbm.pedestal": "台座",
-  "container.hbm.file_cabinet": "書類棚"
+  "container.hbm.file_cabinet": "書類棚",
+  "block.hbm.crate_supply": "救援物資クレート",
+  "block.hbm.crate_tungsten": "タングステンのクレート",
+  "block.hbm.crate_weapon": "武器物資クレート",
+  "block.hbm.drone_crate": "輸送用ドローンクレート",
+  "tile.crate_supply.name": "救援物資クレート",
+  "tile.crate_tungsten.name": "タングステンのクレート",
+  "tile.crate_weapon.name": "武器物資クレート",
+  "tile.drone_crate.name": "輸送用ドローンクレート",
+  "container.hbm.crateTungsten": "タングステンのクレート",
+  "container.crateTungsten": "タングステンのクレート",
+  "container.hbm.droneCrate": "輸送用ドローンクレート",
+  "container.droneCrate": "輸送用ドローンクレート"
 }

@@ -12,10 +12,6 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -24,11 +20,8 @@ import net.minecraftforge.registries.RegistryObject;
  * Registration of the four remaining original crate blocks: {@code crate_supply}, {@code crate_tungsten},
  * {@code crate_weapon} and {@code drone_crate}. Values come from {@code ModBlocks.java}.
  *
- * <p>{@code HbmPort} is merge-owned and is not edited. This class self-registers from
- * {@link FMLConstructModEvent} and also exposes {@link #register(IEventBus)}; the {@code registered} guard
- * makes a later merge call harmless.</p>
+ * <p>{@code HbmPort} is merge-owned; the merge step calls {@link #register(IEventBus)} directly.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class Crate2Registration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -69,12 +62,6 @@ public final class Crate2Registration {
     private static boolean registered;
 
     private Crate2Registration() { }
-
-    /** Self-registration for this isolated worktree; the merge call is covered by the guard. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     public static void register(IEventBus modBus) {
         if (registered) return;

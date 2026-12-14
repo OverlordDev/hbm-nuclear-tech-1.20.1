@@ -5,6 +5,7 @@ import com.hbm.port.block.bomb.ExplosivesRegistration;
 import com.hbm.port.block.bomb.multi.BombMultiRegistration;
 import com.hbm.port.block.bomb.nuke.NukeBombRegistration;
 import com.hbm.port.block.conveyor.ConveyorRegistration;
+import com.hbm.port.block.crate.Crate2Registration;
 import com.hbm.port.block.crate.CrateRegistration;
 import com.hbm.port.block.stairs1.Stairs1Registration;
 import com.hbm.port.block.matblocks2.MatBlocks2Registration;
@@ -330,6 +331,7 @@ public class HbmPort {
         MatBlocks2Registration.register(modBus);
         Stairs1Registration.register(modBus);
         CrateRegistration.register(modBus);
+        Crate2Registration.register(modBus);
         FoodRegistration.register(modBus);
         CircuitRegistration.register(modBus);
         ExtraMaterialsRegistration.register(modBus);

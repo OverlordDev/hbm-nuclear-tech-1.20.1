@@ -3264,5 +3264,17 @@
   "block.hbm.snowglobe_sierramadre": "Snowglobe",
   "block.hbm.snowglobe_prydwen": "Snowglobe",
   "block.hbm.pedestal": "Pedestal",
-  "container.hbm.file_cabinet": "Filing Cabinet"
+  "container.hbm.file_cabinet": "Filing Cabinet",
+  "block.hbm.crate_supply": "Supply Crate",
+  "block.hbm.crate_tungsten": "Tungsten Crate",
+  "block.hbm.crate_weapon": "Weapon Crate",
+  "block.hbm.drone_crate": "Transport Drone Crate",
+  "tile.crate_supply.name": "Supply Crate",
+  "tile.crate_tungsten.name": "Tungsten Crate",
+  "tile.crate_weapon.name": "Weapon Crate",
+  "tile.drone_crate.name": "Transport Drone Crate",
+  "container.hbm.crateTungsten": "Tungsten Crate",
+  "container.crateTungsten": "Tungsten Crate",
+  "container.hbm.droneCrate": "Transport Drone Crate",
+  "container.droneCrate": "Transport Drone Crate"
 }
