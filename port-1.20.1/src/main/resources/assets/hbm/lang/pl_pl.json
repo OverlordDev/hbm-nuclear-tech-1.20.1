@@ -3310,5 +3310,18 @@
   "block.hbm.cm_port_desh": "Desh Port",
   "block.hbm.cm_port_tcalloy": "Technetium Steel Port",
   "block.hbm.cm_flux": "Neutron Flux Receiver",
-  "block.hbm.cm_heat": "Heat Receiver"
+  "block.hbm.cm_heat": "Heat Receiver",
+  "block.hbm.pneumatic_tube": "Pneumatic Tube",
+  "block.hbm.pneumatic_tube_paintable": "Paintable Pneumatic Tube",
+  "block.hbm.pneumatic_storage_access": "Pneumatic Storage Network - Access Terminal",
+  "block.hbm.pneumatic_storage_clutter": "Pneumatic Storage Network - Clutter Storage",
+  "block.hbm.pneumatic_storage_exporter": "Pneumatic Storage Network - Exporter",
+  "block.hbm.pneumatic_storage_importer": "Pneumatic Storage Network - Importer",
+  "block.hbm.pneumatic_storage_mono": "Pneumatic Storage Network - Bulk Storage",
+  "container.pneumoStorageAccess": "PSN Access Terminal",
+  "container.pneumoStorageClutter": "PSN Clutter Storage",
+  "container.pneumoStorageExporter": "PSN Exporter",
+  "container.pneumoStorageImporter": "PSN Importer",
+  "container.pneumoStorageMono": "PSN Bulk Storage",
+  "container.pneumoTube": "Pneumatic Tube"
 }

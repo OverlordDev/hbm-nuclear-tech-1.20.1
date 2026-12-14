@@ -3322,5 +3322,18 @@
   "block.hbm.cm_port_desh": "Porta de Desh",
   "block.hbm.cm_port_tcalloy": "Porta de Aço Tecnécio",
   "block.hbm.cm_flux": "Receptor de Fluxo de Nêutrons",
-  "block.hbm.cm_heat": "Receptor de Calor"
+  "block.hbm.cm_heat": "Receptor de Calor",
+  "block.hbm.pneumatic_tube": "Tubo Pneumático",
+  "block.hbm.pneumatic_tube_paintable": "Tubo Pneumático Pintável",
+  "block.hbm.pneumatic_storage_access": "Acesso ao Armazenamento Pneumático (DEBUG)",
+  "block.hbm.pneumatic_storage_clutter": "Armazenamento Pneumático Desorganizado (DEBUG)",
+  "block.hbm.pneumatic_storage_exporter": "Rede de Armazenamento Pneumático - Exportador",
+  "block.hbm.pneumatic_storage_importer": "Rede de Armazenamento Pneumático - Importador",
+  "block.hbm.pneumatic_storage_mono": "Armazenamento Pneumático Monolítico (DEBUG)",
+  "container.pneumoStorageAccess": "Terminal de Acesso PSN",
+  "container.pneumoStorageClutter": "Armazenamento de Materiais PSN",
+  "container.pneumoStorageExporter": "Exportador PSN",
+  "container.pneumoStorageImporter": "Importador PSN",
+  "container.pneumoStorageMono": "Armazenamento a Granel PSN",
+  "container.pneumoTube": "Tubo Pneumático"
 }

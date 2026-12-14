@@ -3321,5 +3321,18 @@
   "block.hbm.cm_port_desh": "Desh Port",
   "block.hbm.cm_port_tcalloy": "Technetium Steel Port",
   "block.hbm.cm_flux": "Neutron Flux Receiver",
-  "block.hbm.cm_heat": "Heat Receiver"
+  "block.hbm.cm_heat": "Heat Receiver",
+  "block.hbm.pneumatic_tube": "Rohrpost",
+  "block.hbm.pneumatic_tube_paintable": "Geschirmte Rohrpost (Färbbar)",
+  "block.hbm.pneumatic_storage_access": "Pneumatisches Lagersystem - Zugangsterminal",
+  "block.hbm.pneumatic_storage_clutter": "Pneumatisches Lagersystem - Gerümpelkiste",
+  "block.hbm.pneumatic_storage_exporter": "Pneumatisches Lagersystem - Exporter",
+  "block.hbm.pneumatic_storage_importer": "Pneumatisches Lagersystem - Importer",
+  "block.hbm.pneumatic_storage_mono": "Pneumatisches Lagersystem - Massenspeicher",
+  "container.pneumoStorageAccess": "PLS Zugangsterminal",
+  "container.pneumoStorageClutter": "PLS Gerümpelkiste",
+  "container.pneumoStorageExporter": "PLS Exporter",
+  "container.pneumoStorageImporter": "PLS Importer",
+  "container.pneumoStorageMono": "PLS Massenspeicher",
+  "container.pneumoTube": "Rohrpost"
 }

@@ -15,16 +15,11 @@ import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.common.util.ForgeSoundType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.config.ModConfigEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class PneumaticRegistration {
     enum Kind {
         TUBE("tube", 15), PAINT("tube_paintable", 15), ACCESS("storage_access", 0),
@@ -71,16 +66,10 @@ public final class PneumaticRegistration {
     private static boolean registered;
     static boolean keepContents = true;
 
-    @SubscribeEvent
     public static void config(ModConfigEvent event) {
         if (event.getConfig().getFileName().equals("hbm-crates.toml") && !(event instanceof ModConfigEvent.Unloading)) {
             keepContents = event.getConfig().getConfigData().getOrElse("CRATE_KEEP_CONTENTS", true);
         }
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static synchronized void register(IEventBus bus) {
@@ -91,6 +80,7 @@ public final class PneumaticRegistration {
         ENTITIES.register(bus);
         MENUS.register(bus);
         bus.addListener(PneumaticRegistration::creative);
+        bus.addListener(PneumaticRegistration::config);
         TerminalSync.register();
     }
 
