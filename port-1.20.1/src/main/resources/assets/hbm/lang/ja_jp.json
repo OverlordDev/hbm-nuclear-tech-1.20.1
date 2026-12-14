@@ -3236,5 +3236,14 @@
   "block.hbm.brick_red": "レッドルームレンガ",
   "item.hbm.key_red": "赤いカギ",
   "item.hbm.key_red_cracked": "割れたカギ",
-  "item.hbm.mech_key": "大きな銀のカギ"
+  "item.hbm.mech_key": "大きな銀のカギ",
+  "block.hbm.ladder_copper": "銅のはしご",
+  "block.hbm.ladder_gold": "金のはしご",
+  "block.hbm.ladder_steel": "鋼鉄のはしご",
+  "block.hbm.ladder_sturdy": "頑丈な木のはしご",
+  "block.hbm.ladder_titanium": "チタンのはしご",
+  "block.hbm.tile_lab": "実験室タイル",
+  "block.hbm.tile_lab_cracked": "割れた実験室タイル",
+  "block.hbm.tile_lab_broken": "壊れた実験室タイル",
+  "block.hbm.deco_loot": "戦利品の山"
 }

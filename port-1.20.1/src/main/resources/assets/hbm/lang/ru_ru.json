@@ -3236,5 +3236,14 @@
   "block.hbm.brick_red": "Кирпичи красной комнаты",
   "item.hbm.key_red": "Красный ключ",
   "item.hbm.key_red_cracked": "Сломанный ключ",
-  "item.hbm.mech_key": "Большой серебряный ключ"
+  "item.hbm.mech_key": "Большой серебряный ключ",
+  "block.hbm.ladder_copper": "Медная лестница",
+  "block.hbm.ladder_gold": "Золотая лестница",
+  "block.hbm.ladder_steel": "Стальная лестница",
+  "block.hbm.ladder_sturdy": "Прочная деревянная лестница",
+  "block.hbm.ladder_titanium": "Титановая лестница",
+  "block.hbm.tile_lab": "Лабораторная плитка",
+  "block.hbm.tile_lab_cracked": "Треснувшая лабораторная плитка",
+  "block.hbm.tile_lab_broken": "Разбитая лабораторная плитка",
+  "block.hbm.deco_loot": "Кучка предметов"
 }

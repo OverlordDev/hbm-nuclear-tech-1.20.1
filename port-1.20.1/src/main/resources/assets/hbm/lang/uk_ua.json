@@ -3236,5 +3236,14 @@
   "block.hbm.brick_red": "Цегла червоної кімнати",
   "item.hbm.key_red": "Червоний ключ",
   "item.hbm.key_red_cracked": "Зламаний ключ",
-  "item.hbm.mech_key": "Великий срібний ключ"
+  "item.hbm.mech_key": "Великий срібний ключ",
+  "block.hbm.ladder_copper": "Мадна драбина",
+  "block.hbm.ladder_gold": "Золота драбина",
+  "block.hbm.ladder_steel": "Сталева драбина",
+  "block.hbm.ladder_sturdy": "Міцна дерев'яна драбина",
+  "block.hbm.ladder_titanium": "Титанова драбина",
+  "block.hbm.tile_lab": "Лабораторна плитка",
+  "block.hbm.tile_lab_cracked": "Тріснута лабораторна плитка",
+  "block.hbm.tile_lab_broken": "Розбита лабораторна плитка",
+  "block.hbm.deco_loot": "Купа скарбів"
 }

@@ -3237,5 +3237,14 @@
   "block.hbm.brick_red": "Tijolo da Sala Vermelha",
   "item.hbm.key_red": "Chave Vermelha",
   "item.hbm.key_red_cracked": "Chave Rachada",
-  "item.hbm.mech_key": "Chave Grande de Prata"
+  "item.hbm.mech_key": "Chave Grande de Prata",
+  "block.hbm.ladder_copper": "Escada de Cobre",
+  "block.hbm.ladder_gold": "Escada de Ouro",
+  "block.hbm.ladder_steel": "Escada de Aço",
+  "block.hbm.ladder_sturdy": "Escada de Madeira Reforçada",
+  "block.hbm.ladder_titanium": "Escada de Titânio",
+  "block.hbm.tile_lab": "Pisos de Laboratório",
+  "block.hbm.tile_lab_cracked": "Pisos de Laboratório Rachados",
+  "block.hbm.tile_lab_broken": "Pisos de Laboratório Quebrados",
+  "block.hbm.deco_loot": "Pilha de Espólios"
 }

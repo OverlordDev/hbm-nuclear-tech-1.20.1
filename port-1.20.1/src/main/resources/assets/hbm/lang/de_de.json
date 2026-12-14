@@ -3236,5 +3236,14 @@
   "block.hbm.brick_red": "Ziegel (Roter Raum)",
   "item.hbm.key_red": "Roter Schlüssel",
   "item.hbm.key_red_cracked": "Zerbrochener Schlüssel",
-  "item.hbm.mech_key": "Großer Silberschlüssel"
+  "item.hbm.mech_key": "Großer Silberschlüssel",
+  "block.hbm.ladder_copper": "Kupferleiter",
+  "block.hbm.ladder_gold": "Goldene Leiter",
+  "block.hbm.ladder_steel": "Stahlleiter",
+  "block.hbm.ladder_sturdy": "Feste Holzleiter",
+  "block.hbm.ladder_titanium": "Titanleiter",
+  "block.hbm.tile_lab": "Laborfliesen",
+  "block.hbm.tile_lab_cracked": "Gesprungene Laborfliesen",
+  "block.hbm.tile_lab_broken": "Gebrochene Labotfliesen",
+  "block.hbm.deco_loot": "Loot Pile"
 }
