@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_chemical_factory": "Chemiefabrik",
+  "tile.machine_chemical_factory.name": "Chemiefabrik",
+  "block.hbm.machine_chemical_factory.desc": "Quadruple chemical plant.\nRecipes process twice as fast,\nbut need twice as much power.\nNeeds to be cooled with water,\nproduces low-pressure steam.",
+  "tile.machine_chemical_factory.desc": "Quadruple chemical plant.\nRecipes process twice as fast,\nbut need twice as much power.\nNeeds to be cooled with water,\nproduces low-pressure steam.",
+  "container.machineChemicalFactory": "Chemiefabrik",
+  "container.hbm.machineChemicalFactory": "Chemiefabrik"
+}

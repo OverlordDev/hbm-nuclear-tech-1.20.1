@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_chemical_factory": "大型化工厂",
+  "tile.machine_chemical_factory.name": "大型化工厂",
+  "block.hbm.machine_chemical_factory.desc": "可处理四个配方的化工厂。\n配方处理速度更快。\n但也需要消耗更多电量。\n需要水来运行。\n会产生低压蒸汽。",
+  "tile.machine_chemical_factory.desc": "可处理四个配方的化工厂。\n配方处理速度更快。\n但也需要消耗更多电量。\n需要水来运行。\n会产生低压蒸汽。",
+  "container.machineChemicalFactory": "大型化工厂",
+  "container.hbm.machineChemicalFactory": "大型化工厂"
+}

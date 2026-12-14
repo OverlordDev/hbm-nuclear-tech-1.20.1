@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_chemical_factory": "Хімічна фабрика",
+  "tile.machine_chemical_factory.name": "Хімічна фабрика",
+  "block.hbm.machine_chemical_factory.desc": "Четверний хімічний завод.\nРецепти обробляються вдвічі швидше,\nале потребують вдвічі більше енергії.\nПотрібно охолодження водою,\nвиробляє пару низького тиску.",
+  "tile.machine_chemical_factory.desc": "Четверний хімічний завод.\nРецепти обробляються вдвічі швидше,\nале потребують вдвічі більше енергії.\nПотрібно охолодження водою,\nвиробляє пару низького тиску.",
+  "container.machineChemicalFactory": "Хімічна фабрика",
+  "container.hbm.machineChemicalFactory": "Хімічна фабрика"
+}
