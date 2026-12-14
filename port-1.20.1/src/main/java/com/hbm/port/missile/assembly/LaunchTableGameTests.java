@@ -359,13 +359,15 @@ public class LaunchTableGameTests {
         helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(base).inflate(32D)).forEach(ItemEntity::discard);
 
         /* Nuclear 125 -> MK5 strength 250; N2 100 -> dry MK5; balefire 100 -> 100 block crater. */
-        if (!nukeDispatch(helper, core.offset(-64, 0, 0), WarheadType.NUCLEAR, 125F, 250, true)) {
+        // Dedicated far region: offsets near the GameTest grid can overlap neighbouring test structures.
+        BlockPos farBase = new BlockPos(500_000, 250, 500_000);
+        if (!nukeDispatch(helper, farBase, WarheadType.NUCLEAR, 125F, 250, true)) {
             helper.fail("The NUCLEAR warhead did not spawn a strength 250 MK5 with fallout"); return;
         }
-        if (!nukeDispatch(helper, core.offset(-64, 0, 32), WarheadType.N2, 100F, 200, false)) {
+        if (!nukeDispatch(helper, farBase.offset(0, 0, 32), WarheadType.N2, 100F, 200, false)) {
             helper.fail("The N2 warhead did not spawn the original dry MK5"); return;
         }
-        if (!nukeDispatch(helper, core.offset(-64, 0, -32), WarheadType.BALEFIRE, 100F, 0, false)) {
+        if (!nukeDispatch(helper, farBase.offset(0, 0, -32), WarheadType.BALEFIRE, 100F, 0, false)) {
             helper.fail("The BALEFIRE warhead did not spawn the original 100 block crater"); return;
         }
         helper.succeed();
