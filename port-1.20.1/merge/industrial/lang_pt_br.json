@@ -1,0 +1,9 @@
+{
+  "block.hbm.machine_industrial_boiler": "Caldeira Industrial",
+  "block.hbm.machine_industrial_boiler.desc": "Grande caldeira que pode ferver água ou aquecer óleo.\nRequer fonte externa de calor.\nTaxa de transferência de calor: ΔT*0.1 TU/t\nNão pode explodir",
+  "block.hbm.machine_industrial_generator": "Gerador Industrial",
+  "block.hbm.machine_hydrotreater": "Hidrotratador",
+  "container.hbm.hydrotreater": "Hidrotratador",
+  "container.hbm.iGenerator": "Gerador Industrial",
+  "item.hbm.catalytic_converter": "Conversor Catalítico"
+}

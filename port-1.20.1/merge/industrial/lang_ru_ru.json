@@ -1,0 +1,9 @@
+{
+  "block.hbm.machine_industrial_boiler": "Промышленный бойлер",
+  "block.hbm.machine_industrial_boiler.desc": "Большой бойлер, в котором можно вскипятить воду или разогреть нефть.\nТребует внешний источник тепла.\nСкорость теплопередачи: ΔT*0.1 TU/t\nНе может взорваться",
+  "block.hbm.machine_industrial_generator": "Промышленный генератор",
+  "block.hbm.machine_hydrotreater": "Гидроочиститель",
+  "container.hbm.hydrotreater": "Гидроочиститель",
+  "container.hbm.iGenerator": "Промышленный генератор",
+  "item.hbm.catalytic_converter": "Каталитический конвертер"
+}

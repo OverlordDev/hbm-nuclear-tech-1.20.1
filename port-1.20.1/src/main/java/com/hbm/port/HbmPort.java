@@ -91,6 +91,7 @@ import com.hbm.port.machine.oil.RefineryRegistration;
 import com.hbm.port.machine.fluidutil.FluidUtilRegistration;
 import com.hbm.port.machine.foundry.FoundryRegistration;
 import com.hbm.port.machine.fusion.FusionRegistration;
+import com.hbm.port.machine.industrial.IndustrialRegistration;
 import com.hbm.port.machine.mininglaser.MiningLaserRegistration;
 import com.hbm.port.machine.oreproc.OreProcRegistration;
 import com.hbm.port.machine.powergen.PowerGenRegistration;
@@ -338,6 +339,7 @@ public class HbmPort {
         FluidUtilRegistration.register(modBus);
         FoundryRegistration.register(modBus);
         FusionRegistration.register(modBus);
+        IndustrialRegistration.register(modBus);
         MiningLaserRegistration.register(modBus);
         OreProcRegistration.register(modBus);
         PowerGenRegistration.register(modBus);
