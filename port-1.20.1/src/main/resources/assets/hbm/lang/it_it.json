@@ -2857,5 +2857,17 @@
   "death.attack.euthanizedSelf": "%1$s euthanized himself, what a dork.",
   "death.attack.euthanizedSelf2": "%1$s wins the Darwin Award.",
   "block.hbm.bomb_multi": "Multi Purpose Bomb",
-  "container.hbm.bomb_multi": "Multi Purpose Bomb"
+  "container.hbm.bomb_multi": "Multi Purpose Bomb",
+  "item.hbm.coal_eternal": "Eternal Coal",
+  "item.hbm.debris_element": "Broken ZIRNOX Fuel Element",
+  "item.hbm.debris_shrapnel": "Walkway Shrapnel",
+  "item.hbm.disperser_canister_empty": " Disperser Canister",
+  "item.hbm.glyphid_gland_empty": " Glyphid's Fluid Gland",
+  "item.hbm.holotape_damaged": "Damaged Holotape",
+  "item.hbm.nothing": "Nothing",
+  "item.hbm.part_lithium": "Box of Lithium Dust",
+  "item.hbm.stick_c4": "Stick of C-4",
+  "item.hbm.stick_semtex": "Stick of Semtex",
+  "item.hbm.stick_tnt": "Stick of TNT",
+  "item.hbm.template_folder": "Machine Template Folder"
 }

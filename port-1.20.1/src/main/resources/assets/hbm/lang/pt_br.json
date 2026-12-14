@@ -2865,5 +2865,17 @@
   "death.attack.euthanizedSelf": "%1$s praticou eutanásia em si mesmo. Que gênio...",
   "death.attack.euthanizedSelf2": "%1$s ganhou o Prêmio Abacaxi.",
   "block.hbm.bomb_multi": "Bomba Multiuso",
-  "container.hbm.bomb_multi": "Bomba Multiuso"
+  "container.hbm.bomb_multi": "Bomba Multiuso",
+  "item.hbm.coal_eternal": "Carvão Eterno",
+  "item.hbm.debris_element": "Elemento de Combustível ZIRNOX Quebrado",
+  "item.hbm.debris_shrapnel": "Estilhaço de Passarela",
+  "item.hbm.disperser_canister_empty": "Canister do Dispersor",
+  "item.hbm.glyphid_gland_empty": "Glândula de Fluido de Glyphid",
+  "item.hbm.holotape_damaged": "Holofita Danificada",
+  "item.hbm.nothing": "Nada",
+  "item.hbm.part_lithium": "Caixa de Pó de Lítio",
+  "item.hbm.stick_c4": "Carga de C-4",
+  "item.hbm.stick_semtex": "Carga de Semtex",
+  "item.hbm.stick_tnt": "Carga de TNT",
+  "item.hbm.template_folder": "Pasta de Modelos de Máquinas"
 }

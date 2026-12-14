@@ -2863,5 +2863,17 @@
   "death.attack.euthanizedSelf": "%1$s 把自己安乐死了，可真傻",
   "death.attack.euthanizedSelf2": "%1$s 获得了达尔文奖",
   "block.hbm.bomb_multi": "多功能炸弹",
-  "container.hbm.bomb_multi": "多用途炸弹"
+  "container.hbm.bomb_multi": "多用途炸弹",
+  "item.hbm.coal_eternal": "永恒之煤",
+  "item.hbm.debris_element": "断裂的锆诺克斯燃料元件",
+  "item.hbm.debris_shrapnel": "走道碎片",
+  "item.hbm.disperser_canister_empty": "流体雾化手雷",
+  "item.hbm.glyphid_gland_empty": "异虫腺体",
+  "item.hbm.holotape_damaged": "损坏的全息卡带",
+  "item.hbm.nothing": "没有东西",
+  "item.hbm.part_lithium": "锂粉盒",
+  "item.hbm.stick_c4": "C-4炸药棒",
+  "item.hbm.stick_semtex": "塞姆汀塑胶炸药棒",
+  "item.hbm.stick_tnt": "TNT棒",
+  "item.hbm.template_folder": "机器模板文件夹"
 }

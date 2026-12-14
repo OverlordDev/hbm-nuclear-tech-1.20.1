@@ -2863,5 +2863,17 @@
   "death.attack.euthanizedSelf": "%1$s зробив собі евтаназію, який придурок.",
   "death.attack.euthanizedSelf2": "%1$s отримує премію Дарвіна.",
   "block.hbm.bomb_multi": "Багатоцільова бомба",
-  "container.hbm.bomb_multi": "Багатоцільова бомба"
+  "container.hbm.bomb_multi": "Багатоцільова бомба",
+  "item.hbm.coal_eternal": "Вічне вугілля",
+  "item.hbm.debris_element": "Розбитий паливний елемент ЦИРНОКС",
+  "item.hbm.debris_shrapnel": "Обломки підмостків",
+  "item.hbm.disperser_canister_empty": " Розсіювальна каністра",
+  "item.hbm.glyphid_gland_empty": " Гліфідова рідинна залоза",
+  "item.hbm.holotape_damaged": "Пошкоджений голодиск",
+  "item.hbm.nothing": "Нічого",
+  "item.hbm.part_lithium": "Коробка з літієвим пилом",
+  "item.hbm.stick_c4": "Шашка C-4",
+  "item.hbm.stick_semtex": "Шашка Семтексу",
+  "item.hbm.stick_tnt": "Шашка тринітротолуолу (TNT)",
+  "item.hbm.template_folder": "Папка шаблонів машин"
 }
