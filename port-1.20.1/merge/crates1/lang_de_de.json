@@ -1,0 +1,12 @@
+{
+    "block.hbm.crate": "Vorratskiste",
+    "block.hbm.crate_ammo": "Sternenmetallkiste",
+    "block.hbm.crate_can": "Konservenkiste",
+    "block.hbm.crate_desh": "Deshkiste",
+    "block.hbm.crate_iron": "Eisenkiste",
+    "block.hbm.crate_jungle": "Enargitkiste",
+    "block.hbm.crate_lead": "Gefahrenstoffkiste",
+    "block.hbm.crate_metal": "Maschinenkiste",
+    "block.hbm.crate_red": "Rote Kiste",
+    "item.hbm.crowbar": "Mk.V Kistenöffnungsapparat \"Brechstange\""
+}

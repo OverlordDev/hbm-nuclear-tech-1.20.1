@@ -1,0 +1,12 @@
+{
+    "block.hbm.crate": "Caixa de Suprimentos",
+    "block.hbm.crate_ammo": "Caixa de Metal Estelar",
+    "block.hbm.crate_can": "Caixa de Conservas",
+    "block.hbm.crate_desh": "Caixa de Desh",
+    "block.hbm.crate_iron": "Caixa de Ferro",
+    "block.hbm.crate_jungle": "Caixa de Enargita",
+    "block.hbm.crate_lead": "Caixa de Traje Antirradiação",
+    "block.hbm.crate_metal": "Caixa de Máquinas",
+    "block.hbm.crate_red": "Caixa Vermelha",
+    "item.hbm.crowbar": "Dispositivo de Abertura de Caixotes Mk.V \"Pé de Cabra\""
+}

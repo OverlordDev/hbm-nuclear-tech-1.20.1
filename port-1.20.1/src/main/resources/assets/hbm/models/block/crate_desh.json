@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "side": "hbm:block/crate_desh_side",
+        "end": "hbm:block/crate_desh_top"
+    }
+}

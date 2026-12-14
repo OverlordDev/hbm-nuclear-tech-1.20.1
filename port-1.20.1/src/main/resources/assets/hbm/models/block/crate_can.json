@@ -1,0 +1,11 @@
+{
+    "loader": "forge:obj",
+    "model": "hbm:models/blocks/conservecrate.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/crate_can"
+    },
+    "mtl_override": "hbm:models/blocks/conservecrate.mtl"
+}

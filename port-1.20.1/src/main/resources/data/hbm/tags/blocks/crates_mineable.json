@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:crate_ammo",
+        "hbm:crate_desh",
+        "hbm:crate_iron",
+        "hbm:crate_jungle",
+        "hbm:crate_lead",
+        "hbm:crate_metal",
+        "hbm:crate_red"
+    ]
+}

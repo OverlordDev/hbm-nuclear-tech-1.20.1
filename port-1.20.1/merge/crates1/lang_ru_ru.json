@@ -1,0 +1,12 @@
+{
+    "block.hbm.crate": "Ящик снабжения",
+    "block.hbm.crate_ammo": "Ящик из звёздного металла",
+    "block.hbm.crate_can": "Ящик с консервами",
+    "block.hbm.crate_desh": "Деш-ящик",
+    "block.hbm.crate_iron": "Железный ящик",
+    "block.hbm.crate_jungle": "Ящик из энаргита",
+    "block.hbm.crate_lead": "Ящик с радиоактивными материалами",
+    "block.hbm.crate_metal": "Ящик с механизмами",
+    "block.hbm.crate_red": "Красный ящик",
+    "item.hbm.crowbar": "Mk.V Устройство Для Вскрытия Ящиков \"Лом\""
+}
