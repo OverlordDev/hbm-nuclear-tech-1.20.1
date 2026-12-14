@@ -1,0 +1,44 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.zirnoxnu",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:waste_natural_uranium"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "KEROSENE",
+      "amount": 500
+    },
+    {
+      "fluid": "NITRIC_ACID",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:nugget_u238",
+      "count": 1
+    },
+    {
+      "item": "hbm:nugget_pu_mix",
+      "count": 2
+    },
+    {
+      "item": "hbm:nugget_pu239",
+      "count": 1
+    },
+    {
+      "item": "hbm:nuclear_waste_tiny",
+      "count": 2
+    }
+  ],
+  "duration": 100,
+  "power": 1000,
+  "auto_switch": "autoswitch.zirnox",
+  "name_wrapper": "purex.recycle"
+}

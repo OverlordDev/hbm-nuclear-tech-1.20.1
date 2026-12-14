@@ -1,0 +1,38 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.thoriumsalt",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:nugget_th232"
+      },
+      "count": 2
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "THORIUM_SALT_DEPLETED",
+      "amount": 16000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:nugget_u233",
+      "count": 1,
+      "chance": 0.5
+    },
+    {
+      "item": "hbm:nuclear_waste_tiny",
+      "count": 1,
+      "chance": 0.25
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "THORIUM_SALT",
+      "amount": 16000
+    }
+  ],
+  "duration": 20,
+  "power": 10000
+}

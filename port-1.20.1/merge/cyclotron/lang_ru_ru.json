@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_cyclotron": "Циклотрон",
+  "block.hbm.machine_purex": "Пьюрекс",
+  "block.hbm.machine_purex.desc": "Машина для переработки многих видов ядерного топлива.$Для большинства рецептов требуются керосин и азотная кислота.",
+  "container.hbm.cyclotron": "Циклотрон",
+  "container.hbm.machinePUREX": "Пьюрекс"
+}

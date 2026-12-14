@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_cyclotron": "Cyclotron",
+  "block.hbm.machine_purex": "PUREX",
+  "block.hbm.machine_purex.desc": "Reprocessing machine for many nuclear fuels.$Most recipes require kerosene and nitric acid.",
+  "container.hbm.cyclotron": "Cyclotron",
+  "container.hbm.machinePUREX": "PUREX"
+}

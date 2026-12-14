@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_cyclotron": "回旋加速器",
+  "block.hbm.machine_purex": "钚铀还原提取设备（PUREX）",
+  "block.hbm.machine_purex.desc": "可用于多种核燃料的再处理机器。$大多数配方需要用到硝酸和煤油。",
+  "container.hbm.cyclotron": "回旋加速器",
+  "container.hbm.machinePUREX": "PUREX"
+}

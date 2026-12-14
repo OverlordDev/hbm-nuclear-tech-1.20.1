@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_cyclotron": "Zyklotron",
+  "block.hbm.machine_purex": "PUREX",
+  "block.hbm.machine_purex.desc": "Wiederaufbereitungsmaschine für Kernbrennstoff.$Die meisten Rezepte benötigen Kerosin und Salpetersäure.",
+  "container.hbm.cyclotron": "Zyklotron",
+  "container.hbm.machinePUREX": "PUREX"
+}

@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_cyclotron": "サイクロトロン",
+  "block.hbm.machine_purex": "プルトニウム-ウラン還元抽出装置（PUREX）",
+  "block.hbm.machine_purex.desc": "Reprocessing machine for many nuclear fuels.$Most recipes require kerosene and nitric acid.",
+  "container.hbm.cyclotron": "サイクロトロン",
+  "container.hbm.machinePUREX": "PUREX"
+}

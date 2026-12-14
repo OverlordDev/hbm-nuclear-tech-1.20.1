@@ -1,0 +1,36 @@
+Verification: .\gradlew.bat build runGameTestServer --console=plain
+Run from port-1.20.1 after deleting run/world.
+Progress bars longer than 300 characters are truncated with a marker.
+
+[04:54:38] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ...[progress bar truncated]
+[04:54:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:9' (100 tests)...
+[04:55:17] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:10' (100 tests)...
+ore count table: scorched=3 schist=5 total=8 generated=5
+[04:55:30] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:11' (100 tests)...
+[04:55:38] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ...[progress bar truncated]
+[04:55:46] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:12' (100 tests)...
+[04:55:47] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/11705, l='ServerLevel[world]', x=47.50, y=-57.50, z=2839.50] died, message: 'Villager blew up'
+[04:55:47] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/11708, l='ServerLevel[world]', x=49.50, y=-57.50, z=2839.50] died, message: 'Villager blew up'
+[04:55:57] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:13' (5 tests)...
+[04:55:59] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[04:56:00] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ...[progress bar truncated]
+[04:56:00] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1215 GAME TESTS COMPLETE ======================
+[04:56:00] [Server thread/INFO] [minecraft/GameTestServer]: All 1215 required tests passed :)
+[04:56:00] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[04:56:00] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[04:56:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[04:56:00] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[04:56:04] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[04:56:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[04:56:13] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[04:56:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[04:56:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[04:56:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[04:56:13] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[04:56:14] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-cyclotron/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 5m 28s
+6 actionable tasks: 1 executed, 5 up-to-date
+Configuration cache entry reused.

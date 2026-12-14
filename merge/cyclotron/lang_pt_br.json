@@ -1,0 +1,7 @@
+{
+  "block.hbm.machine_cyclotron": "Ciclotron",
+  "block.hbm.machine_purex": "PUREX",
+  "block.hbm.machine_purex.desc": "Máquina de reprocessamento para vários combustíveis nucleares.$A maioria das receitas requer querosene e ácido nítrico.",
+  "container.hbm.cyclotron": "Ciclotron",
+  "container.hbm.machinePUREX": "PUREX"
+}
