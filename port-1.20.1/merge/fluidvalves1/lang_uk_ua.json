@@ -1,0 +1,12 @@
+{
+  "block.hbm.fluid_pump": "Насос регулювання потоку",
+  "block.hbm.fluid_valve": "Рідинний клапан",
+  "block.hbm.fluid_counter_valve": "Рідинний клапан з лічильником",
+  "block.hbm.fluid_counter_valve.desc": "Остерігайтеся петель у вашій рідинній мережі...",
+  "block.hbm.fluid_switch": "Редстоун рідинний клапан",
+  "block.hbm.flow_control_pump": "Flow Control Pump",
+  "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
+  "block.hbm.pipe_anchor": "Трубний анкер",
+  "block.hbm.pipe_anchor_exhaust": "Exhaust Pipe Anchor",
+  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor"
+}

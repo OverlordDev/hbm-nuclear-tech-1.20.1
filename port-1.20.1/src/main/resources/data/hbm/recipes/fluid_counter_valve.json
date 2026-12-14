@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "S",
+    "W"
+  ],
+  "key": {
+    "S": {
+      "item": "hbm:circuit_chip"
+    },
+    "W": {
+      "item": "hbm:fluid_switch"
+    }
+  },
+  "result": {
+    "item": "hbm:fluid_counter_valve",
+    "count": 1
+  }
+}

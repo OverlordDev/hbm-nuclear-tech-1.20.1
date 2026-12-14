@@ -1,0 +1,31 @@
+﻿Fluid control blocks (fluidvalves1) slice - verification
+
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Tail of fluidvalves_test_run.log:
+
+[22:31:43] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[22:31:44] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'plain3:1' (2 tests)...
+[22:31:45] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1719 GAME TESTS COMPLETE ======================
+[22:31:45] [Server thread/INFO] [minecraft/GameTestServer]: All 1719 required tests passed :)
+[22:31:45] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[22:31:45] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[22:31:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[22:31:45] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[22:31:52] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[22:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[22:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[22:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[22:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[22:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[22:32:05] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[22:32:06] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-fluidvalves1/port-1.20.1/build/reports/problems/problems-report.html
+BUILD SUCCESSFUL in 7m 28s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.
+
+1719 = 1704 pre-existing tests + 15 FluidValvesGameTests.
+The full log is fluidvalves_test_run.log in port-1.20.1.

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/flow_control_pump",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "hbm:block/flow_control_pump"
+    },
+    "facing=south": {
+      "model": "hbm:block/flow_control_pump",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "hbm:block/flow_control_pump",
+      "y": 180
+    }
+  }
+}

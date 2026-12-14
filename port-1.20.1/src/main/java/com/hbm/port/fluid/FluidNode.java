@@ -3,6 +3,7 @@ package com.hbm.port.fluid;
 import com.hbm.port.api.fluid.HbmFluid;
 import java.util.ArrayList;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 
@@ -19,8 +20,13 @@ import net.minecraft.core.Direction;
  * use {@link #hasValidNet()}.</p>
  */
 public class FluidNode {
-    /** Port of {@code DirPos}: the node position this connection leads to and its direction. */
-    public record Connection(BlockPos target, Direction dir) {
+    /**
+     * Port of {@code DirPos}: the node position this connection leads to and its direction.
+     * {@code dir == null} is the port of {@code ForgeDirection.UNKNOWN}: the direction-less link
+     * used by pipe anchors (own position, linked anchor positions) and by the legacy fluid pump's
+     * self subscription. Two null-direction connections link when their targets are equal.
+     */
+    public record Connection(BlockPos target, @Nullable Direction dir) {
         public Connection {
             target = target.immutable();
         }

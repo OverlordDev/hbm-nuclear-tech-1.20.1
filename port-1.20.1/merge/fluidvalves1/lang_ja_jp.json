@@ -1,0 +1,12 @@
+{
+  "block.hbm.fluid_pump": "流量制御ポンプ",
+  "block.hbm.fluid_valve": "流体バルブ",
+  "block.hbm.fluid_counter_valve": "計測器付き流体バルブ",
+  "block.hbm.fluid_counter_valve.desc": "流体ネットワーク内のループに注意...",
+  "block.hbm.fluid_switch": "レッドストーン制御流体バルブ",
+  "block.hbm.flow_control_pump": "流量制御ポンプ",
+  "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
+  "block.hbm.pipe_anchor": "パイプアンカー",
+  "block.hbm.pipe_anchor_exhaust": "Exhaust Pipe Anchor",
+  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor"
+}
