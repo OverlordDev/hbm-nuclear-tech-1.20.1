@@ -254,6 +254,7 @@
     "#hbm:pyrocoker_mineable",
     "#hbm:explosives_mineable",
     "#hbm:nukebombs_mineable",
-    "#hbm:utilmachines_mineable"
+    "#hbm:utilmachines_mineable",
+    "#hbm:compactlauncher_pickaxe"
   ]
 }

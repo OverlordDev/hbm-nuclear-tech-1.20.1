@@ -2469,5 +2469,9 @@
   "item.hbm.desh_shovel": "Worker's Alloy Shovel",
   "item.hbm.desh_hoe": "Worker's Alloy Hoe",
   "tool.ability.smelter": "Auto-Smelter",
-  "weapon.ability.vampire": "Vampire"
+  "weapon.ability.vampire": "Vampire",
+  "block.hbm.launch_table": "Large Launch Pad",
+  "container.launchTable": "Large Launch Pad",
+  "block.hbm.compact_launcher": "Compact Launch Pad",
+  "container.compactLauncher": "Compact Launch Pad"
 }

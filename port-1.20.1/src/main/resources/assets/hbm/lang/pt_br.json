@@ -2477,5 +2477,9 @@
   "item.hbm.desh_shovel": "Pá de Liga dos Trabalhadores",
   "item.hbm.desh_hoe": "Enxada de Liga dos Trabalhadores",
   "tool.ability.smelter": "Fundidor Automático",
-  "weapon.ability.vampire": "Vampiro"
+  "weapon.ability.vampire": "Vampiro",
+  "block.hbm.launch_table": "Plataforma de Lançamento Grande",
+  "container.launchTable": "Plataforma de Lançamento Larga",
+  "block.hbm.compact_launcher": "Plataforma de Lançamento Compacta",
+  "container.compactLauncher": "Plataforma de Lançamento Compacta"
 }

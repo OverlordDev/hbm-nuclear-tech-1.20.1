@@ -2475,5 +2475,9 @@
   "item.hbm.desh_shovel": "Деш-лопата",
   "item.hbm.desh_hoe": "Деш-мотыга",
   "tool.ability.smelter": "Авто-плавка",
-  "weapon.ability.vampire": "Вампир"
+  "weapon.ability.vampire": "Вампир",
+  "block.hbm.launch_table": "Большая пусковая площадка",
+  "container.launchTable": "Большая пусковая площадка",
+  "block.hbm.compact_launcher": "Компактная пусковая площадка",
+  "container.compactLauncher": "Компактная пусковая площадка"
 }

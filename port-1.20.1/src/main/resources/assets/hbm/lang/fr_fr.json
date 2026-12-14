@@ -2455,5 +2455,9 @@
   "item.hbm.desh_shovel": "Pelle du travailleur",
   "item.hbm.desh_hoe": "Houe du travailleur",
   "tool.ability.smelter": "Auto-Smelter",
-  "weapon.ability.vampire": "Vampire"
+  "weapon.ability.vampire": "Vampire",
+  "block.hbm.launch_table": "Large Launch Pad",
+  "container.launchTable": "Large Launch Pad",
+  "block.hbm.compact_launcher": "Compact Launch Pad",
+  "container.compactLauncher": "Compact Launch Pad"
 }

@@ -2475,5 +2475,9 @@
   "item.hbm.desh_shovel": "Деш лопата",
   "item.hbm.desh_hoe": "Деш мотика",
   "tool.ability.smelter": "Автопереплавка",
-  "weapon.ability.vampire": "Вампір"
+  "weapon.ability.vampire": "Вампір",
+  "block.hbm.launch_table": "Великий стартовий майданчик",
+  "container.launchTable": "Великий стартовий майданіще",
+  "block.hbm.compact_launcher": "Компактний стартовий майданчик",
+  "container.compactLauncher": "Компактний стартовий майданчик"
 }

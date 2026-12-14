@@ -2475,5 +2475,9 @@
   "item.hbm.desh_shovel": "Desh锹",
   "item.hbm.desh_hoe": "Desh锄",
   "tool.ability.smelter": "自动熔炼",
-  "weapon.ability.vampire": "吸血"
+  "weapon.ability.vampire": "吸血",
+  "block.hbm.launch_table": "大型发射台",
+  "container.launchTable": "大型发射台",
+  "block.hbm.compact_launcher": "紧凑型发射台",
+  "container.compactLauncher": "紧凑型发射台"
 }
