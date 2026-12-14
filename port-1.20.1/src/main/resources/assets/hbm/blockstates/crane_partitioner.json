@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "hbm:block/crane_partitioner_down"
+    },
+    "facing=up": {
+      "model": "hbm:block/crane_partitioner_up"
+    },
+    "facing=north": {
+      "model": "hbm:block/crane_partitioner"
+    },
+    "facing=south": {
+      "model": "hbm:block/crane_partitioner_south"
+    },
+    "facing=west": {
+      "model": "hbm:block/crane_partitioner_west"
+    },
+    "facing=east": {
+      "model": "hbm:block/crane_partitioner_east"
+    }
+  }
+}

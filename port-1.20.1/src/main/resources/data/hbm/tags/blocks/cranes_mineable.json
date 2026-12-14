@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:crane_extractor",
+    "hbm:crane_inserter",
+    "hbm:crane_grabber",
+    "hbm:crane_boxer",
+    "hbm:crane_unboxer",
+    "hbm:crane_router",
+    "hbm:crane_splitter",
+    "hbm:crane_partitioner"
+  ]
+}
