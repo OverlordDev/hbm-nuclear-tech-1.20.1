@@ -1,0 +1,13 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:glass_ash",
+        "hbm:glass_boron",
+        "hbm:glass_lead",
+        "hbm:glass_polarized",
+        "hbm:glass_polonium",
+        "hbm:glass_quartz",
+        "hbm:glass_trinitite",
+        "hbm:glass_uranium"
+    ]
+}
