@@ -1,0 +1,10 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:dfc_core",
+        "hbm:dfc_emitter",
+        "hbm:dfc_injector",
+        "hbm:dfc_receiver",
+        "hbm:dfc_stabilizer"
+    ]
+}
