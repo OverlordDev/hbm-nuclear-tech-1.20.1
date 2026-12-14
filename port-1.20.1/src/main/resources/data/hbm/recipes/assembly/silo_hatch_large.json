@@ -1,0 +1,40 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:plates/welded/steel"
+            },
+            "count": 6
+        },
+        {
+            "ingredient": {
+                "item": "hbm:plate_polymer"
+            },
+            "count": 8
+        },
+        {
+            "ingredient": {
+                "item": "hbm:motor"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "tag": "forge:bolts/steel"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "tag": "forge:dyes/green"
+            },
+            "count": 8
+        }
+    ],
+    "output": {
+        "item": "hbm:silo_hatch_large"
+    },
+    "duration": 300,
+    "power": 100
+}

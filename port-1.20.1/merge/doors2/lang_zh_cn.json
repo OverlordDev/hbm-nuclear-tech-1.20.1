@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_door": "货运大门",
+    "block.hbm.fire_door": "防火门",
+    "block.hbm.large_vehicle_door": "大型机械门",
+    "block.hbm.qe_containment": "QE安全门",
+    "block.hbm.qe_sliding_door": "QE滑动门",
+    "block.hbm.round_airlock_door": "圆形气闸门",
+    "block.hbm.secure_access_door": "安全检修门",
+    "block.hbm.silo_hatch": "发射井舱门",
+    "block.hbm.silo_hatch_large": "大型发射井舱门"
+}

@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_door": "貨物ドア",
+    "block.hbm.fire_door": "耐火ドア",
+    "block.hbm.large_vehicle_door": "大型車両ドア",
+    "block.hbm.qe_containment": "QE封じ込め用ドア",
+    "block.hbm.qe_sliding_door": "QEスライドドア",
+    "block.hbm.round_airlock_door": "円形エアロックドア",
+    "block.hbm.secure_access_door": "セキュリティアクセスドア",
+    "block.hbm.silo_hatch": "サイロハッチ",
+    "block.hbm.silo_hatch_large": "大型サイロハッチ"
+}
