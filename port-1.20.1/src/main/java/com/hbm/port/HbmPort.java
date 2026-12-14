@@ -72,6 +72,7 @@ import com.hbm.port.machine.cyclotron.CyclotronRegistration;
 import com.hbm.port.machine.diesel.DieselRegistration;
 import com.hbm.port.machine.electricfurnace.ElectricFurnaceRegistration;
 import com.hbm.port.machine.electrolyser.ElectrolyserRegistration;
+import com.hbm.port.machine.excavator.ExcavatorRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.gascent.GasCentRegistration;
 import com.hbm.port.machine.flare.FlareRegistration;
@@ -307,6 +308,7 @@ public class HbmPort {
         SlabRegistration.register(modBus);
         StairsRegistration.register(modBus);
         ColoredConcreteRegistration.register(modBus);
+        ExcavatorRegistration.register(modBus);
         FireboxRegistration.register(modBus);
         ElectricFurnaceRegistration.register(modBus);
         CentrifugeRegistration.register(modBus);

@@ -2592,5 +2592,22 @@
   "item.hbm.bj_plate_jetpack": "§4月神§r胸甲 (带翼)",
   "item.hbm.hev_battery": "套装电池",
   "hbm.key": "HBM的核科技mod 热键",
-  "hbm.key.toggleBack": "开关 喷气背包"
+  "hbm.key.toggleBack": "开关 喷气背包",
+  "block.hbm.machine_excavator": "大型采矿钻机",
+  "block.hbm.barricade": "沙袋",
+  "item.hbm.drillbit_steel": "钢钻头",
+  "item.hbm.drillbit_steel_diamond": "钢钻头(镶钻)",
+  "item.hbm.drillbit_hss": "高速钢钻头",
+  "item.hbm.drillbit_hss_diamond": "高速钢钻头(镶钻)",
+  "item.hbm.drillbit_desh": "Desh钻头",
+  "item.hbm.drillbit_desh_diamond": "Desh钻头(镶钻)",
+  "item.hbm.drillbit_tcalloy": "锝钢钻头",
+  "item.hbm.drillbit_tcalloy_diamond": "锝钢钻头(镶钻)",
+  "item.hbm.drillbit_ferro": "铀铁合金钻头",
+  "item.hbm.drillbit_ferro_diamond": "铀铁合金钻头(镶钻)",
+  "excavator.drill": "挖掘开关",
+  "excavator.crusher": "粉碎开关",
+  "excavator.walling": "填充开关",
+  "excavator.veinminer": "连锁挖矿开关",
+  "excavator.silktouch": "精准采集开关"
 }

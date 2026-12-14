@@ -2594,5 +2594,22 @@
   "item.hbm.bj_plate_jetpack": "Placa Cibernética Lunar (Com Asas)",
   "item.hbm.hev_battery": "Bateria do Traje",
   "hbm.key": "Atalhos do NTM",
-  "hbm.key.toggleBack": "Alternar Mochila a Jato"
+  "hbm.key.toggleBack": "Alternar Mochila a Jato",
+  "block.hbm.machine_excavator": "Broca de Mineração Grande",
+  "block.hbm.barricade": "Sacos de Areia",
+  "item.hbm.drillbit_steel": "Broca de Aço",
+  "item.hbm.drillbit_steel_diamond": "Broca de Aço (Ponta de Diamante)",
+  "item.hbm.drillbit_hss": "Broca de Aço Rápido",
+  "item.hbm.drillbit_hss_diamond": "Broca de Aço Rápido (Ponta de Diamante)",
+  "item.hbm.drillbit_desh": "Broca de Desh",
+  "item.hbm.drillbit_desh_diamond": "Broca de Desh (Ponta de Diamante)",
+  "item.hbm.drillbit_tcalloy": "Broca de Aço Tecnécio",
+  "item.hbm.drillbit_tcalloy_diamond": "Broca de Aço Tecnécio (Ponta de Diamante)",
+  "item.hbm.drillbit_ferro": "Broca de Ferrourânio",
+  "item.hbm.drillbit_ferro_diamond": "Broca de Ferrourânio (Ponta de Diamante)",
+  "excavator.drill": "Alternar Broca",
+  "excavator.crusher": "Alternar Britador",
+  "excavator.walling": "Alternar Construção de Paredes",
+  "excavator.veinminer": "Alternar Minerador de Veias",
+  "excavator.silktouch": "Alternar Toque Suave"
 }

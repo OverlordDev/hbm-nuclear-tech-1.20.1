@@ -2592,5 +2592,22 @@
   "item.hbm.bj_plate_jetpack": "Lunare Kybernetische Panzerung (Geflügelt)",
   "item.hbm.hev_battery": "Anzugs-Batterie",
   "hbm.key": "NTM Hotkeys",
-  "hbm.key.toggleBack": "Jetpack umschalten"
+  "hbm.key.toggleBack": "Jetpack umschalten",
+  "block.hbm.machine_excavator": "Großer Minenbohrer",
+  "block.hbm.barricade": "Sandsäcke",
+  "item.hbm.drillbit_steel": "Stahl-Bohrspitze",
+  "item.hbm.drillbit_steel_diamond": "Stahl-Bohrspitze (Diamantbeschichtung)",
+  "item.hbm.drillbit_hss": "Schnellarbeitsstahl-Bohrspitze",
+  "item.hbm.drillbit_hss_diamond": "Schnellarbeitsstahl-Bohrspitze (Diamantbeschichtung)",
+  "item.hbm.drillbit_desh": "Desh-Bohrspitze",
+  "item.hbm.drillbit_desh_diamond": "Desh-Bohrspitze (Diamantbeschichtung)",
+  "item.hbm.drillbit_tcalloy": "Technetiumstahl-Bohrspitze",
+  "item.hbm.drillbit_tcalloy_diamond": "Technetiumstahl-Bohrspitze (Diamantbeschichtung)",
+  "item.hbm.drillbit_ferro": "Ferrouran-Bohrspitze",
+  "item.hbm.drillbit_ferro_diamond": "Ferrouran-Bohrspitze (Diamantbeschichtung)",
+  "excavator.drill": "Bohrer",
+  "excavator.crusher": "Brecher",
+  "excavator.walling": "Verschalung",
+  "excavator.veinminer": "Erzadern-Miner",
+  "excavator.silktouch": "Behutsamkeit"
 }

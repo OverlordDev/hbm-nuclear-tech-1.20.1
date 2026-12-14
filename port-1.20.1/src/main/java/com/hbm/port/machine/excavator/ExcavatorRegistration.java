@@ -16,11 +16,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -114,20 +110,5 @@ public final class ExcavatorRegistration {
 
     private static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> MenuScreens.register(MACHINE_EXCAVATOR_MENU.get(), ExcavatorScreen::new));
-    }
-
-    /**
-     * This worktree's {@code HbmPort} is merge-owned and does not call the slice yet, so the class
-     * registers itself from {@code FMLConstructModEvent}, which fires during mod construction and
-     * before the registry events. The {@code registered} guard makes a later explicit
-     * {@code HbmPort} call a no-op.
-     */
-    @Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-    static final class AutoRegistration {
-        private AutoRegistration() { }
-
-        @SubscribeEvent public static void onConstruct(FMLConstructModEvent event) {
-            register(FMLJavaModLoadingContext.get().getModEventBus());
-        }
     }
 }
