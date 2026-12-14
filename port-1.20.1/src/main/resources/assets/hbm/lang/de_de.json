@@ -3286,5 +3286,14 @@
   "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
   "block.hbm.pipe_anchor": "Rohr-Anker",
   "block.hbm.pipe_anchor_exhaust": "Exhaust Pipe Anchor",
-  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor"
+  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor",
+  "block.hbm.hadron_coil_alloy": "Dichte Supraleiterspule",
+  "block.hbm.hadron_coil_gold": "Dichte Goldspule",
+  "block.hbm.hadron_coil_neodymium": "Dichte Neodymspule",
+  "block.hbm.hadron_coil_magtung": "Dichte 4000K Supraleiterspule",
+  "block.hbm.hadron_coil_schrabidium": "Dichte Schrabidiumspule",
+  "block.hbm.hadron_coil_schrabidate": "Dichte Schrabidatspule",
+  "block.hbm.hadron_coil_starmetal": "Dichte Sternenmetallspule",
+  "block.hbm.hadron_coil_chlorophyte": "Dichte Grünalgenspule",
+  "block.hbm.hadron_coil_mese": "Dichte Mesespule"
 }

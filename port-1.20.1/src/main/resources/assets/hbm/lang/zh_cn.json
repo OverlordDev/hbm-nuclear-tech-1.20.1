@@ -3286,5 +3286,14 @@
   "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
   "block.hbm.pipe_anchor": "管锚",
   "block.hbm.pipe_anchor_exhaust": "排气管锚",
-  "block.hbm.pipe_anchor_pneumatic": "气动管锚"
+  "block.hbm.pipe_anchor_pneumatic": "气动管锚",
+  "block.hbm.hadron_coil_alloy": "致密超导线圈",
+  "block.hbm.hadron_coil_gold": "致密金线圈",
+  "block.hbm.hadron_coil_neodymium": "致密钕线圈",
+  "block.hbm.hadron_coil_magtung": "致密4000K超导线圈",
+  "block.hbm.hadron_coil_schrabidium": "致密Sa326线圈",
+  "block.hbm.hadron_coil_schrabidate": "致密Sa酸铁线圈",
+  "block.hbm.hadron_coil_starmetal": "致密星辉线圈",
+  "block.hbm.hadron_coil_chlorophyte": "致密叶绿线圈",
+  "block.hbm.hadron_coil_mese": "致密Mese线圈"
 }

@@ -3287,5 +3287,14 @@
   "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
   "block.hbm.pipe_anchor": "Âncora para Tubos",
   "block.hbm.pipe_anchor_exhaust": "Exhaust Pipe Anchor",
-  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor"
+  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor",
+  "block.hbm.hadron_coil_alloy": "Bobina Supercondutora Densa",
+  "block.hbm.hadron_coil_gold": "Bobina Densa de Ouro",
+  "block.hbm.hadron_coil_neodymium": "Bobina Densa de Neodímio",
+  "block.hbm.hadron_coil_magtung": "Bobina Densa de Supercondutor 4000K",
+  "block.hbm.hadron_coil_schrabidium": "Bobina Densa de Schrabídica",
+  "block.hbm.hadron_coil_schrabidate": "Bobina Densa de Schrabidato",
+  "block.hbm.hadron_coil_starmetal": "Bobina Densa de Starmetal",
+  "block.hbm.hadron_coil_chlorophyte": "Bobina Densa de Clorofita",
+  "block.hbm.hadron_coil_mese": "Bobina Densa de Mese"
 }

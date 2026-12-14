@@ -3286,5 +3286,14 @@
   "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
   "block.hbm.pipe_anchor": "Анкерная труба",
   "block.hbm.pipe_anchor_exhaust": "Анкерная выхлопная труба",
-  "block.hbm.pipe_anchor_pneumatic": "Анкерная пневмотруба"
+  "block.hbm.pipe_anchor_pneumatic": "Анкерная пневмотруба",
+  "block.hbm.hadron_coil_alloy": "Плотная сверхпроводящая катушка",
+  "block.hbm.hadron_coil_gold": "Плотная золотая катушка",
+  "block.hbm.hadron_coil_neodymium": "Плотная неодимовая катушка",
+  "block.hbm.hadron_coil_magtung": "Плотная сверхпроводящая 4000K катушка",
+  "block.hbm.hadron_coil_schrabidium": "Плотная шрабидиевая катушка",
+  "block.hbm.hadron_coil_schrabidate": "Плотная шрабидатавая катушка",
+  "block.hbm.hadron_coil_starmetal": "Плотная звёзднометаллическая катушка",
+  "block.hbm.hadron_coil_chlorophyte": "Плотная хлорофитовая катушка",
+  "block.hbm.hadron_coil_mese": "Плотная месе-катушка"
 }

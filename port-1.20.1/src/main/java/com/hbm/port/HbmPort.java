@@ -9,6 +9,7 @@ import com.hbm.port.block.crate.Crate2Registration;
 import com.hbm.port.block.crate.CrateRegistration;
 import com.hbm.port.block.stairs1.Stairs1Registration;
 import com.hbm.port.block.matblocks2.MatBlocks2Registration;
+import com.hbm.port.block.coils.HadronCoilsRegistration;
 import com.hbm.port.block.fluidvalves.FluidValvesRegistration;
 import com.hbm.port.block.deco2.Deco2PropsRegistration;
 import com.hbm.port.block.ladders.LaddersRegistration;
@@ -330,6 +331,7 @@ public class HbmPort {
         LaddersRegistration.register(modBus);
         Deco2PropsRegistration.register(modBus);
         FluidValvesRegistration.register(modBus);
+        HadronCoilsRegistration.register(modBus);
         MatBlocks2Registration.register(modBus);
         Stairs1Registration.register(modBus);
         CrateRegistration.register(modBus);

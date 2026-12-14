@@ -3286,5 +3286,14 @@
   "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
   "block.hbm.pipe_anchor": "Трубний анкер",
   "block.hbm.pipe_anchor_exhaust": "Exhaust Pipe Anchor",
-  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor"
+  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor",
+  "block.hbm.hadron_coil_alloy": "Щільна надпровідна котушка",
+  "block.hbm.hadron_coil_gold": "Щільна золота котушка",
+  "block.hbm.hadron_coil_neodymium": "Щільна неодимова котушка",
+  "block.hbm.hadron_coil_magtung": "Щільна 4000K надпровідна котушка",
+  "block.hbm.hadron_coil_schrabidium": "Щільна шрабідієва котушка",
+  "block.hbm.hadron_coil_schrabidate": "Щільна шрабідатова котушка",
+  "block.hbm.hadron_coil_starmetal": "Щільна котушка з зіркового металу",
+  "block.hbm.hadron_coil_chlorophyte": "Щільна хлорофітова котушка",
+  "block.hbm.hadron_coil_mese": "Щільна месе котушка"
 }
