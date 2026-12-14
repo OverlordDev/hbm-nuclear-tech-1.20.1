@@ -1,0 +1,13 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:block_corium",
+        "hbm:block_corium_cobble",
+        "hbm:block_trinitite",
+        "hbm:block_waste",
+        "hbm:block_waste_painted",
+        "hbm:block_waste_vitrified",
+        "hbm:crystal_hardened",
+        "hbm:sellafield"
+    ]
+}

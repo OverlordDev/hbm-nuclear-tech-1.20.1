@@ -8,6 +8,7 @@ import com.hbm.port.block.conveyor.ConveyorRegistration;
 import com.hbm.port.block.crate.CrateRegistration;
 import com.hbm.port.block.stairs1.Stairs1Registration;
 import com.hbm.port.block.matblocks2.MatBlocks2Registration;
+import com.hbm.port.block.radiation.RadiationBlocksRegistration;
 import com.hbm.port.block.materials.MaterialBlocksRegistration;
 import com.hbm.port.block.geology.GeologyRegistration;
 import com.hbm.port.block.utility.UtilityRegistration;
@@ -306,6 +307,7 @@ public class HbmPort {
         UtilityRegistration.register(modBus);
         GeologyRegistration.register(modBus);
         MaterialBlocksRegistration.register(modBus);
+        RadiationBlocksRegistration.register(modBus);
         MatBlocks2Registration.register(modBus);
         Stairs1Registration.register(modBus);
         CrateRegistration.register(modBus);

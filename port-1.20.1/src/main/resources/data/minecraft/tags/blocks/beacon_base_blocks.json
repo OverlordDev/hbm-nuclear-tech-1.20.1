@@ -36,6 +36,10 @@
     "hbm:block_zirconium",
     "hbm:block_coltan",
     "#hbm:materials_beacon_bases",
-    "#hbm:matblocks2_beacon"
+    "#hbm:matblocks2_beacon",
+    "hbm:block_trinitite",
+    "hbm:block_waste",
+    "hbm:block_waste_painted",
+    "hbm:block_waste_vitrified"
   ]
 }

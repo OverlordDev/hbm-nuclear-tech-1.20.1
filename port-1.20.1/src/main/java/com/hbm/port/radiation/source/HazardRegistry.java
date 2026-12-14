@@ -1,6 +1,7 @@
 package com.hbm.port.radiation.source;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.block.radiation.SellafiteBlock;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
@@ -78,6 +79,8 @@ public final class HazardRegistry {
     public static final float WASTE = 15.0F;
     /** {@code HazardRegistry.wstv}: vitrified waste, kept for reference; no vitrified item in this slice. */
     public static final float WASTE_VITRIFIED = 7.5F;
+    public static final float TRINITITE = 0.1F;
+    private static final float[] SELLAFITE = {0.5F, 1F, 2.5F, 4F, 5F, 10F};
     /** Value of the original {@code HOT} entry on cooling fuel and fresh short-lived waste. */
     public static final float WASTE_HEAT = 5.0F;
     /** Location prefixes of the original ore block ids; the ore dict material follows them. */
@@ -97,6 +100,11 @@ public final class HazardRegistry {
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         String path = key.getPath();
         if (path.equals("block_yellowcake")) return U * BLOCK * POWDER;
+        if (path.equals("sellafield")) return SELLAFITE[0];
+        if (path.equals("block_corium") || path.equals("block_corium_cobble")) return 150F;
+        if (path.equals("block_waste") || path.equals("block_waste_painted")) return WASTE * BLOCK;
+        if (path.equals("block_waste_vitrified")) return WASTE_VITRIFIED * BLOCK;
+        if (path.equals("block_trinitite")) return TRINITITE * BLOCK;
         if (path.startsWith("block_")) return getMaterialRadiation(path.substring(6)) * BLOCK;
         if (!path.startsWith("ore_")) return 0F;
         return getMaterialRadiation(oreMaterial(path.substring(4))) * ORE;
@@ -116,7 +124,10 @@ public final class HazardRegistry {
     /** Radiation hazard of a stack: block items resolve through their block, other items by shape. */
     public static float getRadiation(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 0F;
-        if (stack.getItem() instanceof BlockItem blockItem) return getBlockRadiation(blockItem.getBlock());
+        if (stack.getItem() instanceof BlockItem blockItem) {
+            if (blockItem.getBlock() instanceof SellafiteBlock) return SELLAFITE[SellafiteBlock.stage(stack)];
+            return getBlockRadiation(blockItem.getBlock());
+        }
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         return getItemRadiation(key.getPath());
@@ -161,6 +172,7 @@ public final class HazardRegistry {
     }
 
     private static float getItemRadiation(String path) {
+        if (path.equals("trinitite")) return TRINITITE * INGOT;
         if (path.startsWith("pwr_fuel_hot_")) return getPwrFuelRadiation(path.substring(13)) * 10F;
         if (path.startsWith("pwr_fuel_depleted_")) return getPwrFuelRadiation(path.substring(18)) * 10F;
         if (path.startsWith("pwr_fuel_")) return getPwrFuelRadiation(path.substring(9));

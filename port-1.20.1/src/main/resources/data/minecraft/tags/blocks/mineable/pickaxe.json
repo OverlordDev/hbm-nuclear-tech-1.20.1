@@ -289,6 +289,7 @@
     "#hbm:crates_mineable",
     "#hbm:materials_mineable",
     "#hbm:matblocks2_mineable",
-    "#hbm:stairs1_mineable"
+    "#hbm:stairs1_mineable",
+    "#hbm:radiationblocks_mineable"
   ]
 }
