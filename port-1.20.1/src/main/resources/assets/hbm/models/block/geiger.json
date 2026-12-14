@@ -1,0 +1,10 @@
+{
+  "loader": "forge:obj",
+  "model": "hbm:models/utility/geiger.obj",
+  "mtl_override": "hbm:models/utility/geiger.mtl",
+  "automatic_culling": false,
+  "flip_v": true,
+  "textures": {
+    "particle": "hbm:block/geiger"
+  }
+}

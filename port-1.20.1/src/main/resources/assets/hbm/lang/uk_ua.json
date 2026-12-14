@@ -3016,5 +3016,19 @@
   "block.hbm.anvil_schrabidate": "Ферошрабідатове ковадло",
   "block.hbm.anvil_dnt": "Динейтронієве ковадло",
   "block.hbm.anvil_osmiridium": "Ковадло з ссмистого іридію",
-  "block.hbm.anvil_murky": "Похмуре ковадло"
+  "block.hbm.anvil_murky": "Похмуре ковадло",
+  "block.hbm.rad_absorber": "Поглинач радіації",
+  "block.hbm.rad_absorber_red": "Покращений поглинач радіації",
+  "block.hbm.rad_absorber_green": "Удосконалений поглинач радіації",
+  "block.hbm.rad_absorber_pink": "Елітний поглинач радіації",
+  "block.hbm.crate_steel": "Сталевий ящик",
+  "block.hbm.machine_waste_drum": "Контейнер охолодження відпрацьованого палива",
+  "block.hbm.mass_storage": "Масивне сховище",
+  "block.hbm.mass_storage_desh": "Масивне сховище",
+  "block.hbm.mass_storage_alloy": "Масивне сховище",
+  "block.hbm.mass_storage_wood": "Масивне сховище",
+  "block.hbm.machine_well": "Нафтова вежа",
+  "block.hbm.heater_electric": "Електричний нагрівач",
+  "block.hbm.heater_oilburner": "Спалювач рідини",
+  "block.hbm.geiger": "Лічильник Гейгера"
 }

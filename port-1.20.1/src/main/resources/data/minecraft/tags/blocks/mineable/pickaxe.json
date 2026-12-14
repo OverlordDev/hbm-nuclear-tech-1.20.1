@@ -282,6 +282,7 @@
     "#hbm:cranes_mineable",
     "#hbm:conveyors_mineable",
     "#hbm:bombmulti_mineable",
-    "#hbm:anvils_mineable"
+    "#hbm:anvils_mineable",
+    "#hbm:utility_mineable"
   ]
 }

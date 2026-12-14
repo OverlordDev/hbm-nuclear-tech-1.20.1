@@ -3016,5 +3016,19 @@
   "block.hbm.anvil_schrabidate": "Sa酸铁砧",
   "block.hbm.anvil_dnt": "双聚中子态素砧",
   "block.hbm.anvil_osmiridium": "铱锇合金砧",
-  "block.hbm.anvil_murky": "暗黑砧"
+  "block.hbm.anvil_murky": "暗黑砧",
+  "block.hbm.rad_absorber": "辐射吸收器",
+  "block.hbm.rad_absorber_red": "增强型辐射吸收器",
+  "block.hbm.rad_absorber_green": "高级辐射吸收器",
+  "block.hbm.rad_absorber_pink": "精英辐射吸收器",
+  "block.hbm.crate_steel": "钢箱",
+  "block.hbm.machine_waste_drum": "乏燃料池",
+  "block.hbm.mass_storage": "大规模存储单元",
+  "block.hbm.mass_storage_desh": "大规模存储单元",
+  "block.hbm.mass_storage_alloy": "大规模存储单元",
+  "block.hbm.mass_storage_wood": "大规模存储单元",
+  "block.hbm.machine_well": "钻油塔",
+  "block.hbm.heater_electric": "电加热器",
+  "block.hbm.heater_oilburner": "流体燃烧器",
+  "block.hbm.geiger": "盖革计数器"
 }

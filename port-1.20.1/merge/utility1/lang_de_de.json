@@ -1,0 +1,16 @@
+{
+  "block.hbm.rad_absorber": "Strahlungs-Absorber",
+  "block.hbm.rad_absorber_red": "Fortgeschrittener Strahlungs-Absorber",
+  "block.hbm.rad_absorber_green": "Elite Strahlungs-Absorber",
+  "block.hbm.rad_absorber_pink": "Verbesserter Strahlungs-Absorber",
+  "block.hbm.crate_steel": "Stahlkiste",
+  "block.hbm.machine_waste_drum": "Abklingbecken-Trommel",
+  "block.hbm.mass_storage": "Massenspeicher",
+  "block.hbm.mass_storage_desh": "Massenspeicher",
+  "block.hbm.mass_storage_alloy": "Massenspeicher",
+  "block.hbm.mass_storage_wood": "Massenspeicher",
+  "block.hbm.machine_well": "Ölbohrturm",
+  "block.hbm.heater_electric": "Elektrische Heizung",
+  "block.hbm.heater_oilburner": "Brenner",
+  "block.hbm.geiger": "Geigerzähler"
+}

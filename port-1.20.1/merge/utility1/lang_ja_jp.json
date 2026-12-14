@@ -1,0 +1,16 @@
+{
+  "block.hbm.rad_absorber": "放射線吸収器",
+  "block.hbm.rad_absorber_red": "強化型放射線吸収器",
+  "block.hbm.rad_absorber_green": "発展型放射線吸収器",
+  "block.hbm.rad_absorber_pink": "精鋭型放射線吸収器",
+  "block.hbm.crate_steel": "鋼鉄のクレート",
+  "block.hbm.machine_waste_drum": "使用済み核燃料冷却ドラム缶",
+  "block.hbm.mass_storage": "大容量保存装置",
+  "block.hbm.mass_storage_desh": "大容量保存装置",
+  "block.hbm.mass_storage_alloy": "大容量保存装置",
+  "block.hbm.mass_storage_wood": "大容量保存装置",
+  "block.hbm.machine_well": "原油掘削装置",
+  "block.hbm.heater_electric": "電気加熱機",
+  "block.hbm.heater_oilburner": "流体燃焼加熱機",
+  "block.hbm.geiger": "ガイガーカウンター"
+}

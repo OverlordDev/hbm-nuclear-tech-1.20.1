@@ -3010,5 +3010,19 @@
   "block.hbm.anvil_schrabidate": "Ferric Schrabidate Anvil",
   "block.hbm.anvil_dnt": "Dineutronium Anvil",
   "block.hbm.anvil_osmiridium": "Osmiridium Anvil",
-  "block.hbm.anvil_murky": "Murky Anvil"
+  "block.hbm.anvil_murky": "Murky Anvil",
+  "block.hbm.rad_absorber": "Radiation Absorber",
+  "block.hbm.rad_absorber_red": "Enhanced Radiation Absorber",
+  "block.hbm.rad_absorber_green": "Advanced Radiation Absorber",
+  "block.hbm.rad_absorber_pink": "Elite Radiation Absorber",
+  "block.hbm.crate_steel": "Steel Crate",
+  "block.hbm.machine_waste_drum": "Spent Fuel Pool Drum",
+  "block.hbm.mass_storage": "Mass Storage Unit",
+  "block.hbm.mass_storage_desh": "Mass Storage Unit",
+  "block.hbm.mass_storage_alloy": "Mass Storage Unit",
+  "block.hbm.mass_storage_wood": "Mass Storage Unit",
+  "block.hbm.machine_well": "Oil Derrick",
+  "block.hbm.heater_electric": "Electric Heater",
+  "block.hbm.heater_oilburner": "Fluid Burner",
+  "block.hbm.geiger": "Geiger Counter"
 }
