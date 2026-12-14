@@ -361,16 +361,26 @@ public class LaunchTableGameTests {
         /* Nuclear 125 -> MK5 strength 250; N2 100 -> dry MK5; balefire 100 -> 100 block crater. */
         // Dedicated far region: offsets near the GameTest grid can overlap neighbouring test structures.
         BlockPos farBase = new BlockPos(500_000, 250, 500_000);
-        if (!nukeDispatch(helper, farBase, WarheadType.NUCLEAR, 125F, 250, true)) {
-            helper.fail("The NUCLEAR warhead did not spawn a strength 250 MK5 with fallout"); return;
+        ServerLevel server = helper.getLevel();
+        for (int dz : new int[]{0, 32, -32}) {
+            int cx = farBase.getX() >> 4;
+            int cz = (farBase.getZ() + dz) >> 4;
+            server.setChunkForced(cx, cz, true);
+            server.getChunk(cx, cz);
         }
-        if (!nukeDispatch(helper, farBase.offset(0, 0, 32), WarheadType.N2, 100F, 200, false)) {
-            helper.fail("The N2 warhead did not spawn the original dry MK5"); return;
-        }
-        if (!nukeDispatch(helper, farBase.offset(0, 0, -32), WarheadType.BALEFIRE, 100F, 0, false)) {
-            helper.fail("The BALEFIRE warhead did not spawn the original 100 block crater"); return;
-        }
-        helper.succeed();
+        // A freshly loaded chunk only exposes freshly added entities to entity getters after it becomes ticking.
+        helper.runAfterDelay(2, () -> {
+            if (!nukeDispatch(helper, farBase, WarheadType.NUCLEAR, 125F, 250, true)) {
+                helper.fail("The NUCLEAR warhead did not spawn a strength 250 MK5 with fallout"); return;
+            }
+            if (!nukeDispatch(helper, farBase.offset(0, 0, 32), WarheadType.N2, 100F, 200, false)) {
+                helper.fail("The N2 warhead did not spawn the original dry MK5"); return;
+            }
+            if (!nukeDispatch(helper, farBase.offset(0, 0, -32), WarheadType.BALEFIRE, 100F, 0, false)) {
+                helper.fail("The BALEFIRE warhead did not spawn the original 100 block crater"); return;
+            }
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty")
@@ -528,18 +538,6 @@ public class LaunchTableGameTests {
         int chunkZ = pos.getZ() >> 4;
         helper.getLevel().setChunkForced(chunkX, chunkZ, true);
         helper.getLevel().getChunk(chunkX, chunkZ);
-        if (type == WarheadType.NUCLEAR) {
-            NukeExplosion probe = NukeExplosion.statFac(helper.getLevel(), (int) strength,
-                    pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D);
-            boolean probeAdded = helper.getLevel().addFreshEntity(probe);
-            System.out.println("NUKEDIAG2 probeAdded=" + probeAdded + " removed=" + probe.isRemoved()
-                    + " pos=" + probe.getX() + "," + probe.getY() + "," + probe.getZ()
-                    + " chunkLoaded=" + helper.getLevel().isLoaded(probe.blockPosition())
-                    + " near=" + entitiesNear(helper.getLevel(), NukeExplosion.class, new AABB(pos).inflate(4D)).size()
-                    + " gec=" + helper.getLevel().getEntitiesOfClass(NukeExplosion.class, new AABB(pos).inflate(4D)).size()
-                    + " hasChunk=" + helper.getLevel().getChunkSource().hasChunk(chunkX, chunkZ));
-            probe.discard();
-        }
         MissileCustomEntity missile = new MissileCustomEntity(helper.getLevel(),
                 pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, pos.getX(), pos.getZ(), null);
         missile.impact(type, strength);
@@ -558,9 +556,6 @@ public class LaunchTableGameTests {
         for (NukeExplosion found : level.getEntitiesOfClass(NukeExplosion.class, area)) {
             if (!blasts.contains(found)) blasts.add(found);
         }
-        System.out.println("NUKEDIAG type=" + type + " expected=" + expectedStrength + "/" + expectedFallout
-                + " blasts=" + blasts.size()
-                + (blasts.isEmpty() ? "" : " got=" + blasts.get(0).strength + "/" + blasts.get(0).fallout));
         boolean ok = blasts.size() == 1 && blasts.get(0).strength == expectedStrength
                 && blasts.get(0).fallout == expectedFallout;
         blasts.forEach(NukeExplosion::discard);
