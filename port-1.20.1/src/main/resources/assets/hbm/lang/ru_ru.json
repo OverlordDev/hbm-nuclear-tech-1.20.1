@@ -3276,5 +3276,15 @@
   "container.hbm.crateTungsten": "Вольфрамовый ящик",
   "container.crateTungsten": "Вольфрамовый ящик",
   "container.hbm.droneCrate": "Пассивный ящик для дронов",
-  "container.droneCrate": "Пассивный ящик для дронов"
+  "container.droneCrate": "Пассивный ящик для дронов",
+  "block.hbm.fluid_pump": "Помпа контроля потока",
+  "block.hbm.fluid_valve": "Жидкостный клапан",
+  "block.hbm.fluid_counter_valve": "Жидкостный клапан со счётчиком",
+  "block.hbm.fluid_counter_valve.desc": "Остерегайтесь замкнутых контуров в вашей жидкостной системе...",
+  "block.hbm.fluid_switch": "Редстоун-жидкостный клапан",
+  "block.hbm.flow_control_pump": "Помпа контроля потока",
+  "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
+  "block.hbm.pipe_anchor": "Анкерная труба",
+  "block.hbm.pipe_anchor_exhaust": "Анкерная выхлопная труба",
+  "block.hbm.pipe_anchor_pneumatic": "Анкерная пневмотруба"
 }

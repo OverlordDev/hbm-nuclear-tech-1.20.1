@@ -3277,5 +3277,15 @@
   "container.hbm.crateTungsten": "Caixote de Tungstênio",
   "container.crateTungsten": "Caixote de Tungstênio",
   "container.hbm.droneCrate": "Caixote de Drone de Transporte",
-  "container.droneCrate": "Caixote de Drone de Transporte"
+  "container.droneCrate": "Caixote de Drone de Transporte",
+  "block.hbm.fluid_pump": "Bomba de Controle de Fluxo",
+  "block.hbm.fluid_valve": "Válvula de Fluido",
+  "block.hbm.fluid_counter_valve": "Válvula de Fluido com Contador",
+  "block.hbm.fluid_counter_valve.desc": "Cuidado com loops na sua rede de fluidos...",
+  "block.hbm.fluid_switch": "Válvula de Fluido com Redstone",
+  "block.hbm.flow_control_pump": "Flow Control Pump",
+  "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
+  "block.hbm.pipe_anchor": "Âncora para Tubos",
+  "block.hbm.pipe_anchor_exhaust": "Exhaust Pipe Anchor",
+  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor"
 }

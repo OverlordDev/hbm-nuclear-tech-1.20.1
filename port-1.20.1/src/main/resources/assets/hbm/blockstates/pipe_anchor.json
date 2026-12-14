@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "hbm:block/pipe_anchor",
+      "x": 180
+    },
+    "facing=up": {
+      "model": "hbm:block/pipe_anchor"
+    },
+    "facing=north": {
+      "model": "hbm:block/pipe_anchor",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "hbm:block/pipe_anchor",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "hbm:block/pipe_anchor",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "hbm:block/pipe_anchor",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

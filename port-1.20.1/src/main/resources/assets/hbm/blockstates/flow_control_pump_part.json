@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "facing=north,out=true": {
+      "model": "hbm:block/flow_control_pump_part"
+    },
+    "facing=north,out=false": {
+      "model": "hbm:block/flow_control_pump_part"
+    },
+    "facing=east,out=true": {
+      "model": "hbm:block/flow_control_pump_part"
+    },
+    "facing=east,out=false": {
+      "model": "hbm:block/flow_control_pump_part"
+    },
+    "facing=south,out=true": {
+      "model": "hbm:block/flow_control_pump_part"
+    },
+    "facing=south,out=false": {
+      "model": "hbm:block/flow_control_pump_part"
+    },
+    "facing=west,out=true": {
+      "model": "hbm:block/flow_control_pump_part"
+    },
+    "facing=west,out=false": {
+      "model": "hbm:block/flow_control_pump_part"
+    }
+  }
+}

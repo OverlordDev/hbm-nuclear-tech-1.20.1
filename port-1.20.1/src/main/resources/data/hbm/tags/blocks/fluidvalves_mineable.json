@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:fluid_pump",
+    "hbm:fluid_valve",
+    "hbm:fluid_counter_valve",
+    "hbm:fluid_switch",
+    "hbm:flow_control_pump",
+    "hbm:pipe_anchor",
+    "hbm:pipe_anchor_exhaust",
+    "hbm:pipe_anchor_pneumatic",
+    "hbm:flow_control_pump_part"
+  ]
+}

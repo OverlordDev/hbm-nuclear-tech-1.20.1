@@ -3276,5 +3276,15 @@
   "container.hbm.crateTungsten": "钨箱",
   "container.crateTungsten": "钨箱",
   "container.hbm.droneCrate": "运输无人机坞",
-  "container.droneCrate": "运输无人机坞"
+  "container.droneCrate": "运输无人机坞",
+  "block.hbm.fluid_pump": "流量控制泵",
+  "block.hbm.fluid_valve": "流体阀",
+  "block.hbm.fluid_counter_valve": "带计数器的流体阀门",
+  "block.hbm.fluid_counter_valve.desc": "注意流体网络中的回流",
+  "block.hbm.fluid_switch": "红石流体阀",
+  "block.hbm.flow_control_pump": "Flow Control Pump",
+  "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
+  "block.hbm.pipe_anchor": "管锚",
+  "block.hbm.pipe_anchor_exhaust": "排气管锚",
+  "block.hbm.pipe_anchor_pneumatic": "气动管锚"
 }

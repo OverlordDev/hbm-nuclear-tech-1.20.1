@@ -188,10 +188,17 @@ public final class FluidNodespace {
      */
     public static boolean checkConnection(FluidNode connectsTo, FluidNode.Connection connectFrom) {
         if (!connectsTo.occupies(connectFrom.target())) return false;
-        Direction reverse = connectFrom.dir().getOpposite();
+        Direction connectDir = connectFrom.dir();
         for (FluidNode.Connection revCon : connectsTo.connections) {
+            Direction revDir = revCon.dir();
+            if (connectDir == null || revDir == null) {
+                // ForgeDirection.UNKNOWN: the target offset is zero on both sides, so equal targets link.
+                if (connectDir == null && revDir == null && revCon.target().equals(connectFrom.target())) return true;
+                continue;
+            }
             // original: revCon.pos - revCon.dir == connectFrom.pos && revCon.dir == opposite
-            if (revCon.dir() == reverse && revCon.target().relative(reverse.getOpposite()).equals(connectFrom.target())) return true;
+            Direction reverse = connectDir.getOpposite();
+            if (revDir == reverse && revCon.target().relative(reverse.getOpposite()).equals(connectFrom.target())) return true;
         }
         return false;
     }
@@ -314,7 +321,9 @@ public final class FluidNodespace {
                 if (be == null || be.isRemoved()) continue;
                 IFluidUser user = resolveUser(be);
                 if (user == null || !user.isLoaded()) continue;
-                Direction side = connection.dir().getOpposite();
+                // A direction-less connection (pipe anchor link or pump self reference) exposes no
+                // block face; implementations that accept it get side == null.
+                Direction side = connection.dir() == null ? null : connection.dir().getOpposite();
                 if (!user.canConnect(node.fluid, side)) continue;
                 if (user instanceof IFluidProvider provider) providers.add(provider);
                 if (user instanceof IFluidReceiver receiver) receivers.add(receiver);

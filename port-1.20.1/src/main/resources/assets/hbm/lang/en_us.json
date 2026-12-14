@@ -3276,5 +3276,15 @@
   "container.hbm.crateTungsten": "Tungsten Crate",
   "container.crateTungsten": "Tungsten Crate",
   "container.hbm.droneCrate": "Transport Drone Crate",
-  "container.droneCrate": "Transport Drone Crate"
+  "container.droneCrate": "Transport Drone Crate",
+  "block.hbm.fluid_pump": "Flow Control Pump",
+  "block.hbm.fluid_valve": "Fluid Valve",
+  "block.hbm.fluid_counter_valve": "Fluid Valve with Counter",
+  "block.hbm.fluid_counter_valve.desc": "Beware of loops in your fluid network...",
+  "block.hbm.fluid_switch": "Redstone Fluid Valve",
+  "block.hbm.flow_control_pump": "Flow Control Pump",
+  "block.hbm.flow_control_pump.desc": "Unidirectional fluid conductor.\nAllows flow to be throttled\nand prioritized.",
+  "block.hbm.pipe_anchor": "Pipe Anchor",
+  "block.hbm.pipe_anchor_exhaust": "Exhaust Pipe Anchor",
+  "block.hbm.pipe_anchor_pneumatic": "Pneumatic Tube Anchor"
 }
