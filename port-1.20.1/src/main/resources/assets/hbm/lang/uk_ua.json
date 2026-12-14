@@ -2497,5 +2497,13 @@
   "block.hbm.door_bunker": "Бункерні двері",
   "block.hbm.door_red": "Червоні двері",
   "block.hbm.trapdoor_steel": "Сталевий люк",
-  "block.hbm.blast_door": "Розсувні захисні двері"
+  "block.hbm.blast_door": "Розсувні захисні двері",
+  "block.hbm.machine_ammo_press": "Прес для боєприпасів",
+  "block.hbm.machine_autocrafter": "Автоматичний верстат",
+  "container.hbm.ammo_press": "Прес для боєприпасів",
+  "container.hbm.autocrafter": "Автоматичний верстак",
+  "tile.machine_ammo_press.name": "Прес для боєприпасів",
+  "tile.machine_autocrafter.name": "Автоматичний верстат",
+  "container.machineAmmoPress": "Прес для боєприпасів",
+  "container.autocrafter": "Автоматичний верстат"
 }

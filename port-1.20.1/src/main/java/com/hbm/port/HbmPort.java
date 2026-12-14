@@ -59,6 +59,7 @@ import com.hbm.port.machine.BrickFurnaceBlock;
 import com.hbm.port.machine.BrickFurnaceEntity;
 import com.hbm.port.machine.BrickFurnaceMenu;
 import com.hbm.port.machine.anvil.AnvilRegistration;
+import com.hbm.port.machine.ammopress.AmmoPressRegistration;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.machine.assemblyfactory.AssemblyFactoryRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
@@ -310,6 +311,7 @@ public class HbmPort {
         SteelFurnaceRegistration.register(modBus);
         AssemblyFactoryRegistration.register(modBus);
         BoilerRegistration.register(modBus);
+        AmmoPressRegistration.register(modBus);
         AssemblyRegistration.register(modBus);
         ShredderRegistration.register(modBus);
         TankRegistration.register(modBus);

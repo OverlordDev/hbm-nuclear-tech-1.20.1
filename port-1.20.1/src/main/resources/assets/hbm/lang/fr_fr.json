@@ -2477,5 +2477,13 @@
   "block.hbm.door_bunker": "Bunker Door",
   "block.hbm.door_red": "Red Door",
   "block.hbm.trapdoor_steel": "Steel Trapdoor",
-  "block.hbm.blast_door": "Sliding Blast Door"
+  "block.hbm.blast_door": "Sliding Blast Door",
+  "block.hbm.machine_ammo_press": "Ammo Press",
+  "block.hbm.machine_autocrafter": "Automatic Crafting Table",
+  "container.hbm.ammo_press": "Ammo Press",
+  "container.hbm.autocrafter": "Automatic Crafting Table",
+  "tile.machine_ammo_press.name": "Ammo Press",
+  "tile.machine_autocrafter.name": "Automatic Crafting Table",
+  "container.machineAmmoPress": "Ammo Press",
+  "container.autocrafter": "Automatic Crafting Table"
 }

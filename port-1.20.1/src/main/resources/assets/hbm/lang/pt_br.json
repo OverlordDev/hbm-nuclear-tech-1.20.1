@@ -2499,5 +2499,13 @@
   "block.hbm.door_bunker": "Porta de Bunker",
   "block.hbm.door_red": "Porta Vermelha",
   "block.hbm.trapdoor_steel": "Alçapão de Aço",
-  "block.hbm.blast_door": "Porta Blindada Deslizante"
+  "block.hbm.blast_door": "Porta Blindada Deslizante",
+  "block.hbm.machine_ammo_press": "Prensa de Munição",
+  "block.hbm.machine_autocrafter": "Mesa de Fabricação Automática",
+  "container.hbm.ammo_press": "Prensa de Munição",
+  "container.hbm.autocrafter": "Mesa de Fabricação Automática",
+  "tile.machine_ammo_press.name": "Prensa de Munição",
+  "tile.machine_autocrafter.name": "Mesa de Fabricação Automática",
+  "container.machineAmmoPress": "Prensa de Munição",
+  "container.autocrafter": "Mesa de Fabricação Automática"
 }

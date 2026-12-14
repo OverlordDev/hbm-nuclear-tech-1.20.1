@@ -2497,5 +2497,13 @@
   "block.hbm.door_bunker": "バンカーのドア",
   "block.hbm.door_red": "赤いドア",
   "block.hbm.trapdoor_steel": "鋼鉄のトラップドア",
-  "block.hbm.blast_door": "スライド式耐爆ドア"
+  "block.hbm.blast_door": "スライド式耐爆ドア",
+  "block.hbm.machine_ammo_press": "弾薬作業台",
+  "block.hbm.machine_autocrafter": "自動作業台",
+  "container.hbm.ammo_press": "弾薬作業台",
+  "container.hbm.autocrafter": "自動作業台",
+  "tile.machine_ammo_press.name": "弾薬作業台",
+  "tile.machine_autocrafter.name": "自動作業台",
+  "container.machineAmmoPress": "弾薬作業台",
+  "container.autocrafter": "自動作業台"
 }

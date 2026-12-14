@@ -2497,5 +2497,13 @@
   "block.hbm.door_bunker": "仓门",
   "block.hbm.door_red": "红门",
   "block.hbm.trapdoor_steel": "钢活板门",
-  "block.hbm.blast_door": "防爆闸门"
+  "block.hbm.blast_door": "防爆闸门",
+  "block.hbm.machine_ammo_press": "压弹机",
+  "block.hbm.machine_autocrafter": "自动工作台",
+  "container.hbm.ammo_press": "压弹机",
+  "container.hbm.autocrafter": "自动工作台",
+  "tile.machine_ammo_press.name": "压弹机",
+  "tile.machine_autocrafter.name": "自动工作台",
+  "container.machineAmmoPress": "压弹机",
+  "container.autocrafter": "自动工作台"
 }

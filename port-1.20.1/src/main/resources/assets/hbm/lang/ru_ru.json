@@ -2497,5 +2497,13 @@
   "block.hbm.door_bunker": "Бункерная дверь",
   "block.hbm.door_red": "Красная дверь",
   "block.hbm.trapdoor_steel": "Стальной люк",
-  "block.hbm.blast_door": "Раздвижные двери"
+  "block.hbm.blast_door": "Раздвижные двери",
+  "block.hbm.machine_ammo_press": "Пресс для патронов",
+  "block.hbm.machine_autocrafter": "Автоматический верстак",
+  "container.hbm.ammo_press": "Пресс для патронов",
+  "container.hbm.autocrafter": "Автоматический верстак",
+  "tile.machine_ammo_press.name": "Пресс для патронов",
+  "tile.machine_autocrafter.name": "Автоматический верстак",
+  "container.machineAmmoPress": "Пресс для патронов",
+  "container.autocrafter": "Автоматический верстак"
 }

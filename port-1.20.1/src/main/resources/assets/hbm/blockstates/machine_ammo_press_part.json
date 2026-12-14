@@ -1,0 +1,34 @@
+{
+  "variants": {
+    "part=0,along_z=false": {
+      "model": "minecraft:block/air"
+    },
+    "part=1,along_z=false": {
+      "model": "minecraft:block/air"
+    },
+    "part=2,along_z=false": {
+      "model": "minecraft:block/air"
+    },
+    "part=3,along_z=false": {
+      "model": "minecraft:block/air"
+    },
+    "part=4,along_z=false": {
+      "model": "minecraft:block/air"
+    },
+    "part=0,along_z=true": {
+      "model": "minecraft:block/air"
+    },
+    "part=1,along_z=true": {
+      "model": "minecraft:block/air"
+    },
+    "part=2,along_z=true": {
+      "model": "minecraft:block/air"
+    },
+    "part=3,along_z=true": {
+      "model": "minecraft:block/air"
+    },
+    "part=4,along_z=true": {
+      "model": "minecraft:block/air"
+    }
+  }
+}
