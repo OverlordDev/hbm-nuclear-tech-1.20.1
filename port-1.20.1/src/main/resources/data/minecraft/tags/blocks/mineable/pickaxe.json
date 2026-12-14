@@ -298,6 +298,7 @@
     "#hbm:glass_mineable",
     "#hbm:steel1_mineable",
     "#hbm:jungle1_mineable",
-    "#hbm:ladders_mineable"
+    "#hbm:ladders_mineable",
+    "#hbm:deco2_mineable"
   ]
 }
