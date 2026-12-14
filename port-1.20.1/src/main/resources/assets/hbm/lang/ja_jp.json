@@ -3062,5 +3062,15 @@
   "block.hbm.cable_diode": "アカ銅のダイオード",
   "block.hbm.cable_detector": "レッドストーン制御電力切り替えスイッチ",
   "block.hbm.network_separator": "Network Separator",
-  "item.hbm.wiring_red_copper": "ケーブルドラム"
+  "item.hbm.wiring_red_copper": "ケーブルドラム",
+  "block.hbm.crate": "救援物資クレート",
+  "block.hbm.crate_ammo": "スターメタル物資クレート",
+  "block.hbm.crate_can": "保護物資クレート",
+  "block.hbm.crate_desh": "デッシュのクレート",
+  "block.hbm.crate_iron": "鉄のクレート",
+  "block.hbm.crate_jungle": "硫砒物資クレート",
+  "block.hbm.crate_lead": "放射性物資クレート",
+  "block.hbm.crate_metal": "工業物資クレート",
+  "block.hbm.crate_red": "赤いクレート",
+  "item.hbm.crowbar": "Mk.V クレート開放具「バール」"
 }

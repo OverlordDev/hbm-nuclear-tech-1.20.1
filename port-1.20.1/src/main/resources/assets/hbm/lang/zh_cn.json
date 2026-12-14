@@ -3062,5 +3062,15 @@
   "block.hbm.cable_diode": "紫铜二极管",
   "block.hbm.cable_detector": "红石电源开关",
   "block.hbm.network_separator": "Network Separator",
-  "item.hbm.wiring_red_copper": "电缆卷"
+  "item.hbm.wiring_red_copper": "电缆卷",
+  "block.hbm.crate": "补给箱",
+  "block.hbm.crate_ammo": "星辉补给箱",
+  "block.hbm.crate_can": "罐头补给箱",
+  "block.hbm.crate_desh": "Desh板条箱",
+  "block.hbm.crate_iron": "铁箱",
+  "block.hbm.crate_jungle": "硫砷钢箱",
+  "block.hbm.crate_lead": "危险品补给箱",
+  "block.hbm.crate_metal": "机器补给箱",
+  "block.hbm.crate_red": "红色补给箱",
+  "item.hbm.crowbar": "Mk.V开箱装置“物理学圣剑”"
 }

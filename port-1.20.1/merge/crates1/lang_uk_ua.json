@@ -1,0 +1,12 @@
+{
+    "block.hbm.crate": "Ящик з припасами",
+    "block.hbm.crate_ammo": "Ящик з зоряного металу",
+    "block.hbm.crate_can": "Ящик з консервами",
+    "block.hbm.crate_desh": "Деш ящик",
+    "block.hbm.crate_iron": "Залізний ящик",
+    "block.hbm.crate_jungle": "Енаргітовий ящик",
+    "block.hbm.crate_lead": "Ящик з небезпечними матеріалами",
+    "block.hbm.crate_metal": "Ящик з механізмами",
+    "block.hbm.crate_red": "Червоний ящик",
+    "item.hbm.crowbar": "Пристрій для відкривання ящиків тип №5 \"Лом\""
+}

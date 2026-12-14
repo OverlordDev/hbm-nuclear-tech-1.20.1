@@ -40,7 +40,8 @@ public final class GeologyRegistration {
         add("block_meteor_treasure", 15, 360);
 
         // ItemPoolsSingle rewards absent from the port. Only the dropped forms are needed here.
-        for (String name : List.of("ingot_starmetal", "gem_alexandrite", "crate_can")) {
+        // crate_can is registered as the BlockItem of the ported crate block.
+        for (String name : List.of("ingot_starmetal", "gem_alexandrite")) {
             ITEMS.register(name, () -> new Item(new Item.Properties()));
         }
         ITEMS.register("scrumpy", () -> new Item(new Item.Properties().durability(1)));

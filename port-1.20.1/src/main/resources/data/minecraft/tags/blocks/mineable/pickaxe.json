@@ -285,6 +285,7 @@
     "#hbm:anvils_mineable",
     "#hbm:utility_mineable",
     "#hbm:geology_mineable",
-    "#hbm:wiring_mineable"
+    "#hbm:wiring_mineable",
+    "#hbm:crates_mineable"
   ]
 }

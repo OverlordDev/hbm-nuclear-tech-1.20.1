@@ -3051,5 +3051,15 @@
   "block.hbm.cable_diode": "Red Copper Diode",
   "block.hbm.cable_detector": "Redstone Power Switch",
   "block.hbm.network_separator": "Network Separator",
-  "item.hbm.wiring_red_copper": "Cable Drum"
+  "item.hbm.wiring_red_copper": "Cable Drum",
+  "block.hbm.crate": "Supply Crate",
+  "block.hbm.crate_ammo": "Starmetal Crate",
+  "block.hbm.crate_can": "Conserve Crate",
+  "block.hbm.crate_desh": "Desh Crate",
+  "block.hbm.crate_iron": "Iron Crate",
+  "block.hbm.crate_jungle": "Enargite Crate",
+  "block.hbm.crate_lead": "Hazmat Crate",
+  "block.hbm.crate_metal": "Machine Crate",
+  "block.hbm.crate_red": "Red Crate",
+  "item.hbm.crowbar": "Mk.V Crate Opening Device \"Crowbar\""
 }
