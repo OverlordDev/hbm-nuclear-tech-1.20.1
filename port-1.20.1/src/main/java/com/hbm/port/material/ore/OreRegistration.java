@@ -99,6 +99,8 @@ public final class OreRegistration {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         modBus.addListener(OreRegistration::addCreativeItems);
+        // The second ore pass is chained here; HbmPort already calls this method.
+        Ores2Registration.register(modBus);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
@@ -106,8 +108,8 @@ public final class OreRegistration {
     }
 
     /**
-     * {@code HbmPort} is owned by the merge step, so the slice registers itself from
-     * {@link FMLConstructModEvent}, which fires after mod construction and before the registry
-     * events. The {@link #register(IEventBus)} guard keeps a later explicit call harmless.
+     * {@code HbmPort} is owned by the merge step and calls {@link #register(IEventBus)} directly.
+     * The guard keeps a later explicit call harmless, and the second ore pass chains off the same
+     * call ({@link Ores2Registration#register(IEventBus)}).
      */
 }

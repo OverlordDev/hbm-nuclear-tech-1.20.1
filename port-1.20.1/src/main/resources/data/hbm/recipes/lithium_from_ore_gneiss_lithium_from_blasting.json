@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hbm:ore_gneiss_lithium"
+  },
+  "result": "hbm:lithium",
+  "experience": 10.0,
+  "cookingtime": 100
+}

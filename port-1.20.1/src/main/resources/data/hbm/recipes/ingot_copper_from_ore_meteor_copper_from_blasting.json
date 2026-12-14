@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "hbm:ore_meteor_copper"
+  },
+  "result": {
+    "item": "hbm:ingot_copper",
+    "count": 16
+  },
+  "experience": 10.0,
+  "cookingtime": 100
+}

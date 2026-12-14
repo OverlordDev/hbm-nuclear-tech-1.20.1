@@ -144,6 +144,7 @@ public final class HazardRegistry {
             case "mox_fuel" -> MOX;
             case "polonium" -> PO210;
             case "ra226" -> RA226;
+            case "schrabidium" -> SA326;
             case "technetium" -> TC99;
             case "co60" -> CO60;
             case "sr90" -> SR90;

@@ -1,0 +1,41 @@
+﻿[14:27:10] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+[14:27:23] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+[14:27:35] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+[14:27:45] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+[14:27:56] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+[14:28:10] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:10' (100 tests)...
+[14:28:55] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:11' (100 tests)...
+[14:29:16] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:12' (100 tests)...
+[14:29:16] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+ore count table: scorched=3 schist=5 total=8 generated=5
+[14:29:40] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:13' (100 tests)...
+[14:29:46] [Server thread/INFO] [minecraft/MinecraftServer]: Horizons has been activated.
+[14:29:58] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:14' (100 tests)...
+[14:30:04] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/11421, l='ServerLevel[world]', x=75.50, y=-57.50, z=3514.50] died, message: 'Villager blew up'
+[14:30:04] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/11424, l='ServerLevel[world]', x=77.50, y=-57.50, z=3514.50] died, message: 'Villager blew up'
+[14:30:20] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:15' (3 tests)...
+[14:30:21] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[14:30:23] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mininglaser:1' (11 tests)...
+[14:30:24] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[14:30:25] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'orbusprecass:1' (12 tests)...
+[14:30:26] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ ... [progress bar trimmed]
+[14:30:26] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1448 GAME TESTS COMPLETE ======================
+[14:30:26] [Server thread/INFO] [minecraft/GameTestServer]: All 1448 required tests passed :)
+[14:30:26] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[14:30:26] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[14:30:26] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[14:30:26] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[14:30:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:30:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:30:48] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:30:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:30:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:30:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:30:48] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[14:30:50] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-ores2/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 9m 47s
+6 actionable tasks: 1 executed, 5 up-to-date
+Configuration cache entry reused.
