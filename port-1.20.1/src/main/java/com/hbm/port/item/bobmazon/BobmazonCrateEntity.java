@@ -1,11 +1,10 @@
 package com.hbm.port.item.bobmazon;
 
+import com.hbm.port.sound.HbmSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -22,10 +21,7 @@ import net.minecraft.server.level.ServerLevel;
  * spawned by {@link BobmazonMenu} at y = 300 with a Gaussian x/z offset of 10, exactly like
  * {@code ItemBobmazonPacket}.</p>
  *
- * <p>The original used the {@code exhaust}/{@code meteor} NTM particle and the
- * {@code hbm:entity.oldExplosion} sound. Neither is ported, so the client trail uses the vanilla
- * campfire smoke particle and the impact uses the vanilla explosion sound at the original volume
- * and pitch range; the smoke burst count (50) is unchanged.</p>
+ * <p>The client trail uses campfire smoke in place of the original exhaust particle.</p>
  */
 public class BobmazonCrateEntity extends Entity {
     private ItemStack payload = ItemStack.EMPTY;
@@ -83,8 +79,7 @@ public class BobmazonCrateEntity extends Entity {
             serverLevel.sendParticles(ParticleTypes.LARGE_SMOKE, this.getX(), this.getY() + 1D, this.getZ(),
                     50, 0.5D, 0.5D, 0.5D, 0.02D);
         }
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), SoundEvents.GENERIC_EXPLODE,
-                SoundSource.BLOCKS, 10F, 0.5F + this.random.nextFloat() * 0.1F);
+        HbmSounds.play(level(), getX(), getY(), getZ(), "entity.oldExplosion", 10F, 0.5F + random.nextFloat() * 0.1F);
         this.discard();
     }
 

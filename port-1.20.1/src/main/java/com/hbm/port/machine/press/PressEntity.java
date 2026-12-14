@@ -1,5 +1,7 @@
 package com.hbm.port.machine.press;
 
+import com.hbm.port.sound.HbmSounds;
+
 import com.hbm.port.item.ItemStamp;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -88,7 +90,10 @@ public class PressEntity extends BlockEntity implements WorldlyContainer, MenuPr
                 }
             } else if (canProcess) {
                 press += stampSpeed;
-                if (press >= MAX_PRESS) completeOperation();
+                if (press >= MAX_PRESS) {
+                    HbmSounds.play(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), "block.pressOperate", 1.5F, 1F);
+                    completeOperation();
+                }
             } else if (press > 0) {
                 isRetracting = true;
             }

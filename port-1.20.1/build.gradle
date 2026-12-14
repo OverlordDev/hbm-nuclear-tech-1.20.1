@@ -94,6 +94,29 @@ tasks.named('processResources', ProcessResources) {
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties
     }
+
+    // ResourceLocation requires lowercase paths. Keep the exact 1.7 keys in the source catalog.
+    filesMatching('assets/hbm/sounds/**/*.ogg') {
+        path = path.toLowerCase(Locale.ROOT)
+    }
+    doLast {
+        def catalog = new File(destinationDir, 'assets/hbm/sounds.json')
+        def entries = new groovy.json.JsonSlurper().parse(catalog)
+        def runtime = [:]
+        entries.each { key, entry ->
+            def lower = key.toLowerCase(Locale.ROOT)
+            def id = key == lower ? key : 'legacy/' + lower
+            if (runtime.containsKey(id)) throw new GradleException("Sound ID collision for $key")
+            entry.legacyKey = key
+            entry.sounds = entry.sounds.collect { sound ->
+                if (sound instanceof String) return 'hbm:' + sound.toLowerCase(Locale.ROOT)
+                sound.name = 'hbm:' + sound.name.toLowerCase(Locale.ROOT)
+                return sound
+            }
+            runtime[id] = entry
+        }
+        catalog.setText(groovy.json.JsonOutput.toJson(runtime), 'UTF-8')
+    }
 }
 
 // Example for how to get properties into the manifest for reading at runtime.
