@@ -1,0 +1,15 @@
+{
+    "block.hbm.pneumatic_tube": "Пневмотруба",
+    "block.hbm.pneumatic_tube_paintable": "Окрашиваемая пневмотруба",
+    "block.hbm.pneumatic_storage_access": "Терминал доступа (Пневмосистема хранения)",
+    "block.hbm.pneumatic_storage_clutter": "Буферное хранилище (Пневмосистема хранения)",
+    "block.hbm.pneumatic_storage_exporter": "Экспортёр (Пневмосистема хранения)",
+    "block.hbm.pneumatic_storage_importer": "Импортёр (Пневмосистема хранения)",
+    "block.hbm.pneumatic_storage_mono": "Монохранилище (Пневмосистема хранения)",
+    "container.pneumoStorageAccess": "Терминал доступа ПСХ",
+    "container.pneumoStorageClutter": "Буферное хранилище ПСХ",
+    "container.pneumoStorageExporter": "Экспортёр ПСХ",
+    "container.pneumoStorageImporter": "Импортёр ПСХ",
+    "container.pneumoStorageMono": "Монохранилище ПСХ",
+    "container.pneumoTube": "Пневмотруба"
+}

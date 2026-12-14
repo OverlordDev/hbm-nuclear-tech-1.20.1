@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "CRC"
+    ],
+    "key": {
+        "C": {
+            "tag": "forge:plates/cast_copper"
+        },
+        "R": [
+            {
+                "item": "hbm:ingot_rubber"
+            },
+            {
+                "item": "hbm:ingot_biorubber"
+            }
+        ]
+    },
+    "result": {
+        "item": "hbm:pneumatic_tube",
+        "count": 8
+    }
+}

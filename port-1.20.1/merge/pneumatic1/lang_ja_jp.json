@@ -1,0 +1,15 @@
+{
+    "block.hbm.pneumatic_tube": "空気圧輸送チューブ",
+    "block.hbm.pneumatic_tube_paintable": "塗装可能な空気圧輸送チューブ",
+    "block.hbm.pneumatic_storage_access": "空気圧倉庫ネットワーク - アクセスターミナル",
+    "block.hbm.pneumatic_storage_clutter": "空気圧倉庫ネットワーク - 汎用ストレージ",
+    "block.hbm.pneumatic_storage_exporter": "空気圧倉庫ネットワーク - 搬出ブロック",
+    "block.hbm.pneumatic_storage_importer": "空気圧倉庫ネットワーク - 搬入ブロック",
+    "block.hbm.pneumatic_storage_mono": "空気圧倉庫ネットワーク - 大容量ストレージ",
+    "container.pneumoStorageAccess": "PSN - アクセスターミナル",
+    "container.pneumoStorageClutter": "PSN - 汎用ストレージ",
+    "container.pneumoStorageExporter": "PSN - 搬出ブロック",
+    "container.pneumoStorageImporter": "PSN - 搬入ブロック",
+    "container.pneumoStorageMono": "PSN - 大容量ストレージ",
+    "container.pneumoTube": "空気圧輸送チューブ"
+}
