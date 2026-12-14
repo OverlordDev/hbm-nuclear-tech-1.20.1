@@ -481,7 +481,7 @@ public class NukeBombGameTests {
         level.addFreshEntity(nuke);
         NukeTorex.statFacStandard(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
                 NukeBombKind.MAN.radius());
-        helper.runAfterDelay(2, () -> {
+        helper.runAfterDelay(5, () -> {
             AABB box = new AABB(pos).inflate(3D);
             List<NukeExplosion> nukes = level.getEntitiesOfClass(NukeExplosion.class, box);
             List<NukeTorex> clouds = level.getEntitiesOfClass(NukeTorex.class, box);

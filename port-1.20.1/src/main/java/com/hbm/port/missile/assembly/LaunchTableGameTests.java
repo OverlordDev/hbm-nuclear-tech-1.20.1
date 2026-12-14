@@ -369,7 +369,7 @@ public class LaunchTableGameTests {
             server.getChunk(cx, cz);
         }
         // A freshly loaded chunk only exposes freshly added entities to entity getters after it becomes ticking.
-        helper.runAfterDelay(2, () -> {
+        helper.runAfterDelay(5, () -> {
             if (!nukeDispatch(helper, farBase, WarheadType.NUCLEAR, 125F, 250, true)) {
                 helper.fail("The NUCLEAR warhead did not spawn a strength 250 MK5 with fallout"); return;
             }
