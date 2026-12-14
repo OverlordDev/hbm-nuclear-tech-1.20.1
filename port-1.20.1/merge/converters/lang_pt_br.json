@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_converter_he_rf": "Conversor HE para RF",
+  "block.hbm.machine_converter_rf_he": "Conversor RF para HE",
+  "block.hbm.machine_drain": "Tubo de Drenagem",
+  "block.hbm.machine_funnel": "Funil Combinador",
+  "block.hbm.machine_funnel.desc": "Comprime itens automaticamente em uma grade de criação 2x2 ou 3x3\nTopo: Entrada\nFundo: Saída\nLado: Saída para remoção de ingredientes",
+  "container.hbm.machineFunnel": "Funil Combinador"
+}

@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_converter_he_rf": "電力変換器（HE => FE）",
+  "block.hbm.machine_converter_rf_he": "電力変換器（FE => HE）",
+  "block.hbm.machine_drain": "排水パイプ",
+  "block.hbm.machine_funnel": "結合ファンネル",
+  "block.hbm.machine_funnel.desc": "Automatically compresses items in a 2x2 or 3x3 crafting grid\nTop: Input\nBottom: Output\nSide: Output for clearing ingredients",
+  "container.hbm.machineFunnel": "結合ファンネル"
+}

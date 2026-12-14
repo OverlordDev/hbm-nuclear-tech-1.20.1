@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_converter_he_rf": "HE to RF конвертер",
+  "block.hbm.machine_converter_rf_he": "RF to HE конвертер",
+  "block.hbm.machine_drain": "Стічна труба",
+  "block.hbm.machine_funnel": "Комбінаторна воронки",
+  "block.hbm.machine_funnel.desc": "Автоматично стискає предмети в сітці крафту 2x2 або 3x3\nВгорі: Вхід\nВнизу: Вихід\nБічна сторона: Вихід для очищення інгредієнтів",
+  "container.hbm.machineFunnel": "Комбінаторна воронка"
+}

@@ -1,0 +1,8 @@
+{
+  "block.hbm.machine_converter_he_rf": "HE zu RF Konverter",
+  "block.hbm.machine_converter_rf_he": "RF zu HE Konverter",
+  "block.hbm.machine_drain": "Ausgussrohr",
+  "block.hbm.machine_funnel": "Kombinationstrichter",
+  "block.hbm.machine_funnel.desc": "Verbindet Items in einem 2x2 oder 3x3 Craftingfeld\nOben: Input\nUnten: Output\nSeite: Output für Item-Eingang",
+  "container.hbm.machineFunnel": "Kombinationstrichter"
+}
