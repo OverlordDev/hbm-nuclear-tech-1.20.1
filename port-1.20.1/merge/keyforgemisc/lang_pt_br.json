@@ -1,0 +1,15 @@
+{
+  "tile.machine_keyforge.name": "Mesa de Chaveiro",
+  "tile.machine_microwave.name": "Micro-ondas",
+  "tile.machine_rtg_grey.name": "Gerador RT",
+  "container.keyForge": "Mesa de Chaveiro",
+  "container.microwave": "Micro-ondas",
+  "container.rtg": "Gerador RT",
+  "desc.gui.keyforge.key": "O primeiro slot copiará a configuração de pinos da chave/fechadura\ne a aplicará no segundo slot.",
+  "desc.gui.keyforge.random": "O terceiro slot irá aleatorizar a configuração de pinos\nda chave/fechadura.",
+  "desc.gui.rtg.heat": "§eNível atual de calor: %s",
+  "desc.gui.rtg.pellets": "Pellets aceitos:",
+  "desc.gui.rtg.pelletPower": "%s (%s HE/tick)",
+  "item.hbm.key": "Chave",
+  "item.hbm.key_fake": "Chave Falsificada"
+}
