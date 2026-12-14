@@ -1,0 +1,11 @@
+{
+    "block.hbm.hadron_coil_alloy": "Dense Superconducting Coil",
+    "block.hbm.hadron_coil_gold": "Dense Gold Coil",
+    "block.hbm.hadron_coil_neodymium": "Dense Neodymium Coil",
+    "block.hbm.hadron_coil_magtung": "Dense 4000K Superconductor Coil",
+    "block.hbm.hadron_coil_schrabidium": "Dense Schrabidic Coil",
+    "block.hbm.hadron_coil_schrabidate": "Dense Schrabidate Coil",
+    "block.hbm.hadron_coil_starmetal": "Dense Starmetal Coil",
+    "block.hbm.hadron_coil_chlorophyte": "Dense Chlorophyte Coil",
+    "block.hbm.hadron_coil_mese": "Dense Mese Coil"
+}

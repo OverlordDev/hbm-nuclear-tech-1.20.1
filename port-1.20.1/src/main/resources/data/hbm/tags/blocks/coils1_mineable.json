@@ -1,0 +1,14 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:hadron_coil_alloy",
+        "hbm:hadron_coil_gold",
+        "hbm:hadron_coil_neodymium",
+        "hbm:hadron_coil_magtung",
+        "hbm:hadron_coil_schrabidium",
+        "hbm:hadron_coil_schrabidate",
+        "hbm:hadron_coil_starmetal",
+        "hbm:hadron_coil_chlorophyte",
+        "hbm:hadron_coil_mese"
+    ]
+}
