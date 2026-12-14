@@ -2646,5 +2646,9 @@
   "satellite.queue": "Очередь рецептов: %s",
   "satellite.ready": "ГОТОВ",
   "satellite.sensors": "Установлено ретрансляторов: %s",
-  "satellite.spent": "ИЗРАСХОДОВАН"
+  "satellite.spent": "ИЗРАСХОДОВАН",
+  "block.hbm.machine_annihilator": "Утилизатор",
+  "container.hbm.annihilator": "Утилизатор",
+  "block.hbm.machine_forcefield": "Излучатель силового поля",
+  "container.hbm.forceField": "Излучатель силового поля"
 }

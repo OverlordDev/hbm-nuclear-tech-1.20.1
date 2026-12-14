@@ -2640,5 +2640,9 @@
   "satellite.queue": "Recipes queued: %s",
   "satellite.ready": "READY",
   "satellite.sensors": "Sensor Relays installed: %s",
-  "satellite.spent": "SPENT"
+  "satellite.spent": "SPENT",
+  "block.hbm.machine_annihilator": "Annihilator",
+  "container.hbm.annihilator": "Annihilator",
+  "block.hbm.machine_forcefield": "Forcefield Emitter",
+  "container.hbm.forceField": "Forcefield Emitter"
 }

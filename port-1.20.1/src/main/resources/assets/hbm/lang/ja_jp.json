@@ -2646,5 +2646,9 @@
   "satellite.queue": "Recipes queued: %s",
   "satellite.ready": "READY",
   "satellite.sensors": "Sensor Relays installed: %s",
-  "satellite.spent": "SPENT"
+  "satellite.spent": "SPENT",
+  "block.hbm.machine_annihilator": "解体機",
+  "container.hbm.annihilator": "解体機",
+  "block.hbm.machine_forcefield": "フォースフィールド投影機",
+  "container.hbm.forceField": "フォースフィールド投影機"
 }
