@@ -1,0 +1,19 @@
+{
+  "block.hbm.machine_excavator": "Великий гірничий бур",
+  "block.hbm.barricade": "Мішки з піском",
+  "item.hbm.drillbit_steel": "Сталева бурильна головка",
+  "item.hbm.drillbit_steel_diamond": "Сталева бурильна головка (з алмазним покриттям)",
+  "item.hbm.drillbit_hss": "Бурильна головка зі швидкорізальної сталі ",
+  "item.hbm.drillbit_hss_diamond": "Бурильна головка зі швидкорізальної сталі (з алмазним покриттям)",
+  "item.hbm.drillbit_desh": "Деш бурильна головка",
+  "item.hbm.drillbit_desh_diamond": "Деш бурильна головка (з алмазним покриттям)",
+  "item.hbm.drillbit_tcalloy": "Бурильна головка з технецієвої сталі",
+  "item.hbm.drillbit_tcalloy_diamond": "Бурильна головка з технецієвої сталі (з алмазним покриттям)",
+  "item.hbm.drillbit_ferro": "Фероуранова бурильна головка",
+  "item.hbm.drillbit_ferro_diamond": "Фероуранова бурильна головка (з алмазним покриттям)",
+  "excavator.drill": "перемикач бура",
+  "excavator.crusher": "Перемикач подрібнювача",
+  "excavator.walling": "Перемикач будівництва стін",
+  "excavator.veinminer": "Перемикач жилкового майнера",
+  "excavator.silktouch": "Перемикач шовкового дотику"
+}

@@ -1,0 +1,19 @@
+{
+  "block.hbm.machine_excavator": "Large Mining Drill",
+  "block.hbm.barricade": "Sand Bags",
+  "item.hbm.drillbit_steel": "Steel Drillbit",
+  "item.hbm.drillbit_steel_diamond": "Steel Drillbit (Diamond-Tipped)",
+  "item.hbm.drillbit_hss": "High-Speed Steel Drillbit",
+  "item.hbm.drillbit_hss_diamond": "High-Speed Steel Drillbit (Diamond-Tipped)",
+  "item.hbm.drillbit_desh": "Desh Drillbit",
+  "item.hbm.drillbit_desh_diamond": "Desh Drillbit (Diamond-Tipped)",
+  "item.hbm.drillbit_tcalloy": "Technetium Steel Drillbit",
+  "item.hbm.drillbit_tcalloy_diamond": "Technetium Steel Drillbit (Diamond-Tipped)",
+  "item.hbm.drillbit_ferro": "Ferrouranium Drillbit",
+  "item.hbm.drillbit_ferro_diamond": "Ferrouranium Drillbit (Diamond-Tipped)",
+  "excavator.drill": "Toggle Drill",
+  "excavator.crusher": "Toggle Crusher",
+  "excavator.walling": "Toggle Walling",
+  "excavator.veinminer": "Toggle Vein Miner",
+  "excavator.silktouch": "Toggle Silk Touch"
+}

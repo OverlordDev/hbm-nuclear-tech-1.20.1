@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:drillbit_hss"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_diamond"
+      },
+      "count": 24
+    }
+  ],
+  "output": {
+    "item": "hbm:drillbit_hss_diamond"
+  },
+  "duration": 100,
+  "power": 100
+}

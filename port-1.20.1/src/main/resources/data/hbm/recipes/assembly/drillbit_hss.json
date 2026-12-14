@@ -1,0 +1,33 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/durasteel"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/titanium"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:drillbit_hss"
+  },
+  "duration": 100,
+  "power": 100
+}

@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/tcalloy"
+      },
+      "count": 20
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_desh"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:drillbit_tcalloy"
+  },
+  "duration": 100,
+  "power": 100
+}
