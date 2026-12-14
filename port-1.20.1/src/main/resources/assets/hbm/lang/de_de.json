@@ -3051,5 +3051,16 @@
   "item.hbm.scrumpy": "Flasche Scrumpy",
   "item.hbm.gem_alexandrite": "Alexandrit",
   "item.hbm.blueprint_folder_discover": "Blaupausenbuch",
-  "trait.tile.depth": "Kann nur durch Explosionen zerstört werden"
+  "trait.tile.depth": "Kann nur durch Explosionen zerstört werden",
+  "block.hbm.machine_transformer": "10k-20Hz-Transformator",
+  "block.hbm.substation": "Umspannwerk",
+  "block.hbm.red_connector": "Stromverbindungsstück",
+  "block.hbm.red_connector_super": "Schwerlast-Stromverbindungsstück",
+  "block.hbm.red_pylon": "Strommasten",
+  "block.hbm.red_pylon_steel": "Steel Electricity Pylon",
+  "block.hbm.cable_switch": "Stromschalter",
+  "block.hbm.cable_diode": "Rote Kupferdiode",
+  "block.hbm.cable_detector": "Redstone-Stromschalter",
+  "block.hbm.network_separator": "Netzwerk-Trenner",
+  "item.hbm.wiring_red_copper": "Kabeltrommel"
 }

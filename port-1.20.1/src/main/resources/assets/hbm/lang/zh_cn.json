@@ -3051,5 +3051,16 @@
   "item.hbm.scrumpy": "一瓶烈性苹果酒",
   "item.hbm.gem_alexandrite": "亚历山大变石",
   "item.hbm.blueprint_folder_discover": "蓝图册",
-  "trait.tile.depth": "只能被爆炸破坏"
+  "trait.tile.depth": "只能被爆炸破坏",
+  "block.hbm.machine_transformer": "10k-20Hz变频器",
+  "block.hbm.substation": "变电站",
+  "block.hbm.red_connector": "电力连接器",
+  "block.hbm.red_connector_super": "大型电力连接器",
+  "block.hbm.red_pylon": "电线杆",
+  "block.hbm.red_pylon_steel": "钢制电线杆",
+  "block.hbm.cable_switch": "电源开关",
+  "block.hbm.cable_diode": "紫铜二极管",
+  "block.hbm.cable_detector": "红石电源开关",
+  "block.hbm.network_separator": "Network Separator",
+  "item.hbm.wiring_red_copper": "电缆卷"
 }

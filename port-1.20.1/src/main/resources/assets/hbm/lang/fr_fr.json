@@ -3031,5 +3031,16 @@
   "item.hbm.scrumpy": "Bottle of Scrumpy",
   "item.hbm.gem_alexandrite": "Alexandrite",
   "item.hbm.blueprint_folder_discover": "Blueprint Booklet",
-  "trait.tile.depth": "Can only be destroyed by explosions"
+  "trait.tile.depth": "Can only be destroyed by explosions",
+  "block.hbm.machine_transformer": "Transformateur",
+  "block.hbm.substation": "Substation",
+  "block.hbm.red_connector": "Electricity Connector",
+  "block.hbm.red_connector_super": "Heavy Duty Electricity Connector",
+  "block.hbm.red_pylon": "Pôle électrique",
+  "block.hbm.red_pylon_steel": "Steel Electricity Pylon",
+  "block.hbm.cable_switch": "Power Switch",
+  "block.hbm.cable_diode": "Red Copper Diode",
+  "block.hbm.cable_detector": "Redstone Power Switch",
+  "block.hbm.network_separator": "Network Separator",
+  "item.hbm.wiring_red_copper": "Tambour de câble"
 }
