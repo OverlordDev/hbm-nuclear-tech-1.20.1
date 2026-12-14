@@ -3,6 +3,7 @@ package com.hbm.port.block.crate;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.block.drone.DroneLinkable;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import javax.annotation.Nullable;
@@ -30,10 +31,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * Port of {@code TileEntityDroneCrate}: 18 item slots, one fluid identifier slot, a 64,000 mB tank,
  * a link target ({@code pos} int array, default -1/-1/-1) and the original item/fluid mode flags.
  * The tank takes its type from slot 18 every tick, exactly like {@code FluidTank.setType(18, slots)}.
- * {@code EntityDeliveryDrone} and {@code ItemDroneLinker} are not ported yet; {@link #getPoint()} and
- * {@link #setNextTarget(int, int, int)} keep the link endpoint contract for those slices.
+ * Implements the transport link endpoint contract for the drone linker.
  */
-final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, DroneLinkable {
     /** {@code new TileEntityDroneCrate(): super(19)}. */
     public static final int SLOTS = 19;
     /** {@code new FluidTank(Fluids.NONE, 64_000)}. */
@@ -113,12 +113,12 @@ final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, Me
     /// DRONE LINK ENDPOINT ///
 
     /** {@code TileEntityDroneCrate.getPoint()}: the block above the crate. */
-    BlockPos getPoint() {
+    @Override public BlockPos getPoint() {
         return new BlockPos(worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ());
     }
 
     /** {@code TileEntityDroneCrate.setNextTarget}: stores the waypoint the drones fly to. */
-    void setNextTarget(int x, int y, int z) {
+    @Override public void setNextTarget(int x, int y, int z) {
         nextX = x;
         nextY = y;
         nextZ = z;

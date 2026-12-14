@@ -1,0 +1,11 @@
+{
+    "block.hbm.drone_dock": "物流用ドローンドック",
+    "block.hbm.drone_crate_provider": "物流用供給クレート",
+    "block.hbm.drone_crate_requester": "物流用要求クレート",
+    "block.hbm.drone_waypoint": "輸送用ドローンウェイポイント",
+    "block.hbm.drone_waypoint_request": "物流用ドローンウェイポイント",
+    "item.hbm.drone_linker": "輸送用ドローンリンク機",
+    "container.hbm.droneDock": "ドック",
+    "container.hbm.droneProvider": "供給器",
+    "container.hbm.droneRequester": "要求器"
+}

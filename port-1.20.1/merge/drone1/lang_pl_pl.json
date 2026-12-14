@@ -1,0 +1,11 @@
+{
+    "block.hbm.drone_dock": "Logistics Drone Dock",
+    "block.hbm.drone_crate_provider": "Logistics Provider Crate",
+    "block.hbm.drone_crate_requester": "Logistics Requester Crate",
+    "block.hbm.drone_waypoint": "Transport Drone Waypoint",
+    "block.hbm.drone_waypoint_request": "Logistics Drone Waypoint",
+    "item.hbm.drone_linker": "Transport Drone Linker",
+    "container.hbm.droneDock": "Dock",
+    "container.hbm.droneProvider": "Provider",
+    "container.hbm.droneRequester": "Requester"
+}

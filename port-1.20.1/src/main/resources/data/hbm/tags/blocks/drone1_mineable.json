@@ -1,0 +1,8 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:drone_dock",
+        "hbm:drone_crate_provider",
+        "hbm:drone_crate_requester"
+    ]
+}
