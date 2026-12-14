@@ -1,0 +1,8 @@
+newmtl Screen
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hbm:block/deco2/crt_broken
+newmtl Monitor
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hbm:block/deco2/crt_broken

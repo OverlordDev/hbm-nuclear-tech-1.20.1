@@ -2,6 +2,7 @@ package com.hbm.port.machine.anvil;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.block.deco2.PropRecycling;
 import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.item.food.FoodRegistration;
@@ -69,8 +70,23 @@ public final class AnvilRecipes {
         return getConstruction();
     }
 
+    /** Append optional block recycling after the original catalog so packet indices stay stable. */
+    public static List<AnvilConstructionRecipe> availableRecipes() {
+        return Available.RECIPES;
+    }
+
+    private static final class Available {
+        static final List<AnvilConstructionRecipe> RECIPES = combine();
+
+        private static List<AnvilConstructionRecipe> combine() {
+            List<AnvilConstructionRecipe> recipes = new ArrayList<>(getConstruction());
+            recipes.addAll(PropRecycling.recipes());
+            return List.copyOf(recipes);
+        }
+    }
+
     public static int indexOf(AnvilConstructionRecipe recipe) {
-        return getConstruction().indexOf(recipe);
+        return availableRecipes().indexOf(recipe);
     }
 
     public static void register() {

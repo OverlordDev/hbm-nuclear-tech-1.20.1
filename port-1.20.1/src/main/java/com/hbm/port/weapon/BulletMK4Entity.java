@@ -393,6 +393,7 @@ public class BulletMK4Entity extends Projectile {
             this.discard();
             return;
         }
+        com.hbm.port.block.deco2.Deco2PropsRegistration.breakScreen(level(), hit.getBlockPos());
         if (this.tryRicochet(hit, config)) return;
         this.discard();
     }

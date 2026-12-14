@@ -1,0 +1,21 @@
+{
+    "block.hbm.deco_crt": "Old CRT Screen",
+    "block.hbm.deco_crt_broken": "Old CRT Screen",
+    "block.hbm.deco_crt_blinking": "Old CRT Screen",
+    "block.hbm.deco_crt_bsod": "Old CRT Screen",
+    "block.hbm.deco_toaster": "Broken Toaster",
+    "block.hbm.deco_toaster_steel": "Broken Toaster",
+    "block.hbm.deco_toaster_wood": "Broken Toaster",
+    "block.hbm.deco_computer": "IBM Personal Computer 300PL",
+    "block.hbm.filing_cabinet": "Dusty Filing Cabinet",
+    "block.hbm.filing_cabinet_steel": "Steel Filing Cabinet",
+    "block.hbm.skeleton_holder": "Oh, that's a dead guy",
+    "block.hbm.snowglobe": "Snowglobe",
+    "block.hbm.snowglobe_rivetcity": "Snowglobe",
+    "block.hbm.snowglobe_tenpennytower": "Snowglobe",
+    "block.hbm.snowglobe_lucky38": "Snowglobe",
+    "block.hbm.snowglobe_sierramadre": "Snowglobe",
+    "block.hbm.snowglobe_prydwen": "Snowglobe",
+    "block.hbm.pedestal": "Pedestal",
+    "container.hbm.file_cabinet": "Szafka na akta"
+}

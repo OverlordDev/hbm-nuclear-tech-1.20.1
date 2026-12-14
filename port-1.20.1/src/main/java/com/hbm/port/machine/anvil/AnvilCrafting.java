@@ -27,7 +27,7 @@ public final class AnvilCrafting {
      * @return true if at least one craft was performed
      */
     public static boolean craft(Player player, int tier, int recipeIndex, int mode) {
-        List<AnvilConstructionRecipe> recipes = AnvilRecipes.getConstruction();
+        List<AnvilConstructionRecipe> recipes = AnvilRecipes.availableRecipes();
         if (recipeIndex < 0 || recipeIndex >= recipes.size()) return false;
         AnvilConstructionRecipe recipe = recipes.get(recipeIndex);
         if (!recipe.isTierValid(tier)) return false;

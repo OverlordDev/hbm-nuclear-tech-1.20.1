@@ -1,0 +1,12 @@
+newmtl Lucky38
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hbm:block/deco2/snowglobe_features
+newmtl Glass
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hbm:block/deco2/snowglobe_glass
+newmtl Socket
+Ka 0 0 0
+Kd 1 1 1
+map_Kd hbm:block/deco2/snowglobe

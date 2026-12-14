@@ -1,0 +1,21 @@
+{
+    "block.hbm.deco_crt": "Старий ЕПТ екран",
+    "block.hbm.deco_crt_broken": "Старий ЕПТ екран",
+    "block.hbm.deco_crt_blinking": "Старий ЕПТ екран",
+    "block.hbm.deco_crt_bsod": "Старий ЕПТ екран",
+    "block.hbm.deco_toaster": "Зламаний тостер",
+    "block.hbm.deco_toaster_steel": "Зламаний тостер",
+    "block.hbm.deco_toaster_wood": "Зламаний тостер",
+    "block.hbm.deco_computer": "Персональний комп'ютер IBM PC 300PL",
+    "block.hbm.filing_cabinet": "Запилена картотечна шафа",
+    "block.hbm.filing_cabinet_steel": "Сталева картотечна шафа",
+    "block.hbm.skeleton_holder": "О, це мертвий хлопець",
+    "block.hbm.snowglobe": "Снігова куля",
+    "block.hbm.snowglobe_rivetcity": "Снігова куля",
+    "block.hbm.snowglobe_tenpennytower": "Снігова куля",
+    "block.hbm.snowglobe_lucky38": "Снігова куля",
+    "block.hbm.snowglobe_sierramadre": "Снігова куля",
+    "block.hbm.snowglobe_prydwen": "Снігова куля",
+    "block.hbm.pedestal": "П'єдестал",
+    "container.hbm.file_cabinet": "Картотечна шафа"
+}

@@ -1,0 +1,68 @@
+{
+    "variants": {
+        "rotation=0": {
+            "model": "hbm:block/deco2/snowglobe_lucky38",
+            "y": 0
+        },
+        "rotation=1": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_1",
+            "y": 0
+        },
+        "rotation=2": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_2",
+            "y": 0
+        },
+        "rotation=3": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_3",
+            "y": 0
+        },
+        "rotation=4": {
+            "model": "hbm:block/deco2/snowglobe_lucky38",
+            "y": 90
+        },
+        "rotation=5": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_1",
+            "y": 90
+        },
+        "rotation=6": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_2",
+            "y": 90
+        },
+        "rotation=7": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_3",
+            "y": 90
+        },
+        "rotation=8": {
+            "model": "hbm:block/deco2/snowglobe_lucky38",
+            "y": 180
+        },
+        "rotation=9": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_1",
+            "y": 180
+        },
+        "rotation=10": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_2",
+            "y": 180
+        },
+        "rotation=11": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_3",
+            "y": 180
+        },
+        "rotation=12": {
+            "model": "hbm:block/deco2/snowglobe_lucky38",
+            "y": 270
+        },
+        "rotation=13": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_1",
+            "y": 270
+        },
+        "rotation=14": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_2",
+            "y": 270
+        },
+        "rotation=15": {
+            "model": "hbm:block/deco2/snowglobe_lucky38_3",
+            "y": 270
+        }
+    }
+}
