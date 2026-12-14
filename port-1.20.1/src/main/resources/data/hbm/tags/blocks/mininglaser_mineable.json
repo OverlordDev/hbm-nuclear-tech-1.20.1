@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_mining_laser",
+    "hbm:machine_mining_laser_part"
+  ]
+}
