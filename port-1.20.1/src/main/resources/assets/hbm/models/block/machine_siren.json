@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "side": "hbm:block/machines7/machine_siren",
+        "end": "hbm:block/machines7/block_steel"
+    }
+}

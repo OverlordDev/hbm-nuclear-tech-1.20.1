@@ -1,0 +1,30 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "SIS",
+        "ICI",
+        "SRS"
+    ],
+    "key": {
+        "S": {
+            "tag": "forge:plates/steel"
+        },
+        "I": [
+            {
+                "item": "hbm:ingot_biorubber"
+            },
+            {
+                "item": "hbm:ingot_rubber"
+            }
+        ],
+        "C": {
+            "item": "hbm:circuit_vacuum_tube"
+        },
+        "R": {
+            "tag": "forge:dusts/redstone"
+        }
+    },
+    "result": {
+        "item": "hbm:machine_siren"
+    }
+}

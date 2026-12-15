@@ -1,0 +1,11 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:machine_conveyor_press",
+        "hbm:machine_siren",
+        "hbm:machine_storage_drum",
+        "hbm:machine_supercomputer",
+        "hbm:machine_tape_drive",
+        "hbm:piston_inserter"
+    ]
+}
