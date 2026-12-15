@@ -6,6 +6,9 @@
     "hbm:taint",
     "hbm:cloud",
     "hbm:pc",
-    "hbm:digamma"
+    "hbm:digamma",
+    "hbm:monoxide",
+    "hbm:asbestos",
+    "hbm:blacklung"
   ]
 }

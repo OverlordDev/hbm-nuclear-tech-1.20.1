@@ -1,0 +1,17 @@
+{
+  "block.hbm.chlorine_gas": "Chlorine Gas",
+  "block.hbm.gas_asbestos": "Airborne Asbestos Particles",
+  "block.hbm.gas_coal": "Airborne Coal Dust",
+  "block.hbm.gas_explosive": "Explosive Gas",
+  "block.hbm.gas_flammable": "Flammable Gas",
+  "block.hbm.gas_meltdown": "Meltdown Gas",
+  "block.hbm.gas_monoxide": "Carbon Monoxide",
+  "block.hbm.gas_radon": "Radon Gas",
+  "block.hbm.gas_radon_dense": "Dense Radon Gas",
+  "block.hbm.gas_radon_tomb": "Tomb Gas",
+  "death.attack.asbestos": "%1$s ma obecnie prawo do rekompensaty finansowej.",
+  "death.attack.blacklung": "%1$s died from black lung disease.",
+  "death.attack.monoxide": "%1$s zapomniał wymienić baterie w czujniku czadu.",
+  "info.asbestos": "Moje płuca płoną.",
+  "info.coaldust": "Trudno tu oddychać."
+}

@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "dormant=false": {
+            "model": "hbm:block/gas_meltdown"
+        },
+        "dormant=true": {
+            "model": "hbm:block/gas_meltdown"
+        }
+    }
+}

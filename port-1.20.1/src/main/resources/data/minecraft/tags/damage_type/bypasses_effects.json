@@ -2,6 +2,9 @@
   "replace": false,
   "values": [
     "hbm:cloud",
-    "hbm:pc"
+    "hbm:pc",
+    "hbm:monoxide",
+    "hbm:asbestos",
+    "hbm:blacklung"
   ]
 }
