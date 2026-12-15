@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_elevator": "貨物エレベーター",
+    "block.hbm.seal_controller": "サイロハッチ開閉器",
+    "block.hbm.seal_frame": "サイロハッチフレーム",
+    "block.hbm.seal_hatch": "サイロハッチ",
+    "block.hbm.sliding_blast_door": "スライド式耐爆ドア",
+    "block.hbm.sliding_seal_door": "スライド式密閉ドア",
+    "block.hbm.transition_seal": "遷移開閉密閉扉",
+    "block.hbm.vault_door": "Vault-Tec製耐爆ドア",
+    "block.hbm.water_door": "防水ドア"
+}

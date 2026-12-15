@@ -1,0 +1,51 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:plates/steel"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "tag": "forge:ingots/tungsten"
+            },
+            "count": 8
+        },
+        {
+            "ingredient": {
+                "item": "hbm:reinforced_glass"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": [
+                {
+                    "item": "hbm:ingot_rubber"
+                },
+                {
+                    "item": "hbm:ingot_biorubber"
+                }
+            ],
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "item": "hbm:bolt_dura_steel"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "item": "hbm:motor"
+            },
+            "count": 2
+        }
+    ],
+    "output": {
+        "item": "hbm:sliding_blast_door"
+    },
+    "duration": 200,
+    "power": 100
+}

@@ -1,0 +1,28 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:ingots/durasteel"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "tag": "forge:plates/cast_steel"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "tag": "forge:wires/dense/mingrade"
+            },
+            "count": 1
+        }
+    ],
+    "output": {
+        "item": "hbm:seal_frame"
+    },
+    "duration": 100,
+    "power": 100
+}

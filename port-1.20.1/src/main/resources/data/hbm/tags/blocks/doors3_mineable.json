@@ -1,0 +1,14 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:cargo_elevator",
+        "hbm:seal_controller",
+        "hbm:seal_frame",
+        "hbm:seal_hatch",
+        "hbm:sliding_blast_door",
+        "hbm:sliding_seal_door",
+        "hbm:transition_seal",
+        "hbm:vault_door",
+        "hbm:water_door"
+    ]
+}

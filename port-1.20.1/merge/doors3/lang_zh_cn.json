@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_elevator": "货梯",
+    "block.hbm.seal_controller": "发射井舱门开关",
+    "block.hbm.seal_frame": "发射井舱门框架",
+    "block.hbm.seal_hatch": "发射井舱门",
+    "block.hbm.sliding_blast_door": "滑动防爆门",
+    "block.hbm.sliding_seal_door": "滑动密封门",
+    "block.hbm.transition_seal": "巨型安全门",
+    "block.hbm.vault_door": "避难所防爆门",
+    "block.hbm.water_door": "水闸门"
+}

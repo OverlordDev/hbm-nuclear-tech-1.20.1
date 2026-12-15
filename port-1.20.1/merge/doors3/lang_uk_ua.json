@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_elevator": "Вантажний ліфт",
+    "block.hbm.seal_controller": "Відкривач люка пускової шахти",
+    "block.hbm.seal_frame": "Рама люка пускової шахти",
+    "block.hbm.seal_hatch": "Люк пускової шахти",
+    "block.hbm.sliding_blast_door": "Розсувні захисні двері",
+    "block.hbm.sliding_seal_door": "Розсувні герметичні двері",
+    "block.hbm.transition_seal": "Транзитний люк",
+    "block.hbm.vault_door": "Двері сховища Волт-Тек",
+    "block.hbm.water_door": "Герметичні двері"
+}

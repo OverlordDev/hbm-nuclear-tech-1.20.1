@@ -93,7 +93,7 @@ public final class GenericDoorEntity extends BlockEntity {
     private void setOpen(int index, boolean open) {
         BlockPos pos = position(index);
         BlockState block = level.getBlockState(pos);
-        if (block.is(getBlockState().getBlock()) && block.getValue(GenericDoorBlock.PART) == index
+        if (block.is(getBlockState().getBlock()) && block.getValue(((GenericDoorBlock) block.getBlock()).part()) == index
                 && block.getValue(GenericDoorBlock.OPEN) != open) {
             level.setBlock(pos, block.setValue(GenericDoorBlock.OPEN, open), Block.UPDATE_ALL);
         }
@@ -107,9 +107,17 @@ public final class GenericDoorEntity extends BlockEntity {
         }
         boolean opening = state == OPENING;
         if (opening || state == CLOSING) {
+            if (!level.isClientSide && type == DoorType.VAULT_DOOR) {
+                boolean scrape = ticks == (opening ? 0 : 30);
+                if (scrape || ticks >= 45 && ticks <= 115 && ticks % 10 == 5) {
+                    level.playSound(null, worldPosition, HbmSounds.get(scrape ? "block.vaultScrapeNew" : "block.vaultThudNew"),
+                            net.minecraft.sounds.SoundSource.BLOCKS, 1, 1);
+                }
+            }
             ticks = Math.max(0, Math.min(type.ticks, ticks + (opening ? 1 : -1)));
             if (level.isClientSide) return;
             float progress = type.offset == 0 ? (float) ticks / type.ticks : ticks == 20 ? Float.NaN : ticks < 20 ? 0 : 1;
+            if (type == DoorType.WATER_DOOR) progress = net.minecraft.util.Mth.clamp((ticks - 35) / 5F, 0, 1);
             for (int i = 1; i < type.cells.size(); i++) {
                 float threshold = type.threshold(type.cells.get(i));
                 if (threshold < 0 || (opening ? threshold > progress : threshold < progress)) continue;

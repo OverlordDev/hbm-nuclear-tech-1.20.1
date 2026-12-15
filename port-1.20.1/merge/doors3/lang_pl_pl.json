@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_elevator": "Cargo Elevator",
+    "block.hbm.seal_controller": "Silo Hatch Opener",
+    "block.hbm.seal_frame": "Silo Hatch Frame",
+    "block.hbm.seal_hatch": "Silo Hatch",
+    "block.hbm.sliding_blast_door": "Sliding Blast Door",
+    "block.hbm.sliding_seal_door": "Sliding Seal Door",
+    "block.hbm.transition_seal": "Transition Seal",
+    "block.hbm.vault_door": "Vault-Tec Blast Door",
+    "block.hbm.water_door": "Water Door"
+}

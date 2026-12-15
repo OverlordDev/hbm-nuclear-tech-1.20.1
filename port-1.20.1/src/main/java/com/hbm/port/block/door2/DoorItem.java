@@ -4,8 +4,8 @@ import java.util.function.Consumer;
 import net.minecraft.world.item.BlockItem;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
-final class DoorItem extends BlockItem {
-    DoorItem(GenericDoorBlock block) {
+public final class DoorItem extends BlockItem {
+    public DoorItem(net.minecraft.world.level.block.Block block) {
         super(block, new Properties());
     }
 

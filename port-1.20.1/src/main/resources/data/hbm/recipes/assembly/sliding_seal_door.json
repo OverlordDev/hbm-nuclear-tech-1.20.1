@@ -1,0 +1,40 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:plates/steel"
+            },
+            "count": 12
+        },
+        {
+            "ingredient": {
+                "item": "hbm:plate_polymer"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "item": "hbm:motor"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "item": "hbm:bolt_dura_steel"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "tag": "forge:dyes/white"
+            },
+            "count": 2
+        }
+    ],
+    "output": {
+        "item": "hbm:sliding_seal_door"
+    },
+    "duration": 200,
+    "power": 100
+}
