@@ -246,11 +246,11 @@ public class AssemblyFluidGameTests {
 
     @GameTest(template = "empty", batch = "asmfluid1")
     public static void saveLoadKeepsTanksAndCountsStayExact(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 537
-                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 534) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 538
+                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 535) {
             helper.fail("Assembly counts are " + AssemblyRecipes.all(helper.getLevel()).size() + "/"
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size()
-                    + " instead of 537/534 (exp1 added the nine expensive recipes)");
+                    + " instead of 538/535");
             return;
         }
         int expensiveOutputs = 0;

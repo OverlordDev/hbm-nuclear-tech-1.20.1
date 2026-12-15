@@ -1,0 +1,17 @@
+mobs1 verification run
+Command (in wt-mobs1\port-1.20.1, after deleting run\world):
+  .\gradlew.bat build runGameTestServer --console=plain
+
+Result: BUILD SUCCESSFUL in 11m 31s, exit code 0.
+
+Relevant log lines:
+[22:24:12] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mobs1:1' (15 tests)...
+[22:24:33] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2214 GAME TESTS COMPLETE ======================
+BUILD SUCCESSFUL in 11m 31s
+
+No "required tests failed" section was printed: all 2214 tests passed, including the 15 new
+mobs1 tests and the previously flaky nukeentitiesbecomevisibleafterthechunkticks. Earlier
+iterations of this slice failed only the new mobs1 tests listed in NOTES.md (client-class
+loading on the dedicated server, BOT body speed expectation, parallel-batch nuke interference);
+those were fixed and removed from this final run. Full logs were deleted after extracting this
+summary, per the slice cleanup requirement.
