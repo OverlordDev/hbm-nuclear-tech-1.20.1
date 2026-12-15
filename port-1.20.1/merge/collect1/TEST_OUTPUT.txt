@@ -1,0 +1,533 @@
+Starting a Gradle Daemon, 4 busy and 1 incompatible and 7 stopped Daemons could not be reused, use --status for details
+Parallel Configuration Cache is an incubating feature.
+Configuration on demand is an incubating feature.
+Minecraft Maven is up-to-date, took 0:00.798
+Reusing configuration cache.
+> Task :processTestResources NO-SOURCE
+> Task :slimeLauncherMetadataForForge UP-TO-DATE
+> Task :processResources
+
+> Task :compileJava
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\AssetGapContentGameTests.java:46: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, name);
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\barbwire\BarbedWire.java:29: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    static final ResourceKey<DamageType> PC = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation(HbmPort.MOD_ID, "pc"));
+                                                                                         ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\ExplosivesGameTests.java:558: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\multi\ChlorineMistEntity.java:67: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            new ResourceLocation(HbmPort.MOD_ID, "cloud"));
+            ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\multi\BombMultiGameTests.java:999: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\multi\BombMultiScreen.java:24: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final ResourceLocation TEXTURE = new ResourceLocation(HbmPort.MOD_ID,
+                                                   ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBomb2Kind.java:105: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation("hbm", "textures/gui/weapon/" + this.guiTexture + ".png");
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeCustomNuke.java:181: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", id));
+                                          ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBomb2GameTests.java:979: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", id));
+                                          ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBomb2GameTests.java:1021: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBomb2Registration.java:180: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            SoundEvent.createVariableRangeEvent(new ResourceLocation("hbm", "weapon.fstbmb_ping"));
+                                                ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBomb2Registration.java:183: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            SoundEvent.createVariableRangeEvent(new ResourceLocation("hbm", "weapon.fstbmb_start"));
+                                                ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBomb2Screen.java:25: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation UTILITY = new ResourceLocation("hbm", "textures/gui/gui_utility.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBomb2Screen.java:26: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation MIKE_SCHEMATIC = new ResourceLocation("hbm",
+                                                           ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBombKind.java:69: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation("hbm", "textures/gui/weapon/" + this.guiTexture + ".png");
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBombGameTests.java:606: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\bomb\nuke\NukeBombScreen.java:21: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation UTILITY = new ResourceLocation("hbm", "textures/gui/gui_utility.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\cm\CustomMachineGameTests.java:77: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Block block() { return ForgeRegistries.BLOCKS.getValue(new ResourceLocation(HbmPort.MOD_ID, this.id)); }
+                                                               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\cm\CustomMachineGameTests.java:78: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Item item() { return ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, this.id)); }
+                                                            ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\cm\CustomMachineGameTests.java:109: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\coils\HadronCoilsGameTests.java:56: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\collect\CollectRegistration.java:47: warning: [removal] get() in FMLJavaModLoadingContext has been deprecated and marked for removal
+        register(FMLJavaModLoadingContext.get().getModEventBus());
+                                         ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\colored\ColoredConcreteGameTests.java:46: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (!BuiltInRegistries.BLOCK.getKey(block).equals(new ResourceLocation(HbmPort.MOD_ID, name))) {
+                                                              ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\colored\ColoredConcreteGameTests.java:88: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                          ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\colored\ColoredConcreteGameTests.java:120: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                          ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\conveyor\ConveyorGameTests.java:58: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                .equals(new ResourceLocation(HbmPort.MOD_ID, "entity_c_item"))) {
+                        ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\conveyor\ConveyorGameTests.java:493: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    .byKey(new ResourceLocation(HbmPort.MOD_ID, BuiltInRegistries.BLOCK.getKey(block).getPath()))
+                           ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\conveyor\ConveyorGameTests.java:518: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        ResourceLocation location = new ResourceLocation(HbmPort.MOD_ID, id);
+                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneBoxerScreen.java:12: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_crane_boxer.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CranePatternMatcher.java:88: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        TagKey<Item> key = TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(mode));
+                                                                                        ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneExtractorScreen.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_crane_ejector.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:58: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        TagKey<Block> pickaxe = TagKey.create(Registries.BLOCK, new ResourceLocation("hbm", "cranes_mineable"));
+                                                                ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:62: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (!BuiltInRegistries.BLOCK.getKey(block).equals(new ResourceLocation("hbm", ids[i]))) {
+                                                              ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:77: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (!block.getLootTable().equals(new ResourceLocation("hbm", "blocks/" + ids[i]))) {
+                                             ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:80: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (!(BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", ids[i])) instanceof CraneBlockItem)
+                                             ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:81: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                    || BuiltInRegistries.ITEM.containsKey(new ResourceLocation("hbm", ids[i] + "_part"))) {
+                                                          ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:83: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                        + BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", ids[i])).getClass().getName()); return;
+                                                     ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:88: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (ForgeRegistries.MENU_TYPES.getValue(new ResourceLocation("hbm", menu)) == null) {
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:92: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        if (ForgeRegistries.MENU_TYPES.getValue(new ResourceLocation("hbm", "crane_splitter")) != null
+                                                ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:93: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                || ForgeRegistries.MENU_TYPES.getValue(new ResourceLocation("hbm", "crane_partitioner")) != null) {
+                                                       ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGameTests.java:111: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        if (!BuiltInRegistries.ITEM.getKey(item).equals(new ResourceLocation("hbm", id))) {
+                                                        ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneGrabberScreen.java:12: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_crane_grabber.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneInserterScreen.java:12: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_crane_inserter.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneRouterScreen.java:15: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_crane_router.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crane\CraneUnboxerScreen.java:11: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_crane_unboxer.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\Crate2GameTests.java:51: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        ResourceLocation key = new ResourceLocation("hbm", id);
+                               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\Crate2GameTests.java:67: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", id));
+                                                   ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\Crate2GameTests.java:101: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", WEAPON_IDS[i]));
+                                                       ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\Crate2GameTests.java:179: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("hbm", "crate_supply"));
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\Crate2GameTests.java:243: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("hbm", "crate_tungsten"));
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\Crate2GameTests.java:289: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("hbm", "crate_tungsten"));
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\Crate2GameTests.java:352: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("hbm", "drone_crate"));
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\Crate2GameTests.java:406: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("hbm", "drone_crate"));
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\TungstenCrateEntity.java:94: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", id));
+                                                   ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\CrateGameTests.java:37: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        ResourceLocation key = new ResourceLocation("hbm", id);
+                               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\CrateLoot.java:34: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        var item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", id));
+                                                  ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\CrateRegistration.java:69: warning: [removal] get() in ModLoadingContext has been deprecated and marked for removal
+        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, CONFIG.build(), "hbm-crates.toml");
+                         ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\CrateScreen.java:35: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        texture = new ResourceLocation("hbm", base + ".png");
+                  ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\CrateScreen.java:36: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        hotTexture = tungsten ? new ResourceLocation("hbm", base + "_hot.png") : texture;
+                                ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\crate\DroneCrateScreen.java:19: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_crate_drone.png");
+                                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco2GameTests.java:95: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (!BuiltInRegistries.BLOCK.getKey(block).equals(new ResourceLocation(HbmPort.MOD_ID, name))) {
+                                                              ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco2GameTests.java:143: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(HbmPort.MOD_ID, name));
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco2GameTests.java:415: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                        'U', BuiltInRegistries.ITEM.get(new ResourceLocation(HbmPort.MOD_ID, "billet_u238"))),
+                                                        ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco2GameTests.java:459: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        if (BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(HbmPort.MOD_ID, "brick_asbestos"))) {
+                                                ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco2GameTests.java:473: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(HbmPort.MOD_ID, (String) entry[0]));
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco2GameTests.java:490: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco2GameTests.java:505: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco3GameTests.java:138: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (!BuiltInRegistries.BLOCK.getKey(block).equals(new ResourceLocation(HbmPort.MOD_ID, name))) {
+                                                              ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco3GameTests.java:175: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            TagKey<Block> local = TagKey.create(Registries.BLOCK, new ResourceLocation(HbmPort.MOD_ID, "deco_" + tool));
+                                                                  ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco3GameTests.java:304: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            Block block = BuiltInRegistries.BLOCK.get(new ResourceLocation(HbmPort.MOD_ID, name));
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco3GameTests.java:390: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                Map.of('R', BuiltInRegistries.ITEM.get(new ResourceLocation(HbmPort.MOD_ID, "rbmk_blank"))),
+                                                       ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco3GameTests.java:472: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco3GameTests.java:487: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\DecoGameTests.java:75: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (!BuiltInRegistries.BLOCK.getKey(block).equals(new ResourceLocation(HbmPort.MOD_ID, name))) {
+                                                              ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\DecoGameTests.java:243: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                .byKey(new ResourceLocation(HbmPort.MOD_ID, "basalt_smooth_from_smelting"))
+                       ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\DecoGameTests.java:271: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, id))
+                                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\SlabGameTests.java:36: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name)).orElse(null);
+                                                                          ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\StairsGameTests.java:36: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            Recipe<?> recipe = helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name)).orElse(null);
+                                                                          ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\machine\anvil\AnvilIngredient.java:44: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+        return new AnvilIngredient(TagKey.create(Registries.ITEM, new ResourceLocation(tag)), count);
+                                                                  ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco4\PlatemetalModel.java:82: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        ResourceLocation id = new ResourceLocation("hbm", "block/platemetal." + color + (type < 4 ? "" : "_ct"));
+                              ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\decopipes\DecoPipesGameTests.java:39: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                var id = new ResourceLocation(HbmPort.MOD_ID, base + suffix);
+                         ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\decopipes\DecoPipesGameTests.java:50: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        var tag = TagKey.create(Registries.BLOCK, new ResourceLocation(HbmPort.MOD_ID, "decopipes_mineable"));
+                                                  ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\depth\DepthGameTests.java:118: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+                    || !BuiltInRegistries.BLOCK.getKey(config.target()).equals(new ResourceLocation(deposit.target()))
+                                                                               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\depth\DepthGameTests.java:205: warning: [removal] ResourceLocation(String) in ResourceLocation has been deprecated and marked for removal
+            Item expected = BuiltInRegistries.ITEM.get(new ResourceLocation(entry[1]));
+                                                       ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\depth\DepthGameTests.java:296: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        return new ResourceLocation(HbmPort.MOD_ID, path);
+               ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\depth\DepthRegistration.java:57: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final ResourceLocation FEATURE_ID = new ResourceLocation(HbmPort.MOD_ID, "depth_deposit");
+                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\dfc\DfcRenderer.java:34: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        var file = new ResourceLocation("hbm", "models/blocks/dfc_sphere_" + name + ".obj");
+                   ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\dfc\DfcScreen.java:30: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        texture = new ResourceLocation("hbm", "textures/gui/dfc/gui_" + menu.role.name + ".png");
+                  ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door\DoorGameTests.java:73: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                .equals(new ResourceLocation(HbmPort.MOD_ID, "blast_door"))) {
+                        ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door\DoorGameTests.java:513: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", name)).isPresent()) {
+                                                           ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door\DoorGameTests.java:522: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        ResourceLocation location = new ResourceLocation(HbmPort.MOD_ID, id);
+                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door\DoorGameTests.java:545: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        ResourceLocation expected = new ResourceLocation(HbmPort.MOD_ID, path);
+                                    ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door\DoorGameTests.java:648: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+                .byKey(new ResourceLocation("hbm", name)).orElse(null);
+                       ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door\DoorRegistration.java:50: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final SoundEvent OPEN_DOOR = SoundEvent.createVariableRangeEvent(new ResourceLocation(HbmPort.MOD_ID, "block.open_door"));
+                                                                                   ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door\DoorRegistration.java:52: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final SoundEvent REACTOR_START = SoundEvent.createVariableRangeEvent(new ResourceLocation(HbmPort.MOD_ID, "block.reactor_start"));
+                                                                                       ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door\DoorRegistration.java:54: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+    public static final SoundEvent REACTOR_STOP = SoundEvent.createVariableRangeEvent(new ResourceLocation(HbmPort.MOD_ID, "block.reactor_stop"));
+                                                                                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door2\DoorRenderer.java:180: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        var file = new ResourceLocation("hbm", "models/" + type.model + ".obj");
+                   ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door2\DoorRenderer.java:231: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        var texture = new ResourceLocation("hbm", "textures/models/" + type.model + suffix + ".png");
+                      ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door2\Doors2GameTests.java:60: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+        var id = new ResourceLocation("hbm", name);
+                 ^
+C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\door2\Doors2GameTests.java:154: warning: [removal] ResourceLocation(String,String) in ResourceLocation has been deprecated and marked for removal
+            var recipe = (AssemblyRecipe) h.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/" + name)).orElseThrow();
+                                                                                ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files additionally use or override a deprecated API that is marked for removal.
+Note: C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\src\main\java\com\hbm\port\block\deco\Deco3GameTests.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+100 warnings
+
+> Task :classes
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+
+> Task :runGameTestServer
+Slime Launcher setup is up-to-date, took 854ms
+Launching using main class: cpw.mods.bootstraplauncher.BootstrapLauncher
+2026-12-15 01:57:26,245 main WARN Advanced terminal features are not available in this environment
+[01:57:26] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgegametestserveruserdev, --gameDir, ., --fml.forgeVersion, 47.4.29, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[01:57:26] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+
+> Task :jar
+
+> Task :runGameTestServer
+[01:57:26] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-collect1\port-1.20.1\run\config\fml.toml is not correct. Correcting
+[01:57:26] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[01:57:26] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[01:57:26] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[01:57:26] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[01:57:26] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgegametestserveruserdev
+[01:57:26] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/negrozoido/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23178!/ Service=ModLauncher Env=SERVER
+[01:57:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\javafmllanguage\1.20.1-47.4.29\fec026d9bcb93a85ef7a7cf841ba9221fabb8380\javafmllanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[01:57:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\lowcodelanguage\1.20.1-47.4.29\7b1a33a5c123c5b422d31a7e16abf4c2b86e82cc\lowcodelanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[01:57:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\mclanguage\1.20.1-47.4.29\15e23258cfa355df6c6dabc96ad733e0b91ce238\mclanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[01:57:27] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\fmlcore\1.20.1-47.4.29\56543aa86bffd18ada2cd3b03f96f707f549970c\fmlcore-1.20.1-47.4.29.jar is missing mods.toml file
+[01:57:27] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+[01:57:33] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgegametestserveruserdev' with arguments [--gameDir, .]
+[01:57:34] [main/WARN] [os.dr.wi.pe.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+
+> Task :renameJar
+> Task :assemble
+> Task :build
+
+> Task :runGameTestServer
+[01:57:41] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.29, for MC 1.20.1 with MCP 20230612.114412
+[01:57:41] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.29 Initialized
+[01:57:52] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[01:57:53] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: AHEAD Current: 47.4.29 Target: null
+[01:57:54] [main/ERROR] [minecraft/Settings]: Failed to load properties from file: server.properties
+java.nio.file.NoSuchFileException: server.properties
+	at sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:85) ~[?:?] {}
+	at sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103) ~[?:?] {}
+	at sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:108) ~[?:?] {}
+	at sun.nio.fs.WindowsFileSystemProvider.newByteChannel(WindowsFileSystemProvider.java:236) ~[?:?] {}
+	at java.nio.file.Files.newByteChannel(Files.java:380) ~[?:?] {}
+	at java.nio.file.Files.newByteChannel(Files.java:432) ~[?:?] {}
+	at java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422) ~[?:?] {}
+	at java.nio.file.Files.newInputStream(Files.java:160) ~[?:?] {}
+	at net.minecraft.server.dedicated.Settings.loadFromFile(Settings.java:36) ~[forge-1.20.1-47.4.29.jar:?] {re:classloading}
+	at net.minecraft.server.dedicated.DedicatedServerProperties.fromFile(DedicatedServerProperties.java:122) ~[forge-1.20.1-47.4.29.jar:?] {re:classloading}
+	at net.minecraft.server.dedicated.DedicatedServerSettings.<init>(DedicatedServerSettings.java:12) ~[forge-1.20.1-47.4.29.jar:?] {re:classloading}
+	at net.minecraft.server.Main.main(Main.java:126) ~[forge-1.20.1-47.4.29.jar:?] {re:classloading}
+	at net.minecraftforge.gametest.GameTestMain.main(GameTestMain.java:16) ~[forge-1.20.1-47.4.29.jar:?] {re:classloading}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[?:?] {}
+	at jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[?:?] {}
+	at jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[?:?] {}
+	at java.lang.reflect.Method.invoke(Method.java:569) ~[?:?] {}
+	at net.minecraftforge.fml.loading.targets.ForgeGametestUserdevLaunchHandler.devService(ForgeGametestUserdevLaunchHandler.java:16) ~[fmlloader-1.20.1-47.4.29.jar:?] {}
+	at net.minecraftforge.fml.loading.targets.CommonDevLaunchHandler.lambda$makeService$7(CommonDevLaunchHandler.java:135) ~[fmlloader-1.20.1-47.4.29.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.run(Launcher.java:108) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.Launcher.main(Launcher.java:78) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) ~[modlauncher-10.0.9.jar:?] {}
+	at cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:141) ~[bootstraplauncher-1.1.2.jar:?] {}
+	at net.minecraftforge.launcher.Main$Launcher.run(Main.java:282) ~[?:?] {}
+	at net.minecraftforge.launcher.Main$Launcher.access$000(Main.java:268) ~[?:?] {}
+	at net.minecraftforge.launcher.Main.main(Main.java:57) ~[?:?] {}
+[01:57:54] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[01:57:54] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-collect1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[01:57:54] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-collect1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[01:57:58] [main/INFO] [minecraft/RecipeManager]: Loaded 30 recipes
+[01:57:58] [main/INFO] [minecraft/AdvancementList]: Loaded 1271 advancements
+[01:57:59] [main/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [hbm]
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\world\serverconfig\forge-server.toml is not correct. Correcting
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\world\serverconfig\hbm-crates.toml is not correct. Correcting
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key CRATE_OPEN_HELD was corrected from null to its default, true. 
+[01:58:00] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key CRATE_KEEP_CONTENTS was corrected from null to its default, true. 
+[01:58:05] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[01:58:06] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:58:06] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:58:06] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:58:06] [Worker-Main-4/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:58:07] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[01:58:07] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 1%
+[01:58:08] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[01:58:08] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 3%
+[01:58:09] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 4%
+[01:58:09] [Worker-Main-4/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 5%
+[01:58:10] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 7%
+[01:58:10] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 10%
+[01:58:11] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 13%
+[01:58:11] [Worker-Main-13/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 16%
+[01:58:12] [Worker-Main-14/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 20%
+[01:58:12] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 23%
+[01:58:13] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 27%
+[01:58:13] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 31%
+[01:58:14] [Worker-Main-11/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[01:58:14] [Worker-Main-4/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 38%
+[01:58:15] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 43%
+[01:58:15] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 47%
+[01:58:16] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 52%
+[01:58:16] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 56%
+[01:58:17] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 59%
+[01:58:17] [Worker-Main-10/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 64%
+[01:58:18] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 68%
+[01:58:18] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 70%
+[01:58:19] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 73%
+[01:58:19] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 79%
+[01:58:20] [Worker-Main-11/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 83%
+[01:58:20] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 86%
+[01:58:21] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 89%
+[01:58:21] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 95%
+[01:58:22] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 98%
+[01:58:22] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 17057 ms
+[01:58:22] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[01:58:22] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[01:58:22] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'stairs1:1' (8 tests)...
+[01:58:22] [Server thread/INFO] [minecraft/GameTestServer]: 1875 tests are now running!
+[01:58:23] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'glass:1' (7 tests)...
+[01:58:23] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'assetGapContent:1' (3 tests)...
+[01:58:30] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
+[01:58:31] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 9216ms or 184 ticks behind
+[01:58:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+[01:59:13] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ]
+[01:59:14] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ]
+[01:59:14] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ]
+[01:59:21] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (100 tests)...
+second ore count table: schrabidium=3 australium=1 lithium=1 gas=1 depth=3 basalt=5 meteor=5 total=19 generated=3
+[01:59:44] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ]
+[01:59:54] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ]
+[02:00:08] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:4' (100 tests)...
+[02:00:18] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:5' (100 tests)...
+[02:00:18] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]
+[02:00:24] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:6' (100 tests)...
+[02:00:44] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:7' (100 tests)...
+[02:01:03] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=54, y=-30, z=1969} but found not block entity block Block{minecraft:air} at location
+[02:01:03] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=54, y=-30, z=1969}
+[02:01:03] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a DUMMY block entity @ BlockPos{x=52, y=-29, z=1968} but found not block entity block Block{minecraft:air} at location
+[02:01:03] [Server thread/WARN] [minecraft/LevelChunk]: Tried to load a block entity for block Block{minecraft:air} but failed at location BlockPos{x=52, y=-29, z=1968}
+[02:01:06] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:8' (100 tests)...
+[02:01:23] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:9' (100 tests)...
+[02:01:38] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:10' (100 tests)...
+[02:01:51] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ]
+[02:02:06] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:11' (100 tests)...
+deco family counts: gneiss=4 cmb=2 meteor=9 jungle=3 ground=6 deco_metal=11 waste=17 total=52 (tool/loot pairs=11)
+[02:02:17] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ]
+[02:02:24] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:12' (100 tests)...
+[02:02:54] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]
+[02:03:04] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]
+[02:03:14] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]
+[02:03:22] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]
+[02:03:30] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]
+[02:03:39] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]
+[02:03:48] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ]
+[02:03:55] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:13' (100 tests)...
+[02:04:08] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 321305ms or 6426 ticks behind
+[02:04:18] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:14' (100 tests)...
+ore count table: scorched=3 schist=5 total=8 generated=5
+[02:04:38] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:15' (100 tests)...
+[02:04:38] [Server thread/INFO] [minecraft/GameTestServer]: [++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ]
+[02:04:54] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:16' (100 tests)...
+[02:05:02] [Server thread/INFO] [minecraft/MinecraftServer]: Horizons has been activated.
+[02:05:14] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:17' (100 tests)...
+[02:05:18] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/16538, l='ServerLevel[world]', x=8.50, y=-57.50, z=4380.50] died, message: 'Villager blew up'
+[02:05:18] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/16541, l='ServerLevel[world]', x=10.50, y=-57.50, z=4380.50] died, message: 'Villager blew up'
+[02:05:29] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++_++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                                                                                                                                                             ]
+[02:05:36] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:18' (37 tests)...
+[02:05:38] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'cm1:1' (13 tests)...
+[02:05:39] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mininglaser:1' (11 tests)...
+[02:05:40] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'lighting:1' (9 tests)...
+[02:05:43] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'deco2Props:1' (10 tests)...
+[02:05:44] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[02:05:44] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'orbusprecass:1' (12 tests)...
+[02:05:45] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'ladders1:1' (8 tests)...
+[02:05:46] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'assetGaps:1' (2 tests)...
+[02:05:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'collect1:1' (8 tests)...
+[02:05:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'machines3:1' (13 tests)...
+[02:05:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[02:05:48] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++                        ]
+[02:05:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'plain3:1' (2 tests)...
+[02:05:49] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'machines4:1' (10 tests)...
+[02:05:58] [Server thread/INFO] [minecraft/GameTestServer]: [+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++]
+[02:05:58] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1875 GAME TESTS COMPLETE ======================
+[02:05:58] [Server thread/INFO] [minecraft/GameTestServer]: All 1875 required tests passed :)
+[02:05:58] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[02:05:58] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[02:05:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[02:05:58] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[02:06:06] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[02:06:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[02:06:20] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[02:06:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[02:06:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[02:06:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[02:06:20] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[02:06:22] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-collect1/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 9m 54s
+6 actionable tasks: 5 executed, 1 up-to-date
+Configuration cache entry reused.

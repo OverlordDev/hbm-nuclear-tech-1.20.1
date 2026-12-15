@@ -1,0 +1,31 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:bobblehead",
+        "hbm:bobblehead_strength",
+        "hbm:bobblehead_perception",
+        "hbm:bobblehead_endurance",
+        "hbm:bobblehead_charisma",
+        "hbm:bobblehead_intelligence",
+        "hbm:bobblehead_agility",
+        "hbm:bobblehead_luck",
+        "hbm:bobblehead_bob",
+        "hbm:bobblehead_frizzle",
+        "hbm:bobblehead_pu238",
+        "hbm:bobblehead_vt",
+        "hbm:bobblehead_doc",
+        "hbm:bobblehead_bluehat",
+        "hbm:bobblehead_pheo",
+        "hbm:bobblehead_adam29",
+        "hbm:bobblehead_uffr",
+        "hbm:bobblehead_vaer",
+        "hbm:bobblehead_nos",
+        "hbm:bobblehead_drillgon",
+        "hbm:bobblehead_cirno",
+        "hbm:bobblehead_microwave",
+        "hbm:bobblehead_peep",
+        "hbm:bobblehead_mellow",
+        "hbm:bobblehead_abel",
+        "hbm:bobblehead_wolf"
+    ]
+}
