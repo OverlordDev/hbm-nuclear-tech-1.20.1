@@ -4245,5 +4245,6 @@
   "hbmmat.diamond": "Diamond",
   "hbmmat.emerald": "Emerald",
   "hbmmat.borax": "Borax",
-  "hbmmat.molysite": "Molysite"
+  "hbmmat.molysite": "Molysite",
+  "entity.hbm.entity_c_package": "Conveyor Package"
 }

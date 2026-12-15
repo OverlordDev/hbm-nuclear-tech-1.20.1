@@ -4265,5 +4265,6 @@
   "hbmmat.diamond": "钻石",
   "hbmmat.emerald": "绿宝石",
   "hbmmat.borax": "硼砂",
-  "hbmmat.molysite": "氯化铁"
+  "hbmmat.molysite": "氯化铁",
+  "entity.hbm.entity_c_package": "Conveyor Package"
 }

@@ -4265,5 +4265,6 @@
   "hbmmat.diamond": "Алмаз",
   "hbmmat.emerald": "Смарагд",
   "hbmmat.borax": "Бура",
-  "hbmmat.molysite": "Трихлорид заліза"
+  "hbmmat.molysite": "Трихлорид заліза",
+  "entity.hbm.entity_c_package": "Conveyor Package"
 }
