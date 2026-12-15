@@ -1,0 +1,8 @@
+{
+    "block.hbm.machine_tower_large": "Kühlturm",
+    "block.hbm.machine_tower_small": "Hilfskühlturm",
+    "block.hbm.machine_vacuum_distill": "Vakuumraffinerie",
+    "block.hbm.fraction_spacer": "Fraktionierungsturm-Teiler",
+    "block.hbm.machine_hephaestus": "Geothermischer Wärmetauscher",
+    "container.vacuumDistill": "Vakuumraffinerie"
+}
