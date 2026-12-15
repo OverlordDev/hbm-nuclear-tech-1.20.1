@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/cube",
+    "textures": {
+        "down": "hbm:block/wand_jigsaw_top",
+        "up": "hbm:block/wand_jigsaw_top",
+        "north": "hbm:block/wand_jigsaw_side",
+        "south": "hbm:block/wand_jigsaw_side",
+        "west": "hbm:block/wand_jigsaw_back",
+        "east": "hbm:block/wand_jigsaw",
+        "particle": "hbm:block/wand_jigsaw_top"
+    }
+}

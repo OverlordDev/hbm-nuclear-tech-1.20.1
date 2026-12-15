@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube",
+    "textures": {
+        "all": "hbm:block/wand_structure_load",
+        "particle": "hbm:block/wand_structure_load"
+    }
+}

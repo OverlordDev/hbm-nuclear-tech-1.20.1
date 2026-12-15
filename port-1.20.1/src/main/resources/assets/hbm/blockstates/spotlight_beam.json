@@ -1,0 +1,13 @@
+{
+    "variants": {
+        "color=0": {
+            "model": "hbm:block/spotlight_beam"
+        },
+        "color=1": {
+            "model": "hbm:block/spotlight_beam"
+        },
+        "color=2": {
+            "model": "hbm:block/spotlight_beam"
+        }
+    }
+}

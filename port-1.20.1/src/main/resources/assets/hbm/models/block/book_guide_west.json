@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/cube",
+    "textures": {
+        "down": "hbm:block/guide_bottom",
+        "up": "hbm:block/guide_top",
+        "north": "hbm:block/guide_back",
+        "south": "hbm:block/guide_front",
+        "west": "hbm:block/guide_side_left",
+        "east": "hbm:block/guide_side_right",
+        "particle": "hbm:block/guide_bottom"
+    }
+}
