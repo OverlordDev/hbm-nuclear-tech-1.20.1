@@ -1,0 +1,18 @@
+{
+    "block.hbm.concrete_colored_ext": "Builder's Choice Concrete - Industrieller Ton",
+    "block.hbm.concrete_colored_ext_machine_stripe": "Builder's Choice Concrete - Industrieller Streifen",
+    "block.hbm.concrete_colored_ext_indigo": "Builder's Choice Concrete - Tiefes Indigo",
+    "block.hbm.concrete_colored_ext_purple": "Builder's Choice Concrete - Mysteriöses Lila",
+    "block.hbm.concrete_colored_ext_pink": "Builder's Choice Concrete - Männliches Pink",
+    "block.hbm.concrete_colored_ext_hazard": "Builder's Choice Concrete - Gefahrenstreifen",
+    "block.hbm.concrete_colored_ext_sand": "Builder's Choice Concrete - Wüstensturm",
+    "block.hbm.concrete_colored_ext_bronze": "Builder's Choice Concrete - Bronzeplatten",
+    "block.hbm.deco_asbestos": "Asbestdach",
+    "block.hbm.brick_asbestos": "Asbestziegel",
+    "block.hbm.deco_emitter": "Deko-Lichtemitter",
+    "block.hbm.part_emitter": "Deco Particle Emitter",
+    "block.hbm.pole_top": "Antennenspitze",
+    "block.hbm.pole_satellite_receiver": "Satellitenschüssel",
+    "tile.nospawn": "Mobs können nicht auf diesem Block spawnen!",
+    "trait.asbestos": "Asbest"
+}

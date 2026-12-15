@@ -1,0 +1,18 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:concrete_colored_ext",
+        "hbm:concrete_colored_ext_machine_stripe",
+        "hbm:concrete_colored_ext_indigo",
+        "hbm:concrete_colored_ext_purple",
+        "hbm:concrete_colored_ext_pink",
+        "hbm:concrete_colored_ext_hazard",
+        "hbm:concrete_colored_ext_sand",
+        "hbm:concrete_colored_ext_bronze",
+        "hbm:brick_asbestos",
+        "hbm:deco_emitter",
+        "hbm:part_emitter",
+        "hbm:pole_top",
+        "hbm:pole_satellite_receiver"
+    ]
+}

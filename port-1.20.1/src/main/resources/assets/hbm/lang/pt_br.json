@@ -3657,5 +3657,21 @@
   "block.hbm.fluid_duct_exhaust": "Tubo de Exaustão",
   "block.hbm.fluid_duct_gauge": "Tubo Medidor de Fluxo",
   "block.hbm.fluid_duct_paintable": "Duto Universal de Fluidos Revestido Pintável",
-  "block.hbm.fluid_duct_paintable_block_exhaust": "Tubo de Exaustão Revestido Pintável"
+  "block.hbm.fluid_duct_paintable_block_exhaust": "Tubo de Exaustão Revestido Pintável",
+  "block.hbm.concrete_colored_ext": "Concreto Escolha do Construtor - Tom Industrial",
+  "block.hbm.concrete_colored_ext_machine_stripe": "Concreto Escolha do Construtor - Faixa Industrial",
+  "block.hbm.concrete_colored_ext_indigo": "Concreto Escolha do Construtor - Índigo Profundo",
+  "block.hbm.concrete_colored_ext_purple": "Concreto Escolha do Construtor - Roxo Misterioso",
+  "block.hbm.concrete_colored_ext_pink": "Concreto Escolha do Construtor - Rosa Másculo",
+  "block.hbm.concrete_colored_ext_hazard": "Concreto Escolha do Construtor - Faixa de Perigo",
+  "block.hbm.concrete_colored_ext_sand": "Concreto Escolha do Construtor - Tempestade do Deserto",
+  "block.hbm.concrete_colored_ext_bronze": "Concreto Escolha do Construtor - Revestimento de Bronze",
+  "block.hbm.deco_asbestos": "Telhado de Amianto",
+  "block.hbm.brick_asbestos": "Tijolos de Amianto",
+  "block.hbm.deco_emitter": "Emissor de Luz Decorativo",
+  "block.hbm.part_emitter": "Emissor Decorativo de Partículas",
+  "block.hbm.pole_top": "Topo da Antena",
+  "block.hbm.pole_satellite_receiver": "Antena Parabólica",
+  "tile.nospawn": "Criaturas não podem surgir neste bloco",
+  "trait.asbestos": "Amianto"
 }

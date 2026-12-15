@@ -1,0 +1,10 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/pole_top.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "textures": {
+        "particle": "hbm:block/deco_pole_top"
+    }
+}

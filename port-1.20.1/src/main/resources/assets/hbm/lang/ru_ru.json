@@ -3656,5 +3656,21 @@
   "block.hbm.fluid_duct_exhaust": "Выхлопная труба",
   "block.hbm.fluid_duct_gauge": "Труба с измерителем потока",
   "block.hbm.fluid_duct_paintable": "Окрашиваемая универсальная жидкостная труба",
-  "block.hbm.fluid_duct_paintable_block_exhaust": "Окрашиваемая покрытая выхлопная труба"
+  "block.hbm.fluid_duct_paintable_block_exhaust": "Окрашиваемая покрытая выхлопная труба",
+  "block.hbm.concrete_colored_ext": "Бетон \"Выбор строителя\" - Промышленный оттенок",
+  "block.hbm.concrete_colored_ext_machine_stripe": "Бетон \"Выбор строителя\" - Промышленная полоса",
+  "block.hbm.concrete_colored_ext_indigo": "Бетон \"Выбор строителя\" - Глубокий индиго",
+  "block.hbm.concrete_colored_ext_purple": "Бетон \"Выбор строителя\" - Таинственный фиолетовый",
+  "block.hbm.concrete_colored_ext_pink": "Бетон \"Выбор строителя\" - Мужественный розовый",
+  "block.hbm.concrete_colored_ext_hazard": "Бетон \"Выбор строителя\" - Полоса опасности",
+  "block.hbm.concrete_colored_ext_sand": "Бетон \"Выбор строителя\" - Пустыня",
+  "block.hbm.concrete_colored_ext_bronze": "Бетон \"Выбор строителя\" - Бронза",
+  "block.hbm.deco_asbestos": "Асбестовая крыша",
+  "block.hbm.brick_asbestos": "Асбестовые кирпичи",
+  "block.hbm.deco_emitter": "Декоративный источник света",
+  "block.hbm.part_emitter": "Декоративный источник частиц",
+  "block.hbm.pole_top": "Антенна",
+  "block.hbm.pole_satellite_receiver": "Спутниковая тарелка",
+  "tile.nospawn": "На этом блоке мобы не могут появиться!",
+  "trait.asbestos": "Содержит асбест"
 }

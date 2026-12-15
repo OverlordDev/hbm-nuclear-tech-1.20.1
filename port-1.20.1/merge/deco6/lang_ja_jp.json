@@ -1,0 +1,18 @@
+{
+    "block.hbm.concrete_colored_ext": "大工がオススメ！コンクリート - 工業的趣",
+    "block.hbm.concrete_colored_ext_machine_stripe": "大工がオススメ！コンクリート - 工業ストライプ",
+    "block.hbm.concrete_colored_ext_indigo": "大工がオススメ！コンクリート - ディープインディゴ",
+    "block.hbm.concrete_colored_ext_purple": "大工がオススメ！コンクリート - ミステリアスパープル",
+    "block.hbm.concrete_colored_ext_pink": "大工がオススメ！コンクリート - マンリーピンク",
+    "block.hbm.concrete_colored_ext_hazard": "大工がオススメ！コンクリート - ハザードストライプ",
+    "block.hbm.concrete_colored_ext_sand": "大工がオススメ！コンクリート - デザートストーム",
+    "block.hbm.concrete_colored_ext_bronze": "大工がオススメ！コンクリート - 青銅メッキ",
+    "block.hbm.deco_asbestos": "アスベストの屋根",
+    "block.hbm.brick_asbestos": "アスベストレンガ",
+    "block.hbm.deco_emitter": "装飾ライト放射器",
+    "block.hbm.part_emitter": "装飾用パーティクル放射器",
+    "block.hbm.pole_top": "アンテナトップ",
+    "block.hbm.pole_satellite_receiver": "衛星放送用アンテナ",
+    "tile.nospawn": "Mobs cannot spawn on this block!",
+    "trait.asbestos": "アスベスト"
+}

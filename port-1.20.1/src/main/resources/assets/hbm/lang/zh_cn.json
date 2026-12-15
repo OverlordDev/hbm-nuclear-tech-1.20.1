@@ -3656,5 +3656,21 @@
   "block.hbm.fluid_duct_exhaust": "排气管",
   "block.hbm.fluid_duct_gauge": "流量计管",
   "block.hbm.fluid_duct_paintable": "可喷漆涂层通用流体导管",
-  "block.hbm.fluid_duct_paintable_block_exhaust": "可涂漆排气管"
+  "block.hbm.fluid_duct_paintable_block_exhaust": "可涂漆排气管",
+  "block.hbm.concrete_colored_ext": "建筑工指定混凝土-工业风",
+  "block.hbm.concrete_colored_ext_machine_stripe": "建筑工指定混凝土-工业条纹",
+  "block.hbm.concrete_colored_ext_indigo": "建筑工指定混凝土-深靛蓝",
+  "block.hbm.concrete_colored_ext_purple": "建筑工指定混凝土-神秘紫",
+  "block.hbm.concrete_colored_ext_pink": "建筑工指定混凝土-猛男粉",
+  "block.hbm.concrete_colored_ext_hazard": "建筑工指定混凝土-危险地带",
+  "block.hbm.concrete_colored_ext_sand": "建筑工指定混凝土-沙漠风暴",
+  "block.hbm.concrete_colored_ext_bronze": "建筑工指定混凝土-青铜板材",
+  "block.hbm.deco_asbestos": "石棉瓦",
+  "block.hbm.brick_asbestos": "石棉砖块",
+  "block.hbm.deco_emitter": "装饰性发光体",
+  "block.hbm.part_emitter": "装饰性粒子发射器",
+  "block.hbm.pole_top": "天线顶部",
+  "block.hbm.pole_satellite_receiver": "卫星天线",
+  "tile.nospawn": "生物不会在这个方块上生成!",
+  "trait.asbestos": "石棉"
 }

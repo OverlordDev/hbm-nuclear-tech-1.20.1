@@ -456,8 +456,9 @@ public class Deco2GameTests {
 
     @GameTest(template = "empty")
     public static void deco2KeepsExistingBlocksAndSkipsUnportedOnes(GameTestHelper helper) {
-        if (BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(HbmPort.MOD_ID, "brick_asbestos"))) {
-            helper.fail("brick_asbestos needs the unported BlockOutgas system and must stay absent");
+        Block brick = BuiltInRegistries.BLOCK.get(new ResourceLocation(HbmPort.MOD_ID, "brick_asbestos"));
+        if (!(brick instanceof com.hbm.port.block.deco6.BlockOutgas) || !brick.defaultBlockState().isRandomlyTicking()) {
+            helper.fail("brick_asbestos must use the randomly ticking Deco6 BlockOutgas implementation");
             return;
         }
         Object[][] existing = {

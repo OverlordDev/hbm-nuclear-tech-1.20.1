@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "SS ",
+        "SCR",
+        "SS "
+    ],
+    "key": {
+        "S": {
+            "tag": "forge:ingots/steel"
+        },
+        "C": {
+            "item": "hbm:circuit_vacuum_tube"
+        },
+        "R": {
+            "tag": "forge:wires/fine/mingrade"
+        }
+    },
+    "result": {
+        "item": "hbm:pole_satellite_receiver",
+        "count": 1
+    }
+}
