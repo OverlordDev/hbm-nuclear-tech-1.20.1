@@ -1,0 +1,12 @@
+{
+    "block.hbm.red_pylon_large": "Torre de Energia Grande",
+    "block.hbm.red_cable_box": "Cabo de Cobre Vermelho em Caixa",
+    "block.hbm.red_cable_gauge": "Medidor de Energia",
+    "block.hbm.red_cable_paintable": "Cabo de Cobre Vermelho Pintável",
+    "block.hbm.red_wire_coated": "Cabo de Cobre Vermelho Revestido",
+    "block.hbm.red_cable_classic": "Cabo de Cobre Vermelho (Clássico)",
+    "block.hbm.red_pylon_medium_wood": "Torre de Energia Média de Madeira",
+    "block.hbm.red_pylon_medium_wood_transformer": "Torre de Energia Média de Madeira com Transformador",
+    "block.hbm.red_pylon_medium_steel": "Torre de Energia Média de Aço",
+    "block.hbm.red_pylon_medium_steel_transformer": "Torre de Energia Média de Aço com Transformador"
+}

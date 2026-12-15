@@ -19,22 +19,26 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-final class WiringEntity extends BlockEntity implements IEnergyConnector {
+public class WiringEntity extends BlockEntity implements IEnergyConnector {
     private static final int[] COLORS = {15790320, 15435844, 12801229, 6719955, 14602026, 4312372, 14188952, 4408131,
             11250603, 2651799, 8073150, 2437522, 5320730, 3887386, 11743532, 1973019};
     final Set<BlockPos> links = new LinkedHashSet<>();
     final List<PowerNode> nodes = new ArrayList<>();
-    final int range;
+    protected final int range;
     final Separator separator;
     int color;
 
     WiringEntity(BlockPos pos, BlockState state) {
-        super(WiringRegistration.WIRE.get(), pos, state);
+        this(WiringRegistration.WIRE.get(), pos, state);
+    }
+
+    protected WiringEntity(net.minecraft.world.level.block.entity.BlockEntityType<?> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
         range = ((WiringBlock) state.getBlock()).range;
         separator = range == 0 ? new Separator(this) : null;
     }
 
-    Direction facing() { return getBlockState().getValue(WiringBlock.FACING); }
+    protected Direction facing() { return getBlockState().getValue(WiringBlock.FACING); }
 
     @Override public boolean canConnect(Direction side) {
         if (side == null) return false;
@@ -46,7 +50,7 @@ final class WiringEntity extends BlockEntity implements IEnergyConnector {
         };
     }
 
-    Vec3 point() {
+    protected Vec3 point() {
         Vec3 center = Vec3.atCenterOf(worldPosition);
         return switch (range) {
             case 20 -> center.add(0, 4.75, 0);
@@ -56,8 +60,15 @@ final class WiringEntity extends BlockEntity implements IEnergyConnector {
         };
     }
 
-    int connect(WiringEntity other) {
-        if (separator != null || other.separator != null || (range == 20) != (other.range == 20)) return 1;
+    protected int width() { return range == 20 ? 4 : 1; }
+    protected Vec3 mount(int index) {
+        if (range != 20) return point();
+        Direction axis = facing().getAxis() == Direction.Axis.X ? Direction.NORTH : Direction.EAST;
+        return point().relative(axis, (index < 2 ? 1 : -1) * (0.5 + index % 2));
+    }
+
+    public int connect(WiringEntity other) {
+        if (separator != null || other.separator != null || width() != other.width()) return 1;
         if (other == this) return 2;
         if (point().distanceTo(other.point()) > Math.min(range, other.range)) return 3;
         addLink(other.worldPosition);
@@ -103,10 +114,18 @@ final class WiringEntity extends BlockEntity implements IEnergyConnector {
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
     }
 
-    static void serverTick(Level level, BlockPos pos, BlockState state, WiringEntity entity) {
+    public static void serverTick(Level level, BlockPos pos, BlockState state, WiringEntity entity) {
         if (!(level instanceof ServerLevel server)) return;
         if (entity.nodes.isEmpty() || entity.nodes.get(0).expired) entity.createNodes(server);
         if (entity.separator != null) entity.separator.tick(server, entity.nodes.get(1));
+    }
+
+    protected Direction[] sides() {
+        return switch (range) {
+            case 25 -> new Direction[] {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
+            case 20 -> new Direction[0];
+            default -> new Direction[] {facing().getOpposite()};
+        };
     }
 
     private void createNodes(ServerLevel server) {
@@ -120,12 +139,7 @@ final class WiringEntity extends BlockEntity implements IEnergyConnector {
             nodes.add(input);
             nodes.add(output);
         } else {
-            Direction[] sides = switch (range) {
-                case 25 -> new Direction[] {Direction.NORTH, Direction.SOUTH, Direction.WEST, Direction.EAST};
-                case 20 -> new Direction[0];
-                default -> new Direction[] {facing().getOpposite()};
-            };
-            PowerNode core = new PowerNode(worldPosition, sides);
+            PowerNode core = new PowerNode(worldPosition, sides());
             core.wireLinks = links;
             nodes.add(core);
             if (range == 20) {

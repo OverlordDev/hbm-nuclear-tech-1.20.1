@@ -1,0 +1,56 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "hbm:block/boxduct_cable_straight",
+        "base": "hbm:block/boxduct_cable_straight",
+        "end": "hbm:block/boxduct_cable_end_1"
+    },
+    "elements": [
+        {
+            "from": [
+                3,
+                0,
+                3
+            ],
+            "to": [
+                13,
+                16,
+                13
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#base"
+                },
+                "south": {
+                    "texture": "#base"
+                },
+                "east": {
+                    "texture": "#base"
+                },
+                "west": {
+                    "texture": "#base"
+                }
+            }
+        },
+        {
+            "from": [
+                3,
+                0,
+                3
+            ],
+            "to": [
+                13,
+                16,
+                13
+            ],
+            "faces": {
+                "up": {
+                    "texture": "#end"
+                },
+                "down": {
+                    "texture": "#end"
+                }
+            }
+        }
+    ]
+}

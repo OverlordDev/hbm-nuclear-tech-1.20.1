@@ -1,0 +1,40 @@
+{
+    "type": "minecraft:block",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "hbm:red_cable_box",
+                    "functions": [
+                        {
+                            "function": "minecraft:copy_state",
+                            "block": "hbm:red_cable_box",
+                            "properties": [
+                                "size"
+                            ],
+                            "conditions": [
+                                {
+                                    "condition": "minecraft:inverted",
+                                    "term": {
+                                        "condition": "minecraft:block_state_property",
+                                        "block": "hbm:red_cable_box",
+                                        "properties": {
+                                            "size": "0"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "conditions": [
+                {
+                    "condition": "minecraft:survives_explosion"
+                }
+            ]
+        }
+    ]
+}

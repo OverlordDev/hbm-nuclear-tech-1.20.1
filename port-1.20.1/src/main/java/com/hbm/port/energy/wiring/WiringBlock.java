@@ -30,26 +30,27 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-final class WiringBlock extends BaseEntityBlock {
-    static final DirectionProperty FACING = BlockStateProperties.FACING;
+public class WiringBlock extends BaseEntityBlock {
+    protected static final DirectionProperty FACING = BlockStateProperties.FACING;
     static final IntegerProperty PART = IntegerProperty.create("part", 0, 74);
     final int range;
     private final List<BlockPos> offsets = new ArrayList<>();
 
-    WiringBlock(Properties properties, int range, int width, int depth, int height) {
+    protected WiringBlock(Properties properties, int range, int width, int depth, int height) {
         super(properties);
         this.range = range;
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(PART, 0));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(part(), 0));
         offsets.add(BlockPos.ZERO);
         for (int y = 0; y < height; y++) for (int x = -width; x <= width; x++) for (int z = -depth; z <= depth; z++) {
             if (x != 0 || y != 0 || z != 0) offsets.add(new BlockPos(x, y, z));
         }
     }
 
-    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, PART); }
+    protected IntegerProperty part() { return PART; }
+    @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> b) { b.add(FACING, part()); }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return state.getValue(PART) == 0 ? new WiringEntity(pos, state) : null;
+        return state.getValue(part()) == 0 ? new WiringEntity(pos, state) : null;
     }
 
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
@@ -63,7 +64,7 @@ final class WiringBlock extends BaseEntityBlock {
     }
 
     BlockPos core(BlockState state, BlockPos pos) {
-        return pos.subtract(offset(state.getValue(PART), state.getValue(FACING)));
+        return pos.subtract(offset(state.getValue(part()), state.getValue(FACING)));
     }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
@@ -78,7 +79,7 @@ final class WiringBlock extends BaseEntityBlock {
             if (p.equals(clicked)) start = i;
             else if (level.isOutsideBuildHeight(p) || !level.getWorldBorder().isWithinBounds(p) || !level.getBlockState(p).canBeReplaced()) return null;
         }
-        return defaultBlockState().setValue(FACING, facing).setValue(PART, start);
+        return defaultBlockState().setValue(FACING, facing).setValue(part(), start);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
@@ -86,7 +87,7 @@ final class WiringBlock extends BaseEntityBlock {
         BlockPos center = core(state, pos);
         for (int i = 0; i < offsets.size(); i++) {
             BlockPos p = center.offset(offset(i, state.getValue(FACING)));
-            if (!p.equals(pos)) level.setBlock(p, state.setValue(PART, i), UPDATE_ALL);
+            if (!p.equals(pos)) level.setBlock(p, state.setValue(part(), i), UPDATE_ALL);
         }
     }
 
@@ -98,9 +99,9 @@ final class WiringBlock extends BaseEntityBlock {
                 if (level.getBlockEntity(pos) instanceof WiringEntity entity) entity.disconnect();
                 for (int i = 1; i < offsets.size(); i++) {
                     BlockPos p = center.offset(offset(i, state.getValue(FACING)));
-                    if (level.getBlockState(p).equals(state.setValue(PART, i))) level.removeBlock(p, false);
+                    if (level.getBlockState(p).equals(state.setValue(part(), i))) level.removeBlock(p, false);
                 }
-            } else if (level.getBlockState(center).equals(state.setValue(PART, 0))) level.removeBlock(center, false);
+            } else if (level.getBlockState(center).equals(state.setValue(part(), 0))) level.removeBlock(center, false);
         }
         super.onRemove(state, level, pos, next, moving);
     }
