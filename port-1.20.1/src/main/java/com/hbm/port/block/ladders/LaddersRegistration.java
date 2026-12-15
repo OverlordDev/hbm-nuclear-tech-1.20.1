@@ -16,7 +16,7 @@ public final class LaddersRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, HbmPort.MOD_ID);
-    static final RegistryObject<Block> LOOT = BLOCKS.register("deco_loot", BlockLoot::new);
+    public static final RegistryObject<Block> LOOT = BLOCKS.register("deco_loot", BlockLoot::new);
     static final RegistryObject<BlockEntityType<LootPile>> PILE = ENTITIES.register("deco_loot",
             () -> BlockEntityType.Builder.of(LootPile::new, LOOT.get()).build(null));
     private static boolean registered;

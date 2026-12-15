@@ -41,10 +41,9 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
  * search.
  *
  * <p>The random rolls are driven by {@link FixedRandom}, so the spawner and skull branches are
- * asserted at both ends of their range instead of relying on a seed. The two original
- * {@code deco_loot} nest positions cannot be asserted because that block and its loot tables are
- * not in the port; {@link GlyphidHive#generateSmall} substitutes the hive wall there, which is
- * what the layout test expects.</p>
+ * asserted at both ends of their range instead of relying on a seed. The nest roll (case 3 of
+ * the schematic) is asserted at all three ends: skull, a {@code deco_loot} bones pile and a
+ * {@code deco_loot} hive pile.</p>
  */
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -248,6 +247,7 @@ public class HiveWorldgenGameTests {
         int bases = 0;
         int spawners = 0;
         int skulls = 0;
+        int lootPiles = 0;
         for (int j = 0; j < 5; j++) {
             for (int i = 0; i < 11; i++) {
                 for (int k = 0; k < 11; k++) {
@@ -257,12 +257,15 @@ public class HiveWorldgenGameTests {
                     if (state.equals(base)) bases++;
                     else if (state.is(Glyphid2Registration.GLYPHID_SPAWNER.get())) spawners++;
                     else if (state.is(Blocks.SKELETON_SKULL)) skulls++;
+                    else if (state.is(com.hbm.port.block.ladders.LaddersRegistration.LOOT.get())) lootPiles++;
                     else { helper.fail("Unexpected hive block at " + pos + ": " + state); return; }
                 }
             }
         }
-        if (bases != SOLID_COUNT || spawners != 0 || skulls != 0) {
-            helper.fail("A missed roll did not fall back to hive wall: " + bases + "/" + spawners + "/" + skulls); return;
+        // Roll 2 misses every spawner (all 21 become wall) and takes the hive-loot nest
+        // branch (loot=true from placeHive): 220 wall, 0 spawner, 0 skull, 9 loot piles.
+        if (bases != SOLID_COUNT - SKULL_COUNT || spawners != 0 || skulls != 0 || lootPiles != SKULL_COUNT) {
+            helper.fail("A missed roll did not fall back as expected: " + bases + "/" + spawners + "/" + skulls + "/" + lootPiles); return;
         }
         helper.succeed();
     }
@@ -346,7 +349,8 @@ public class HiveWorldgenGameTests {
         if (!GlyphidHiveFeature.placeHive(level, water, new FixedRandom(2, 5))) {
             helper.fail("The hive treated water as ground or missed the stone below it"); return;
         }
-        if (!level.getBlockState(water.below()).equals(base)) {
+        // The centre nest cell (schematic case 3) takes the hive-loot branch at roll 2.
+        if (!level.getBlockState(water.below()).is(com.hbm.port.block.ladders.LaddersRegistration.LOOT.get())) {
             helper.fail("The k = -1 hive did not replace the water cell"); return;
         }
 

@@ -11,14 +11,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 public final class LootPile extends BlockEntity {
-    record Entry(ItemStack stack, double x, double y, double z) { }
+    public record Entry(ItemStack stack, double x, double y, double z) { }
     private final List<Entry> items = new ArrayList<>();
 
     LootPile(BlockPos pos, BlockState state) {
         super(LaddersRegistration.PILE.get(), pos, state);
     }
 
-    List<Entry> items() { return items; }
+    public List<Entry> items() { return items; }
 
     public LootPile addItem(ItemStack stack, double x, double y, double z) {
         if (!stack.isEmpty()) {

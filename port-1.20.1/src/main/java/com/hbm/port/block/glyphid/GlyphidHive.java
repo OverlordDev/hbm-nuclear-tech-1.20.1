@@ -1,6 +1,8 @@
 package com.hbm.port.block.glyphid;
 
 import com.hbm.port.entity.glyphid.Glyphid2Registration;
+import com.hbm.port.block.ladders.LaddersRegistration;
+import com.hbm.port.world.loot.LootGenerator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelAccessor;
@@ -14,10 +16,11 @@ import net.minecraft.world.level.block.state.BlockState;
  *
  * <p>The schematic array, the {@code 4 - j} layer order, the {@code -5 / -2} offset and the
  * 1-in-3 spawner roll are the original ones. Substitutions: the original subtype metadata is now
- * three separate base/spawner blocks ({@link GlyphidBaseBlock}), and {@code deco_loot} with
- * {@code LootGenerator.lootBones} / {@code lootGlyphidHive} is not ported, so the two loot
- * positions become hive wall and the skull position keeps the vanilla skeleton skull with the
- * original random rotation. The unused {@code loot} flag is kept for signature fidelity.</p>
+ * three separate base/spawner blocks ({@link GlyphidBaseBlock}). The nest cells keep the original
+ * three-way roll: skeleton skull (with the original random rotation), a {@code deco_loot} pile
+ * filled by {@code LootGenerator.lootBones}, or — only when {@code loot} is set — a
+ * {@code deco_loot} pile filled by {@code lootGlyphidHive}; the last falls back to hive wall
+ * when {@code loot} is false, exactly like the original.</p>
  */
 public final class GlyphidHive {
     public static final int[][][] SCHEMATIC_SMALL = new int[][][] {
@@ -103,9 +106,16 @@ public final class GlyphidHive {
                         case 2 -> level.setBlock(pos,
                                 random.nextInt(3) == 0 ? spawner(variant) : base(variant), 2);
                         case 3 -> {
-                            if (random.nextInt(3) == 0) {
+                            int roll = random.nextInt(3);
+                            if (roll == 0) {
                                 level.setBlock(pos, Blocks.SKELETON_SKULL.defaultBlockState()
                                         .setValue(SkullBlock.ROTATION, random.nextInt(16)), 2);
+                            } else if (roll == 1) {
+                                level.setBlock(pos, LaddersRegistration.LOOT.get().defaultBlockState(), 2);
+                                LootGenerator.lootBones(level, pos, random);
+                            } else if (loot) {
+                                level.setBlock(pos, LaddersRegistration.LOOT.get().defaultBlockState(), 2);
+                                LootGenerator.lootGlyphidHive(level, pos, random);
                             } else {
                                 level.setBlock(pos, base(variant), 2);
                             }

@@ -1,6 +1,7 @@
 package com.hbm.port.block.wands;
 
 import com.hbm.port.block.bomb.BombBlock;
+import com.hbm.port.item.lock.ItemLock;
 import com.hbm.port.material.tool.special.ISpecialToolable;
 import com.hbm.port.material.tool.special.SpecialToolType;
 import java.util.List;
@@ -82,7 +83,12 @@ public class WandLootBlock extends Block implements EntityBlock, ISpecialToolabl
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
         }
-        // Original recorded lockMod / lockCode from an ItemLock here; that item family is not ported.
+        if (held.getItem() instanceof ItemLock padlock && !level.isClientSide) {
+            loot.lockMod = (float) padlock.lockMod;
+            loot.lockCode = ItemLock.getPins(held);
+            loot.setChanged();
+            level.sendBlockUpdated(pos, state, state, 3);
+        }
         return InteractionResult.PASS;
     }
 

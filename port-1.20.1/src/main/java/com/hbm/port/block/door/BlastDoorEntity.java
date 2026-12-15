@@ -1,5 +1,7 @@
 package com.hbm.port.block.door;
 
+import com.hbm.port.item.lock.ILockable;
+import com.hbm.port.item.lock.LockLogic;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -26,12 +28,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code redstoned} latch makes it a rising edge only. Six horizontal neighbours with the same lock
  * open and close together through {@code openNeigh}/{@code closeNeigh}.</p>
  *
- * <p>Locking: the original block extended {@code TileEntityLockableBase} and accepted the padlock,
- * key kit and key items. Those items are not part of this port's item set, so the four lock fields
- * are kept (same NBT keys) but nothing can set them; {@link #canAccess(Player)} is therefore always
- * true, like an unlocked door.</p>
+ * <p>Locking: the original block extended {@code TileEntityLockableBase}; this port implements
+ * {@link ILockable} with the same NBT keys, so {@code ItemLock} padlocks, matching keys,
+ * pin-picking and the counterfeit key kit all apply through {@link LockLogic}. Locking a core
+ * still propagates to unlocked horizontal neighbours through {@link #lockNeigh()}.</p>
  */
-public class BlastDoorEntity extends BlockEntity {
+public class BlastDoorEntity extends BlockEntity implements ILockable {
     /** {@code timer >= 100} finishes opening or closing. */
     public static final int OPEN_TICKS = 100;
     /** {@code timer >= 20` per segment. */
@@ -216,9 +218,16 @@ public class BlastDoorEntity extends BlockEntity {
 
     public double getMod() { return this.lockMod; }
 
-    /** {@code TileEntityLockableBase.canAccess}: no key item exists in the port, so only the lock bit is left. */
-    public boolean canAccess(Player player) {
-        return !this.locked;
+    @Override public boolean isCheesable() { return this.cheesable; }
+
+    @Override public void setCheesable(boolean cheesable) {
+        this.cheesable = cheesable;
+        this.setChanged();
+    }
+
+    /** {@code TileEntityLockableBase.canAccess}. */
+    @Override public boolean canAccess(Player player) {
+        return LockLogic.canAccess(this, player);
     }
 
     /// NBT ///
