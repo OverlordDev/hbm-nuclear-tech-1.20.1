@@ -524,7 +524,8 @@ public class Glyphid2GameTests {
             for (int y = -2; y <= 2; y++) {
                 for (int z = -5; z <= 5; z++) {
                     BlockState state = level.getBlockState(infected.offset(x, y, z));
-                    if (state.isAir() || state.is(Blocks.SKELETON_SKULL)) continue;
+                    if (state.isAir() || state.is(Blocks.SKELETON_SKULL)
+                            || state.is(com.hbm.port.block.ladders.LaddersRegistration.LOOT.get())) continue;
                     if (!(state.getBlock() instanceof GlyphidBaseBlock)
                             && !(state.getBlock() instanceof GlyphidSpawnerBlock)) {
                         helper.fail("The infested hive placed " + state); return;

@@ -1,6 +1,7 @@
 package com.hbm.port.block.door2;
 
-import com.hbm.port.machine.keyforgemisc.ItemKeyPin;
+import com.hbm.port.item.lock.ILockable;
+import com.hbm.port.item.lock.LockLogic;
 import com.hbm.port.sound.HbmSounds;
 import java.util.HashSet;
 import java.util.Set;
@@ -9,14 +10,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraftforge.registries.ForgeRegistries;
 
-public final class GenericDoorEntity extends BlockEntity {
+public final class GenericDoorEntity extends BlockEntity implements ILockable {
     static final byte CLOSED = 0, OPEN = 1, CLOSING = 2, OPENING = 3;
     final DoorType type;
     private final Set<BlockPos> powered = new HashSet<>();
@@ -41,6 +40,8 @@ public final class GenericDoorEntity extends BlockEntity {
     public void lock() { locked = true; setChanged(); }
     public void unlock() { locked = false; setChanged(); }
     public boolean isLocked() { return locked; }
+    public boolean isCheesable() { return cheesable; }
+    public void setCheesable(boolean value) { cheesable = value; setChanged(); }
     public boolean remoteToggle() { return type.offset > 0 && tryToggle(null); }
 
     public boolean tryToggle(Player player) {
@@ -48,10 +49,7 @@ public final class GenericDoorEntity extends BlockEntity {
         if (state == CLOSED && !powered.isEmpty()) return false;
         if (locked) {
             if (player == null) return false;
-            ItemStack key = player.getMainHandItem();
-            if (!(key.getItem() instanceof ItemKeyPin && ItemKeyPin.getPins(key) == lock)
-                    && !"hbm:key_red".equals(String.valueOf(ForgeRegistries.ITEMS.getKey(key.getItem())))) return true;
-            HbmSounds.playAt(player, "block.lockOpen", 1, 1);
+            if (!LockLogic.canAccess(this, player)) return true;
         }
         return toggle();
     }

@@ -98,6 +98,11 @@ public class GenericDoorBlock extends Block implements EntityBlock, ISpecialTool
         return level.getBlockEntity(p) instanceof GenericDoorEntity door && door.type == type ? door : null;
     }
 
+    /** The core block entity behind any part of a generic door, for the lock items. */
+    public static BlockEntity coreEntity(Level level, BlockPos pos, BlockState state) {
+        return state.getBlock() instanceof GenericDoorBlock door ? door.core(level, pos, state) : null;
+    }
+
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (next.is(this)) return;
         GenericDoorEntity door = core(level, pos, state);

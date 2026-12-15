@@ -1,6 +1,6 @@
 package com.hbm.port.block.deco2;
 
-import com.hbm.port.machine.keyforgemisc.ItemKeyPin;
+import com.hbm.port.item.lock.ILockable;
 import com.hbm.port.sound.HbmSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -16,9 +16,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
 
-final class CabinetEntity extends RandomizableContainerBlockEntity implements WorldlyContainer {
+final class CabinetEntity extends RandomizableContainerBlockEntity implements WorldlyContainer, ILockable {
     private NonNullList<ItemStack> items = NonNullList.withSize(8, ItemStack.EMPTY);
     private int users, timer;
     private float lower, upper;
@@ -38,17 +37,32 @@ final class CabinetEntity extends RandomizableContainerBlockEntity implements Wo
     @Override public void startOpen(Player player) { users++; }
     @Override public void stopOpen(Player player) { users--; }
 
+    /// {@code TileEntityLockableBase} over the persisted lock tag.
+
+    @Override public boolean isLocked() { return lockData.getBoolean("isLocked"); }
+
+    @Override public void lock() { lockData.putBoolean("isLocked", true); setChanged(); }
+
+    @Override public void unlock() { lockData.putBoolean("isLocked", false); setChanged(); }
+
+    @Override public void setPins(int pins) { lockData.putInt("lock", pins); setChanged(); }
+
+    @Override public int getPins() { return lockData.getInt("lock"); }
+
+    @Override public void setMod(double mod) { lockData.putDouble("lockMod", mod); setChanged(); }
+
+    @Override public double getMod() { return lockData.contains("lockMod") ? lockData.getDouble("lockMod") : 0.1D; }
+
+    @Override public boolean isCheesable() { return !lockData.contains("cheesable") || lockData.getBoolean("cheesable"); }
+
+    @Override public void setCheesable(boolean cheesable) { lockData.putBoolean("cheesable", cheesable); setChanged(); }
+
     boolean accessible(Player player) {
-        if (!lockData.getBoolean("isLocked")) return true;
-        ItemStack key = player.getMainHandItem();
-        return "hbm:key_red".equals(String.valueOf(ForgeRegistries.ITEMS.getKey(key.getItem())))
-                || key.getItem() instanceof ItemKeyPin && ItemKeyPin.getPins(key) == lockData.getInt("lock");
+        return canAccess(player);
     }
 
     @Override public boolean canOpen(Player player) {
-        if (!accessible(player) || !super.canOpen(player)) return false;
-        if (lockData.getBoolean("isLocked")) HbmSounds.playAt(player, "block.lockOpen", 1, 1);
-        return true;
+        return accessible(player) && super.canOpen(player);
     }
 
     @Override public void load(CompoundTag tag) {
@@ -56,7 +70,7 @@ final class CabinetEntity extends RandomizableContainerBlockEntity implements Wo
         lockData.putBoolean("isLocked", tag.getBoolean("isLocked"));
         lockData.putInt("lock", tag.getInt("lock"));
         lockData.putDouble("lockMod", tag.getDouble("lockMod"));
-        lockData.putBoolean("cheesable", tag.getBoolean("cheesable"));
+        lockData.putBoolean("cheesable", !tag.contains("cheesable") || tag.getBoolean("cheesable"));
         items.clear();
         if (!tryLoadLootTable(tag)) ContainerHelper.loadAllItems(tag, items);
     }

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W ",
+    " W",
+    " W"
+  ],
+  "key": {
+    "W": {
+      "tag": "forge:wires/fine/copper"
+    }
+  },
+  "result": {
+    "item": "hbm:pin",
+    "count": 1
+  }
+}

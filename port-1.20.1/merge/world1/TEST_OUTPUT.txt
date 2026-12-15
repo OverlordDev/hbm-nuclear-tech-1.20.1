@@ -1,0 +1,19 @@
+Command: .\gradlew.bat build runGameTestServer --console=plain
+Worktree: C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-world1\port-1.20.1
+Run: 2026-12-15, run/world deleted before the run
+Result: 2199 game tests, 11 added by this slice (batch world1), 2188 pre-existing
+
+[20:37:46] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'world1:1' (11 tests)...
+[20:37:50] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2199 GAME TESTS COMPLETE ======================
+[20:37:50] [Server thread/INFO] [minecraft/GameTestServer]: All 2199 required tests passed :)
+[20:37:50] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+...
+BUILD SUCCESSFUL in 9m 17s
+
+Earlier runs in this slice (same command, fresh run/world each time):
+- Run 1: registry collision on hbm:deco_loot (the ladders slice already registers that
+  block); resolved by reusing the ladders deco_loot/LootPile instead of duplicating it.
+- Run 2: 2199 tests, 4 failed (hive ground-search water cell, cap-nuke pile count,
+  pin-pick pin accounting, wand-loot crate fill wiped by setPlacedBy unpack).
+- Run 3: 2199 tests, 1 failed (wand lockMod float widened to double).
+- Run 4 (above): all 2199 passed; no known-flake rerun was needed.

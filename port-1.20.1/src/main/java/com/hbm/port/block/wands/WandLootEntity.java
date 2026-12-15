@@ -1,5 +1,9 @@
 package com.hbm.port.block.wands;
 
+import com.hbm.port.item.lock.ILockable;
+import com.hbm.port.block.ladders.LootPile;
+import com.hbm.port.world.loot.LootGenerator;
+import com.hbm.port.world.loot.LootPool;
 import com.mojang.authlib.GameProfile;
 import com.mojang.logging.LogUtils;
 import java.util.List;
@@ -9,6 +13,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -76,8 +81,8 @@ public class WandLootEntity extends BlockEntity {
                     worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
             return;
         }
-        // Original fetched WeightedRandomChestContent[] pool = ItemPool.getPool(poolName) here.
-        Block block = replaceBlock == null ? WandUtil.decoLoot() : replaceBlock;
+        Block block = replaceBlock == null || replaceBlock == net.minecraft.world.level.block.Blocks.AIR
+                ? WandUtil.decoLoot() : replaceBlock;
         BlockState state = block.defaultBlockState();
         level.setBlock(worldPosition, state, 2);
         BlockEntity te = level.getBlockEntity(worldPosition);
@@ -88,9 +93,6 @@ public class WandLootEntity extends BlockEntity {
                 if (te != null) level.setBlockEntity(te);
             }
         }
-        // Original applied lockCode/lockMod to TileEntityLockableBase and filled an IInventory with
-        // WeightedRandomChestContent.generateChestContents or a loot pile with LootGenerator.applyLoot.
-        // The port has neither ItemPool nor LootGenerator nor ItemLock/TileEntityLockableBase, so no items are inserted.
         if (!(level instanceof ServerLevel server)) return;
         try {
             if (fakePlayer == null || fakePlayer.level() != level) fakePlayer = FakePlayerFactory.get(server, FAKE_PROFILE);
@@ -101,6 +103,23 @@ public class WandLootEntity extends BlockEntity {
             block.setPlacedBy(level, worldPosition, level.getBlockState(worldPosition), fakePlayer, fakeStack);
         } catch (Exception ex) {
             LOGGER.warn("Failed to correctly rotate loot block at: {}, {}, {}", worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
+        }
+        // Lock and fill run after the fake-player placement: the original fills first, but
+        // the port storage crate unpacks (clears) its inventory in setPlacedBy, which would
+        // wipe both. The net effect matches the original order.
+        te = level.getBlockEntity(worldPosition);
+        if (te instanceof ILockable lockable && lockCode != 0) {
+            lockable.setPins(lockCode);
+            lockable.setMod(lockMod);
+            lockable.setCheesable(lockMod != 0);
+            lockable.lock();
+        }
+        if (te instanceof Container inventory) {
+            int count = minItems;
+            if (maxItems - minItems > 0) count += level.random.nextInt(maxItems - minItems);
+            LootPool.fillContainer(inventory, poolName, level.random, count);
+        } else if (te instanceof LootPile) {
+            LootGenerator.applyLoot(level, worldPosition, poolName, level.random);
         }
     }
 

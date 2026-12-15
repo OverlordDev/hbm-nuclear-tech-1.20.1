@@ -1,5 +1,6 @@
 package com.hbm.port.block.crate;
 
+import com.hbm.port.item.lock.ILockable;
 import com.hbm.port.sound.HbmSounds;
 import java.util.stream.IntStream;
 import net.minecraft.core.BlockPos;
@@ -23,7 +24,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
-class CrateEntity extends BlockEntity implements WorldlyContainer {
+class CrateEntity extends BlockEntity implements WorldlyContainer, ILockable {
     private final SimpleContainer inventory;
     private final int[] slots;
     private final CompoundTag flags = new CompoundTag();
@@ -42,17 +43,58 @@ class CrateEntity extends BlockEntity implements WorldlyContainer {
         inventory.addListener(ignored -> setChanged());
     }
 
-    boolean locked() { return flags.contains("lock"); }
+    boolean locked() { return flags.contains("lock") && (!flags.contains("isLocked") || flags.getBoolean("isLocked")); }
 
     private void readFlags(CompoundTag tag) {
         flags.remove("lock");
+        flags.remove("isLocked");
         flags.remove("lockMod");
+        flags.remove("cheesable");
         flags.remove("spiders");
-        if (tag.contains("lock") && (!tag.contains("isLocked") || tag.getBoolean("isLocked"))) {
+        if (tag.contains("lock")) {
             flags.putInt("lock", tag.getInt("lock"));
             flags.putDouble("lockMod", tag.getDouble("lockMod"));
+            // Unlocking keeps the pins (TileEntityLockableBase.unlock), so isLocked is its
+            // own flag; legacy tags without it are locked whenever a lock is present.
+            flags.putBoolean("isLocked", !tag.contains("isLocked") || tag.getBoolean("isLocked"));
+            flags.putBoolean("cheesable", !tag.contains("cheesable") || tag.getBoolean("cheesable"));
         }
         if (tag.getBoolean("spiders")) flags.putBoolean("spiders", true);
+    }
+
+    /// {@code TileEntityLockableBase} over the crate flag tag (lock/lockMod/isLocked/cheesable).
+
+    @Override public boolean isLocked() { return locked(); }
+
+    @Override public void lock() {
+        flags.putBoolean("isLocked", true);
+        setChanged();
+    }
+
+    @Override public void unlock() {
+        flags.putBoolean("isLocked", false);
+        setChanged();
+    }
+
+    @Override public void setPins(int pins) {
+        flags.putInt("lock", pins);
+        setChanged();
+    }
+
+    @Override public int getPins() { return flags.getInt("lock"); }
+
+    @Override public void setMod(double mod) {
+        flags.putDouble("lockMod", mod);
+        setChanged();
+    }
+
+    @Override public double getMod() { return flags.contains("lockMod") ? flags.getDouble("lockMod") : 0.1D; }
+
+    @Override public boolean isCheesable() { return !flags.contains("cheesable") || flags.getBoolean("cheesable"); }
+
+    @Override public void setCheesable(boolean cheesable) {
+        flags.putBoolean("cheesable", cheesable);
+        setChanged();
     }
 
     void unpack(ItemStack stack) {
@@ -110,10 +152,7 @@ class CrateEntity extends BlockEntity implements WorldlyContainer {
     }
 
     void open(Player player, InteractionHand hand) {
-        if (locked()) {
-            if (!StorageCrateItem.matchesKey(player.getItemInHand(hand), flags, true)) return;
-            HbmSounds.playAt(player, "block.lockOpen", 1, 1);
-        }
+        if (!canAccess(player)) return;
         Component title = name != null ? name : defaultTitle();
         CrateMenu.open(player, this, title, -1);
         spiders(player, Vec3.atLowerCornerOf(worldPosition), flags);

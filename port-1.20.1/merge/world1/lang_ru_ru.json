@@ -1,0 +1,9 @@
+{
+  "item.hbm.padlock": "Замок",
+  "item.hbm.padlock_rusty": "Ржавый замок",
+  "item.hbm.padlock_reinforced": "Защищённый замок",
+  "item.hbm.padlock_unbreakable": "Несокрушимый замок",
+  "item.hbm.key_kit": "Набор имитации ключей",
+  "item.hbm.pin": "Отмычка",
+  "item.hbm.upgrade_muffler": "Улучшение \"Глушитель\""
+}
