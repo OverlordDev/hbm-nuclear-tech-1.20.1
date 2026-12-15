@@ -569,7 +569,12 @@ public class CombatGameTests {
         }
         List<net.minecraft.network.chat.Component> lines = new java.util.ArrayList<>();
         DamageResistanceHandler.addInfo(new ItemStack(CombatRegistration.item("asbestos_plate")), lines);
-        boolean sawFire = lines.stream().anyMatch(line -> line.getString().contains("FIRE"));
+        boolean sawFire = lines.stream().anyMatch(line -> {
+            String shown = line.getString();
+            String raw = line.toString();
+            return (shown.toUpperCase(java.util.Locale.ROOT).contains("FIRE")
+                    || raw.contains("damage.category.FIRE")) && shown.contains("10.0/90%");
+        });
         if (!sawFire) {
             helper.fail("Asbestos plate tooltip lacks the set FIRE resistance: " + lines);
             return;
