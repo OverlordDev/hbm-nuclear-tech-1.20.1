@@ -1,0 +1,14 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:capacitor_bus",
+        "hbm:capacitor_copper",
+        "hbm:capacitor_gold",
+        "hbm:capacitor_niobium",
+        "hbm:capacitor_tantalium",
+        "hbm:capacitor_schrabidate",
+        "hbm:meteor_battery",
+        "hbm:charger",
+        "hbm:tesla"
+    ]
+}

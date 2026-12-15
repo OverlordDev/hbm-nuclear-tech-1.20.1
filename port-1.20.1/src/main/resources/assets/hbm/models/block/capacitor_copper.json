@@ -1,0 +1,11 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/power3/capacitor.obj",
+    "mtl_override": "hbm:models/block/power3/capacitor_copper.mtl",
+    "automatic_culling": false,
+    "flip_v": true,
+    "textures": {
+        "particle": "hbm:block/capacitor_copper_side"
+    }
+}

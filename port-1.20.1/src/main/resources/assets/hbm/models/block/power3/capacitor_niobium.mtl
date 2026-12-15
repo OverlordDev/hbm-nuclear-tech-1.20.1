@@ -1,0 +1,15 @@
+newmtl top
+Kd 1 1 1
+map_Kd hbm:block/capacitor_niobium_top
+newmtl bottom
+Kd 1 1 1
+map_Kd hbm:block/capacitor_niobium_bottom
+newmtl side
+Kd 1 1 1
+map_Kd hbm:block/capacitor_niobium_side
+newmtl inner_side
+Kd 1 1 1
+map_Kd hbm:block/capacitor_niobium_inner_side
+newmtl inner_top
+Kd 1 1 1
+map_Kd hbm:block/capacitor_niobium_inner_top

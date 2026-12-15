@@ -1,0 +1,14 @@
+{
+    "block.hbm.capacitor_bus": "电容总线（遗留）",
+    "block.hbm.capacitor_copper": "铜电容器",
+    "block.hbm.capacitor_gold": "金电容（遗留）",
+    "block.hbm.capacitor_niobium": "铌电容（遗留）",
+    "block.hbm.capacitor_tantalium": "钽电容器（遗留）",
+    "block.hbm.capacitor_schrabidate": "Sa酸铁电容（遗留）",
+    "block.hbm.meteor_battery": "星辉静电发生器",
+    "block.hbm.charger": "充电站",
+    "block.hbm.tesla": "特斯拉线圈",
+    "death.attack.electricity": "%1$s 被电死",
+    "block.hbm.capacitor_bus.desc.0": "电容器的输出方块",
+    "block.hbm.capacitor_bus.desc.1": "可以连成一条直线"
+}

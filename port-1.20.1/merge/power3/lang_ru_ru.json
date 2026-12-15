@@ -1,0 +1,14 @@
+{
+    "block.hbm.capacitor_bus": "Capacitor Bus (LEGACY)",
+    "block.hbm.capacitor_copper": "Старый конденсатор",
+    "block.hbm.capacitor_gold": "Golden Capacitor (LEGACY)",
+    "block.hbm.capacitor_niobium": "Niobium Capacitor (LEGACY)",
+    "block.hbm.capacitor_tantalium": "Tantalum Capacitor (LEGACY)",
+    "block.hbm.capacitor_schrabidate": "Schrabidate Capacitor (LEGACY)",
+    "block.hbm.meteor_battery": "Генератор статического электричества из звездного металла",
+    "block.hbm.charger": "Станция зарядки",
+    "block.hbm.tesla": "Катушка Теслы",
+    "death.attack.electricity": "%1$s был убит электрическим током.",
+    "block.hbm.capacitor_bus.desc.0": "Выходной блок для конденсаторов",
+    "block.hbm.capacitor_bus.desc.1": "Может быть подключен по прямой линии"
+}

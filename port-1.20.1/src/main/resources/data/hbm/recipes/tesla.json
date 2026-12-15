@@ -1,0 +1,29 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "CCC",
+        "PIP",
+        "WTW"
+    ],
+    "key": {
+        "C": {
+            "item": "hbm:coil_copper"
+        },
+        "P": {
+            "tag": "hbm:any_plastic_ingot"
+        },
+        "I": {
+            "tag": "forge:ingots/iron"
+        },
+        "W": {
+            "tag": "minecraft:planks"
+        },
+        "T": {
+            "item": "hbm:machine_transformer"
+        }
+    },
+    "result": {
+        "item": "hbm:tesla",
+        "count": 1
+    }
+}
