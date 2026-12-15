@@ -4109,5 +4109,8 @@
   "item.hbm.oil_tar_coal": "Alcatrão de Carvão",
   "item.hbm.oil_tar_wood": "Alcatrão de Madeira",
   "item.hbm.oil_tar_wax": "Cera de Petróleo Clorada",
-  "item.hbm.oil_tar_paraffin": "Cera de Parafina"
+  "item.hbm.oil_tar_paraffin": "Cera de Parafina",
+  "item.hbm.settings_tool": "Ferramenta de Configuração",
+  "hbm.key.copyToolAlt": "Ferramenta de Cópia: Alternar Colagem",
+  "hbm.key.copyToolCtrl": "Ferramenta de Cópia: Colar em Tubulações"
 }

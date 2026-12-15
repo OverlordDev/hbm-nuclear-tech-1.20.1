@@ -4108,5 +4108,8 @@
   "item.hbm.oil_tar_coal": "Kohleteer",
   "item.hbm.oil_tar_wood": "Holzteer",
   "item.hbm.oil_tar_wax": "Chloriertes Petroleumwachs",
-  "item.hbm.oil_tar_paraffin": "Paraffinwachs"
+  "item.hbm.oil_tar_paraffin": "Paraffinwachs",
+  "item.hbm.settings_tool": "Settings Tool",
+  "hbm.key.copyToolAlt": "Kopierwerkzeug: Einfügen umschalten",
+  "hbm.key.copyToolCtrl": "Kopierwerkzeug: Auf Rohre einfügen"
 }

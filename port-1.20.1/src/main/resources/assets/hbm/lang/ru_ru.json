@@ -4108,5 +4108,8 @@
   "item.hbm.oil_tar_coal": "Угольная смола",
   "item.hbm.oil_tar_wood": "Древесная смола",
   "item.hbm.oil_tar_wax": "Хлорированный нефтяной воск",
-  "item.hbm.oil_tar_paraffin": "Парафиновый воск"
+  "item.hbm.oil_tar_paraffin": "Парафиновый воск",
+  "item.hbm.settings_tool": "Устройство настройки",
+  "hbm.key.copyToolAlt": "Устройство настройки: Переключить вставку",
+  "hbm.key.copyToolCtrl": "Устройство настройки: Применить к трубам"
 }

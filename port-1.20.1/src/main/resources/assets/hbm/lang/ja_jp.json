@@ -4108,5 +4108,8 @@
   "item.hbm.oil_tar_coal": "コールタール",
   "item.hbm.oil_tar_wood": "ウッドタール",
   "item.hbm.oil_tar_wax": "塩素化石油ワックス",
-  "item.hbm.oil_tar_paraffin": "パラフィンワックス"
+  "item.hbm.oil_tar_paraffin": "パラフィンワックス",
+  "item.hbm.settings_tool": "設定ツール",
+  "hbm.key.copyToolAlt": "Copy Tool: Switch Paste",
+  "hbm.key.copyToolCtrl": "Copy Tool: Paste to Pipes"
 }

@@ -4108,5 +4108,8 @@
   "item.hbm.oil_tar_coal": "Вугільний дьоготь",
   "item.hbm.oil_tar_wood": "Деревний дьоготь",
   "item.hbm.oil_tar_wax": "Хлорований парафін",
-  "item.hbm.oil_tar_paraffin": "Парафіновий віск"
+  "item.hbm.oil_tar_paraffin": "Парафіновий віск",
+  "item.hbm.settings_tool": "Інструмент налаштування",
+  "hbm.key.copyToolAlt": "Інструмент копіювання: Перемикнути вставку",
+  "hbm.key.copyToolCtrl": "Інструмент копіювання: Застосувати до труб"
 }

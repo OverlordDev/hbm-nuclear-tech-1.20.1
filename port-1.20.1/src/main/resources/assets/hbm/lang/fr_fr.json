@@ -4088,5 +4088,8 @@
   "item.hbm.oil_tar_coal": "Coal Tar",
   "item.hbm.oil_tar_wood": "Wood Tar",
   "item.hbm.oil_tar_wax": "Chlorinated Petroleum Wax",
-  "item.hbm.oil_tar_paraffin": "Paraffin Wax"
+  "item.hbm.oil_tar_paraffin": "Paraffin Wax",
+  "item.hbm.settings_tool": "Settings Tool",
+  "hbm.key.copyToolAlt": "Copy Tool: Switch Paste",
+  "hbm.key.copyToolCtrl": "Copy Tool: Paste to Pipes"
 }
