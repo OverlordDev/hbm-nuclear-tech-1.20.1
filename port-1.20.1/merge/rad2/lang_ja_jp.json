@@ -1,0 +1,9 @@
+{
+    "block.hbm.balefire": "Balefire",
+    "block.hbm.crystal_pulsar": "脈動する結晶",
+    "block.hbm.crystal_virus": "闇の結晶",
+    "block.hbm.digamma_matter": "Digamma Matter",
+    "block.hbm.fire_digamma": "残留するディガンマ",
+    "block.hbm.taint": "テイント",
+    "death.attack.digamma": "%1$sは深淵へと足を踏み入れてしまった"
+}

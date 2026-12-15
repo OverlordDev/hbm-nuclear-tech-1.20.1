@@ -316,6 +316,7 @@
     "#hbm:pile1_mineable",
     "#hbm:powergen2_mineable",
     "#hbm:machines4_mineable",
-    "#hbm:collect1_mineable"
+    "#hbm:collect1_mineable",
+    "#hbm:rad2_mineable"
   ]
 }
