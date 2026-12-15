@@ -1,0 +1,57 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/tungsten"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:plate_cast_tcalloy"
+        },
+        {
+          "item": "hbm:plate_cast_cdalloy"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_pc"
+        },
+        {
+          "item": "hbm:ingot_pvc"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/bscco"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_bismoid"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:fusion_klystron",
+    "count": 1
+  },
+  "duration": 300,
+  "power": 100
+}

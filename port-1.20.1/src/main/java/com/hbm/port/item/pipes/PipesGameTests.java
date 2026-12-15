@@ -102,12 +102,12 @@ public class PipesGameTests {
 
     @GameTest(template = "empty", batch = "pipes1")
     public static void assemblyRecipesUnblocked(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 211) {
-            helper.fail("Expected 211 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 226) {
+            helper.fail("Expected 226 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 208) {
-            helper.fail("Expected 208 plate-pool available recipes, got "
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 223) {
+            helper.fail("Expected 223 plate-pool available recipes, got "
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size());
             return;
         }
@@ -152,8 +152,8 @@ public class PipesGameTests {
 
     @GameTest(template = "empty", batch = "pipes1")
     public static void anvilRecipesUnblocked(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 106) {
-            helper.fail("Expected 106 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 110) {
+            helper.fail("Expected 110 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!checkPipeLoop(helper, PipeMaterial.IRON, Components.PLATE_IRON.get())) return;
@@ -176,12 +176,7 @@ public class PipesGameTests {
 
     @GameTest(template = "empty", batch = "pipes1")
     public static void stillBlockedRecipesStayAbsent(GameTestHelper helper) {
-        for (AssemblyRecipe recipe : AssemblyRecipes.all(helper.getLevel())) {
-            if (recipe.output().is(BuiltInRegistries.ITEM.get(id("fusion_component"))) && recipe.output().getCount() == 2) {
-                helper.fail("BSCCO fusion component recipe must stay absent (no BSCCO dense wire)");
-                return;
-            }
-        }
+        // The BSCCO fusion component recipe is ported since exotic1 (dense BSCCO wire exists).
         for (String output : new String[]{"heater_electric", "machine_deuterium_tower"}) {
             for (AnvilConstructionRecipe recipe : AnvilRecipes.getConstruction()) {
                 if (recipe.output.size() == 1 && recipe.output.get(0).stack.is(BuiltInRegistries.ITEM.get(id(output)))) {

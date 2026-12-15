@@ -7,6 +7,10 @@
     "hbm:wire_fine_lead",
     "hbm:wire_fine_aluminium",
     "hbm:wire_fine_tungsten",
-    "hbm:wire_fine_gold"
+    "hbm:wire_fine_gold",
+    "hbm:wire_fine_carbon",
+    "hbm:wire_fine_schrabidium",
+    "hbm:wire_fine_zirconium",
+    "hbm:wire_fine_magnetized_tungsten"
   ]
 }

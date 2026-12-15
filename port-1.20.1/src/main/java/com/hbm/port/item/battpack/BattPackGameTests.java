@@ -364,14 +364,8 @@ public class BattPackGameTests {
                 || !sodium.itemOutput(0).stack().is(BattPackRegistration.BATTERY_PACK_BATTERY_SODIUM.get())) {
             helper.fail("chem.batterysodium is wrong"); return;
         }
-        // Still blocked by a specialty part each, so they stay on the skip list (see NOTES).
-        for (String skipped : new String[]{"chem.batteryschrabidium", "chem.batteryquantum"}) {
-            if (!ChemicalPlantRecipes.SKIPPED_NAMES.contains(skipped)
-                    || ChemicalPlantRecipes.byName(helper.getLevel(), skipped) != null) {
-                helper.fail(skipped + " must stay skipped until its specialty part exists"); return;
-            }
-        }
-        for (String ported : new String[]{"chem.batterylead", "chem.batterylithium", "chem.batterysodium"}) {
+        for (String ported : new String[]{"chem.batterylead", "chem.batterylithium", "chem.batterysodium",
+                "chem.batteryschrabidium", "chem.batteryquantum"}) {
             if (ChemicalPlantRecipes.SKIPPED_NAMES.contains(ported)) {
                 helper.fail(ported + " is still on the skip list"); return;
             }
@@ -422,9 +416,9 @@ public class BattPackGameTests {
                 || !teleporter.output().is(item(helper, "machine_teleporter"))) {
             helper.fail("ass.teleporter is wrong"); return;
         }
-        // Niobium (dense niobium wire) and spark (fluids in assembly + CMB cast plate) stay unported.
-        if (assembly(helper, "battery_pack_capacitor_niobium") != null
-                || assembly(helper, "battery_pack_capacitor_spark") != null) {
+        // Spark stays unported: the assembly serializer has no fluid fields for its
+        // perfluoromethyl inputs, even though the CMB cast plate now exists.
+        if (assembly(helper, "battery_pack_capacitor_spark") != null) {
             helper.fail("A still-blocked capacitor assembly recipe was added"); return;
         }
         helper.succeed();

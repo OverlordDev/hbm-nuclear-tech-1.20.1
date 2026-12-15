@@ -8,6 +8,21 @@
     "hbm:plate_cast_tungsten",
     "hbm:plate_cast_aluminium",
     "hbm:plate_cast_lead",
-    "hbm:plate_cast_steel"
+    "hbm:plate_cast_steel",
+    "hbm:plate_cast_schrabidium",
+    "hbm:plate_cast_schrabidate",
+    "hbm:plate_cast_zirconium",
+    "hbm:plate_cast_osmiridium",
+    "hbm:plate_cast_dura_steel",
+    "hbm:plate_cast_desh",
+    "hbm:plate_cast_starmetal",
+    "hbm:plate_cast_ferrouranium",
+    "hbm:plate_cast_tcalloy",
+    "hbm:plate_cast_cdalloy",
+    "hbm:plate_cast_bismuth_bronze",
+    "hbm:plate_cast_arsenic_bronze",
+    "hbm:plate_cast_combine_steel",
+    "hbm:plate_cast_weaponsteel",
+    "hbm:plate_cast_saturnite"
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IPI",
+    " I "
+  ],
+  "key": {
+    "I": [
+      {
+        "item": "hbm:ingot_bismuth_bronze"
+      },
+      {
+        "item": "hbm:ingot_arsenic_bronze"
+      }
+    ],
+    "P": [
+      {
+        "item": "hbm:plate_cast_bismuth_bronze"
+      },
+      {
+        "item": "hbm:plate_cast_arsenic_bronze"
+      }
+    ]
+  },
+  "result": {
+    "item": "hbm:cm_block_alloy",
+    "count": 4
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IPI",
+    " I "
+  ],
+  "key": {
+    "I": [
+      {
+        "item": "hbm:ingot_tcalloy"
+      },
+      {
+        "item": "hbm:ingot_cdalloy"
+      }
+    ],
+    "P": [
+      {
+        "item": "hbm:plate_cast_tcalloy"
+      },
+      {
+        "item": "hbm:plate_cast_cdalloy"
+      }
+    ]
+  },
+  "result": {
+    "item": "hbm:cm_block_tcalloy",
+    "count": 4
+  }
+}

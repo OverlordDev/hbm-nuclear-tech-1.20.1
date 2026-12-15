@@ -3,6 +3,7 @@ package com.hbm.port.machine.fusion;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.item.exotic.ExoticRegistration;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.circuit.CircuitType;
 import com.hbm.port.material.parts2.Parts2Registration;
@@ -21,14 +22,19 @@ import net.minecraftforge.registries.ForgeRegistries;
  * port.
  *
  * <p>Every ported recipe keeps the original {@code setInputEnergy}, {@code setup(duration, power)},
- * input counts and output. Six of them are the original welded-plate group
- * ({@code autoswitch.weldPlates}) - iron, steel, copper, titanium, aluminium and tungsten - because
- * both the cast plate and the welded plate of those materials are ported. The seventh is
+ * input counts and output. Eleven of them are the original welded-plate group
+ * ({@code autoswitch.weldPlates}) - iron, steel, copper, titanium, zirconium, aluminium, TC alloy,
+ * CD alloy, tungsten, CMB and osmiridium - because both the cast plate and the welded plate of
+ * those materials are ported (the exotic five since the exotic1 slice). The twelfth is
  * {@code plsm.fusionvessel}, the 11 x 64 {@code fusion_component} + 4 quantum circuits recipe of the
- * vessel itself, whose items all exist. Everything else in the original table needs materials or
- * machines that are not ported (chlorophyte/euphemium/dineutronium plates, singularities, ICF
- * parts, DFC parts, the expensive-mode composite items), so those entries are omitted instead of
- * being replaced by different ones.</p>
+ * vessel itself, whose items all exist. Four Dark Fusion Core recipes ({@code plsm.dfcemitter},
+ * {@code plsm.dfcreceiver}, {@code plsm.dfcinjector}, {@code plsm.dfcstabilizer}) follow: every
+ * original input is ported. {@code plsm.dfccore} stays omitted because its singularity input has
+ * no port item. Everything else in the original table needs materials or machines that are not
+ * ported (chlorophyte/euphemium/dineutronium plates, singularities, ICF parts, the expensive-mode
+ * composite items, {@code part_generic}), so those entries are omitted instead of being replaced
+ * by different ones; the ICF entries additionally need ANY-group inputs and variant outputs the
+ * port's single-item {@link Input} cannot express.</p>
  *
  * <p>The original recipe manager keys recipes by name and drives the autoswitch groups; the port
  * keeps both, with the original declaration order as the group order. Recipes are not pooled: the
@@ -86,10 +92,16 @@ public final class FusionForgeRecipes {
         weld(list, "plsm.weldsteel", "steel", 50, 500, null, 0);
         weld(list, "plsm.weldcopper", "copper", 50, 1_000, null, 0);
         weld(list, "plsm.weldtitanium", "titanium", 300, 50_000, null, 0);
+        weld(list, "plsm.weldzirconium", "zirconium", 300, 10_000, null, 0);
         weld(list, "plsm.weldaluminium", "aluminium", 150, 10_000, null, 0);
+        weld(list, "plsm.weldtcalloy", "tcalloy", 600, 1_000_000, HbmFluids.OXYGEN, 1_000);
+        weld(list, "plsm.weldcdalloy", "cdalloy", 600, 1_000_000, HbmFluids.OXYGEN, 1_000);
         weld(list, "plsm.weldtungsten", "tungsten", 600, 250_000, HbmFluids.OXYGEN, 1_000);
+        weld(list, "plsm.weldcmb", "combine_steel", 600, 10_000_000, HbmFluids.REFORMGAS, 1_000);
+        weld(list, "plsm.weldosmiridium", "osmiridium", 3_000, 50_000_000, HbmFluids.REFORMGAS, 16_000);
 
         addFusionVessel(list);
+        addDfcRecipes(list);
 
         recipes = List.copyOf(list);
         return recipes;
@@ -99,11 +111,47 @@ public final class FusionForgeRecipes {
     private static void weld(List<Recipe> list, String name, String material, int duration, long power,
                              @Nullable HbmFluid fluid, int fluidAmount) {
         Item cast = Parts2Registration.item("plate_cast_" + material);
+        if (cast == null) cast = ExoticRegistration.item("plate_cast_" + material);
         Item welded = WeldedPlateRegistration.item("plate_welded_" + material);
+        if (welded == null) welded = ExoticRegistration.item("plate_welded_" + material);
         if (cast == null || welded == null) return;
         list.add(new Recipe(name, 500_000L, duration, power,
                 List.of(Input.of(new ItemStack(cast), 2)), fluid, fluidAmount,
                 new ItemStack(welded), GROUP_PLATES));
+    }
+
+    /**
+     * The four {@code plsm.dfc<part>} recipes whose inputs all exist (original lines 290-297):
+     * ignition 50,000,000, setup (1,200 ticks, 10,000,000 HE), 4,000 mB stellar flux each.
+     * {@code plsm.dfccore} is deliberately absent: its spark singularity input is not ported.
+     */
+    private static void addDfcRecipes(List<Recipe> list) {
+        Item weldedOsmiridium = ExoticRegistration.item("plate_welded_osmiridium");
+        Item controllerQuantum = CircuitRegistration.item(CircuitType.CONTROLLER_QUANTUM);
+        dfc(list, "plsm.dfcemitter", "dfc_emitter", HbmFluids.STELLAR_FLUX, 4_000, List.of(
+                input(weldedOsmiridium, 16), input(ExoticRegistration.item("wire_dense_starmetal"), 16),
+                input(controllerQuantum, 8), input(CircuitRegistration.item(CircuitType.CRYSTAL), 4)));
+        dfc(list, "plsm.dfcreceiver", "dfc_receiver", HbmFluids.STELLAR_FLUX, 4_000, List.of(
+                input(weldedOsmiridium, 16), input(ExoticRegistration.item("plate_cast_starmetal"), 16),
+                input(controllerQuantum, 8)));
+        dfc(list, "plsm.dfcinjector", "dfc_injector", HbmFluids.STELLAR_FLUX, 4_000, List.of(
+                input(weldedOsmiridium, 16), input(ExoticRegistration.item("plate_cast_saturnite"), 16),
+                input(CircuitRegistration.item(CircuitType.CONTROLLER_ADVANCED), 4)));
+        dfc(list, "plsm.dfcstabilizer", "dfc_stabilizer", HbmFluids.STELLAR_FLUX, 4_000, List.of(
+                input(weldedOsmiridium, 16), input(ExoticRegistration.item("wire_dense_schrabidate"), 16),
+                input(controllerQuantum, 8)));
+    }
+
+    private static Input input(Item item, int count) {
+        return item == null ? null : Input.of(new ItemStack(item), count);
+    }
+
+    private static void dfc(List<Recipe> list, String name, String outputId, HbmFluid fluid, int fluidAmount,
+                            List<Input> inputs) {
+        Item output = ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, outputId));
+        if (output == null || inputs.stream().anyMatch(java.util.Objects::isNull)) return;
+        list.add(new Recipe(name, 50_000_000L, 1_200, 10_000_000L, List.copyOf(inputs), fluid, fluidAmount,
+                new ItemStack(output), null));
     }
 
     /** {@code plsm.fusionvessel}: 6 + 3 + 2 stacks of components, four quantum circuits. */

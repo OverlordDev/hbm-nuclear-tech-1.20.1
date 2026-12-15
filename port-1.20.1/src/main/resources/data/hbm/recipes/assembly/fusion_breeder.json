@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:plate_cast_tcalloy"
+        },
+        {
+          "item": "hbm:plate_cast_cdalloy"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_boron"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_pc"
+        },
+        {
+          "item": "hbm:ingot_pvc"
+        }
+      ],
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "hbm:fusion_breeder",
+    "count": 1
+  },
+  "duration": 300,
+  "power": 100
+}
