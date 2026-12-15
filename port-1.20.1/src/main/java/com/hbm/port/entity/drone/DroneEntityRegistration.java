@@ -10,10 +10,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -24,11 +20,8 @@ import net.minecraftforge.registries.RegistryObject;
  * <p>Entity ids are the original {@code EntityMappings} names ({@code entity_delivery_drone},
  * {@code entity_request_drone}); both were registered there with tracking range 250, here 15
  * chunks like the other ported entities. The original items had no spawn eggs, so none are
- * registered. {@code HbmPort} is merge-owned and is not edited: this class self-registers from
- * {@link FMLConstructModEvent} and also exposes {@link #register(IEventBus)}; the guard makes a
- * second call harmless.</p>
+ * registered. {@link HbmPort} calls {@link #register(IEventBus)} on the mod bus.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class DroneEntityRegistration {
     private static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, HbmPort.MOD_ID);
@@ -62,12 +55,6 @@ public final class DroneEntityRegistration {
     private static boolean registered;
 
     private DroneEntityRegistration() { }
-
-    /** Self-registration for this isolated worktree; covered by the guard if the merge also calls {@link #register(IEventBus)}. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     public static void register(IEventBus modBus) {
         if (registered) return;

@@ -4081,5 +4081,15 @@
   "item.hbm.plate_welded_combine_steel": "Welded Combine Steel Plate",
   "item.hbm.wire_dense_dineutronium": "Dense Dineutronium Wire",
   "item.hbm.plate_cast_weaponsteel": "Cast Weapon Steel Plate",
-  "item.hbm.plate_cast_saturnite": "Cast Saturnite Plate"
+  "item.hbm.plate_cast_saturnite": "Cast Saturnite Plate",
+  "item.hbm.drone": "輸送用ドローン",
+  "item.hbm.drone.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.",
+  "item.hbm.drone_patrol_chunkloading": "チャンクロード輸送用ドローン",
+  "item.hbm.drone_patrol_chunkloading.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.\nLoads chunks!",
+  "item.hbm.drone_patrol_express": "高速輸送用ドローン",
+  "item.hbm.drone_patrol_express.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.",
+  "item.hbm.drone_patrol_express_chunkloading": "チャンクロード高速輸送用ドローン",
+  "item.hbm.drone_patrol_express_chunkloading.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.\nLoads chunks!",
+  "item.hbm.drone_request": "物流用ドローン",
+  "item.hbm.drone_request.desc": "Used by logistics drone docks to spawn logistics drones\nDrones will follow logistics drone waypoints\nAfter completing a request, the drone will return to the dock."
 }

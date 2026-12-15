@@ -4081,5 +4081,15 @@
   "item.hbm.plate_welded_combine_steel": "Зварена пластина Сталь комбайнів",
   "item.hbm.wire_dense_dineutronium": "Щільний дріт Динейтроній",
   "item.hbm.plate_cast_weaponsteel": "Лита пластина Збройова сталь",
-  "item.hbm.plate_cast_saturnite": "Лита пластина Сатурніт"
+  "item.hbm.plate_cast_saturnite": "Лита пластина Сатурніт",
+  "item.hbm.drone": "Транспортний дрон",
+  "item.hbm.drone.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.",
+  "item.hbm.drone_patrol_chunkloading": "Транспортний дрон Прогрузщик чанків",
+  "item.hbm.drone_patrol_chunkloading.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.\nLoads chunks!",
+  "item.hbm.drone_patrol_express": "Швидкісний транспортний дрон",
+  "item.hbm.drone_patrol_express.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.",
+  "item.hbm.drone_patrol_express_chunkloading": "Швидкісний транспортний дрон Прогрузщик чанків",
+  "item.hbm.drone_patrol_express_chunkloading.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.\nLoads chunks!",
+  "item.hbm.drone_request": "Логістичний дрон",
+  "item.hbm.drone_request.desc": "Used by logistics drone docks to spawn logistics drones\nDrones will follow logistics drone waypoints\nAfter completing a request, the drone will return to the dock."
 }

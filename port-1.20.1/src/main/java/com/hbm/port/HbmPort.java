@@ -95,6 +95,7 @@ import com.hbm.port.material.waste.WasteRegistration;
 import com.hbm.port.radiation.RadiationRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
 import com.hbm.port.item.battpack.BattPackRegistration;
+import com.hbm.port.entity.drone.DroneEntityRegistration;
 import com.hbm.port.item.exotic.ExoticRegistration;
 import com.hbm.port.item.partsauto.PartsAutoRegistration;
 import com.hbm.port.item.pipes.PipesRegistration;
@@ -364,6 +365,7 @@ public class HbmPort {
         BattPackRegistration.register(modBus);
         PartsAutoRegistration.register(modBus);
         ExoticRegistration.register(modBus);
+        DroneEntityRegistration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);
