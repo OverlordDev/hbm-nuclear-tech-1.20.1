@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "B",
+    "D"
+  ],
+  "key": {
+    "B": {
+      "item": "hbm:ingot_boron"
+    },
+    "D": {
+      "item": "hbm:concrete_asbestos"
+    }
+  },
+  "result": {
+    "item": "hbm:rbmk_display_blank",
+    "count": 8
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_boiler_off",
+    "hbm:machine_difurnace_off",
+    "hbm:machine_difurnace_extension",
+    "hbm:machine_difurnace_rtg_off",
+    "hbm:therm_endo",
+    "hbm:therm_exo",
+    "hbm:rbmk_display_blank"
+  ]
+}

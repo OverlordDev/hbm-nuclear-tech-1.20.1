@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "hbm:block/machine_rtg_furnace_side_alt",
+    "north": "hbm:block/machine_rtg_furnace_side_alt",
+    "south": "hbm:block/rtg_difurnace_front_off",
+    "east": "hbm:block/machine_rtg_furnace_side_alt",
+    "west": "hbm:block/machine_rtg_furnace_side_alt",
+    "up": "hbm:block/rtg_difurnace_top_off",
+    "down": "hbm:block/machine_rtg_furnace_side_alt"
+  }
+}
