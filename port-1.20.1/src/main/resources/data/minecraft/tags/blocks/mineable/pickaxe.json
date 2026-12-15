@@ -330,6 +330,7 @@
     "#hbm:ducts1_mineable",
     "#hbm:doors3_mineable",
     "#hbm:power3_mineable",
-    "#hbm:machines7_mineable"
+    "#hbm:machines7_mineable",
+    "#hbm:bombs2_mineable"
   ]
 }

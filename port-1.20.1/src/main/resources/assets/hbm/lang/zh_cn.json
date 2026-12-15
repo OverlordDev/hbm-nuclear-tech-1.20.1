@@ -3730,5 +3730,16 @@
   "item.hbm.siren_track_nostromo_siren": "警报声轨",
   "item.hbm.siren_track_eas_alarm": "警报声轨",
   "item.hbm.siren_track_apc_pass": "警报声轨",
-  "item.hbm.siren_track_razortrain": "警报声轨"
+  "item.hbm.siren_track_razortrain": "警报声轨",
+  "block.hbm.emp_bomb": "EMP炸弹",
+  "block.hbm.float_bomb": "悬浮炸弹",
+  "block.hbm.flame_war": "盒中论战",
+  "block.hbm.det_miner": "采矿炸药",
+  "block.hbm.det_nuke": "核炸药",
+  "block.hbm.fireworks": "烟花箱",
+  "block.hbm.fireworks.charges": "已充能: %s",
+  "block.hbm.fireworks.color": "颜色: %s",
+  "block.hbm.fireworks.message": "信息: %s",
+  "block.hbm.fissure_bomb": "裂缝炸弹",
+  "block.hbm.crashed_bomb": "哑弹"
 }
