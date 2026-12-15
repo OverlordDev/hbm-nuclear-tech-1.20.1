@@ -1,0 +1,7 @@
+{
+    "block.hbm.fluid_duct_box": "Universelles Flüssigkeitsrohr (Boxrohr)",
+    "block.hbm.fluid_duct_exhaust": "Abgasrohr",
+    "block.hbm.fluid_duct_gauge": "Flussmessrohr",
+    "block.hbm.fluid_duct_paintable": "Geschirmtes universelles Flüssigkeitsrohr (Färbbar)",
+    "block.hbm.fluid_duct_paintable_block_exhaust": "Geschirmtes Abgasrohr (Färbbar)"
+}

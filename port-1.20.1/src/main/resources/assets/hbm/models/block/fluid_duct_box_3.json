@@ -1,0 +1,42 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "hbm:block/boxduct_silver_straight",
+        "end": "hbm:block/boxduct_silver_end",
+        "side": "hbm:block/boxduct_silver_straight"
+    },
+    "elements": [
+        {
+            "from": [
+                3,
+                3,
+                0
+            ],
+            "to": [
+                13,
+                13,
+                16
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#end"
+                },
+                "south": {
+                    "texture": "#end"
+                },
+                "east": {
+                    "texture": "#side"
+                },
+                "west": {
+                    "texture": "#side"
+                },
+                "up": {
+                    "texture": "#side"
+                },
+                "down": {
+                    "texture": "#side"
+                }
+            }
+        }
+    ]
+}

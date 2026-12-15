@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "result": {
+        "item": "hbm:fluid_duct_gauge",
+        "count": 1
+    },
+    "ingredients": [
+        {
+            "item": "hbm:fluid_duct_paintable"
+        },
+        {
+            "tag": "forge:ingots/steel"
+        },
+        {
+            "item": "hbm:circuit_basic"
+        }
+    ]
+}

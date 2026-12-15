@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:fluid_valve",
+        "count": 1
+    },
+    "pattern": [
+        "S",
+        "W"
+    ],
+    "key": {
+        "S": {
+            "item": "minecraft:lever"
+        },
+        "W": {
+            "item": "hbm:fluid_duct_paintable"
+        }
+    }
+}

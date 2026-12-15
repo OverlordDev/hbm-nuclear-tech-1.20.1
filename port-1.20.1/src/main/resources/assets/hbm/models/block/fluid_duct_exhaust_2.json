@@ -1,0 +1,42 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "hbm:block/boxduct_exhaust_straight",
+        "end": "hbm:block/boxduct_exhaust_end",
+        "side": "hbm:block/boxduct_exhaust_straight"
+    },
+    "elements": [
+        {
+            "from": [
+                4,
+                4,
+                0
+            ],
+            "to": [
+                12,
+                12,
+                16
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#end"
+                },
+                "south": {
+                    "texture": "#end"
+                },
+                "east": {
+                    "texture": "#side"
+                },
+                "west": {
+                    "texture": "#side"
+                },
+                "up": {
+                    "texture": "#side"
+                },
+                "down": {
+                    "texture": "#side"
+                }
+            }
+        }
+    ]
+}

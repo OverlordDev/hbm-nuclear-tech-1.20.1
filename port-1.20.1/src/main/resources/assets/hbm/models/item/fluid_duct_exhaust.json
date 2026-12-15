@@ -1,0 +1,29 @@
+{
+    "parent": "hbm:block/fluid_duct_exhaust",
+    "overrides": [
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.0625
+            },
+            "model": "hbm:block/fluid_duct_exhaust_1"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.125
+            },
+            "model": "hbm:block/fluid_duct_exhaust_2"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.1875
+            },
+            "model": "hbm:block/fluid_duct_exhaust_3"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.25
+            },
+            "model": "hbm:block/fluid_duct_exhaust_4"
+        }
+    ]
+}

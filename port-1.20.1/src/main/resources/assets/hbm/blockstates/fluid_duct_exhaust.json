@@ -1,0 +1,19 @@
+{
+    "variants": {
+        "variant=0": {
+            "model": "hbm:block/fluid_duct_exhaust"
+        },
+        "variant=1": {
+            "model": "hbm:block/fluid_duct_exhaust_1"
+        },
+        "variant=2": {
+            "model": "hbm:block/fluid_duct_exhaust_2"
+        },
+        "variant=3": {
+            "model": "hbm:block/fluid_duct_exhaust_3"
+        },
+        "variant=4": {
+            "model": "hbm:block/fluid_duct_exhaust_4"
+        }
+    }
+}
