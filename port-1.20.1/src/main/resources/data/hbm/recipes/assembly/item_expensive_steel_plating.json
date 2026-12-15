@@ -1,0 +1,29 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:bolts/steel"
+      },
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "hbm:item_expensive_steel_plating",
+    "count": 1
+  },
+  "duration": 200,
+  "power": 400
+}

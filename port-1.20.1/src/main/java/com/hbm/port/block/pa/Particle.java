@@ -77,6 +77,9 @@ public final class Particle {
                 new Recipe("particle_muon", "particle_higgs", 5000, "particle_tachyon", null),
                 new Recipe("particle_muon", "particle_dark", 12_500, "particle_strange", null),
                 new Recipe("particle_strange", "powder_magic", 12_500, "particle_sparkticle", "dust"),
+                // Exp1: proto singularity and degenerate matter collisions; digamma stays missing.
+                new Recipe("particle_copper", "billet_u238", 10_000, "singularity_proto", "nuclear_waste_tiny"),
+                new Recipe("item_expensive_gold_dust", "ingot_schrabidium", 10_000, "item_expensive_degenerate_matter", null),
                 new Recipe("minecraft:chicken", "minecraft:chicken", 100, "nugget", "nugget")
         };
 

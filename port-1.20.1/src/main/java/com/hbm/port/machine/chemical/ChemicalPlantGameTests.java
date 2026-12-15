@@ -35,7 +35,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the chemical plant slice: the original 3 x 3 x 3 multiblock with its twelve
- * port connections, the 81 ported {@code hbm:chemical_plant} recipes, the 1-recipe skip list,
+ * port connections, the 82 ported {@code hbm:chemical_plant} recipes, the empty skip list,
  * the 20-tick water/coal-to-hydrogen operation and its stops, the original NBT keys, both
  * port networks and the 22-slot menu.
  *
@@ -484,9 +484,9 @@ public class ChemicalPlantGameTests {
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
         List<ChemicalPlantRecipe> loaded = ChemicalPlantRecipes.all(helper.getLevel());
-        if (loaded.size() != 81) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 81"); return; }
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 1) {
-            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 1"); return;
+        if (loaded.size() != 82) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 82"); return; }
+        if (!ChemicalPlantRecipes.SKIPPED_NAMES.isEmpty()) {
+            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 0"); return;
         }
         if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_peroxide") == null) {
             helper.fail("chem.peroxide is not loaded"); return;
@@ -496,13 +496,10 @@ public class ChemicalPlantGameTests {
                 helper.fail("Skipped recipe " + name + " was loaded anyway"); return;
             }
         }
-        if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_mutateanthrax") != null) {
-            helper.fail("A skipped recipe id exists in the recipe manager"); return;
+        if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_mutateanthrax") == null) {
+            helper.fail("chem.mutateanthrax is not loaded (exp1 weighted output support)"); return;
         }
-        // The one remaining skipped recipe, chem.mutateanthrax, needs a weighted
-        // ChanceOutputMulti pick the port serializer cannot express exactly,
-        // which the SKIPPED_NAMES loop above enforces.
-        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 81) {
+        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 82) {
             helper.fail("A ported chemical plant recipe was given a blueprint pool"); return;
         }
         helper.succeed();

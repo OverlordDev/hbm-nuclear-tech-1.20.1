@@ -14,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 /**
  * Port of {@code com.hbm.inventory.recipes.PrecAssRecipes}.
@@ -24,9 +25,12 @@ import net.minecraft.world.item.ItemStack;
  * {@code chip_quantum}, {@code controller}, {@code controller_advanced},
  * {@code controller_quantum} and the four second-tier upgrades, whose {@code SOLVENT} input was
  * the blocker), {@code atomic_clock} (unblocked by the exotic fine zirconium wire) and their
- * recycling recipes are ported. The recipes that stay unported are listed in {@link #SKIPPED}
- * with the exact missing content, and the reasoning is in {@code merge/orbusprecass/NOTES.md}
- * and {@code merge/asmfluid1/NOTES.md}.</p>
+ * recycling recipes are ported. The exp1 slice ports the remaining ten: the two orbital pairs
+ * ({@code crystalcircuit}, {@code singularity}: the {@code orbital_assembly} and
+ * {@code singularity} items), the fortune upgrade pairs (the {@code upgrade_fortune_*} items),
+ * the {@code blueprints}/{@code beigeprints} weighted folder recipes and the four RPA plain
+ * recipes ({@code plate_cast_saturnite}, {@code saturnite_mechanism} and
+ * {@code parts_legendary_tier2}). {@link #SKIPPED} is therefore empty.</p>
  *
  * <p>The 528 recipes behave like {@code GeneralConfig.enable528 = false}: they are built but hidden
  * until {@link #ENABLE_528} is set, which is the port's stand-in for the original config toggle.
@@ -38,11 +42,7 @@ public final class PrecAssRecipes {
     public static boolean ENABLE_528 = false;
 
     /** Original recipes that cannot be expressed with the ported items, in registration order. */
-    public static final List<String> SKIPPED = List.of(
-            "precass.crystalcircuit", "precass.singularity",
-            "precass.upgrade_fortune_ii", "precass.upgrade_fortune_iii",
-            "precass.blueprints", "precass.beigeprints",
-            "precass.rpahelmet", "precass.rpaplate", "precass.rpalegs", "precass.rpaboots");
+    public static final List<String> SKIPPED = List.of();
 
     private static final List<PrecAssRecipe> ALL = build();
 
@@ -72,7 +72,17 @@ public final class PrecAssRecipes {
     private static List<PrecAssRecipe> build() {
         List<PrecAssRecipe> list = new ArrayList<>();
 
-        // 528 block, in the original registration order (fortune recipes are skipped).
+        // Orbital pairs (exp1), original lines 42-64, non-expensive branches.
+        pair(list, "precass.crystalcircuit", 600, 20_000L, null, false, 50, 100,
+                stack("orbital_assembly_crystal_circuit", 1),
+                input(4, circuit(CircuitType.CHIP_QUANTUM)), input(4, "ingot_cft"),
+                input(16, circuit(CircuitType.PCB)), input(32, "wire_fine_gold"));
+        pair(list, "precass.singularity", 600, 20_000L, null, false, 50, 100,
+                stack("orbital_assembly_singularity", 1),
+                input(1, "singularity_proto"), input(32, "powder_schrabidium"),
+                input(8, "plate_welded_tcalloy", "plate_welded_cdalloy"), input(16, "wire_dense_bscco"));
+
+        // 528 block, in the original registration order.
         pair(list, "precass.chip", 100, 200L, "528.chip", true, 90, 90,
                 stack("circuit_chip", 1),
                 input(1, "circuit_silicon"), input(3, "plate_polymer"), input(4, "wire_fine_gold"));
@@ -121,6 +131,10 @@ public final class PrecAssRecipes {
                 AssemblyRegistration.UPGRADE_POWER_1.get(), AssemblyRegistration.UPGRADE_POWER_2.get());
         secondUpgradePair(list, "precass.upgrade_power_iii",
                 AssemblyRegistration.UPGRADE_POWER_2.get(), AssemblyRegistration.UPGRADE_POWER_3.get());
+        upgradePair(list, "precass.upgrade_fortune_ii", true,
+                item("upgrade_fortune_1"), item("upgrade_fortune_2"));
+        secondUpgradePair(list, "precass.upgrade_fortune_iii",
+                item("upgrade_fortune_2"), item("upgrade_fortune_3"));
         pair(list, "precass.upgrade_ab_ii", 300, 10_000L, null, true, 50, 75, stack("upgrade_afterburn_2", 1),
                 input(8, circuit(CircuitType.CHIP)),
                 input(4, circuit(CircuitType.CAPACITOR_TANTALIUM)),
@@ -157,6 +171,33 @@ public final class PrecAssRecipes {
                 input(16, "ingot_bismuth_bronze", "ingot_arsenic_bronze"),
                 input(16, "ingot_cft"),
                 input(16, circuit(CircuitType.BISMOID)));
+
+        // Blueprint folder recipes (exp1): plain recipes with a weighted ChanceOutputMulti.
+        weightedPlain(list, "precass.blueprints", 3_600, 20_000L,
+                stack("blueprint_folder", 1),
+                List.of(new PrecAssRecipe.Candidate(stack("blueprint_folder", 1), null, 10, 1F),
+                        new PrecAssRecipe.Candidate(new ItemStack(Items.PAPER, 16), null, 90, 1F)),
+                input(16, Items.PAPER), input(16, Items.BLUE_DYE), input(4, Items.PUFFERFISH));
+        weightedPlain(list, "precass.beigeprints", 3_600, 50_000L,
+                stack("blueprint_folder_discover", 1),
+                List.of(new PrecAssRecipe.Candidate(stack("blueprint_folder_discover", 1), null, 5, 1F),
+                        new PrecAssRecipe.Candidate(new ItemStack(Items.PAPER, 24), null, 95, 1F)),
+                input(24, Items.PAPER), input(24, "cinnebar"), input(8, Items.PUFFERFISH));
+
+        // RPA armour (exp1): plain recipes in the discover.rpa pool.
+        plain(list, "precass.rpahelmet", 3_600, 25_000L, "discover.rpa", stack("rpa_helmet", 1),
+                input(12, "plate_armor_ajr"), input(4, "plate_cast_saturnite"),
+                input(4, circuit(CircuitType.ADVANCED)), input(8, "plate_kevlar"));
+        plain(list, "precass.rpaplate", 3_600, 25_000L, "discover.rpa", stack("rpa_plate", 1),
+                input(24, "plate_armor_ajr"), input(8, "plate_cast_saturnite"),
+                input(8, "saturnite_mechanism"), input(8, "motor_desh"),
+                input(16, "plate_kevlar"), input(1, "parts_legendary_tier2"));
+        plain(list, "precass.rpalegs", 3_600, 25_000L, "discover.rpa", stack("rpa_legs", 1),
+                input(24, "plate_armor_ajr"), input(8, "plate_cast_saturnite"),
+                input(8, "motor_desh"), input(16, "plate_kevlar"));
+        plain(list, "precass.rpaboots", 3_600, 25_000L, "discover.rpa", stack("rpa_boots", 1),
+                input(12, "plate_armor_ajr"), input(4, "plate_cast_saturnite"),
+                input(8, "plate_kevlar"));
 
         return Collections.unmodifiableList(list);
     }
@@ -230,6 +271,30 @@ public final class PrecAssRecipes {
                 new PrecAssRecipe.ItemInput[]{new PrecAssRecipe.ItemInput(List.of(output.copy()), 1, output.copy())},
                 recycle, null, recycleFluid, null, false, BrokenItem.make(output),
                 Component.translatable("precass.recycle", output.getHoverName())));
+    }
+
+    /** A plain (non-pair) recipe with one deterministic output and no recycling recipe. */
+    private static void plain(List<PrecAssRecipe> list, String name, int duration, long power, @Nullable String pool,
+                              ItemStack output, PrecAssRecipe.ItemInput... inputs) {
+        weightedPlain(list, name, duration, power, output,
+                List.of(new PrecAssRecipe.Candidate(output.copy(), null, 100, 1F)), pool, inputs);
+    }
+
+    /** A plain recipe whose single output slot is a weighted choice (ChanceOutputMulti). */
+    private static void weightedPlain(List<PrecAssRecipe> list, String name, int duration, long power,
+                                      ItemStack icon, List<PrecAssRecipe.Candidate> candidates,
+                                      PrecAssRecipe.ItemInput... inputs) {
+        weightedPlain(list, name, duration, power, icon, candidates, null, inputs);
+    }
+
+    private static void weightedPlain(List<PrecAssRecipe> list, String name, int duration, long power,
+                                      ItemStack icon, List<PrecAssRecipe.Candidate> candidates, @Nullable String pool,
+                                      PrecAssRecipe.ItemInput... inputs) {
+        if (icon.isEmpty()) return;
+        for (PrecAssRecipe.ItemInput input : inputs) if (input == null) return;
+        list.add(new PrecAssRecipe(name, duration, power, inputs,
+                new PrecAssRecipe.OutputSlot[]{new PrecAssRecipe.OutputSlot(candidates)}, null, null, pool, false,
+                icon.copy(), icon.getHoverName()));
     }
 
     /// Item resolution ///

@@ -1,0 +1,51 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/aluminum"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:det_cord"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_saturnite"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ball_tnt"
+        },
+        {
+          "item": "hbm:ball_tatb"
+        }
+      ],
+      "count": 20
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:early_explosive_lenses",
+    "count": 1
+  },
+  "duration": 400,
+  "power": 100
+}

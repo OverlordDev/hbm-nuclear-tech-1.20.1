@@ -29,12 +29,17 @@ import net.minecraftforge.registries.ForgeRegistries;
  * {@code plsm.fusionvessel}, the 11 x 64 {@code fusion_component} + 4 quantum circuits recipe of the
  * vessel itself, whose items all exist. Four Dark Fusion Core recipes ({@code plsm.dfcemitter},
  * {@code plsm.dfcreceiver}, {@code plsm.dfcinjector}, {@code plsm.dfcstabilizer}) follow: every
- * original input is ported. {@code plsm.dfccore} stays omitted because its singularity input has
- * no port item. Everything else in the original table needs materials or machines that are not
- * ported (chlorophyte/euphemium/dineutronium plates, singularities, ICF parts, the expensive-mode
- * composite items, {@code part_generic}), so those entries are omitted instead of being replaced
- * by different ones; the ICF entries additionally need ANY-group inputs and variant outputs the
- * port's single-item {@link Input} cannot express.</p>
+ * original input is ported. The exp1 slice adds {@code plsm.dfccore} and the four AMS-core
+ * recipes (their singularity inputs now exist), the two singularity conversions
+ * ({@code plsm.bhole}, {@code plsm.sparksing}) and six expensive-mode recipes
+ * ({@code plsm.exsteelplating}, {@code plsm.excircuit}, {@code plsm.exleadplating},
+ * {@code plsm.excomputer}, {@code plsm.exgold}, {@code plsm.cmbtubes}). Still omitted:
+ * {@code plsm.exheavyframe}/{@code exferroplating}/{@code explastic} (ANY-group ingot inputs the
+ * single-item {@link Input} cannot express), {@code plsm.bronzetubes} (ANY-group input plus a
+ * fluid output, which the port recipe has no field for) and the rest of the original table,
+ * which needs materials or machines that are not ported (euphemium/chlorophyte plates as
+ * outputs, ICF parts, {@code part_generic}); the ICF entries additionally need ANY-group inputs
+ * and variant outputs the port's single-item {@link Input} cannot express.</p>
  *
  * <p>The original recipe manager keys recipes by name and drives the autoswitch groups; the port
  * keeps both, with the original declaration order as the group order. Recipes are not pooled: the
@@ -102,6 +107,7 @@ public final class FusionForgeRecipes {
 
         addFusionVessel(list);
         addDfcRecipes(list);
+        addExp1Recipes(list);
 
         recipes = List.copyOf(list);
         return recipes;
@@ -123,7 +129,7 @@ public final class FusionForgeRecipes {
     /**
      * The four {@code plsm.dfc<part>} recipes whose inputs all exist (original lines 290-297):
      * ignition 50,000,000, setup (1,200 ticks, 10,000,000 HE), 4,000 mB stellar flux each.
-     * {@code plsm.dfccore} is deliberately absent: its spark singularity input is not ported.
+     * {@code plsm.dfccore} and the AMS cores follow in {@link #addExp1Recipes}.
      */
     private static void addDfcRecipes(List<Recipe> list) {
         Item weldedOsmiridium = ExoticRegistration.item("plate_welded_osmiridium");
@@ -152,6 +158,70 @@ public final class FusionForgeRecipes {
         if (output == null || inputs.stream().anyMatch(java.util.Objects::isNull)) return;
         list.add(new Recipe(name, 50_000_000L, 1_200, 10_000_000L, List.copyOf(inputs), fluid, fluidAmount,
                 new ItemStack(output), null));
+    }
+
+    /**
+     * Exp1 plasma-forge recipes whose every input is a single concrete port item: the two
+     * singularity conversions (original lines 63-70), six expensive-mode recipes (lines 73-111;
+     * exheavyframe/exferroplating/explastic need ANY-group ingots and bronzetubes needs a fluid
+     * output, so they stay out), {@code plsm.dfccore} (line 288) and the four AMS cores
+     * (lines 299-306).
+     */
+    private static void addExp1Recipes(List<Recipe> list) {
+        forge(list, "plsm.bhole", "singularity_bhole", 10_000_000L, 1_200, 10_000_000L,
+                HbmFluids.STELLAR_FLUX, 16_000, List.of(input(byId("singularity_standard"), 1)));
+        forge(list, "plsm.sparksing", "singularity_spark", 10_000_000L, 1_200, 10_000_000L,
+                HbmFluids.ASCHRAB, 4_000, List.of(input(byId("singularity_standard"), 1),
+                        input(byId("powder_spark_mix"), 24), input(byId("particle_sparkticle"), 1)));
+        forge(list, "plsm.exsteelplating", "item_expensive_steel_plating", 1_000_000L, 40, 100_000L, null, 0,
+                List.of(input(byId("plate_cast_steel"), 4), input(byId("plate_titanium"), 4), input(byId("bolt_steel"), 16)));
+        forge(list, "plsm.excircuit", "item_expensive_circuit", 1_000_000L, 80, 100_000L,
+                HbmFluids.SULFURIC_ACID, 1_000, List.of(input(CircuitRegistration.item(CircuitType.BASIC), 12),
+                        input(CircuitRegistration.item(CircuitType.CAPACITOR), 8), input(byId("ingot_rubber"), 4)));
+        forge(list, "plsm.exleadplating", "item_expensive_lead_plating", 1_000_000L, 80, 100_000L,
+                HbmFluids.LUBRICANT, 1_000, List.of(input(byId("item_expensive_steel_plating"), 2),
+                        input(byId("plate_cast_lead"), 8), input(byId("ingot_boron"), 2), input(byId("bolt_tungsten"), 32)));
+        forge(list, "plsm.excomputer", "item_expensive_computer", 1_000_000L, 240, 100_000L,
+                HbmFluids.PERFLUOROMETHYL, 2_000, List.of(input(byId("item_expensive_circuit"), 3),
+                        input(CircuitRegistration.item(CircuitType.CONTROLLER), 4),
+                        input(CircuitRegistration.item(CircuitType.CAPACITOR_BOARD), 4), input(byId("glass_quartz"), 8)));
+        forge(list, "plsm.exgold", "item_expensive_gold_dust", 1_000_000L, 120, 100_000L, null, 0,
+                List.of(input(byId("powder_gold"), 64), input(byId("powder_gold"), 64)));
+        forge(list, "plsm.cmbtubes", "item_expensive_cmb_tubes", 12_500_000L, 6_000, 10_000_000L,
+                HbmFluids.REFORMGAS, 4_000, List.of(input(byId("item_expensive_bronze_tubes"), 3),
+                        input(byId("plate_cast_combine_steel"), 4), input(byId("powder_chlorophyte"), 12)));
+        forge(list, "plsm.dfccore", "dfc_core", 50_000_000L, 12_000, 100_000_000L,
+                HbmFluids.STELLAR_FLUX, 12_000, List.of(input(ExoticRegistration.item("plate_welded_osmiridium"), 16),
+                        input(ExoticRegistration.item("wire_dense_dineutronium"), 16),
+                        input(CircuitRegistration.item(CircuitType.CONTROLLER_QUANTUM), 12),
+                        input(byId("singularity_spark"), 1), input(byId("powder_chlorophyte"), 64)));
+        forge(list, "plsm.dfccoresing", "ams_core_sing", 50_000_000L, 1_200, 10_000_000L, null, 0,
+                List.of(input(byId("singularity_standard"), 1), input(ExoticRegistration.item("wire_dense_schrabidate"), 16),
+                        input(byId("plate_euphemium"), 16)));
+        forge(list, "plsm.dfccorewormhole", "ams_core_wormhole", 50_000_000L, 1_200, 10_000_000L,
+                HbmFluids.ASCHRAB, 16_000, List.of(input(byId("singularity_bhole"), 1),
+                        input(ExoticRegistration.item("wire_dense_schrabidate"), 32), input(byId("plate_dineutronium"), 16)));
+        forge(list, "plsm.dfccoreeoh", "ams_core_eyeofharmony", 50_000_000L, 1_200, 10_000_000L,
+                HbmFluids.ASCHRAB, 16_000, List.of(input(byId("singularity_bhole"), 1),
+                        input(ExoticRegistration.item("wire_dense_schrabidate"), 32), input(byId("plate_dalekanium"), 64),
+                        input(byId("part_generic_hde"), 32)));
+        forge(list, "plsm.dfccorespark", "ams_core_thingy", 50_000_000L, 1_200, 10_000_000L,
+                HbmFluids.STELLAR_FLUX, 64_000, List.of(input(byId("singularity_spark"), 1),
+                        input(ExoticRegistration.item("wire_dense_schrabidate"), 64),
+                        input(ExoticRegistration.item("wire_dense_starmetal"), 64), input(byId("part_generic_hde"), 32),
+                        input(byId("plate_dineutronium"), 64)));
+    }
+
+    private static void forge(List<Recipe> list, String name, String outputId, long ignition, int duration, long power,
+                              @Nullable HbmFluid fluid, int fluidAmount, List<Input> inputs) {
+        Item output = byId(outputId);
+        if (output == null || inputs.stream().anyMatch(java.util.Objects::isNull)) return;
+        list.add(new Recipe(name, ignition, duration, power, List.copyOf(inputs), fluid, fluidAmount,
+                new ItemStack(output), null));
+    }
+
+    private static Item byId(String id) {
+        return ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, id));
     }
 
     /** {@code plsm.fusionvessel}: 6 + 3 + 2 stacks of components, four quantum circuits. */

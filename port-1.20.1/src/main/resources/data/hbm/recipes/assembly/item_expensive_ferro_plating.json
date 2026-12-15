@@ -1,0 +1,38 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:item_expensive_lead_plating"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_ferrouranium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_tcalloy"
+        },
+        {
+          "item": "hbm:ingot_cdalloy"
+        }
+      ],
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:item_expensive_ferro_plating",
+    "count": 1
+  },
+  "duration": 1200,
+  "power": 10000,
+  "fluid_input": {
+    "fluid": "UNSATURATEDS",
+    "amount": 1000
+  }
+}

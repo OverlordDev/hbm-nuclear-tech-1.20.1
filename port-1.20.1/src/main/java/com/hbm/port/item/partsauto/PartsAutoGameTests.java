@@ -166,12 +166,12 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void assemblyRecipesUnblocked(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 527) {
-            helper.fail("Expected 527 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 537) {
+            helper.fail("Expected 537 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 524) {
-            helper.fail("Expected 524 plate-pool available recipes, got "
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 534) {
+            helper.fail("Expected 534 plate-pool available recipes, got "
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size());
             return;
         }
@@ -215,12 +215,12 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void chemicalPlantRecipesUnblocked(GameTestHelper helper) {
-        if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 81) {
-            helper.fail("Expected 81 chemical plant recipes, got " + ChemicalPlantRecipes.all(helper.getLevel()).size());
+        if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 82) {
+            helper.fail("Expected 82 chemical plant recipes, got " + ChemicalPlantRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 1) {
-            helper.fail("Expected 1 skipped chemical plant recipes, got " + ChemicalPlantRecipes.SKIPPED_NAMES.size());
+        if (!ChemicalPlantRecipes.SKIPPED_NAMES.isEmpty()) {
+            helper.fail("Expected 0 skipped chemical plant recipes, got " + ChemicalPlantRecipes.SKIPPED_NAMES.size());
             return;
         }
         ChemicalPlantRecipe light = ChemicalPlantRecipes.byName(helper.getLevel(), "chem.lightconstruction");
@@ -285,12 +285,10 @@ public class PartsAutoGameTests {
                 return;
             }
         }
-        for (String name : new String[]{"chem.mutateanthrax"}) {
-            if (ChemicalPlantRecipes.byName(helper.getLevel(), name) != null
-                    || !ChemicalPlantRecipes.SKIPPED_NAMES.contains(name)) {
-                helper.fail("Still-blocked chemical plant recipe mishandled: " + name);
-                return;
-            }
+        if (ChemicalPlantRecipes.byName(helper.getLevel(), "chem.mutateanthrax") == null
+                || ChemicalPlantRecipes.SKIPPED_NAMES.contains("chem.mutateanthrax")) {
+            helper.fail("chem.mutateanthrax mishandled (ported by exp1)");
+            return;
         }
         for (AnvilConstructionRecipe recipe : AnvilRecipes.getConstruction()) {
             if (recipe.output.size() == 1 && recipe.output.get(0).stack.is(registryItem("shell_gunmetal"))) {

@@ -178,13 +178,12 @@ public class ChemBlkGameTests {
 
     @GameTest(template = "empty", batch = "chemblk1")
     public static void concreteAndC4RecipesKeepOriginalValues(GameTestHelper helper) {
-        if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 81) {
-            helper.fail("Expected 81 chemical plant recipes, got " + ChemicalPlantRecipes.all(helper.getLevel()).size());
+        if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 82) {
+            helper.fail("Expected 82 chemical plant recipes, got " + ChemicalPlantRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 1
-                || !ChemicalPlantRecipes.SKIPPED_NAMES.contains("chem.mutateanthrax")) {
-            helper.fail("Skip list is not the single chem.mutateanthrax entry");
+        if (!ChemicalPlantRecipes.SKIPPED_NAMES.isEmpty()) {
+            helper.fail("Skip list is not empty (chem.mutateanthrax ported by exp1)");
             return;
         }
         if (!checkConcrete(helper, "chem.concrete", 100, 100L, 1, null, 0, "concrete_smooth", 16)) return;
@@ -298,9 +297,9 @@ public class ChemBlkGameTests {
         if (!checkBacteriaRecipe(helper, "chem.growmutatedanthrax", 600, 500L,
                 new String[]{"hbm:bacteria_anthrax_mutated", "hbm:bacteria_agar"}, new int[]{1, 1},
                 "WATER", 4000, "bacteria_anthrax_mutated", 2)) return;
-        if (ChemicalPlantRecipes.byName(helper.getLevel(), "chem.mutateanthrax") != null
-                || ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_mutateanthrax") != null) {
-            helper.fail("chem.mutateanthrax must stay absent (weighted ChanceOutputMulti)");
+        if (ChemicalPlantRecipes.byName(helper.getLevel(), "chem.mutateanthrax") == null
+                || ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_mutateanthrax") == null) {
+            helper.fail("chem.mutateanthrax must be loaded (exp1 weighted ChanceOutputMulti)");
             return;
         }
         helper.succeed();

@@ -613,13 +613,10 @@ public class World1GameTests {
     public static void lockRecipesAndAssets(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();
         for (String name : new String[] {"pin", "key_kit", "padlock", "padlock_rusty", "padlock_reinforced",
-                "upgrade_muffler", "machine_keyforge"}) {
+                "upgrade_muffler", "machine_keyforge", "padlock_unbreakable"}) {
             if (recipes.byKey(id(name)).isEmpty()) {
                 helper.fail("Missing crafting recipe hbm:" + name); return;
             }
-        }
-        if (recipes.byKey(id("padlock_unbreakable")).isPresent()) {
-            helper.fail("padlock_unbreakable has a recipe but its BIGMT plate does not exist"); return;
         }
         for (String tex : new String[] {"padlock", "padlock_rusty", "padlock_reinforced", "padlock_unbreakable",
                 "key_pair", "pin", "upgrade_muffler"}) {

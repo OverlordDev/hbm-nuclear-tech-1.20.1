@@ -1,0 +1,23 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_gold"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_gold"
+      },
+      "count": 64
+    }
+  ],
+  "output": {
+    "item": "hbm:item_expensive_gold_dust",
+    "count": 1
+  },
+  "duration": 600,
+  "power": 10000
+}

@@ -266,10 +266,12 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
         return true;
     }
 
-    /** {@code ModuleMachineBase.canFitOutput}. */
+    /** {@code ModuleMachineBase.canFitOutput}. A weighted group slot must be empty to run. */
     private boolean canFitOutput(int index, ChemicalPlantRecipe selected) {
+        int offset = selected.weightedOutputCount() > 0 ? 1 : 0;
+        if (offset == 1 && !this.items.get(SLOT_ITEM_OUTPUT + index * SLOTS_PER_MODULE).isEmpty()) return false;
         for (int i = 0; i < selected.itemOutputCount(); i++) {
-            ItemStack existing = this.items.get(SLOT_ITEM_OUTPUT + index * SLOTS_PER_MODULE + i);
+            ItemStack existing = this.items.get(SLOT_ITEM_OUTPUT + index * SLOTS_PER_MODULE + offset + i);
             if (existing.isEmpty()) continue;
             ItemStack single = selected.itemOutput(i).stack();
             if (!ItemStack.isSameItem(existing, single)) return false;
@@ -313,10 +315,16 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
 
     /** {@code ModuleMachineBase.produceItem} plus the fluid outputs and the module's dirty flag. */
     private void produce(int index, ChemicalPlantRecipe selected) {
+        int offset = selected.weightedOutputCount() > 0 ? 1 : 0;
+        if (offset == 1) {
+            ItemStack rolled = selected.collapseWeighted(this.level.random);
+            int slot = SLOT_ITEM_OUTPUT + index * SLOTS_PER_MODULE;
+            if (!rolled.isEmpty() && this.items.get(slot).isEmpty()) this.items.set(slot, rolled);
+        }
         for (int i = 0; i < selected.itemOutputCount(); i++) {
             ItemStack collapsed = selected.itemOutput(i).collapse(this.level.random);
             if (collapsed.isEmpty()) continue;
-            int slot = SLOT_ITEM_OUTPUT + index * SLOTS_PER_MODULE + i;
+            int slot = SLOT_ITEM_OUTPUT + index * SLOTS_PER_MODULE + offset + i;
             ItemStack existing = this.items.get(slot);
             if (existing.isEmpty()) this.items.set(slot, collapsed);
             else existing.grow(collapsed.getCount());

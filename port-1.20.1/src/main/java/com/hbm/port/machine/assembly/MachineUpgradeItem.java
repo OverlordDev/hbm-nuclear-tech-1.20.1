@@ -14,7 +14,9 @@ public class MachineUpgradeItem extends Item {
         POWER,
         OVERDRIVE,
         /** {@code ItemMachineUpgrade.UpgradeType.AFTERBURN}, the turbofan's afterburner tier. */
-        AFTERBURN
+        AFTERBURN,
+        /** {@code ItemMachineUpgrade.UpgradeType.FORTUNE}, the mining laser fortune tier (exp1). */
+        FORTUNE
     }
 
     private final UpgradeType type;

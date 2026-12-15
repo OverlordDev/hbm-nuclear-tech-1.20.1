@@ -115,8 +115,8 @@ public class ChemFactoryGameTests {
         if (typeId == null || !typeId.equals(new ResourceLocation(HbmPort.MOD_ID, "chemical_plant"))) {
             helper.fail("The factory recipe type is not the shared hbm:chemical_plant"); return;
         }
-        if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 81) {
-            helper.fail("The factory does not see the 81 ported chemical plant recipes"); return;
+        if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 82) {
+            helper.fail("The factory does not see the 82 ported chemical plant recipes"); return;
         }
         List<ChemicalPlantRecipe> available = ChemicalPlantRecipes.available(helper.getLevel(), null);
         if (available.stream().anyMatch(recipe -> recipe.pool() != null)) {

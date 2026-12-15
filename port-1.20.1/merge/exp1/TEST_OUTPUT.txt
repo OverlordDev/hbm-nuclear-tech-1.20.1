@@ -1,0 +1,12 @@
+﻿Command (in port-1.20.1, after deleting run/world):
+.\gradlew.bat build runGameTestServer --console=plain
+
+Run 1: 2217 tests, 2 failures (both in the new exp1 batch, inverted test assertions: precassexp1recipesmatchoriginal, expensiveassemblyrecipesmatchoriginal).
+Run 2 (final):
+
+[21:43:49] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'exp1:1' (10 tests)...
+[21:51:10] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2217 GAME TESTS COMPLETE ======================
+[21:51:10] [Server thread/INFO] [minecraft/GameTestServer]: All 2217 required tests passed :)
+BUILD SUCCESSFUL in 9m 20s
+
+2217 total = 2207 pre-existing + 10 new exp1 tests. No known-flake failures occurred.

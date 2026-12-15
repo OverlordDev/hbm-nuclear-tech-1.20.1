@@ -62,21 +62,23 @@ public final class BobmazonOffers {
     public static final int PAGE_SIZE = 3;
 
     /**
-     * Retained standard offers in original order: torch, MRE, nitra, geiger counter, jungle sapling.
-     * The other 29 standard entries need items or blocks the port does not have.
+     * Retained standard offers in original order: torch, MRE, nitra, the two blueprint folders
+     * (exp1: subtype 0 is {@code blueprint_folder}, subtype 1 the flattened
+     * {@code blueprint_folder_discover}), geiger counter, jungle sapling. The other 27 standard
+     * entries need items or blocks the port does not have.
      */
     public static final List<Offer> STANDARD = List.of(
             offer("minecraft:torch", 64, Requirement.NONE, 2, 0, 0),
             offer("hbm:definitelyfood", 16, Requirement.NONE, 4, 0, 1),
             offer("hbm:nitra", 4, Requirement.CHEMICS, 16, 0, 2),
+            offer("hbm:blueprint_folder", 1, Requirement.ASSEMBLY, 64, 0, 6),
+            offer("hbm:blueprint_folder_discover", 1, Requirement.OIL, 256, 0, 7),
             offer("hbm:geiger_counter", 1, Requirement.NONE, 16, 0, 4),
             offer("minecraft:jungle_sapling", 1, Requirement.STEEL, 12, 9, 10));
 
     public static final List<Skipped> STANDARD_SKIPPED = List.of(
             new Skipped(3, "gun_kit_1", 1, "item not ported"),
             new Skipped(5, "matchstick", 1, "item not ported"),
-            new Skipped(6, "blueprint_folder:0", 1, "item not ported (the port has blueprints, not the two-subtype folder)"),
-            new Skipped(7, "blueprint_folder:1", 1, "item not ported (the port has blueprints, not the two-subtype folder)"),
             new Skipped(8, "vending_machine:0", 1, "block not ported"),
             new Skipped(9, "vending_machine:1", 1, "block not ported"),
             new Skipped(11, "plant_flower:foxglove/tobacco/nightshade/weed/cd0", 5, "block not ported"),

@@ -371,15 +371,14 @@ public class DetonGameTests {
                 || !cloud.output().is(registryItem("mp_warhead_10_cloud"))) {
             helper.fail("ass.mpw10cloud does not carry the original values"); return;
         }
-        if (level.getRecipeManager().byKey(id("assembly/early_explosive_lenses")).isPresent()
-                || level.getRecipeManager().byKey(id("assembly/mine_naval")).isPresent()) {
-            helper.fail("ass.explosivelenses1 / ass.minenaval must stay absent (BIGMT plate / steel pipe)"); return;
+        if (level.getRecipeManager().byKey(id("assembly/mine_naval")).isPresent()) {
+            helper.fail("ass.minenaval must stay absent (steel pipe input form)"); return;
         }
-        if (AssemblyRecipes.all(level).size() != 527
-                || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 524) {
+        if (AssemblyRecipes.all(level).size() != 537
+                || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 534) {
             helper.fail("Assembly counts are " + AssemblyRecipes.all(level).size() + "/"
                     + AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size()
-                    + " instead of 527/524"); return;
+                    + " instead of 537/534 (exp1 added ten recipes)"); return;
         }
         helper.succeed();
     }

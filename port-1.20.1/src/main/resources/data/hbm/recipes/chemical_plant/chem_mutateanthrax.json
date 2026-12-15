@@ -1,0 +1,55 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.mutateanthrax",
+  "duration": 600,
+  "power": 2000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:bacteria_anthrax_inert"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:bacteria_agar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:nugget_co60"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 4000
+    }
+  ],
+  "weighted_item_output": [
+    {
+      "item": "hbm:bacteria_anthrax_mutated",
+      "count": 1,
+      "weight": 1
+    },
+    {
+      "item": "hbm:bacteria_anthrax_dead",
+      "count": 1,
+      "weight": 79
+    },
+    {
+      "item": "hbm:bacteria_anthrax_inert",
+      "count": 1,
+      "weight": 20
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:nuclear_waste_tiny",
+      "count": 1
+    }
+  ]
+}

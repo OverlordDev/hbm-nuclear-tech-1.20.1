@@ -1,0 +1,43 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_pc"
+        },
+        {
+          "item": "hbm:ingot_pvc"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:item_expensive_plastic",
+    "count": 1
+  },
+  "duration": 600,
+  "power": 20000,
+  "fluid_input": {
+    "fluid": "SOLVENT",
+    "amount": 1000
+  }
+}

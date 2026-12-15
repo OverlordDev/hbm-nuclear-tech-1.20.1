@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:item_expensive_steel_plating"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/copper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/desh"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:bolt_dura_steel"
+      },
+      "count": 32
+    }
+  ],
+  "output": {
+    "item": "hbm:item_expensive_heavy_frame",
+    "count": 1
+  },
+  "duration": 600,
+  "power": 800
+}

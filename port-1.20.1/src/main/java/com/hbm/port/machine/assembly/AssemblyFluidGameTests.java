@@ -246,19 +246,21 @@ public class AssemblyFluidGameTests {
 
     @GameTest(template = "empty", batch = "asmfluid1")
     public static void saveLoadKeepsTanksAndCountsStayExact(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 527
-                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 524) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 537
+                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 534) {
             helper.fail("Assembly counts are " + AssemblyRecipes.all(helper.getLevel()).size() + "/"
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size()
-                    + " instead of 527/524");
+                    + " instead of 537/534 (exp1 added the nine expensive recipes)");
             return;
         }
+        int expensiveOutputs = 0;
         for (AssemblyRecipe candidate : AssemblyRecipes.all(helper.getLevel())) {
             String outputId = BuiltInRegistries.ITEM.getKey(candidate.output().getItem()).toString();
-            if (outputId.contains("item_expensive")) {
-                helper.fail("Expensive-output recipe " + candidate.getId() + " must stay absent");
-                return;
-            }
+            if (outputId.contains("item_expensive")) expensiveOutputs++;
+        }
+        if (expensiveOutputs != 9) {
+            helper.fail("Expected the nine exp1 expensive-output assembly recipes, got " + expensiveOutputs);
+            return;
         }
         if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/machine_rtg")).isPresent()) {
             helper.fail("machine_rtg must stay absent");
@@ -302,10 +304,10 @@ public class AssemblyFluidGameTests {
             helper.fail("precass.atomic_clock values are wrong");
             return;
         }
-        for (String skipped : new String[]{"precass.upgrade_fortune_ii", "precass.upgrade_fortune_iii",
+        for (String ported : new String[]{"precass.upgrade_fortune_ii", "precass.upgrade_fortune_iii",
                 "precass.crystalcircuit", "precass.singularity"}) {
-            if (PrecAssRecipes.byName(skipped) != null || !PrecAssRecipes.SKIPPED.contains(skipped)) {
-                helper.fail("Still-skipped precision recipe " + skipped + " bookkeeping is wrong");
+            if (PrecAssRecipes.byName(ported) == null || PrecAssRecipes.SKIPPED.contains(ported)) {
+                helper.fail("Exp1 precision recipe " + ported + " bookkeeping is wrong");
                 return;
             }
         }
