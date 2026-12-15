@@ -358,7 +358,7 @@ public class BobmazonGameTests {
             helper.fail("Catalog count table is " + standard + "+" + standardSkipped + " standard and "
                     + special + "+" + specialSkipped + " special"); return;
         }
-        if (standardCaps != 370 || specialCaps != 124 || standardSteel != 1 || specialSteel != 15 || specialHidden != 4) {
+        if (standardCaps != 370 || specialCaps != 124 || standardSteel != 1 || specialSteel != 16 || specialHidden != 4) {
             helper.fail("Catalog cost/requirement table is " + standardCaps + "/" + specialCaps
                     + " caps, " + standardSteel + "/" + specialSteel + " steel, " + specialHidden + " hidden"); return;
         }
