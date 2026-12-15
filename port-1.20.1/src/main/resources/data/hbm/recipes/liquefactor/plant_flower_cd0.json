@@ -1,0 +1,10 @@
+{
+    "type": "hbm:liquefactor",
+    "input": {
+        "item": "hbm:plant_flower_cd0"
+    },
+    "output": {
+        "fluid": "ETHANOL",
+        "amount": 50
+    }
+}

@@ -12,10 +12,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Port of {@code com.hbm.inventory.recipes.OutgasserRecipes}, limited to the default recipes whose
- * input and output items exist in this port: the three thorium-232 forms into thorium fuel and the
- * vanilla potato into a poisonous potato. The original lithium, gold, mushroom-block, coal/tar and
- * PVC recipes need items or fluids that are not ported yet, so they are omitted instead of being
- * replaced by a different recipe.
+ * input and output items exist in this port: the three thorium-232 forms into thorium fuel, the
+ * vanilla potato into a poisonous potato, both mushrooms into glowing mushrooms and mushroom stew
+ * into glowing mushroom stew. The lithium, gold, coal/tar and PVC recipes need items or fluids
+ * that are not ported yet, so they are omitted instead of being replaced by a different recipe.
  */
 public final class RbmkOutgasserRecipes {
     public record Recipe(ItemStack input, ItemStack solidOutput, @Nullable HbmFluid fluidOutput, int fluidAmount) {
@@ -35,6 +35,15 @@ public final class RbmkOutgasserRecipes {
         add(list, "nugget_th232", "nugget_thorium_fuel");
         add(list, "billet_th232", "billet_thorium_fuel");
         list.add(new Recipe(new ItemStack(Items.POTATO), new ItemStack(Items.POISONOUS_POTATO)));
+        Item mushroom = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "mush"));
+        if (mushroom != null) {
+            list.add(new Recipe(new ItemStack(Items.BROWN_MUSHROOM), new ItemStack(mushroom)));
+            list.add(new Recipe(new ItemStack(Items.RED_MUSHROOM), new ItemStack(mushroom)));
+        }
+        Item stew = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "glowing_stew"));
+        if (stew != null) {
+            list.add(new Recipe(new ItemStack(Items.MUSHROOM_STEW), new ItemStack(stew)));
+        }
         recipes = List.copyOf(list);
         return recipes;
     }

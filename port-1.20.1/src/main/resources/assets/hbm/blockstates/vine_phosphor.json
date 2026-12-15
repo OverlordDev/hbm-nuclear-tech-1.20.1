@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "end=0": {
+            "model": "hbm:block/vine_phosphor"
+        },
+        "end=1": {
+            "model": "hbm:block/vine_phosphor_ground"
+        },
+        "end=2": {
+            "model": "hbm:block/vine_phosphor_hang"
+        },
+        "end=3": {
+            "model": "hbm:block/vine_phosphor_other"
+        }
+    }
+}
