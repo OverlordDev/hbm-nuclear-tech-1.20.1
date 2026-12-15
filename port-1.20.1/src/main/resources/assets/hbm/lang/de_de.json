@@ -3980,5 +3980,15 @@
   "desc.gui.rtgBFurnace.desc": "Benötigt mindestens 15 Hitze um zu starten$Je mehr Hitze, desto schneller der Vorgang$Hitze über dem maximalen Level hat keinen Effekt$Gold-198 kann zu Quecksilber zerfallen",
   "desc.gui.rtg.heat": "§eCurrent heat level: %s",
   "desc.gui.rtg.pellets": "Accepted Pellets:",
-  "desc.gui.rtg.pelletHeat": "%s (%s heat)"
+  "desc.gui.rtg.pelletHeat": "%s (%s heat)",
+  "block.hbm.custom_machine_anchor": "Custom Machine Structure Positioning Anchor",
+  "block.hbm.machine_chungus": "Leviathan-Dampfturbine",
+  "block.hbm.machine_chungus.desc": "Effizienz: 85%%",
+  "block.hbm.machine_satlink": "Satelliten-Bodenstation",
+  "block.hbm.machine_satlink.freq": "Freq",
+  "block.hbm.machine_satlink.connected": "Connected",
+  "block.hbm.machine_satlink.yes": "Yes",
+  "block.hbm.machine_satlink.no": "No",
+  "block.hbm.machine_tracking_radar": "Satelliten-Verfolgungsradar",
+  "container.hbm.machineTrackingRadar": "Satellite-Verfolgungsradar"
 }

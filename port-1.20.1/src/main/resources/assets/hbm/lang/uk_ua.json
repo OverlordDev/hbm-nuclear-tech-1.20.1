@@ -3980,5 +3980,15 @@
   "desc.gui.rtgBFurnace.desc": "Для роботи потрібно принаймні 15 тепла$Чим більше тепла, тим швидше він працює$Нагрівання, що перевищує максимальну швидкість, не матиме жодного ефекту$Короткоживучі пелети можуть розкладатися",
   "desc.gui.rtg.heat": "§eПоточний рівень тепла: %s",
   "desc.gui.rtg.pellets": "Допустимі пелети:",
-  "desc.gui.rtg.pelletHeat": "%s (%s тепла)"
+  "desc.gui.rtg.pelletHeat": "%s (%s тепла)",
+  "block.hbm.custom_machine_anchor": "Якір позиціонування конструкції кастомної машини",
+  "block.hbm.machine_chungus": "Парова турбіна \"Левіафан\"",
+  "block.hbm.machine_chungus.desc": "Ефективність: 85%%",
+  "block.hbm.machine_satlink": "Наземна супутникова станція",
+  "block.hbm.machine_satlink.freq": "Частота",
+  "block.hbm.machine_satlink.connected": "Підключено",
+  "block.hbm.machine_satlink.yes": "Так",
+  "block.hbm.machine_satlink.no": "Ні",
+  "block.hbm.machine_tracking_radar": "Satellite Tracking Radar",
+  "container.hbm.machineTrackingRadar": "Satellite Tracking Radar"
 }

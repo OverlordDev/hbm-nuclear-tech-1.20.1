@@ -3969,5 +3969,15 @@
   "desc.gui.rtgBFurnace.desc": "Wymaga co najmniej 15 ciepła do przetworzenia$Im więcej ciepła, tym szybciej działa$Ciepło przekraczające maksymalną prędkość nie będzie miało żadnego efektu$Krótkożyciowe pelety mogą się zepsuć",
   "desc.gui.rtg.heat": "§eAktualny poziom ciepła: %s",
   "desc.gui.rtg.pellets": "Akceptowane pellety:",
-  "desc.gui.rtg.pelletHeat": "%s (%s ciepła)"
+  "desc.gui.rtg.pelletHeat": "%s (%s ciepła)",
+  "block.hbm.custom_machine_anchor": "Custom Machine Structure Positioning Anchor",
+  "block.hbm.machine_chungus": "Leviathan Steam Turbine",
+  "block.hbm.machine_chungus.desc": "Efficiency: 85%%",
+  "block.hbm.machine_satlink": "Satellite Ground Station",
+  "block.hbm.machine_satlink.freq": "Freq",
+  "block.hbm.machine_satlink.connected": "Connected",
+  "block.hbm.machine_satlink.yes": "Yes",
+  "block.hbm.machine_satlink.no": "No",
+  "block.hbm.machine_tracking_radar": "Satellite Tracking Radar",
+  "container.hbm.machineTrackingRadar": "Satellite Tracking Radar"
 }

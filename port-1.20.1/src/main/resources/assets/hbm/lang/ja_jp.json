@@ -3980,5 +3980,15 @@
   "desc.gui.rtgBFurnace.desc": "Requires at least 15 heat to process$The more heat on top of that, the faster it runs$Heat going over maximum speed will have no effect$Short-lived pellets may decay",
   "desc.gui.rtg.heat": "§eCurrent heat level: %s",
   "desc.gui.rtg.pellets": "Accepted Pellets:",
-  "desc.gui.rtg.pelletHeat": "%s (%s heat)"
+  "desc.gui.rtg.pelletHeat": "%s (%s heat)",
+  "block.hbm.custom_machine_anchor": "カスタム機械構造用位置決めアンカー",
+  "block.hbm.machine_chungus": "リヴァイアサン蒸気タービン発電機",
+  "block.hbm.machine_chungus.desc": "効率：85%%",
+  "block.hbm.machine_satlink": "Satellite Ground Station",
+  "block.hbm.machine_satlink.freq": "Freq",
+  "block.hbm.machine_satlink.connected": "Connected",
+  "block.hbm.machine_satlink.yes": "Yes",
+  "block.hbm.machine_satlink.no": "No",
+  "block.hbm.machine_tracking_radar": "Satellite Tracking Radar",
+  "container.hbm.machineTrackingRadar": "Satellite Tracking Radar"
 }

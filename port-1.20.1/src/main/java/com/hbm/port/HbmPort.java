@@ -42,6 +42,7 @@ import com.hbm.port.block.utility.UtilityRegistration;
 import com.hbm.port.block.depth.DepthRegistration;
 import com.hbm.port.block.crane.CraneRegistration;
 import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.block.legacy3.Legacy3Registration;
 import com.hbm.port.block.legacy2.Legacy2Registration;
 import com.hbm.port.block.rails.RailsRegistration;
 import com.hbm.port.block.wands.WandsRegistration;
@@ -444,6 +445,7 @@ public class HbmPort {
         WandsRegistration.register(modBus);
         RailsRegistration.register(modBus);
         Legacy2Registration.register(modBus);
+        Legacy3Registration.register(modBus);
         Deco2Registration.register(modBus);
         SlabRegistration.register(modBus);
         StairsRegistration.register(modBus);

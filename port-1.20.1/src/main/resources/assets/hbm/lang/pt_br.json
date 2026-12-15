@@ -3981,5 +3981,15 @@
   "desc.gui.rtgBFurnace.desc": "Requer pelo menos 15 de calor para processar$Quanto mais calor acima disso, mais rápido ele funciona$Calor acima da velocidade máxima não terá efeito$Pellets de curta duração podem decair",
   "desc.gui.rtg.heat": "§eNível atual de calor: %s",
   "desc.gui.rtg.pellets": "Pellets aceitos:",
-  "desc.gui.rtg.pelletHeat": "%s (%s de calor)"
+  "desc.gui.rtg.pelletHeat": "%s (%s de calor)",
+  "block.hbm.custom_machine_anchor": "Âncora de Posicionamento de Estrutura de Máquina Personalizada",
+  "block.hbm.machine_chungus": "Turbina de Vapor Leviatã",
+  "block.hbm.machine_chungus.desc": "Eficiência: 85%%",
+  "block.hbm.machine_satlink": "Estação Terrestre de Satélite",
+  "block.hbm.machine_satlink.freq": "Freq",
+  "block.hbm.machine_satlink.connected": "Connected",
+  "block.hbm.machine_satlink.yes": "Yes",
+  "block.hbm.machine_satlink.no": "No",
+  "block.hbm.machine_tracking_radar": "Satellite Tracking Radar",
+  "container.hbm.machineTrackingRadar": "Satellite Tracking Radar"
 }

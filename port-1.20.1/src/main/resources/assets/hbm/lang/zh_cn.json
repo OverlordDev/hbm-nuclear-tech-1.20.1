@@ -3980,5 +3980,15 @@
   "desc.gui.rtgBFurnace.desc": "处理配方至少需要15热量，$热量越高，运行速度越快$超过最高处理速度的热量不起作用$短寿命靶丸可能会衰变",
   "desc.gui.rtg.heat": "§e当前热等级：%s",
   "desc.gui.rtg.pellets": "接受的靶丸：",
-  "desc.gui.rtg.pelletHeat": "%s (%s 热量)"
+  "desc.gui.rtg.pelletHeat": "%s (%s 热量)",
+  "block.hbm.custom_machine_anchor": "自定义机器结构定位锚",
+  "block.hbm.machine_chungus": "“利维坦”巨型汽轮机",
+  "block.hbm.machine_chungus.desc": "效率: 85%%",
+  "block.hbm.machine_satlink": "卫星地面站",
+  "block.hbm.machine_satlink.freq": "Freq",
+  "block.hbm.machine_satlink.connected": "Connected",
+  "block.hbm.machine_satlink.yes": "Yes",
+  "block.hbm.machine_satlink.no": "No",
+  "block.hbm.machine_tracking_radar": "Satellite Tracking Radar",
+  "container.hbm.machineTrackingRadar": "Satellite Tracking Radar"
 }
