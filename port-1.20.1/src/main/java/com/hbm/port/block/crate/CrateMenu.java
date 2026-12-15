@@ -54,10 +54,11 @@ final class CrateMenu extends AbstractContainerMenu {
         }
         addDataSlots(hotData);
         crate.startOpen(player.player);
-        int columns = size == 104 ? 13 : 9;
-        for (int i = 0; i < size; i++) addSlot(new Slot(crate, i, 8 + i % columns * 18, 18 + i / columns * 18));
+        int columns = size == 104 ? 13 : size == 15 ? 5 : 9;
+        int start = size == 15 ? 44 : 8;
+        for (int i = 0; i < size; i++) addSlot(new Slot(crate, i, start + i % columns * 18, 18 + i / columns * 18));
         int playerX = size == 104 ? 44 : 8;
-        int playerY = size == 104 ? 174 : size == 27 ? 86 : 104;
+        int playerY = size == 104 ? 174 : size == 27 || size == 15 ? 86 : 104;
         for (int i = 0; i < 36; i++) {
             int slot = (i + 9) % 36;
             int x = playerX + i % 9 * 18;

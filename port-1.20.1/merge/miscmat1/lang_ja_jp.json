@@ -1,0 +1,18 @@
+{
+    "block.hbm.ancient_scrap": "古代のスクラップメタル",
+    "block.hbm.block_electrical_scrap": "電気スクラップブロック",
+    "block.hbm.block_scrap": "スクラップブロック",
+    "block.hbm.block_slag": "鉱滓ブロック",
+    "block.hbm.block_slag_broken": "鉱滓ブロック",
+    "block.hbm.block_meteor_molten": "高温のメテオライトブロック",
+    "block.hbm.block_cap": "ヌカ・コーラボトルキャップブロック",
+    "block.hbm.block_cap_quantum": "ヌカ・コーラ・クアンタムボトルキャップブロック",
+    "block.hbm.block_cap_sparkle": "S~コーラボトルキャップブロック",
+    "block.hbm.block_cap_rad": "S~コーラRADボトルキャップブロック",
+    "block.hbm.block_cap_korl": "コールボトルキャップブロック",
+    "block.hbm.block_cap_fritz": "フリッツ・コーラボトルキャップブロック",
+    "block.hbm.safe": "金庫",
+    "block.hbm.lox_barrel": "液体酸素バレル",
+    "block.hbm.taint_barrel": "IMP残留物バレル",
+    "block.hbm.vitrified_barrel": "ガラス化放射性廃棄物ドラム缶"
+}

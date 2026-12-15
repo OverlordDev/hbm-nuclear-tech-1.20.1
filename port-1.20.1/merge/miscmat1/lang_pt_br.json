@@ -1,0 +1,18 @@
+{
+    "block.hbm.ancient_scrap": "Sucata Antiga",
+    "block.hbm.block_electrical_scrap": "Bloco de Sucata Elétrica",
+    "block.hbm.block_scrap": "Bloco de Sucata",
+    "block.hbm.block_slag": "Bloco de Escória",
+    "block.hbm.block_slag_broken": "Bloco de Escória",
+    "block.hbm.block_meteor_molten": "Pedregulho de Meteorito Quente",
+    "block.hbm.block_cap": "Bloco de Tampinhas de Garrafa de Nuka Cola",
+    "block.hbm.block_cap_quantum": "Bloco de Tampinhas de Garrafa de Nuka Cola Quantum",
+    "block.hbm.block_cap_sparkle": "Bloco de Tampinhas de Garrafa de S~Cola",
+    "block.hbm.block_cap_rad": "Bloco de Tampinhas de Garrafa de S~Cola RAD",
+    "block.hbm.block_cap_korl": "Bloco de Tampinhas de Garrafa de Korl",
+    "block.hbm.block_cap_fritz": "Bloco de Tampinhas de Garrafa de Fritz Cola",
+    "block.hbm.safe": "Cofre",
+    "block.hbm.lox_barrel": "Barril de LOX",
+    "block.hbm.taint_barrel": "Barril de Resíduo IMP",
+    "block.hbm.vitrified_barrel": "Tambor de Resíduos Nucleares Vitrificados"
+}

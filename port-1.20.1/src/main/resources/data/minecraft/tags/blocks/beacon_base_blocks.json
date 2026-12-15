@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "hbm:block_slag",
+    "hbm:block_slag_broken",
     "hbm:block_copper",
     "hbm:block_red_copper",
     "hbm:block_steel",

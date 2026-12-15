@@ -28,11 +28,12 @@ public final class CrateScreen extends AbstractContainerScreen<CrateMenu> {
         boolean desh = menu.size == 104;
         tungsten = menu.size == 27;
         imageWidth = desh ? 248 : 176;
-        imageHeight = desh ? 256 : tungsten ? 168 : 186;
+        boolean safe = menu.size == 15;
+        imageHeight = desh ? 256 : tungsten || safe ? 168 : 186;
         inventoryLabelX = desh ? 44 : 8;
-        inventoryLabelY = desh ? 163 : tungsten ? 74 : 92;
+        inventoryLabelY = desh ? 163 : tungsten || safe ? 74 : 92;
         String base = "textures/gui/storage/gui_crate_" + (desh ? "desh" : tungsten ? "tungsten" : "iron");
-        texture = new ResourceLocation("hbm", base + ".png");
+        texture = new ResourceLocation("hbm", safe ? "textures/gui/storage/gui_safe.png" : base + ".png");
         hotTexture = tungsten ? new ResourceLocation("hbm", base + "_hot.png") : texture;
     }
 

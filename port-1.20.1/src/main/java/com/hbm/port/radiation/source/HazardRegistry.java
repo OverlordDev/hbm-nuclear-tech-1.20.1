@@ -99,6 +99,7 @@ public final class HazardRegistry {
         ResourceLocation key = BuiltInRegistries.BLOCK.getKey(block);
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         String path = key.getPath();
+        if (path.equals("ancient_scrap")) return 150F;
         if (path.equals("block_yellowcake")) return U * BLOCK * POWDER;
         if (path.equals("sellafield")) return SELLAFITE[0];
         if (path.equals("block_corium") || path.equals("block_corium_cobble")) return 150F;

@@ -1,0 +1,20 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:ancient_scrap",
+        "hbm:block_electrical_scrap",
+        "hbm:block_slag",
+        "hbm:block_slag_broken",
+        "hbm:block_meteor_molten",
+        "hbm:block_cap",
+        "hbm:block_cap_quantum",
+        "hbm:block_cap_sparkle",
+        "hbm:block_cap_rad",
+        "hbm:block_cap_korl",
+        "hbm:block_cap_fritz",
+        "hbm:safe",
+        "hbm:lox_barrel",
+        "hbm:taint_barrel",
+        "hbm:vitrified_barrel"
+    ]
+}
