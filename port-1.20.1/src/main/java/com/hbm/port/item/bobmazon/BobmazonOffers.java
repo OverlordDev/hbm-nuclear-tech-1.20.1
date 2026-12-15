@@ -86,7 +86,7 @@ public final class BobmazonOffers {
 
     /**
      * Retained special offers in original order: the eight steel-tier ingots, tantalum, bismuth,
-     * schrabidium, dineutronium, U-235, Pu-239, the two hidden satellite items, the yharonite billet
+     * schrabidium, dineutronium, semtex, U-235, Pu-239, the two hidden satellite items, the yharonite billet
      * and electronium. Kits, loot crates, launcher structures and the custom NBT kits are omitted.
      */
     public static final List<Offer> SPECIAL = List.of(
@@ -102,6 +102,7 @@ public final class BobmazonOffers {
             offer("hbm:ingot_bismuth", 16, Requirement.STEEL, 5, 0, 9),
             offer("hbm:ingot_schrabidium", 16, Requirement.STEEL, 5, 0, 10),
             offer("hbm:ingot_dineutronium", 1, Requirement.STEEL, 16, 0, 12),
+            offer("hbm:ingot_semtex", 16, Requirement.STEEL, 1, 0, 14),
             offer("hbm:ingot_u235", 16, Requirement.STEEL, 1, 0, 15),
             offer("hbm:ingot_pu239", 16, Requirement.STEEL, 1, 0, 16),
             offer("hbm:sat_laser", 1, Requirement.HIDDEN, 8, 0, 41),
@@ -112,7 +113,6 @@ public final class BobmazonOffers {
     public static final List<Skipped> SPECIAL_SKIPPED = List.of(
             new Skipped(11, "ingot_euphemium", 1, "ingot not ported (only nugget, plate and powder exist)"),
             new Skipped(13, "ingot_starmetal", 1, "item not ported"),
-            new Skipped(14, "ingot_semtex", 1, "item not ported"),
             new Skipped(17, "ammo_container", 1, "item not ported"),
             new Skipped(18, "nuke_starter_kit", 1, "kit item not ported"),
             new Skipped(19, "nuke_advanced_kit", 1, "kit item not ported"),

@@ -1,0 +1,34 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:seg_10"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "tag": "forge:plates/steel"
+            },
+            "count": 12
+        },
+        {
+            "ingredient": {
+                "item": "hbm:det_cord"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "item": "hbm:powder_magic"
+            },
+            "count": 16
+        }
+    ],
+    "output": {
+        "item": "hbm:mp_warhead_10_cloud"
+    },
+    "duration": 100,
+    "power": 100
+}

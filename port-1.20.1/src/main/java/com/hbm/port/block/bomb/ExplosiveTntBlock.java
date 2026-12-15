@@ -39,8 +39,9 @@ import net.minecraft.world.phys.BlockHitResult;
  * ported screwdriver. Being caught in another explosion spawns a primed entity with the original
  * short fuse {@code rand(20) + 10} and suppresses its own drop.</p>
  *
- * <p>Deviation: the original 1.7.10 defuser had a second screwdriver action; the port has no
- * defuser item, so only the screwdriver arm/disarm toggle is reachable.</p>
+ * <p>The defuser dismantles the block and drops itself, as in the original {@code onScrew}: the
+ * block is destroyed without drops and one block item is popped. The screwdriver toggles the
+ * ignite-on-break bit.</p>
  */
 public class ExplosiveTntBlock extends Block implements BombBlock, ExplosiveBlock, ISpecialToolable {
     public static final BooleanProperty ARMED = BooleanProperty.create("armed");
@@ -182,6 +183,12 @@ public class ExplosiveTntBlock extends Block implements BombBlock, ExplosiveBloc
     @Override
     public boolean onToolUse(Level level, Player player, BlockPos pos, Direction side, float hitX,
             float hitY, float hitZ, SpecialToolType tool) {
+        if (tool == SpecialToolType.DEFUSER) {
+            if (level.isClientSide) return true;
+            level.destroyBlock(pos, false);
+            Block.popResource(level, pos, new ItemStack(this));
+            return true;
+        }
         if (tool != SpecialToolType.SCREWDRIVER || level.isClientSide) return false;
         BlockState state = level.getBlockState(pos);
         boolean armed = !state.getValue(ARMED);

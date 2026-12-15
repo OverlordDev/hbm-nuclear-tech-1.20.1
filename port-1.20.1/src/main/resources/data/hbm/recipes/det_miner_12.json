@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "FFF",
+        "ITI",
+        "ITI"
+    ],
+    "key": {
+        "F": {
+            "item": "minecraft:flint"
+        },
+        "I": {
+            "tag": "forge:plates/steel"
+        },
+        "T": {
+            "tag": "forge:ingots/plastic_explosive"
+        }
+    },
+    "result": {
+        "item": "hbm:det_miner",
+        "count": 12
+    }
+}

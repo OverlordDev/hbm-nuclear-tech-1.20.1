@@ -1,0 +1,16 @@
+{
+  "block.hbm.det_cord": "Det Cord",
+  "block.hbm.det_charge": "Explosive Charge",
+  "item.hbm.defuser": "High-Tech Bomb Defusing Device",
+  "item.hbm.ingot_semtex": "Bar of Semtex",
+  "item.hbm.ingot_semtex.desc": "Semtex H Plastic Explosive$Performant explosive for many applications.$Edible",
+  "item.hbm.stick_dynamite": "Stick of Dynamite",
+  "item.hbm.flame_pony": "Painting of a Cartoon Pony",
+  "item.hbm.flame_pony.desc": "Yellow horse beats blue horse, that's a proven fact!",
+  "item.hbm.flame_conspiracy": "Conspiracy Theory",
+  "item.hbm.flame_conspiracy.desc": "Steel beams can't melt jet fuel!",
+  "item.hbm.flame_politics": "Political Topic",
+  "item.hbm.flame_politics.desc": "Donald Duck will build the wall!",
+  "item.hbm.flame_opinion": "Own Opinion",
+  "item.hbm.flame_opinion.desc": "Well, I like it..."
+}

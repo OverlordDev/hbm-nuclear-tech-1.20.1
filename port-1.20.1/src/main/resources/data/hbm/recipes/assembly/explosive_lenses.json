@@ -1,0 +1,40 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:plates/aluminum"
+            },
+            "count": 8
+        },
+        {
+            "ingredient": {
+                "tag": "forge:ingots/plastic_explosive"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "item": "hbm:neutron_reflector"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "item": "hbm:ball_tatb"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "item": "hbm:ingot_rubber"
+            },
+            "count": 2
+        }
+    ],
+    "output": {
+        "item": "hbm:explosive_lenses"
+    },
+    "duration": 400,
+    "power": 100
+}
