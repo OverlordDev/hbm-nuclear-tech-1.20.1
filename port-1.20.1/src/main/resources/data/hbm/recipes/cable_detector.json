@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:cable_detector",
+        "count": 1
+    },
+    "pattern": [
+        "S",
+        "W"
+    ],
+    "key": {
+        "S": {
+            "tag": "forge:dusts/redstone"
+        },
+        "W": {
+            "item": "hbm:red_wire_coated"
+        }
+    }
+}

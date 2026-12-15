@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/network/pylon_medium_plain.obj",
+    "mtl_override": "hbm:models/network/pylon_medium.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "particle": "hbm:block/red_pylon"
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "parent": "hbm:block/red_cable_box",
+    "overrides": [
+        {
+            "predicate": {
+                "hbm:box_size": 0.25
+            },
+            "model": "hbm:item/red_cable_box_1"
+        },
+        {
+            "predicate": {
+                "hbm:box_size": 0.5
+            },
+            "model": "hbm:item/red_cable_box_2"
+        },
+        {
+            "predicate": {
+                "hbm:box_size": 0.75
+            },
+            "model": "hbm:item/red_cable_box_3"
+        },
+        {
+            "predicate": {
+                "hbm:box_size": 1.0
+            },
+            "model": "hbm:item/red_cable_box_4"
+        }
+    ]
+}

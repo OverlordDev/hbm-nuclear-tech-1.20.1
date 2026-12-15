@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "result": {
+        "item": "hbm:red_cable_gauge",
+        "count": 1
+    },
+    "ingredients": [
+        {
+            "item": "hbm:red_wire_coated"
+        },
+        {
+            "tag": "forge:ingots/steel"
+        },
+        {
+            "item": "hbm:circuit_basic"
+        }
+    ]
+}

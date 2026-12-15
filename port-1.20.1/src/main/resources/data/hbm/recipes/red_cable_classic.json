@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "result": {
+        "item": "hbm:red_cable_classic",
+        "count": 1
+    },
+    "ingredients": [
+        {
+            "item": "hbm:red_cable"
+        }
+    ]
+}

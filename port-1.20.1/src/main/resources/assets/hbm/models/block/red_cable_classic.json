@@ -1,0 +1,213 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "hbm:block/red_cable_classic",
+        "base": "hbm:block/red_cable_classic"
+    },
+    "elements": [
+        {
+            "from": [
+                5.5,
+                5.5,
+                5.5
+            ],
+            "to": [
+                10.5,
+                10.5,
+                10.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#base",
+                    "uv": [
+                        0,
+                        0,
+                        5,
+                        5
+                    ]
+                },
+                "south": {
+                    "texture": "#base",
+                    "uv": [
+                        0,
+                        0,
+                        5,
+                        5
+                    ]
+                },
+                "up": {
+                    "texture": "#base",
+                    "uv": [
+                        0,
+                        0,
+                        5,
+                        5
+                    ]
+                },
+                "down": {
+                    "texture": "#base",
+                    "uv": [
+                        0,
+                        0,
+                        5,
+                        5
+                    ]
+                },
+                "east": {
+                    "texture": "#base",
+                    "uv": [
+                        0,
+                        0,
+                        5,
+                        5
+                    ]
+                },
+                "west": {
+                    "texture": "#base",
+                    "uv": [
+                        0,
+                        0,
+                        5,
+                        5
+                    ]
+                }
+            }
+        },
+        {
+            "from": [
+                5.5,
+                0,
+                5.5
+            ],
+            "to": [
+                10.5,
+                5.5,
+                10.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "south": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "up": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "down": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "east": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "west": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                }
+            }
+        },
+        {
+            "from": [
+                5.5,
+                10.5,
+                5.5
+            ],
+            "to": [
+                10.5,
+                16.0,
+                10.5
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "south": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "up": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "down": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "east": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                },
+                "west": {
+                    "texture": "#base",
+                    "uv": [
+                        5,
+                        0,
+                        10,
+                        5
+                    ]
+                }
+            }
+        }
+    ]
+}

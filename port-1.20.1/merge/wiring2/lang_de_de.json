@@ -1,0 +1,12 @@
+{
+    "block.hbm.red_pylon_large": "Hochspannungsmasten",
+    "block.hbm.red_cable_box": "Red Copper Boxcable",
+    "block.hbm.red_cable_gauge": "Strommessgerät",
+    "block.hbm.red_cable_paintable": "Geschirmtes rotes Kupferkabel (Färbbar)",
+    "block.hbm.red_wire_coated": "Geschirmtes rotes Kupferkabel",
+    "block.hbm.red_cable_classic": "Rotes Kupferkabel (Klassisch)",
+    "block.hbm.red_pylon_medium_wood": "Hölzerner mittelgroßer Strommasten",
+    "block.hbm.red_pylon_medium_wood_transformer": "Hölzerner mittelgroßer Strommasten mit Transformator",
+    "block.hbm.red_pylon_medium_steel": "Stählerner mittelgroßer Strommasten",
+    "block.hbm.red_pylon_medium_steel_transformer": "Stählerner mittelgroßer Strommasten mit Transformator"
+}

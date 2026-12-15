@@ -1,0 +1,3 @@
+newmtl pylon
+Kd 1 1 1
+map_Kd hbm:block/pylon_medium_steel

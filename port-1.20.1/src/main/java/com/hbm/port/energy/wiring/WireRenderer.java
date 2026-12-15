@@ -21,7 +21,6 @@ import net.minecraftforge.fml.common.Mod;
 public final class WireRenderer implements BlockEntityRenderer<WiringEntity> {
     private static final ResourceLocation WIRE = new ResourceLocation(HbmPort.MOD_ID, "textures/models/network/wire.png");
     private static final ResourceLocation GREY = new ResourceLocation(HbmPort.MOD_ID, "textures/models/network/wire_greyscale.png");
-    private static final double[] MOUNTS = {0.5, 1.5, -0.5, -1.5};
 
     @SubscribeEvent public static void register(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(WiringRegistration.WIRE.get(), ctx -> new WireRenderer());
@@ -29,12 +28,6 @@ public final class WireRenderer implements BlockEntityRenderer<WiringEntity> {
 
     @Override public boolean shouldRenderOffScreen(WiringEntity entity) { return !entity.links.isEmpty(); }
     @Override public int getViewDistance() { return 256; }
-
-    private static Vec3 mount(WiringEntity e, int index) {
-        if (e.range != 20) return e.point();
-        Direction axis = e.facing().getAxis() == Direction.Axis.X ? Direction.NORTH : Direction.EAST;
-        return e.point().relative(axis, MOUNTS[index]);
-    }
 
     @Override public void render(WiringEntity e, float partial, PoseStack stack, MultiBufferSource buffers, int light, int overlay) {
         if (e.links.isEmpty()) return;
@@ -44,10 +37,10 @@ public final class WireRenderer implements BlockEntityRenderer<WiringEntity> {
             if (!(e.getLevel().getBlockEntity(pos) instanceof WiringEntity other) || !other.links.contains(e.getBlockPos())) continue;
             boolean swap = e.facing() == Direction.EAST && other.facing() == Direction.NORTH
                     || e.facing() == Direction.NORTH && other.facing() == Direction.EAST;
-            int count = e.range == 20 && other.range == 20 ? 4 : 1;
+            int count = Math.min(e.width(), other.width());
             for (int i = 0; i < count; i++) {
-                Vec3 a = mount(e, i).subtract(origin);
-                Vec3 b = mount(other, swap ? (i + 2) % count : i).subtract(origin);
+                Vec3 a = e.mount(i).subtract(origin);
+                Vec3 b = other.mount(swap && count == 4 ? (i + 2) % count : i).subtract(origin);
                 half(e, stack.last(), out, origin, a, a.lerp(b, 0.5));
             }
         }

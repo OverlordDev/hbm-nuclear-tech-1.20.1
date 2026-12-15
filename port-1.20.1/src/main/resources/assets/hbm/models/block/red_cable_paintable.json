@@ -1,0 +1,111 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "hbm:block/red_cable_base",
+        "base": "hbm:block/red_cable_base",
+        "overlay": "hbm:block/red_cable_overlay"
+    },
+    "elements": [
+        {
+            "from": [
+                0,
+                0,
+                0
+            ],
+            "to": [
+                16,
+                16,
+                16
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#base"
+                },
+                "south": {
+                    "texture": "#base"
+                },
+                "up": {
+                    "texture": "#base"
+                },
+                "down": {
+                    "texture": "#base"
+                },
+                "east": {
+                    "texture": "#base"
+                },
+                "west": {
+                    "texture": "#base"
+                }
+            }
+        },
+        {
+            "from": [
+                -0.01,
+                -0.01,
+                -0.01
+            ],
+            "to": [
+                16.01,
+                16.01,
+                16.01
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#overlay",
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ]
+                },
+                "south": {
+                    "texture": "#overlay",
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ]
+                },
+                "up": {
+                    "texture": "#overlay",
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ]
+                },
+                "down": {
+                    "texture": "#overlay",
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ]
+                },
+                "east": {
+                    "texture": "#overlay",
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ]
+                },
+                "west": {
+                    "texture": "#overlay",
+                    "uv": [
+                        0,
+                        0,
+                        16,
+                        16
+                    ]
+                }
+            }
+        }
+    ],
+    "render_type": "minecraft:cutout"
+}

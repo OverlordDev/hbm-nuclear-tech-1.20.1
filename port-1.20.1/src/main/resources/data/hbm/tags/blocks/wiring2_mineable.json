@@ -1,0 +1,15 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:red_pylon_large",
+        "hbm:red_cable_box",
+        "hbm:red_cable_gauge",
+        "hbm:red_cable_paintable",
+        "hbm:red_wire_coated",
+        "hbm:red_cable_classic",
+        "hbm:red_pylon_medium_wood",
+        "hbm:red_pylon_medium_wood_transformer",
+        "hbm:red_pylon_medium_steel",
+        "hbm:red_pylon_medium_steel_transformer"
+    ]
+}

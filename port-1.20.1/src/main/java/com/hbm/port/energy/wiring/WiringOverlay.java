@@ -44,7 +44,7 @@ public final class WiringOverlay {
         if (s.redstone) g.drawString(mc.font, "§cDisabled by redstone", x, y + 40, 0xffffff);
     }
 
-    private static String number(long amount) {
+    public static String number(long amount) {
         if (amount < 1000) return Long.toString(amount);
         double value = amount;
         int index = -1;

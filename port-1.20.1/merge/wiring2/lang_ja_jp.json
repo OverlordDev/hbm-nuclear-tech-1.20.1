@@ -1,0 +1,12 @@
+{
+    "block.hbm.red_pylon_large": "大型送電鉄塔",
+    "block.hbm.red_cable_box": "アカ銅の箱型ケーブル",
+    "block.hbm.red_cable_gauge": "電力計器ブロック",
+    "block.hbm.red_cable_paintable": "塗装可能なアカ銅のケーブル",
+    "block.hbm.red_wire_coated": "被覆されたアカ銅のケーブル",
+    "block.hbm.red_cable_classic": "アカ銅のケーブル（クラシック）",
+    "block.hbm.red_pylon_medium_wood": "中型の木製配電柱",
+    "block.hbm.red_pylon_medium_wood_transformer": "中型の変圧器付き木製配電柱",
+    "block.hbm.red_pylon_medium_steel": "中型の鋼鉄製配電柱",
+    "block.hbm.red_pylon_medium_steel_transformer": "中型の変圧器付き鋼鉄製配電柱"
+}
