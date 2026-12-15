@@ -476,6 +476,9 @@ public class NukeBombGameTests {
         ServerLevel level = helper.getLevel();
         BlockPos pos = far(300, 0, 0, 0);
         level.getChunkAt(pos);
+        int forceX = pos.getX() >> 4;
+        int forceZ = pos.getZ() >> 4;
+        level.setChunkForced(forceX, forceZ, true);
         NukeExplosion nuke = NukeExplosion.statFac(level, NukeBombKind.MAN.radius(),
                 pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D);
         level.addFreshEntity(nuke);
@@ -485,6 +488,7 @@ public class NukeBombGameTests {
             AABB box = new AABB(pos).inflate(3D);
             List<NukeExplosion> nukes = level.getEntitiesOfClass(NukeExplosion.class, box);
             List<NukeTorex> clouds = level.getEntitiesOfClass(NukeTorex.class, box);
+            level.setChunkForced(forceX, forceZ, false);
             nukes.forEach(NukeExplosion::discard);
             clouds.forEach(NukeTorex::discard);
             nuke.discard();

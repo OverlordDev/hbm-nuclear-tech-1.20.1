@@ -42,6 +42,7 @@ import com.hbm.port.block.utility.UtilityRegistration;
 import com.hbm.port.block.depth.DepthRegistration;
 import com.hbm.port.block.crane.CraneRegistration;
 import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.block.machines7.Machines7Registration;
 import com.hbm.port.block.power3.Power3Registration;
 import com.hbm.port.block.door3.Door3Registration;
 import com.hbm.port.block.door2.Door2Registration;
@@ -424,6 +425,7 @@ public class HbmPort {
         Door2Registration.register(modBus);
         Door3Registration.register(modBus);
         Power3Registration.register(modBus);
+        Machines7Registration.register(modBus);
         Deco2Registration.register(modBus);
         SlabRegistration.register(modBus);
         StairsRegistration.register(modBus);

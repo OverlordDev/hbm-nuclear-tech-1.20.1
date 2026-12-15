@@ -329,6 +329,7 @@
     "#hbm:tanks1_mineable",
     "#hbm:ducts1_mineable",
     "#hbm:doors3_mineable",
-    "#hbm:power3_mineable"
+    "#hbm:power3_mineable",
+    "#hbm:machines7_mineable"
   ]
 }
