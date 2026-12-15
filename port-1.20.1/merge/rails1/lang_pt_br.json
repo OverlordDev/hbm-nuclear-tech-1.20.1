@@ -1,0 +1,17 @@
+{
+    "block.hbm.rail_booster": "Trilho Impulsionador de Alta Velocidade",
+    "block.hbm.rail_highspeed": "Trilho de Alta Velocidade",
+    "block.hbm.rail_large_buffer": "Trilho de Parada de Bitola Padrão (5 m)",
+    "block.hbm.rail_large_curve": "Trilho Curvo de Bitola Padrão (5 m)",
+    "block.hbm.rail_large_curve_7": "Trilho Curvo de Bitola Padrão (7 m)",
+    "block.hbm.rail_large_curve_9": "Trilho Curvo de Bitola Padrão (9 m)",
+    "block.hbm.rail_large_ramp": "Trilho de Rampa de Bitola Padrão (5 m)",
+    "block.hbm.rail_large_straight": "Trilho de Bitola Padrão (5 m)",
+    "block.hbm.rail_large_straight_short": "Trilho de Bitola Padrão (1 m)",
+    "block.hbm.rail_large_switch": "Desvio de Bitola Padrão (15 m, Esquerda)",
+    "block.hbm.rail_large_switch_flipped": "Desvio de Bitola Padrão (15 m, Direita)",
+    "block.hbm.rail_narrow": "Trilho para Vagonete de Bitola Estreita",
+    "block.hbm.rail_narrow_curve": "Trilho Estreito Curvo (DEBUG)",
+    "block.hbm.rail_narrow_straight": "Trilho Estreito Reto (DEBUG)",
+    "block.hbm.rail_wood": "Trilhos de Madeira"
+}

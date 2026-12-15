@@ -1,0 +1,20 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:rail_wood",
+    "hbm:rail_narrow",
+    "hbm:rail_highspeed",
+    "hbm:rail_booster",
+    "hbm:rail_narrow_straight",
+    "hbm:rail_narrow_curve",
+    "hbm:rail_large_straight",
+    "hbm:rail_large_straight_short",
+    "hbm:rail_large_curve",
+    "hbm:rail_large_curve_7",
+    "hbm:rail_large_curve_9",
+    "hbm:rail_large_ramp",
+    "hbm:rail_large_buffer",
+    "hbm:rail_large_switch",
+    "hbm:rail_large_switch_flipped"
+  ]
+}

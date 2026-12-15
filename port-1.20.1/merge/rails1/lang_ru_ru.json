@@ -1,0 +1,17 @@
+{
+    "block.hbm.rail_booster": "Ускоряющие высокоскоростные рельсы",
+    "block.hbm.rail_highspeed": "Высокоскоростные рельсы",
+    "block.hbm.rail_large_buffer": "Стандартный буферный упорный рельс (5м)",
+    "block.hbm.rail_large_curve": "Стандартная кривая колея (5м)",
+    "block.hbm.rail_large_curve_7": "Стандартная кривая колея (7м)",
+    "block.hbm.rail_large_curve_9": "Стандартная кривая рельса (9м)",
+    "block.hbm.rail_large_ramp": "Стандартная рампа (5м)",
+    "block.hbm.rail_large_straight": "Стандартная колея (5м)",
+    "block.hbm.rail_large_straight_short": "Стандартная колея (1м)",
+    "block.hbm.rail_large_switch": "Переключатель стандартной колеи (15м, левый)",
+    "block.hbm.rail_large_switch_flipped": "Переключатель стандартной колеи (15м, правый)",
+    "block.hbm.rail_narrow": "Узкоколейные вагонеточные рельсы",
+    "block.hbm.rail_narrow_curve": "Trilho Estreito Curvo (DEBUG)",
+    "block.hbm.rail_narrow_straight": "Trilho Estreito Reto (DEBUG)",
+    "block.hbm.rail_wood": "Деревянные рельсы"
+}
