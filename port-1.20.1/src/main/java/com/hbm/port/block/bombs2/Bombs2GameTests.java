@@ -47,6 +47,12 @@ public final class Bombs2GameTests {
         return pos;
     }
 
+    private static boolean isDrainedOrScrapped(ServerLevel level, BlockPos pos) {
+        if (level.getBlockEntity(pos) instanceof CentrifugeEntity centrifuge) return centrifuge.getPower() == 0;
+        ResourceLocation key = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock());
+        return key != null && key.getNamespace().equals("hbm") && key.getPath().equals("block_electrical_scrap");
+    }
+
     private static <T extends Entity> List<T> near(ServerLevel level, BlockPos pos, Class<T> type) {
         return level.getEntitiesOfClass(type, new AABB(pos).inflate(4), Entity::isAlive);
     }
@@ -94,8 +100,11 @@ public final class Bombs2GameTests {
         }
         level.setBlockAndUpdate(p, Bombs2Registration.EMP_BOMB.get().defaultBlockState());
         level.setBlockAndUpdate(p.below(), Blocks.REDSTONE_BLOCK.defaultBlockState());
-        h.assertTrue(level.isEmptyBlock(p) && ((CentrifugeEntity) level.getBlockEntity(a)).getPower() == 0
-                && ((CentrifugeEntity) level.getBlockEntity(b)).getPower() == 750, "EMP cutoff must be d² < 1250");
+        // The original drain has a 1/5 scrap roll that replaces the drained machine with electrical scrap.
+        boolean drained = isDrainedOrScrapped(level, a);
+        h.assertTrue(level.isEmptyBlock(p) && drained
+                && level.getBlockEntity(b) instanceof CentrifugeEntity second && second.getPower() == 750,
+                "EMP cutoff must be d^2 < 1250");
         BombEffect wave = near(level, p, BombEffect.class).get(0);
         for (int i = 0; i < 49; i++) wave.tick();
         h.assertTrue(wave.isAlive(), "Wave ended early");
