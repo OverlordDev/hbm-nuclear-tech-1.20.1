@@ -31,12 +31,12 @@ public class AssemblyDataGameTests {
     @GameTest(template = "empty")
     public static void portedRecipesLoadAndCarryOriginalValues(GameTestHelper helper) {
         // Sixteen recipes predate the excavator slice, which adds the machine plus ten drill bits.
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 185) {
-            helper.fail("Expected 185 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 211) {
+            helper.fail("Expected 211 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 182) {
-            helper.fail("The plate blueprint pool does not expose all 182 available recipes");
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 208) {
+            helper.fail("The plate blueprint pool does not expose all 208 available recipes");
             return;
         }
 
@@ -185,13 +185,13 @@ public class AssemblyDataGameTests {
 
     @GameTest(template = "empty")
     public static void documentedSkippedRecipesAreAbsent(GameTestHelper helper) {
-        for (String skipped : new String[]{"machine_purex"}) {
+        for (String skipped : new String[]{"machine_rtg"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/" + skipped)).isPresent()) {
                 helper.fail("Skipped recipe " + skipped + " was added to the assembly recipe type");
                 return;
             }
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 185) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 211) {
             helper.fail("Unexpected assembly recipe count: " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }

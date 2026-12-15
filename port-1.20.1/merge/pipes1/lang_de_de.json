@@ -1,0 +1,8 @@
+{
+  "item.hbm.pipes_iron": "Eisenrohr",
+  "item.hbm.pipes_copper": "Kupferrohr",
+  "item.hbm.pipes_aluminium": "Aluminiumrohr",
+  "item.hbm.pipes_lead": "Bleirohr",
+  "item.hbm.pipes_dura_steel": "Schnellarbeitsstahlrohr",
+  "item.hbm.pipes_rubber": "Gummirohr"
+}

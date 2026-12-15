@@ -1,0 +1,8 @@
+{
+  "item.hbm.pipes_iron": "Ferro Pipe",
+  "item.hbm.pipes_copper": "Rame Pipe",
+  "item.hbm.pipes_aluminium": "Alluminio Pipe",
+  "item.hbm.pipes_lead": "Piombo Pipe",
+  "item.hbm.pipes_dura_steel": "Acciaio Super Rapido Pipe",
+  "item.hbm.pipes_rubber": "Gomma Pipe"
+}

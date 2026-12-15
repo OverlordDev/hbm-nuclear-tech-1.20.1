@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/rubber"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_lead"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor_desh"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_purex"
+  },
+  "duration": 300,
+  "power": 100
+}

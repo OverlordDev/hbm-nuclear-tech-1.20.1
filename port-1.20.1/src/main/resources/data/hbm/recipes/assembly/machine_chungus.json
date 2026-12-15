@@ -1,0 +1,70 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/steel"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/steel"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/tcalloy"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:turbine_tungsten"
+      },
+      "count": 5
+    },
+    {
+      "ingredient": {
+        "item": "hbm:turbine_titanium"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:flywheel_beryllium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/gold"
+      },
+      "count": 48
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/durasteel"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/steel"
+      },
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_chungus"
+  },
+  "duration": 600,
+  "power": 100
+}

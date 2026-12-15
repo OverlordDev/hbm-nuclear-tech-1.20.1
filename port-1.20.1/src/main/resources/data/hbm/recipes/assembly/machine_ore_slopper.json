@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_steel"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/copper"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_analog"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_ore_slopper"
+  },
+  "duration": 200,
+  "power": 100
+}
