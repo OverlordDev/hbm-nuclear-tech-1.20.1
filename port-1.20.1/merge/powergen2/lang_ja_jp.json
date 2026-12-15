@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_steam_engine": "蒸気エンジン発電機",
+    "block.hbm.machine_stirling": "スターリングエンジン発電機",
+    "block.hbm.machine_stirling_steel": "重スターリングエンジン発電機",
+    "block.hbm.machine_stirling_creative": "クリエイティブ専用スターリングエンジン発電機",
+    "block.hbm.machine_turbinegas": "複合型サイクルガスタービン発電機",
+    "block.hbm.heater_heatex": "熱交換加熱機",
+    "container.hbm.heaterHeatex": "熱交換器",
+    "container.hbm.turbinegas": "複合型サイクルガスタービン発電機"
+}

@@ -3500,5 +3500,13 @@
   "item.hbm.pile_rod_source": "Chicago Pile Ra226Be-Neutronenquelle",
   "item.hbm.pile_rod_source.desc": "§d[Neutron Source] (LEGACY)",
   "item.hbm.pile_rod_uranium": "Chicago Pile Uranstab",
-  "item.hbm.pile_rod_uranium.desc": "§a[Reactive Fuel]$§eUse hand drill to take core sample (LEGACY)"
+  "item.hbm.pile_rod_uranium.desc": "§a[Reactive Fuel]$§eUse hand drill to take core sample (LEGACY)",
+  "block.hbm.machine_steam_engine": "Dampfmaschine",
+  "block.hbm.machine_stirling": "Stirlingmotor",
+  "block.hbm.machine_stirling_steel": "Schwerer Stirlingmotor",
+  "block.hbm.machine_stirling_creative": "Kreativer Stirlingmotor",
+  "block.hbm.machine_turbinegas": "Kombizyklus-Gasturbine",
+  "block.hbm.heater_heatex": "Wärmetauschender Heizer",
+  "container.hbm.heaterHeatex": "Wärmetauscher",
+  "container.hbm.turbinegas": "Kombizyklus-Gasturbine"
 }

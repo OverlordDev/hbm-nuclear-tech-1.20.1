@@ -3500,5 +3500,13 @@
   "item.hbm.pile_rod_source": "[Ra226-Be]シカゴ・パイル用ラジウム226-ベリリウムの中性子源",
   "item.hbm.pile_rod_source.desc": "§d[中性子源]",
   "item.hbm.pile_rod_uranium": "シカゴ・パイル用ウランの燃料棒",
-  "item.hbm.pile_rod_uranium.desc": "§a[Reactive Fuel]$§eUse hand drill to take core sample (LEGACY)"
+  "item.hbm.pile_rod_uranium.desc": "§a[Reactive Fuel]$§eUse hand drill to take core sample (LEGACY)",
+  "block.hbm.machine_steam_engine": "蒸気エンジン発電機",
+  "block.hbm.machine_stirling": "スターリングエンジン発電機",
+  "block.hbm.machine_stirling_steel": "重スターリングエンジン発電機",
+  "block.hbm.machine_stirling_creative": "クリエイティブ専用スターリングエンジン発電機",
+  "block.hbm.machine_turbinegas": "複合型サイクルガスタービン発電機",
+  "block.hbm.heater_heatex": "熱交換加熱機",
+  "container.hbm.heaterHeatex": "熱交換器",
+  "container.hbm.turbinegas": "複合型サイクルガスタービン発電機"
 }

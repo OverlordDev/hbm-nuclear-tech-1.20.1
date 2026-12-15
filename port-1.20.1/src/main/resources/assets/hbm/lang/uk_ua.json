@@ -3500,5 +3500,13 @@
   "item.hbm.pile_rod_source": "Радій-226 берилієве джерело нейтронів Чиказької дровітні (ЗАСТАРІЛО)",
   "item.hbm.pile_rod_source.desc": "§d[Джерело нейтронів] (ЗАСТАРІЛО)",
   "item.hbm.pile_rod_uranium": "Урановий стрижень Чиказької дровітні (ЗАСТАРІЛО)",
-  "item.hbm.pile_rod_uranium.desc": "§a[Реакційне паливо]$§eВикористовуйте ручне свердло щоб перевірити комірку (ЗАСТАРІЛО)"
+  "item.hbm.pile_rod_uranium.desc": "§a[Реакційне паливо]$§eВикористовуйте ручне свердло щоб перевірити комірку (ЗАСТАРІЛО)",
+  "block.hbm.machine_steam_engine": "Паровий двигун",
+  "block.hbm.machine_stirling": "Двигун Стірлінга",
+  "block.hbm.machine_stirling_steel": "Важкий двигун Стірлінга",
+  "block.hbm.machine_stirling_creative": "Творчій двигун Стірлінга",
+  "block.hbm.machine_turbinegas": "Газова турбіна комбіноваого циклу",
+  "block.hbm.heater_heatex": "Теплообмінний нагрівач",
+  "container.hbm.heaterHeatex": "Теплообмінник",
+  "container.hbm.turbinegas": "Газова турбіна комбінованого циклу"
 }

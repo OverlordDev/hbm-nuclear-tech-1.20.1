@@ -3500,5 +3500,13 @@
   "item.hbm.pile_rod_source": "芝加哥反应堆 镭226-铍中子源（遗留）",
   "item.hbm.pile_rod_source.desc": "§d[中子源棒]（遗留）",
   "item.hbm.pile_rod_uranium": "芝加哥反应堆 铀棒（遗留）",
-  "item.hbm.pile_rod_uranium.desc": "§a[可反应核燃料]$§e使用手钻取堆芯样本（遗留）"
+  "item.hbm.pile_rod_uranium.desc": "§a[可反应核燃料]$§e使用手钻取堆芯样本（遗留）",
+  "block.hbm.machine_steam_engine": "蒸汽机",
+  "block.hbm.machine_stirling": "斯特林发电机",
+  "block.hbm.machine_stirling_steel": "重型斯特林发电机",
+  "block.hbm.machine_stirling_creative": "创造斯特林发动机",
+  "block.hbm.machine_turbinegas": "联合循环燃气轮机",
+  "block.hbm.heater_heatex": "换热加热器",
+  "container.hbm.heaterHeatex": "热交换器",
+  "container.hbm.turbinegas": "联合循环燃气轮机"
 }

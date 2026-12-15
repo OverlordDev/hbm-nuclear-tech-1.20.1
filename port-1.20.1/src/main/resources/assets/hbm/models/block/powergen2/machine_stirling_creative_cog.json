@@ -1,0 +1,18 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/powergen2/stirling.obj",
+    "mtl_override": "hbm:models/block/powergen2/stirling_creative.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/block_steel"
+    },
+    "render_type": "minecraft:cutout",
+    "visibility": {
+        "Piston": false,
+        "CogSmall": false,
+        "Base": false
+    }
+}
