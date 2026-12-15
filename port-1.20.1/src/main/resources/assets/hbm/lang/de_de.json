@@ -4019,5 +4019,11 @@
   "block.hbm.wood_barrier": "Holzbarriere",
   "block.hbm.dungeon_spawner": "Dungeon Spawner (DEBUG)",
   "block.hbm.event_tester": "Event Tester (DEBUG)",
-  "block.hbm.obj_tester": "Obj Tester (DEBUG)"
+  "block.hbm.obj_tester": "Obj Tester (DEBUG)",
+  "item.hbm.pipes_iron": "Eisenrohr",
+  "item.hbm.pipes_copper": "Kupferrohr",
+  "item.hbm.pipes_aluminium": "Aluminiumrohr",
+  "item.hbm.pipes_lead": "Bleirohr",
+  "item.hbm.pipes_dura_steel": "Schnellarbeitsstahlrohr",
+  "item.hbm.pipes_rubber": "Gummirohr"
 }

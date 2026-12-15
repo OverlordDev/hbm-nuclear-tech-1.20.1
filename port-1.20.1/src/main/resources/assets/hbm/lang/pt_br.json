@@ -4020,5 +4020,11 @@
   "block.hbm.wood_barrier": "Barreira de Madeira",
   "block.hbm.dungeon_spawner": "Gerador de Masmorra (DEBUG)",
   "block.hbm.event_tester": "Testador de Eventos (DEBUG)",
-  "block.hbm.obj_tester": "Testador de Objetos (DEBUG)"
+  "block.hbm.obj_tester": "Testador de Objetos (DEBUG)",
+  "item.hbm.pipes_iron": "Tubo de Ferro",
+  "item.hbm.pipes_copper": "Tubo de Cobre",
+  "item.hbm.pipes_aluminium": "Tubo de Alumínio",
+  "item.hbm.pipes_lead": "Tubo de Chumbo",
+  "item.hbm.pipes_dura_steel": "Tubo de Aço de Alta Velocidade",
+  "item.hbm.pipes_rubber": "Tubo de Borracha"
 }

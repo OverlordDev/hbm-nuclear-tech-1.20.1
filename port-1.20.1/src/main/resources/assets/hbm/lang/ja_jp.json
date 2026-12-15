@@ -4019,5 +4019,11 @@
   "block.hbm.wood_barrier": "木のバリケード",
   "block.hbm.dungeon_spawner": "Dungeon Spawner (DEBUG)",
   "block.hbm.event_tester": "Event Tester (DEBUG)",
-  "block.hbm.obj_tester": "Obj Tester (DEBUG)"
+  "block.hbm.obj_tester": "Obj Tester (DEBUG)",
+  "item.hbm.pipes_iron": "鉄パイプ",
+  "item.hbm.pipes_copper": "銅パイプ",
+  "item.hbm.pipes_aluminium": "アルミニウムパイプ",
+  "item.hbm.pipes_lead": "鉛パイプ",
+  "item.hbm.pipes_dura_steel": "ハイス鋼パイプ",
+  "item.hbm.pipes_rubber": "ゴムパイプ"
 }

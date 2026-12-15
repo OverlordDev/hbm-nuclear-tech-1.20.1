@@ -4019,5 +4019,11 @@
   "block.hbm.wood_barrier": "Деревянное ограждение",
   "block.hbm.dungeon_spawner": "Dungeon Spawner (DEBUG)",
   "block.hbm.event_tester": "Event Tester (DEBUG)",
-  "block.hbm.obj_tester": "Obj Tester (DEBUG)"
+  "block.hbm.obj_tester": "Obj Tester (DEBUG)",
+  "item.hbm.pipes_iron": "Труба (Железо)",
+  "item.hbm.pipes_copper": "Труба (Медь)",
+  "item.hbm.pipes_aluminium": "Труба (Алюминий)",
+  "item.hbm.pipes_lead": "Труба (Свинец)",
+  "item.hbm.pipes_dura_steel": "Труба (Быстрорежущая сталь)",
+  "item.hbm.pipes_rubber": "Труба (Резина)"
 }
