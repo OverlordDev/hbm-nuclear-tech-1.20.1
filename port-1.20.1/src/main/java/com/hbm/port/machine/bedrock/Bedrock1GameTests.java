@@ -233,8 +233,8 @@ public class Bedrock1GameTests {
 
     @GameTest(template = "empty", batch = "bedrock1")
     public static void combinationBedrockRecipesAreExact(GameTestHelper helper) {
-        if (CombinationRecipes.count() != 46) {
-            helper.fail("The combination table has " + CombinationRecipes.count() + " entries instead of 46"); return;
+        if (CombinationRecipes.count() != 47) {
+            helper.fail("The combination table has " + CombinationRecipes.count() + " entries instead of 47"); return;
         }
         BedrockOreGrade[][] pairs = {
                 {BedrockOreGrade.BASE, BedrockOreGrade.BASE_ROASTED},
@@ -276,8 +276,8 @@ public class Bedrock1GameTests {
 
     @GameTest(template = "empty", batch = "bedrock1")
     public static void crystallizerBedrockRecipesAreExact(GameTestHelper helper) {
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 226) {
-            helper.fail("The crystallizer does not have 226 loaded entries (4 + 222 bedrock)"); return;
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 227) {
+            helper.fail("The crystallizer does not have 227 loaded entries (4 + 1 quartz_sand + 222 bedrock)"); return;
         }
         var washed = CrystallizerRecipes.getOutput(helper.getLevel(),
                 BedrockOreItem.make(BedrockOreGrade.BASE, BedrockOreType.LIGHT_METAL), HbmFluids.WATER);
