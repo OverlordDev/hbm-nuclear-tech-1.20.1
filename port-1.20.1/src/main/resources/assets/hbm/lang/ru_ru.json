@@ -3612,5 +3612,20 @@
   "block.hbm.red_pylon_medium_wood": "Средняя опора ЛЭП (Дерево)",
   "block.hbm.red_pylon_medium_wood_transformer": "Средняя опора ЛЭП с трансформатором (Дерево)",
   "block.hbm.red_pylon_medium_steel": "Средняя опора ЛЭП (Сталь)",
-  "block.hbm.red_pylon_medium_steel_transformer": "Средняя опора ЛЭП с трансформатором (Сталь)"
+  "block.hbm.red_pylon_medium_steel_transformer": "Средняя опора ЛЭП с трансформатором (Сталь)",
+  "block.hbm.acid_block": "Кислота",
+  "block.hbm.toxic_block": "Стереотипная зелёная слизь",
+  "block.hbm.sulfuric_acid_block": "Серная кислота",
+  "block.hbm.schrabidic_block": "Шрабидиевая кислота",
+  "block.hbm.mud_block": "Токсичные отходы",
+  "block.hbm.corium_block": "Кориум",
+  "block.hbm.rad_lava_block": "Вулканическая лава",
+  "block.hbm.volcanic_lava_block": "Вулканическая лава",
+  "block.hbm.ore_sellafield_diamond": "Селлафитовая алмазная руда",
+  "block.hbm.ore_sellafield_emerald": "Селлафитовая изумрудная руда",
+  "block.hbm.ore_sellafield_radgem": "Селлафитовый радиоактивный самоцвет",
+  "block.hbm.ore_sellafield_uranium_scorched": "Обожжённая селлафитовая урановая руда",
+  "block.hbm.ore_sellafield_schrabidium": "Селлафитовая шрабидиевая руда",
+  "death.attack.mudPoisoning": "%1$s утонул в токсичной жиже.",
+  "achievement.sulfuric": "Я не должен был окунать свои яйца в серную кислоту."
 }

@@ -3592,5 +3592,20 @@
   "block.hbm.red_pylon_medium_wood": "Medium Wooden Electricity Pylon",
   "block.hbm.red_pylon_medium_wood_transformer": "Medium Wooden Electricity Pylon with Transformer",
   "block.hbm.red_pylon_medium_steel": "Medium Steel Electricity Pylon",
-  "block.hbm.red_pylon_medium_steel_transformer": "Medium Steel Electricity Pylon with Transformer"
+  "block.hbm.red_pylon_medium_steel_transformer": "Medium Steel Electricity Pylon with Transformer",
+  "block.hbm.acid_block": "Acide",
+  "block.hbm.toxic_block": "Liquide vert stéréotype",
+  "block.hbm.sulfuric_acid_block": "Sulfuric Acid",
+  "block.hbm.schrabidic_block": "Schrabidic Acid",
+  "block.hbm.mud_block": "Boue vénéneuse",
+  "block.hbm.corium_block": "Corium",
+  "block.hbm.rad_lava_block": "Volcanic Lava",
+  "block.hbm.volcanic_lava_block": "Volcanic Lava",
+  "block.hbm.ore_sellafield_diamond": "Sellafite Diamond Ore",
+  "block.hbm.ore_sellafield_emerald": "Sellafite Emerald Ore",
+  "block.hbm.ore_sellafield_radgem": "Sellafite Radioactive Gem Ore",
+  "block.hbm.ore_sellafield_uranium_scorched": "Scorched Sellafite Uranium Ore",
+  "block.hbm.ore_sellafield_schrabidium": "Sellafite Schrabidium Ore",
+  "death.attack.mudPoisoning": "%1$s died in poisonous mud.",
+  "achievement.sulfuric": "I should not have dipped my balls in sulfuric acid."
 }

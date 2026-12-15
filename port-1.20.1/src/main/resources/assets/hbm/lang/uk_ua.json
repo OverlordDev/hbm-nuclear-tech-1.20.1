@@ -3612,5 +3612,20 @@
   "block.hbm.red_pylon_medium_wood": "Середня дерев'яна опора лінії електропередач",
   "block.hbm.red_pylon_medium_wood_transformer": "Середня дерев'яна опора лінії електропередач з трансформатором",
   "block.hbm.red_pylon_medium_steel": "Середня сталева опора лінії електропередач",
-  "block.hbm.red_pylon_medium_steel_transformer": "Середня сталева опора лінії електропередач з трансформатором"
+  "block.hbm.red_pylon_medium_steel_transformer": "Середня сталева опора лінії електропередач з трансформатором",
+  "block.hbm.acid_block": "Кислота",
+  "block.hbm.toxic_block": "Стереотипний зелений слиз",
+  "block.hbm.sulfuric_acid_block": "Сірчана кислота",
+  "block.hbm.schrabidic_block": "Шрабідієва кислота",
+  "block.hbm.mud_block": "Токсичні відходи",
+  "block.hbm.corium_block": "Коріум",
+  "block.hbm.rad_lava_block": "Вулканічна лава",
+  "block.hbm.volcanic_lava_block": "Вулканічна лава",
+  "block.hbm.ore_sellafield_diamond": "Селлафітова алмазна руда",
+  "block.hbm.ore_sellafield_emerald": "Селлафітова смарагдова руда",
+  "block.hbm.ore_sellafield_radgem": "Селлафітова руда радіоактивного самоцвіту",
+  "block.hbm.ore_sellafield_uranium_scorched": "Випалена селлафітова уранова руда",
+  "block.hbm.ore_sellafield_schrabidium": "Селлафітова шрабідієва руда",
+  "death.attack.mudPoisoning": "%1$s помер в токсичних відходах",
+  "achievement.sulfuric": "Я не повинен був занурювати свої яйця в сірчану кислоту."
 }

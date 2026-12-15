@@ -3612,5 +3612,20 @@
   "block.hbm.red_pylon_medium_wood": "中型の木製配電柱",
   "block.hbm.red_pylon_medium_wood_transformer": "中型の変圧器付き木製配電柱",
   "block.hbm.red_pylon_medium_steel": "中型の鋼鉄製配電柱",
-  "block.hbm.red_pylon_medium_steel_transformer": "中型の変圧器付き鋼鉄製配電柱"
+  "block.hbm.red_pylon_medium_steel_transformer": "中型の変圧器付き鋼鉄製配電柱",
+  "block.hbm.acid_block": "酸",
+  "block.hbm.toxic_block": "いつもの緑色のドロドロ",
+  "block.hbm.sulfuric_acid_block": "硫酸",
+  "block.hbm.schrabidic_block": "シュラビジウム酸",
+  "block.hbm.mud_block": "毒泥",
+  "block.hbm.corium_block": "炉心溶融物",
+  "block.hbm.rad_lava_block": "火山性溶岩",
+  "block.hbm.volcanic_lava_block": "火山性溶岩",
+  "block.hbm.ore_sellafield_diamond": "セラファイトダイヤモンド鉱石",
+  "block.hbm.ore_sellafield_emerald": "セラファイトエメラルド鉱石",
+  "block.hbm.ore_sellafield_radgem": "セラファイト放射性宝石鉱石",
+  "block.hbm.ore_sellafield_uranium_scorched": "焦げ付いたセラファイトウラン鉱石",
+  "block.hbm.ore_sellafield_schrabidium": "セラファイトシュラビジウム鉱石",
+  "death.attack.mudPoisoning": "%1$sは有毒な泥によって死亡した",
+  "achievement.sulfuric": "金玉を硫酸に浸すべきじゃなかった"
 }
