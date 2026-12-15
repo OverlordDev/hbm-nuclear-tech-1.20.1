@@ -1,6 +1,10 @@
 package com.hbm.port.block.signals;
 
 import com.hbm.port.block.signals.SignalsRegistration.Kind;
+import com.hbm.port.explosion.EntityProcessorCrossSmooth;
+import com.hbm.port.explosion.ExplosionEffectWeapon;
+import com.hbm.port.explosion.ExplosionVNT;
+import com.hbm.port.explosion.PlayerProcessorStandard;
 import com.hbm.port.machine.rbmk.RbmkRtty;
 import java.util.Arrays;
 import java.util.Locale;
@@ -91,7 +95,14 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
     private boolean destruct(String message) {
         if (!message.equals("selfdestruct")) return false;
         level.destroyBlock(worldPosition, false);
-        level.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5, 5F, Level.ExplosionInteraction.NONE);
+        // Original TileEntityRadioTorchReceiver/Controller: ExplosionVNT(5) with cross-smooth
+        // entity damage (50, piercing 5/0.5), player processor and weapon SFX; no blocks.
+        ExplosionVNT vnt = new ExplosionVNT(level, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,
+                worldPosition.getZ() + 0.5, 5, null);
+        vnt.setEntityProcessor(new EntityProcessorCrossSmooth(1, 50).setupPiercing(5F, 0.5F));
+        vnt.setPlayerProcessor(new PlayerProcessorStandard());
+        vnt.setSFX(new ExplosionEffectWeapon(10, 2.5F, 1F));
+        vnt.explode();
         return true;
     }
 

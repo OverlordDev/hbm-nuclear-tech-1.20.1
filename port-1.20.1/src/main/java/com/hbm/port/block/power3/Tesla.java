@@ -1,9 +1,9 @@
 package com.hbm.port.block.power3;
 
+import com.hbm.port.armor.ArmorUtil;
 import com.hbm.port.sound.HbmSounds;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -32,14 +32,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.registries.ForgeRegistries;
 
 final class Tesla extends Block implements EntityBlock {
     private static final ResourceKey<DamageType> ELECTRICITY = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath("hbm", "electricity"));
-    private static final List<String> METALS = List.of("chainmail", "iron", "silver", "gold", "platinum", "tin", "lead",
-            "liquidator", "schrabidium", "euphemium", "steel", "cmb", "titanium", "alloy", "copper", "bronze", "electrum",
-            "t45", "t51", "bj", "starmetal", "hazmat", "rubber", "hev", "ajr", "rpa", "spacesuit");
 
     Tesla() { super(Power3Registration.properties().noOcclusion()); }
 
@@ -51,13 +47,7 @@ final class Tesla extends Block implements EntityBlock {
     }
 
     static boolean faraday(Player player) {
-        for (ItemStack stack : player.getArmorSlots()) {
-            if (stack.isEmpty()) return false;
-            if (stack.hasTag() && stack.getTag().getFloat("hfr_cladding") > 0) continue;
-            String name = stack.getDescriptionId().toLowerCase(Locale.US);
-            if (METALS.stream().noneMatch(name::contains)) return false;
-        }
-        return true;
+        return ArmorUtil.checkForFaraday(player);
     }
 
     static float damage(float health, int count) { return Math.min(20, Math.max(3, health * 0.5F)) / count; }
@@ -124,21 +114,15 @@ final class Tesla extends Block implements EntityBlock {
                 Vec3 middle = entity.position().add(0, entity.getBbHeight() / 2, 0);
                 if (origin.distanceToSqr(middle) > 100 || world.clip(new ClipContext(origin, middle,
                         ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity)).getType() != HitResult.Type.MISS) continue;
-                switch (ForgeRegistries.ENTITY_TYPES.getKey(entity.getType()).toString()) {
-                    case "hbm:entity_taint_crab" -> {
-                        targets.add(entity.position().add(0, 1.25, 0));
-                        entity.heal(15);
-                        continue;
-                    }
-                    case "hbm:entity_tesla_crab" -> {
-                        targets.add(entity.position().add(0, 1, 0));
-                        entity.heal(10);
-                        continue;
-                    }
-                    case "hbm:entity_cyber_crab" -> {
-                        targets.add(middle);
-                        continue;
-                    }
+                ArmorUtil.CrabAction crab = ArmorUtil.crabAction(entity);
+                if (crab == ArmorUtil.CrabAction.TAINT || crab == ArmorUtil.CrabAction.TESLA) {
+                    targets.add(entity.position().add(0, crab.targetOffsetY(), 0));
+                    entity.heal(crab.heal());
+                    continue;
+                }
+                if (crab == ArmorUtil.CrabAction.CYBER) {
+                    targets.add(middle);
+                    continue;
                 }
                 targets.add(middle);
                 if (entity instanceof Creeper creeper) {

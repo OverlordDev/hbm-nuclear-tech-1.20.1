@@ -1,0 +1,22 @@
+{
+  "item.hbm.asbestos_plate": "Теплозахисна куртка",
+  "item.hbm.asbestos_legs": "Теплозахисні штанці",
+  "item.hbm.asbestos_boots": "Теплозахисні чоботи",
+  "item.hbm.attachment_mask": "Прикріплюваний протигаз",
+  "item.hbm.attachment_mask_mono": "Прикріплювана напівмаска",
+  "item.hbm.cladding_iron": "Залізна обшивка",
+  "death.attack.laser": "%2$s перетворив на попіл %1$s.",
+  "death.attack.laser.item": "%2$s перетворив %1$s на попіл за допомогою %3$s.",
+  "damage.inset": "Опір при повному комплекті:",
+  "damage.item": "Опір до:",
+  "damage.category.EN": "Енергії",
+  "damage.category.EXPL": "Вибухів",
+  "damage.category.FIRE": "Вогню",
+  "damage.category.PHYS": "Фізики",
+  "damage.exact.drown": "Утоплення",
+  "damage.exact.fall": "Падіння",
+  "damage.exact.laser": "Laser",
+  "damage.exact.onfire": "Afterburn",
+  "damage.other": "Інше",
+  "effect.hbm.stability": "Стабільність"
+}

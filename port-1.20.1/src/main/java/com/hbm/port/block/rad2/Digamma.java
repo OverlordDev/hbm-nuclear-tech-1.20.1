@@ -1,6 +1,7 @@
 package com.hbm.port.block.rad2;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.armor.ArmorUtil;
 import java.util.UUID;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -37,8 +38,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Forge's NBT persistence of the modifier. The fau and dns armour sets and the stability effect
  * are looked up by their original ids so this block slice loads independently; if another slice
  * registers them later, their protection works without changes. The robes plus iron cladding
- * condition of {@code checkForDigamma2} checks the robes and stability; the legacy armor-mod
- * cladding test is inapplicable because the armor-mod handler is not ported.</p>
+ * condition of {@code checkForDigamma2} is delegated to the ported {@link ArmorUtil}, including
+ * its armor-mod cladding test.</p>
  */
 final class Digamma {
     static final UUID MODIFIER_ID = UUID.fromString("2a3d8aec-5ab9-4218-9b8b-ca812bdf378b");
@@ -91,40 +92,14 @@ final class Digamma {
         set(entity, dose);
     }
 
-    private static boolean hasSuit(Player player, String prefix) {
-        return piece(player, EquipmentSlot.HEAD, prefix + "_helmet")
-                && piece(player, EquipmentSlot.CHEST, prefix + "_plate")
-                && piece(player, EquipmentSlot.LEGS, prefix + "_legs")
-                && piece(player, EquipmentSlot.FEET, prefix + "_boots");
-    }
-
-    private static boolean piece(Player player, EquipmentSlot slot, String id) {
-        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, id));
-        if (item == null || item == Items.AIR) return false;
-        ItemStack stack = player.getItemBySlot(slot);
-        return !stack.isEmpty() && stack.is(item);
-    }
-
-    private static MobEffect stability() {
-        return ForgeRegistries.MOB_EFFECTS.getValue(new ResourceLocation(HbmPort.MOD_ID, "stability"));
-    }
-
     /** {@code ArmorUtil.checkForDigamma}: full fau or dns suit, or the stability effect. */
     static boolean checkForDigamma(Player player) {
-        if (hasSuit(player, "fau") || hasSuit(player, "dns")) return true;
-        MobEffect stability = stability();
-        return stability != null && player.hasEffect(stability);
+        return ArmorUtil.checkForDigamma(player);
     }
 
-    /**
-     * {@code ArmorUtil.checkForDigamma2}: full robes, stability and max health below 3. The
-     * original also rejected any robe piece carrying an armor mod that is not iron cladding; the
-     * armor-mod system is unported, so no ported armor piece can carry mods.
-     */
+    /** {@code ArmorUtil.checkForDigamma2}: full robes, stability, iron cladding only, health < 3. */
     static boolean checkForDigamma2(Player player) {
-        if (!hasSuit(player, "robes")) return false;
-        MobEffect stability = stability();
-        return stability != null && player.hasEffect(stability) && player.getMaxHealth() < 3F;
+        return ArmorUtil.checkForDigamma2(player);
     }
 
     /**

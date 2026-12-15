@@ -1,0 +1,22 @@
+{
+  "item.hbm.asbestos_plate": "Peitoral de Proximidade ao Fogo",
+  "item.hbm.asbestos_legs": "Perneiras de Proximidade ao Fogo",
+  "item.hbm.asbestos_boots": "Botas de Proximidade ao Fogo",
+  "item.hbm.attachment_mask": "Máscara de Gás Acoplável",
+  "item.hbm.attachment_mask_mono": "Meia Máscara Acoplável",
+  "item.hbm.cladding_iron": "Revestimento de Ferro",
+  "death.attack.laser": "%1$s foi reduzido a cinzas por %2$s.",
+  "death.attack.laser.item": "%1$s foi reduzido a cinzas por %2$s usando %3$s.",
+  "damage.inset": "Resistências ao usar o conjunto:",
+  "damage.item": "Resistências ao equipar:",
+  "damage.category.EN": "Energia",
+  "damage.category.EXPL": "Explosão",
+  "damage.category.FIRE": "Fogo",
+  "damage.category.PHYS": "Físico",
+  "damage.exact.drown": "Afogamento",
+  "damage.exact.fall": "Dano de Queda",
+  "damage.exact.laser": "Laser",
+  "damage.exact.onfire": "Em Chamas",
+  "damage.other": "Outros",
+  "effect.hbm.stability": "Estabilidade"
+}

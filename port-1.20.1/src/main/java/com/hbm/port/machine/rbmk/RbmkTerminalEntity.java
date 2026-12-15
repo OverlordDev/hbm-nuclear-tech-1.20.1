@@ -1,5 +1,9 @@
 package com.hbm.port.machine.rbmk;
 
+import com.hbm.port.explosion.EntityProcessorCrossSmooth;
+import com.hbm.port.explosion.ExplosionEffectWeapon;
+import com.hbm.port.explosion.ExplosionVNT;
+import com.hbm.port.explosion.PlayerProcessorStandard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
@@ -9,9 +13,9 @@ import net.minecraft.world.level.block.state.BlockState;
 /**
  * Port of {@code TileEntityRBMKTerminal}: 17-line history, channel and repeated-command state,
  * and the original command grammar ({@code chan}, {@code start}, {@code stop}, {@code send},
- * {@code horse}, {@code selfdestruct}, {@code clear}). The VNT weapon explosion is replaced by a
- * vanilla TNT-strength 5 explosion after the block is removed; OpenComputers mode is retained as
- * a flag but has no OC component in this port.
+ * {@code horse}, {@code selfdestruct}, {@code clear}). {@code selfdestruct} runs the original
+ * {@code ExplosionVNT(5)} weapon explosion after the block is removed; OpenComputers mode is
+ * retained as a flag but has no OC component in this port.
  */
 public class RbmkTerminalEntity extends RbmkPanelEntity {
     public String[] history = new String[17];
@@ -96,8 +100,12 @@ public class RbmkTerminalEntity extends RbmkPanelEntity {
             BlockPos pos = this.worldPosition;
             Level level = this.level;
             level.removeBlock(pos, false);
-            level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 5F,
-                    Level.ExplosionInteraction.TNT);
+            ExplosionVNT vnt = new ExplosionVNT(level, pos.getX() + 0.5D, pos.getY() + 0.5D,
+                    pos.getZ() + 0.5D, 5, null);
+            vnt.setEntityProcessor(new EntityProcessorCrossSmooth(1, 50).setupPiercing(5F, 0.5F));
+            vnt.setPlayerProcessor(new PlayerProcessorStandard());
+            vnt.setSFX(new ExplosionEffectWeapon(10, 2.5F, 1F));
+            vnt.explode();
             return;
         }
 

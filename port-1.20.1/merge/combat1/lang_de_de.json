@@ -1,0 +1,22 @@
+{
+  "item.hbm.asbestos_plate": "Hitzeschutzbrustplatte",
+  "item.hbm.asbestos_legs": "Hitzeschutzhose",
+  "item.hbm.asbestos_boots": "Hitzeschutzstiefel",
+  "item.hbm.attachment_mask": "Anfügbare Gasmaske",
+  "item.hbm.attachment_mask_mono": "Anfügbare Halbmaske",
+  "item.hbm.cladding_iron": "Eisenbeschläge",
+  "death.attack.laser": "%1$s wurde von %2$s zerbröselt.",
+  "death.attack.laser.item": "%1$s wurde von %2$s mit %3$s zerbröselt.",
+  "damage.inset": "Resistenz wenn in Set getragen:",
+  "damage.item": "Resistenz wenn getragen:",
+  "damage.category.EN": "Energie",
+  "damage.category.EXPL": "Explosion",
+  "damage.category.FIRE": "Feuer",
+  "damage.category.PHYS": "Physisch",
+  "damage.exact.drown": "Ertrinken",
+  "damage.exact.fall": "Fallschaden",
+  "damage.exact.laser": "Laser",
+  "damage.exact.onfire": "Nachbrennen",
+  "damage.other": "Andere",
+  "effect.hbm.stability": "Stabilität"
+}

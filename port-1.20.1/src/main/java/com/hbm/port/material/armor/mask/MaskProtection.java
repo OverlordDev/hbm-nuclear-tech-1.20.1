@@ -1,13 +1,15 @@
 package com.hbm.port.material.armor.mask;
 
+import com.hbm.port.armor.ArmorModHandler;
 import com.hbm.port.material.armor.ArmorAbilities.HazardClass;
 import java.util.EnumSet;
 import java.util.Set;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * {@code ArmorRegistry.getProtectionFromItem} without the {@code ArmorModHandler} recursion:
- * the mask's own entry plus the fitted filter's entry minus the mask's blacklist.
+ * {@code ArmorRegistry.getProtectionFromItem}: the mask's own entry plus the fitted filter's
+ * entry minus the mask's blacklist, then the original {@code ArmorModHandler} recursion over
+ * every fitted mod (so a gas-mask attachment on any helmet contributes its own protection).
  */
 public final class MaskProtection {
     private MaskProtection() { }
@@ -25,6 +27,11 @@ public final class MaskProtection {
             }
         } else if (stack.getItem() instanceof PlainMaskItem plain) {
             protection.addAll(plain.getHazards());
+        }
+        if (ArmorModHandler.hasMods(stack)) {
+            for (ItemStack mod : ArmorModHandler.pryMods(stack)) {
+                if (mod != null) protection.addAll(getProtection(mod));
+            }
         }
         return protection;
     }

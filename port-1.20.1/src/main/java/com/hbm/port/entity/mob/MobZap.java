@@ -1,12 +1,11 @@
 package com.hbm.port.entity.mob;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.armor.ArmorUtil;
 import com.hbm.port.sound.HbmSounds;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
@@ -21,7 +20,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Ocelot;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -41,30 +39,18 @@ import net.minecraft.world.phys.Vec3;
  * the original renderers draw.</p>
  *
  * <p>Substitutions: {@code Library.isObstructed} becomes the port coil's collider raycast;
- * {@code ArmorUtil.checkForFaraday} is copied from the ported coil's {@code Tesla.faraday}
- * (full metal armour / cladding tag) because that helper is package-private; the creeper
- * powering uses the same NBT round-trip the coil uses, as 1.20.1 exposes no setter.</p>
+ * the creeper powering uses the same NBT round-trip the coil uses, as 1.20.1 exposes no
+ * setter. Faraday and crab handling go through the ported {@code ArmorUtil}.</p>
  */
 final class MobZap {
     private static final ResourceKey<DamageType> ELECTRICITY = ResourceKey.create(Registries.DAMAGE_TYPE,
             ResourceLocation.fromNamespaceAndPath("hbm", "electricity"));
     /** {@code TileEntityTesla.range}. */
     static final double RANGE = 10.0D;
-    /** {@code TileEntityMachineTesla} / coil metal list of {@code ArmorUtil.checkForFaraday}. */
-    private static final List<String> METALS = List.of("chainmail", "iron", "silver", "gold", "platinum", "tin", "lead",
-            "liquidator", "schrabidium", "euphemium", "steel", "cmb", "titanium", "alloy", "copper", "bronze", "electrum",
-            "t45", "t51", "bj", "starmetal", "hazmat", "rubber", "hev", "ajr", "rpa", "spacesuit");
-
     private MobZap() { }
 
     static boolean faraday(Player player) {
-        for (ItemStack stack : player.getArmorSlots()) {
-            if (stack.isEmpty()) return false;
-            if (stack.hasTag() && stack.getTag().getFloat("hfr_cladding") > 0) continue;
-            String name = stack.getDescriptionId().toLowerCase(Locale.US);
-            if (METALS.stream().noneMatch(name::contains)) return false;
-        }
-        return true;
+        return ArmorUtil.checkForFaraday(player);
     }
 
     /** {@code MathHelper.clamp_float(e.getMaxHealth() * 0.5F, 3, 20) / targets.size()}. */
@@ -107,22 +93,15 @@ final class MobZap {
             if (origin.distanceToSqr(middle) > RANGE * RANGE) continue;
             if (level.clip(new ClipContext(origin, middle, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity))
                     .getType() != HitResult.Type.MISS) continue;
-            String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString();
-            switch (typeId) {
-                case "hbm:entity_taint_crab" -> {
-                    targets.add(entity.position().add(0, 1.25, 0));
-                    entity.heal(15F);
-                    continue;
-                }
-                case "hbm:entity_tesla_crab" -> {
-                    targets.add(entity.position().add(0, 1, 0));
-                    entity.heal(10F);
-                    continue;
-                }
-                case "hbm:entity_cyber_crab" -> {
-                    targets.add(middle);
-                    continue;
-                }
+            ArmorUtil.CrabAction crab = ArmorUtil.crabAction(entity);
+            if (crab == ArmorUtil.CrabAction.TAINT || crab == ArmorUtil.CrabAction.TESLA) {
+                targets.add(entity.position().add(0, crab.targetOffsetY(), 0));
+                entity.heal(crab.heal());
+                continue;
+            }
+            if (crab == ArmorUtil.CrabAction.CYBER) {
+                targets.add(middle);
+                continue;
             }
             targets.add(middle);
             if (entity instanceof Creeper creeper) {
