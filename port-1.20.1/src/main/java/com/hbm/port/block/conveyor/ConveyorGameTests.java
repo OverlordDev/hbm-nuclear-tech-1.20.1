@@ -375,7 +375,9 @@ public class ConveyorGameTests {
             helper.fail("The curve outputs changed"); return;
         }
 
-        Vec3 entry = new Vec3(pos.getX() + 0.5D, pos.getY() + 0.25D, pos.getZ() + 0.1D);
+        // Keep the entry point well inside the straight side (dX + dZ = 0.55 < 1.0); the old 0.1
+        // offset sat exactly on the 1.0 boundary where double rounding depends on the origin.
+        Vec3 entry = new Vec3(pos.getX() + 0.5D, pos.getY() + 0.25D, pos.getZ() + 0.05D);
         Vec3 farCorner = new Vec3(pos.getX() + 0.9D, pos.getY() + 0.25D, pos.getZ() + 0.9D);
 
         helper.getLevel().setBlockAndUpdate(pos, left);
