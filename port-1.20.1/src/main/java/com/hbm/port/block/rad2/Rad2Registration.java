@@ -10,12 +10,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -32,7 +28,6 @@ import net.minecraftforge.registries.RegistryObject;
  * slice self-registers in this worktree without editing {@code HbmPort}; a later merge call is
  * harmless.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class Rad2Registration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -78,11 +73,6 @@ public final class Rad2Registration {
         RegistryObject<Block> block = BLOCKS.register(id, factory);
         ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
         return block;
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static void register(IEventBus bus) {

@@ -3595,5 +3595,12 @@
   "block.hbm.machine_vacuum_distill": "真空原油精製装置",
   "block.hbm.fraction_spacer": "分留塔分離装置",
   "block.hbm.machine_hephaestus": "地熱熱交換機",
-  "container.vacuumDistill": "真空原油精製装置"
+  "container.vacuumDistill": "真空原油精製装置",
+  "block.hbm.balefire": "Balefire",
+  "block.hbm.crystal_pulsar": "脈動する結晶",
+  "block.hbm.crystal_virus": "闇の結晶",
+  "block.hbm.digamma_matter": "Digamma Matter",
+  "block.hbm.fire_digamma": "残留するディガンマ",
+  "block.hbm.taint": "テイント",
+  "death.attack.digamma": "%1$sは深淵へと足を踏み入れてしまった"
 }

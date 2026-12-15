@@ -3595,5 +3595,12 @@
   "block.hbm.machine_vacuum_distill": "真空炼油厂",
   "block.hbm.fraction_spacer": "分馏塔分隔器",
   "block.hbm.machine_hephaestus": "地热换热器",
-  "container.vacuumDistill": "真空炼油厂"
+  "container.vacuumDistill": "真空炼油厂",
+  "block.hbm.balefire": "Balefire",
+  "block.hbm.crystal_pulsar": "脉动水晶",
+  "block.hbm.crystal_virus": "黑水晶",
+  "block.hbm.digamma_matter": "Digamma Matter",
+  "block.hbm.fire_digamma": "挥之不去的迪伽马之火",
+  "block.hbm.taint": "腐质",
+  "death.attack.digamma": "%1$s 踏入深渊"
 }

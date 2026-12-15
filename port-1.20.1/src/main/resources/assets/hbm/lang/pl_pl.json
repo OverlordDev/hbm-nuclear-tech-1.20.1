@@ -3584,5 +3584,12 @@
   "block.hbm.machine_vacuum_distill": "Vacuum Refinery",
   "block.hbm.fraction_spacer": "Fractioning Tower Separator",
   "block.hbm.machine_hephaestus": "Geothermal Heat Exchanger",
-  "container.vacuumDistill": "Rafineria próżniowa"
+  "container.vacuumDistill": "Rafineria próżniowa",
+  "block.hbm.balefire": "Balefire",
+  "block.hbm.crystal_pulsar": "Pulsating Crystal",
+  "block.hbm.crystal_virus": "Dark Crystal",
+  "block.hbm.digamma_matter": "Digamma Matter",
+  "block.hbm.fire_digamma": "Lingering Digamma",
+  "block.hbm.taint": "Taint",
+  "death.attack.digamma": "%1$s wszedł w przepaść."
 }

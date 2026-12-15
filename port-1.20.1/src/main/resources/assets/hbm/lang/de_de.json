@@ -3595,5 +3595,12 @@
   "block.hbm.machine_vacuum_distill": "Vakuumraffinerie",
   "block.hbm.fraction_spacer": "Fraktionierungsturm-Teiler",
   "block.hbm.machine_hephaestus": "Geothermischer Wärmetauscher",
-  "container.vacuumDistill": "Vakuumraffinerie"
+  "container.vacuumDistill": "Vakuumraffinerie",
+  "block.hbm.balefire": "Balefire",
+  "block.hbm.crystal_pulsar": "Pulsating Crystal",
+  "block.hbm.crystal_virus": "Dunkler Kristall",
+  "block.hbm.digamma_matter": "Digamma Matter",
+  "block.hbm.fire_digamma": "Verweilendes Digamma",
+  "block.hbm.taint": "Korrupter Schmutz",
+  "death.attack.digamma": "%1$s schritt in den Abgrund."
 }

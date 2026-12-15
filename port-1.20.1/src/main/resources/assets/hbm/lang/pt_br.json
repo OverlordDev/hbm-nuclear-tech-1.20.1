@@ -3596,5 +3596,12 @@
   "block.hbm.machine_vacuum_distill": "Refinaria a Vácuo",
   "block.hbm.fraction_spacer": "Separador da Torre de Fracionamento",
   "block.hbm.machine_hephaestus": "Trocador de Calor Geotérmico",
-  "container.vacuumDistill": "Refinaria a Vácuo"
+  "container.vacuumDistill": "Refinaria a Vácuo",
+  "block.hbm.balefire": "Balefire (DEBUG)",
+  "block.hbm.crystal_pulsar": "Cristal Pulsante",
+  "block.hbm.crystal_virus": "Cristal Sombrio",
+  "block.hbm.digamma_matter": "Matéria Digamma (DEBUG)",
+  "block.hbm.fire_digamma": "Digamma Persistente",
+  "block.hbm.taint": "Contaminação",
+  "death.attack.digamma": "%1$s entrou no abismo."
 }

@@ -3595,5 +3595,12 @@
   "block.hbm.machine_vacuum_distill": "Вакуумный нефтеперерабатывающий завод",
   "block.hbm.fraction_spacer": "Разделитель ректификационной колонны",
   "block.hbm.machine_hephaestus": "Геотермальный теплообменник",
-  "container.vacuumDistill": "Вакуумный нефтеперерабатывающий завод"
+  "container.vacuumDistill": "Вакуумный нефтеперерабатывающий завод",
+  "block.hbm.balefire": "Balefire",
+  "block.hbm.crystal_pulsar": "Пульсирующий кристалл",
+  "block.hbm.crystal_virus": "Тёмный кристалл",
+  "block.hbm.digamma_matter": "Digamma Matter",
+  "block.hbm.fire_digamma": "Затяжная Дигамма",
+  "block.hbm.taint": "Порча",
+  "death.attack.digamma": "%1$s шагнул в пустоту."
 }
