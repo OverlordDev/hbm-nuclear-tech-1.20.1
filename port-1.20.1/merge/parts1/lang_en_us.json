@@ -1,0 +1,14 @@
+{
+  "item.hbm.part_generic_piston_pneumatic": "Pneumatic Piston",
+  "item.hbm.part_generic_piston_hydraulic": "Hydraulic Piston",
+  "item.hbm.part_generic_piston_electric": "Electric Piston",
+  "item.hbm.part_generic_lde": "Low-Density Element",
+  "item.hbm.part_generic_hde": "Heavy Duty Element",
+  "item.hbm.part_generic_glass_polarized": "Polarized Lens",
+  "item.hbm.part_generic_alclad": "Aviation Grade Sheeting",
+  "item.hbm.gunmetal_mechanism": "Gunmetal Mechanism",
+  "item.hbm.weaponsteel_mechanism": "Weapon Steel Mechanism",
+  "item.hbm.saturnite_mechanism": "Saturnite Mechanism",
+  "item.hbm.shell_weaponsteel": "Weapon Steel Shell",
+  "item.hbm.shell_saturnite": "Saturnite Shell"
+}

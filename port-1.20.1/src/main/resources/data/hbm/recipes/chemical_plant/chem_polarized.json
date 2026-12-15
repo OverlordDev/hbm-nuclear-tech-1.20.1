@@ -1,0 +1,26 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.polarized",
+  "duration": 100,
+  "power": 500,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:glass_panes"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "PETROLEUM",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:part_generic_glass_polarized",
+      "count": 16
+    }
+  ]
+}

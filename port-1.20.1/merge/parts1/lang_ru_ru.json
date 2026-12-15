@@ -1,0 +1,14 @@
+{
+  "item.hbm.part_generic_piston_pneumatic": "Пневматический поршень",
+  "item.hbm.part_generic_piston_hydraulic": "Гидравлический поршень",
+  "item.hbm.part_generic_piston_electric": "Электрический поршень",
+  "item.hbm.part_generic_lde": "Элемент малой плотности",
+  "item.hbm.part_generic_hde": "Элемент повышенной прочности",
+  "item.hbm.part_generic_glass_polarized": "Поляризованная линза",
+  "item.hbm.part_generic_alclad": "Авиационный композит",
+  "item.hbm.gunmetal_mechanism": "Оружейный механизм (Пушечная бронза)",
+  "item.hbm.weaponsteel_mechanism": "Оружейный механизм (Оружейная сталь)",
+  "item.hbm.saturnite_mechanism": "Оружейный механизм (Сатурнит)",
+  "item.hbm.shell_weaponsteel": "Оболочка (Оружейная сталь)",
+  "item.hbm.shell_saturnite": "Оболочка (Сатурнит)"
+}

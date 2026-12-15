@@ -9,6 +9,8 @@ import com.hbm.port.block.reactorleft.ReactorLeftRegistration;
 import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.item.food.FoodRegistration;
+import com.hbm.port.item.partsauto.AdditionalShellMaterial;
+import com.hbm.port.item.partsauto.PartsAutoRegistration;
 import com.hbm.port.item.pipes.PipeMaterial;
 import com.hbm.port.item.pipes.PipesRegistration;
 import com.hbm.port.machine.annihilator.AnnihilatorRegistration;
@@ -209,6 +211,7 @@ public final class AnvilRecipes {
         registerPortedRbmkRecycling();
         registerRemainingConstruction();
         registerPipesConstruction();
+        registerPartsShellConstruction();
     }
 
     /**
@@ -618,6 +621,24 @@ public final class AnvilRecipes {
                         new AnvilOutput(new ItemStack(PipesRegistration.item(PipeMaterial.COPPER), 4)),
                         new AnvilOutput(new ItemStack(CircuitRegistration.item(CircuitType.ANALOG), 1), 0.75F)
                 }).setTier(1));
+    }
+
+    /**
+     * AnvilRecipes lines 191-193, the two shell materials the parts2 slice could not port
+     * (weapon steel, saturnite): four plates to one shell, tier 1, appended last. The port
+     * has no {@code forge:plates/weaponsteel} or {@code forge:plates/saturnite} tag, so the
+     * plate items are used directly, as for DuraSteel in the pipe loop.
+     */
+    private static void registerPartsShellConstruction() {
+        for (AdditionalShellMaterial material : AdditionalShellMaterial.values()) {
+            String plateId = switch (material) {
+                case WEAPONSTEEL -> "plate_weaponsteel";
+                case SATURNITE -> "plate_saturnite";
+            };
+            CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                    new ItemStack(MissingItems2Registration.item(plateId)), 4),
+                    new AnvilOutput(new ItemStack(PartsAutoRegistration.item(material)))).setTier(1));
+        }
     }
 
     private static Item itemById(String id) {

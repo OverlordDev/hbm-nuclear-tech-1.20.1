@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/aluminum"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:part_generic_alclad"
+  },
+  "duration": 200,
+  "power": 50000
+}

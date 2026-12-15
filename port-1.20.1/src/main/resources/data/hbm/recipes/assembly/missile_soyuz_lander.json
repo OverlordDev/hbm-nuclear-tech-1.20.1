@@ -1,0 +1,52 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/aluminum"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rocket_fuel"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:thruster_small"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller_advanced"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:part_generic_lde"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:drive_flash_flightsim"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:missile_soyuz_lander"
+  },
+  "duration": 2400,
+  "power": 25000
+}

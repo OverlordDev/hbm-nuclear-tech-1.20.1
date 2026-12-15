@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/weaponsteel"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rocket_fuel"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:part_generic_alclad"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ball_tnt"
+        },
+        {
+          "item": "hbm:ball_tatb"
+        }
+      ],
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:satellite_asat_ammo"
+  },
+  "duration": 600,
+  "power": 25000
+}

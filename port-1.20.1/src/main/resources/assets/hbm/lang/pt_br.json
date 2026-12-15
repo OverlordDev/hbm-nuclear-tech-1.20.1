@@ -4038,5 +4038,17 @@
   "item.hbm.battery_pack_capacitor_niobium": "Capacitor de Nióbio",
   "item.hbm.battery_pack_capacitor_tantalum": "Capacitor de Tântalo",
   "item.hbm.battery_pack_capacitor_bismuth": "Capacitor de Bismuto",
-  "item.hbm.battery_pack_capacitor_spark": "Capacitor de Faísca"
+  "item.hbm.battery_pack_capacitor_spark": "Capacitor de Faísca",
+  "item.hbm.part_generic_piston_pneumatic": "Pistão Pneumático",
+  "item.hbm.part_generic_piston_hydraulic": "Pistão Hidráulico",
+  "item.hbm.part_generic_piston_electric": "Pistão Elétrico",
+  "item.hbm.part_generic_lde": "Elemento de Baixa Densidade",
+  "item.hbm.part_generic_hde": "Elemento de Alta Resistência",
+  "item.hbm.part_generic_glass_polarized": "Lente Polarizada",
+  "item.hbm.part_generic_alclad": "Aviation Grade Sheeting",
+  "item.hbm.gunmetal_mechanism": "Mecanismo de Bronze de Arma",
+  "item.hbm.weaponsteel_mechanism": "Mecanismo de Aço de Arma",
+  "item.hbm.saturnite_mechanism": "Mecanismo de Saturnita",
+  "item.hbm.shell_weaponsteel": "Cartucho de Aço de Arma",
+  "item.hbm.shell_saturnite": "Cartucho de Saturnita"
 }
