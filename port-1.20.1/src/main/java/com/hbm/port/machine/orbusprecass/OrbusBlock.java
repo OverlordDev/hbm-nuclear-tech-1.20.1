@@ -27,6 +27,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import com.hbm.port.api.persist.IPersistentInfoProvider;
+import com.hbm.port.api.persist.IPersistentNBT;
+import com.hbm.port.api.persist.PersistentInfo;
+import java.util.List;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -41,7 +50,7 @@ import net.minecraftforge.network.NetworkHooks;
  * not ported; the core renders the steel cube. The tank contents survive breaking because the drop
  * keeps the block entity tag through the loot table's {@code copy_nbt} function.</p>
  */
-public class OrbusBlock extends BaseEntityBlock {
+public class OrbusBlock extends BaseEntityBlock implements IPersistentInfoProvider {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
@@ -70,6 +79,7 @@ public class OrbusBlock extends BaseEntityBlock {
         if (level.isClientSide) return;
         BlockPos core = OrbusLayout.coreFromAnchor(pos, state.getValue(FACING));
         if (!core.equals(pos)) level.setBlock(core, state, 3);
+        IPersistentNBT.restoreData(level, core, stack);
         createParts(level, core, state.getValue(FACING));
     }
 
@@ -106,6 +116,19 @@ public class OrbusBlock extends BaseEntityBlock {
 
     @Override public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
         return level.getBlockEntity(pos) instanceof OrbusEntity orbus ? orbus.getComparatorPower() : 0;
+    }
+
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return IPersistentNBT.applyToDrops(super.getDrops(state, params), params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
+    }
+
+    @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+        PersistentInfo.addInformation(stack, this, null, tooltip, flag.isAdvanced());
+    }
+
+    /** {@code MachineOrbus.addInformation(persistent)}: the stored tank contents. */
+    @Override public void addPersistentInformation(ItemStack stack, CompoundTag persistentTag, Player player, List<Component> list, boolean ext) {
+        list.add(PersistentInfo.tankLine(persistentTag, "tank"));
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {

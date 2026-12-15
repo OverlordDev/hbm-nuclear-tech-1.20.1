@@ -122,7 +122,7 @@ public class UtilityGameTests {
         ItemStack drop = Block.getDrops(w.getBlockState(), h.getLevel(), w.getBlockPos(), w).get(0);
         w.oil.setFill(0);
         w.gas.setFill(0);
-        w.load(drop.getTagElement("BlockEntityTag"));
+        ((com.hbm.port.api.persist.IPersistentNBT) w).readPersistentNBT(drop.getTag());
         h.assertTrue(w.oil.getFill() == 500 && w.oil.getTankType() == HbmFluids.OIL && w.gas.getFill() == 64000
                 && w.gas.getTankType() == HbmFluids.GAS && w.getPower() == 99900, "Persistent derrick drop");
         h.succeed();

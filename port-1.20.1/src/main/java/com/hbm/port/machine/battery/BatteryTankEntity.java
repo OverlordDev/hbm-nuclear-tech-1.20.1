@@ -4,6 +4,7 @@ import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
@@ -44,7 +45,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The original {@code checkFluidInteraction} destroys the tank when it holds antimatter; the
  * port has no antimatter fluid or fluid traits yet, so that check is not ported (documented).</p>
  */
-public class BatteryTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class BatteryTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IPersistentNBT {
     /** {@code new TileEntityMachineBAT9000()}: super(2_048_000). */
     public static final int CAPACITY = 2_048_000;
     public static final short MODE_RECEIVE = 0;
@@ -219,6 +220,27 @@ public class BatteryTankEntity extends BlockEntity implements WorldlyContainer, 
     @Override public int[] getSlotsForFace(Direction side) { return new int[]{2, 3, 4, 5}; }
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return slot == 2 || slot == 4; }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == 3 || slot == 5; }
+
+    /// PERSISTENT ITEM NBT ///
+
+    /** {@code TileEntityBarrel.writeNBT}: tank contents and mode; nothing is carried while the tank is empty. */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        if (this.tank.getFill() == 0) return;
+        CompoundTag data = new CompoundTag();
+        this.tank.writeToNBT(data, "tank");
+        data.putShort("mode", this.mode);
+        nbt.put(NBT_PERSISTENT_KEY, data);
+    }
+
+    /**
+     * {@code TileEntityBarrel.readNBT}. The original reads the mode from the {@code "nbt"}
+     * key it never writes, so a restored barrel always falls back to mode 0; kept faithfully.
+     */
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        CompoundTag data = nbt.getCompound(NBT_PERSISTENT_KEY);
+        this.tank.readFromNBT(data, "tank");
+        this.setMode(data.getShort("nbt"));
+    }
 
     /// NBT ///
     @Override public void load(CompoundTag tag) {

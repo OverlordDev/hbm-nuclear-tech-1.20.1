@@ -15,13 +15,27 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import com.hbm.port.api.persist.IPersistentInfoProvider;
+import com.hbm.port.api.persist.IPersistentNBT;
+import com.hbm.port.api.persist.PersistentInfo;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import java.math.BigInteger;
+import java.util.Locale;
 
 /**
  * Shared core block of the battery socket, the FEnSU and the BAT9000: facing, placement of the
  * dummyable volume, content drops and shell teardown. Subclasses add their block entity, ticker,
  * GUI and (for the BAT9000) the fluid-identifier interaction.
  */
-public abstract class BatteryMultiblockBlock extends BaseEntityBlock {
+public abstract class BatteryMultiblockBlock extends BaseEntityBlock implements IPersistentInfoProvider {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private final BatteryLayout.Kind kind;
 
@@ -50,7 +64,28 @@ public abstract class BatteryMultiblockBlock extends BaseEntityBlock {
         Direction facing = state.getValue(FACING);
         BlockPos core = BatteryLayout.coreFromAnchor(this.kind, pos, facing);
         level.setBlock(core, state, 3);
+        IPersistentNBT.restoreData(level, core, stack);
         BatteryMultiblocks.createParts(level, this.kind, core, facing);
+    }
+
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return IPersistentNBT.applyToDrops(super.getDrops(state, params), params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
+    }
+
+    @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+        PersistentInfo.addInformation(stack, this, null, tooltip, flag.isAdvanced());
+    }
+
+    @Override public void addPersistentInformation(ItemStack stack, CompoundTag persistentTag, @Nullable Player player, List<Component> list, boolean ext) {
+        if (this.kind == BatteryLayout.Kind.REDD) {
+            // MachineBatteryREDD.addInformation(persistent): the stored BigInteger charge.
+            if (persistentTag.contains("power")) {
+                list.add(Component.literal(String.format(Locale.US, "%,d", new BigInteger(persistentTag.getByteArray("power"))) + " HE").withStyle(ChatFormatting.YELLOW));
+            }
+        } else if (this.kind == BatteryLayout.Kind.TANK) {
+            // MachineBigAssTank9000.addInformation(persistent): the stored tank contents.
+            list.add(PersistentInfo.tankLine(persistentTag, "tank"));
+        }
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {

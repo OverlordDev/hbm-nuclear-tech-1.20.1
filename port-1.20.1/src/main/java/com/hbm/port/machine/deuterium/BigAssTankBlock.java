@@ -25,6 +25,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import com.hbm.port.api.persist.IPersistentInfoProvider;
+import com.hbm.port.api.persist.IPersistentNBT;
+import com.hbm.port.api.persist.PersistentInfo;
+import java.util.List;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
@@ -37,7 +46,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * fluid identifier changes the tank type from any cell, like the original block's
  * {@code onBlockActivated}.</p>
  */
-public class BigAssTankBlock extends BaseEntityBlock {
+public class BigAssTankBlock extends BaseEntityBlock implements IPersistentInfoProvider {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
@@ -75,6 +84,7 @@ public class BigAssTankBlock extends BaseEntityBlock {
         Direction facing = state.getValue(FACING);
         BlockPos core = BigAssTankLayout.coreFromAnchor(pos, facing);
         if (!core.equals(pos)) level.setBlock(core, state, 3);
+        IPersistentNBT.restoreData(level, core, stack);
         createParts(level, core, facing);
     }
 
@@ -115,6 +125,19 @@ public class BigAssTankBlock extends BaseEntityBlock {
 
         player.openMenu(tank);
         return InteractionResult.CONSUME;
+    }
+
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return IPersistentNBT.applyToDrops(super.getDrops(state, params), params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
+    }
+
+    @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+        PersistentInfo.addInformation(stack, this, null, tooltip, flag.isAdvanced());
+    }
+
+    /** {@code MachineBigAssTank.addInformation(persistent)}: the stored tank contents. */
+    @Override public void addPersistentInformation(ItemStack stack, CompoundTag persistentTag, Player player, List<Component> list, boolean ext) {
+        list.add(PersistentInfo.tankLine(persistentTag, "tank"));
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {

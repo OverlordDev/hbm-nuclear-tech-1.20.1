@@ -2,6 +2,7 @@ package com.hbm.port.machine.battery;
 
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyProvider;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import java.math.BigInteger;
 import javax.annotation.Nullable;
@@ -38,7 +39,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * TESR nor the audio loop is ported. The rotating {@code power}/{@code delta} values are kept in
  * NBT as the original {@code power} byte array.</p>
  */
-public class BatteryReddEntity extends BlockEntity implements IEnergyProvider, IEnergyReceiver, WorldlyContainer, MenuProvider {
+public class BatteryReddEntity extends BlockEntity implements IEnergyProvider, IEnergyReceiver, WorldlyContainer, MenuProvider, IPersistentNBT {
     public static final int MODE_INPUT = 0;
     public static final int MODE_BUFFER = 1;
     public static final int MODE_OUTPUT = 2;
@@ -206,6 +207,27 @@ public class BatteryReddEntity extends BlockEntity implements IEnergyProvider, I
     public void setPriority(ConnectionPriority priority) { this.priority = priority; this.setChanged(); }
 
     /// NBT ///
+    /// PERSISTENT ITEM NBT ///
+
+    /**
+     * {@code TileEntityBatteryREDD.writeNBT}: only the BigInteger power (byte array) and the
+     * muffled flag are carried; redLow/redHigh/priority are not. The port has no muffler/audio
+     * state for this machine, so {@code muffled} is written false and ignored on read.
+     */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        CompoundTag data = new CompoundTag();
+        data.putByteArray("power", this.power.toByteArray());
+        data.putBoolean("muffled", false);
+        nbt.put(NBT_PERSISTENT_KEY, data);
+    }
+
+    /** {@code TileEntityBatteryREDD.readNBT}; a missing power key keeps the current charge. */
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        CompoundTag data = nbt.getCompound(NBT_PERSISTENT_KEY);
+        if (data.contains("power")) this.power = new java.math.BigInteger(data.getByteArray("power"));
+        if (this.level != null) this.setChanged();
+    }
+
     @Override public void load(CompoundTag tag) {
         super.load(tag);
         this.power = tag.contains("power") ? new BigInteger(tag.getByteArray("power")) : BigInteger.ZERO;

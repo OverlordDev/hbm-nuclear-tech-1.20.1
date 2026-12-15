@@ -1,6 +1,7 @@
 package com.hbm.port.machine.battery;
 
 import com.hbm.port.api.energy.IBatteryItem;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.item.battery.ItemBatteryCreative;
@@ -38,7 +39,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * nodespace model: the block entity is a plain {@link IEnergyProvider} and {@link IEnergyReceiver},
  * and an adjacent cable node subscribes it (see {@code UniNodespace.refreshHandlers}).</p>
  */
-public class BatteryEntity extends BlockEntity implements IEnergyProvider, IEnergyReceiver, WorldlyContainer, MenuProvider {
+public class BatteryEntity extends BlockEntity implements IEnergyProvider, IEnergyReceiver, WorldlyContainer, MenuProvider, IPersistentNBT {
     public static final int MODE_INPUT = 0;
     public static final int MODE_BUFFER = 1;
     public static final int MODE_OUTPUT = 2;
@@ -258,6 +259,32 @@ public class BatteryEntity extends BlockEntity implements IEnergyProvider, IEner
     public void setRedLow(short redLow) { this.redLow = (short) Math.max(0, Math.min(3, redLow)); this.setChanged(); }
     public void setRedHigh(short redHigh) { this.redHigh = (short) Math.max(0, Math.min(3, redHigh)); this.setChanged(); }
     public void setPriority(ConnectionPriority priority) { this.priority = priority; this.setChanged(); }
+
+    /// PERSISTENT ITEM NBT ///
+
+    /** {@code TileEntityMachineBattery.writeNBT}: power, prevPowerState, redLow, redHigh, priority as int. */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        CompoundTag data = new CompoundTag();
+        data.putLong("power", this.power);
+        data.putLong("prevPowerState", this.prevPowerState);
+        data.putShort("redLow", this.redLow);
+        data.putShort("redHigh", this.redHigh);
+        data.putInt("priority", this.priority.ordinal());
+        nbt.put(NBT_PERSISTENT_KEY, data);
+    }
+
+    /** {@code TileEntityMachineBattery.readNBT}; out-of-range priority falls back to LOW (the original indexed directly). */
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        CompoundTag data = nbt.getCompound(NBT_PERSISTENT_KEY);
+        this.power = data.getLong("power");
+        this.prevPowerState = data.getLong("prevPowerState");
+        this.redLow = data.getShort("redLow");
+        this.redHigh = data.getShort("redHigh");
+        int ordinal = data.getInt("priority");
+        this.priority = ordinal >= 0 && ordinal < ConnectionPriority.values().length
+                ? ConnectionPriority.values()[ordinal] : ConnectionPriority.LOW;
+        if (this.level != null) this.setChanged();
+    }
 
     /// NBT ///
     @Override public void load(CompoundTag tag) {

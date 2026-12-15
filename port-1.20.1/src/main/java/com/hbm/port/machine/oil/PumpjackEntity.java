@@ -4,6 +4,7 @@ import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import java.util.HashSet;
@@ -45,7 +46,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * same cost); the client rotor animation is omitted together with {@code RenderPumpjack}; the
  * battery slot has no item API to charge from yet.</p>
  */
-public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
+public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPersistentNBT {
     public static final long MAX_POWER = 250_000L;
     public static final int POWER_CONSUMPTION = 200;
     public static final int DELAY = 25;
@@ -304,6 +305,27 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
     }
 
     /// NBT ///
+
+    /// PERSISTENT ITEM NBT ///
+
+    /**
+     * {@code TileEntityOilDrillBase.writeNBT}: power and the t0/t1 tanks flat at the tag root, only when non-empty. No {@code persistent} sub-compound is written, exactly like the original.
+     */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        boolean empty = this.power == 0 && this.tanks[0].getFill() == 0 && this.tanks[1].getFill() == 0;
+        if (!empty) {
+            nbt.putLong("power", this.power);
+            this.tanks[0].writeToNBT(nbt, "t0");
+            this.tanks[1].writeToNBT(nbt, "t1");
+        }
+    }
+
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        this.power = nbt.getLong("power");
+        this.tanks[0].readFromNBT(nbt, "t0");
+        this.tanks[1].readFromNBT(nbt, "t1");
+        if (this.level != null) this.setChanged();
+    }
 
     @Override public void load(CompoundTag tag) {
         super.load(tag);

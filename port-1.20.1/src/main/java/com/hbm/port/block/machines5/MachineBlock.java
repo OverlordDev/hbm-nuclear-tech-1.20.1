@@ -1,5 +1,6 @@
 package com.hbm.port.block.machines5;
 
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -89,10 +90,7 @@ final class MachineBlock extends BaseEntityBlock {
         if (level.isClientSide) return;
         BlockPos core = pos.subtract(offset(state.getValue(CELL)));
         for (int i = 0; i < volume; i++) level.setBlock(core.offset(offset(i)), state.setValue(CELL, i), UPDATE_ALL);
-        if (height == 9 && stack.getTagElement("tanks") != null && level.getBlockEntity(core) instanceof MachineEntity entity) {
-            entity.readTanks(stack.getTagElement("tanks"));
-            entity.setChanged();
-        }
+        if (height == 9) IPersistentNBT.restoreData(level, core, stack);
     }
 
     MachineEntity root(Level level, BlockPos pos, BlockState state) {
@@ -128,13 +126,7 @@ final class MachineBlock extends BaseEntityBlock {
     @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         if (state.getValue(CELL) != 0) return List.of();
         var drops = super.getDrops(state, params);
-        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof MachineEntity m && m.vacuum) {
-            for (var tank : m.tanks) if (tank.getFill() > 0) {
-                for (var stack : drops) if (stack.is(asItem())) m.writeTanks(stack.getOrCreateTagElement("tanks"));
-                break;
-            }
-        }
-        return drops;
+        return IPersistentNBT.applyToDrops(drops, params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
     }
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {

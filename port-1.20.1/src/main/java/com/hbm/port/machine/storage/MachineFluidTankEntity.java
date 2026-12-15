@@ -5,6 +5,7 @@ import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import javax.annotation.Nullable;
@@ -48,7 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The {@code ContainerData} only carries shorts on 1.20.1, so the 256,000 mB values are split
  * into low/high 16-bit words instead of being truncated.</p>
  */
-public class MachineFluidTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
+public class MachineFluidTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT {
     /** {@code new TileEntityMachineFluidTank()}: super(256_000). */
     public static final int CAPACITY = 256_000;
     public static final short MODE_RECEIVE = 0;
@@ -245,6 +246,32 @@ public class MachineFluidTankEntity extends BlockEntity implements WorldlyContai
     @Override public int[] getSlotsForFace(Direction side) { return new int[]{2, 3, 4, 5}; }
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return slot == 2 || slot == 4; }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == 3 || slot == 5; }
+
+    /// PERSISTENT ITEM NBT ///
+
+    /**
+     * {@code TileEntityMachineFluidTank.writeNBT}: tank, mode, hasExploded and onFire;
+     * nothing is carried while the tank is empty and unexploded. The port's explosion/fire
+     * system is not ported for this machine, so {@code onFire} is always written false.
+     */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        if (this.tank.getFill() == 0 && !this.hasExploded) return;
+        CompoundTag data = new CompoundTag();
+        this.tank.writeToNBT(data, "tank");
+        data.putShort("mode", this.mode);
+        data.putBoolean("hasExploded", this.hasExploded);
+        data.putBoolean("onFire", false);
+        nbt.put(NBT_PERSISTENT_KEY, data);
+    }
+
+    /** {@code TileEntityMachineFluidTank.readNBT} (the mode key is read correctly here, unlike the barrel). */
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        CompoundTag data = nbt.getCompound(NBT_PERSISTENT_KEY);
+        this.tank.readFromNBT(data, "tank");
+        this.setMode(data.getShort("mode"));
+        this.hasExploded = data.getBoolean("hasExploded");
+        if (this.level != null) this.setChanged();
+    }
 
     /// NBT ///
     @Override public void load(CompoundTag tag) {
