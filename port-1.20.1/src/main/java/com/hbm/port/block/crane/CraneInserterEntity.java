@@ -25,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * meaning for items entering from a box: with the flag on (the default) overflow is voided, with it
  * off the remainder is dropped.</p>
  */
-public class CraneInserterEntity extends CraneBlockEntity implements MenuProvider, CraneTransfer.PackageReceiver {
+public class CraneInserterEntity extends CraneBlockEntity implements MenuProvider {
     public static final int INVENTORY_SIZE = 21;
     public static final int DATA_DESTROYER = 0;
     public static final int DATA_COUNT = 1;
@@ -89,8 +89,14 @@ public class CraneInserterEntity extends CraneBlockEntity implements MenuProvide
         return didSomething;
     }
 
+    /** {@code CraneInserter.onItemEnter}: target first, then the buffer, then destroy/drop. */
+    public void enterItemStack(ItemStack stack) {
+        if (stack.isEmpty()) return;
+        acceptPackage(List.of(stack));
+    }
+
     /** {@code CraneInserter.onPackageEnter}: target first, then the buffer, then destroy/drop. */
-    @Override public void acceptPackage(List<ItemStack> stacks) {
+    public void acceptPackage(List<ItemStack> stacks) {
         Direction outputSide = getOutputSide();
         Container target = this.level == null ? null : CraneTransfer.containerAt(this.level, this.worldPosition, outputSide);
         for (ItemStack stack : stacks) {

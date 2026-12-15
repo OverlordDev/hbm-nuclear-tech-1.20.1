@@ -52,6 +52,28 @@ public class ConveyorTestEnterableBlock extends Block implements IEnterableBlock
         if (!toAdd.isEmpty()) Block.popResource(level, pos, toAdd);
     }
 
+    /** {@code CraneInserter.canPackageEnter}: packages are accepted from every side. */
+    @Override
+    public boolean canPackageEnter(Level level, BlockPos pos, Direction dir, IConveyorPackage entity) {
+        return true;
+    }
+
+    /** {@code CraneInserter.onPackageEnter} without the buffer slots: every stack behind, remainder dropped. */
+    @Override
+    public void onPackageEnter(Level level, BlockPos pos, Direction dir, IConveyorPackage entity) {
+        if (entity == null) return;
+
+        BlockPos target = pos.relative(level.getBlockState(pos).getValue(FACING).getOpposite());
+        for (ItemStack stack : entity.getItemStacks()) {
+            if (stack.isEmpty()) continue;
+            ItemStack remainder = stack.copy();
+            if (level.getBlockEntity(target) instanceof Container container) {
+                remainder = insert(container, remainder);
+            }
+            if (!remainder.isEmpty()) Block.popResource(level, pos, remainder);
+        }
+    }
+
     /** {@code CraneInserter.addToInventory}, the unsided two pass variant. */
     public static ItemStack insert(Container inventory, ItemStack toAdd) {
         int limit = inventory.getMaxStackSize();
