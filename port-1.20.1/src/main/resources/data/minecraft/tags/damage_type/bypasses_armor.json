@@ -5,6 +5,7 @@
     "hbm:euthanized",
     "hbm:taint",
     "hbm:cloud",
-    "hbm:pc"
+    "hbm:pc",
+    "hbm:digamma"
   ]
 }

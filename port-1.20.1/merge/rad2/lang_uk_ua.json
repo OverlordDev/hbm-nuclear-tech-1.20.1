@@ -1,0 +1,9 @@
+{
+    "block.hbm.balefire": "Balefire",
+    "block.hbm.crystal_pulsar": "Пульсуючий кристал",
+    "block.hbm.crystal_virus": "Темний кристал",
+    "block.hbm.digamma_matter": "Digamma Matter",
+    "block.hbm.fire_digamma": "Затяжна Дігамма",
+    "block.hbm.taint": "Порча",
+    "death.attack.digamma": "%1$s ступив у безодню."
+}
