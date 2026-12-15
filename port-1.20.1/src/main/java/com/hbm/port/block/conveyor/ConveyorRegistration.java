@@ -16,7 +16,7 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Registration of the conveyor slice: the six {@code ModBlocks} conveyor ids and the
- * {@code entity_c_item} moving-item entity.
+ * {@code entity_c_item} / {@code entity_c_package} moving entities.
  *
  * <p>Original values: all six blocks are {@code Material.iron} with
  * {@code setHardness(2.0F).setResistance(2.0F)}, the {@code conveyor}/{@code conveyor_express}/
@@ -61,6 +61,13 @@ public final class ConveyorRegistration {
                     EntityMovingItem::new, MobCategory.MISC)
                     .sized(0.375F, 0.375F).clientTrackingRange(64).updateInterval(1)
                     .build("entity_c_item"));
+
+    /** {@code entity_c_package}; 0.5 cube, the original tracking range of 1000 blocks rounded to 64 chunks. */
+    public static final RegistryObject<EntityType<EntityMovingPackage>> MOVING_PACKAGE =
+            ENTITIES.register("entity_c_package", () -> EntityType.Builder.<EntityMovingPackage>of(
+                    EntityMovingPackage::new, MobCategory.MISC)
+                    .sized(0.5F, 0.5F).clientTrackingRange(64).updateInterval(1)
+                    .build("entity_c_package"));
 
     /**
      * Slice-local test block for the {@link IEnterableBlock} hand-off. It accepts items from its

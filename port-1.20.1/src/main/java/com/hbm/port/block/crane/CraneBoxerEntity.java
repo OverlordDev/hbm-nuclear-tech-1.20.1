@@ -1,6 +1,6 @@
 package com.hbm.port.block.crane;
 
-import java.util.ArrayList;
+import com.hbm.port.block.conveyor.IConveyorBelt;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -21,11 +21,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>{@code MODE_4/8/16} pack exactly 4/8/16 <em>full</em> stacks every other game tick once that
  * many full stacks exist; {@code MODE_REDSTONE} packs every non-empty slot on the rising edge of a
  * redstone signal. The original fills the box array from the end, so the package order is the
- * reverse slot order, and it only packs when a belt is present; the port keeps the reversal and
- * requires a deliverable neighbour (container or package receiver). Package contents then go in
- * whole or stack by stack, and remainders are dropped like the original entity would be.</p>
+ * reverse slot order, and it only packs when a belt is present on the output face, spawning an
+ * {@code EntityMovingPackage} snapped onto that belt. Incoming items and packages enter through
+ * the block ({@link #enterItemStack} / {@link #acceptPackage}).</p>
  */
-public class CraneBoxerEntity extends CraneBlockEntity implements MenuProvider, CraneTransfer.PackageReceiver {
+public class CraneBoxerEntity extends CraneBlockEntity implements MenuProvider {
     public static final byte MODE_4 = 0;
     public static final byte MODE_8 = 1;
     public static final byte MODE_16 = 2;
@@ -63,7 +63,7 @@ public class CraneBoxerEntity extends CraneBlockEntity implements MenuProvider, 
             Direction outputSide = getOutputSide();
             int pack = 0;
             for (ItemStack stack : this.items) if (!stack.isEmpty()) pack++;
-            if (pack > 0 && CraneTransfer.canDeliver(this.level, this.worldPosition, outputSide)) {
+            if (pack > 0 && CraneTransfer.beltAt(this.level, this.worldPosition, outputSide) != null) {
                 ItemStack[] box = new ItemStack[pack];
                 for (int i = 0; i < this.items.size() && pack > 0; i++) {
                     if (!this.items.get(i).isEmpty()) {
@@ -90,7 +90,7 @@ public class CraneBoxerEntity extends CraneBlockEntity implements MenuProvider, 
             if (!stack.isEmpty() && stack.getCount() == stack.getMaxStackSize()) fullStacks++;
         }
         Direction outputSide = getOutputSide();
-        if (fullStacks < required || !CraneTransfer.canDeliver(this.level, this.worldPosition, outputSide)) return false;
+        if (fullStacks < required || CraneTransfer.beltAt(this.level, this.worldPosition, outputSide) == null) return false;
 
         ItemStack[] box = new ItemStack[required];
         for (int i = 0; i < this.items.size() && required > 0; i++) {
@@ -106,14 +106,18 @@ public class CraneBoxerEntity extends CraneBlockEntity implements MenuProvider, 
     }
 
     private void deliver(Direction outputSide, ItemStack[] box) {
-        List<ItemStack> packageStacks = new ArrayList<>();
-        for (ItemStack stack : box) if (stack != null && !stack.isEmpty()) packageStacks.add(stack);
-        CraneTransfer.deliverPackage(this.level, this.worldPosition, outputSide, packageStacks);
+        IConveyorBelt belt = CraneTransfer.beltAt(this.level, this.worldPosition, outputSide);
+        if (belt != null) CraneTransfer.spawnPackageOnBelt(this.level, this.worldPosition, outputSide, belt, box);
         setChanged();
     }
 
+    /** {@code CraneBoxer.onItemEnter}: insert the stack into the 21 slots, drop the rest. */
+    public void enterItemStack(ItemStack stack) {
+        acceptPackage(List.of(stack));
+    }
+
     /** {@code CraneBoxer.onPackageEnter}: insert every stack into the 21 slots, drop the rest. */
-    @Override public void acceptPackage(List<ItemStack> stacks) {
+    public void acceptPackage(List<ItemStack> stacks) {
         for (ItemStack stack : stacks) {
             ItemStack remainder = CraneTransfer.insert(this, null, stack.copy());
             if (this.level != null) CraneTransfer.dropAt(this.level, this.worldPosition, null, remainder);

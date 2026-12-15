@@ -1,14 +1,15 @@
 package com.hbm.port.block.crane;
 
+import com.hbm.port.block.conveyor.EntityMovingItem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
-import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Port of {@code com.hbm.tileentity.network.TileEntityCraneSplitter}.
@@ -63,22 +64,35 @@ public class CraneSplitterEntity extends CraneBlockEntity {
         return new ItemStack[]{leftStack, rightStack};
     }
 
-    @Override public void tick() {
-        if (this.level == null || this.level.isClientSide) return;
-        Direction inputSide = getInputSide();
-        Container source = CraneTransfer.containerAt(this.level, this.worldPosition, inputSide.getOpposite());
-        if (source == null) return;
-
-        for (int index : CraneTransfer.slots(source, inputSide)) {
-            ItemStack stack = source.getItem(index);
-            if (stack.isEmpty() || !CraneTransfer.canTake(source, index, stack, inputSide)) continue;
-            ItemStack input = stack.copy();
-            source.removeItem(index, input.getCount());
-            ItemStack[] splits = splitStack(input);
-            deliver(splits[0], leftSide());
-            deliver(splits[1], rightSide());
-            break;
+    /**
+     * {@code CraneSplitter.onItemEnter} for the collapsed one-block port: the left split is
+     * re-spawned on this block (the original core cell) and the right split on the counter-
+     * clockwise neighbour (the original dummy cell, {@code getRotation(DOWN)}), both snapped
+     * with the splitter belt formula. The original tile entity has no inventory tick.
+     */
+    public void enterFromBelt(ItemStack stack) {
+        if (this.level == null || stack.isEmpty()) return;
+        if (!(getBlockState().getBlock() instanceof CraneSplitterBlock splitter)) return;
+        ItemStack[] splits = splitStack(stack.copy());
+        if (!splits[0].isEmpty()) {
+            CraneTransfer.spawnItemAt(this.level, splitter, this.worldPosition,
+                    Vec3.atCenterOf(this.worldPosition), splits[0]);
         }
+        if (!splits[1].isEmpty()) {
+            BlockPos dummyPos = this.worldPosition.relative(leftSide());
+            // The dummy cell is a foreign block in this collapsed port, so its snap point is the
+            // splitter formula evaluated at the core cell and translated by the dummy offset.
+            Vec3 snap = splitter.getClosestSnappingPosition(this.level, this.worldPosition,
+                    Vec3.atCenterOf(this.worldPosition));
+            Vec3 dummySnap = snap.add(dummyPos.getX() - this.worldPosition.getX(), 0.0D,
+                    dummyPos.getZ() - this.worldPosition.getZ());
+            EntityMovingItem moving =
+                    new EntityMovingItem(this.level);
+            moving.setItemStack(splits[1].copy());
+            moving.setPos(dummySnap.x, dummySnap.y, dummySnap.z);
+            this.level.addFreshEntity(moving);
+        }
+        setChanged();
     }
 
     public Direction leftSide() {
@@ -89,11 +103,6 @@ public class CraneSplitterEntity extends CraneBlockEntity {
     public Direction rightSide() {
         Direction facing = getInputSide();
         return facing.getAxis().isHorizontal() ? facing.getClockWise() : Direction.EAST;
-    }
-
-    private void deliver(ItemStack stack, Direction side) {
-        if (stack.isEmpty()) return;
-        CraneTransfer.deliverPackage(this.level, this.worldPosition, side, java.util.List.of(stack.copy()));
     }
 
     /** The original {@code onScrew}: core (front) edits the left ratio, the dummy (back) the right. */

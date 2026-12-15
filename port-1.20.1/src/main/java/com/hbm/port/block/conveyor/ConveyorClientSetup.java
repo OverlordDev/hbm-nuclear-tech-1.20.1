@@ -16,5 +16,7 @@ public final class ConveyorClientSetup {
     public static void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> EntityRenderers.register(ConveyorRegistration.MOVING_ITEM.get(),
                 MovingItemRenderer::new));
+        event.enqueueWork(() -> EntityRenderers.register(ConveyorRegistration.MOVING_PACKAGE.get(),
+                MovingPackageRenderer::new));
     }
 }

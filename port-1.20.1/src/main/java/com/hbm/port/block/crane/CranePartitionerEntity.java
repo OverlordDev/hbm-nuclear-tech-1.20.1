@@ -1,5 +1,6 @@
 package com.hbm.port.block.crane;
 
+import com.hbm.port.block.conveyor.EntityMovingItem;
 import com.hbm.port.machine.oreproc.CrystallizerRecipe;
 import com.hbm.port.machine.oreproc.OreProcRegistration;
 import java.util.ArrayList;
@@ -17,9 +18,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code stackSizeComparator}), each stack leaving in batches of
  * {@code CrystallizerRecipes.getAmount(stack)} until less than one batch remains. Slots 45..89 are
  * the declog queue and are only extractable through the sided inventory. Invalid stacks in the
- * first queue are ejected as one full stack, exactly the original {@code amount == 0} branch. The
- * original spawned {@code EntityMovingItem}s on top of the block; the port sends the batch to the
- * container on the facing side and drops it there when there is none.</p>
+ * first queue are ejected as one full stack, exactly the original {@code amount == 0} branch.
+ * Batches spawn as moving items on this block (it is a belt itself, travelling along its facing)
+ * at the original {@code y + 0.25} spot; stacks entering from a belt are ranged into the right
+ * queue by {@link #enterItemStack}, with the remainder dropped at the centre.</p>
  */
 public class CranePartitionerEntity extends CraneBlockEntity {
     public static final int SLOT_COUNT = 45;
@@ -41,7 +43,6 @@ public class CranePartitionerEntity extends CraneBlockEntity {
         }
         stacks.sort(STACK_SIZE_COMPARATOR);
         boolean changed = false;
-        Direction outputSide = getInputSide();
 
         for (ItemStack stack : stacks) {
             int amount = itemAmount(stack);
@@ -50,7 +51,11 @@ public class CranePartitionerEntity extends CraneBlockEntity {
                 ItemStack entityStack = stack.copy();
                 entityStack.setCount(amount);
                 stack.shrink(amount);
-                CraneTransfer.deliverPackage(this.level, this.worldPosition, outputSide, List.of(entityStack));
+                EntityMovingItem moving = new EntityMovingItem(this.level);
+                moving.setItemStack(entityStack);
+                moving.setPos(this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 0.25D,
+                        this.worldPosition.getZ() + 0.5D);
+                this.level.addFreshEntity(moving);
                 changed = true;
             }
         }
@@ -62,6 +67,22 @@ public class CranePartitionerEntity extends CraneBlockEntity {
             }
         }
         if (changed) setChanged();
+    }
+
+    /**
+     * {@code CranePartitioner.onItemEnter}: crystallizer stacks are ranged into slots 0..44, every
+     * other stack into the declog queue 45..89; the remainder drops at the block centre.
+     */
+    public void enterItemStack(ItemStack stack) {
+        if (this.level == null || stack.isEmpty()) return;
+        ItemStack remainder;
+        if (itemAmount(stack) > 0) {
+            remainder = CraneTransfer.insertRange(this, 0, SLOT_COUNT - 1, stack);
+        } else {
+            remainder = CraneTransfer.insertRange(this, SLOT_COUNT, INVENTORY_SIZE - 1, stack);
+        }
+        if (!remainder.isEmpty()) CraneTransfer.dropAt(this.level, this.worldPosition, null, remainder);
+        setChanged();
     }
 
     /** {@code CrystallizerRecipes.getAmount}: the batch size of the matching crystallizer entry, 0 if none. */

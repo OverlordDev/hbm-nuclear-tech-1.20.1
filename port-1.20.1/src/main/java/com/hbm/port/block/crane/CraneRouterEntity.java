@@ -1,5 +1,6 @@
 package com.hbm.port.block.crane;
 
+import com.hbm.port.block.conveyor.IConveyorBelt;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -26,12 +27,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * nothing. The chosen side is a uniform pick among the valid ones, and no valid side means the item
  * is dropped at the router.</p>
  *
- * <p>The original was fed by moving items and had no item storage. Because this port has no
- * conveyor, slot 30 is a port-only one-stack ingress buffer (hidden from the GUI); adjacent cranes
- * or hoppers push into it and the router distributes the stack on the next tick. Boxer packages are
- * sorted stack by stack and regrouped per side, exactly like {@code onPackageEnter}.</p>
+ * <p>The original was fed by moving items and packages entering the block and had no item
+ * storage: {@link #routeItem} and {@link #routePackage} are {@code CraneRouter.onItemEnter} /
+ * {@code onPackageEnter} - sort every stack, spawn a moving item or package on the belt of the
+ * chosen side, or drop it (at the router centre for an unsortable stack, toward the side
+ * otherwise) when there is no belt. Slot 30 stays as a port-only one-stack ingress buffer
+ * (hidden from the GUI) so hoppers can still feed the router; the block entry path does not use
+ * it.</p>
  */
-public class CraneRouterEntity extends CraneBlockEntity implements MenuProvider, CraneTransfer.PackageReceiver {
+public class CraneRouterEntity extends CraneBlockEntity implements MenuProvider {
     public static final int MODE_NONE = 0;
     public static final int MODE_WHITELIST = 1;
     public static final int MODE_BLACKLIST = 2;
@@ -70,11 +74,30 @@ public class CraneRouterEntity extends CraneBlockEntity implements MenuProvider,
         if (this.level == null || this.level.isClientSide) return;
         ItemStack stack = this.items.get(BUFFER_SLOT);
         if (stack.isEmpty()) return;
-        Direction direction = getOutputDir(stack, this.level.random);
-        if (direction == null) CraneTransfer.dropAt(this.level, this.worldPosition, null, stack.copy());
-        else CraneTransfer.deliverPackage(this.level, this.worldPosition, direction, List.of(stack.copy()));
+        routeItem(stack.copy());
         this.items.set(BUFFER_SLOT, ItemStack.EMPTY);
         setChanged();
+    }
+
+    /** {@code CraneRouter.onItemEnter}: sort the stack and send it on its route (or drop it). */
+    public void routeItem(ItemStack stack) {
+        if (this.level == null || stack.isEmpty()) return;
+        Direction direction = getOutputDir(stack, this.level.random);
+        if (direction == null) {
+            CraneTransfer.dropAt(this.level, this.worldPosition, null, stack);
+        } else {
+            sendOnRoute(stack, direction);
+        }
+    }
+
+    /** {@code CraneRouter.sendOnRoute}: a moving item on the side's belt, a drop toward it otherwise. */
+    private void sendOnRoute(ItemStack stack, Direction direction) {
+        IConveyorBelt belt = CraneTransfer.beltAt(this.level, this.worldPosition, direction);
+        if (belt != null) {
+            CraneTransfer.spawnItemOnBelt(this.level, this.worldPosition, direction, belt, stack);
+        } else {
+            CraneTransfer.dropTowards(this.level, this.worldPosition, direction, stack);
+        }
     }
 
     /** {@code CraneRouter.getOutputDir}, with the original wildcard fallback and random pick. */
@@ -102,20 +125,35 @@ public class CraneRouterEntity extends CraneBlockEntity implements MenuProvider,
         return valid.get(random.nextInt(valid.size()));
     }
 
-    @Override public void acceptPackage(List<ItemStack> stacks) {
+    /** {@code CraneRouter.onPackageEnter}: sort stack by stack, regroup per side, send packages out. */
+    public void routePackage(ItemStack[] stacks) {
         if (this.level == null) return;
         List<List<ItemStack>> buckets = new ArrayList<>();
         for (int i = 0; i <= MODE_COUNT; i++) buckets.add(new ArrayList<>());
         for (ItemStack stack : stacks) {
+            if (stack == null || stack.isEmpty()) continue;
             Direction direction = getOutputDir(stack, this.level.random);
             buckets.get(direction == null ? MODE_COUNT : direction.get3DDataValue()).add(stack.copy());
         }
         for (int side = 0; side < MODE_COUNT; side++) {
-            if (buckets.get(side).isEmpty()) continue;
-            CraneTransfer.deliverPackage(this.level, this.worldPosition, Direction.from3DDataValue(side), buckets.get(side));
+            List<ItemStack> bucket = buckets.get(side);
+            if (bucket.isEmpty()) continue;
+            Direction direction = Direction.from3DDataValue(side);
+            IConveyorBelt belt = CraneTransfer.beltAt(this.level, this.worldPosition, direction);
+            if (belt != null) {
+                CraneTransfer.spawnPackageOnBelt(this.level, this.worldPosition, direction, belt,
+                        bucket.toArray(new ItemStack[0]));
+            } else {
+                for (ItemStack stack : bucket) CraneTransfer.dropTowards(this.level, this.worldPosition, direction, stack);
+            }
         }
         for (ItemStack stack : buckets.get(MODE_COUNT)) CraneTransfer.dropAt(this.level, this.worldPosition, null, stack);
         setChanged();
+    }
+
+    /** Package hand-over kept for the contract tests; the block entry path is {@link #routePackage}. */
+    public void acceptPackage(List<ItemStack> stacks) {
+        routePackage(stacks.toArray(new ItemStack[0]));
     }
 
     public void nextMode(int index) {

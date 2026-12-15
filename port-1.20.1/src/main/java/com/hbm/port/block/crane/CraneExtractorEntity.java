@@ -1,5 +1,6 @@
 package com.hbm.port.block.crane;
 
+import com.hbm.port.block.conveyor.IConveyorBelt;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,10 +22,10 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>Slots 0..8 are the nine pattern filters, 9..17 the buffer, 18 the stack upgrade and 19 the
  * ejection-speed upgrade. Every {@code delay} ticks (20, or 10/5/2 with the ejector tiers) while
  * unpowered the crane pulls up to {@code amount} items (1, or 4/16/64 with the stack tiers) from the
- * container on its output face into the filtered buffer. If it pulled nothing, the first buffered
- * stack is ejected through the input face. That is the original's
- * {@code getOutputSide()}/{@code getInputSide()} switcheroo; only its belt endpoint becomes an
- * adjacent container.</p>
+ * container on its output face. That is the original's {@code getOutputSide()} switcheroo: with a
+ * belt on the input face the pulled stack is sent straight onto the belt as a moving item (with
+ * the original enterable hand-off), otherwise it goes into the filtered buffer. If nothing was
+ * sent, the first buffered stack is ejected onto that belt; without a belt nothing is ejected.</p>
  *
  * <p>{@code maxEject} keeps the original gate {@code sourceCount < min(amount, maxStackSize)}.
  * The filter list is applied in both directions exactly like
@@ -77,11 +78,9 @@ public class CraneExtractorEntity extends CraneBlockEntity implements MenuProvid
         int amount = amountPerOperation();
 
         Direction pullSide = getOutputSide();
-        Direction pushSide = getInputSide();
         Container source = CraneTransfer.containerAt(this.level, this.worldPosition, pullSide);
         if (source != null && pull(source, pullSide, amount)) return;
-        Container target = CraneTransfer.containerAt(this.level, this.worldPosition, pushSide);
-        if (target != null) eject(target, pushSide, amount);
+        ejectBuffered(amount);
     }
 
     public int delayTicks() {
@@ -94,8 +93,15 @@ public class CraneExtractorEntity extends CraneBlockEntity implements MenuProvid
         return switch (tier) { case 0 -> 4; case 1 -> 16; case 2 -> 64; default -> 1; };
     }
 
-    /** The original extraction loop; returns whether anything was sent (the original {@code hasSent}). */
+    /**
+     * The original extraction loop; returns whether anything was sent (the original
+     * {@code hasSent}). With a belt on the input face the stack is sent onto it directly,
+     * otherwise it is buffered into slots 9..17 and only the buffered part leaves the source.
+     */
     public boolean pull(Container source, Direction pullSide, int amount) {
+        Direction pushSide = getInputSide();
+        IConveyorBelt belt = this.level == null ? null
+                : CraneTransfer.beltAt(this.level, this.worldPosition, pushSide);
         int[] access = CraneTransfer.masquerade(source, pullSide.getOpposite());
         for (int index : access) {
             ItemStack stack = source.getItem(index);
@@ -108,17 +114,27 @@ public class CraneExtractorEntity extends CraneBlockEntity implements MenuProvid
             ItemStack moving = stack.copy();
             int toSend = Math.min(amount, stack.getCount());
             moving.setCount(toSend);
-            ItemStack remainder = CraneTransfer.insert(this, null, moving);
-            int moved = toSend - remainder.getCount();
-            if (moved > 0) source.removeItem(index, moved);
+            if (belt != null) {
+                source.removeItem(index, toSend);
+                CraneTransfer.sendItemOnBelt(this.level, this.worldPosition, pushSide, belt, moving);
+            } else {
+                ItemStack remainder = CraneTransfer.insert(this, null, moving);
+                int moved = toSend - remainder.getCount();
+                if (moved > 0) source.removeItem(index, moved);
+            }
             setChanged();
             return true;
         }
         return false;
     }
 
-    /** The original buffered-stack ejection, moved from the belt spawn to the adjacent container. */
-    public void eject(Container target, Direction pushSide, int amount) {
+    /** The original buffered-stack ejection onto the belt on the input face; false without a belt. */
+    public boolean ejectBuffered(int amount) {
+        if (this.level == null) return false;
+        Direction pushSide = getInputSide();
+        IConveyorBelt belt = CraneTransfer.beltAt(this.level, this.worldPosition, pushSide);
+        if (belt == null) return false;
+
         for (int i = BUFFER_START; i < BUFFER_END; i++) {
             ItemStack stack = this.items.get(i);
             if (stack.isEmpty()) continue;
@@ -127,13 +143,13 @@ public class CraneExtractorEntity extends CraneBlockEntity implements MenuProvid
             int toSend = Math.min(amount, stack.getCount());
             ItemStack moving = stack.copy();
             moving.setCount(toSend);
-            ItemStack remainder = CraneTransfer.insert(target, pushSide.getOpposite(), moving);
-            CraneTransfer.dropAt(this.level, this.worldPosition, pushSide, remainder);
             stack.shrink(toSend);
             if (stack.isEmpty()) this.items.set(i, ItemStack.EMPTY);
+            CraneTransfer.sendItemOnBelt(this.level, this.worldPosition, pushSide, belt, moving);
             setChanged();
-            return;
+            return true;
         }
+        return false;
     }
 
     public boolean matchesFilter(ItemStack stack) {

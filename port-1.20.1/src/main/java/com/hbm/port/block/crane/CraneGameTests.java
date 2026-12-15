@@ -1,6 +1,10 @@
 package com.hbm.port.block.crane;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.block.conveyor.ConveyorBlockBase;
+import com.hbm.port.block.conveyor.ConveyorRegistration;
+import com.hbm.port.block.conveyor.EntityMovingItem;
+import com.hbm.port.block.conveyor.EntityMovingPackage;
 import com.hbm.port.machine.oreproc.OreProcRegistration;
 import com.hbm.port.material.tool.special.SpecialToolType;
 import java.util.List;
@@ -24,6 +28,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -32,8 +37,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Contract tests for the crane logistics slice. Positions are inside the 3 x 3 x 3 {@code empty}
  * template: (1,1,1) is the machine, (0,1,1) west, (2,1,1) east, (1,1,0) north, (1,1,2) south.
  *
- * <p>The machines are ticked by calling the original arithmetic directly ({@code pull}, {@code eject},
- * {@code grab}, {@code packFullStacks}, {@code ejectTick}, {@code splitStack}, {@code tick}), which
+ * <p>The machines are ticked by calling the original arithmetic directly ({@code pull},
+ * {@code ejectBuffered}, {@code grab(amount)}, {@code packFullStacks}, {@code ejectTick},
+ * {@code splitStack}, {@code tick}) and belt endpoints are asserted through the real moving
+ * entities they spawn, which
  * is deterministic: the original 20-tick gates depend on {@code getTotalWorldTime}, unavailable in a
  * one-tick game test. {@code delayTicks()} and {@code amountPerOperation()} are asserted separately
  * so the timing tables are still covered.</p>
@@ -135,10 +142,38 @@ public class CraneGameTests {
         if (source.getItem(0).getCount() != 9 || extractor.getItem(9).getCount() != 1) {
             helper.fail("pull() did not move exactly one item into buffer slot 9"); return;
         }
-        extractor.eject(target, Direction.EAST, 1);
-        if (!extractor.getItem(9).isEmpty() || target.getItem(0).getCount() != 1) {
-            helper.fail("eject() did not move the buffered item to the input face"); return;
+        if (extractor.ejectBuffered(1)) {
+            helper.fail("ejectBuffered() sent an item although the input face has a chest, not a belt"); return;
         }
+        if (extractor.getItem(9).getCount() != 1 || countOf(target, Items.STONE) != 0) {
+            helper.fail("Without a belt the buffered item left the extractor or reached the chest directly"); return;
+        }
+
+        /* With a belt on the input face the buffered stack is ejected onto it as a moving item. */
+        helper.setBlock(EAST, ConveyorRegistration.CONVEYOR.get().defaultBlockState()
+                .setValue(ConveyorBlockBase.FACING, Direction.WEST));
+        if (!extractor.ejectBuffered(1) || !extractor.getItem(9).isEmpty()) {
+            helper.fail("ejectBuffered() did not send the buffered item onto the belt"); return;
+        }
+        List<EntityMovingItem> ejected = movingItems(helper, EAST);
+        if (ejected.size() != 1 || !ejected.get(0).getItemStack().is(Items.STONE)
+                || ejected.get(0).getItemStack().getCount() != 1) {
+            helper.fail("No single moving stone item appeared on the output belt"); return;
+        }
+        ejected.get(0).discard();
+
+        /* With the belt present, pull() sends straight onto it instead of buffering. */
+        source.setItem(0, new ItemStack(Items.STONE, 10));
+        if (!extractor.pull(source, Direction.WEST, 1)) { helper.fail("The belt-fed pull sent nothing"); return; }
+        if (source.getItem(0).getCount() != 9 || !extractor.getItem(9).isEmpty()) {
+            helper.fail("The belt-fed pull buffered instead of sending, or took the wrong count"); return;
+        }
+        List<EntityMovingItem> sent = movingItems(helper, EAST);
+        if (sent.size() != 1 || sent.get(0).getItemStack().getCount() != 1) {
+            helper.fail("The belt-fed pull did not spawn exactly one moving item"); return;
+        }
+        sent.get(0).discard();
+        helper.setBlock(EAST, Blocks.AIR);
 
         extractor.setItem(18, new ItemStack(CraneRegistration.UPGRADE_STACK_2.get()));
         if (extractor.amountPerOperation() != 16) { helper.fail("Stack upgrade Mk.II is not 16 items"); return; }
@@ -262,54 +297,94 @@ public class CraneGameTests {
 
     @GameTest(template = "empty")
     public static void grabberCooldownFilterAndAmount(GameTestHelper helper) {
-        helper.setBlock(EAST, Blocks.CHEST);
+        helper.setBlock(EAST, ConveyorRegistration.CONVEYOR.get().defaultBlockState()
+                .setValue(ConveyorBlockBase.FACING, Direction.EAST));
         helper.setBlock(CENTER, CraneRegistration.CRANE_GRABBER.get().defaultBlockState().setValue(CraneBlock.FACING, Direction.EAST));
-        helper.setBlock(WEST, Blocks.CHEST);
-        Container source = (Container) helper.getBlockEntity(EAST);
-        Container target = (Container) helper.getBlockEntity(WEST);
+        helper.setBlock(WEST, ConveyorRegistration.CONVEYOR.get().defaultBlockState()
+                .setValue(ConveyorBlockBase.FACING, Direction.EAST));
         CraneGrabberEntity grabber = (CraneGrabberEntity) helper.getBlockEntity(CENTER);
-        if (grabber == null || source == null || target == null) { helper.fail("Grabber chain was not created"); return; }
+        if (grabber == null) { helper.fail("Grabber chain was not created"); return; }
 
         if (grabber.delayTicks() != 20 || grabber.amountPerOperation() != 1) {
             helper.fail("Default grabber rate is not 1 item every 20 ticks"); return;
         }
-        source.setItem(0, new ItemStack(Items.DIRT, 10));
-        if (grabber.grab(source, target, Direction.EAST, Direction.WEST, 1) != 1) {
-            helper.fail("The grabber did not take one item"); return;
-        }
-        if (source.getItem(0).getCount() != 9 || target.getItem(0).getCount() != 1 || grabber.lastGrabbedTick != helper.getLevel().getGameTime()) {
-            helper.fail("The grabber moved the wrong count or did not stamp lastGrabbedTick"); return;
-        }
 
-        target.clearContent();
+        /* Belt branch: the whole first matching stack is re-spawned on the output belt. */
+        EntityMovingItem dirt = spawnMoving(helper, EAST, new ItemStack(Items.DIRT, 10));
+        if (grabber.grab(1) != 10) {
+            helper.fail("The belt-branch grabber did not take the whole stack"); return;
+        }
+        if (!dirt.isRemoved() || grabber.lastGrabbedTick != helper.getLevel().getGameTime()) {
+            helper.fail("The belt-branch grabber kept the source item or did not stamp lastGrabbedTick"); return;
+        }
+        List<EntityMovingItem> respawned = movingItems(helper, WEST);
+        if (respawned.size() != 1 || !respawned.get(0).getItemStack().is(Items.DIRT)
+                || respawned.get(0).getItemStack().getCount() != 10) {
+            helper.fail("The belt-branch grabber did not respawn the stack on the output belt"); return;
+        }
+        respawned.get(0).discard();
+
+        /* Whitelist: a non-matching lane item is skipped and stays alive. */
         grabber.setItem(0, new ItemStack(Items.STONE));
         grabber.isWhitelist = true;
         grabber.matcher.modes()[0] = CranePatternMatcher.MODE_EXACT;
-        source.setItem(0, new ItemStack(Items.DIRT, 4));
-        source.setItem(1, new ItemStack(Items.STONE, 3));
-        grabber.grab(source, target, Direction.EAST, Direction.WEST, 1);
-        if (source.getItem(0).getCount() != 4 || source.getItem(1).getCount() != 2 || target.getItem(0).getCount() != 1
-                || !target.getItem(0).is(Items.STONE)) {
-            helper.fail("The whitelist grabber did not skip the blacklisted dirt"); return;
+        EntityMovingItem skipped = spawnMoving(helper, EAST, new ItemStack(Items.DIRT, 4));
+        if (grabber.grab(1) != 0 || skipped.isRemoved() || skipped.getItemStack().getCount() != 4) {
+            helper.fail("The whitelist grabber took or damaged a blacklisted lane item"); return;
         }
+        skipped.discard();
+        EntityMovingItem stone = spawnMoving(helper, EAST, new ItemStack(Items.STONE, 3));
+        if (grabber.grab(1) != 3 || !stone.isRemoved()) {
+            helper.fail("The whitelist grabber did not take the matching stone stack"); return;
+        }
+        for (EntityMovingItem item : movingItems(helper, WEST)) item.discard();
 
+        /* Container branch: up to the amount budget is inserted, the lane stack shrinks by what fit. */
         grabber.setItem(9, new ItemStack(CraneRegistration.UPGRADE_STACK_2.get()));
         if (grabber.amountPerOperation() != 16) { helper.fail("Grabber stack upgrade Mk.II is not 16"); return; }
         grabber.setItem(0, ItemStack.EMPTY);
-        source.setItem(0, new ItemStack(Items.STONE, 20));
         grabber.isWhitelist = false;
-        if (grabber.grab(source, target, Direction.EAST, Direction.WEST, 16) != 16) {
-            helper.fail("The grabber did not move a 16-item budget"); return;
+        helper.setBlock(WEST, Blocks.CHEST);
+        Container target = (Container) helper.getBlockEntity(WEST);
+        EntityMovingItem lane = spawnMoving(helper, EAST, new ItemStack(Items.STONE, 20));
+        if (grabber.grab(1) != 1 || countOf(target, Items.STONE) != 1 || lane.isRemoved()
+                || lane.getItemStack().getCount() != 19) {
+            helper.fail("The container-branch grabber did not move exactly one item"); return;
         }
-        if (source.getItem(0).getCount() != 4) { helper.fail("The grabber 16-item budget left the wrong count"); return; }
+        if (grabber.grab(16) != 16 || countOf(target, Items.STONE) != 17 || lane.getItemStack().getCount() != 3) {
+            helper.fail("The grabber 16-item budget left the wrong count"); return;
+        }
 
         grabber.setItem(10, new ItemStack(CraneRegistration.UPGRADE_EJECTOR_3.get()));
         if (grabber.delayTicks() != 2) { helper.fail("Grabber ejector upgrade Mk.III is not 2 ticks"); return; }
         grabber.lastGrabbedTick = helper.getLevel().getGameTime() + 100;
-        source.setItem(0, new ItemStack(Items.STONE, 5));
         grabber.tick();
-        if (source.getItem(0).getCount() != 5) { helper.fail("The grabber ignored its cooldown"); return; }
+        if (countOf(target, Items.STONE) != 17 || lane.getItemStack().getCount() != 3) {
+            helper.fail("The grabber ignored its cooldown"); return;
+        }
         helper.succeed();
+    }
+
+    /** A moving item freshly placed in the middle of the given template cell, registered in the level. */
+    private static EntityMovingItem spawnMoving(GameTestHelper helper, BlockPos cell, ItemStack stack) {
+        BlockPos abs = helper.absolutePos(cell);
+        EntityMovingItem item = new EntityMovingItem(helper.getLevel());
+        item.setItemStack(stack);
+        item.setPos(abs.getX() + 0.5D, abs.getY() + 0.25D, abs.getZ() + 0.5D);
+        helper.getLevel().addFreshEntity(item);
+        return item;
+    }
+
+    private static List<EntityMovingItem> movingItems(GameTestHelper helper, BlockPos cell) {
+        BlockPos abs = helper.absolutePos(cell);
+        return helper.getLevel().getEntitiesOfClass(EntityMovingItem.class, new AABB(abs).inflate(1.0D)).stream()
+                .filter(item -> BlockPos.containing(item.position()).equals(abs)).toList();
+    }
+
+    private static List<EntityMovingPackage> movingPackages(GameTestHelper helper, BlockPos cell) {
+        BlockPos abs = helper.absolutePos(cell);
+        return helper.getLevel().getEntitiesOfClass(EntityMovingPackage.class, new AABB(abs).inflate(1.0D)).stream()
+                .filter(item -> BlockPos.containing(item.position()).equals(abs)).toList();
     }
 
     /** A port-test container whose per-slot limit is one and which rejects multi-item placements. */
@@ -361,23 +436,49 @@ public class CraneGameTests {
 
         router.modes[Direction.NORTH.get3DDataValue()] = CraneRouterEntity.MODE_WHITELIST;
         router.modes[Direction.EAST.get3DDataValue()] = CraneRouterEntity.MODE_WILDCARD;
-        helper.setBlock(NORTH, Blocks.CHEST);
-        helper.setBlock(EAST, Blocks.CHEST);
+        helper.setBlock(NORTH, ConveyorRegistration.CONVEYOR.get().defaultBlockState()
+                .setValue(ConveyorBlockBase.FACING, Direction.SOUTH));
+        helper.setBlock(EAST, ConveyorRegistration.CONVEYOR.get().defaultBlockState()
+                .setValue(ConveyorBlockBase.FACING, Direction.WEST));
         router.setItem(CraneRouterEntity.BUFFER_SLOT, new ItemStack(Items.DIRT, 5));
         router.tick();
-        Container northChest = (Container) helper.getBlockEntity(NORTH);
-        if (router.getItem(CraneRouterEntity.BUFFER_SLOT).getCount() != 0 || countOf(northChest, Items.DIRT) != 5) {
-            helper.fail("The router did not deliver the buffer stack to the whitelist side"); return;
+        if (!router.getItem(CraneRouterEntity.BUFFER_SLOT).isEmpty()) {
+            helper.fail("The router kept its buffer stack"); return;
         }
+        List<EntityMovingItem> northItems = movingItems(helper, NORTH);
+        if (northItems.size() != 1 || !northItems.get(0).getItemStack().is(Items.DIRT)
+                || northItems.get(0).getItemStack().getCount() != 5) {
+            helper.fail("The router did not send the buffer stack onto the whitelist belt"); return;
+        }
+        northItems.get(0).discard();
         router.setItem(CraneRouterEntity.BUFFER_SLOT, new ItemStack(Items.STONE, 3));
         router.tick();
-        Container eastChest = (Container) helper.getBlockEntity(EAST);
-        if (countOf(eastChest, Items.STONE) != 3) { helper.fail("The router did not use its wildcard side"); return; }
+        List<EntityMovingItem> eastItems = movingItems(helper, EAST);
+        if (eastItems.size() != 1 || !eastItems.get(0).getItemStack().is(Items.STONE)
+                || eastItems.get(0).getItemStack().getCount() != 3) {
+            helper.fail("The router did not send the wildcard stack onto the east belt"); return;
+        }
+        eastItems.get(0).discard();
         router.acceptPackage(List.of(new ItemStack(Items.DIRT, 2), new ItemStack(Items.STONE, 2)));
-        if (countOf(northChest, Items.DIRT) != 7 || countOf(eastChest, Items.STONE) != 5) {
-            helper.fail("Package routing did not split the stacks per side"); return;
+        List<EntityMovingPackage> northPackages = movingPackages(helper, NORTH);
+        List<EntityMovingPackage> eastPackages = movingPackages(helper, EAST);
+        if (northPackages.size() != 1 || northPackages.get(0).getItemStacks().length != 1
+                || !northPackages.get(0).getItemStacks()[0].is(Items.DIRT)
+                || northPackages.get(0).getItemStacks()[0].getCount() != 2
+                || eastPackages.size() != 1 || eastPackages.get(0).getItemStacks().length != 1
+                || !eastPackages.get(0).getItemStacks()[0].is(Items.STONE)
+                || eastPackages.get(0).getItemStacks()[0].getCount() != 2) {
+            helper.fail("Package routing did not split the stacks into per-side packages on the belts"); return;
         }
         helper.succeed();
+    }
+
+    private static int movingCount(GameTestHelper helper, BlockPos cell, net.minecraft.world.item.Item item) {
+        int total = 0;
+        for (EntityMovingItem moving : movingItems(helper, cell)) {
+            if (moving.getItemStack().is(item)) total += moving.getItemStack().getCount();
+        }
+        return total;
     }
 
     private static int countOf(Container container, net.minecraft.world.item.Item item) {
@@ -435,11 +536,9 @@ public class CraneGameTests {
 
     @GameTest(template = "empty")
     public static void partitionerSortsAndEjectsBatches(GameTestHelper helper) {
-        helper.setBlock(EAST, Blocks.CHEST);
         helper.setBlock(CENTER, CraneRegistration.CRANE_PARTITIONER.get().defaultBlockState().setValue(CraneBlock.FACING, Direction.EAST));
         CranePartitionerEntity partitioner = (CranePartitionerEntity) helper.getBlockEntity(CENTER);
-        Container target = (Container) helper.getBlockEntity(EAST);
-        if (partitioner == null || target == null) { helper.fail("Partitioner chain was not created"); return; }
+        if (partitioner == null) { helper.fail("Partitioner chain was not created"); return; }
 
         if (partitioner.itemAmount(new ItemStack(Items.ROTTEN_FLESH)) != 1) {
             helper.fail("The crystallizer batch size for rotten flesh is not 1"); return;
@@ -461,8 +560,8 @@ public class CraneGameTests {
         partitioner.setItem(0, new ItemStack(Items.ROTTEN_FLESH, 5));
         partitioner.setItem(1, new ItemStack(Items.REDSTONE_BLOCK, 3));
         partitioner.tick();
-        int flesh = countOf(target, Items.ROTTEN_FLESH);
-        int redstone = countOf(target, Items.REDSTONE_BLOCK);
+        int flesh = movingCount(helper, CENTER, Items.ROTTEN_FLESH);
+        int redstone = movingCount(helper, CENTER, Items.REDSTONE_BLOCK);
         if (flesh != 5 || redstone != 3) {
             helper.fail("Partitioner ejected " + flesh + " flesh and " + redstone + " redstone instead of 5/3"); return;
         }
@@ -472,10 +571,11 @@ public class CraneGameTests {
         if (partitioner.itemAmount(ItemStack.EMPTY) != 0) {
             helper.fail("An empty stack has a crystallizer batch size"); return;
         }
+        for (EntityMovingItem item : movingItems(helper, CENTER)) item.discard();
 
         partitioner.setItem(0, new ItemStack(Items.DIRT, 2));
         partitioner.tick();
-        if (countOf(target, Items.DIRT) != 2 || !partitioner.getItem(0).isEmpty()) {
+        if (movingCount(helper, CENTER, Items.DIRT) != 2 || !partitioner.getItem(0).isEmpty()) {
             helper.fail("The partitioner did not eject an invalid leftover stack"); return;
         }
         helper.succeed();
@@ -483,13 +583,16 @@ public class CraneGameTests {
 
     @GameTest(template = "empty")
     public static void boxerPacksAndUnboxerUnpacks(GameTestHelper helper) {
+        BlockPos outBelt = new BlockPos(3, 1, 1);
         helper.setBlock(WEST, CraneRegistration.CRANE_BOXER.get().defaultBlockState().setValue(CraneBlock.FACING, Direction.WEST));
-        helper.setBlock(CENTER, CraneRegistration.CRANE_UNBOXER.get().defaultBlockState().setValue(CraneBlock.FACING, Direction.NORTH));
-        helper.setBlock(NORTH, Blocks.CHEST);
+        helper.setBlock(CENTER, ConveyorRegistration.CONVEYOR.get().defaultBlockState()
+                .setValue(ConveyorBlockBase.FACING, Direction.WEST));
+        helper.setBlock(EAST, CraneRegistration.CRANE_UNBOXER.get().defaultBlockState().setValue(CraneBlock.FACING, Direction.EAST));
+        helper.getLevel().setBlockAndUpdate(helper.absolutePos(outBelt), ConveyorRegistration.CONVEYOR.get()
+                .defaultBlockState().setValue(ConveyorBlockBase.FACING, Direction.WEST));
         CraneBoxerEntity boxer = (CraneBoxerEntity) helper.getBlockEntity(WEST);
-        CraneUnboxerEntity unboxer = (CraneUnboxerEntity) helper.getBlockEntity(CENTER);
-        Container chest = (Container) helper.getBlockEntity(NORTH);
-        if (boxer == null || unboxer == null || chest == null) { helper.fail("Boxer/unboxer chain was not created"); return; }
+        CraneUnboxerEntity unboxer = (CraneUnboxerEntity) helper.getBlockEntity(EAST);
+        if (boxer == null || unboxer == null) { helper.fail("Boxer/unboxer chain was not created"); return; }
 
         boxer.mode = CraneBoxerEntity.MODE_4;
         boxer.setItem(0, new ItemStack(Items.DIRT, 64));
@@ -498,21 +601,36 @@ public class CraneGameTests {
         boxer.setItem(3, new ItemStack(Items.GRAVEL, 64));
         boxer.setItem(4, new ItemStack(Items.COBBLESTONE, 32));
         if (!boxer.packFullStacks()) { helper.fail("The boxer did not pack four full stacks"); return; }
-        if (!unboxer.getItem(0).is(Items.GRAVEL) || !unboxer.getItem(1).is(Items.SAND)
-                || !unboxer.getItem(2).is(Items.STONE) || !unboxer.getItem(3).is(Items.DIRT)) {
+        List<EntityMovingPackage> packed = movingPackages(helper, CENTER);
+        if (packed.size() != 1) { helper.fail("No package spawned on the belt between boxer and unboxer"); return; }
+        ItemStack[] contents = packed.get(0).getItemStacks();
+        if (contents.length != 4 || !contents[0].is(Items.GRAVEL) || !contents[1].is(Items.SAND)
+                || !contents[2].is(Items.STONE) || !contents[3].is(Items.DIRT)
+                || contents[0].getCount() != 64 || contents[3].getCount() != 64) {
             helper.fail("The boxer package order is not the reversed slot order"); return;
         }
         if (boxer.getItem(4).getCount() != 32) { helper.fail("The boxer packed a partial stack"); return; }
         if (boxer.packFullStacks()) { helper.fail("The boxer packed again without four full stacks"); return; }
 
-        if (!unboxer.ejectTick()) { helper.fail("The unboxer did not eject"); return; }
-        if (countOf(chest, Items.GRAVEL) != 1 || unboxer.getItem(0).getCount() != 63) {
-            helper.fail("The default unboxer amount is not one item"); return;
+        tickUntilRemoved(packed.get(0));
+        if (!packed.get(0).isRemoved()) { helper.fail("The package never reached the unboxer"); return; }
+        if (!unboxer.getItem(0).is(Items.GRAVEL) || !unboxer.getItem(1).is(Items.SAND)
+                || !unboxer.getItem(2).is(Items.STONE) || !unboxer.getItem(3).is(Items.DIRT)) {
+            helper.fail("The unboxer did not unpack the travelling package in order"); return;
         }
+
+        if (!unboxer.ejectTick()) { helper.fail("The unboxer did not eject"); return; }
+        if (movingCount(helper, outBelt, Items.GRAVEL) != 1 || unboxer.getItem(0).getCount() != 63) {
+            helper.fail("The default unboxer amount is not one moving item"); return;
+        }
+        for (EntityMovingItem item : movingItems(helper, outBelt)) item.discard();
         unboxer.setItem(21, new ItemStack(CraneRegistration.UPGRADE_STACK_2.get()));
         if (unboxer.amountPerOperation() != 16) { helper.fail("Unboxer stack upgrade Mk.II is not 16"); return; }
-        unboxer.ejectTick();
-        if (countOf(chest, Items.GRAVEL) != 17) { helper.fail("The 16-item unboxer batch did not eject"); return; }
+        if (!unboxer.ejectTick()) { helper.fail("The 16-item unboxer batch did not eject"); return; }
+        if (movingCount(helper, outBelt, Items.GRAVEL) != 16) {
+            helper.fail("The 16-item unboxer batch is not on the output belt"); return;
+        }
+        for (EntityMovingItem item : movingItems(helper, outBelt)) item.discard();
         unboxer.setItem(22, new ItemStack(CraneRegistration.UPGRADE_EJECTOR_3.get()));
         if (unboxer.delayTicks() != 2) { helper.fail("Unboxer ejector upgrade Mk.III is not 2 ticks"); return; }
 
@@ -525,15 +643,22 @@ public class CraneGameTests {
         boxer.setItem(2, new ItemStack(Items.SAND, 1));
         helper.setBlock(WEST.above(), Blocks.REDSTONE_BLOCK);
         boxer.tick();
+        List<EntityMovingPackage> redstonePacked = movingPackages(helper, CENTER);
+        if (redstonePacked.size() != 1) { helper.fail("Redstone mode spawned no package on the belt"); return; }
+        tickUntilRemoved(redstonePacked.get(0));
         if (!unboxer.getItem(0).is(Items.SAND) || !unboxer.getItem(1).is(Items.STONE)
                 || !unboxer.getItem(2).is(Items.DIRT)) {
             helper.fail("Redstone mode did not pack all non-empty slots in reverse order"); return;
         }
-        int before = unboxer.getItem(0).getCount() + unboxer.getItem(1).getCount() + unboxer.getItem(2).getCount();
         boxer.tick();
-        int after = unboxer.getItem(0).getCount() + unboxer.getItem(1).getCount() + unboxer.getItem(2).getCount();
-        if (before != after) { helper.fail("The redstone boxer packed twice on one signal edge"); return; }
+        if (!movingPackages(helper, CENTER).isEmpty()) {
+            helper.fail("The redstone boxer packed twice on one signal edge"); return;
+        }
         helper.succeed();
+    }
+
+    private static void tickUntilRemoved(EntityMovingPackage moving) {
+        for (int i = 0; i < 60 && !moving.isRemoved(); i++) moving.tick();
     }
 
     @GameTest(template = "empty")

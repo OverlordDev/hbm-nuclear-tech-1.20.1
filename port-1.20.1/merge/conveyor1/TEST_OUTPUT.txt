@@ -1,0 +1,10 @@
+Final verification (run/world deleted first):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+[23:49:44] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2252 GAME TESTS COMPLETE ======================
+[23:49:44] [Server thread/INFO] [minecraft/GameTestServer]: All 2252 required tests passed :)
+BUILD SUCCESSFUL in 15m 24s
+
+2252 = the 2243 pre-existing tests + the 9 conveyor1 tests of this slice.
+The conveyor1 batch ran as: Running test batch 'conveyor1:1' (9 tests)...
