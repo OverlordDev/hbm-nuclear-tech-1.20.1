@@ -1,0 +1,34 @@
+{
+    "variants": {
+        "facing=south": {
+            "model": "hbm:block/fluid_duct_gauge",
+            "x": 0,
+            "y": 0
+        },
+        "facing=north": {
+            "model": "hbm:block/fluid_duct_gauge",
+            "x": 0,
+            "y": 180
+        },
+        "facing=west": {
+            "model": "hbm:block/fluid_duct_gauge",
+            "x": 0,
+            "y": 90
+        },
+        "facing=east": {
+            "model": "hbm:block/fluid_duct_gauge",
+            "x": 0,
+            "y": 270
+        },
+        "facing=up": {
+            "model": "hbm:block/fluid_duct_gauge",
+            "x": 90,
+            "y": 0
+        },
+        "facing=down": {
+            "model": "hbm:block/fluid_duct_gauge",
+            "x": 270,
+            "y": 0
+        }
+    }
+}

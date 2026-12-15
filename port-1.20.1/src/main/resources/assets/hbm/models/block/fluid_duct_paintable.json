@@ -1,0 +1,42 @@
+{
+    "parent": "minecraft:block/block",
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "particle": "hbm:block/fluid_duct_paintable",
+        "base": "hbm:block/fluid_duct_paintable"
+    },
+    "elements": [
+        {
+            "from": [
+                0,
+                0,
+                0
+            ],
+            "to": [
+                16,
+                16,
+                16
+            ],
+            "faces": {
+                "north": {
+                    "texture": "#base"
+                },
+                "south": {
+                    "texture": "#base"
+                },
+                "east": {
+                    "texture": "#base"
+                },
+                "west": {
+                    "texture": "#base"
+                },
+                "up": {
+                    "texture": "#base"
+                },
+                "down": {
+                    "texture": "#base"
+                }
+            }
+        }
+    ]
+}

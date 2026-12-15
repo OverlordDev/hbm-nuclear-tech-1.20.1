@@ -1,0 +1,10 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:fluid_duct_box",
+        "hbm:fluid_duct_exhaust",
+        "hbm:fluid_duct_gauge",
+        "hbm:fluid_duct_paintable",
+        "hbm:fluid_duct_paintable_block_exhaust"
+    ]
+}

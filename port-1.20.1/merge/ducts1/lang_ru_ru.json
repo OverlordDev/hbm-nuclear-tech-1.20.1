@@ -1,0 +1,7 @@
+{
+    "block.hbm.fluid_duct_box": "Универсальная жидкостная труба (Boxduct)",
+    "block.hbm.fluid_duct_exhaust": "Выхлопная труба",
+    "block.hbm.fluid_duct_gauge": "Труба с измерителем потока",
+    "block.hbm.fluid_duct_paintable": "Окрашиваемая универсальная жидкостная труба",
+    "block.hbm.fluid_duct_paintable_block_exhaust": "Окрашиваемая покрытая выхлопная труба"
+}

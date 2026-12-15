@@ -1,0 +1,7 @@
+{
+    "block.hbm.fluid_duct_box": "Universal Fluid Duct (Boxduct)",
+    "block.hbm.fluid_duct_exhaust": "Exhaust Pipe",
+    "block.hbm.fluid_duct_gauge": "Flow Gauge Pipe",
+    "block.hbm.fluid_duct_paintable": "Paintable Coated Universal Fluid Duct",
+    "block.hbm.fluid_duct_paintable_block_exhaust": "Paintable Coated Exhaust Pipe"
+}

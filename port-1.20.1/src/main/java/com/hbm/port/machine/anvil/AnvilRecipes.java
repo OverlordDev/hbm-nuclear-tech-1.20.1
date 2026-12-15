@@ -93,6 +93,7 @@ public final class AnvilRecipes {
             com.hbm.port.block.powergen2.EngineRecipes.appendTo(recipes);
             com.hbm.port.block.machines5.Machines5Registration.appendTowers(recipes);
             com.hbm.port.energy.wiring2.Wiring2Registration.appendRecipes(recipes);
+            com.hbm.port.block.ducts.DuctsRegistration.appendRecipes(recipes);
             return List.copyOf(recipes);
         }
     }

@@ -1,0 +1,89 @@
+{
+    "parent": "hbm:block/fluid_duct_box",
+    "overrides": [
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.0625
+            },
+            "model": "hbm:block/fluid_duct_box_1"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.125
+            },
+            "model": "hbm:block/fluid_duct_box_2"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.1875
+            },
+            "model": "hbm:block/fluid_duct_box_3"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.25
+            },
+            "model": "hbm:block/fluid_duct_box_4"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.3125
+            },
+            "model": "hbm:block/fluid_duct_box_5"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.375
+            },
+            "model": "hbm:block/fluid_duct_box_6"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.4375
+            },
+            "model": "hbm:block/fluid_duct_box_7"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.5
+            },
+            "model": "hbm:block/fluid_duct_box_8"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.5625
+            },
+            "model": "hbm:block/fluid_duct_box_9"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.625
+            },
+            "model": "hbm:block/fluid_duct_box_10"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.6875
+            },
+            "model": "hbm:block/fluid_duct_box_11"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.75
+            },
+            "model": "hbm:block/fluid_duct_box_12"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.8125
+            },
+            "model": "hbm:block/fluid_duct_box_13"
+        },
+        {
+            "predicate": {
+                "hbm:duct_variant": 0.875
+            },
+            "model": "hbm:block/fluid_duct_box_14"
+        }
+    ]
+}
