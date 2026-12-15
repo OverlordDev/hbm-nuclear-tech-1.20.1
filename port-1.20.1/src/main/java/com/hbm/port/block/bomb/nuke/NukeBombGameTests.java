@@ -481,13 +481,32 @@ public class NukeBombGameTests {
         level.setChunkForced(forceX, forceZ, true);
         NukeExplosion nuke = NukeExplosion.statFac(level, NukeBombKind.MAN.radius(),
                 pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D);
-        level.addFreshEntity(nuke);
-        NukeTorex.statFacStandard(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
+        boolean addedNuke = level.addFreshEntity(nuke);
+        NukeTorex torex = NukeTorex.statFacStandard(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
                 NukeBombKind.MAN.radius());
+        AABB diagBox = new AABB(pos).inflate(3D);
+        int allNukeNow = 0; int allTorexNow = 0;
+        for (net.minecraft.world.entity.Entity e : level.getAllEntities()) {
+            if (e instanceof NukeExplosion) allNukeNow++;
+            if (e instanceof NukeTorex) allTorexNow++;
+        }
+        System.out.println("NUKEVIS added=" + addedNuke + " nukeRemoved=" + nuke.isRemoved() + " torexRemoved=" + torex.isRemoved()
+                + " nukePos=" + nuke.position() + " torexPos=" + torex.position()
+                + " nowGec=" + level.getEntitiesOfClass(NukeExplosion.class, diagBox).size() + "/" + level.getEntitiesOfClass(NukeTorex.class, diagBox).size()
+                + " nowAll=" + allNukeNow + "/" + allTorexNow + " hasChunk=" + level.getChunkSource().hasChunk(forceX, forceZ));
         helper.runAfterDelay(5, () -> {
             AABB box = new AABB(pos).inflate(3D);
             List<NukeExplosion> nukes = level.getEntitiesOfClass(NukeExplosion.class, box);
             List<NukeTorex> clouds = level.getEntitiesOfClass(NukeTorex.class, box);
+            int allNuke = 0; int allTorex = 0;
+            for (net.minecraft.world.entity.Entity e : level.getAllEntities()) {
+                if (e instanceof NukeExplosion) allNuke++;
+                if (e instanceof NukeTorex) allTorex++;
+            }
+            System.out.println("NUKEVIS delayed nukeRemoved=" + nuke.isRemoved() + " nukeTick=" + nuke.tickCount
+                    + " torexRemoved=" + torex.isRemoved() + " torexTick=" + torex.tickCount
+                    + " gec=" + nukes.size() + "/" + clouds.size() + " all=" + allNuke + "/" + allTorex
+                    + " nukePos=" + nuke.position() + " torexPos=" + torex.position());
             level.setChunkForced(forceX, forceZ, false);
             nukes.forEach(NukeExplosion::discard);
             clouds.forEach(NukeTorex::discard);
