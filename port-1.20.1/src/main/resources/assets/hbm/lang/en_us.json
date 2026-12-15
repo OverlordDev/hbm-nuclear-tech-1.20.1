@@ -3636,5 +3636,20 @@
   "block.hbm.vent_chlorine": "Chlorine Vent",
   "block.hbm.vent_cloud": "Cloud Vent",
   "block.hbm.vent_pink_cloud": "Pink Cloud Vent",
-  "block.hbm.vent_chlorine_seal": "Chlorine Seal"
+  "block.hbm.vent_chlorine_seal": "Chlorine Seal",
+  "block.hbm.chlorine_gas": "Chlorine Gas",
+  "block.hbm.gas_asbestos": "Airborne Asbestos Particles",
+  "block.hbm.gas_coal": "Airborne Coal Dust",
+  "block.hbm.gas_explosive": "Explosive Gas",
+  "block.hbm.gas_flammable": "Flammable Gas",
+  "block.hbm.gas_meltdown": "Meltdown Gas",
+  "block.hbm.gas_monoxide": "Carbon Monoxide",
+  "block.hbm.gas_radon": "Radon Gas",
+  "block.hbm.gas_radon_dense": "Dense Radon Gas",
+  "block.hbm.gas_radon_tomb": "Tomb Gas",
+  "death.attack.asbestos": "%1$s is now entitled to financial compensation.",
+  "death.attack.blacklung": "%1$s died from black lung disease.",
+  "death.attack.monoxide": "%1$s forgot to change the batteries in their carbon monoxide detector.",
+  "info.asbestos": "My lungs are burning.",
+  "info.coaldust": "It's hard to breathe here."
 }

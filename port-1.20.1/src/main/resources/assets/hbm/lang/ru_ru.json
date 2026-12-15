@@ -3636,5 +3636,20 @@
   "block.hbm.vent_chlorine": "Хлорный клапан",
   "block.hbm.vent_cloud": "Воздушный клапан с облаком",
   "block.hbm.vent_pink_cloud": "Воздушный клапан с розовым облаком",
-  "block.hbm.vent_chlorine_seal": "Хлорный уплотнитель"
+  "block.hbm.vent_chlorine_seal": "Хлорный уплотнитель",
+  "block.hbm.chlorine_gas": "Хлор",
+  "block.hbm.gas_asbestos": "Частицы асбеста в воздухе",
+  "block.hbm.gas_coal": "Воздушная угольная пыль",
+  "block.hbm.gas_explosive": "Взрывоопасный газ",
+  "block.hbm.gas_flammable": "Горючий газ",
+  "block.hbm.gas_meltdown": "Газ из активной зоны",
+  "block.hbm.gas_monoxide": "Угарный газ",
+  "block.hbm.gas_radon": "Радон",
+  "block.hbm.gas_radon_dense": "Плотный радон",
+  "block.hbm.gas_radon_tomb": "Могильный газ",
+  "death.attack.asbestos": "%1$s теперь имеет право на финансовую компенсацию.",
+  "death.attack.blacklung": "%1$s умер от болезни чёрных лёгких.",
+  "death.attack.monoxide": "%1$s забыл сменить батарейки в своем детекторе угарного газа.",
+  "info.asbestos": "Мои лёгкие горят.",
+  "info.coaldust": "Здесь тяжело дышать."
 }

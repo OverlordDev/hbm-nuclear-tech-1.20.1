@@ -3637,5 +3637,20 @@
   "block.hbm.vent_chlorine": "Saída de Cloro",
   "block.hbm.vent_cloud": "Saída de Nuvem",
   "block.hbm.vent_pink_cloud": "Saída de Nuvem Rosa",
-  "block.hbm.vent_chlorine_seal": "Vedação de Cloro"
+  "block.hbm.vent_chlorine_seal": "Vedação de Cloro",
+  "block.hbm.chlorine_gas": "Gás Cloro",
+  "block.hbm.gas_asbestos": "Partículas de Amianto Suspensas no Ar",
+  "block.hbm.gas_coal": "Poeira de Carvão Suspensa no Ar",
+  "block.hbm.gas_explosive": "Gás Explosivo",
+  "block.hbm.gas_flammable": "Gás Inflamável",
+  "block.hbm.gas_meltdown": "Gás de Fusão Nuclear",
+  "block.hbm.gas_monoxide": "Monóxido de Carbono",
+  "block.hbm.gas_radon": "Gás Radônio",
+  "block.hbm.gas_radon_dense": "Gás Radônio Denso",
+  "block.hbm.gas_radon_tomb": "Gás de Tumba",
+  "death.attack.asbestos": "%1$s agora tem direito a uma indenização.",
+  "death.attack.blacklung": "%1$s morreu de pneumoconiose.",
+  "death.attack.monoxide": "%1$s esqueceu de trocar as pilhas do detector de monóxido de carbono.",
+  "info.asbestos": "Meus pulmões estão queimando.",
+  "info.coaldust": "É difícil respirar aqui."
 }

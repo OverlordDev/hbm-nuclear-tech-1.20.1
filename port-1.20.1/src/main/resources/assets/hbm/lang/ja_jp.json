@@ -3636,5 +3636,20 @@
   "block.hbm.vent_chlorine": "塩素排気口",
   "block.hbm.vent_cloud": "クラウド排気口",
   "block.hbm.vent_pink_cloud": "ピンククラウド排気口",
-  "block.hbm.vent_chlorine_seal": "塩素シール"
+  "block.hbm.vent_chlorine_seal": "塩素シール",
+  "block.hbm.chlorine_gas": "塩素ガス",
+  "block.hbm.gas_asbestos": "空気中のアスベスト粒子",
+  "block.hbm.gas_coal": "空気中の炭塵",
+  "block.hbm.gas_explosive": "爆発性ガス",
+  "block.hbm.gas_flammable": "可燃性ガス",
+  "block.hbm.gas_meltdown": "炉心溶融ガス",
+  "block.hbm.gas_monoxide": "一酸化炭素",
+  "block.hbm.gas_radon": "ラドンガス",
+  "block.hbm.gas_radon_dense": "高密度ラドンガス",
+  "block.hbm.gas_radon_tomb": "墓のガス",
+  "death.attack.asbestos": "%1$sは健康被害救済給付を受ける権利を手に入れた",
+  "death.attack.blacklung": "%1$sは黒肺病で死亡した",
+  "death.attack.monoxide": "%1$sは一酸化炭素検知器の電池を替え忘れてしまった",
+  "info.asbestos": "肺が焼け付くように痛い。",
+  "info.coaldust": "ここでは息をするのが苦しい。"
 }

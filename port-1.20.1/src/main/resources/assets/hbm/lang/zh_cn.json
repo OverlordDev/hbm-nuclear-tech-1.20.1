@@ -3636,5 +3636,20 @@
   "block.hbm.vent_chlorine": "氯气排气口",
   "block.hbm.vent_cloud": "云排气口",
   "block.hbm.vent_pink_cloud": "粉雾排气口",
-  "block.hbm.vent_chlorine_seal": "氯气容器"
+  "block.hbm.vent_chlorine_seal": "氯气容器",
+  "block.hbm.chlorine_gas": "氯气",
+  "block.hbm.gas_asbestos": "石棉粉尘",
+  "block.hbm.gas_coal": "空气中的煤尘",
+  "block.hbm.gas_explosive": "爆炸性气体",
+  "block.hbm.gas_flammable": "可燃气体",
+  "block.hbm.gas_meltdown": "熔毁气体",
+  "block.hbm.gas_monoxide": "一氧化碳",
+  "block.hbm.gas_radon": "氡气",
+  "block.hbm.gas_radon_dense": "高浓度氡气",
+  "block.hbm.gas_radon_tomb": "古墓气体",
+  "death.attack.asbestos": "%1$s现在有权获得经济补偿",
+  "death.attack.blacklung": "%1$s 死于尘肺病",
+  "death.attack.monoxide": "%1$s忘了换一氧化碳探测器的电池",
+  "info.asbestos": "我感觉我的肺在燃烧。",
+  "info.coaldust": "在这里很难呼吸。"
 }

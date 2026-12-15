@@ -48,6 +48,7 @@ import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.block.deco.SlabRegistration;
 import com.hbm.port.block.deco.StairsRegistration;
 import com.hbm.port.block.colored.ColoredConcreteRegistration;
+import com.hbm.port.block.gases.GasesRegistration;
 import com.hbm.port.block.tanks.TanksRegistration;
 import com.hbm.port.block.fluids3.Fluids3Registration;
 import com.hbm.port.energy.wiring2.Wiring2Registration;
@@ -327,6 +328,7 @@ public class HbmPort {
         Wiring2Registration.register(modBus);
         Fluids3Registration.register(modBus);
         TanksRegistration.register(modBus);
+        GasesRegistration.register(modBus);
         HbmStamps.register(modBus);
         NuclearMaterials.register(modBus);
         NetherOres.register(modBus);
