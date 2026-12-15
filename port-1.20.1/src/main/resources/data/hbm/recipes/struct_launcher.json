@@ -1,0 +1,11 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["PPP", "SDS", "CCC"],
+    "key": {
+        "P": {"item": "hbm:plate_steel"},
+        "S": {"item": "hbm:steel_scaffold"},
+        "D": {"item": "hbm:pipes_steel"},
+        "C": {"tag": "hbm:machines3_concrete"}
+    },
+    "result": {"item": "hbm:struct_launcher", "count": 8}
+}

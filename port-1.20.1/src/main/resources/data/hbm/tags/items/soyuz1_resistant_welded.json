@@ -1,0 +1,7 @@
+{
+    "replace": false,
+    "values": [
+        {"id": "hbm:plate_welded_tcalloy", "required": false},
+        {"id": "hbm:plate_welded_cdalloy", "required": false}
+    ]
+}

@@ -1,0 +1,40 @@
+{
+    "type": "minecraft:block",
+    "pools": [
+        {
+            "rolls": 1,
+            "conditions": [{"condition": "minecraft:block_state_property", "block": "hbm:soyuz_launcher", "properties": {"part": "false"}}],
+            "entries": [{"type": "minecraft:item", "name": "hbm:struct_soyuz_core"}]
+        },
+        {
+            "rolls": 6,
+            "conditions": [{"condition": "minecraft:block_state_property", "block": "hbm:soyuz_launcher", "properties": {"part": "false"}}],
+            "entries": [{"type": "minecraft:item", "name": "hbm:struct_launcher", "functions": [{"function": "minecraft:set_count", "count": 64}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [{"condition": "minecraft:block_state_property", "block": "hbm:soyuz_launcher", "properties": {"part": "false"}}],
+            "entries": [{"type": "minecraft:item", "name": "hbm:struct_launcher", "functions": [{"function": "minecraft:set_count", "count": 30}]}]
+        },
+        {
+            "rolls": 6,
+            "conditions": [{"condition": "minecraft:block_state_property", "block": "hbm:soyuz_launcher", "properties": {"part": "false"}}],
+            "entries": [{"type": "minecraft:item", "name": "hbm:struct_scaffold", "functions": [{"function": "minecraft:set_count", "count": 64}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [{"condition": "minecraft:block_state_property", "block": "hbm:soyuz_launcher", "properties": {"part": "false"}}],
+            "entries": [{"type": "minecraft:item", "name": "hbm:struct_scaffold", "functions": [{"function": "minecraft:set_count", "count": 63}]}]
+        },
+        {
+            "rolls": 4,
+            "conditions": [{"condition": "minecraft:block_state_property", "block": "hbm:soyuz_launcher", "properties": {"part": "false"}}],
+            "entries": [{"type": "minecraft:item", "name": "hbm:concrete_smooth", "functions": [{"function": "minecraft:set_count", "count": 64}]}]
+        },
+        {
+            "rolls": 1,
+            "conditions": [{"condition": "minecraft:block_state_property", "block": "hbm:soyuz_launcher", "properties": {"part": "false"}}],
+            "entries": [{"type": "minecraft:item", "name": "hbm:concrete_smooth", "functions": [{"function": "minecraft:set_count", "count": 38}]}]
+        }
+    ]
+}

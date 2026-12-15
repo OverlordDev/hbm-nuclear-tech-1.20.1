@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:launchpad_lambda",
+        "hbm:launchpad_soyuz",
+        "hbm:soyuz_launcher",
+        "hbm:soyuz_capsule",
+        "hbm:struct_soyuz_core",
+        "hbm:struct_launcher",
+        "hbm:struct_scaffold"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "entity.soyuztakeoff": {"sounds": ["hbm_soyuz:takeoff"]},
+    "block.soyuzready": {"sounds": [{"name": "hbm_soyuz:ready", "stream": true}]},
+    "alarm.regularsiren": {"sounds": ["hbm_soyuz:siren"]},
+    "alarm.hatch": {"sounds": ["hbm:alarm/lpfhaiwg"]},
+    "door.garage_move": {"sounds": ["hbm:block/door/garage_move"]},
+    "door.garage_stop": {"sounds": ["hbm:block/door/garage_stop"]},
+    "door.wgh_start": {"sounds": ["hbm:block/door/wgh_start"]},
+    "door.wgh_stop": {"sounds": ["hbm:block/door/wgh_stop"]},
+    "door.wgh_big_start": {"sounds": ["hbm:block/door/door_wgh_big_start"]},
+    "door.wgh_big_stop": {"sounds": ["hbm:block/door/door_wgh_big_stop"]},
+    "door.sliding_seal_stop": {"sounds": ["hbm:block/door/metal_stop1"]}
+}

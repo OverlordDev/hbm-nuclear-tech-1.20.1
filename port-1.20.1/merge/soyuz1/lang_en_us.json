@@ -1,0 +1,12 @@
+{
+    "block.hbm.launchpad_lambda": "Lambda Launch Pad",
+    "block.hbm.launchpad_soyuz": "Soyuz Launch Pad",
+    "block.hbm.soyuz_launcher": "Soyuz Launch Platform",
+    "block.hbm.soyuz_capsule": "Cargo Landing Capsule",
+    "block.hbm.struct_soyuz_core": "Soyuz Launcher Core Component",
+    "block.hbm.struct_launcher": "Launch Pad Component Block",
+    "block.hbm.struct_scaffold": "Launch Pad Scaffold Block",
+    "item.hbm.missile_soyuz": "Soyuz-FG",
+    "item.hbm.missile_soyuz_1": "Soyuz-FG",
+    "item.hbm.missile_soyuz_2": "Soyuz-FG"
+}

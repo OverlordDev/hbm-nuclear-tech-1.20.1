@@ -1,0 +1,20 @@
+{
+    "type": "hbm:assembly",
+    "conditions": [
+        {"type": "forge:or", "values": [
+            {"type": "forge:item_exists", "item": "hbm:plate_welded_tcalloy"},
+            {"type": "forge:item_exists", "item": "hbm:plate_welded_cdalloy"}
+        ]}
+    ],
+    "inputs": [
+        {"ingredient": {"item": "hbm:concrete_rebar"}, "count": 64},
+        {"ingredient": {"item": "hbm:plate_welded_steel"}, "count": 48},
+        {"ingredient": {"tag": "hbm:soyuz1_resistant_welded"}, "count": 12},
+        {"ingredient": {"tag": "hbm:any_hardplastic_ingot"}, "count": 24},
+        {"ingredient": {"item": "hbm:motor"}, "count": 24},
+        {"ingredient": {"item": "hbm:circuit_controller_advanced"}, "count": 1}
+    ],
+    "output": {"item": "hbm:launchpad_soyuz"},
+    "duration": 1200,
+    "power": 5000
+}

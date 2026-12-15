@@ -1,0 +1,40 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:concrete_rebar"
+            },
+            "count": 64
+        },
+        {
+            "ingredient": {
+                "item": "hbm:plate_welded_steel"
+            },
+            "count": 24
+        },
+        {
+            "ingredient": {
+                "item": "hbm:motor_bismuth"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "item": "hbm:circuit_controller_advanced"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "item": "hbm:drive_disk_flightdata_processed"
+            },
+            "count": 1
+        }
+    ],
+    "output": {
+        "item": "hbm:launchpad_lambda"
+    },
+    "duration": 1200,
+    "power": 5000
+}
