@@ -3590,5 +3590,11 @@
   "block.hbm.plushie_yomi": "Pelúcia de Yomi",
   "block.hbm.plushie_numbernine": "Pelúcia de Number Nine",
   "block.hbm.plushie_hundun": "Pelúcia de Hundun",
-  "block.hbm.plushie_derg": "Pelúcia de Dragon"
+  "block.hbm.plushie_derg": "Pelúcia de Dragon",
+  "block.hbm.machine_tower_large": "Torre de Resfriamento",
+  "block.hbm.machine_tower_small": "Torre de Resfriamento Auxiliar",
+  "block.hbm.machine_vacuum_distill": "Refinaria a Vácuo",
+  "block.hbm.fraction_spacer": "Separador da Torre de Fracionamento",
+  "block.hbm.machine_hephaestus": "Trocador de Calor Geotérmico",
+  "container.vacuumDistill": "Refinaria a Vácuo"
 }

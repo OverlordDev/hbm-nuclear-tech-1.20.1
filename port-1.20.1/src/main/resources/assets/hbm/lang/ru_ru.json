@@ -3589,5 +3589,11 @@
   "block.hbm.plushie_yomi": "Плюшевая игрушка \"Yomi\"",
   "block.hbm.plushie_numbernine": "Плюшевая игрушка \"Number Nine\"",
   "block.hbm.plushie_hundun": "Плюшевая игрушка \"Hundun\"",
-  "block.hbm.plushie_derg": "Плюшевая игрушка \"Dragon\""
+  "block.hbm.plushie_derg": "Плюшевая игрушка \"Dragon\"",
+  "block.hbm.machine_tower_large": "Градирня",
+  "block.hbm.machine_tower_small": "Вспомогательная градирня",
+  "block.hbm.machine_vacuum_distill": "Вакуумный нефтеперерабатывающий завод",
+  "block.hbm.fraction_spacer": "Разделитель ректификационной колонны",
+  "block.hbm.machine_hephaestus": "Геотермальный теплообменник",
+  "container.vacuumDistill": "Вакуумный нефтеперерабатывающий завод"
 }

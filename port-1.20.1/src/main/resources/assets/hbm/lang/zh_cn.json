@@ -3589,5 +3589,11 @@
   "block.hbm.plushie_yomi": "Yomi布娃娃",
   "block.hbm.plushie_numbernine": "Number Nine布娃娃",
   "block.hbm.plushie_hundun": "Hundun布娃娃",
-  "block.hbm.plushie_derg": "Dragon布娃娃"
+  "block.hbm.plushie_derg": "Dragon布娃娃",
+  "block.hbm.machine_tower_large": "冷却塔",
+  "block.hbm.machine_tower_small": "辅助冷却塔",
+  "block.hbm.machine_vacuum_distill": "真空炼油厂",
+  "block.hbm.fraction_spacer": "分馏塔分隔器",
+  "block.hbm.machine_hephaestus": "地热换热器",
+  "container.vacuumDistill": "真空炼油厂"
 }

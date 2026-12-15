@@ -3589,5 +3589,11 @@
   "block.hbm.plushie_yomi": "Yomi плюшка",
   "block.hbm.plushie_numbernine": "Number Nine плюшка",
   "block.hbm.plushie_hundun": "Hundun плюшка",
-  "block.hbm.plushie_derg": "Dragon плюшка"
+  "block.hbm.plushie_derg": "Dragon плюшка",
+  "block.hbm.machine_tower_large": "Градирня",
+  "block.hbm.machine_tower_small": "Допоміжна градирня",
+  "block.hbm.machine_vacuum_distill": "Вакуумний нафтопереробний завод",
+  "block.hbm.fraction_spacer": "Розділювач ректифікаційної колони",
+  "block.hbm.machine_hephaestus": "Геотермальний теплообмінник",
+  "container.vacuumDistill": "Вакуумний нафтопереробний завод"
 }

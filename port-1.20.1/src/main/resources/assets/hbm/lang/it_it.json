@@ -3583,5 +3583,11 @@
   "block.hbm.plushie_yomi": "Yomi Plushie",
   "block.hbm.plushie_numbernine": "Number Nine Plushie",
   "block.hbm.plushie_hundun": "Hundun Plushie",
-  "block.hbm.plushie_derg": "Dragon Plushie"
+  "block.hbm.plushie_derg": "Dragon Plushie",
+  "block.hbm.machine_tower_large": "Cooling Tower",
+  "block.hbm.machine_tower_small": "Auxiliary Cooling Tower",
+  "block.hbm.machine_vacuum_distill": "Vacuum Refinery",
+  "block.hbm.fraction_spacer": "Fractioning Tower Separator",
+  "block.hbm.machine_hephaestus": "Geothermal Heat Exchanger",
+  "container.vacuumDistill": "Vacuum Refinery"
 }
