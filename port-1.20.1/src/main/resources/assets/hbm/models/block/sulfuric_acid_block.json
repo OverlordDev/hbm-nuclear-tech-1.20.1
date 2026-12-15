@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "end": "hbm:block/sulfuric_acid_still",
+        "side": "hbm:block/sulfuric_acid_flowing"
+    }
+}

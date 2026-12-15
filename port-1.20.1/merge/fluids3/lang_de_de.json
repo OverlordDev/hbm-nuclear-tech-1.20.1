@@ -1,0 +1,17 @@
+{
+    "block.hbm.acid_block": "Säure",
+    "block.hbm.toxic_block": "Stereotypischer grüner Schleim",
+    "block.hbm.sulfuric_acid_block": "Schwefelsäure",
+    "block.hbm.schrabidic_block": "Schrabidische Säure",
+    "block.hbm.mud_block": "Giftiger Schlamm",
+    "block.hbm.corium_block": "Corium",
+    "block.hbm.rad_lava_block": "Volcanic Lava",
+    "block.hbm.volcanic_lava_block": "Vulkanische Lava",
+    "block.hbm.ore_sellafield_diamond": "Sellafit-Diamanterz",
+    "block.hbm.ore_sellafield_emerald": "Sellafit-Smaragderz",
+    "block.hbm.ore_sellafield_radgem": "Sellafite-Edelsteinerz",
+    "block.hbm.ore_sellafield_uranium_scorched": "Verschmortes Sellafit-Uranerz",
+    "block.hbm.ore_sellafield_schrabidium": "Sellafit-Schrabidiumerz",
+    "death.attack.mudPoisoning": "%1$s starb an Giftschlamm.",
+    "achievement.sulfuric": "I should not have dipped my balls in sulfuric acid."
+}

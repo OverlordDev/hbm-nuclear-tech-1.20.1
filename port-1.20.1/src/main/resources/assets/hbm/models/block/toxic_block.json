@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "end": "hbm:block/toxic_still",
+        "side": "hbm:block/toxic_flowing"
+    }
+}

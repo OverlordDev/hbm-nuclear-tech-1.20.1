@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "hbm:radiation",
+    "hbm:mud_poisoning",
     "hbm:euthanized",
     "hbm:taint",
     "hbm:cloud",

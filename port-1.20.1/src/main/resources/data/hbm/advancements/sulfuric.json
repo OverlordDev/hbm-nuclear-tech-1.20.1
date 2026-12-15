@@ -1,0 +1,12 @@
+{
+    "display": {
+        "icon": { "item": "minecraft:slime_ball" },
+        "title": { "translate": "achievement.sulfuric" },
+        "description": { "text": "" },
+        "frame": "challenge",
+        "hidden": true
+    },
+    "criteria": {
+        "dissolve": { "trigger": "minecraft:impossible" }
+    }
+}

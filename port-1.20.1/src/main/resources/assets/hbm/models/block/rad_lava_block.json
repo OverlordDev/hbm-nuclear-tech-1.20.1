@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "end": "hbm:block/rad_lava_still",
+        "side": "hbm:block/rad_lava_flowing"
+    }
+}

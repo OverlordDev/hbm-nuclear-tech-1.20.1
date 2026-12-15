@@ -1,0 +1,17 @@
+{
+    "block.hbm.acid_block": "酸",
+    "block.hbm.toxic_block": "绿色软泥",
+    "block.hbm.sulfuric_acid_block": "硫酸",
+    "block.hbm.schrabidic_block": "Sa酸",
+    "block.hbm.mud_block": "毒泥",
+    "block.hbm.corium_block": "堆芯熔融物",
+    "block.hbm.rad_lava_block": "放射性火山熔岩",
+    "block.hbm.volcanic_lava_block": "火山熔岩",
+    "block.hbm.ore_sellafield_diamond": "放射性熔融钻石矿",
+    "block.hbm.ore_sellafield_emerald": "放射性熔融绿宝石矿",
+    "block.hbm.ore_sellafield_radgem": "富含宝石的放射性熔融物",
+    "block.hbm.ore_sellafield_uranium_scorched": "放射性熔融烧焦铀矿",
+    "block.hbm.ore_sellafield_schrabidium": "放射性熔融Sa326矿石",
+    "death.attack.mudPoisoning": "%1$s 死于毒泥浆中",
+    "achievement.sulfuric": "我不应该把蛋蛋浸在硫酸里的。"
+}
