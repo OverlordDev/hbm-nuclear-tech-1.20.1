@@ -1,0 +1,31 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ammo_arty"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:ammo_arty_phosgene"
+  },
+  "duration": 100,
+  "power": 1000,
+  "fluid_input": {
+    "fluid": "PHOSGENE",
+    "amount": 4000
+  }
+}

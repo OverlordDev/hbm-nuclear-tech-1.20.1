@@ -1,0 +1,42 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_cmbsteel"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_spark_mix"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:pellet_charged"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip_quantum"
+      },
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "hbm:battery_pack_capacitor_spark"
+  },
+  "duration": 100,
+  "power": 100000,
+  "fluid_input": {
+    "fluid": "PERFLUOROMETHYL_COLD",
+    "amount": 8000
+  },
+  "fluid_output": {
+    "fluid": "PERFLUOROMETHYL",
+    "amount": 8000
+  }
+}

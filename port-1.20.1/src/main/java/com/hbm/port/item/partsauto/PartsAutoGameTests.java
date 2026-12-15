@@ -166,12 +166,12 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void assemblyRecipesUnblocked(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 240) {
-            helper.fail("Expected 240 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 523) {
+            helper.fail("Expected 523 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 237) {
-            helper.fail("Expected 237 plate-pool available recipes, got "
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 520) {
+            helper.fail("Expected 520 plate-pool available recipes, got "
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size());
             return;
         }

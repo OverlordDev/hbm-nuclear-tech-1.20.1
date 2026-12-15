@@ -1,0 +1,20 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:fluid_pack_full"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:fluid_pack_empty"
+  },
+  "duration": 40,
+  "power": 100,
+  "fluid_output": {
+    "fluid": "NITAN",
+    "amount": 32000
+  }
+}

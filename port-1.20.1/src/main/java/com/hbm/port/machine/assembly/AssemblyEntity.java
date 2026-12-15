@@ -1,6 +1,10 @@
 package com.hbm.port.machine.assembly;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.machine.ShortSync;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -36,15 +40,18 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
 /**
  * Port of {@code TileEntityMachineAssemblyMachine}. Slots, power accounting, progress, upgrade
  * math, output blocking, blueprint-pool gating and the sided automation rules are taken from the
- * original. The original multiblock's ports and the wall charger item are not part of this port
- * (the machine is a single block and the battery slot is inert).
+ * original, including its 4,000 mB input/output tanks ({@code ModuleMachineAssembler.setupTanks}
+ * conformance and the {@code max(fill, 2 x recipe amount, 4_000)} resize; fluids are consumed
+ * and produced once per completed operation). The original multiblock's ports and the wall
+ * charger item are not part of this port (the machine is a single block and the battery slot
+ * is inert); fluid ducts reach the single block's tanks directly.
  *
  * <p>The original recipe is selected manually in {@code GUIScreenRecipeSelector}. This port keeps
  * the stored recipe and the blueprint pool rule, and provides a deterministic cycle button at the
  * original selector position; the first recipe of a freshly inserted blueprint pool is selected
  * automatically so a blueprint alone is enough to start.</p>
  */
-public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider {
+public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, WorldlyContainer, MenuProvider {
     public static final int SLOT_BATTERY = 0;
     public static final int SLOT_BLUEPRINT = 1;
     public static final int SLOT_UPGRADE = 2;
@@ -53,9 +60,22 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
     public static final int SLOT_OUTPUT = 16;
     public static final int SLOT_COUNT = 17;
     public static final long BASE_MAX_POWER = 100_000L;
-    public static final int DATA_COUNT = 8;
+    /** {@code new FluidTank(Fluids.NONE, 4_000)} for both recipe tanks. */
+    public static final int TANK_CAPACITY = 4_000;
+    public static final int DATA_INPUT_FILL = 8;
+    public static final int DATA_INPUT_TYPE = 9;
+    public static final int DATA_OUTPUT_FILL = 10;
+    public static final int DATA_OUTPUT_TYPE = 11;
+    public static final int DATA_COUNT = 12;
     /** Original slots_io = 4..16; the battery, blueprint and upgrade slots are not automation-accessible. */
     private static final int[] SLOTS_IO = {4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16};
+
+    /** {@code inputTank}: the recipe fluid input, conformed every tick to the selected recipe. */
+    public final HbmFluidTank inputTank = new HbmFluidTank(HbmFluids.NONE, TANK_CAPACITY);
+    /** {@code outputTank}: the recipe fluid output, conformed every tick to the selected recipe. */
+    public final HbmFluidTank outputTank = new HbmFluidTank(HbmFluids.NONE, TANK_CAPACITY);
+    private final HbmFluidTank[] inputTanks = {inputTank};
+    private final HbmFluidTank[] outputTanks = {outputTank};
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
     private long power;
@@ -79,6 +99,10 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
                 case 5 -> ShortSync.high(maxPowerBits);
                 case 6 -> recipeIndex();
                 case 7 -> availableRecipes().size();
+                case DATA_INPUT_FILL -> inputTank.getFill();
+                case DATA_INPUT_TYPE -> inputTank.getTankType().getId();
+                case DATA_OUTPUT_FILL -> outputTank.getFill();
+                case DATA_OUTPUT_TYPE -> outputTank.getTankType().getId();
                 default -> 0;
             };
         }
@@ -138,12 +162,40 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
             return false;
         }
 
+        setupTanks(selected);
+
         if (selected != null && canProcess(selected, speed, powerMultiplier)) {
             process(selected, speed, powerMultiplier);
             return true;
         }
         progress = 0D;
         return false;
+    }
+
+    /**
+     * {@code ModuleMachineAssembler.setupTanks}: conform both tanks to the recipe fluids
+     * (pressure 0, a type change voids the tank) and resize a used tank to
+     * {@code max(fill, 2 x recipe amount, 4_000)}; an unused tank is reset.
+     */
+    private void setupTanks(@Nullable AssemblyRecipe selected) {
+        if (selected == null) return;
+        conform(inputTank, selected.inputFluid());
+        conform(outputTank, selected.outputFluid());
+        if (selected.inputFluid() != null) {
+            inputTank.changeTankSize(Math.max(Math.max(inputTank.getFill(), selected.inputFluidAmount() * 2), TANK_CAPACITY));
+        }
+        if (selected.outputFluid() != null) {
+            outputTank.changeTankSize(Math.max(Math.max(outputTank.getFill(), selected.outputFluidAmount() * 2), TANK_CAPACITY));
+        }
+    }
+
+    private static void conform(HbmFluidTank tank, @Nullable HbmFluid fluid) {
+        if (fluid == null) {
+            tank.resetTank();
+            return;
+        }
+        tank.setTankType(fluid);
+        tank.withPressure(0);
     }
 
     /** ModuleMachineBase.canProcess, including the original auto-switch group restart. */
@@ -170,18 +222,20 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
     private boolean hasInput(AssemblyRecipe selected) {
         int count = Math.min(selected.inputCount(), INPUT_COUNT);
         for (int i = 0; i < count; i++) {
-            ItemStack stack = items.get(SLOT_INPUT + i);
-            if (stack.getCount() < selected.count(i) || !selected.input(i).test(stack)) return false;
+            if (!selected.matchesInput(i, items.get(SLOT_INPUT + i), true)) return false;
         }
-        return true;
+        return selected.inputFluid() == null || inputTank.getFill() >= selected.inputFluidAmount();
     }
 
     private boolean canFitOutput(AssemblyRecipe selected) {
         ItemStack existing = items.get(SLOT_OUTPUT);
-        if (existing.isEmpty()) return true;
-        ItemStack single = selected.output();
-        if (!ItemStack.isSameItemSameTags(existing, single)) return false;
-        return existing.getCount() + single.getCount() <= existing.getMaxStackSize();
+        if (!existing.isEmpty()) {
+            ItemStack single = selected.output();
+            if (!ItemStack.isSameItemSameTags(existing, single)) return false;
+            if (existing.getCount() + single.getCount() > existing.getMaxStackSize()) return false;
+        }
+        return selected.outputFluid() == null
+                || outputTank.getFill() + selected.outputFluidAmount() <= outputTank.getMaxFill();
     }
 
     private void process(AssemblyRecipe selected, double speed, double powerMultiplier) {
@@ -204,6 +258,9 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
             stack.shrink(selected.count(i));
             if (stack.isEmpty()) items.set(SLOT_INPUT + i, ItemStack.EMPTY);
         }
+        if (selected.inputFluid() != null) {
+            inputTank.setFill(inputTank.getFill() - selected.inputFluidAmount());
+        }
     }
 
     private void produceItem(AssemblyRecipe selected) {
@@ -211,6 +268,9 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
         ItemStack existing = items.get(SLOT_OUTPUT);
         if (existing.isEmpty()) items.set(SLOT_OUTPUT, output);
         else existing.grow(output.getCount());
+        if (selected.outputFluid() != null) {
+            outputTank.setFill(outputTank.getFill() + selected.outputFluidAmount());
+        }
     }
 
     private int upgradeLevel(MachineUpgradeItem.UpgradeType type) {
@@ -300,6 +360,11 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
     @Override public void setPower(long power) { this.power = power; }
     @Override public long getMaxPower() { return maxPower; }
 
+    /** Original {@code getAllTanks}: the input tank, then the output tank. */
+    @Override public HbmFluidTank[] getAllTanks() { return new HbmFluidTank[]{inputTank, outputTank}; }
+    @Override public HbmFluidTank[] getReceivingTanks() { return inputTanks; }
+    @Override public HbmFluidTank[] getSendingTanks() { return outputTanks; }
+
     @Override public boolean isLoaded() { return loaded && !isRemoved() && level != null; }
     @Override public void onChunkUnloaded() { loaded = false; super.onChunkUnloaded(); }
     @Override public void setRemoved() { loaded = false; super.setRemoved(); }
@@ -334,7 +399,7 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
         int index = slot - SLOT_INPUT;
         int count = Math.min(selected.inputCount(), INPUT_COUNT);
         for (int i = 0; i < count; i++) {
-            if (i == index && selected.input(i).test(stack)) return true;
+            if (i == index && selected.matchesInput(i, stack, false)) return true;
         }
         if (selected.group() != null && index == 0) {
             for (AssemblyRecipe next : AssemblyRecipes.inGroup(level, selected.group())) {
@@ -360,6 +425,8 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
     @Override public void load(CompoundTag tag) {
         super.load(tag);
         ContainerHelper.loadAllItems(tag, items);
+        inputTank.readFromNBT(tag, "i");
+        outputTank.readFromNBT(tag, "o");
         power = tag.getLong("power");
         maxPower = tag.contains("maxPower") ? tag.getLong("maxPower") : BASE_MAX_POWER;
         progress = tag.getDouble("progress");
@@ -369,6 +436,8 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         ContainerHelper.saveAllItems(tag, items);
+        inputTank.writeToNBT(tag, "i");
+        outputTank.writeToNBT(tag, "o");
         tag.putLong("power", power);
         tag.putLong("maxPower", maxPower);
         tag.putDouble("progress", progress);
@@ -377,6 +446,8 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
 
     @Override public CompoundTag getUpdateTag() {
         CompoundTag tag = new CompoundTag();
+        inputTank.writeToNBT(tag, "i");
+        outputTank.writeToNBT(tag, "o");
         tag.putLong("power", power);
         tag.putLong("maxPower", maxPower);
         tag.putDouble("progress", progress);
@@ -386,6 +457,8 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, Worl
     }
 
     @Override public void handleUpdateTag(CompoundTag tag) {
+        inputTank.readFromNBT(tag, "i");
+        outputTank.readFromNBT(tag, "o");
         power = tag.getLong("power");
         maxPower = tag.getLong("maxPower");
         progress = tag.getDouble("progress");

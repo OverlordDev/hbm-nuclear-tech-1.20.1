@@ -1,5 +1,6 @@
 package com.hbm.port.machine.assembly;
 
+import com.hbm.port.api.fluid.HbmFluids;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -11,7 +12,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.level.Level;
 
-/** Port of {@code GUIMachineAssemblyMachine}: 176 x 256, power bar and 70 px progress bar. */
+/**
+ * Port of {@code GUIMachineAssemblyMachine}: 176 x 256, power bar, 70 px progress bar and the
+ * two 52 x 16 tank gauges at (8, 115) and (80, 115), filled with the tank colour in place of
+ * the original fluid texture atlas.
+ */
 public class AssemblyScreen extends AbstractContainerScreen<AssemblyMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_assembly_machine.png");
 
@@ -46,6 +51,19 @@ public class AssemblyScreen extends AbstractContainerScreen<AssemblyMenu> {
 
         AssemblyRecipe selected = selectedRecipe();
         if (selected != null) graphics.renderItem(selected.output(), leftPos + 8, topPos + 126);
+
+        drawTank(graphics, 8, menu.inputTankFill(), menu.inputTankTypeId());
+        drawTank(graphics, 80, menu.outputTankFill(), menu.outputTankTypeId());
+    }
+
+    /** Horizontal gauge: a colour fill over the original 52 x 16 window. */
+    private void drawTank(GuiGraphics graphics, int x, int fill, int typeId) {
+        int width = Math.round(Math.max(0, Math.min(AssemblyEntity.TANK_CAPACITY, fill))
+                * (float) 52 / AssemblyEntity.TANK_CAPACITY);
+        if (width > 0) {
+            int color = 0xFF000000 | HbmFluids.fromId(typeId).getColor();
+            graphics.fill(leftPos + x, topPos + 115, leftPos + x + width, topPos + 115 + 16, color);
+        }
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -57,6 +75,16 @@ public class AssemblyScreen extends AbstractContainerScreen<AssemblyMenu> {
             graphics.renderTooltip(font, Component.literal(shortNumber(menu.power()) + "/" + shortNumber(menu.maxPower()) + "HE"), mouseX, mouseY);
         }
 
+        if (isHovering(8, 115, 52, 16, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(font, List.of(
+                    Component.literal(HbmFluids.fromId(menu.inputTankTypeId()).getName()),
+                    Component.literal(menu.inputTankFill() + "/" + AssemblyEntity.TANK_CAPACITY + " mB")), mouseX, mouseY);
+        }
+        if (isHovering(80, 115, 52, 16, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(font, List.of(
+                    Component.literal(HbmFluids.fromId(menu.outputTankTypeId()).getName()),
+                    Component.literal(menu.outputTankFill() + "/" + AssemblyEntity.TANK_CAPACITY + " mB")), mouseX, mouseY);
+        }
         if (isHovering(7, 125, 18, 18, mouseX, mouseY)) {
             AssemblyRecipe selected = selectedRecipe();
             if (selected == null) {

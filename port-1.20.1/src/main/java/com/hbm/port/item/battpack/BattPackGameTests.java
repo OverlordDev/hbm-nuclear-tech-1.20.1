@@ -416,10 +416,19 @@ public class BattPackGameTests {
                 || !teleporter.output().is(item(helper, "machine_teleporter"))) {
             helper.fail("ass.teleporter is wrong"); return;
         }
-        // Spark stays unported: the assembly serializer has no fluid fields for its
-        // perfluoromethyl inputs, even though the CMB cast plate now exists.
-        if (assembly(helper, "battery_pack_capacitor_spark") != null) {
-            helper.fail("A still-blocked capacitor assembly recipe was added"); return;
+        // Spark was ported by asmfluid1 once the assembly serializer gained fluid fields.
+        AssemblyRecipe spark = assembly(helper, "battery_pack_capacitor_spark");
+        if (spark == null || spark.duration() != 100 || spark.power() != 100_000L
+                || spark.inputCount() != 4 || spark.count(0) != 12
+                || spark.count(1) != 32 || spark.count(2) != 32 || spark.count(3) != 16
+                || !spark.input(0).test(new ItemStack(item(helper, "plate_cast_combine_steel")))
+                || !spark.input(1).test(new ItemStack(item(helper, "powder_spark_mix")))
+                || !spark.input(2).test(new ItemStack(item(helper, "pellet_charged")))
+                || !spark.input(3).test(new ItemStack(item(helper, "circuit_chip_quantum")))
+                || spark.inputFluid() != HbmFluids.PERFLUOROMETHYL_COLD || spark.inputFluidAmount() != 8_000
+                || spark.outputFluid() != HbmFluids.PERFLUOROMETHYL || spark.outputFluidAmount() != 8_000
+                || !spark.output().is(BattPackRegistration.BATTERY_PACK_CAPACITOR_SPARK.get())) {
+            helper.fail("ass.capacitorspark is wrong"); return;
         }
         helper.succeed();
     }

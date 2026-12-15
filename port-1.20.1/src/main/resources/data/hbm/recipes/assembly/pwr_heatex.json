@@ -18,5 +18,9 @@
     "item": "hbm:pwr_heatex"
   },
   "duration": 200,
-  "power": 500
+  "power": 500,
+  "fluid_input_ex": {
+    "fluid": "PERFLUOROMETHYL",
+    "amount": 4000
+  }
 }
