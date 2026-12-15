@@ -1,5 +1,6 @@
 package com.hbm.port.machine.converters;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -45,7 +46,7 @@ import net.minecraft.world.phys.Vec3;
  * port has no packet overlay layer; the block is a single cell instead of the original three-cell
  * {@code BlockDummyable} pipe, whose two dummy cells carry no ports in the original anyway.</p>
  */
-public class MachineDrainEntity extends BlockEntity implements IFluidStandardReceiver {
+public class MachineDrainEntity extends BlockEntity implements IFluidStandardReceiver, IFluidCopiable{
     /** {@code new FluidTank(Fluids.NONE, 2_000)}. */
     public static final int TANK_CAPACITY = 2_000;
     /** {@code worldObj.newExplosion(..., 10F, true, true)}. */

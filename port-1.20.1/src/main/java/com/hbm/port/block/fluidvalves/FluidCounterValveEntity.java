@@ -1,5 +1,6 @@
 package com.hbm.port.block.fluidvalves;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidPipe;
@@ -38,7 +39,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code getCurrentCounter} are public API and {@link FluidCounterValveBlock} adds a documented
  * plain-right-click toggle that calls {@code setState} (no original value is changed).</p>
  */
-public class FluidCounterValveEntity extends BlockEntity implements IFluidPipe {
+public class FluidCounterValveEntity extends BlockEntity implements IFluidPipe, IFluidCopiable{
     public static final String NBT_TYPE = "type";
     public static final String NBT_COUNTER = "counter";
 
@@ -153,6 +154,17 @@ public class FluidCounterValveEntity extends BlockEntity implements IFluidPipe {
 
     @Override public boolean canConnect(HbmFluid type, Direction side) {
         return side != null && this.isOpen() && !this.type.isNone() && type == this.type;
+    }
+
+    /// COPY TOOL ///
+
+    /** Inherited {@code TileEntityPipeBaseNT.getFluidIDToCopy}. */
+    @Override public int[] getFluidIDToCopy() { return new int[]{this.type.getId()}; }
+
+    /** Inherited {@code TileEntityPipeBaseNT.pasteSettings}. */
+    @Override public void pasteSettings(CompoundTag nbt, int index, Level level,
+            @Nullable net.minecraft.world.entity.player.Player player, BlockPos pos) {
+        FluidValves.pastePipeType(level, pos, player, nbt, index, this);
     }
 
     @Nullable public FluidNode getNode() {

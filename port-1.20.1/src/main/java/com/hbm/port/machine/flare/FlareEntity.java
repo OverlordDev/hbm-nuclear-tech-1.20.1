@@ -1,5 +1,6 @@
 package com.hbm.port.machine.flare;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -57,7 +58,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * both the vent and burn paths; the trait's radiation release half is still omitted. NBT keeps
  * the original {@code powerTime}, {@code gas}, {@code isOn} and {@code doesBurn} keys.</p>
  */
-public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyProvider {
+public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyProvider, IFluidCopiable{
     /** {@code TileEntityMachineGasFlare.maxPower}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code new FluidTank(Fluids.GAS, 64000)}. */
@@ -263,6 +264,27 @@ public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuPr
 
     @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return this.tanks; }
+
+    /// COPY TOOL ///
+
+    /** Original {@code getSettings}: gas id, flow valve and ignition. */
+    @Override public CompoundTag getSettings(net.minecraft.world.level.Level level, BlockPos pos) {
+        CompoundTag tag = new CompoundTag();
+        tag.putIntArray("fluidID", new int[]{this.tank.getTankType().getId()});
+        tag.putBoolean("isOn", this.isOn);
+        tag.putBoolean("doesBurn", this.doesBurn);
+        return tag;
+    }
+
+    /** Original {@code pasteSettings}; the index guard only stops hand-crafted tags crashing. */
+    @Override public void pasteSettings(CompoundTag nbt, int index, net.minecraft.world.level.Level level,
+            @Nullable Player player, BlockPos pos) {
+        int[] ids = nbt.getIntArray("fluidID");
+        if (index < 0 || index >= ids.length) return;
+        this.tank.setTankType(HbmFluids.fromId(ids[index]));
+        if (nbt.contains("isOn")) this.isOn = nbt.getBoolean("isOn");
+        if (nbt.contains("doesBurn")) this.doesBurn = nbt.getBoolean("doesBurn");
+    }
 
     /** {@code TileEntityMachineGasFlare.getFluidPriority()}. */
     @Override public ConnectionPriority getFluidPriority() { return ConnectionPriority.LOW; }

@@ -1,5 +1,6 @@
 package com.hbm.port.machine.autosawicf;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardReceiver;
@@ -51,7 +52,7 @@ import net.minecraftforge.common.IPlantable;
  * saw blade is a fixed part of the original OBJ model with no item and no durability, so there is
  * no blade wear to transfer; the fuel is the only consumable.</p>
  */
-public class AutosawEntity extends BlockEntity implements IFluidStandardReceiver {
+public class AutosawEntity extends BlockEntity implements IFluidStandardReceiver, IFluidCopiable{
     public static final int MIN_DIST = 2;
     public static final int MAX_DIST = 9;
     public static final int FELL_HORIZONTAL_RANGE = 10;

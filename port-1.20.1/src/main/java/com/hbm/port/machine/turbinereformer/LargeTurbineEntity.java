@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turbinereformer;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -55,7 +56,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * instead of {@code networkPackNT}; the audio loop, {@code IFluidCopiable}, OpenComputers,
  * {@code IInfoProviderEC} and the {@code getRenderBoundingBox} override are not ported.</p>
  */
-public class LargeTurbineEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyProvider {
+public class LargeTurbineEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
     /** {@code TileEntityMachineLargeTurbine.maxPower}. */
     public static final long MAX_POWER = 100_000_000L;
     /** {@code TileEntityMachineLargeTurbine.inputTankSize}. */

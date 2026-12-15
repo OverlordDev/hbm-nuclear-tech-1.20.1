@@ -1,5 +1,6 @@
 package com.hbm.port.machine.welder;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -47,7 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the client particle packet, the TESR/animation, the upgrade info provider and
  * {@code IFluidCopiable}.</p>
  */
-public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver {
+public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code new FluidTank(Fluids.NONE, 24_000)}. */
     public static final int TANK_CAPACITY = 24_000;
     /** {@code maxPower = 2_000} before the first tick. */

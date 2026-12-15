@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardSender;
@@ -42,7 +43,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the {@code block_steel_machine} cube; and the upgrade info panel/energy-control hooks are not
  * ported.</p>
  */
-public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardSender, IEnergyReceiver {
+public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardSender, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code usageBase}. */

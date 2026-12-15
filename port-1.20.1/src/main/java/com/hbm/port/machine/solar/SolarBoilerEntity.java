@@ -1,5 +1,6 @@
 package com.hbm.port.machine.solar;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.fluid.HbmFluidTank;
@@ -35,7 +36,7 @@ import net.minecraft.world.phys.AABB;
  * <p>NBT uses the original {@code water} and {@code steam} tank keys. The heat buffer is not saved
  * by the original (it is drained every tick), so it is not saved here either.</p>
  */
-public class SolarBoilerEntity extends BlockEntity implements IFluidStandardTransceiver {
+public class SolarBoilerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
     /** {@code new FluidTank(Fluids.WATER, 100)}. */
     public static final int WATER_CAPACITY = 100;
     /** {@code new FluidTank(Fluids.STEAM, 10_000)}. */

@@ -1,5 +1,6 @@
 package com.hbm.port.block.legacy3;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -26,7 +27,7 @@ import net.minecraftforge.common.util.LazyOptional;
  * NBT keys. The client rotor/audio animation is not synced in this slice; server mechanics are
  * complete.
  */
-public class ChungusEntity extends BlockEntity implements IFluidStandardTransceiver, IEnergyProvider {
+public class ChungusEntity extends BlockEntity implements IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
     /** {@code TileEntityChungus.inputTankSize}. */
     public static final int INPUT_TANK_SIZE = 1_000_000_000;
     /** {@code TileEntityChungus.outputTankSize}. */

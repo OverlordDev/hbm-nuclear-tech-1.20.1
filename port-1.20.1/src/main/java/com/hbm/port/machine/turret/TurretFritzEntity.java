@@ -1,7 +1,9 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_NoID;
 import com.hbm.port.api.fluid.trait.FT_Flammable;
 import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Liquid;
 import com.hbm.port.fluid.HbmFluidTank;
@@ -36,7 +38,7 @@ import net.minecraft.world.phys.Vec3;
  * it and one {@code ammo_flame_diesel} item converts into 1,000 mB. The tank is saved under the
  * original {@code diesel} prefix.</p>
  */
-public class TurretFritzEntity extends TurretEntity {
+public class TurretFritzEntity extends TurretEntity implements IFluidCopiable {
     public static final long MAX_POWER = 10_000L;
     public static final double BARREL = 2.25D;
     public static final int TANK_CAPACITY = 16_000;
@@ -48,6 +50,11 @@ public class TurretFritzEntity extends TurretEntity {
     public static final float MAX_HEAT_MULT = 20F;
 
     public final HbmFluidTank tank = new HbmFluidTank(HbmFluids.DIESEL, TANK_CAPACITY);
+
+    /** Original default over the own tank; paste stays a no-op (receiver-only original). */
+    @Override public int[] getFluidIDToCopy() {
+        return tank.getTankType().hasTrait(FT_NoID.class) ? new int[0] : new int[]{tank.getTankType().getId()};
+    }
 
     public TurretFritzEntity(BlockPos pos, BlockState state) {
         this(Turret2Registration.TURRET_FRITZ_ENTITY.get(), pos, state);

@@ -1,5 +1,6 @@
 package com.hbm.port.block.powergen2;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -19,7 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class Engine extends BlockEntity implements IEnergyProvider, IFluidStandardTransceiver {
+final class Engine extends BlockEntity implements IEnergyProvider, IFluidStandardTransceiver, IFluidCopiable{
     final Machine kind;
     final HbmFluidTank[] tanks;
     long power;
@@ -159,6 +160,17 @@ final class Engine extends BlockEntity implements IEnergyProvider, IFluidStandar
     @Override public HbmFluidTank[] getAllTanks() { return tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return tanks.length == 0 ? tanks : new HbmFluidTank[]{tanks[0]}; }
     @Override public HbmFluidTank[] getSendingTanks() { return tanks.length == 0 ? tanks : new HbmFluidTank[]{tanks[1]}; }
+
+    /// COPY TOOL ///
+
+    /** Only the steam engine was copiable in the original; the stirling kinds copy nothing. */
+    @Override public int[] getFluidIDToCopy() {
+        return kind == Machine.STEAM ? IFluidCopiable.super.getFluidIDToCopy() : new int[0];
+    }
+
+    @Override public CompoundTag getSettings(Level level, BlockPos pos) {
+        return kind == Machine.STEAM ? IFluidCopiable.super.getSettings(level, pos) : null;
+    }
 
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);

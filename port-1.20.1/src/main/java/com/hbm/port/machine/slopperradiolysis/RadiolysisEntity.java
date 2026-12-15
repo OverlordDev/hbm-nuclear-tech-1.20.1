@@ -1,5 +1,6 @@
 package com.hbm.port.machine.slopperradiolysis;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -48,7 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * battery items from the internal buffer exactly like {@code Library.chargeItemsFromTE}.</p>
  */
 public class RadiolysisEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardTransceiver, IEnergyProvider {
+        IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
     /** {@code maxPower = 1_000_000}. */
     public static final int MAX_POWER = 1_000_000;
     /** {@code power += heat * 10}. */

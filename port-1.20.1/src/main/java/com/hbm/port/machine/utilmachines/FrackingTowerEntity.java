@@ -1,5 +1,6 @@
 package com.hbm.port.machine.utilmachines;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -46,7 +47,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * ported, and the battery slot is inert because the port has no battery item API.</p>
  */
 public class FrackingTowerEntity extends BlockEntity
-        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower}. */
     public static final long MAX_POWER = 5_000_000L;
     /** {@code consumption}. */

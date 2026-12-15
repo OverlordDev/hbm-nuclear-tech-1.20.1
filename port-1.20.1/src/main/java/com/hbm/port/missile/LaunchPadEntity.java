@@ -1,5 +1,6 @@
 package com.hbm.port.missile;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -55,7 +56,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * {@code KEROSENE_REFORM} as absent, so the two unported fuel sides use {@code KEROSENE}; the
  * missile fuel enum, capacities and amounts stay original.</p>
  */
-public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardReceiver, WorldlyContainer, MenuProvider, PadTargetHolder {
+public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardReceiver, WorldlyContainer, MenuProvider, PadTargetHolder, IFluidCopiable{
     public static final int SLOT_MISSILE = 0;
     public static final int SLOT_DESIGNATOR = 1;
     public static final int SLOT_BATTERY = 2;

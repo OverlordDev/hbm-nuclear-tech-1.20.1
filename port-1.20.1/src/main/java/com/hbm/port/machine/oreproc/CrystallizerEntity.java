@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oreproc;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -54,7 +55,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * eight {@code TileEntityProxyCombo} port cells (the core carries the networks), the ladder flag
  * for players standing in the column and {@code IFluidCopiable}.</p>
  */
-public class CrystallizerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver {
+public class CrystallizerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable{
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_BATTERY = 1;
     public static final int SLOT_OUTPUT = 2;

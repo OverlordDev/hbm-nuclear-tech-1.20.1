@@ -1,5 +1,6 @@
 package com.hbm.port.machine.condenser;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -34,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the WATER output tank and {@code power} for the buffer. The transient {@code age},
  * {@code waterTimer} and {@code throughput} are not saved, exactly like the original.</p>
  */
-public class CondenserPoweredEntity extends BlockEntity implements IFluidStandardTransceiver, IEnergyReceiver {
+public class CondenserPoweredEntity extends BlockEntity implements IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code TileEntityCondenserPowered.maxPower}, a config value in the original. */
     public static long maxPower = 10_000_000L;
     /** {@code TileEntityCondenserPowered.inputTankSizeP}, a config value in the original. */

@@ -1,5 +1,6 @@
 package com.hbm.port.machine.workshop;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -53,7 +54,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * the TESR and the upgrade info provider.</p>
  */
 public class SolderingStationEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardReceiver, IEnergyReceiver {
+        IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code new FluidTank(Fluids.NONE, 8_000)}. */
     public static final int TANK_CAPACITY = 8_000;
     /** {@code maxPower = 2_000} before the first tick. */

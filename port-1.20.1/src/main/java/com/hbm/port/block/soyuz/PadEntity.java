@@ -1,5 +1,6 @@
 package com.hbm.port.block.soyuz;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -20,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraftforge.registries.ForgeRegistries;
 
-class PadEntity extends SoyuzInventory implements IEnergyReceiver, IFluidStandardReceiver {
+class PadEntity extends SoyuzInventory implements IEnergyReceiver, IFluidStandardReceiver, IFluidCopiable{
     final float[] positions, previous, target, speed;
     final HbmFluidTank[] tanks;
     long power;

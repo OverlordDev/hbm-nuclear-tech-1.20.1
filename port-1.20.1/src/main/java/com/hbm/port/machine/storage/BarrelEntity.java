@@ -1,5 +1,6 @@
 package com.hbm.port.machine.storage;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -46,7 +47,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * slot 0, which is still consumed into slot 1 exactly like {@code FluidTank.setType(0, 1, ...)}.
  * Fluid interactions are shared with the other barrel materials.</p>
  */
-public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
     /** {@code ModBlocks.barrel_steel}: new BlockFluidBarrel(Material.iron, 16_000). */
     public static final int CAPACITY = 16_000;
     public static final short MODE_RECEIVE = 0;

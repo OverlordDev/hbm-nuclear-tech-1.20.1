@@ -1,5 +1,6 @@
 package com.hbm.port.block.fluidvalves;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidPipe;
@@ -24,7 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * destroys the node when the valve closed, exactly like the original; the next server tick creates
  * the node again once the valve is open (or immediately on the next nodespace pass).</p>
  */
-public class FluidValveEntity extends BlockEntity implements IFluidPipe {
+public class FluidValveEntity extends BlockEntity implements IFluidPipe, IFluidCopiable{
     public static final String NBT_TYPE = "type";
 
     private HbmFluid type = HbmFluids.NONE;
@@ -92,6 +93,17 @@ public class FluidValveEntity extends BlockEntity implements IFluidPipe {
 
     @Override public boolean canConnect(HbmFluid type, Direction side) {
         return side != null && this.isOpen() && !this.type.isNone() && type == this.type;
+    }
+
+    /// COPY TOOL ///
+
+    /** Inherited {@code TileEntityPipeBaseNT.getFluidIDToCopy}. */
+    @Override public int[] getFluidIDToCopy() { return new int[]{this.type.getId()}; }
+
+    /** Inherited {@code TileEntityPipeBaseNT.pasteSettings}. */
+    @Override public void pasteSettings(CompoundTag nbt, int index, Level level,
+            @Nullable net.minecraft.world.entity.player.Player player, BlockPos pos) {
+        FluidValves.pastePipeType(level, pos, player, nbt, index, this);
     }
 
     @Nullable public FluidNode getNode() {

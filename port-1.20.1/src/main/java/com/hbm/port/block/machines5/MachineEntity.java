@@ -1,5 +1,6 @@
 package com.hbm.port.block.machines5;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -12,6 +13,7 @@ import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import java.util.Arrays;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
@@ -24,7 +26,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.registries.ForgeRegistries;
 
-final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver {
+final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable{
     private static final int[] FRACTIONS = {40, 25, 20, 15};
     private static final String[] VACUUM_KEYS = {"input", "heavy", "reformate", "light", "gas"};
     private static final String[] TOWER_KEYS = {"water", "steam"};
@@ -74,6 +76,23 @@ final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluid
     @Override public HbmFluidTank[] getAllTanks() { return tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return receiving; }
     @Override public HbmFluidTank[] getSendingTanks() { return sending; }
+
+    /// COPY TOOL ///
+
+    /** Only the vacuum distiller and the hephaestus were copiable in the original. */
+    private boolean copiableKind() { return vacuum || geo; }
+
+    @Override public int[] getFluidIDToCopy() {
+        return copiableKind() ? IFluidCopiable.super.getFluidIDToCopy() : new int[0];
+    }
+
+    @Override public HbmFluidTank getTankToPaste() {
+        return copiableKind() ? IFluidCopiable.super.getTankToPaste() : null;
+    }
+
+    @Override public CompoundTag getSettings(Level level, BlockPos pos) {
+        return copiableKind() ? IFluidCopiable.super.getSettings(level, pos) : null;
+    }
     @Override public long transferFluid(HbmFluid type, int pressure, long amount) {
         long left = IFluidStandardTransceiver.super.transferFluid(type, pressure, amount);
         if (left != amount) setChanged();

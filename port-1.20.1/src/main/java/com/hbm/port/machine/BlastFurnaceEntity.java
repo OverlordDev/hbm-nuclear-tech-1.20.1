@@ -1,5 +1,6 @@
 package com.hbm.port.machine;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -30,7 +31,7 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
-public class BlastFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class BlastFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
     private final NonNullList<ItemStack> items = NonNullList.withSize(5, ItemStack.EMPTY);
     private final BlastFurnaceProcess process = new BlastFurnaceProcess();
     private LazyOptional<IItemHandlerModifiable>[] itemHandlers = SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);

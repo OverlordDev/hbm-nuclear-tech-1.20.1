@@ -1,5 +1,6 @@
 package com.hbm.port.machine.fluidutil;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -56,7 +57,7 @@ import net.minecraft.world.phys.AABB;
  * provider, {@code IFluidCopiable} and the TESRs are not ported.</p>
  */
 public abstract class CompressorEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardTransceiver, IEnergyReceiver {
+        IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower = 100_000}. */
     public static final long MAX_POWER = 100_000L;
     /** Both {@code new FluidTank(Fluids.NONE, 16_000)} tanks. */
@@ -395,6 +396,35 @@ public abstract class CompressorEntity extends BlockEntity implements WorldlyCon
 
     @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
         if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
+    }
+
+    /// COPY TOOL ///
+
+    /** Original {@code getSettings}: fluid ids plus the input tank pressure. */
+    @Override public CompoundTag getSettings(net.minecraft.world.level.Level level, BlockPos pos) {
+        CompoundTag tag = new CompoundTag();
+        tag.putIntArray("fluidID", getFluidIDToCopy());
+        tag.putInt("compression", this.tanks[0].getPressure());
+        return tag;
+    }
+
+    /** Original {@code pasteSettings}: re-derive the output tank from the compression, then the fluid paste. */
+    @Override public void pasteSettings(CompoundTag nbt, int index, net.minecraft.world.level.Level level,
+            @Nullable Player player, BlockPos pos) {
+        if (nbt.contains("compression")) {
+            int compression = nbt.getInt("compression");
+            if (compression != this.tanks[0].getPressure()) {
+                this.tanks[0].withPressure(compression);
+                CompressorRecipe recipe = CompressorRecipes.get(this.tanks[0].getTankType(), compression);
+                if (recipe == null) {
+                    this.tanks[1].withPressure(compression + 1);
+                } else {
+                    this.tanks[1].withPressure(recipe.outputPressure()).setTankType(recipe.outputType());
+                }
+                this.setChanged();
+            }
+        }
+        IFluidCopiable.super.pasteSettings(nbt, index, level, player, pos);
     }
 
     /** The original base render box; both subclasses override it with their own dimensions. */

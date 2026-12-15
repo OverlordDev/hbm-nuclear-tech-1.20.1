@@ -1,5 +1,6 @@
 package com.hbm.port.machine.utilmachines;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.pollution.PollutionSources;
 import com.hbm.port.pollution.TileEntityMachinePolluting;
@@ -57,7 +58,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * equivalent.</p>
  */
 public class CombinationOvenEntity extends TileEntityMachinePolluting
-        implements WorldlyContainer, MenuProvider, IFluidStandardSender {
+        implements WorldlyContainer, MenuProvider, IFluidStandardSender, IFluidCopiable{
     /** {@code TileEntityFurnaceCombination.processTime}. */
     public static final int PROCESS_TIME = 20_000;
     /** {@code maxHeat}. */
