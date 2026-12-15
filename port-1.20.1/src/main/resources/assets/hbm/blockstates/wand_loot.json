@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "rotation=0": {
+            "model": "hbm:block/wand_loot_0"
+        },
+        "rotation=1": {
+            "model": "hbm:block/wand_loot_1"
+        },
+        "rotation=2": {
+            "model": "hbm:block/wand_loot_2"
+        },
+        "rotation=3": {
+            "model": "hbm:block/wand_loot_3"
+        }
+    }
+}

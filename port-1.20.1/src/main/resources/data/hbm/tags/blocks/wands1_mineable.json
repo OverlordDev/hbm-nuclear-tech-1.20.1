@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:book_guide",
+        "hbm:floodlight",
+        "hbm:wand_jigsaw",
+        "hbm:wand_logic",
+        "hbm:wand_loot",
+        "hbm:wand_structure",
+        "hbm:wand_tandem"
+    ]
+}

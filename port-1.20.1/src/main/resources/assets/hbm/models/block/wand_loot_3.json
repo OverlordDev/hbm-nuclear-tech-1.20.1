@@ -1,0 +1,44 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "top": "hbm:block/wand_loot_top",
+        "side": "hbm:block/wand_loot",
+        "particle": "hbm:block/wand_loot"
+    },
+    "elements": [
+        {
+            "from": [
+                0,
+                0,
+                0
+            ],
+            "to": [
+                16,
+                16,
+                16
+            ],
+            "faces": {
+                "down": {
+                    "texture": "#top",
+                    "rotation": 270
+                },
+                "up": {
+                    "texture": "#top",
+                    "rotation": 270
+                },
+                "north": {
+                    "texture": "#side"
+                },
+                "south": {
+                    "texture": "#side"
+                },
+                "west": {
+                    "texture": "#side"
+                },
+                "east": {
+                    "texture": "#side"
+                }
+            }
+        }
+    ]
+}

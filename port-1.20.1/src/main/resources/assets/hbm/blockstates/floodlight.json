@@ -1,0 +1,64 @@
+{
+    "variants": {
+        "facing=down,horizontal=false": {
+            "model": "hbm:block/floodlight",
+            "x": 180,
+            "y": 0
+        },
+        "facing=down,horizontal=true": {
+            "model": "hbm:block/floodlight",
+            "x": 180,
+            "y": 0
+        },
+        "facing=up,horizontal=false": {
+            "model": "hbm:block/floodlight",
+            "x": 0,
+            "y": 0
+        },
+        "facing=up,horizontal=true": {
+            "model": "hbm:block/floodlight",
+            "x": 0,
+            "y": 0
+        },
+        "facing=north,horizontal=false": {
+            "model": "hbm:block/floodlight",
+            "x": 90,
+            "y": 180
+        },
+        "facing=north,horizontal=true": {
+            "model": "hbm:block/floodlight",
+            "x": 90,
+            "y": 180
+        },
+        "facing=south,horizontal=false": {
+            "model": "hbm:block/floodlight",
+            "x": 90,
+            "y": 0
+        },
+        "facing=south,horizontal=true": {
+            "model": "hbm:block/floodlight",
+            "x": 90,
+            "y": 0
+        },
+        "facing=west,horizontal=false": {
+            "model": "hbm:block/floodlight",
+            "x": 90,
+            "y": 90
+        },
+        "facing=west,horizontal=true": {
+            "model": "hbm:block/floodlight",
+            "x": 90,
+            "y": 90
+        },
+        "facing=east,horizontal=false": {
+            "model": "hbm:block/floodlight",
+            "x": 90,
+            "y": 270
+        },
+        "facing=east,horizontal=true": {
+            "model": "hbm:block/floodlight",
+            "x": 90,
+            "y": 270
+        }
+    }
+}

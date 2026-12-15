@@ -1,0 +1,12 @@
+{
+    "parent": "minecraft:block/cube",
+    "textures": {
+        "down": "hbm:block/wand_tandem_back",
+        "up": "hbm:block/wand_tandem",
+        "north": "hbm:block/wand_tandem_side",
+        "south": "hbm:block/wand_tandem_side",
+        "west": "hbm:block/wand_tandem_top",
+        "east": "hbm:block/wand_tandem_top",
+        "particle": "hbm:block/wand_tandem_back"
+    }
+}

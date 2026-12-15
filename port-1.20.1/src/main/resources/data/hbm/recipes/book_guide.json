@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "IBI",
+        "LBL",
+        "IBI"
+    ],
+    "key": {
+        "B": {
+            "item": "minecraft:book"
+        },
+        "I": {
+            "tag": "forge:dyes/black"
+        },
+        "L": {
+            "tag": "forge:dyes/blue"
+        }
+    },
+    "result": {
+        "item": "hbm:book_guide",
+        "count": 1
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "load=false": {
+            "model": "hbm:block/wand_structure_save"
+        },
+        "load=true": {
+            "model": "hbm:block/wand_structure_load"
+        }
+    }
+}
