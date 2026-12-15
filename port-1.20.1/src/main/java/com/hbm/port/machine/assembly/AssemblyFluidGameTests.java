@@ -246,11 +246,11 @@ public class AssemblyFluidGameTests {
 
     @GameTest(template = "empty", batch = "asmfluid1")
     public static void saveLoadKeepsTanksAndCountsStayExact(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 538
-                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 535) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 547
+                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 544) {
             helper.fail("Assembly counts are " + AssemblyRecipes.all(helper.getLevel()).size() + "/"
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size()
-                    + " instead of 538/535");
+                    + " instead of 547/544");
             return;
         }
         int expensiveOutputs = 0;
@@ -262,8 +262,8 @@ public class AssemblyFluidGameTests {
             helper.fail("Expected the nine exp1 expensive-output assembly recipes, got " + expensiveOutputs);
             return;
         }
-        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/machine_rtg")).isPresent()) {
-            helper.fail("machine_rtg must stay absent");
+        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/machine_rtg")).isEmpty()) {
+            helper.fail("machine_rtg is missing (ported by recipes2b)");
             return;
         }
 

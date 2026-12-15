@@ -147,18 +147,18 @@ public class ExpGameTests {
             helper.fail("ass.explosivelenses1 does not carry the original values"); return;
         }
         List<AssemblyRecipe> available = AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES);
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 538 || available.size() != 535) {
-            helper.fail("Assembly counts are not 538/535"); return;
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 547 || available.size() != 544) {
+            helper.fail("Assembly counts are not 547/544"); return;
         }
         int copper = -1;
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        if (copper != 468) {
-            helper.fail("plate_copper index is " + copper + " instead of 468"); return;
+        if (copper != 477) {
+            helper.fail("plate_copper index is " + copper + " instead of 477"); return;
         }
-        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/mine_naval")).isPresent()) {
-            helper.fail("ass.minenaval must stay absent (not blocked by an exp1 item)"); return;
+        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/mine_naval")).isEmpty()) {
+            helper.fail("ass.minenaval is missing (ported by recipes2b)"); return;
         }
         helper.succeed();
     }
@@ -249,14 +249,16 @@ public class ExpGameTests {
         checkForge(helper, "plsm.dfccorewormhole", "ams_core_wormhole", 50_000_000L, 1_200, 10_000_000L, HbmFluids.ASCHRAB, 16_000, new int[]{1, 32, 16});
         checkForge(helper, "plsm.dfccoreeoh", "ams_core_eyeofharmony", 50_000_000L, 1_200, 10_000_000L, HbmFluids.ASCHRAB, 16_000, new int[]{1, 32, 64, 32});
         checkForge(helper, "plsm.dfccorespark", "ams_core_thingy", 50_000_000L, 1_200, 10_000_000L, HbmFluids.STELLAR_FLUX, 64_000, new int[]{1, 64, 64, 32, 64});
-        for (String absent : new String[]{"plsm.exheavyframe", "plsm.exferroplating", "plsm.explastic", "plsm.bronzetubes"}) {
-            if (FusionForgeRecipes.byName(absent) != null) {
-                helper.fail(absent + " must stay absent (ANY-group input / fluid output)"); return;
+        // The four ANY-group / fluid-output recipes joined the table in the recipes2b slice;
+        // Recipes2bGameTests verifies their exact values.
+        for (String ported : new String[]{"plsm.exheavyframe", "plsm.exferroplating", "plsm.explastic", "plsm.bronzetubes"}) {
+            if (FusionForgeRecipes.byName(ported) == null) {
+                helper.fail(ported + " is missing (ported by recipes2b)"); return;
             }
         }
-        if (FusionForgeRecipes.all().size() != 29
+        if (FusionForgeRecipes.all().size() != 48
                 || FusionForgeRecipes.inGroup(FusionForgeRecipes.GROUP_PLATES).size() != 11) {
-            helper.fail("Plasma forge table/group counts are not 29/11"); return;
+            helper.fail("Plasma forge table/group counts are not 48/11"); return;
         }
         helper.succeed();
     }

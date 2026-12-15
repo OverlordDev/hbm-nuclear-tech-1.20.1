@@ -307,8 +307,8 @@ public class ChemBlkGameTests {
 
     @GameTest(template = "empty", batch = "chemblk1")
     public static void elsewhereRecipesUnblocked(GameTestHelper helper) {
-        if (MixerRecipes.all(helper.getLevel()).size() != 48) {
-            helper.fail("Expected 48 mixer recipes, got " + MixerRecipes.all(helper.getLevel()).size());
+        if (MixerRecipes.all(helper.getLevel()).size() != 50) {
+            helper.fail("Expected 50 mixer recipes, got " + MixerRecipes.all(helper.getLevel()).size());
             return;
         }
         if (!checkLeaded(helper, "petroil_leaded", "PETROIL_LEADED", "PETROIL")) return;

@@ -1,0 +1,28 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:plate_dura_steel"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "tag": "forge:plates/titanium"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "item": "hbm:motor"
+            },
+            "count": 1
+        }
+    ],
+    "output": {
+        "item": "hbm:centrifuge_element"
+    },
+    "duration": 100,
+    "power": 100
+}

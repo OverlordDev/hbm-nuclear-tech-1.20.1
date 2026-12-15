@@ -1,0 +1,38 @@
+{
+  "type": "hbm:soldering",
+  "toppings": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 4
+    }
+  ],
+  "pcb": [
+    {
+      "ingredient": {
+        "item": "hbm:upgrade_template"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_lithium"
+      },
+      "count": 4
+    }
+  ],
+  "solder": [],
+  "output": {
+    "item": "hbm:upgrade_health",
+    "count": 1
+  },
+  "duration": 200,
+  "consumption": 1000
+}

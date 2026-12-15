@@ -64,8 +64,12 @@ public final class BobmazonOffers {
     /**
      * Retained standard offers in original order: torch, MRE, nitra, the two blueprint folders
      * (exp1: subtype 0 is {@code blueprint_folder}, subtype 1 the flattened
-     * {@code blueprint_folder_discover}), geiger counter, jungle sapling. The other 27 standard
-     * entries need items or blocks the port does not have.
+     * {@code blueprint_folder_discover}), geiger counter, jungle sapling. The recipes2b slice
+     * adds the vending machine (source 8 only: the port has the single flattened
+     * {@code vending_machine} block, so source 9 has no distinct item), the five flower offers,
+     * the eight extended-concrete offers, the six snowglobes and the four plushies, whose
+     * flattened port blocks are all registered. The other 3 standard entries need items the
+     * port does not have.
      */
     public static final List<Offer> STANDARD = List.of(
             offer("minecraft:torch", 64, Requirement.NONE, 2, 0, 0),
@@ -74,17 +78,36 @@ public final class BobmazonOffers {
             offer("hbm:blueprint_folder", 1, Requirement.ASSEMBLY, 64, 0, 6),
             offer("hbm:blueprint_folder_discover", 1, Requirement.OIL, 256, 0, 7),
             offer("hbm:geiger_counter", 1, Requirement.NONE, 16, 0, 4),
-            offer("minecraft:jungle_sapling", 1, Requirement.STEEL, 12, 9, 10));
+            offer("hbm:vending_machine", 1, Requirement.CHEMICS, 64, 0, 8),
+            offer("minecraft:jungle_sapling", 1, Requirement.STEEL, 12, 9, 10),
+            offer("hbm:plant_flower", 1, Requirement.STEEL, 16, 5, 11),
+            offer("hbm:plant_flower_tobacco", 1, Requirement.STEEL, 16, 9, 12),
+            offer("hbm:plant_flower_nightshade", 1, Requirement.STEEL, 16, 3, 13),
+            offer("hbm:plant_flower_weed", 1, Requirement.STEEL, 4, 10, 14),
+            offer("hbm:plant_flower_cd0", 1, Requirement.NUCLEAR, 64, 8, 15),
+            offer("hbm:concrete_colored_ext", 16, Requirement.CHEMICS, 4, 0, 16),
+            offer("hbm:concrete_colored_ext_machine_stripe", 16, Requirement.CHEMICS, 4, 0, 16),
+            offer("hbm:concrete_colored_ext_indigo", 16, Requirement.CHEMICS, 4, 0, 16),
+            offer("hbm:concrete_colored_ext_purple", 16, Requirement.CHEMICS, 4, 0, 16),
+            offer("hbm:concrete_colored_ext_pink", 16, Requirement.CHEMICS, 4, 0, 16),
+            offer("hbm:concrete_colored_ext_hazard", 16, Requirement.CHEMICS, 4, 0, 16),
+            offer("hbm:concrete_colored_ext_sand", 16, Requirement.CHEMICS, 4, 0, 16),
+            offer("hbm:concrete_colored_ext_bronze", 16, Requirement.CHEMICS, 4, 0, 16),
+            offer("hbm:snowglobe", 1, Requirement.CHEMICS, 128, 0, 17),
+            offer("hbm:snowglobe_rivetcity", 1, Requirement.CHEMICS, 128, 0, 17),
+            offer("hbm:snowglobe_tenpennytower", 1, Requirement.CHEMICS, 128, 0, 17),
+            offer("hbm:snowglobe_lucky38", 1, Requirement.CHEMICS, 128, 0, 17),
+            offer("hbm:snowglobe_sierramadre", 1, Requirement.CHEMICS, 128, 0, 17),
+            offer("hbm:snowglobe_prydwen", 1, Requirement.CHEMICS, 128, 0, 17),
+            offer("hbm:plushie_yomi", 1, Requirement.OIL, 16, 10, 18),
+            offer("hbm:plushie_numbernine", 1, Requirement.OIL, 16, 10, 18),
+            offer("hbm:plushie_hundun", 1, Requirement.OIL, 16, 0, 18),
+            offer("hbm:plushie_derg", 1, Requirement.OIL, 16, 0, 18));
 
     public static final List<Skipped> STANDARD_SKIPPED = List.of(
             new Skipped(3, "gun_kit_1", 1, "item not ported"),
             new Skipped(5, "matchstick", 1, "item not ported"),
-            new Skipped(8, "vending_machine:0", 1, "block not ported"),
-            new Skipped(9, "vending_machine:1", 1, "block not ported"),
-            new Skipped(11, "plant_flower:foxglove/tobacco/nightshade/weed/cd0", 5, "block not ported"),
-            new Skipped(16, "concrete_colored_ext x8", 8, "block not ported (only the 16 plain concrete colors exist)"),
-            new Skipped(17, "snowglobe x6", 6, "block not ported"),
-            new Skipped(18, "plushie x4", 4, "block not ported"));
+            new Skipped(9, "vending_machine:1", 1, "variant not flattened (the port has the single vending_machine block)"));
 
     /**
      * Retained special offers in original order: the eight steel-tier ingots, tantalum, bismuth,
@@ -104,9 +127,16 @@ public final class BobmazonOffers {
             offer("hbm:ingot_bismuth", 16, Requirement.STEEL, 5, 0, 9),
             offer("hbm:ingot_schrabidium", 16, Requirement.STEEL, 5, 0, 10),
             offer("hbm:ingot_dineutronium", 1, Requirement.STEEL, 16, 0, 12),
+            // recipes2b: ingot_starmetal (source 13) is registered by the geology slice.
+            offer("hbm:ingot_starmetal", 16, Requirement.STEEL, 8, 0, 13),
             offer("hbm:ingot_semtex", 16, Requirement.STEEL, 1, 0, 14),
             offer("hbm:ingot_u235", 16, Requirement.STEEL, 1, 0, 15),
             offer("hbm:ingot_pu239", 16, Requirement.STEEL, 1, 0, 16),
+            // recipes2b: the launcher structures and crates (sources 30, 31, 35, 36) are registered.
+            offer("hbm:struct_launcher", 40, Requirement.STEEL, 7, 0, 30),
+            offer("hbm:struct_scaffold", 11, Requirement.STEEL, 7, 0, 31),
+            offer("hbm:crate_can", 1, Requirement.STEEL, 1, 0, 35),
+            offer("hbm:crate_ammo", 1, Requirement.STEEL, 2, 0, 36),
             // mobs1: spawn_worm (source index 39) retained now that the item is ported.
             offer("hbm:spawn_worm", 1, Requirement.STEEL, 10, 0, 39),
             offer("hbm:sat_laser", 1, Requirement.HIDDEN, 8, 0, 41),
@@ -116,7 +146,6 @@ public final class BobmazonOffers {
 
     public static final List<Skipped> SPECIAL_SKIPPED = List.of(
             new Skipped(11, "ingot_euphemium", 1, "ingot not ported (only nugget, plate and powder exist)"),
-            new Skipped(13, "ingot_starmetal", 1, "item not ported"),
             new Skipped(17, "ammo_container", 1, "item not ported"),
             new Skipped(18, "nuke_starter_kit", 1, "kit item not ported"),
             new Skipped(19, "nuke_advanced_kit", 1, "kit item not ported"),
@@ -130,13 +159,9 @@ public final class BobmazonOffers {
             new Skipped(27, "gun_kit_2", 1, "item not ported"),
             new Skipped(28, "struct_launcher_core", 1, "block not ported"),
             new Skipped(29, "struct_launcher_core_large", 1, "block not ported"),
-            new Skipped(30, "struct_launcher", 1, "block not ported"),
-            new Skipped(31, "struct_scaffold", 1, "block not ported"),
             new Skipped(32, "loot_10", 1, "item not ported"),
             new Skipped(33, "loot_15", 1, "item not ported"),
             new Skipped(34, "loot_misc", 1, "item not ported"),
-            new Skipped(35, "crate_can", 1, "block not ported"),
-            new Skipped(36, "crate_ammo", 1, "block not ported"),
             new Skipped(37, "crucible:3", 1, "damaged crucible sword not ported (the foundry crucible is a different block)"),
             new Skipped(38, "spawn_chopper", 1, "item not ported"),
             new Skipped(40, "spawn_ufo", 1, "item not ported"),

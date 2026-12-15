@@ -1,0 +1,22 @@
+recipes2b verification — .\gradlew.bat build runGameTestServer --console=plain
+(worktree wt-recipes2, branch port/recipes2b, base d570d144b; run/world deleted before each run)
+
+Run 1: 2256 tests, 5 failures, all diagnosed and fixed without weakening:
+  - anvilshellloopunblocked (PartsAutoGameTests still expected 112 anvil recipes; now 122)
+  - purexrecipeskeeporiginalvalues (Loaded 42 instead of 46: the four nugget_euphemium-output
+    PUREX JSONs failed to parse because nugget_euphemium is not registered; those rows stay skipped)
+  - purexandcyclotronrecipes2bmatchoriginal (same euphemium cause)
+  - anvilrecipes2bmatchoriginal (bat9000 lookup found the bat9000 construction recipe first)
+  - assemblymachinerunsminenaval (300 x 1/300 progress lands below 1.0; test now ticks to output)
+
+Run 2: 2256 tests, 1 failure — parasitemaggotisarthropodandhunts (glyphid parasite movement,
+unrelated to this slice; it passed in run 1). Re-run per protocol:
+
+Run 3 (final):
+[23:50:36] [Server thread/INFO] [minecraft/GameTestServer]: 2256 tests are now running!
+[23:50:41] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'recipes2b:1' (13 tests)...
+[00:00:13] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2256 GAME TESTS COMPLETE ======================
+[00:00:13] [Server thread/INFO] [minecraft/GameTestServer]: All 2256 required tests passed :)
+BUILD SUCCESSFUL in 11m 43s
+
+2256 = 2243 pre-existing + 13 new recipes2b tests.

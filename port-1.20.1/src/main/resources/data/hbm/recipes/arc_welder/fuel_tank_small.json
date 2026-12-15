@@ -1,0 +1,29 @@
+{
+  "type": "hbm:arc_welder",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_aluminium"
+      },
+      "count": 6
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_copper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:steel_scaffold"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:fuel_tank_small",
+    "count": 1
+  },
+  "duration": 60,
+  "consumption": 1000
+}

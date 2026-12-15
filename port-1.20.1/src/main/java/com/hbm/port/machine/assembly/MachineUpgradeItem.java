@@ -16,7 +16,12 @@ public class MachineUpgradeItem extends Item {
         /** {@code ItemMachineUpgrade.UpgradeType.AFTERBURN}, the turbofan's afterburner tier. */
         AFTERBURN,
         /** {@code ItemMachineUpgrade.UpgradeType.FORTUNE}, the mining laser fortune tier (exp1). */
-        FORTUNE
+        FORTUNE,
+        /**
+         * {@code ItemMachineUpgrade.UpgradeType.SPECIAL}, the default type of the plain
+         * constructor: the forcefield radius/health upgrades (recipes2b).
+         */
+        SPECIAL
     }
 
     private final UpgradeType type;

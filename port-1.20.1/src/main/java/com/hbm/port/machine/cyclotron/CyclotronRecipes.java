@@ -62,6 +62,22 @@ public final class CyclotronRecipes {
         if (built) return;
         built = true;
 
+        /// LITHIUM ///  (original liA = 50; recipes2b ports the series now that part_lithium exists)
+        addItem("part_lithium", "powder_lithium", "powder_beryllium", 50);
+        addTag("part_lithium", "forge:dusts/beryllium", "powder_boron", 50);
+        addItem("part_lithium", "powder_boron", "powder_coal", 50);
+        addItem("part_lithium", "powder_quartz", "powder_fire", 50);
+        // dustPhosphorus target: the port has no powder_phosphorus item or dust tag.
+        skip("dustPhosphorus", 1);
+        addItem("part_lithium", "powder_iron", "powder_cobalt", 50);
+        addItem("part_lithium", "powder_strontium", "powder_zirconium", 50);
+        addTag("part_lithium", "forge:dusts/gold", "ingot_mercury", 50);
+        addItem("part_lithium", "powder_polonium", "powder_astatine", 50);
+        addItem("part_lithium", "powder_lanthanium", "powder_cerium", 50);
+        addItem("part_lithium", "powder_actinium", "powder_thorium", 50);
+        addTag("part_lithium", "forge:dusts/uranium", "powder_neptunium", 50);
+        addTag("part_lithium", "forge:dusts/neptunium", "powder_plutonium", 50);
+
         /// BERYLLIUM ///  (original liA = 25)
         addItem("part_beryllium", "powder_lithium", "powder_boron", 25);
         addItem("part_beryllium", "powder_quartz", "sulfur", 25);
@@ -98,8 +114,7 @@ public final class CyclotronRecipes {
         addItem("part_plutonium", "powder_tennessine", "powder_australium", 100);
         addItem("part_plutonium", "pellet_charged", "nugget_schrabidium", 1_000);
 
-        /// SKIPPED: the lithium series and the phosphorus line. ///
-        skip("part_lithium", 13);
+        /// SKIPPED: the phosphorus line (no powder_phosphorus item or dust tag in the port). ///
         skip("dustPhosphorus", 1);
     }
 

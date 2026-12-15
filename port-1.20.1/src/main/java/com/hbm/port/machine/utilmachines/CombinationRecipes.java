@@ -28,9 +28,9 @@ import net.minecraft.world.level.block.Blocks;
  *
  * <p>Every entry whose items exist in the port is transferred with the original amounts. The
  * entries that are not transferred are listed in {@code merge/utilmachines/NOTES.md}: the three
- * {@code ModItems.briquette} entries, the sodalite entry, the three non-crude {@code oil_tar}
- * subtypes and the thirty bedrock-ore roast entries, all of which need an item the port does not
- * have.</p>
+ * {@code ModItems.briquette} entries, the three non-crude {@code oil_tar} subtypes and the thirty
+ * bedrock-ore roast entries, all of which need an item the port does not have. The sodalite entry
+ * joined the table in the recipes2b slice, once {@code gem_sodalite} was registered.</p>
  */
 public final class CombinationRecipes {
     private static final List<CombinationRecipe> RECIPES = build();
@@ -56,6 +56,9 @@ public final class CombinationRecipes {
         recipes.add(exact(item("powder_molysite"), new ItemStack(Items.IRON_INGOT), HbmFluids.CHLORINE, 250));
         recipes.add(exact(item("crystal_cinnebar"), new ItemStack(HbmPort.SULFUR.get()), HbmFluids.MERCURY, 100));
         recipes.add(exact(Items.GLOWSTONE_DUST, new ItemStack(HbmPort.SULFUR.get()), HbmFluids.CHLORINE, 100));
+        recipes.add(exact(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new ResourceLocation(HbmPort.MOD_ID, "gem_sodalite")),
+                stack(item("powder_sodium")), HbmFluids.CHLORINE, 100));
         recipes.add(exact(HbmPort.CHUNK_CRYOLITE.get(), new ItemStack(HbmPort.POWDER_ALUMINIUM.get()), HbmFluids.LYE, 150));
         recipes.add(exact(item("powder_sodium"), ItemStack.EMPTY, HbmFluids.SODIUM, 100));
         recipes.add(exact(item("powder_limestone"), stack(item("powder_calcium")), HbmFluids.CARBONDIOXIDE, 50));

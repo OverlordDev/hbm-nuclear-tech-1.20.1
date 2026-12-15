@@ -1,0 +1,29 @@
+{
+  "type": "hbm:arc_welder",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ingot_dura_steel"
+      },
+      "count": 10
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_tungsten_carbide"
+      },
+      "count": 12
+    }
+  ],
+  "output": {
+    "item": "hbm:thruster_large",
+    "count": 1
+  },
+  "duration": 200,
+  "consumption": 5000
+}

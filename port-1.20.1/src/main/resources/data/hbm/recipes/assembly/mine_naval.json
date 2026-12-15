@@ -1,0 +1,34 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:sphere_steel"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "tag": "forge:pipes/steel"
+            },
+            "count": 3
+        },
+        {
+            "ingredient": {
+                "item": "hbm:circuit_advanced"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "tag": "forge:ingots/plastic_explosive"
+            },
+            "count": 24
+        }
+    ],
+    "output": {
+        "item": "hbm:mine_naval"
+    },
+    "duration": 300,
+    "power": 100
+}

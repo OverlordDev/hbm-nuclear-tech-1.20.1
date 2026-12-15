@@ -35,7 +35,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 @PrefixGameTestTemplate(false)
 public class AnvilRecipePortGameTests {
     /** 11 pre-existing construction recipes (6 machines and 5 stamps) plus 23 from the two batches, the parts2 gold wire recipe and the deuterium extractor. */
-    private static final int TOTAL_CONSTRUCTION = 112;
+    private static final int TOTAL_CONSTRUCTION = 122;
 
     private static final List<Expected> SINGLE_OUTPUT = List.of(
             // AnvilRecipes 143-150: ingot to plate, tier 3, preferred plate of the tag.
@@ -179,14 +179,19 @@ public class AnvilRecipePortGameTests {
 
     @GameTest(template = "empty")
     public static void skippedRecipesStayAbsent(GameTestHelper helper) {
-        // The original also turns quartz, lapis, diamond and emerald dust back into their items, but the
-        // port has no tags for those dusts, so none of the four recipes may be registered.
+        // The quartz, lapis, diamond and emerald dust conversions joined in the recipes2b
+        // slice (the powder items exist directly); each must be registered exactly once.
         for (Item item : new Item[] {Items.QUARTZ, Items.LAPIS_LAZULI, Items.DIAMOND, Items.EMERALD}) {
+            int found = 0;
             for (AnvilConstructionRecipe recipe : AnvilRecipes.getConstruction()) {
-                if (recipe.output.size() == 1 && recipe.output.get(0).stack.is(item)) {
-                    helper.fail("Unexpected construction recipe for " + name(item));
-                    return;
+                if (recipe.output.size() == 1 && recipe.output.get(0).stack.is(item)
+                        && recipe.output.get(0).stack.getCount() == 1) {
+                    found++;
                 }
+            }
+            if (found != 1) {
+                helper.fail("Expected exactly one dust conversion recipe for " + name(item) + ", found " + found);
+                return;
             }
         }
         // The original never defines a construction recipe for the condenser; it only uses it as an

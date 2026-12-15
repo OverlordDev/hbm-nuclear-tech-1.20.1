@@ -1,0 +1,22 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:cap_rad"
+            },
+            "count": 64
+        },
+        {
+            "ingredient": {
+                "item": "hbm:cap_rad"
+            },
+            "count": 64
+        }
+    ],
+    "output": {
+        "item": "hbm:block_cap_rad"
+    },
+    "duration": 10,
+    "power": 100
+}

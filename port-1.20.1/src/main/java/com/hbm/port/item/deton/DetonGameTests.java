@@ -371,14 +371,14 @@ public class DetonGameTests {
                 || !cloud.output().is(registryItem("mp_warhead_10_cloud"))) {
             helper.fail("ass.mpw10cloud does not carry the original values"); return;
         }
-        if (level.getRecipeManager().byKey(id("assembly/mine_naval")).isPresent()) {
-            helper.fail("ass.minenaval must stay absent (steel pipe input form)"); return;
+        if (level.getRecipeManager().byKey(id("assembly/mine_naval")).isEmpty()) {
+            helper.fail("ass.minenaval is missing (ported by recipes2b)"); return;
         }
-        if (AssemblyRecipes.all(level).size() != 538
-                || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 535) {
+        if (AssemblyRecipes.all(level).size() != 547
+                || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 544) {
             helper.fail("Assembly counts are " + AssemblyRecipes.all(level).size() + "/"
                     + AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size()
-                    + " instead of 538/535"); return;
+                    + " instead of 547/544"); return;
         }
         helper.succeed();
     }

@@ -31,12 +31,12 @@ public class AssemblyDataGameTests {
     @GameTest(template = "empty")
     public static void portedRecipesLoadAndCarryOriginalValues(GameTestHelper helper) {
         // Sixteen recipes predate the excavator slice, which adds the machine plus ten drill bits.
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 538) {
-            helper.fail("Expected 538 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 547) {
+            helper.fail("Expected 547 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 535) {
-            helper.fail("The plate blueprint pool does not expose all 535 available recipes");
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 544) {
+            helper.fail("The plate blueprint pool does not expose all 544 available recipes");
             return;
         }
 
@@ -184,14 +184,21 @@ public class AssemblyDataGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void documentedSkippedRecipesAreAbsent(GameTestHelper helper) {
-        for (String skipped : new String[]{"machine_rtg"}) {
-            if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/" + skipped)).isPresent()) {
-                helper.fail("Skipped recipe " + skipped + " was added to the assembly recipe type");
-                return;
-            }
+    public static void machineRtgRecipeIsPortedWithOriginalValues(GameTestHelper helper) {
+        // ass.rtg was the last documented assembly skip: its output block and every input
+        // (rtg units, steel plates, mingrade fine wire, any-plastic ingots) now exist.
+        AssemblyRecipe rtg = recipe(helper, "machine_rtg");
+        java.util.function.Function<String, ItemStack> byName = name -> new ItemStack(
+                BuiltInRegistries.ITEM.get(new ResourceLocation(HbmPort.MOD_ID, name)));
+        if (rtg.duration() != 200 || rtg.power() != 100L || rtg.pool() != null || rtg.group() != null
+                || rtg.inputCount() != 4 || rtg.count(0) != 3 || rtg.count(1) != 4 || rtg.count(2) != 16
+                || rtg.count(3) != 4 || !rtg.input(0).test(byName.apply("rtg_unit"))
+                || !rtg.input(3).test(byName.apply("ingot_polymer")) || !rtg.input(3).test(byName.apply("ingot_bakelite"))
+                || !rtg.output().is(byName.apply("machine_rtg").getItem())) {
+            helper.fail("machine_rtg does not carry the ass.rtg values");
+            return;
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 538) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 547) {
             helper.fail("Unexpected assembly recipe count: " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }

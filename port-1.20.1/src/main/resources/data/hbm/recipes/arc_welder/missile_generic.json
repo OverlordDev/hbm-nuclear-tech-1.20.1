@@ -1,0 +1,29 @@
+{
+  "type": "hbm:arc_welder",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:warhead_generic_small"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:fuel_tank_small"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:thruster_small"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:missile_generic",
+    "count": 1
+  },
+  "duration": 100,
+  "consumption": 5000
+}

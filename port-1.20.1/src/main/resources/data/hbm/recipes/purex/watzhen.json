@@ -1,0 +1,46 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.watzhen",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:watz_pellet_depleted_hen"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "KEROSENE",
+      "amount": 500
+    },
+    {
+      "fluid": "NITRIC_ACID",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:nugget_pu239",
+      "count": 12
+    },
+    {
+      "item": "hbm:nugget_technetium",
+      "count": 6
+    },
+    {
+      "item": "hbm:nuclear_waste",
+      "count": 2
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "WATZ",
+      "amount": 1000
+    }
+  ],
+  "duration": 60,
+  "power": 10000,
+  "auto_switch": "autoswitch.watz",
+  "name_wrapper": "purex.recycle"
+}
