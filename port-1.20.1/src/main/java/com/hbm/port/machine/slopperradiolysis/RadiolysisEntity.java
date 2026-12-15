@@ -1,6 +1,9 @@
 package com.hbm.port.machine.slopperradiolysis;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -49,7 +52,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * battery items from the internal buffer exactly like {@code Library.chargeItemsFromTE}.</p>
  */
 public class RadiolysisEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
+        IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable, IPortManaged {
     /** {@code maxPower = 1_000_000}. */
     public static final int MAX_POWER = 1_000_000;
     /** {@code power += heat * 10}. */
@@ -115,10 +118,35 @@ public class RadiolysisEntity extends BlockEntity implements WorldlyContainer, M
         radiolysis.tick();
     }
 
+    /** {@code setupAllPorts}/{@code updatePortPOFIFO} group (flare shape). */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** The layout's flare connections grouped into {@code TilePort} definitions. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            java.util.Map<BlockPos, java.util.List<Direction>> byCell = new java.util.LinkedHashMap<>();
+            for (RadiolysisLayout.Port port : getPorts()) {
+                byCell.computeIfAbsent(port.pos(), pos -> new java.util.ArrayList<>()).add(port.side());
+            }
+            this.portDefs = new PortDef[byCell.size()];
+            int i = 0;
+            for (java.util.Map.Entry<BlockPos, java.util.List<Direction>> entry : byCell.entrySet()) {
+                this.portDefs[i++] = PortDef.make(entry.getKey(), entry.getValue().toArray(new Direction[0]));
+            }
+        }
+        return this.portDefs;
+    }
+
     /** {@code TileEntityMachineRadiolysis.updateEntity}, server side, minus packets and EC info. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getTilePorts());
+            this.ports.updatePortPOFIFO(serverLevel);
+        }
         boolean changed = false;
 
         long oldPower = this.power;
@@ -341,7 +369,12 @@ public class RadiolysisEntity extends BlockEntity implements WorldlyContainer, M
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     /// NBT ///

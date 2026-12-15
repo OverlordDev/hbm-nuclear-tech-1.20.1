@@ -1,5 +1,10 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.PortDefs;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -43,7 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link ContainerData}; the original TESR model is replaced by the {@code block_steel_machine}
  * cube; and the upgrade info panel/energy-control hooks are not ported.</p>
  */
-public class SolidifierEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable{
+public class SolidifierEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code usageBase}. */
@@ -109,11 +114,28 @@ public class SolidifierEntity extends BlockEntity implements WorldlyContainer, M
     public static void serverTick(Level level, BlockPos pos, BlockState state, SolidifierEntity solidifier) {
         solidifier.tick();
     }
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = PortDefs.groupByCell(getPorts(), OilMachineLayout.Port::pos, OilMachineLayout.Port::side);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityMachineSolidifier.updateEntity}, server side, minus battery/ports/packets. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getTilePorts());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
         this.applyIdentifierSlot();
         this.applyUpgrades();
 
@@ -251,11 +273,17 @@ public class SolidifierEntity extends BlockEntity implements WorldlyContainer, M
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

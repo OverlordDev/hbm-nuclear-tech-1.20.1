@@ -588,7 +588,10 @@ public class CrackerGameTests {
             helper.fail("The east output port does not resolve to the cracker core"); return;
         }
 
+        cracker.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        cracker.tick();
         FluidNodespace.tick(helper.getLevel());
         if (barrel.tank.getFill() != 3_000 || cracker.tanks[2].getFill() != 0) {
             helper.fail("OIL did not flow through the port into the barrel: barrel=" + barrel.tank.getFill()
@@ -610,7 +613,10 @@ public class CrackerGameTests {
         cracker.tanks[0].setTankType(HbmFluids.BITUMEN);
         cracker.tanks[0].setFill(0);
 
+        cracker.tick();
         inputDuct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        cracker.tick();
         FluidNodespace.tick(helper.getLevel());
         if (cracker.tanks[0].getFill() != 800 || provider.tank.getFill() != 0) {
             helper.fail("BITUMEN did not flow through the port into the input tank: " + cracker.tanks[0].getFill()); return;

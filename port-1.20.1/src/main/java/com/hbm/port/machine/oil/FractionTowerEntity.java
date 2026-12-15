@@ -1,5 +1,10 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.PortDefs;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -28,7 +33,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * sync and {@code IFluidCopiable} are not ported; the port has no look-overlay or fluid-copy
  * system.</p>
  */
-public class FractionTowerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
+public class FractionTowerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable, IPortManaged {
     /** {@code new FluidTank(Fluids.HEAVYOIL, 4000)} and the two product tanks. */
     public static final int TANK_CAPACITY = 4_000;
     /** {@code tanks[0].getFill() >= 100} in {@code fractionate()}. */
@@ -53,11 +58,28 @@ public class FractionTowerEntity extends BlockEntity implements IFluidStandardTr
     public static void serverTick(Level level, BlockPos pos, BlockState state, FractionTowerEntity tower) {
         tower.tick();
     }
+    /** {@code setupFluidPorts}/{@code updatePortFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = PortDefs.groupByCell(getPorts(), FractionLayout.Port::pos, FractionLayout.Port::side);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityMachineFractionTower.updateEntity}, server side, minus ports/packets. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupFluidPorts(getTilePorts());
+            this.ports.updatePortFIFO(serverLevel);
+        }
 
         boolean changed = this.transferToStackedTower();
         changed |= this.setupTanks();
@@ -163,11 +185,17 @@ public class FractionTowerEntity extends BlockEntity implements IFluidStandardTr
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

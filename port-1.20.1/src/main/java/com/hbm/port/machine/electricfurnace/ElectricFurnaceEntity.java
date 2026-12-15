@@ -1,6 +1,10 @@
 package com.hbm.port.machine.electricfurnace;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
 import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.pollution.PollutionHandler;
@@ -36,7 +40,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * (Nodespace/PowerNetMK2 in-world cables) is not part of this port; the block entity is a plain
  * {@link IEnergyReceiver} that an external {@code PowerNet} can drive.
  */
-public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider {
+public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider, IPortManaged {
     public static final int SLOT_BATTERY = 0;
     public static final int SLOT_INPUT = 1;
     public static final int SLOT_OUTPUT = 2;
@@ -81,9 +85,24 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ElectricFurnaceEntity furnace) { furnace.tick(level, pos, state); }
 
+    /** {@code setupPowerPorts(getPorts())} group; {@code getPorts()} is {@code TilePortShapes.around}. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] cachedPorts;
+
+    public PortDef[] getPorts() {
+        if (this.cachedPorts == null) this.cachedPorts = TilePortShapes.around(this.worldPosition);
+        return this.cachedPorts;
+    }
+
     /** Original updateEntity body; battery charging and the upgrade manager are not ported. */
     public void tick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) return;
+
+        if (level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupPowerPorts(getPorts());
+            this.ports.updateAllPorts(serverLevel);
+            this.ports.receivePower(serverLevel);
+        }
         boolean wasLit = state.getValue(ElectricFurnaceBlock.LIT);
 
         if (cooldown > 0) cooldown--;
@@ -166,8 +185,12 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
     @Override public long getMaxPower() { return MAX_POWER; }
 
     @Override public boolean isLoaded() { return loaded && !isRemoved() && level != null; }
-    @Override public void onChunkUnloaded() { loaded = false; super.onChunkUnloaded(); }
-    @Override public void setRemoved() { loaded = false; super.setRemoved(); }
+    @Override public void onChunkUnloaded() { loaded = false; destroyPorts(); super.onChunkUnloaded(); }
+    @Override public void setRemoved() { loaded = false; destroyPorts(); super.setRemoved(); }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
+    }
 
     @Override public int getContainerSize() { return items.size(); }
     @Override public boolean isEmpty() { return items.stream().allMatch(ItemStack::isEmpty); }

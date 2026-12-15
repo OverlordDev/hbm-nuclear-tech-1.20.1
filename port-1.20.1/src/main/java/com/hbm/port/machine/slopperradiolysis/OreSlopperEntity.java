@@ -1,6 +1,9 @@
 package com.hbm.port.machine.slopperradiolysis;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -54,7 +57,7 @@ import net.minecraft.world.phys.AABB;
  * like the original, whose {@code readFromNBT} only stores power, progress and both tanks.</p>
  */
 public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
+        IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
     /** {@code maxPower = 100_000}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code waterUsedBase = 1_000}. */
@@ -139,10 +142,35 @@ public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, M
         slopper.tick();
     }
 
-    /** {@code TileEntityMachineOreSlopper.updateEntity}, server side, minus ports and packets. */
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO} group (eight facing-based defs). */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** The layout's eight connections grouped into {@code TilePort} definitions. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            java.util.Map<BlockPos, java.util.List<Direction>> byCell = new java.util.LinkedHashMap<>();
+            for (OreSlopperLayout.Port port : getPorts()) {
+                byCell.computeIfAbsent(port.pos(), pos -> new java.util.ArrayList<>()).add(port.side());
+            }
+            this.portDefs = new PortDef[byCell.size()];
+            int i = 0;
+            for (java.util.Map.Entry<BlockPos, java.util.List<Direction>> entry : byCell.entrySet()) {
+                this.portDefs[i++] = PortDef.make(entry.getKey(), entry.getValue().toArray(new Direction[0]));
+            }
+        }
+        return this.portDefs;
+    }
+
+    /** {@code TileEntityMachineOreSlopper.updateEntity}, server side, minus packets. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getTilePorts());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
         boolean changed = false;
 
         long oldPower = this.power;
@@ -358,7 +386,12 @@ public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, M
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     /// NBT ///

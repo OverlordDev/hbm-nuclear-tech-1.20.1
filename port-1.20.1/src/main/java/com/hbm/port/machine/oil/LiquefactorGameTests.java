@@ -363,7 +363,10 @@ public class LiquefactorGameTests {
             helper.fail("The top port does not resolve to the liquefactor core"); return;
         }
 
+        liquefactor.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        liquefactor.tick();
         FluidNodespace.tick(helper.getLevel());
         if (barrel.tank.getFill() != 5_000 || liquefactor.tank.getFill() != 0) {
             helper.fail("WATER did not flow through the top port: barrel=" + barrel.tank.getFill()
@@ -399,7 +402,10 @@ public class LiquefactorGameTests {
             helper.fail("The top port does not resolve to the solidifier core"); return;
         }
 
+        solidifier.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        solidifier.tick();
         FluidNodespace.tick(helper.getLevel());
         if (solidifier.tank.getFill() != 5_000 || barrel.tank.getFill() != 0) {
             helper.fail("WATER did not flow into the solidifier: solidifier=" + solidifier.tank.getFill()
@@ -431,7 +437,10 @@ public class LiquefactorGameTests {
             helper.fail("The top port does not resolve energy to the solidifier core"); return;
         }
 
+        solidifier.tick();
         cable.tick(helper.getLevel());
+        UniNodespace.tick(helper.getLevel());
+        solidifier.tick();
         UniNodespace.tick(helper.getLevel());
         if (solidifier.power <= 0L || source.power >= 10_000L) {
             helper.fail("Power did not flow through the port: solidifier=" + solidifier.power + " source=" + source.power); return;

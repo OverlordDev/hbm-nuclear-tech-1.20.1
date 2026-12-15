@@ -718,8 +718,9 @@ public class PyroCokerGameTests {
         oven.power = 0;
 
         // The red cable moves at its own 1,000 HE/t speed, so ten cable ticks deliver the 10,000.
-        for (int tick = 0; tick < 10; tick++) {
+        for (int tick = 0; tick < 20; tick++) {
             cable.tick(helper.getLevel());
+            oven.tick();
             UniNodespace.tick(helper.getLevel());
         }
         if (oven.power != 10_000L || source.power != 0L) {
@@ -754,7 +755,10 @@ public class PyroCokerGameTests {
             helper.fail("The coker port part does not resolve to the core"); return;
         }
 
+        coker.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        coker.tick();
         FluidNodespace.tick(helper.getLevel());
         if (barrel.tank.getFill() != 5_000 || coker.tanks[1].getFill() != 0) {
             helper.fail("OIL_COKER did not flow through the port: barrel=" + barrel.tank.getFill()

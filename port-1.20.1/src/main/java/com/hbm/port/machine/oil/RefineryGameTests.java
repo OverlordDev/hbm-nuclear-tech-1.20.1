@@ -449,7 +449,10 @@ public class RefineryGameTests {
             helper.fail("The port part does not resolve to the refinery core"); return;
         }
 
+        refinery.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        refinery.tick();
         FluidNodespace.tick(helper.getLevel());
         if (barrel.tank.getFill() != 5_000 || refinery.tanks[1].getFill() != 0) {
             helper.fail("HEAVYOIL did not flow through the port: barrel=" + barrel.tank.getFill()
@@ -476,7 +479,10 @@ public class RefineryGameTests {
         source.power = 10_000L;
         refinery.power = 0;
 
+        refinery.tick();
         cable.tick(helper.getLevel());
+        UniNodespace.tick(helper.getLevel());
+        refinery.tick();
         UniNodespace.tick(helper.getLevel());
         if (refinery.power != RefineryEntity.MAX_POWER || source.power != 10_000L - RefineryEntity.MAX_POWER) {
             helper.fail("Power did not flow through the port up to the 1000 HE ceiling: refinery=" + refinery.power

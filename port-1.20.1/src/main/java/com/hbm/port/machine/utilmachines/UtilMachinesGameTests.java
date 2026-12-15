@@ -764,7 +764,10 @@ public class UtilMachinesGameTests {
         duct.setFluidType(HbmFluids.SMOKE);
         oven.smoke.setFill(50);
 
+        oven.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        oven.tick();
         FluidNodespace.tick(helper.getLevel());
         if (oven.smoke.getFill() != 0) {
             helper.fail("The oven kept " + oven.smoke.getFill() + " mB of smoke"); return;
@@ -793,7 +796,10 @@ public class UtilMachinesGameTests {
         provider.power = 1_000L;
         tower.power = 0L;
 
+        tower.tick();
         cable.tick(helper.getLevel());
+        UniNodespace.tick(helper.getLevel());
+        tower.tick();
         UniNodespace.tick(helper.getLevel());
         if (tower.power != 1_000L || provider.power != 0L) {
             helper.fail("Power did not flow into the tower core: tower=" + tower.power + " provider=" + provider.power); return;
@@ -822,7 +828,10 @@ public class UtilMachinesGameTests {
         receiver.tank.setTankType(HbmFluids.OIL);
         tower.tanks[0].setFill(4_000);
 
+        tower.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        tower.tick();
         FluidNodespace.tick(helper.getLevel());
         if (receiver.tank.getFill() != 1_000 || tower.tanks[0].getFill() != 3_000) {
             helper.fail("OIL did not flow out of the core port: receiver " + receiver.tank.getFill()

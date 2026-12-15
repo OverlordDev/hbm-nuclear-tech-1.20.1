@@ -1,6 +1,10 @@
 package com.hbm.port.machine.keyforgemisc;
 
 import com.hbm.port.api.energy.IEnergyProvider;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.slopperradiolysis.RtgPelletItem;
 import com.hbm.port.machine.slopperradiolysis.RtgPellets;
@@ -44,7 +48,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * a manual GUI-only affair. NBT keeps {@code power} and {@code heat} plus the {@code items} list;
  * the original does not persist anything else. The GUI title is {@code container.rtg}.</p>
  */
-public class RtgEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyProvider {
+public class RtgEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyProvider, IPortManaged {
     public static final int SLOT_COUNT = 15;
     public static final int[] SLOT_IO = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 };
     public static final int HEAT_MAX = 600;
@@ -82,9 +86,24 @@ public class RtgEntity extends BlockEntity implements WorldlyContainer, MenuProv
         entity.tick();
     }
 
+    /** {@code setupPowerPorts(getPorts())} group; {@code getPorts()} is {@code TilePortShapes.around}. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] cachedPorts;
+
+    public PortDef[] getPorts() {
+        if (this.cachedPorts == null) this.cachedPorts = TilePortShapes.around(this.worldPosition);
+        return this.cachedPorts;
+    }
+
     /** {@code TileEntityMachineRTG.updateEntity}, server branch, in the original order. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupPowerPorts(getPorts());
+            this.ports.updateAllPorts(serverLevel);
+            this.ports.providePower(serverLevel);
+        }
 
         this.heat = RtgPellets.updateRtgs(this.items, SLOT_IO);
         if (this.heat > HEAT_MAX) this.heat = HEAT_MAX;
@@ -127,8 +146,13 @@ public class RtgEntity extends BlockEntity implements WorldlyContainer, MenuProv
     }
 
     @Override public void setRemoved() {
+        destroyPorts();
         super.setRemoved();
         this.unloaded = true;
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void clearRemoved() {

@@ -2,6 +2,7 @@ package com.hbm.port.machine.slopperradiolysis;
 
 import com.hbm.port.api.energy.IEnergyHandler;
 import com.hbm.port.api.fluid.IFluidUser;
+import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.energy.IEnergyProxy;
 import com.hbm.port.fluid.IFluidProxy;
 import javax.annotation.Nullable;
@@ -18,7 +19,7 @@ import net.minecraftforge.common.util.LazyOptional;
  * {@link IEnergyProxy}, and the item capability is forwarded so a hopper or pipe touching a port
  * reaches the core inventory.
  */
-public class OreSlopperPartEntity extends BlockEntity implements IFluidProxy, IEnergyProxy {
+public class OreSlopperPartEntity extends BlockEntity implements IFluidProxy, IEnergyProxy, IPortManaged {
     public OreSlopperPartEntity(BlockPos pos, BlockState state) {
         super(SlopperRadiolysisRegistration.ORE_SLOPPER_PART_ENTITY.get(), pos, state);
     }

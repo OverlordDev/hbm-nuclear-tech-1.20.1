@@ -23,7 +23,7 @@ import net.minecraft.world.level.Level;
  * roof edges are two parallel lines, the resulting cell set is the same for either handedness of
  * that helper, which is why only the cell set is asserted.</p>
  */
-final class ChemFactoryLayout {
+public final class ChemFactoryLayout {
     /** {@code MachineChemicalFactory.getDimensions()}: up, down, north, south, west, east. */
     static final int[] DIMENSIONS = {2, 0, 2, 2, 2, 2};
     /** {@code getOffset()}. */
@@ -67,7 +67,7 @@ final class ChemFactoryLayout {
     }
 
     /** {@code MachineChemicalFactory.getAllPorts}, rotated into the placed facing. */
-    static List<Port> ports(BlockPos core, Direction facing) {
+    public static List<Port> ports(BlockPos core, Direction facing) {
         Direction rot = rotation(facing);
         List<Port> result = new ArrayList<>(PORT_DEFINITIONS.length);
         for (int[] port : PORT_DEFINITIONS) {
@@ -129,8 +129,8 @@ final class ChemFactoryLayout {
     }
 
     /** Port position plus the direction pointing away from the machine. */
-    record Port(BlockPos pos, Direction side) {
-        Port {
+    public record Port(BlockPos pos, Direction side) {
+        public Port {
             pos = pos.immutable();
         }
     }

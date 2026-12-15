@@ -1,6 +1,9 @@
 package com.hbm.port.machine.cyclotron;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -25,6 +28,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -44,11 +48,12 @@ import net.minecraft.world.phys.AABB;
  *
  * <p>Deviations, all documented in {@code merge/cyclotron/NOTES.md}:
  * {@code Library.chargeTEFromItems} is omitted because the port has no {@code IBatteryItem} API;
- * {@code TilePort}/{@code setupAllPorts} are replaced by the sixteen passive ring proxies;
+ * ports run through the faithful {@code TilePort} layer ({@code setupAllPorts} over the sixteen
+ * {@code TilePortShapes.purex} definitions, {@code updatePortPIFIFO} every tick);
  * {@code networkPackNT} is replaced by {@link ContainerData}; the audio loop, the client animation,
  * the upgrade info provider and the redstone-over-radio interface are not ported.</p>
  */
-public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged {
     /** {@code public long maxPower = 1_000_000}. */
     public static final long BASE_MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.NONE, 24_000)}. */
@@ -87,6 +92,9 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
     public final HbmFluidTank[] outputTanks = {new HbmFluidTank(HbmFluids.NONE, TANK_CAPACITY)};
 
     public long power;
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
     public long maxPower = BASE_MAX_POWER;
     public double progress;
     public boolean didProcess;
@@ -127,6 +135,11 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getPortDefs());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
 
         if (this.maxPower <= 0) this.maxPower = BASE_MAX_POWER;
 
@@ -343,6 +356,19 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
     /** {@code getPorts()}: the sixteen {@code TilePortShapes.purex} definitions. */
     public List<CyclotronLayout.Port> getPorts() { return PurexLayout.ports(this.worldPosition); }
 
+    /** The layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getPortDefs() {
+        if (this.portDefs == null) {
+            List<CyclotronLayout.Port> layout = getPorts();
+            this.portDefs = new PortDef[layout.size()];
+            for (int i = 0; i < layout.size(); i++) {
+                CyclotronLayout.Port port = layout.get(i);
+                this.portDefs[i] = PortDef.make(port.pos(), port.directions().toArray(new Direction[0]));
+            }
+        }
+        return this.portDefs;
+    }
+
     /// MENU AND INVENTORY ///
 
     @Override public Component getDisplayName() { return Component.translatable("container.hbm.machinePUREX"); }
@@ -424,12 +450,18 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     /// NBT ///

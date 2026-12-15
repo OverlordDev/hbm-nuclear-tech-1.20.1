@@ -1,5 +1,10 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.PortDefs;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -45,7 +50,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * same cost); the client rotor animation is omitted together with {@code RenderPumpjack}; the
  * battery slot has no item API to charge from yet.</p>
  */
-public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
+public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
     public static final long MAX_POWER = 250_000L;
     public static final int POWER_CONSUMPTION = 200;
     public static final int DELAY = 25;
@@ -107,11 +112,28 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
     public static void serverTick(Level level, BlockPos pos, BlockState state, PumpjackEntity pumpjack) {
         pumpjack.tick();
     }
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = PortDefs.groupByCell(getPorts(), PumpjackLayout.Port::pos, PumpjackLayout.Port::side);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityOilDrillBase.updateEntity} plus the pumpjack values, server side. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getTilePorts());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
 
         // FluidTank.unloadTank(1, 2, slots) / (3, 4, slots): fill empty containers from the tanks.
         boolean changed = false;
@@ -295,11 +317,17 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

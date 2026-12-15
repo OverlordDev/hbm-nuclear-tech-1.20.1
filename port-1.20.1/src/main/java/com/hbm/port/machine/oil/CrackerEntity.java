@@ -1,5 +1,10 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.PortDefs;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -29,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code _max}, {@code _type} and {@code _p} sub-keys. The original {@code networkPackNT} sync and
  * {@code IFluidCopiable} are not ported; the port has no look-overlay or fluid-copy system.</p>
  */
-public class CrackerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
+public class CrackerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable, IPortManaged {
     /** {@code new FluidTank(Fluids.BITUMEN, 4000)}. */
     public static final int BITUMEN_CAPACITY = 4_000;
     /** {@code new FluidTank(Fluids.STEAM, 8000)}. */
@@ -70,11 +75,28 @@ public class CrackerEntity extends BlockEntity implements IFluidStandardTranscei
     public static void serverTick(Level level, BlockPos pos, BlockState state, CrackerEntity cracker) {
         cracker.tick();
     }
+    /** {@code setupFluidPorts}/{@code updatePortFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = PortDefs.groupByCell(getPorts(), CrackerLayout.Port::pos, CrackerLayout.Port::side);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityMachineCatalyticCracker.updateEntity}, server side, minus ports/packets. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupFluidPorts(getTilePorts());
+            this.ports.updatePortFIFO(serverLevel);
+        }
 
         boolean changed = this.setupTanks();
         if (++this.operationTicks >= OPERATION_INTERVAL) {
@@ -158,11 +180,17 @@ public class CrackerEntity extends BlockEntity implements IFluidStandardTranscei
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

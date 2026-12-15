@@ -3,6 +3,7 @@ package com.hbm.port.energy;
 import com.hbm.port.api.energy.IEnergyHandler;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.tile.IPortManaged;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -319,9 +320,14 @@ public final class UniNodespace {
                 if (!level.hasChunkAt(neighbour)) continue;
                 BlockEntity be = level.getBlockEntity(neighbour);
                 if (be == null || be.isRemoved()) continue;
+                // TilePort-managed machines subscribe themselves through their own port nodes;
+                // the neighbour scan must not bypass their per-cell port conditions.
+                if (be instanceof IPortManaged) continue;
                 Direction side = dir.getOpposite();
                 IEnergyHandler handler = be instanceof IEnergyProxy proxy ? proxy.getEnergyHandler()
                         : be instanceof IEnergyHandler direct ? direct : null;
+                // A part shared with an unmigrated machine is skipped only if its core is managed.
+                if (handler instanceof IPortManaged) continue;
                 if (handler instanceof IEnergyProvider provider && provider.isLoaded() && provider.canConnect(side)) providers.add(provider);
                 if (handler instanceof IEnergyReceiver receiver && receiver.isLoaded() && receiver.canConnect(side)) receivers.add(receiver);
             }
