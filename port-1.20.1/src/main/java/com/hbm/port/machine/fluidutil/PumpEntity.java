@@ -1,5 +1,6 @@
 package com.hbm.port.machine.fluidutil;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -35,7 +36,7 @@ import net.minecraft.world.phys.AABB;
  * persists them under {@code water} / {@code steam} / {@code lps} / {@code power}; the original
  * packet fields (running, ground state and the tanks) are kept for the update tag.</p>
  */
-public abstract class PumpEntity extends BlockEntity implements IFluidStandardTransceiver {
+public abstract class PumpEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
     /** {@code TileEntityMachinePumpBase.groundHeight}. */
     public static int groundHeight = 70;
     /** {@code TileEntityMachinePumpBase.groundDepth}. */

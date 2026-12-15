@@ -1,5 +1,6 @@
 package com.hbm.port.machine.slopperradiolysis;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -53,7 +54,7 @@ import net.minecraft.world.phys.AABB;
  * like the original, whose {@code readFromNBT} only stores power, progress and both tanks.</p>
  */
 public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardTransceiver, IEnergyReceiver {
+        IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower = 100_000}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code waterUsedBase = 1_000}. */

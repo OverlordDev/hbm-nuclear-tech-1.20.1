@@ -1,5 +1,6 @@
 package com.hbm.port.machine.powergen;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -70,7 +71,7 @@ import net.minecraft.world.phys.Vec3;
  * type is not ported.</p>
  */
 public class TurbofanEntity extends TileEntityMachinePolluting
-        implements Container, MenuProvider, IFluidStandardTransceiver, IEnergyProvider {
+        implements Container, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
     /** {@code TileEntityMachineTurbofan.maxPower}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.KEROSENE, 24000)}. */

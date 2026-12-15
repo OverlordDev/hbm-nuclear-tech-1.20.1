@@ -1,10 +1,13 @@
 package com.hbm.port.block.fluidvalves;
 
 import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidPipe;
+import com.hbm.port.item.copytool.CopyToolKeys;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -45,6 +48,24 @@ public final class FluidValves {
         }
         if (!level.isClientSide) changeTypeRecursively(level, pos, pipe.getFluidType(), next, RECURSION_LOOPS);
         return true;
+    }
+
+    /**
+     * Original {@code TileEntityPipeBaseNT.pasteSettings} / {@code TileEntityFluidPipeAnchor}
+     * paste for the settings tool: entry {@code index} of {@code fluidID} (id 0 past the end),
+     * applied to this pipe alone, or recursively over the {@code 64}-loop matching run while
+     * Ctrl is held ({@code TOOL_CTRL} key state on the server).
+     */
+    public static void pastePipeType(Level level, BlockPos pos, Player player, CompoundTag nbt, int index, IFluidPipe pipe) {
+        int[] ids = nbt.getIntArray("fluidID");
+        if (ids.length == 0) return;
+        int id = index >= 0 && index < ids.length ? ids[index] : 0;
+        HbmFluid fluid = HbmFluids.fromId(id);
+        if (CopyToolKeys.isCtrlDown(player)) {
+            changeTypeRecursively(level, pos, pipe.getFluidType(), fluid, RECURSION_LOOPS);
+        } else {
+            pipe.setFluidType(fluid);
+        }
     }
 
     /** {@code FluidDuctBase.changeTypeStandard} plus the anchor's linked-position recursion. */

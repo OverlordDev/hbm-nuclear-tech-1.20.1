@@ -1,5 +1,6 @@
 package com.hbm.port.machine.diesel;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -58,7 +59,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link #getPorts()} exposes the same six faces and {@link #canConnect(HbmFluid, Direction)}
  * accepts the current tank type on every side.</p>
  */
-public class DieselEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyProvider {
+public class DieselEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
     /** {@code TileEntityMachineDiesel.maxPower}. */
     public static long maxPower = 50_000L;
     /** {@code TileEntityMachineDiesel.fuelCap}. */

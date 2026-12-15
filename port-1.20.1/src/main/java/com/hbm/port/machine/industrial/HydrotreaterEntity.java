@@ -1,5 +1,6 @@
 package com.hbm.port.machine.industrial;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -48,7 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * because the port has no block-item NBT copying; the original TESR is replaced by the
  * {@code block_steel} cube.</p>
  */
-public class HydrotreaterEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class HydrotreaterEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.OIL, 64_000)}. */

@@ -1,5 +1,6 @@
 package com.hbm.port.machine.icf;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -52,7 +53,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * are not ported. {@code laser} and {@code maxLaser} are transient, exactly like the original,
  * which saves only {@code heat}, the three tanks and the items.</p>
  */
-public class IcfReactorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class IcfReactorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
     /** {@code TileEntityICF.maxHeat}. */
     public static final long MAX_HEAT = 1_000_000_000_000L;
     public static final int SODIUM_CAPACITY = 512_000;

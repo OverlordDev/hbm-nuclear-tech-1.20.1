@@ -1,5 +1,6 @@
 package com.hbm.port.machine.workshop;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -42,7 +43,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * so the output buffer never empties and blocks at {@code maxOutput}, exactly like a furnace whose
  * casting target is full), the configurable burn module and the client particles/animation.</p>
  */
-public class RotaryFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class RotaryFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
     /** {@code super(5, 50)}. */
     public static final int INVENTORY_SIZE = 5;
     /** {@code new FluidTank(Fluids.NONE, 16_000)}, {@code STEAM 12_000}, {@code SPENTSTEAM 120}. */

@@ -1,5 +1,6 @@
 package com.hbm.port.machine.autosawicf;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardReceiver;
@@ -42,7 +43,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * recomputes the tooltip/GUI state directly) and the {@code networkPackNT} packet (replaced by
  * {@link ContainerData}).</p>
  */
-public class IcfPressEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver {
+public class IcfPressEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IFluidCopiable{
     public static final int INVENTORY_SIZE = 8;
     public static final int SLOT_PELLET_IN = 0;
     public static final int SLOT_PELLET_OUT = 1;

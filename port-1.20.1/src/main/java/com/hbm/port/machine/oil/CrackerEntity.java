@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -28,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code _max}, {@code _type} and {@code _p} sub-keys. The original {@code networkPackNT} sync and
  * {@code IFluidCopiable} are not ported; the port has no look-overlay or fluid-copy system.</p>
  */
-public class CrackerEntity extends BlockEntity implements IFluidStandardTransceiver {
+public class CrackerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
     /** {@code new FluidTank(Fluids.BITUMEN, 4000)}. */
     public static final int BITUMEN_CAPACITY = 4_000;
     /** {@code new FluidTank(Fluids.STEAM, 8000)}. */

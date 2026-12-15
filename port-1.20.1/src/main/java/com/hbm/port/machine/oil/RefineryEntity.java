@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -48,7 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * corresponding port systems do not exist yet; the original TESR model is replaced by the
  * {@code machine_refinery} cube.</p>
  */
-public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower}. */
     public static final long MAX_POWER = 1_000L;
     /** {@code maxSulfur}. */

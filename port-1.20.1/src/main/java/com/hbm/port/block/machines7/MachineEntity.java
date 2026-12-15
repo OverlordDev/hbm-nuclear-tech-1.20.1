@@ -1,5 +1,6 @@
 package com.hbm.port.block.machines7;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -43,7 +44,7 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 import net.minecraftforge.registries.ForgeRegistries;
 
-final class MachineEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver, IFluidStandardTransceiver {
+final class MachineEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable{
     final Kind kind;
     final NonNullList<ItemStack> slots;
     final HbmFluidTank[] tanks;
@@ -154,6 +155,19 @@ final class MachineEntity extends BlockEntity implements WorldlyContainer, MenuP
     @Override public HbmFluidTank[] getAllTanks() { return tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return kind == Kind.COMPUTER ? new HbmFluidTank[]{tanks[0]} : HbmFluidTank.EMPTY_ARRAY; }
     @Override public HbmFluidTank[] getSendingTanks() { return kind == Kind.COMPUTER ? new HbmFluidTank[]{tanks[1]} : tanks; }
+
+    /// COPY TOOL ///
+
+    /** Only the storage drum was copiable in the original, and paste was a no-op (sender). */
+    @Override public int[] getFluidIDToCopy() {
+        return kind == Kind.DRUM ? IFluidCopiable.super.getFluidIDToCopy() : new int[0];
+    }
+
+    @Override public HbmFluidTank getTankToPaste() { return null; }
+
+    @Override public CompoundTag getSettings(Level level, BlockPos pos) {
+        return kind == Kind.DRUM ? IFluidCopiable.super.getSettings(level, pos) : null;
+    }
     @Override public long transferFluid(HbmFluid type, int pressure, long amount) {
         long left = IFluidStandardTransceiver.super.transferFluid(type, pressure, amount);
         if (left != amount) setChanged();

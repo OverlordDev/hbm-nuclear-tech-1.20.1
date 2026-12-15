@@ -1,5 +1,6 @@
 package com.hbm.port.machine.deuterium;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -28,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * array, receives WATER and sends HEAVYWATER; all six faces are connectable. The tower subclass
  * reuses all of this with its own capacities, power buffer and port layout.</p>
  */
-public class DeuteriumExtractorEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver {
+public class DeuteriumExtractorEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable{
     public static final int WATER_CAPACITY = 1_000;
     public static final int HEAVY_CAPACITY = 100;
     public static final long MAX_POWER = 10_000L;

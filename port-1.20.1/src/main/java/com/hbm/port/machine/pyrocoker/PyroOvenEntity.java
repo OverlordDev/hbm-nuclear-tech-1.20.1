@@ -1,5 +1,6 @@
 package com.hbm.port.machine.pyrocoker;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -46,7 +47,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the vent tower effect and {@code IFluidCopiable} are not ported.</p>
  */
 public class PyroOvenEntity extends TileEntityMachinePolluting
-        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower}. */
     public static final long MAX_POWER = 10_000_000L;
     /** {@code consumption}: HE per tick at speed level 0 and power-saving level 0. */

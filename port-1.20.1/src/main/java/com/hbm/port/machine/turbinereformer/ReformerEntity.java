@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turbinereformer;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -42,7 +43,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code IPersistentNBT} (tank contents kept in the dropped item), {@code IFluidCopiable}, the
  * {@code getRenderBoundingBox} override and the TESR are not ported.</p>
  */
-public class ReformerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class ReformerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code TileEntityMachineCatalyticReformer.maxPower}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.NAPHTHA, 64_000)}. */

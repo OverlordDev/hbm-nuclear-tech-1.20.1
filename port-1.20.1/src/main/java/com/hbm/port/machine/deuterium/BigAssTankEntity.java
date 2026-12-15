@@ -1,5 +1,6 @@
 package com.hbm.port.machine.deuterium;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -42,7 +43,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The original {@code checkTilt} and the antimatter explosion are not ported; the port has no
  * tilt system and no explosion helpers on block entities (see {@code merge/deuterium/NOTES.md}).</p>
  */
-public class BigAssTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class BigAssTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
     /** {@code TileEntityMachineBigAssTank}: super(16_000_000). */
     public static final int CAPACITY = 16_000_000;
     public static final short MODE_RECEIVE = 0;

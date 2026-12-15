@@ -1,5 +1,6 @@
 package com.hbm.port.block.machines3;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -36,7 +37,7 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 
-final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, FoundryAcceptor {
+final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, FoundryAcceptor, IFluidCopiable{
     BlockPos core;
     boolean removing;
     final boolean mill, caster, intake, thresher;
@@ -128,6 +129,28 @@ final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluid
     @Override public HbmFluidTank[] getSendingTanks() {
         MachineEntity r = root();
         return r != null && (mill || intake || caster) ? new HbmFluidTank[]{r.output} : HbmFluidTank.EMPTY_ARRAY;
+    }
+
+    /// COPY TOOL ///
+
+    /** Only the thresher was copiable in the original; the other kinds copy nothing. */
+    @Override public int[] getFluidIDToCopy() {
+        return thresher ? IFluidCopiable.super.getFluidIDToCopy() : new int[0];
+    }
+
+    @Override public HbmFluidTank getTankToPaste() {
+        return thresher ? IFluidCopiable.super.getTankToPaste() : null;
+    }
+
+    @Override public CompoundTag getSettings(Level level, BlockPos pos) {
+        return thresher && root() != null ? IFluidCopiable.super.getSettings(level, pos) : null;
+    }
+
+    @Override public void pasteSettings(CompoundTag nbt, int index, Level level,
+            @javax.annotation.Nullable net.minecraft.world.entity.player.Player player, BlockPos pos) {
+        IFluidCopiable.super.pasteSettings(nbt, index, level, player, pos);
+        MachineEntity r = root();
+        if (r != null) r.setChanged();
     }
     @Override public long transferFluid(HbmFluid fluid, int pressure, long amount) {
         long remaining = IFluidStandardTransceiver.super.transferFluid(fluid, pressure, amount);

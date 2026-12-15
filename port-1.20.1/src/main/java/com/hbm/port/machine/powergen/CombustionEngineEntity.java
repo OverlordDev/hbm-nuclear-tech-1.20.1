@@ -1,5 +1,6 @@
 package com.hbm.port.machine.powergen;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -57,7 +58,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * migration does not exist in the port.</p>
  */
 public class CombustionEngineEntity extends TileEntityMachinePolluting
-        implements Container, MenuProvider, IFluidStandardTransceiver, IEnergyProvider {
+        implements Container, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
     /** {@code TileEntityMachineCombustionEngine.maxPower}. */
     public static final long MAX_POWER = 2_500_000L;
     /** {@code new FluidTank(Fluids.DIESEL, 24_000)}. */
@@ -262,6 +263,27 @@ public class CombustionEngineEntity extends TileEntityMachinePolluting
     @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return this.tanks; }
     @Override public HbmFluidTank[] getSendingTanks() { return this.getSmokeTanks(); }
+
+    /// COPY TOOL ///
+
+    /** Original {@code getSettings}: fuel id, running flag and throttle. */
+    @Override public CompoundTag getSettings(net.minecraft.world.level.Level level, BlockPos pos) {
+        CompoundTag tag = new CompoundTag();
+        tag.putIntArray("fluidID", new int[]{this.tank.getTankType().getId()});
+        tag.putBoolean("isOn", this.isOn);
+        tag.putInt("burnRate", this.setting);
+        return tag;
+    }
+
+    /** Original {@code pasteSettings}; the index guard only stops hand-crafted tags crashing. */
+    @Override public void pasteSettings(CompoundTag nbt, int index, net.minecraft.world.level.Level level,
+            @Nullable Player player, BlockPos pos) {
+        int[] ids = nbt.getIntArray("fluidID");
+        if (index < 0 || index >= ids.length) return;
+        this.tank.setTankType(HbmFluids.fromId(ids[index]));
+        if (nbt.contains("isOn")) this.isOn = nbt.getBoolean("isOn");
+        if (nbt.contains("burnRate")) this.setting = nbt.getInt("burnRate");
+    }
 
     /** {@code canConnect(dir)} / {@code canConnect(type, dir)}: every side except the bottom. */
     @Override public boolean canConnect(Direction side) { return side != null && side != Direction.DOWN; }

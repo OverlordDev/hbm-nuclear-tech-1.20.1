@@ -1,5 +1,7 @@
 package com.hbm.port.block.utility;
 
+import com.hbm.port.api.copy.ICopiable;
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -37,7 +39,7 @@ abstract class HeaterEntity extends UtilityEntity implements IHeatSource {
         setting = tag.getInt("setting");
     }
 
-    static final class Electric extends HeaterEntity implements IEnergyReceiver {
+    static final class Electric extends HeaterEntity implements IEnergyReceiver, ICopiable {
         private long power;
         Electric(BlockPos pos, BlockState state) { super(pos, state); }
         void toggle() { setting = (setting + 1) % 11; setChanged(); }
@@ -63,6 +65,16 @@ abstract class HeaterEntity extends UtilityEntity implements IHeatSource {
             }
             if (active || old != heat) setChanged();
         }
+        /** Original {@code TileEntityHeaterElectric} settings: the heat setting only. */
+        @Override public CompoundTag getSettings(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+            CompoundTag tag = new CompoundTag();
+            tag.putInt("setting", setting);
+            return tag;
+        }
+        @Override public void pasteSettings(CompoundTag nbt, int index, net.minecraft.world.level.Level level,
+                net.minecraft.world.entity.player.Player player, net.minecraft.core.BlockPos pos) {
+            setting = nbt.getInt("setting");
+        }
         @Override protected void saveAdditional(CompoundTag tag) { super.saveAdditional(tag); tag.putLong("power", power); }
         @Override public void load(CompoundTag tag) {
             super.load(tag);
@@ -71,7 +83,7 @@ abstract class HeaterEntity extends UtilityEntity implements IHeatSource {
         }
     }
 
-    static final class Burner extends HeaterEntity implements IFluidStandardTransceiver {
+    static final class Burner extends HeaterEntity implements IFluidStandardTransceiver, IFluidCopiable {
         final HbmFluidTank tank = new HbmFluidTank(HbmFluids.HEATINGOIL, 16000);
         private final HbmFluidTank[] tanks = {tank};
         private final HbmFluidTank[] smoke = {new HbmFluidTank(HbmFluids.SMOKE, 100),
@@ -131,6 +143,23 @@ abstract class HeaterEntity extends UtilityEntity implements IHeatSource {
             tank.readFromNBT(tag, "tank");
             for (int i = 0; i < smoke.length; i++) smoke[i].readFromNBT(tag, "smoke" + i);
             on = tag.getBoolean("isOn");
+        }
+        /** Original {@code getSettings}: fuel id, running flag and burn rate. */
+        @Override public CompoundTag getSettings(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {
+            CompoundTag tag = new CompoundTag();
+            tag.putIntArray("fluidID", new int[]{tank.getTankType().getId()});
+            tag.putBoolean("isOn", on);
+            tag.putInt("burnRate", setting);
+            return tag;
+        }
+        /** Original {@code pasteSettings}: burn rate clamped to {@code 10 * (overdrive + 1)}. */
+        @Override public void pasteSettings(CompoundTag nbt, int index, net.minecraft.world.level.Level level,
+                net.minecraft.world.entity.player.Player player, net.minecraft.core.BlockPos pos) {
+            int[] ids = nbt.getIntArray("fluidID");
+            if (index < 0 || index >= ids.length) return;
+            tank.setTankType(HbmFluids.fromId(ids[index]));
+            if (nbt.contains("isOn")) on = nbt.getBoolean("isOn");
+            if (nbt.contains("burnRate")) setting = Math.min(nbt.getInt("burnRate"), 10 * multiplier());
         }
     }
 }

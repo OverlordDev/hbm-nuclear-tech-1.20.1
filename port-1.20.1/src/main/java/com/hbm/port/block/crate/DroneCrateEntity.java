@@ -1,5 +1,6 @@
 package com.hbm.port.block.crate;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -37,7 +38,7 @@ import net.minecraft.world.phys.AABB;
  * Implements the transport link endpoint contract for the drone linker, and drives delivery
  * drones hovering over the crate (load/unload by mode), exactly like the original update loop.
  */
-public final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, DroneLinkable {
+public final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, DroneLinkable, IFluidCopiable{
     /** {@code new TileEntityDroneCrate(): super(19)}. */
     public static final int SLOTS = 19;
     /** {@code new FluidTank(Fluids.NONE, 64_000)}. */

@@ -1,5 +1,6 @@
 package com.hbm.port.machine.pyrocoker;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -44,7 +45,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * component, the {@code networkPackNT} sync, the tower particle effect and {@code IFluidCopiable}
  * are not ported; the GUI sync uses {@link ContainerData}.</p>
  */
-public class CokerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class CokerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
     /** {@code processTime}: TU needed for one operation. */
     public static final int PROCESS_TIME = 20_000;
     /** {@code maxHeat}. */

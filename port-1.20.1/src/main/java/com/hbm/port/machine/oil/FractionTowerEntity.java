@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -27,7 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * sync and {@code IFluidCopiable} are not ported; the port has no look-overlay or fluid-copy
  * system.</p>
  */
-public class FractionTowerEntity extends BlockEntity implements IFluidStandardTransceiver {
+public class FractionTowerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
     /** {@code new FluidTank(Fluids.HEAVYOIL, 4000)} and the two product tanks. */
     public static final int TANK_CAPACITY = 4_000;
     /** {@code tanks[0].getFill() >= 100} in {@code fractionate()}. */

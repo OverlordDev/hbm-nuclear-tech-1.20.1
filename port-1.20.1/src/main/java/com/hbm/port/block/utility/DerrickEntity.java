@@ -1,5 +1,6 @@
 package com.hbm.port.block.utility;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -18,7 +19,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFluidStandardTransceiver {
+final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable{
     final HbmFluidTank oil = new HbmFluidTank(HbmFluids.OIL, 64000);
     final HbmFluidTank gas = new HbmFluidTank(HbmFluids.GAS, 64000);
     private final HbmFluidTank[] tanks = {oil, gas};

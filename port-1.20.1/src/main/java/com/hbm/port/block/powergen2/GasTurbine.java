@@ -1,8 +1,10 @@
 package com.hbm.port.block.powergen2;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_NoID;
 import com.hbm.port.api.fluid.trait.FT_Combustible;
 import com.hbm.port.api.fluid.trait.FluidTrait.FluidReleaseType;
 import com.hbm.port.fluid.HbmFluidTank;
@@ -18,7 +20,7 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class GasTurbine extends TileEntityMachinePolluting implements MachineMenu.Owner, IEnergyProvider {
+final class GasTurbine extends TileEntityMachinePolluting implements MachineMenu.Owner, IEnergyProvider, IFluidCopiable {
     static final long MAX_POWER = 1_000_000;
     // Fluids.registerCalculatedFuel after Fluids.round, absent from the port's gas traits.
     private static final Map<HbmFluid, Integer> ENERGY = Map.of(HbmFluids.GAS, 75000, HbmFluids.GAS_COKER, 93700,
@@ -171,6 +173,17 @@ final class GasTurbine extends TileEntityMachinePolluting implements MachineMenu
     @Override public HbmFluidTank[] getAllTanks() { return tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[]{tanks[0], tanks[1], tanks[2]}; }
     @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[]{tanks[3], smoke, smoke_leaded, smoke_poison}; }
+
+    /** Original defaults over the own tanks (the port class is no {@code IFluidUser}). */
+    @Override public int[] getFluidIDToCopy() {
+        java.util.List<Integer> types = new java.util.ArrayList<>();
+        for (HbmFluidTank tank : tanks) {
+            if (!tank.getTankType().hasTrait(FT_NoID.class)) types.add(tank.getTankType().getId());
+        }
+        return types.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    @Override public HbmFluidTank getTankToPaste() { return tanks[0]; }
 
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);

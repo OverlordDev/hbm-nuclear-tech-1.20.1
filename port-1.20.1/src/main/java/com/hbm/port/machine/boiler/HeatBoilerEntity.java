@@ -1,5 +1,6 @@
 package com.hbm.port.machine.boiler;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -33,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>NBT uses the original {@code water}, {@code steam} and {@code heat} keys (the tank prefixes
  * add the usual {@code _max}, {@code _type} and {@code _p} sub-keys).</p>
  */
-public class HeatBoilerEntity extends BlockEntity implements IFluidStandardTransceiver {
+public class HeatBoilerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
     /** {@code TileEntityHeatBoiler.maxHeat}. */
     public static final int MAX_HEAT = 3_200_000;
     /** {@code TileEntityHeatBoiler.diffusion}. */

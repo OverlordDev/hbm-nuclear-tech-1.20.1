@@ -1,7 +1,9 @@
 package com.hbm.port.block.ducts;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.block.fluidvalves.FluidValves;
 import com.hbm.port.api.fluid.IFluidConnector;
 import com.hbm.port.api.fluid.IFluidPipe;
 import com.hbm.port.fluid.FluidNode;
@@ -20,7 +22,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class DuctEntity extends BlockEntity implements IFluidConnector {
+public class DuctEntity extends BlockEntity implements IFluidConnector, IFluidCopiable {
     static final HbmFluid[] SMOKES = {HbmFluids.SMOKE, HbmFluids.SMOKE_LEADED, HbmFluids.SMOKE_POISON};
     private final FluidNode[] nodes;
     BlockState paint;
@@ -120,6 +122,35 @@ public class DuctEntity extends BlockEntity implements IFluidConnector {
         if (!(getBlockState().getBlock() instanceof DuctBlock.Paint) || !tag.contains("paintblock")) return;
         BlockState state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("paintblock"));
         if (allowed(state)) setPaint(state);
+    }
+
+    /// COPY TOOL ///
+
+    /** Inherited {@code TileEntityPipeBaseNT.getFluidIDToCopy}; exhaust ducts copy nothing. */
+    @Override public int[] getFluidIDToCopy() { return exhaust() ? new int[0] : new int[]{type.getId()}; }
+
+    /**
+     * Paintable ducts override the copy with the coating only, like the original nested
+     * tile entities; plain exhaust ducts were never copiable ({@code null} snapshot).
+     */
+    @Override public CompoundTag getSettings(Level level, BlockPos pos) {
+        if (getBlockState().getBlock() instanceof DuctBlock.Paint) return getSettings();
+        if (exhaust()) return null;
+        return IFluidCopiable.super.getSettings(level, pos);
+    }
+
+    @Override public void pasteSettings(CompoundTag nbt, int index, Level level,
+            @javax.annotation.Nullable net.minecraft.world.entity.player.Player player, BlockPos pos) {
+        if (getBlockState().getBlock() instanceof DuctBlock.Paint) {
+            pasteSettings(nbt);
+            return;
+        }
+        if (exhaust()) return;
+        FluidValves.pastePipeType(level, pos, player, nbt, index, (IFluidPipe) this);
+    }
+
+    @Override public String[] infoForDisplay(Level level, BlockPos pos) {
+        return exhaust() ? null : IFluidCopiable.super.infoForDisplay(level, pos);
     }
 
     private void sync() {

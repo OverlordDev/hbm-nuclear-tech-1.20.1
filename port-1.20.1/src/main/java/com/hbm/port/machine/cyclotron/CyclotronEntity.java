@@ -1,5 +1,6 @@
 package com.hbm.port.machine.cyclotron;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -46,7 +47,7 @@ import net.minecraft.world.phys.AABB;
  * {@code networkPackNT} is replaced by {@link ContainerData}; the TESR, the redstone-over-radio and
  * the upgrade-info provider are not ported.</p>
  */
-public class CyclotronEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class CyclotronEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code TileEntityMachineCyclotron.maxPower}. */
     public static final long MAX_POWER = 100_000_000L;
     /** {@code TileEntityMachineCyclotron.consumption}. */

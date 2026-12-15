@@ -1,7 +1,9 @@
 package com.hbm.port.block.powergen2;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_NoID;
 import com.hbm.port.api.fluid.trait.FT_Coolable;
 import com.hbm.port.api.fluid.trait.FT_Coolable.CoolingType;
 import com.hbm.port.api.tile.IHeatSource;
@@ -15,7 +17,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class HeatExchanger extends BlockEntity implements MachineMenu.Owner, IHeatSource {
+final class HeatExchanger extends BlockEntity implements MachineMenu.Owner, IHeatSource, IFluidCopiable {
     final SimpleContainer items = new SimpleContainer(1);
     final HbmFluidTank[] tanks = {new HbmFluidTank(HbmFluids.COOLANT_HOT, 24000), new HbmFluidTank(HbmFluids.COOLANT, 24000)};
     int heat, amount = 24000, delay = 1;
@@ -60,6 +62,35 @@ final class HeatExchanger extends BlockEntity implements MachineMenu.Owner, IHea
     @Override public HbmFluidTank[] getAllTanks() { return tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[]{tanks[0]}; }
     @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[]{tanks[1]}; }
+
+    /// COPY TOOL ///
+
+    /** Original {@code getFluidIDToCopy} over the own tanks (no {@code IFluidUser} in the port). */
+    @Override public int[] getFluidIDToCopy() {
+        java.util.List<Integer> types = new java.util.ArrayList<>();
+        for (HbmFluidTank tank : tanks) {
+            if (!tank.getTankType().hasTrait(FT_NoID.class)) types.add(tank.getTankType().getId());
+        }
+        return types.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    @Override public HbmFluidTank getTankToPaste() { return tanks[0]; }
+
+    /** Original {@code getSettings}: amount to cool plus the fluid ids. */
+    @Override public CompoundTag getSettings(net.minecraft.world.level.Level level, BlockPos pos) {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("toCool", amount);
+        if (getFluidIDToCopy().length > 0) tag.putIntArray("fluidID", getFluidIDToCopy());
+        return tag;
+    }
+
+    /** Original {@code pasteSettings}: hot tank type and amount to cool. */
+    @Override public void pasteSettings(CompoundTag nbt, int index, net.minecraft.world.level.Level level,
+            net.minecraft.world.entity.player.Player player, BlockPos pos) {
+        int[] ids = nbt.getIntArray("fluidID");
+        if (ids.length > 0 && index >= 0 && index < ids.length) tanks[0].setTankType(HbmFluids.fromId(ids[index]));
+        if (nbt.contains("toCool")) amount = nbt.getInt("toCool");
+    }
     @Override public boolean canConnect(HbmFluid fluid, Direction side) {
         return side != null && side.getAxis() == getBlockState().getValue(MachineBlock.FACING).getAxis();
     }

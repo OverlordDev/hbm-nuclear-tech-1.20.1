@@ -1,5 +1,6 @@
 package com.hbm.port.machine.excavator;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -69,7 +70,7 @@ import net.minecraft.world.phys.Vec3;
  * with exactly the drill's fortune level, and silk touch uses {@code Block#getCloneItemStack},
  * the 1.20 equivalent of {@code createStackedBlock}.</p>
  */
-public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver {
+public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower = 1_000_000}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code baseConsumption = 10_000L}. */

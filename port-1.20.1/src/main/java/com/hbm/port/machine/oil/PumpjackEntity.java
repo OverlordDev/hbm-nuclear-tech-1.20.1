@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -44,7 +45,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * same cost); the client rotor animation is omitted together with {@code RenderPumpjack}; the
  * battery slot has no item API to charge from yet.</p>
  */
-public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     public static final long MAX_POWER = 250_000L;
     public static final int POWER_CONSUMPTION = 200;
     public static final int DELAY = 25;

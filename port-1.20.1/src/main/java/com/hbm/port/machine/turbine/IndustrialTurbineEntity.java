@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turbine;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -38,7 +39,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * subclass keys {@code lastPowerTarget}, {@code flywheel_energy}, {@code maxPower} and
  * {@code spin}.</p>
  */
-public class IndustrialTurbineEntity extends BlockEntity implements IFluidStandardTransceiver, IEnergyProvider {
+public class IndustrialTurbineEntity extends BlockEntity implements IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
     /** {@code TileEntityMachineIndustrialTurbine.inputTankSize}. */
     public static final int INPUT_CAPACITY = 750_000;
     /** {@code TileEntityMachineIndustrialTurbine.outputTankSize}. */

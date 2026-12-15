@@ -1,5 +1,6 @@
 package com.hbm.port.machine.electrolyser;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -48,7 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * foundry pour particles, {@code IFluidCopiable}/{@code IMetalCopiable}, the upgrade info
  * provider and the second (metal) GUI.</p>
  */
-public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower}. */
     public static final long MAX_POWER = 20_000_000L;
     /** {@code usageOreBase} and {@code usageFluidBase}. */
@@ -353,6 +354,9 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
     @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }
     @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[]{this.tanks[1], this.tanks[2]}; }
     @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[]{this.tanks[0], this.tanks[3]}; }
+
+    /** Original {@code getTankToPaste}: the water input tank, not the first receiving tank. */
+    @Override public HbmFluidTank getTankToPaste() { return this.tanks[0]; }
 
     @Override public long getPower() { return this.power; }
     @Override public void setPower(long power) { this.power = Math.max(0L, Math.min(power, MAX_POWER)); }

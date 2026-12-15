@@ -1,5 +1,6 @@
 package com.hbm.port.machine.mixer;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -48,7 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * info provider, the client rotation animation, {@code IFluidCopiable} and {@code IControlReceiver}
  * are not ported because those systems or items do not exist in this slice.</p>
  */
-public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower = 10_000}. */
     public static final long MAX_POWER = 10_000L;
     /** {@code new FluidTank(Fluids.NONE, 16_000)} twice and {@code 24_000} for the output. */

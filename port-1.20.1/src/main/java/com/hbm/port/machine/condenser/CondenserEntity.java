@@ -1,5 +1,6 @@
 package com.hbm.port.machine.condenser;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -35,7 +36,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * spent steam and water here). The transient {@code waterTimer}, {@code age} and {@code throughput}
  * are not saved, exactly like the original, which only serializes them for the client.</p>
  */
-public class CondenserEntity extends BlockEntity implements IFluidStandardTransceiver {
+public class CondenserEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
     /** {@code TileEntityCondenser.inputTankSize}, a config value in the original. */
     public static int inputTankSize = 100;
     /** {@code TileEntityCondenser.outputTankSize}, a config value in the original. */

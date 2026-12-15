@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -42,7 +43,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@link ContainerData}; the original TESR model is replaced by the {@code block_steel_machine}
  * cube; and the upgrade info panel/energy-control hooks are not ported.</p>
  */
-public class SolidifierEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver {
+public class SolidifierEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable{
     /** {@code maxPower}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code usageBase}. */

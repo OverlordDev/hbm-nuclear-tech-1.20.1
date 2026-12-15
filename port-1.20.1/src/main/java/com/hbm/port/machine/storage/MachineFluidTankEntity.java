@@ -1,5 +1,6 @@
 package com.hbm.port.machine.storage;
 
+import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -47,7 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The {@code ContainerData} only carries shorts on 1.20.1, so the 256,000 mB values are split
  * into low/high 16-bit words instead of being truncated.</p>
  */
-public class MachineFluidTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class MachineFluidTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
     /** {@code new TileEntityMachineFluidTank()}: super(256_000). */
     public static final int CAPACITY = 256_000;
     public static final short MODE_RECEIVE = 0;
