@@ -1,0 +1,17 @@
+{
+    "block.hbm.rail_booster": "Швидкісні прискорювальні рейки",
+    "block.hbm.rail_highspeed": "Швидкісні рейки",
+    "block.hbm.rail_large_buffer": "Стандартний вловлювальний тупик (5м)",
+    "block.hbm.rail_large_curve": "Стандартна крива залізнична колія (5м)",
+    "block.hbm.rail_large_curve_7": "Стандартна крива залізнична колія (7м)",
+    "block.hbm.rail_large_curve_9": "Стандартна крива залізнична колія (9м)",
+    "block.hbm.rail_large_ramp": "Стандартний підом залізничної колії (5м)",
+    "block.hbm.rail_large_straight": "Стандартна залізнична колія (5м)",
+    "block.hbm.rail_large_straight_short": "Стандартна залізнична колія (1м)",
+    "block.hbm.rail_large_switch": "Стандартний залізничний стрілочний перевід (15м, Left)",
+    "block.hbm.rail_large_switch_flipped": "Стандартний залізничний стрілочний перевід (15м, Right)",
+    "block.hbm.rail_narrow": "Вузькоколійні рейки",
+    "block.hbm.rail_narrow_curve": "Trilho Estreito Curvo (DEBUG)",
+    "block.hbm.rail_narrow_straight": "Trilho Estreito Reto (DEBUG)",
+    "block.hbm.rail_wood": "Дерев'яні рейки"
+}

@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=down,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=north,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=south,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=west,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=east,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=up,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=down,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=north,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=south,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=west,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=east,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    },
+    "facing=up,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_switch"
+    }
+  }
+}

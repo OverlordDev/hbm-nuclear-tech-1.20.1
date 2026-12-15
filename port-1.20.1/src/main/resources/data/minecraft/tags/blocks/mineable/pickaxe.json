@@ -337,6 +337,7 @@
     "#hbm:plants2_mineable",
     "#hbm:miscmat1_mineable",
     "#hbm:radio1_mineable",
-    "#hbm:wands1_mineable"
+    "#hbm:wands1_mineable",
+    "#hbm:rails1_mineable"
   ]
 }

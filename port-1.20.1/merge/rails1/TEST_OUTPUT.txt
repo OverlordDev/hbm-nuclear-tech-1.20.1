@@ -1,0 +1,160 @@
+Starting a Gradle Daemon, 5 busy and 2 incompatible and 8 stopped Daemons could not be reused, use --status for details
+Parallel Configuration Cache is an incubating feature.
+Configuration on demand is an incubating feature.
+Minecraft Maven is up-to-date, took 0:00.652
+Reusing configuration cache.
+> Task :slimeLauncherMetadataForForge UP-TO-DATE
+> Task :processTestResources NO-SOURCE
+> Task :processResources
+> Task :compileJava
+Note: Recompile with -Xlint:deprecation for details.
+> Task :classes
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :runGameTestServer
+Slime Launcher setup is up-to-date, took 705ms
+Launching using main class: cpw.mods.bootstraplauncher.BootstrapLauncher
+[13:47:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgegametestserveruserdev, --gameDir, ., --fml.forgeVersion, 47.4.29, --fml.mcVersion, 1.20.1, --fml.forgeGroup, net.minecraftforge, --fml.mcpVersion, 20230612.114412]
+[13:47:03] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.0.9+10.0.9+main.dcd20f30 starting: java version 17.0.21.1 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[13:47:03] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgegametestserveruserdev
+[13:47:03] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.5 Source=union:/C:/Users/negrozoido/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.5/9d1c0c3a304ae6697ecd477218fa61b850bf57fc/mixin-0.8.5.jar%23178!/ Service=ModLauncher Env=SERVER
+[13:47:04] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\javafmllanguage\1.20.1-47.4.29\fec026d9bcb93a85ef7a7cf841ba9221fabb8380\javafmllanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[13:47:04] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\lowcodelanguage\1.20.1-47.4.29\7b1a33a5c123c5b422d31a7e16abf4c2b86e82cc\lowcodelanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[13:47:04] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\mclanguage\1.20.1-47.4.29\15e23258cfa355df6c6dabc96ad733e0b91ce238\mclanguage-1.20.1-47.4.29.jar is missing mods.toml file
+[13:47:04] [main/WARN] [ne.mi.fm.lo.mo.ModFileParser/LOADING]: Mod file C:\Users\negrozoido\.gradle\caches\modules-2\files-2.1\net.minecraftforge\fmlcore\1.20.1-47.4.29\56543aa86bffd18ada2cd3b03f96f707f549970c\fmlcore-1.20.1-47.4.29.jar is missing mods.toml file
+[13:47:04] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/]: No dependencies to load found. Skipping!
+> Task :jar
+> Task :runGameTestServer
+[13:47:09] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgegametestserveruserdev' with arguments [--gameDir, .]
+[13:47:10] [main/WARN] [os.dr.wi.pe.PerfmonDisabled/]: Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+[13:47:16] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 47.4.29, for MC 1.20.1 with MCP 20230612.114412
+[13:47:16] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v47.4.29 Initialized
+> Task :renameJar
+> Task :assemble
+> Task :build
+> Task :runGameTestServer
+[13:47:24] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[13:47:24] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: AHEAD Current: 47.4.29 Target: null
+[13:47:25] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: authHost='https://authserver.mojang.com', accountsHost='https://api.mojang.com', sessionHost='https://sessionserver.mojang.com', servicesHost='https://api.minecraftservices.com', name='PROD'
+[13:47:25] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-rails1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[13:47:25] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-rails1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[13:47:27] [main/INFO] [minecraft/RecipeManager]: Loaded 30 recipes
+[13:47:27] [main/INFO] [minecraft/AdvancementList]: Loaded 1272 advancements
+[13:47:28] [main/INFO] [ne.mi.ga.ForgeGameTestHooks/]: Enabled Gametest Namespaces: [hbm]
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\world\serverconfig\forge-server.toml is not correct. Correcting
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SimpleCommentedConfig:{}. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBaseSummonChance was corrected from null to its default, 0.1. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.zombieBabyChance was corrected from null to its default, 0.05. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.useItemWithDurationZero was corrected from null to its default, false. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\world\serverconfig\hbm-rad2.toml is not correct. Correcting
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key enableVirus was corrected from null to its default, false. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\world\serverconfig\hbm-crates.toml is not correct. Correcting
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key CRATE_OPEN_HELD was corrected from null to its default, true. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key CRATE_KEEP_CONTENTS was corrected from null to its default, true. 
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file .\world\serverconfig\hbm-plants.toml is not correct. Correcting
+[13:47:29] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key enableMyceliumSpread was corrected from null to its default, false. 
+[13:47:31] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[13:47:32] [Worker-Main-10/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:47:32] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:47:32] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[13:47:33] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 1%
+[13:47:33] [Worker-Main-1/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 3%
+[13:47:34] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 6%
+[13:47:34] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 9%
+[13:47:35] [Worker-Main-15/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 12%
+[13:47:35] [Worker-Main-2/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 16%
+[13:47:36] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 19%
+[13:47:36] [Worker-Main-11/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 23%
+[13:47:37] [Worker-Main-12/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 28%
+[13:47:37] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 32%
+[13:47:38] [Worker-Main-10/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 35%
+[13:47:38] [Worker-Main-4/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 42%
+[13:47:39] [Worker-Main-9/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 45%
+[13:47:39] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 51%
+[13:47:40] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 55%
+[13:47:40] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 61%
+[13:47:41] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 68%
+[13:47:41] [Worker-Main-6/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 71%
+[13:47:42] [Worker-Main-5/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 76%
+[13:47:42] [Worker-Main-3/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 83%
+[13:47:43] [Worker-Main-8/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 88%
+[13:47:43] [Worker-Main-7/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 94%
+[13:47:44] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 12372 ms
+[13:47:44] [Server thread/INFO] [minecraft/GameTestServer]: Started game test server
+[13:47:44] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler
+[13:47:44] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'stairs1:1' (8 tests)...
+[13:47:44] [Server thread/INFO] [minecraft/GameTestServer]: 2073 tests are now running!
+[13:47:44] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'assetGapContent:1' (3 tests)...
+[13:47:45] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'plants2:1' (13 tests)...
+[13:47:45] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'cm1:1' (13 tests)...
+[13:47:45] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'power3zap:1' (1 tests)...
+[13:47:45] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'pollution:1' (10 tests)...
+[13:47:46] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'miscmat1:1' (15 tests)...
+[13:47:46] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2324ms or 46 ticks behind
+[13:47:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'deco2Props:1' (10 tests)...
+[13:47:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'ladders1:1' (8 tests)...
+[13:47:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'collect1:1' (8 tests)...
+[13:47:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'machines3:1' (13 tests)...
+[13:47:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'plain3:1' (2 tests)...
+[13:47:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'machines5:1' (11 tests)...
+[13:47:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'radio1:1' (12 tests)...
+[13:47:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'machines4:1' (10 tests)...
+[13:47:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'machines7:1' (9 tests)...
+[13:47:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'wiring2:1' (9 tests)...
+[13:47:49] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'rails1:1' (12 tests)...
+[13:47:49] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'glass:1' (7 tests)...
+[13:47:54] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:1' (100 tests)...
+[13:48:16] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:2' (100 tests)...
+[13:48:33] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:3' (100 tests)...
+[13:48:41] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:4' (100 tests)...
+[13:48:54] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:5' (100 tests)...
+[13:49:00] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:6' (100 tests)...
+[13:49:17] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:7' (100 tests)...
+[13:49:34] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:8' (100 tests)...
+[13:49:42] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:9' (100 tests)...
+[13:49:51] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:10' (100 tests)...
+[13:50:01] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:11' (100 tests)...
+[13:50:34] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 152626ms or 3052 ticks behind
+[13:50:40] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:12' (100 tests)...
+[13:50:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:13' (100 tests)...
+[13:51:06] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:14' (100 tests)...
+[13:51:18] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:15' (100 tests)...
+[13:51:47] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:16' (100 tests)...
+[13:52:17] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:17' (100 tests)...
+[13:52:40] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:18' (100 tests)...
+[13:52:48] [Server thread/INFO] [minecraft/MinecraftServer]: Horizons has been activated.
+[13:52:48] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/19274, l='ServerLevel[world]', x=1.50, y=-57.50, z=4951.50] died, message: 'Villager blew up'
+[13:52:48] [Server thread/INFO] [minecraft/Villager]: Villager Villager['Villager'/19277, l='ServerLevel[world]', x=3.50, y=-57.50, z=4951.50] died, message: 'Villager blew up'
+[13:53:02] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:19' (23 tests)...
+[13:53:03] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mininglaser:1' (11 tests)...
+[13:53:03] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'lighting:1' (9 tests)...
+[13:53:06] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'stones1:1' (11 tests)...
+[13:53:12] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'orbusprecass:1' (12 tests)...
+[13:53:13] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'assetGaps:1' (2 tests)...
+[13:53:14] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[13:53:14] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'power3:1' (9 tests)...
+[13:53:15] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'soyuz1:1' (10 tests)...
+[13:53:16] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2073 GAME TESTS COMPLETE ======================
+[13:53:16] [Server thread/INFO] [minecraft/GameTestServer]: All 2073 required tests passed :)
+[13:53:16] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[13:53:16] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[13:53:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[13:53:16] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[13:53:23] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:53:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:53:35] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:53:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[13:53:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[13:53:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[13:53:35] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[13:53:36] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-rails1/port-1.20.1/build/reports/problems/problems-report.html
+BUILD SUCCESSFUL in 7m
+6 actionable tasks: 5 executed, 1 up-to-date

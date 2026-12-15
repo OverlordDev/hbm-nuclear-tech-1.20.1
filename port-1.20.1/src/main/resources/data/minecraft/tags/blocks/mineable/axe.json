@@ -4,6 +4,7 @@
     "#hbm:deco_axe",
     "hbm:wood_structure",
     "hbm:wood_structure_scaffold",
-    "hbm:wood_structure_ceiling"
+    "hbm:wood_structure_ceiling",
+    "#hbm:rails1_axe"
   ]
 }

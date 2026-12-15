@@ -3937,5 +3937,20 @@
   "book.starter.title16": "Conclusione",
   "book.starter.page16": "Se sei arrivato così lontano, sei sulla strada per la ricostruzione della civilizzazione. Hai ricreato macchinari avanzati pre-apocalittici - con energia nucleare, prodotti petrolchimici e di più. Non posso sapere §ocome§r utilizzerai questi nuovi vantaggi, ma è mia personale speranza che tu li usi per il bene tuo e degli altri - o almeno per legittima difesa. Au revoir!",
   "book.starter.title18": "Qualcosa sull'autore",
-  "book.starter.page18": "vær è solo un ragazzo rimasto intrappolato nel vuoto grigio del video musicale de §oOnce in a Lifetime§r dei Talking Heads molto a lungo. Una volta trovò la porta di uno studio, ma con suo sgomento scoprì che era un ritaglio di cartone."
+  "book.starter.page18": "vær è solo un ragazzo rimasto intrappolato nel vuoto grigio del video musicale de §oOnce in a Lifetime§r dei Talking Heads molto a lungo. Una volta trovò la porta di uno studio, ma con suo sgomento scoprì che era un ritaglio di cartone.",
+  "block.hbm.rail_booster": "High Speed Booster Rail",
+  "block.hbm.rail_highspeed": "High Speed Rail",
+  "block.hbm.rail_large_buffer": "Standard Gauge Buffer Stop Rail (5m)",
+  "block.hbm.rail_large_curve": "Standard Gauge Curve Rail (5m)",
+  "block.hbm.rail_large_curve_7": "Standard Gauge Curve Rail (7m)",
+  "block.hbm.rail_large_curve_9": "Standard Gauge Curve Rail (9m)",
+  "block.hbm.rail_large_ramp": "Standard Gauge Ramp Rail (5m)",
+  "block.hbm.rail_large_straight": "Standard Gauge Rail (5m)",
+  "block.hbm.rail_large_straight_short": "Standard Gauge Rail (1m)",
+  "block.hbm.rail_large_switch": "Standard Gauge Switch Rail (15m, Left)",
+  "block.hbm.rail_large_switch_flipped": "Standard Gauge Switch Rail (15m, Right)",
+  "block.hbm.rail_narrow": "Narrow Gauge Cart Rail",
+  "block.hbm.rail_narrow_curve": "Trilho Estreito Curvo (DEBUG)",
+  "block.hbm.rail_narrow_straight": "Trilho Estreito Reto (DEBUG)",
+  "block.hbm.rail_wood": "Wooden Tracks"
 }

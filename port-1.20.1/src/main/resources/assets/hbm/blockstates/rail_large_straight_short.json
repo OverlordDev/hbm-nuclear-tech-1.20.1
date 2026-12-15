@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=down,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=north,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=south,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=west,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=east,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=up,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=down,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=north,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=south,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=west,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=east,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    },
+    "facing=up,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_straight_short"
+    }
+  }
+}

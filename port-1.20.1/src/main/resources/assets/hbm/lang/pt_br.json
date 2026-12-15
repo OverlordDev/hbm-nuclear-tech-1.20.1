@@ -3944,5 +3944,20 @@
   "book.starter.title16": "Conclusão",
   "book.starter.page16": "Se você chegou até aqui, está no caminho certo para ajudar a reconstruir a civilização. Você recriou com sucesso as máquinas avançadas da era pré-apocalíptica, incluindo energia nuclear, petroquímica e muito mais. Eu não posso saber §ocomo§r você usará essas novas vantagens, mas espero pessoalmente que as utilize para o bem de si mesmo e dos outros — ou, pelo menos, para sua própria defesa. Au revoir!",
   "book.starter.title18": "Sobre o Autor",
-  "book.starter.page18": "vær é apenas um cara que ficou preso por tempo demais no vazio cinza apresentado na música §oOnce In A Lifetime§r da banda Talking Heads. Ele certa vez encontrou uma porta de estúdio, mas para sua decepção descobriu que era apenas uma imitação de papelão."
+  "book.starter.page18": "vær é apenas um cara que ficou preso por tempo demais no vazio cinza apresentado na música §oOnce In A Lifetime§r da banda Talking Heads. Ele certa vez encontrou uma porta de estúdio, mas para sua decepção descobriu que era apenas uma imitação de papelão.",
+  "block.hbm.rail_booster": "Trilho Impulsionador de Alta Velocidade",
+  "block.hbm.rail_highspeed": "Trilho de Alta Velocidade",
+  "block.hbm.rail_large_buffer": "Trilho de Parada de Bitola Padrão (5 m)",
+  "block.hbm.rail_large_curve": "Trilho Curvo de Bitola Padrão (5 m)",
+  "block.hbm.rail_large_curve_7": "Trilho Curvo de Bitola Padrão (7 m)",
+  "block.hbm.rail_large_curve_9": "Trilho Curvo de Bitola Padrão (9 m)",
+  "block.hbm.rail_large_ramp": "Trilho de Rampa de Bitola Padrão (5 m)",
+  "block.hbm.rail_large_straight": "Trilho de Bitola Padrão (5 m)",
+  "block.hbm.rail_large_straight_short": "Trilho de Bitola Padrão (1 m)",
+  "block.hbm.rail_large_switch": "Desvio de Bitola Padrão (15 m, Esquerda)",
+  "block.hbm.rail_large_switch_flipped": "Desvio de Bitola Padrão (15 m, Direita)",
+  "block.hbm.rail_narrow": "Trilho para Vagonete de Bitola Estreita",
+  "block.hbm.rail_narrow_curve": "Trilho Estreito Curvo (DEBUG)",
+  "block.hbm.rail_narrow_straight": "Trilho Estreito Reto (DEBUG)",
+  "block.hbm.rail_wood": "Trilhos de Madeira"
 }

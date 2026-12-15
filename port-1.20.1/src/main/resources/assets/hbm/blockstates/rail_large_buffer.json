@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "facing=down,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=north,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=south,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=west,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=east,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=up,part=false": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=down,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=north,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=south,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=west,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=east,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    },
+    "facing=up,part=true": {
+      "model": "hbm:block/rail_empty_rail_large_buffer"
+    }
+  }
+}

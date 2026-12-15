@@ -3943,5 +3943,20 @@
   "book.starter.title16": "Conclusion",
   "book.starter.page16": "If you've reached this far, you're on track to helping rebuild civilization. You've successfully recreated the advanced machinery of the pre-apocalypse - with nuclear power, petrochemicals, and more. I cannot know §ohow§r you will use these new-found advantages, but it's my personal hope you use them for the good of yourself and others - or at the very least, in self-defense. Au revoir!",
   "book.starter.title18": "About the Author",
-  "book.starter.page18": "vær is just a guy who has been trapped in the grey void featured in the Talking Heads' §oOnce In A Lifetime§r for too long. He once found a studio door, but to his dismay found out it was a cardboard cut-out."
+  "book.starter.page18": "vær is just a guy who has been trapped in the grey void featured in the Talking Heads' §oOnce In A Lifetime§r for too long. He once found a studio door, but to his dismay found out it was a cardboard cut-out.",
+  "block.hbm.rail_booster": "Hochgeschwindigkeits-Boosterschienen",
+  "block.hbm.rail_highspeed": "Hochgeschwindigkeitsschienen",
+  "block.hbm.rail_large_buffer": "Normalspur-Prellbock (5m)",
+  "block.hbm.rail_large_curve": "Normalspur-Kurve (5m)",
+  "block.hbm.rail_large_curve_7": "Normalspur-Kurve (7m)",
+  "block.hbm.rail_large_curve_9": "Normalspur-Kurve (9m)",
+  "block.hbm.rail_large_ramp": "Normalspur-Rampe (5m)",
+  "block.hbm.rail_large_straight": "Normalspur-Schiene (5m)",
+  "block.hbm.rail_large_straight_short": "Normalspur-Schiene (1m)",
+  "block.hbm.rail_large_switch": "Normalspur-Weiche (15m, Links)",
+  "block.hbm.rail_large_switch_flipped": "Normalspur-Weiche (15m, Rechts)",
+  "block.hbm.rail_narrow": "Schmalspurschienen",
+  "block.hbm.rail_narrow_curve": "Trilho Estreito Curvo (DEBUG)",
+  "block.hbm.rail_narrow_straight": "Trilho Estreito Reto (DEBUG)",
+  "block.hbm.rail_wood": "Holzschienen"
 }

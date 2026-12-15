@@ -3943,5 +3943,20 @@
   "book.starter.title16": "Висновок",
   "book.starter.page16": "Якщо ви зайшли так далеко, ви на шляху до відбудови цивілізації. Ви успішно відтворили передові механізми передапокаліпсису - ядерну енергетику, нафтохімію та інше. Я не знаю, §oяк§r ви скористаєтеся цими новознайденими перевагами, але я особисто сподіваюся, що ви використаєте їх для блага себе та інших — або, принаймні, для самооборони. Au revoir!",
   "book.starter.title18": "Про автора",
-  "book.starter.page18": "vær – просто хлопець, який надто довго перебував у пастці сірої порожнечі, з кліпу §oOnce In A Lifetime§r гурту Talking Head. Одного разу він знайшов двері студії, але, на свій жах, виявив, що вона вирізана з картону"
+  "book.starter.page18": "vær – просто хлопець, який надто довго перебував у пастці сірої порожнечі, з кліпу §oOnce In A Lifetime§r гурту Talking Head. Одного разу він знайшов двері студії, але, на свій жах, виявив, що вона вирізана з картону",
+  "block.hbm.rail_booster": "Швидкісні прискорювальні рейки",
+  "block.hbm.rail_highspeed": "Швидкісні рейки",
+  "block.hbm.rail_large_buffer": "Стандартний вловлювальний тупик (5м)",
+  "block.hbm.rail_large_curve": "Стандартна крива залізнична колія (5м)",
+  "block.hbm.rail_large_curve_7": "Стандартна крива залізнична колія (7м)",
+  "block.hbm.rail_large_curve_9": "Стандартна крива залізнична колія (9м)",
+  "block.hbm.rail_large_ramp": "Стандартний підом залізничної колії (5м)",
+  "block.hbm.rail_large_straight": "Стандартна залізнична колія (5м)",
+  "block.hbm.rail_large_straight_short": "Стандартна залізнична колія (1м)",
+  "block.hbm.rail_large_switch": "Стандартний залізничний стрілочний перевід (15м, Left)",
+  "block.hbm.rail_large_switch_flipped": "Стандартний залізничний стрілочний перевід (15м, Right)",
+  "block.hbm.rail_narrow": "Вузькоколійні рейки",
+  "block.hbm.rail_narrow_curve": "Trilho Estreito Curvo (DEBUG)",
+  "block.hbm.rail_narrow_straight": "Trilho Estreito Reto (DEBUG)",
+  "block.hbm.rail_wood": "Дерев'яні рейки"
 }

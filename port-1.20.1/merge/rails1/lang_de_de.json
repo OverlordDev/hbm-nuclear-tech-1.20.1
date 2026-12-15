@@ -1,0 +1,17 @@
+{
+    "block.hbm.rail_booster": "Hochgeschwindigkeits-Boosterschienen",
+    "block.hbm.rail_highspeed": "Hochgeschwindigkeitsschienen",
+    "block.hbm.rail_large_buffer": "Normalspur-Prellbock (5m)",
+    "block.hbm.rail_large_curve": "Normalspur-Kurve (5m)",
+    "block.hbm.rail_large_curve_7": "Normalspur-Kurve (7m)",
+    "block.hbm.rail_large_curve_9": "Normalspur-Kurve (9m)",
+    "block.hbm.rail_large_ramp": "Normalspur-Rampe (5m)",
+    "block.hbm.rail_large_straight": "Normalspur-Schiene (5m)",
+    "block.hbm.rail_large_straight_short": "Normalspur-Schiene (1m)",
+    "block.hbm.rail_large_switch": "Normalspur-Weiche (15m, Links)",
+    "block.hbm.rail_large_switch_flipped": "Normalspur-Weiche (15m, Rechts)",
+    "block.hbm.rail_narrow": "Schmalspurschienen",
+    "block.hbm.rail_narrow_curve": "Trilho Estreito Curvo (DEBUG)",
+    "block.hbm.rail_narrow_straight": "Trilho Estreito Reto (DEBUG)",
+    "block.hbm.rail_wood": "Holzschienen"
+}
