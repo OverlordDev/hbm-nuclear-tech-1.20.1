@@ -1,0 +1,12 @@
+{
+    "block.hbm.launchpad_lambda": "Lambda Launch Pad",
+    "block.hbm.launchpad_soyuz": "Soyuz Launch Pad",
+    "block.hbm.soyuz_launcher": "Plataforma de Lançamento Soyuz",
+    "block.hbm.soyuz_capsule": "Cápsula de Pouso de Carga",
+    "block.hbm.struct_soyuz_core": "Componente Central do Lançador Soyuz",
+    "block.hbm.struct_launcher": "Bloco Componente da Plataforma de Lançamento",
+    "block.hbm.struct_scaffold": "Bloco de Andaime da Plataforma de Lançamento",
+    "item.hbm.missile_soyuz": "Soyuz-FG",
+    "item.hbm.missile_soyuz_1": "Soyuz-FG",
+    "item.hbm.missile_soyuz_2": "Soyuz-FG"
+}

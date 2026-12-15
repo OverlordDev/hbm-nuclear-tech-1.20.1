@@ -1,0 +1,12 @@
+{
+    "block.hbm.launchpad_lambda": "Пусковая площадка Лямбды",
+    "block.hbm.launchpad_soyuz": "Пусковая площадка Союза",
+    "block.hbm.soyuz_launcher": "Стартовая платформа \"Союза\"",
+    "block.hbm.soyuz_capsule": "Грузовая посадочная капсула",
+    "block.hbm.struct_soyuz_core": "Ядро стартовой площадки Союза",
+    "block.hbm.struct_launcher": "Блок-компонент пусковой площадки",
+    "block.hbm.struct_scaffold": "Подмосток пусковой площадки",
+    "item.hbm.missile_soyuz": "Союз-ФГ",
+    "item.hbm.missile_soyuz_1": "Союз-ФГ",
+    "item.hbm.missile_soyuz_2": "Союз-ФГ"
+}
