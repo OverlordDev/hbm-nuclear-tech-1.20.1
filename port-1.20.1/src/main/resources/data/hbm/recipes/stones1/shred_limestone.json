@@ -1,0 +1,12 @@
+{
+    "type": "hbm:shredder",
+    "ingredient": {
+        "item": "hbm:stone_resource_limestone"
+    },
+    "outputs": [
+        {
+            "item": "hbm:powder_limestone",
+            "count": 4
+        }
+    ]
+}

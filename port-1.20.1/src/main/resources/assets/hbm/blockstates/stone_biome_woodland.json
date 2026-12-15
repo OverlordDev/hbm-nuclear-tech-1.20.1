@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "covered=false": {
+            "model": "hbm:block/stone_biome_woodland"
+        },
+        "covered=true": {
+            "model": "hbm:block/stone_biome_woodland_covered"
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "type": "minecraft:smelting",
+    "ingredient": {
+        "item": "hbm:sand_mix_polonium"
+    },
+    "result": "hbm:glass_polonium",
+    "experience": 0.75,
+    "cookingtime": 200
+}

@@ -1,0 +1,36 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "forge:dusts/uranium"
+        }
+    ],
+    "result": {
+        "item": "hbm:sand_mix_uranium",
+        "count": 8
+    }
+}

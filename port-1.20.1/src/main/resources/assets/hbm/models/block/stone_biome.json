@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "end": "hbm:block/stone_biome_top",
+        "side": "hbm:block/stone_biome_layer"
+    }
+}
