@@ -332,6 +332,7 @@
     "#hbm:power3_mineable",
     "#hbm:machines7_mineable",
     "#hbm:bombs2_mineable",
-    "#hbm:soyuz1_mineable"
+    "#hbm:soyuz1_mineable",
+    "#hbm:stones1_mineable"
   ]
 }
