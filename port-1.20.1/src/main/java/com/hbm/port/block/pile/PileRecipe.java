@@ -11,7 +11,9 @@ import net.minecraft.world.item.crafting.RecipeType;
 final class PileRecipe extends AssemblyRecipe {
     private PileRecipe(AssemblyRecipe r) {
         super(r.getId(), r.getIngredients(), IntStream.range(0, r.inputCount()).map(r::count).toArray(),
-                r.output(), r.duration(), r.power(), r.pool(), r.group());
+                r.output(), r.duration(), r.power(), r.pool(), r.group(),
+                r.inputFluid(), r.inputFluidAmount(), r.outputFluid(), r.outputFluidAmount(),
+                r.inputFluidEx(), r.inputFluidExAmount());
     }
 
     @Override public RecipeType<?> getType() { return PileRegistration.ASSEMBLY.get(); }

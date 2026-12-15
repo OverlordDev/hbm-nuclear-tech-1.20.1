@@ -66,6 +66,10 @@ public class AssemblyMenu extends AbstractContainerMenu {
     public boolean didProcess() { return data.get(3) != 0; }
     public int recipeIndex() { return data.get(6); }
     public int availableCount() { return data.get(7); }
+    public int inputTankFill() { return data.get(AssemblyEntity.DATA_INPUT_FILL); }
+    public int inputTankTypeId() { return data.get(AssemblyEntity.DATA_INPUT_TYPE); }
+    public int outputTankFill() { return data.get(AssemblyEntity.DATA_OUTPUT_FILL); }
+    public int outputTankTypeId() { return data.get(AssemblyEntity.DATA_OUTPUT_TYPE); }
     public int rawData(int index) { return data.get(index); }
 
     @Override public boolean stillValid(Player player) { return container.stillValid(player); }

@@ -189,7 +189,12 @@ public class ExoticGameTests {
                 && niobium.input(0).test(stack("ingot_polymer")) && niobium.input(0).test(stack("ingot_bakelite"))
                 && niobium.input(1).test(stack("wire_dense_niobium"))
                 && niobium.output().is(item("battery_pack_capacitor_niobium")), "capacitorniobium");
-        h.assertTrue(assembly(h, "battery_pack_capacitor_spark") == null, "capacitorspark stays absent (assembly fluids)");
+        AssemblyRecipe spark = assembly(h, "battery_pack_capacitor_spark");
+        h.assertTrue(spark != null && spark.duration() == 100 && spark.power() == 100_000L && spark.inputCount() == 4
+                && spark.count(0) == 12 && spark.count(1) == 32 && spark.count(2) == 32 && spark.count(3) == 16
+                && spark.inputFluid() == HbmFluids.PERFLUOROMETHYL_COLD && spark.inputFluidAmount() == 8_000
+                && spark.outputFluid() == HbmFluids.PERFLUOROMETHYL && spark.outputFluidAmount() == 8_000
+                && spark.output().is(item("battery_pack_capacitor_spark")), "capacitorspark (assembly fluids, asmfluid1)");
         checkAssembly(h, "fusion_bscco", "fusion_component", 2, 100, 100, new int[]{1, 1, 1, 4});
         checkAssembly(h, "fusion_core", "struct_torus_core", 1, 600, 100, new int[]{8, 32, 8, 4});
         checkAssembly(h, "fusion_klystron", "fusion_klystron", 1, 300, 100, new int[]{4, 16, 32, 16, 8, 2});

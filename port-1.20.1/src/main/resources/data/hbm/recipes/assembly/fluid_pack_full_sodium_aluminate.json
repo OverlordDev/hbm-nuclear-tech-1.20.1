@@ -1,0 +1,21 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:fluid_pack_empty"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:fluid_pack_full",
+    "nbt": "{\"Fluid\":152}"
+  },
+  "duration": 40,
+  "power": 100,
+  "fluid_input": {
+    "fluid": "SODIUM_ALUMINATE",
+    "amount": 32000
+  }
+}

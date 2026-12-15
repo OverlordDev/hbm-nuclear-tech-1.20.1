@@ -1,5 +1,7 @@
 package com.hbm.port.machine.orbusprecass;
 
+import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.circuit.CircuitType;
@@ -17,10 +19,14 @@ import net.minecraft.world.item.ItemStack;
  * Port of {@code com.hbm.inventory.recipes.PrecAssRecipes}.
  *
  * <p>Only the recipes whose every ingredient and output exist in the port are registered. The
- * original table has seventeen {@code registerPair} recipes plus six plain ones; eight pairs (and
- * their eight recycling recipes) are ported. The recipes that stay unported are listed in
- * {@link #SKIPPED} with the exact missing content, and the reasoning is in
- * {@code merge/orbusprecass/NOTES.md}.</p>
+ * original table has seventeen {@code registerPair} recipes plus six plain ones; the eight
+ * pre-existing pairs, the fluid pairs added by the asmfluid1 slice ({@code chip_bismoid},
+ * {@code chip_quantum}, {@code controller}, {@code controller_advanced},
+ * {@code controller_quantum} and the four second-tier upgrades, whose {@code SOLVENT} input was
+ * the blocker), {@code atomic_clock} (unblocked by the exotic fine zirconium wire) and their
+ * recycling recipes are ported. The recipes that stay unported are listed in {@link #SKIPPED}
+ * with the exact missing content, and the reasoning is in {@code merge/orbusprecass/NOTES.md}
+ * and {@code merge/asmfluid1/NOTES.md}.</p>
  *
  * <p>The 528 recipes behave like {@code GeneralConfig.enable528 = false}: they are built but hidden
  * until {@link #ENABLE_528} is set, which is the port's stand-in for the original config toggle.
@@ -34,11 +40,7 @@ public final class PrecAssRecipes {
     /** Original recipes that cannot be expressed with the ported items, in registration order. */
     public static final List<String> SKIPPED = List.of(
             "precass.crystalcircuit", "precass.singularity",
-            "precass.chip_bismoid", "precass.chip_quantum", "precass.atomic_clock",
-            "precass.controller", "precass.controller_advanced", "precass.controller_quantum",
-            "precass.upgrade_fortune_ii",
-            "precass.upgrade_speed_iii", "precass.upgrade_effect_iii",
-            "precass.upgrade_power_iii", "precass.upgrade_fortune_iii", "precass.upgrade_ab_iii",
+            "precass.upgrade_fortune_ii", "precass.upgrade_fortune_iii",
             "precass.blueprints", "precass.beigeprints",
             "precass.rpahelmet", "precass.rpaplate", "precass.rpalegs", "precass.rpaboots");
 
@@ -74,17 +76,62 @@ public final class PrecAssRecipes {
         pair(list, "precass.chip", 100, 200L, "528.chip", true, 90, 90,
                 stack("circuit_chip", 1),
                 input(1, "circuit_silicon"), input(3, "plate_polymer"), input(4, "wire_fine_gold"));
+        // Fluid pairs (asmfluid1): original FluidStack amounts, pressure 0.
+        pair(list, "precass.chip_bismoid", 200, 1_000L, "528.chip_bismoid", true, 75, 75,
+                fluid(HbmFluids.PERFLUOROMETHYL, 500), stack("circuit_chip_bismoid", 1),
+                input(4, circuit(CircuitType.SILICON)), input(8, "plate_polymer"),
+                input(2, "nugget_bismuth", "nugget_arsenic"), input(4, "wire_fine_gold"));
+        pair(list, "precass.chip_quantum", 300, 20_000L, "528.chip_quantum", true, 90, 75,
+                fluid(HbmFluids.HELIUM4, 250), stack("circuit_chip_quantum", 1),
+                input(8, circuit(CircuitType.SILICON)), input(2, "wire_dense_bscco"),
+                input(4, "ingot_pc", "ingot_pvc"), input(4, "pellet_charged"), input(8, "wire_fine_gold"));
+        pair(list, "precass.atomic_clock", 200, 2_000L, "528.strontium", true, 50, 75,
+                stack("circuit_atomic_clock", 1),
+                input(8, circuit(CircuitType.CHIP)), input(4, "ingot_polymer", "ingot_bakelite"),
+                input(8, "wire_fine_zirconium"), input(1, "powder_strontium"));
+        pair(list, "precass.controller", 400, 15_000L, null, true, 75, 90,
+                fluid(HbmFluids.PERFLUOROMETHYL, 1_000), stack("circuit_controller", 1),
+                input(32, circuit(CircuitType.CHIP)), input(32, circuit(CircuitType.CAPACITOR)),
+                input(16, circuit(CircuitType.CAPACITOR_TANTALIUM)),
+                input(1, circuit(CircuitType.CONTROLLER_CHASSIS)),
+                input(1, AssemblyRegistration.UPGRADE_SPEED_1.get()), input(16, "wire_fine_lead"));
+        pair(list, "precass.controller_advanced", 600, 25_000L, null, true, 50, 75,
+                fluid(HbmFluids.PERFLUOROMETHYL, 4_000), stack("circuit_controller_advanced", 1),
+                input(16, circuit(CircuitType.CHIP_BISMOID)),
+                input(48, circuit(CircuitType.CAPACITOR_TANTALIUM)),
+                input(1, circuit(CircuitType.ATOMIC_CLOCK)),
+                input(1, circuit(CircuitType.CONTROLLER_CHASSIS)),
+                input(1, AssemblyRegistration.UPGRADE_SPEED_3.get()), input(24, "wire_fine_lead"));
+        pair(list, "precass.controller_quantum", 600, 250_000L, null, true, 75, 75,
+                fluid(HbmFluids.PERFLUOROMETHYL_COLD, 6_000), stack("circuit_controller_quantum", 1),
+                input(16, circuit(CircuitType.CHIP_QUANTUM)),
+                input(48, circuit(CircuitType.CHIP_BISMOID)),
+                input(8, circuit(CircuitType.ATOMIC_CLOCK)),
+                input(2, circuit(CircuitType.CONTROLLER_ADVANCED)),
+                input(1, AssemblyRegistration.UPGRADE_OVERDRIVE_1.get()), input(32, "wire_fine_lead"));
         upgradePair(list, "precass.upgrade_speed_ii", true,
                 AssemblyRegistration.UPGRADE_SPEED_1.get(), AssemblyRegistration.UPGRADE_SPEED_2.get());
+        secondUpgradePair(list, "precass.upgrade_speed_iii",
+                AssemblyRegistration.UPGRADE_SPEED_2.get(), AssemblyRegistration.UPGRADE_SPEED_3.get());
         upgradePair(list, "precass.upgrade_effect_ii", true,
                 AssemblyRegistration.UPGRADE_EFFECT_1.get(), AssemblyRegistration.UPGRADE_EFFECT_2.get());
+        secondUpgradePair(list, "precass.upgrade_effect_iii",
+                AssemblyRegistration.UPGRADE_EFFECT_2.get(), AssemblyRegistration.UPGRADE_EFFECT_3.get());
         upgradePair(list, "precass.upgrade_power_ii", true,
                 AssemblyRegistration.UPGRADE_POWER_1.get(), AssemblyRegistration.UPGRADE_POWER_2.get());
+        secondUpgradePair(list, "precass.upgrade_power_iii",
+                AssemblyRegistration.UPGRADE_POWER_2.get(), AssemblyRegistration.UPGRADE_POWER_3.get());
         pair(list, "precass.upgrade_ab_ii", 300, 10_000L, null, true, 50, 75, stack("upgrade_afterburn_2", 1),
                 input(8, circuit(CircuitType.CHIP)),
                 input(4, circuit(CircuitType.CAPACITOR_TANTALIUM)),
                 input(1, "upgrade_afterburn_1"),
                 input(4, "ingot_polymer", "ingot_bakelite"));
+        pair(list, "precass.upgrade_ab_iii", 400, 25_000L, null, true, 25, 75,
+                fluid(HbmFluids.SOLVENT, 500), stack("upgrade_afterburn_3", 1),
+                input(16, circuit(CircuitType.CHIP)),
+                input(16, circuit(CircuitType.CAPACITOR_TANTALIUM)),
+                input(1, "upgrade_afterburn_2"),
+                input(4, "ingot_rubber"));
 
         // Unconditional recipes.
         pair(list, "precass.upgrade_overdive_i", 200, 1_000L, null, false, 50, 75,
@@ -124,12 +171,33 @@ public final class PrecAssRecipes {
                 input(4, "ingot_polymer", "ingot_bakelite"));
     }
 
+    /** {@code addSecondUpgrade}: the shared 400 tick / 25,000 HE / 500 mB SOLVENT pattern. */
+    private static void secondUpgradePair(List<PrecAssRecipe> list, String name, Item lower, Item higher) {
+        pair(list, name, 400, 25_000L, null, true, 25, 75,
+                fluid(HbmFluids.SOLVENT, 500), stack(higher),
+                input(16, circuit(CircuitType.CHIP)),
+                input(16, circuit(CircuitType.CAPACITOR_TANTALIUM)),
+                new PrecAssRecipe.ItemInput(List.of(new ItemStack(lower)), 1, null),
+                input(4, "ingot_rubber"));
+    }
+
+    private static PrecAssRecipe.FluidInput fluid(HbmFluid fluid, int amount) {
+        return new PrecAssRecipe.FluidInput(fluid, amount, 0);
+    }
+
     /**
      * {@code registerPair}: one weighted output slot (the real stack at {@code chance}% against
      * {@code BrokenItem.make(output)} for the rest) plus the matching recycling recipe.
      */
     private static void pair(List<PrecAssRecipe> list, String name, int duration, long power, @Nullable String pool,
                              boolean enable528, int chance, int reclaim, ItemStack output,
+                             PrecAssRecipe.ItemInput... inputs) {
+        pair(list, name, duration, power, pool, enable528, chance, reclaim, null, output, inputs);
+    }
+
+    private static void pair(List<PrecAssRecipe> list, String name, int duration, long power, @Nullable String pool,
+                             boolean enable528, int chance, int reclaim,
+                             @Nullable PrecAssRecipe.FluidInput fluidInput, ItemStack output,
                              PrecAssRecipe.ItemInput... inputs) {
         if (output.isEmpty()) return;
         List<PrecAssRecipe.ItemInput> resolved = new ArrayList<>();
@@ -143,7 +211,7 @@ public final class PrecAssRecipes {
                 new PrecAssRecipe.Candidate(ItemStack.EMPTY, output.copy(), 100 - chance, 1F));
         PrecAssRecipe.OutputSlot slot = new PrecAssRecipe.OutputSlot(pool0);
         list.add(new PrecAssRecipe(name, duration, power, resolved.toArray(new PrecAssRecipe.ItemInput[0]),
-                new PrecAssRecipe.OutputSlot[]{slot}, null, null, pool, enable528,
+                new PrecAssRecipe.OutputSlot[]{slot}, fluidInput, null, pool, enable528,
                 output.copy(), output.getHoverName()));
 
         float reclaimChance = reclaim / 100F;
@@ -153,9 +221,14 @@ public final class PrecAssRecipes {
             recycle[i] = new PrecAssRecipe.OutputSlot(List.of(
                     new PrecAssRecipe.Candidate(representative, null, 0, reclaimChance)));
         }
+        // Original registerPair: the recycling recipe returns the reclaimed share of the
+        // fluid input as a fluid output (rounded, pressure 0).
+        PrecAssRecipe.FluidOutput recycleFluid = fluidInput == null ? null
+                : new PrecAssRecipe.FluidOutput(fluidInput.fluid(),
+                        (int) Math.round(fluidInput.amount() * reclaimChance), 0);
         list.add(new PrecAssRecipe(name + ".recycle", duration, power,
                 new PrecAssRecipe.ItemInput[]{new PrecAssRecipe.ItemInput(List.of(output.copy()), 1, output.copy())},
-                recycle, null, null, null, false, BrokenItem.make(output),
+                recycle, null, recycleFluid, null, false, BrokenItem.make(output),
                 Component.translatable("precass.recycle", output.getHoverName())));
     }
 
