@@ -16,11 +16,11 @@ import net.minecraft.world.level.Level;
  * every facing; only the port directions permute. The twelve connections are the ones built by
  * {@code TileEntityMachineCyclotron.getPorts()}, in declaration order.</p>
  */
-final class CyclotronLayout {
+public final class CyclotronLayout {
     /** {@code MachineCyclotron.getDimensions()}: up, down, north, south, west, east. */
     static final int[] DIMENSIONS = {2, 0, 2, 2, 2, 2};
     /** {@code MachineCyclotron.getOffset()}. */
-    static final int OFFSET = 2;
+    public static final int OFFSET = 2;
     /** {@code getDimensions()[0]}: two blocks above the core. */
     static final int HEIGHT = 2;
     /** Horizontal half extent, identical on all four sides. */
@@ -51,7 +51,7 @@ final class CyclotronLayout {
     }
 
     /** {@code TileEntityMachineCyclotron.getPorts()}, in its declaration order. */
-    static List<Port> ports(BlockPos core) {
+    public static List<Port> ports(BlockPos core) {
         return List.of(
                 new Port(core.offset(2, 0, -1), List.of(Direction.EAST)),
                 new Port(core.offset(2, 0, 0), List.of(Direction.EAST)),
@@ -93,8 +93,8 @@ final class CyclotronLayout {
     }
 
     /** Port position plus every direction the original {@code PortDef} offered from that cell. */
-    record Port(BlockPos pos, List<Direction> directions) {
-        Port {
+    public record Port(BlockPos pos, List<Direction> directions) {
+        public Port {
             pos = pos.immutable();
             directions = List.copyOf(directions);
         }

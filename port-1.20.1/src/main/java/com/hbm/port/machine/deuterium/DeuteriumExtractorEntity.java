@@ -5,10 +5,15 @@ import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.fluid.HbmFluidTank;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -29,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * array, receives WATER and sends HEAVYWATER; all six faces are connectable. The tower subclass
  * reuses all of this with its own capacities, power buffer and port layout.</p>
  */
-public class DeuteriumExtractorEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable{
+public class DeuteriumExtractorEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable, IPortManaged {
     public static final int WATER_CAPACITY = 1_000;
     public static final int HEAVY_CAPACITY = 100;
     public static final long MAX_POWER = 10_000L;
@@ -57,9 +62,24 @@ public class DeuteriumExtractorEntity extends BlockEntity implements IEnergyRece
         extractor.tick();
     }
 
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] cachedPorts;
+
+    /** {@code getPorts()}: {@code TilePortShapes.around} here; the tower overrides with its layout. */
+    public PortDef[] getTilePorts() {
+        if (this.cachedPorts == null) this.cachedPorts = TilePortShapes.around(this.worldPosition);
+        return this.cachedPorts;
+    }
+
     /** {@code TileEntityDeuteriumExtractor.updateEntity}, server side. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
+
+        if (this.level instanceof ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getTilePorts());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
         if (this.hasPower() && this.hasEnoughWater() && this.tanks[1].getMaxFill() > this.tanks[1].getFill()) {
             int convert = Math.min(this.tanks[1].getMaxFill(), this.tanks[0].getFill()) / 50;
             convert = Math.min(convert, this.tanks[1].getMaxFill() - this.tanks[1].getFill());
@@ -87,6 +107,20 @@ public class DeuteriumExtractorEntity extends BlockEntity implements IEnergyRece
     @Override public void setPower(long power) { this.power = power; }
     @Override public long getMaxPower() { return this.maxPower; }
     @Override public boolean isLoaded() { return !this.isRemoved() && this.level != null; }
+
+    @Override public void onChunkUnloaded() {
+        destroyPorts();
+        super.onChunkUnloaded();
+    }
+
+    @Override public void setRemoved() {
+        destroyPorts();
+        super.setRemoved();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
+    }
 
     /// FLUID NETWORK ///
     @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }

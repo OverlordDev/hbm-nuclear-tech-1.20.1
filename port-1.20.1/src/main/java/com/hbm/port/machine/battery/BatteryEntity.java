@@ -3,6 +3,10 @@ package com.hbm.port.machine.battery;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
 import com.hbm.port.item.battery.ItemBatteryCreative;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -13,6 +17,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -34,11 +39,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * into {@code modeCache}; the result is the same and it keeps the value correct for the very first
  * query after a redstone change.</p>
  *
- * <p>The original {@code TilePort}/{@code setupPowerPorts} layer is replaced by the port's
- * nodespace model: the block entity is a plain {@link IEnergyProvider} and {@link IEnergyReceiver},
- * and an adjacent cable node subscribes it (see {@code UniNodespace.refreshHandlers}).</p>
+ * <p>Power ports run through the faithful {@code TilePort} layer: {@code setupPowerPorts} with the
+ * {@code TilePortShapes.solderer} layout for the block's facing, then {@code updateAllPorts},
+ * {@code providePower} and {@code receivePower} every tick, exactly like the original
+ * {@code updateEntity}. The socket, FEnSU and BAT9000 multiblocks keep their dummy-part proxies,
+ * which is also how their originals connect (no {@code TilePort} setup in those classes).</p>
  */
-public class BatteryEntity extends BlockEntity implements IEnergyProvider, IEnergyReceiver, WorldlyContainer, MenuProvider {
+public class BatteryEntity extends BlockEntity implements IEnergyProvider, IEnergyReceiver, WorldlyContainer, MenuProvider, IPortManaged {
     public static final int MODE_INPUT = 0;
     public static final int MODE_BUFFER = 1;
     public static final int MODE_OUTPUT = 2;
@@ -91,9 +98,32 @@ public class BatteryEntity extends BlockEntity implements IEnergyProvider, IEner
         battery.tick();
     }
 
-    /** {@code TileEntityMachineBattery.updateEntity}, server side, minus the port and packet code. */
+    /** {@code cachedPorts} of the original: the solderer layout for this block's facing. */
+    private PortDef[] cachedPorts;
+
+    /** {@code setupPowerPorts(getPorts())} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+
+    /** {@code getPorts()}: {@code TilePortShapes.solderer(x, y, z, metadata)} with the facing. */
+    public PortDef[] getPorts() {
+        if (this.cachedPorts == null) {
+            Direction facing = this.getBlockState().getValue(BatteryBlock.FACING);
+            this.cachedPorts = TilePortShapes.solderer(this.worldPosition, facing);
+        }
+        return this.cachedPorts;
+    }
+
+    /** {@code TileEntityMachineBattery.updateEntity}, server side, minus the packet code. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
+
+        if (this.level instanceof ServerLevel serverLevel) {
+            this.ports.setupPowerPorts(getPorts());
+            this.ports.updateAllPorts(serverLevel);
+            this.ports.providePower(serverLevel);
+            this.ports.receivePower(serverLevel);
+        }
+
         if (this.priority == null || this.priority.ordinal() == 0 || this.priority.ordinal() == 4) {
             this.priority = ConnectionPriority.LOW;
         }
@@ -192,6 +222,20 @@ public class BatteryEntity extends BlockEntity implements IEnergyProvider, IEner
     @Override public ConnectionPriority getPriority() { return this.priority; }
     @Override public boolean canConnect(Direction side) { return true; }
     @Override public boolean isLoaded() { return !this.isRemoved() && this.level != null; }
+
+    @Override public void onChunkUnloaded() {
+        destroyPorts();
+        super.onChunkUnloaded();
+    }
+
+    @Override public void setRemoved() {
+        destroyPorts();
+        super.setRemoved();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
+    }
 
     /// INVENTORY ///
     @Override public Component getDisplayName() { return Component.translatable("container.hbm.battery"); }

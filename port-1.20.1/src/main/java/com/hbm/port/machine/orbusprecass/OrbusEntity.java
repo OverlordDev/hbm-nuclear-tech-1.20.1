@@ -1,6 +1,9 @@
 package com.hbm.port.machine.orbusprecass;
 
 import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -43,7 +46,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * highly corrosive and antimatter fluids are stored without any reaction. The barrel's reaction
  * code is not ported, which makes the empty override a no-op in both directions.</p>
  */
-public class OrbusEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+public class OrbusEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IPortManaged {
     /** {@code new TileEntityMachineOrbus() -> super(512000)}. */
     public static final int CAPACITY = 512_000;
     public static final int SLOT_IDENTIFIER = 0;
@@ -90,8 +93,43 @@ public class OrbusEntity extends BlockEntity implements WorldlyContainer, MenuPr
     public static void serverTick(Level level, BlockPos pos, BlockState state, OrbusEntity orbus) { orbus.tick(); }
 
     /** {@code TileEntityBarrel.updateEntity}, server side, plus the Orbus name and speeds. */
+    /** {@code TileEntityBarrel.setupFluidPorts}/{@code updatePortFIFO} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /**
+     * {@code TileEntityMachineOrbus.getPorts()}: eight defs walked from the core by the reversed
+     * facing and its DOWN-rotation, four looking down at the base, four looking up at {@code y + 4}.
+     */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            Direction dir = this.getBlockState().getValue(OrbusBlock.FACING).getOpposite();
+            Direction rot = dir.getCounterClockWise();
+            int x = this.worldPosition.getX();
+            int y = this.worldPosition.getY();
+            int z = this.worldPosition.getZ();
+            this.portDefs = new PortDef[] {
+                    PortDef.make(x, y, z, Direction.DOWN),
+                    PortDef.make(x + dir.getStepX(), y, z + dir.getStepZ(), Direction.DOWN),
+                    PortDef.make(x + rot.getStepX(), y, z + rot.getStepZ(), Direction.DOWN),
+                    PortDef.make(x + dir.getStepX() + rot.getStepX(), y, z + dir.getStepZ() + rot.getStepZ(), Direction.DOWN),
+                    PortDef.make(x, y + 4, z, Direction.UP),
+                    PortDef.make(x + dir.getStepX(), y + 4, z + dir.getStepZ(), Direction.UP),
+                    PortDef.make(x + rot.getStepX(), y + 4, z + rot.getStepZ(), Direction.UP),
+                    PortDef.make(x + dir.getStepX() + rot.getStepX(), y + 4, z + dir.getStepZ() + rot.getStepZ(), Direction.UP),
+            };
+        }
+        return this.portDefs;
+    }
+
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupFluidPorts(getTilePorts());
+            this.ports.updatePortFIFO(serverLevel);
+        }
+
         this.applyIdentifierSlot();
         if (FluidContainerSlots.drainInto(this.tank, this.items, SLOT_DRAIN_IN, SLOT_DRAIN_OUT)) this.setChanged();
         if (FluidContainerSlots.fillFrom(this.tank, this.items, SLOT_FILL_IN, SLOT_FILL_OUT)) this.setChanged();
@@ -172,6 +210,20 @@ public class OrbusEntity extends BlockEntity implements WorldlyContainer, MenuPr
 
     @Override public boolean canConnect(HbmFluid type, Direction side) { return type == this.tank.getTankType(); }
     @Override public boolean isLoaded() { return !this.isRemoved() && this.level != null; }
+
+    @Override public void onChunkUnloaded() {
+        destroyPorts();
+        super.onChunkUnloaded();
+    }
+
+    @Override public void setRemoved() {
+        destroyPorts();
+        super.setRemoved();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
+    }
 
     /// INVENTORY ///
     @Override public Component getDisplayName() { return Component.translatable("container.hbm.orbus"); }

@@ -1,10 +1,15 @@
 package com.hbm.port.machine.converters;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,7 +34,7 @@ import net.minecraftforge.energy.IEnergyStorage;
  * {@code Energy}. The config hooks ({@code HEToRFConverter}, {@code L:HE_Used}, {@code L:RF_Created},
  * {@code D:inputDecay2}) are not ported; the shipped defaults above are compiled in.</p>
  */
-public class ConverterHeRfEntity extends BlockEntity implements IEnergyReceiver {
+public class ConverterHeRfEntity extends BlockEntity implements IEnergyReceiver, IPortManaged {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 5_000_000L;
     /** {@code heInput}. */
@@ -68,10 +73,25 @@ public class ConverterHeRfEntity extends BlockEntity implements IEnergyReceiver 
         converter.tick();
     }
 
-    /** {@code TileEntityConverterHeRf.updateEntity}, server side, minus the port and packet work. */
+    /** {@code setupPowerPorts(getPorts())} group; {@code getPorts()} is {@code TilePortShapes.around}. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] cachedPorts;
+
+    public PortDef[] getPorts() {
+        if (this.cachedPorts == null) this.cachedPorts = TilePortShapes.around(this.worldPosition);
+        return this.cachedPorts;
+    }
+
+    /** {@code TileEntityConverterHeRf.updateEntity}, server side, minus the packet work. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof ServerLevel serverLevel) {
+            this.ports.setupPowerPorts(getPorts());
+            this.ports.updateAllPorts(serverLevel);
+            this.ports.receivePower(serverLevel);
+        }
 
         long rfCreated = Math.min(this.storage.getMaxEnergyStored() - this.storage.getEnergyStored(),
                 this.power / HE_INPUT * RF_OUTPUT);
@@ -124,11 +144,17 @@ public class ConverterHeRfEntity extends BlockEntity implements IEnergyReceiver 
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

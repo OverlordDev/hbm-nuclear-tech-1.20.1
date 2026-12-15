@@ -1,5 +1,10 @@
 package com.hbm.port.machine.utilmachines;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -47,7 +52,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * ported, and the battery slot is inert because the port has no battery item API.</p>
  */
 public class FrackingTowerEntity extends BlockEntity
-        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
+        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 5_000_000L;
     /** {@code consumption}. */
@@ -145,11 +150,28 @@ public class FrackingTowerEntity extends BlockEntity
     public static void serverTick(Level level, BlockPos pos, BlockState state, FrackingTowerEntity tower) {
         tower.tick();
     }
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = TilePortShapes.horizontal(this.worldPosition);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityOilDrillBase.updateEntity} plus the fracking values, server side. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getTilePorts());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
 
         boolean changed = FluidContainerSlots.fillFrom(this.tanks[0], this.items, SLOT_OIL_IN, SLOT_OIL_OUT);
         if (FluidContainerSlots.fillFrom(this.tanks[1], this.items, SLOT_GAS_IN, SLOT_GAS_OUT)) changed = true;
@@ -343,11 +365,17 @@ public class FrackingTowerEntity extends BlockEntity
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

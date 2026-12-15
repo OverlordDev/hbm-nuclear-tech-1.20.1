@@ -1,6 +1,7 @@
 package com.hbm.port.block.power3;
 
 import com.hbm.port.api.energy.IBatteryItem;
+import com.hbm.port.api.tile.PortDef;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -91,7 +92,18 @@ final class Charger extends HorizontalDirectionalBlock implements EntityBlock {
             return Math.min(battery.getMaxCharge(stack) - battery.getCharge(stack), battery.getChargeRate(stack));
         }
 
+        private PortDef[] tilePorts;
+
+        /** {@code getPorts()}: one port on the faced-away side, cached like the original. */
+        @Override protected PortDef[] tilePorts() {
+            if (this.tilePorts == null) {
+                this.tilePorts = new PortDef[] {PortDef.make(worldPosition, getBlockState().getValue(FACING).getOpposite())};
+            }
+            return this.tilePorts;
+        }
+
         void tick(ServerLevel world) {
+            tickPorts(world);
             var p = worldPosition;
             int x = p.getX(), y = p.getY(), z = p.getZ();
             scan(world, world.getEntitiesOfClass(Player.class, new AABB(x, y, z, x + 1, y + 0.5, z + 1)));

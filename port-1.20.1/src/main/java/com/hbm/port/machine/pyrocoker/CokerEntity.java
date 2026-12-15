@@ -1,5 +1,10 @@
 package com.hbm.port.machine.pyrocoker;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.PortDefs;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -45,7 +50,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * component, the {@code networkPackNT} sync, the tower particle effect and {@code IFluidCopiable}
  * are not ported; the GUI sync uses {@link ContainerData}.</p>
  */
-public class CokerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
+public class CokerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable, IPortManaged {
     /** {@code processTime}: TU needed for one operation. */
     public static final int PROCESS_TIME = 20_000;
     /** {@code maxHeat}. */
@@ -117,11 +122,28 @@ public class CokerEntity extends BlockEntity implements WorldlyContainer, MenuPr
     public static void serverTick(Level level, BlockPos pos, BlockState state, CokerEntity coker) {
         coker.tick();
     }
+    /** {@code setupFluidPorts}/{@code updatePortFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = PortDefs.groupByCell(getPorts(), CokerLayout.Port::pos, CokerLayout.Port::side);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityMachineCoker.updateEntity}, server side, minus ports/packets/OC. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupFluidPorts(getTilePorts());
+            this.ports.updatePortFIFO(serverLevel);
+        }
 
         this.applyIdentifierSlot();
         this.tryPullHeat();
@@ -284,11 +306,17 @@ public class CokerEntity extends BlockEntity implements WorldlyContainer, MenuPr
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

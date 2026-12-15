@@ -2,6 +2,7 @@ package com.hbm.port.machine.slopperradiolysis;
 
 import com.hbm.port.api.energy.IEnergyHandler;
 import com.hbm.port.api.fluid.IFluidUser;
+import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.energy.IEnergyProxy;
 import com.hbm.port.fluid.IFluidProxy;
 import javax.annotation.Nullable;
@@ -17,7 +18,7 @@ import net.minecraftforge.common.util.LazyOptional;
  * radiolysis chamber. Fluid and power resolve to the core through their proxy interfaces and the
  * item capability is forwarded to the core inventory.
  */
-public class RadiolysisPartEntity extends BlockEntity implements IFluidProxy, IEnergyProxy {
+public class RadiolysisPartEntity extends BlockEntity implements IFluidProxy, IEnergyProxy, IPortManaged {
     public RadiolysisPartEntity(BlockPos pos, BlockState state) {
         super(SlopperRadiolysisRegistration.RADIOLYSIS_PART_ENTITY.get(), pos, state);
     }

@@ -1,6 +1,10 @@
 package com.hbm.port.machine.autosawicf;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardReceiver;
@@ -52,7 +56,7 @@ import net.minecraftforge.common.IPlantable;
  * saw blade is a fixed part of the original OBJ model with no item and no durability, so there is
  * no blade wear to transfer; the fuel is the only consumable.</p>
  */
-public class AutosawEntity extends BlockEntity implements IFluidStandardReceiver, IFluidCopiable{
+public class AutosawEntity extends BlockEntity implements IFluidStandardReceiver, IFluidCopiable, IPortManaged {
     public static final int MIN_DIST = 2;
     public static final int MAX_DIST = 9;
     public static final int FELL_HORIZONTAL_RANGE = 10;
@@ -101,10 +105,24 @@ public class AutosawEntity extends BlockEntity implements IFluidStandardReceiver
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AutosawEntity saw) { saw.tick(); }
 
+    /** {@code setupFluidPorts(getPorts())} group; {@code getPorts()} is {@code TilePortShapes.around}. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] cachedPorts;
+
+    public PortDef[] getPorts() {
+        if (this.cachedPorts == null) this.cachedPorts = TilePortShapes.around(this.worldPosition);
+        return this.cachedPorts;
+    }
+
     /** {@code TileEntityMachineAutosaw.updateEntity}, server side. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupFluidPorts(getPorts());
+            this.ports.updatePortFIFO(serverLevel);
+        }
 
         if (!this.isSuspended && this.level.getGameTime() % FUEL_INTERVAL == 0) {
             this.burnFuel();
@@ -455,7 +473,12 @@ public class AutosawEntity extends BlockEntity implements IFluidStandardReceiver
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     /// NBT ///

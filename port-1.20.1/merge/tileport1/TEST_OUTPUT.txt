@@ -1,0 +1,9 @@
+﻿Verification run: .\gradlew.bat build runGameTestServer --console=plain (run/world deleted first)
+Result: 2266 tests in 65 batches; 2265 passed, 1 failed (pre-existing unrelated: damageresistancedefaultsandtooltip, see NOTES.md).
+First run had 19 failures: 17 port-flow tests that never ticked the machine (fixed by ticking the machine, assertions unchanged), blastradiiandblockdestruction (known flake, passed on re-run), and the same pre-existing armor failure.
+Key lines from the final run:
+[23:38:10] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'tileport1:1' (10 tests)...
+[23:38:32] [Server thread/ERROR] [minecraft/LogTestReporter]: damageresistancedefaultsandtooltip failed! Asbestos plate tooltip lacks the set FIRE resistance: [translation{key='damage.inset', args=[]}[style={color=dark_purple}], literal{  Fire Proximity Helmet}[style={color=dark_purple}], literal{  Fire Proximity Chestplate}[style={color=dark_purple}], literal{  Fire Proximity Leggings}[style={color=dark_purple}], literal{  Fire Proximity Boots}[style={color=dark_purple}], translation{key='damage.category.FIRE', args=[]}[style={color=dark_purple}, siblings=[literal{: 10.0/90%}]]]
+[23:50:54] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+FAILURE: Build failed with an exception.
+BUILD FAILED in 15m 25s

@@ -2,6 +2,8 @@ package com.hbm.port.machine.chemfactory;
 
 import com.hbm.port.api.energy.IEnergyHandler;
 import com.hbm.port.api.fluid.IFluidUser;
+import com.hbm.port.api.tile.IConditionalItemAccess;
+import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.energy.IEnergyProxy;
 import com.hbm.port.fluid.IFluidProxy;
 import javax.annotation.Nullable;
@@ -14,15 +16,13 @@ import net.minecraftforge.common.util.LazyOptional;
 
 /**
  * One of the twenty six original {@code TileEntityProxyDyn().inventory().power().fluid()} port
- * parts of the chemical factory. Both nodespaces resolve it to the core through {@link IFluidProxy}
- * and {@link IEnergyProxy}, so a duct or cable touching any port cell subscribes the machine itself.
- *
- * <p>The original coolant line (the four diagonal cells of the core-level ring) exposed only the
- * water and spent-steam tanks through a delegate; the port exposes the coolant tanks on every port,
- * because the 1.20 nodespaces address the core's tank arrays and not individual port groups. This
- * is the same simplification the chemical plant port uses.</p>
+ * parts of the chemical factory. Network participation no longer runs through this part: the core
+ * owns {@code TilePort} nodes on the original port cells (including the coolant delegate line), so
+ * this part is {@link IPortManaged} and the nodespace neighbour scan skips it. Capability lookups
+ * still forward to the core, and item access through a part cell answers the core's conditional
+ * per-cell slots.</p>
  */
-public class ChemFactoryPartEntity extends BlockEntity implements IFluidProxy, IEnergyProxy {
+public class ChemFactoryPartEntity extends BlockEntity implements IFluidProxy, IEnergyProxy, IPortManaged, IConditionalItemAccess {
     public ChemFactoryPartEntity(BlockPos pos, BlockState state) {
         super(ChemFactoryRegistration.partEntityType(), pos, state);
     }
@@ -45,5 +45,11 @@ public class ChemFactoryPartEntity extends BlockEntity implements IFluidProxy, I
 
     @Override @Nullable public IEnergyHandler getEnergyHandler() {
         return this.core() instanceof ChemFactoryEntity factory ? factory : null;
+    }
+
+    /** Conditional item access: the core answers per interacting cell, the part is the cell. */
+    @Override public int[] getAccessibleSlotsFromSide(BlockPos from, Direction side) {
+        return this.core() instanceof ChemFactoryEntity factory
+                ? factory.getAccessibleSlotsFromSide(this.worldPosition, side) : new int[0];
     }
 }

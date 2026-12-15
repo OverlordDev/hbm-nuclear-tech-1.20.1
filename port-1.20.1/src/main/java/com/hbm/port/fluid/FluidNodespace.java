@@ -2,6 +2,7 @@ package com.hbm.port.fluid;
 
 import com.hbm.port.block.reactorleft.RbmkLoaderBlock;
 import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.fluid.IFluidProvider;
 import com.hbm.port.api.fluid.IFluidReceiver;
 import com.hbm.port.api.fluid.IFluidUser;
@@ -356,8 +357,13 @@ public final class FluidNodespace {
 
     /** {@code IEnergyProxy} equivalent: part block entities forward to their core. */
     private static IFluidUser resolveUser(BlockEntity be) {
-        if (be instanceof IFluidProxy proxy) return proxy.getFluidCore();
-        return be instanceof IFluidUser user ? user : null;
+        // TilePort-managed machines subscribe themselves through their own port nodes;
+        // the neighbour scan must not bypass their per-cell port conditions. A part shared
+        // with an unmigrated machine (deuterium) is skipped only when its core is managed.
+        if (be instanceof IPortManaged) return null;
+        IFluidUser user = be instanceof IFluidProxy proxy ? proxy.getFluidCore()
+                : be instanceof IFluidUser direct ? direct : null;
+        return user instanceof IPortManaged ? null : user;
     }
 
     /// MISC ///

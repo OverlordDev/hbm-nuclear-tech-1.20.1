@@ -361,7 +361,10 @@ public class PumpjackGameTests {
             helper.fail("The port part does not resolve to the pumpjack core"); return;
         }
 
+        pumpjack.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        pumpjack.tick();
         FluidNodespace.tick(helper.getLevel());
         if (barrel.tank.getFill() != 5_000 || pumpjack.tanks[0].getFill() != 0) {
             helper.fail("OIL did not flow through the port: barrel=" + barrel.tank.getFill()
@@ -388,7 +391,10 @@ public class PumpjackGameTests {
         source.power = 10_000L;
         pumpjack.power = 0;
 
+        pumpjack.tick();
         cable.tick(helper.getLevel());
+        UniNodespace.tick(helper.getLevel());
+        pumpjack.tick();
         UniNodespace.tick(helper.getLevel());
         if (pumpjack.power <= 0 || source.power >= 10_000L) {
             helper.fail("Power did not flow through the port into the pumpjack: pumpjack=" + pumpjack.power

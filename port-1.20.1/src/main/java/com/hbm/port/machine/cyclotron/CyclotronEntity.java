@@ -2,6 +2,11 @@ package com.hbm.port.machine.cyclotron;
 
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.tile.IConditionalItemAccess;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.fluid.HbmFluidTank;
@@ -27,6 +32,7 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -41,13 +47,18 @@ import net.minecraft.world.phys.AABB;
  * 32,000 / 32,000 / 8,000 mB WATER / SPENTSTEAM / AMAT tanks. The operation consumes one particle
  * and one target per completed cycle and adds the recipe's antimatter value to the AMAT tank.</p>
  *
+ * <p>Ports run through the faithful {@link com.hbm.port.tileport.TilePort} layer:
+ * {@code setupAllPorts(getPorts())} with the twelve original definitions and
+ * {@code updatePortPIFIFO()} every tick, so power and fluids connect only on the twelve ring
+ * cells. The per-cell item slots of the original conditional access are answered by
+ * {@link #getAccessibleSlotsFromSide(BlockPos, Direction)}.</p>
+ *
  * <p>Deviations, all documented in {@code merge/cyclotron/NOTES.md}: {@code chargeTEFromItems} is
  * omitted because the port has no {@code IBatteryItem} API, so the battery slot is inert;
- * {@code TilePort}/{@code setupAllPorts} are replaced by the twelve passive ring proxies;
  * {@code networkPackNT} is replaced by {@link ContainerData}; the TESR, the redstone-over-radio and
  * the upgrade-info provider are not ported.</p>
  */
-public class CyclotronEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
+public class CyclotronEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IConditionalItemAccess {
     /** {@code TileEntityMachineCyclotron.maxPower}. */
     public static final long MAX_POWER = 100_000_000L;
     /** {@code TileEntityMachineCyclotron.consumption}. */
@@ -90,6 +101,9 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
 
     public long power;
     public int progress;
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
     /** {@code private byte plugs}. */
     private byte plugs;
 
@@ -117,10 +131,15 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
         cyclotron.tick();
     }
 
-    /** {@code TileEntityMachineCyclotron.updateEntity}, server side, minus battery/ports/packets. */
+    /** {@code TileEntityMachineCyclotron.updateEntity}, server side, minus battery/packets. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getPortDefs());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
 
         long previousPower = this.power;
         int previousProgress = this.progress;
@@ -268,12 +287,30 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
     @Override public void clearContent() { this.items.clear(); setChanged(); }
 
     /**
-     * The union of the original per-port slot lists ({@code {0,3,6,7,8}}, {@code {1,4,6,7,8}} and
-     * {@code {2,5,6,7,8}}); 1.20 only hands a face to {@code getSlotsForFace}, so the per-cell split
-     * of {@code getAccessibleSlotsFromSide} cannot be kept. Item routing stays gated per slot by
-     * {@link #canPlaceItem}.
+     * {@code getSlotsForFace}: the union of the original per-port slot lists ({@code {0,3,6,7,8}},
+     * {@code {1,4,6,7,8}} and {@code {2,5,6,7,8}}) for vanilla face-based access; the faithful
+     * per-cell split is {@link #getAccessibleSlotsFromSide(BlockPos, Direction)}.
      */
     @Override public int[] getSlotsForFace(Direction side) { return new int[]{0, 1, 2, 3, 4, 5, 6, 7, 8}; }
+
+    /** {@code getAccessibleSlotsFromSide(x, y, z, side)}: the cell decides particle/target team. */
+    @Override public int[] getAccessibleSlotsFromSide(BlockPos from, Direction side) {
+        int x = this.worldPosition.getX();
+        int z = this.worldPosition.getZ();
+        for (int i = 2; i < 6; i++) {
+            Direction dir = Direction.from3DDataValue(i);
+            Direction rot = TilePortShapes.rotation(dir);
+            if (from.getX() == x + dir.getStepX() * 2 + rot.getStepX() && from.getZ() == z + dir.getStepZ() * 2 + rot.getStepZ()) return new int[] {0, 3, 6, 7, 8};
+            if (from.getX() == x + dir.getStepX() * 2 && from.getZ() == z + dir.getStepZ() * 2) return new int[] {1, 4, 6, 7, 8};
+            if (from.getX() == x + dir.getStepX() * 2 - rot.getStepX() && from.getZ() == z + dir.getStepZ() * 2 - rot.getStepZ()) return new int[] {2, 5, 6, 7, 8};
+        }
+        return new int[] {6, 7, 8};
+    }
+
+    /** {@code canExtractItem(x, y, z, ...)}: the three output slots, from any cell. */
+    @Override public boolean canExtractItem(BlockPos from, int slot, ItemStack stack, Direction side) {
+        return slot >= 6 && slot <= 8;
+    }
 
     /** {@code isItemValidForSlot}: particles in 0-2, recipe inputs in 3-5, nothing else. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
@@ -303,18 +340,37 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     /// PORTS ///
 
     /** {@code getPorts()}: the twelve {@code TileEntityMachineCyclotron} definitions. */
     public List<CyclotronLayout.Port> getPorts() { return CyclotronLayout.ports(this.worldPosition); }
+
+    /** The layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getPortDefs() {
+        if (this.portDefs == null) {
+            List<CyclotronLayout.Port> layout = getPorts();
+            this.portDefs = new PortDef[layout.size()];
+            for (int i = 0; i < layout.size(); i++) {
+                CyclotronLayout.Port port = layout.get(i);
+                this.portDefs[i] = PortDef.make(port.pos(), port.directions().toArray(new Direction[0]));
+            }
+        }
+        return this.portDefs;
+    }
 
     /// MENU DATA AND NBT ///
 

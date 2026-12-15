@@ -1,5 +1,10 @@
 package com.hbm.port.machine.industrial;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.PortDefs;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -33,7 +38,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>NBT uses the original {@code water}, {@code steam} and {@code heat} keys (the tank prefixes
  * add the usual {@code _max}, {@code _type} and {@code _p} sub-keys).</p>
  */
-public class IndustrialBoilerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
+public class IndustrialBoilerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable, IPortManaged {
     /** {@code TileEntityHeatBoilerIndustrial.maxHeat}. */
     public static final int MAX_HEAT = 12_800_000;
     /** {@code TileEntityHeatBoilerIndustrial.diffusion}. */
@@ -61,11 +66,28 @@ public class IndustrialBoilerEntity extends BlockEntity implements IFluidStandar
     public static void serverTick(Level level, BlockPos pos, BlockState state, IndustrialBoilerEntity boiler) {
         boiler.tick();
     }
+    /** {@code setupFluidPorts}/{@code updatePortFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = PortDefs.groupByCell(getPorts(), IndustrialBoilerLayout.Port::pos, IndustrialBoilerLayout.Port::side);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityHeatBoilerIndustrial.updateEntity}, server side, minus ports/audio. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupFluidPorts(getTilePorts());
+            this.ports.updatePortFIFO(serverLevel);
+        }
         this.setupTanks();
         this.tryPullHeat();
         this.isOn = false;
@@ -163,11 +185,17 @@ public class IndustrialBoilerEntity extends BlockEntity implements IFluidStandar
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

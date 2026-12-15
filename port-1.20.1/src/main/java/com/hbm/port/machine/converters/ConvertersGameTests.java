@@ -242,7 +242,10 @@ public class ConvertersGameTests {
         receiver.maxPower = 10_000_000L;
         receiver.speed = 10_000_000L;
 
+        converter.tick();
         cable.tick(helper.getLevel());
+        UniNodespace.tick(helper.getLevel());
+        converter.tick();
         UniNodespace.tick(helper.getLevel());
 
         if (receiver.power != 2_500_000L || converter.power != 0L) {

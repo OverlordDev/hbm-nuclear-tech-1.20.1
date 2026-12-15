@@ -1,5 +1,10 @@
 package com.hbm.port.machine.pyrocoker;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.PortDefs;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -47,7 +52,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the vent tower effect and {@code IFluidCopiable} are not ported.</p>
  */
 public class PyroOvenEntity extends TileEntityMachinePolluting
-        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
+        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 10_000_000L;
     /** {@code consumption}: HE per tick at speed level 0 and power-saving level 0. */
@@ -124,11 +129,28 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
     public static void serverTick(Level level, BlockPos pos, BlockState state, PyroOvenEntity oven) {
         oven.tick();
     }
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = PortDefs.groupByCell(getPorts(), PyroOvenLayout.Port::pos, PyroOvenLayout.Port::side);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityMachinePyroOven.updateEntity}, server side, minus battery/ports/packets. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getTilePorts());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
 
         this.applyIdentifierSlot();
 
@@ -321,11 +343,17 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

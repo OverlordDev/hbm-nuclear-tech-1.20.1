@@ -1,5 +1,10 @@
 package com.hbm.port.machine.utilmachines;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.pollution.PollutionSources;
@@ -58,7 +63,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * equivalent.</p>
  */
 public class CombinationOvenEntity extends TileEntityMachinePolluting
-        implements WorldlyContainer, MenuProvider, IFluidStandardSender, IFluidCopiable{
+        implements WorldlyContainer, MenuProvider, IFluidStandardSender, IFluidCopiable, IPortManaged {
     /** {@code TileEntityFurnaceCombination.processTime}. */
     public static final int PROCESS_TIME = 20_000;
     /** {@code maxHeat}. */
@@ -121,11 +126,28 @@ public class CombinationOvenEntity extends TileEntityMachinePolluting
     public static void serverTick(Level level, BlockPos pos, BlockState state, CombinationOvenEntity oven) {
         oven.tick();
     }
+    /** {@code setupFluidPorts}/{@code updatePortFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = TilePortShapes.comboven(this.worldPosition);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityFurnaceCombination.updateEntity}, server side, minus ports/packets/effects. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupFluidPorts(getTilePorts());
+            this.ports.updatePortFIFO(serverLevel);
+        }
 
         this.tryPullHeat();
         this.wasOn = false;
@@ -316,11 +338,17 @@ public class CombinationOvenEntity extends TileEntityMachinePolluting
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

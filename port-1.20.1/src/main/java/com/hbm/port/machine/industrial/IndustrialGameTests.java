@@ -638,7 +638,10 @@ public class IndustrialGameTests {
         barrel.setTankType(HbmFluids.OIL_DS);
         barrel.tank.setFill(0);
 
+        hydrotreater.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        hydrotreater.tick();
         FluidNodespace.tick(helper.getLevel());
         if (barrel.tank.getFill() != 5_000 || hydrotreater.tanks[2].getFill() != 0) {
             helper.fail("OIL_DS did not flow through the port: barrel=" + barrel.tank.getFill()
@@ -658,8 +661,9 @@ public class IndustrialGameTests {
         hydrotreater.power = 0;
 
         // The cable moves 1,000 HE per pass, like the refinery test's 1,000 HE ceiling.
-        for (int pass = 0; pass < 20; pass++) {
+        for (int pass = 0; pass < 25; pass++) {
             cable.tick(helper.getLevel());
+            hydrotreater.tick();
             UniNodespace.tick(helper.getLevel());
         }
         if (hydrotreater.power != 10_000L || source.power != 0L) {

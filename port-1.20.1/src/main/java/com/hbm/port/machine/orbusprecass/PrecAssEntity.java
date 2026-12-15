@@ -1,5 +1,10 @@
 package com.hbm.port.machine.orbusprecass;
 
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePortShapes;
+
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -45,7 +50,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The client-side ring/arm/striker animation and the TESR/sounds are not ported; only
  * {@code didProcess} is kept, because the GUI LEDs use it.</p>
  */
-public class PrecAssEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class PrecAssEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged {
     public static final long BASE_MAX_POWER = 100_000L;
     public static final int TANK_CAPACITY = 4_000;
     public static final int SLOT_BATTERY = 0;
@@ -112,11 +117,28 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
     public PrecAssEntity(BlockPos pos, BlockState state) { super(OrbusPrecassRegistration.PRECASS_ENTITY.get(), pos, state); }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, PrecAssEntity precAss) { precAss.tick(); }
+    /** {@code setupAllPorts}/{@code updatePortPIFIFO.} group. */
+    public final MachinePorts ports = new MachinePorts(this);
+    private PortDef[] portDefs;
+
+    /** Layout ports as {@code TilePort} definitions, cached like the original {@code cachedPorts}. */
+    public PortDef[] getTilePorts() {
+        if (this.portDefs == null) {
+            this.portDefs = TilePortShapes.assembler(this.worldPosition);
+        }
+        return this.portDefs;
+    }
+
 
     /** {@code TileEntityMachinePrecAss.updateEntity}, server side, minus battery/audio/packets. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            this.ports.setupAllPorts(getTilePorts());
+            this.ports.updatePortPIFIFO(serverLevel);
+        }
         if (this.maxPower <= 0) this.maxPower = 1_000_000L;
 
         PrecAssRecipe selected = this.getRecipe();
@@ -390,11 +412,17 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
+    }
+
+    private void destroyPorts() {
+        if (this.level instanceof net.minecraft.server.level.ServerLevel serverLevel) this.ports.destroyAllPorts(serverLevel);
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
     }
 

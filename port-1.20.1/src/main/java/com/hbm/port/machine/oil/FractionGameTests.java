@@ -459,7 +459,10 @@ public class FractionGameTests {
             helper.fail("The east port part does not resolve to the tower core"); return;
         }
 
+        tower.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        tower.tick();
         FluidNodespace.tick(helper.getLevel());
         if (barrel.tank.getFill() != 3_000 || tower.tanks[1].getFill() != 0) {
             helper.fail("BITUMEN did not flow through the port into the barrel: barrel=" + barrel.tank.getFill()
@@ -481,7 +484,10 @@ public class FractionGameTests {
         tower.tanks[0].setTankType(HbmFluids.HEAVYOIL);
         tower.tanks[0].setFill(0);
 
+        tower.tick();
         inputDuct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        tower.tick();
         FluidNodespace.tick(helper.getLevel());
         if (tower.tanks[0].getFill() != 800 || provider.tank.getFill() != 0) {
             helper.fail("HEAVYOIL did not flow through the west port into the input tank: " + tower.tanks[0].getFill()); return;

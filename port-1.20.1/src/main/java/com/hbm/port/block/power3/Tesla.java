@@ -1,7 +1,9 @@
 package com.hbm.port.block.power3;
 
+import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.armor.ArmorUtil;
 import com.hbm.port.sound.HbmSounds;
+import com.hbm.port.tileport.TilePortShapes;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -96,7 +98,16 @@ final class Tesla extends Block implements EntityBlock {
 
         @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
 
+        private PortDef[] tilePorts;
+
+        /** {@code getPorts()}: {@code TilePortShapes.around}, cached like the original. */
+        @Override protected PortDef[] tilePorts() {
+            if (this.tilePorts == null) this.tilePorts = TilePortShapes.around(worldPosition);
+            return this.tilePorts;
+        }
+
         void tick(ServerLevel world) {
+            tickPorts(world);
             boolean hadTargets = !targets.isEmpty();
             targets.clear();
             if (world.getBlockState(worldPosition.below()).is(Power3Registration.METEOR.get())) power = getMaxPower();

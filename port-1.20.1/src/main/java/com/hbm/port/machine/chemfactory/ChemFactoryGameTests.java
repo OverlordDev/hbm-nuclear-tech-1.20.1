@@ -626,7 +626,16 @@ public class ChemFactoryGameTests {
         if (!factory.getPorts().get(0).pos().equals(helper.absolutePos(relativePort.pos())) || factory.getPorts().get(0).side() != relativePort.side()) {
             helper.fail("getPorts does not return the original absolute port of the placed facing"); return;
         }
-        ChemFactoryLayout.Port port = relativePort;
+        // Spent steam leaves only through the coolant delegate's four cells (original
+        // getCoolantPort), not through every ring port as the old proxy fallback allowed.
+        ChemFactoryLayout.Port port = null;
+        for (ChemFactoryLayout.Port candidate : ChemFactoryLayout.ports(CORE, FACING)) {
+            BlockPos ductCell = helper.absolutePos(candidate.pos().relative(candidate.side()));
+            for (com.hbm.port.api.tile.DirPos con : factory.getCoolantPort().portConnections) {
+                if (con.target().equals(ductCell) && con.dir() == candidate.side()) port = candidate;
+            }
+        }
+        if (port == null) { helper.fail("No layout port matches the coolant line"); return; }
         BlockPos ductPos = port.pos().relative(port.side());
         BlockPos barrelPos = ductPos.relative(port.side());
         helper.setBlock(ductPos, FluidRegistration.FLUID_DUCT.get());
@@ -643,7 +652,12 @@ public class ChemFactoryGameTests {
             helper.fail("The port part does not resolve to the factory core"); return;
         }
 
+        // Original order: the machine tick creates its TilePorts and subscribes after the
+        // nodespace pass assigns the net (timeSinceNetworkChange < 2), so tick both sides twice.
+        factory.tick();
         duct.tick(helper.getLevel());
+        FluidNodespace.tick(helper.getLevel());
+        factory.tick();
         FluidNodespace.tick(helper.getLevel());
         if (barrel.tank.getFill() != 2_000 || factory.lps.getFill() != 0) {
             helper.fail("SPENTSTEAM did not flow through the port: barrel=" + barrel.tank.getFill()
@@ -661,8 +675,9 @@ public class ChemFactoryGameTests {
         source.power = 150_000L;
         factory.power = 0L;
 
-        for (int tick = 0; tick < 150; tick++) {
+        for (int tick = 0; tick < 200; tick++) {
             cable.tick(helper.getLevel());
+            factory.tick();
             UniNodespace.tick(helper.getLevel());
         }
         if (factory.power != 150_000L || source.power != 0L) {

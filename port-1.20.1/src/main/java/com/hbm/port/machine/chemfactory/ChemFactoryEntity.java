@@ -9,8 +9,15 @@ import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.BlueprintItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.api.tile.IConditionalItemAccess;
+import com.hbm.port.api.tile.IPortManaged;
+import com.hbm.port.api.tile.PortDef;
+import com.hbm.port.api.tile.PortType;
 import com.hbm.port.machine.chemical.ChemicalPlantRecipe;
 import com.hbm.port.machine.chemical.ChemicalPlantRecipes;
+import com.hbm.port.tileport.MachinePorts;
+import com.hbm.port.tileport.TilePort;
+import com.hbm.port.tileport.TilePortShapes;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -26,6 +33,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -46,15 +54,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * ({@code ModuleMachineChemplant.getRecipeSet}), so the factory runs the exact same twelve ported
  * recipes as the chemical plant and needs no recipe type of its own.</p>
  *
- * <p>Deviations, all documented in {@code merge/chemfactory/NOTES.md}: the coolant line, power
- * ports and recipe fluid ports of the original {@code TilePort}s are folded into the twenty six
- * port parts, so water and spent steam are reachable on every port instead of only on the four
- * coolant cells; {@code Library.chargeTEFromItems} is omitted because the port has no
- * {@code IBatteryItem} API, so the battery slot is inert; {@code networkPackNT} is replaced by
- * {@link ContainerData}; the audio loop, the TESR, the client animation, the upgrade info provider
- * and the redstone-over-radio interface are not ported.</p>
+ * <p>Ports run through the faithful {@link TilePort} layer: power ports and recipe fluid ports are
+ * the machine's own {@link MachinePorts} groups built from the original
+ * {@code getPowerPorts()}/{@code getFluidPorts()} tables, and the coolant line subscribes only the
+ * {@link DelegateChemicalFactory} on the four coolant cells, exactly like the original.</p>
+ *
+ * <p>Deviations, all documented in {@code merge/chemfactory/NOTES.md}: {@code Library.chargeTEFromItems}
+ * is omitted because the port has no {@code IBatteryItem} API, so the battery slot is inert;
+ * {@code networkPackNT} is replaced by {@link ContainerData}; the audio loop, the TESR, the client
+ * animation, the upgrade info provider and the redstone-over-radio interface are not ported.</p>
  */
-public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged, IConditionalItemAccess {
     /** {@code maxPower = 1_000_000} and {@code BobMathUtil.max(power, maxPower, 1_000_000)}. */
     public static final long BASE_MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.NONE, 24_000)}. */
@@ -106,6 +116,15 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
     public final HbmFluidTank water = new HbmFluidTank(HbmFluids.WATER, COOLANT_CAPACITY);
     /** {@code lps}: the low-pressure-steam sender, always typed {@code SPENTSTEAM}. */
     public final HbmFluidTank lps = new HbmFluidTank(HbmFluids.SPENTSTEAM, COOLANT_CAPACITY);
+
+    /// TILEPORTS (original setupPowerPorts/setupFluidPorts + coolant delegate ports) ///
+    public final MachinePorts ports = new MachinePorts(this);
+    public TilePort coolantInPort;
+    public TilePort coolantOutPort;
+    public final DelegateChemicalFactory delegate = new DelegateChemicalFactory();
+    private PortDef[] powerPortDefs;
+    private PortDef[] fluidPortDefs;
+    private PortDef coolantPortDef;
 
     public long power;
     public long maxPower = BASE_MAX_POWER;
@@ -160,6 +179,18 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
         this.loaded = true;
 
         if (this.maxPower <= 0L) this.maxPower = 10_000_000L;
+
+        if (this.level instanceof ServerLevel serverLevel) {
+            this.ports.setupPowerPorts(getPowerPorts());
+            this.ports.setupFluidPorts(getFluidPorts());
+            if (this.coolantInPort == null) this.coolantInPort = new TilePort().setupOwner(this.delegate).setupPort(getCoolantPort()).setupType(PortType.fluid(this.water.getTankType()));
+            if (this.coolantOutPort == null) this.coolantOutPort = new TilePort().setupOwner(this.delegate).setupPort(getCoolantPort()).setupType(PortType.fluid(this.lps.getTankType()));
+            this.ports.updatePortPIFIFO(serverLevel);
+            this.coolantInPort.update(serverLevel);
+            this.coolantInPort.checkSubscribe(serverLevel);
+            this.coolantOutPort.update(serverLevel);
+            this.coolantOutPort.checkProvide(serverLevel);
+        }
 
         long nextMaxPower = 0L;
         for (int i = 0; i < MODULES; i++) {
@@ -522,6 +553,160 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
         return false;
     }
 
+    /// TILEPORT DEFINITIONS (original getPowerPorts/getFluidPorts/getCoolantPort/getIOPos) ///
+
+    /** {@code getPowerPorts()}: 26 defs - 8 facing-based, the 8-cell absolute ring and 10 roof cells. */
+    public PortDef[] getPowerPorts() {
+        if (this.powerPortDefs == null) {
+            Direction dir = this.getBlockState().getValue(ChemFactoryBlock.FACING);
+            Direction rot = TilePortShapes.rotation(dir);
+            int x = this.worldPosition.getX();
+            int y = this.worldPosition.getY();
+            int z = this.worldPosition.getZ();
+            this.powerPortDefs = new PortDef[] {
+                    PortDef.make(x + rot.getStepX() + dir.getStepX() * 2, y, z + rot.getStepZ() + dir.getStepZ() * 2, dir),
+                    PortDef.make(x - rot.getStepX() + dir.getStepX() * 2, y, z - rot.getStepZ() + dir.getStepZ() * 2, dir),
+                    PortDef.make(x + rot.getStepX() - dir.getStepX() * 2, y, z + rot.getStepZ() - dir.getStepZ() * 2, dir.getOpposite()),
+                    PortDef.make(x - rot.getStepX() - dir.getStepX() * 2, y, z - rot.getStepZ() - dir.getStepZ() * 2, dir.getOpposite()),
+                    PortDef.make(x + dir.getStepX() + rot.getStepX() * 2, y, z + dir.getStepZ() + rot.getStepZ() * 2, rot),
+                    PortDef.make(x - dir.getStepX() + rot.getStepX() * 2, y, z - dir.getStepZ() + rot.getStepZ() * 2, rot),
+                    PortDef.make(x + dir.getStepX() - rot.getStepX() * 2, y, z + dir.getStepZ() - rot.getStepZ() * 2, rot.getOpposite()),
+                    PortDef.make(x - dir.getStepX() - rot.getStepX() * 2, y, z - dir.getStepZ() - rot.getStepZ() * 2, rot.getOpposite()),
+                    PortDef.make(x + 2, y, z + 0, Direction.EAST),
+                    PortDef.make(x + 2, y, z + 2, Direction.EAST, Direction.SOUTH),
+                    PortDef.make(x + 0, y, z + 2, Direction.SOUTH),
+                    PortDef.make(x - 2, y, z + 2, Direction.WEST, Direction.SOUTH),
+                    PortDef.make(x - 2, y, z + 0, Direction.WEST),
+                    PortDef.make(x - 2, y, z - 2, Direction.WEST, Direction.NORTH),
+                    PortDef.make(x + 0, y, z - 2, Direction.NORTH),
+                    PortDef.make(x + 2, y, z - 2, Direction.EAST, Direction.NORTH),
+                    PortDef.make(x + dir.getStepX() * 2 + rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 2 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 1 + rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 1 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 0 + rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 0 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x - dir.getStepX() * 1 + rot.getStepX() * 2, y + 2, z - dir.getStepZ() * 1 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x - dir.getStepX() * 2 + rot.getStepX() * 2, y + 2, z - dir.getStepZ() * 2 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 2 - rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 2 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 1 - rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 1 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 0 - rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 0 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x - dir.getStepX() * 1 - rot.getStepX() * 2, y + 2, z - dir.getStepZ() * 1 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x - dir.getStepX() * 2 - rot.getStepX() * 2, y + 2, z - dir.getStepZ() * 2 - rot.getStepZ() * 2, Direction.UP),
+            };
+        }
+        return this.powerPortDefs;
+    }
+
+    /** {@code getFluidPorts()}: 26 defs - the 4 side cells, the ring, the roof and the 4 outer IO cells. */
+    public PortDef[] getFluidPorts() {
+        if (this.fluidPortDefs == null) {
+            Direction dir = this.getBlockState().getValue(ChemFactoryBlock.FACING);
+            Direction rot = TilePortShapes.rotation(dir);
+            int x = this.worldPosition.getX();
+            int y = this.worldPosition.getY();
+            int z = this.worldPosition.getZ();
+            this.fluidPortDefs = new PortDef[] {
+                    PortDef.make(x + dir.getStepX() + rot.getStepX() * 2, y, z + dir.getStepZ() + rot.getStepZ() * 2, rot),
+                    PortDef.make(x - dir.getStepX() + rot.getStepX() * 2, y, z - dir.getStepZ() + rot.getStepZ() * 2, rot),
+                    PortDef.make(x + dir.getStepX() - rot.getStepX() * 2, y, z + dir.getStepZ() - rot.getStepZ() * 2, rot.getOpposite()),
+                    PortDef.make(x - dir.getStepX() - rot.getStepX() * 2, y, z - dir.getStepZ() - rot.getStepZ() * 2, rot.getOpposite()),
+                    PortDef.make(x + 2, y, z + 0, Direction.EAST),
+                    PortDef.make(x + 2, y, z + 2, Direction.EAST, Direction.SOUTH),
+                    PortDef.make(x + 0, y, z + 2, Direction.SOUTH),
+                    PortDef.make(x - 2, y, z + 2, Direction.WEST, Direction.SOUTH),
+                    PortDef.make(x - 2, y, z + 0, Direction.WEST),
+                    PortDef.make(x - 2, y, z - 2, Direction.WEST, Direction.NORTH),
+                    PortDef.make(x + 0, y, z - 2, Direction.NORTH),
+                    PortDef.make(x + 2, y, z - 2, Direction.EAST, Direction.NORTH),
+                    PortDef.make(x + dir.getStepX() * 2 + rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 2 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 1 + rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 1 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 0 + rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 0 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x - dir.getStepX() * 1 + rot.getStepX() * 2, y + 2, z - dir.getStepZ() * 1 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x - dir.getStepX() * 2 + rot.getStepX() * 2, y + 2, z - dir.getStepZ() * 2 + rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 2 - rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 2 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 1 - rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 1 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() * 0 - rot.getStepX() * 2, y + 2, z + dir.getStepZ() * 0 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x - dir.getStepX() * 1 - rot.getStepX() * 2, y + 2, z - dir.getStepZ() * 1 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x - dir.getStepX() * 2 - rot.getStepX() * 2, y + 2, z - dir.getStepZ() * 2 - rot.getStepZ() * 2, Direction.UP),
+                    PortDef.make(x + dir.getStepX() + rot.getStepX() * 3, y, z + dir.getStepZ() + rot.getStepZ() * 3, rot),
+                    PortDef.make(x - dir.getStepX() + rot.getStepX() * 3, y, z - dir.getStepZ() + rot.getStepZ() * 3, rot),
+                    PortDef.make(x + dir.getStepX() - rot.getStepX() * 3, y, z + dir.getStepZ() - rot.getStepZ() * 3, rot.getOpposite()),
+                    PortDef.make(x - dir.getStepX() - rot.getStepX() * 3, y, z - dir.getStepZ() - rot.getStepZ() * 3, rot.getOpposite()),
+            };
+        }
+        return this.fluidPortDefs;
+    }
+
+    /** {@code getCoolantPort()}: the four coolant-line cells combined into one passthrough def. */
+    public PortDef getCoolantPort() {
+        if (this.coolantPortDef == null) {
+            Direction dir = this.getBlockState().getValue(ChemFactoryBlock.FACING);
+            Direction rot = TilePortShapes.rotation(dir);
+            int x = this.worldPosition.getX();
+            int y = this.worldPosition.getY();
+            int z = this.worldPosition.getZ();
+            this.coolantPortDef = PortDef.combine(
+                    PortDef.make(x + rot.getStepX() + dir.getStepX() * 2, y, z + rot.getStepZ() + dir.getStepZ() * 2, dir),
+                    PortDef.make(x - rot.getStepX() + dir.getStepX() * 2, y, z - rot.getStepZ() + dir.getStepZ() * 2, dir),
+                    PortDef.make(x + rot.getStepX() - dir.getStepX() * 2, y, z + rot.getStepZ() - dir.getStepZ() * 2, dir.getOpposite()),
+                    PortDef.make(x - rot.getStepX() - dir.getStepX() * 2, y, z - rot.getStepZ() - dir.getStepZ() * 2, dir.getOpposite())
+            );
+        }
+        return this.coolantPortDef;
+    }
+
+    /** {@code getIOPos()}: the four outer fluid cells one step beyond the footprint, with their outward dirs. */
+    public com.hbm.port.api.tile.DirPos[] getIOPos() {
+        Direction dir = this.getBlockState().getValue(ChemFactoryBlock.FACING);
+        Direction rot = TilePortShapes.rotation(dir);
+        int x = this.worldPosition.getX();
+        int y = this.worldPosition.getY();
+        int z = this.worldPosition.getZ();
+        return new com.hbm.port.api.tile.DirPos[] {
+                new com.hbm.port.api.tile.DirPos(new BlockPos(x + dir.getStepX() + rot.getStepX() * 3, y, z + dir.getStepZ() + rot.getStepZ() * 3), rot),
+                new com.hbm.port.api.tile.DirPos(new BlockPos(x - dir.getStepX() + rot.getStepX() * 3, y, z - dir.getStepZ() + rot.getStepZ() * 3), rot),
+                new com.hbm.port.api.tile.DirPos(new BlockPos(x + dir.getStepX() - rot.getStepX() * 3, y, z + dir.getStepZ() - rot.getStepZ() * 3), rot.getOpposite()),
+                new com.hbm.port.api.tile.DirPos(new BlockPos(x - dir.getStepX() - rot.getStepX() * 3, y, z - dir.getStepZ() - rot.getStepZ() * 3), rot.getOpposite()),
+        };
+    }
+
+    /** Conditional access: through an IO cell above its outward neighbour, only that module's slots. */
+    @Override public int[] getAccessibleSlotsFromSide(BlockPos from, Direction side) {
+        com.hbm.port.api.tile.DirPos[] io = getIOPos();
+        for (int i = 0; i < io.length; i++) {
+            if (io[i].compare(from.getX() + io[i].dir().getStepX(), from.getY(), from.getZ() + io[i].dir().getStepZ())) {
+                return new int[] {
+                        5 + i * 7, 6 + i * 7, 7 + i * 7,
+                        8, 9, 10,
+                        15, 16, 17,
+                        22, 23, 24,
+                        29, 30, 31
+                };
+            }
+        }
+        return getSlotsForFace(side);
+    }
+
+    /** Conditional {@code canInsertItem(x, y, z, ...)} delegates to the slot validity check. */
+    @Override public boolean canInsertItem(BlockPos from, int slot, ItemStack stack, Direction side) {
+        return this.canPlaceItem(slot, stack);
+    }
+
+    /** Conditional {@code canExtractItem(x, y, z, ...)} delegates to the face extract check. */
+    @Override public boolean canExtractItem(BlockPos from, int slot, ItemStack stack, Direction side) {
+        return this.canTakeItemThroughFace(slot, stack, side);
+    }
+
+    /**
+     * {@code DelegateChemicalFactoy} (original spelling kept in the port's notes): the coolant-line
+     * delegate. Only the water and spent-steam tanks are reachable through it, so the proxies on
+     * the coolant cells access coolant but not the recipe fluids.
+     */
+    public class DelegateChemicalFactory implements IFluidStandardTransceiver {
+        @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[] {ChemFactoryEntity.this.water}; }
+        @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[] {ChemFactoryEntity.this.lps}; }
+        @Override public HbmFluidTank[] getAllTanks() { return ChemFactoryEntity.this.getAllTanks(); }
+        @Override public boolean isLoaded() { return ChemFactoryEntity.this.isLoaded(); }
+    }
+
     /// FLUID AND POWER NETWORKS ///
 
     @Override public HbmFluidTank[] getAllTanks() {
@@ -533,21 +718,11 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
         return tanks;
     }
 
-    /** The twelve recipe outputs plus the spent-steam tank. */
-    @Override public HbmFluidTank[] getSendingTanks() {
-        HbmFluidTank[] tanks = new HbmFluidTank[TANK_COUNT + 1];
-        System.arraycopy(this.outputTanks, 0, tanks, 0, TANK_COUNT);
-        tanks[TANK_COUNT] = this.lps;
-        return tanks;
-    }
+    /** {@code getSendingTanks()}: the twelve recipe outputs; spent steam goes through the coolant delegate. */
+    @Override public HbmFluidTank[] getSendingTanks() { return this.outputTanks; }
 
-    /** The twelve recipe inputs plus the water tank. */
-    @Override public HbmFluidTank[] getReceivingTanks() {
-        HbmFluidTank[] tanks = new HbmFluidTank[TANK_COUNT + 1];
-        System.arraycopy(this.inputTanks, 0, tanks, 0, TANK_COUNT);
-        tanks[TANK_COUNT] = this.water;
-        return tanks;
-    }
+    /** {@code getReceivingTanks()}: the twelve recipe inputs; water goes through the coolant delegate. */
+    @Override public HbmFluidTank[] getReceivingTanks() { return this.inputTanks; }
 
     @Override public long getPower() { return this.power; }
     @Override public void setPower(long power) { this.power = Math.max(0L, Math.min(power, this.maxPower)); }
@@ -557,12 +732,23 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
 
     @Override public void onChunkUnloaded() {
         this.loaded = false;
+        destroyPorts();
         super.onChunkUnloaded();
     }
 
     @Override public void setRemoved() {
         this.loaded = false;
+        destroyPorts();
         super.setRemoved();
+    }
+
+    /** {@code TileEntityLoadedBase.onChunkUnload}/{@code invalidate}: the port nodes leave with the tile. */
+    private void destroyPorts() {
+        if (this.level instanceof ServerLevel serverLevel) {
+            this.ports.destroyAllPorts(serverLevel);
+            if (this.coolantInPort != null) this.coolantInPort.disableIfPresent(serverLevel);
+            if (this.coolantOutPort != null) this.coolantOutPort.disableIfPresent(serverLevel);
+        }
     }
 
     /// NBT ///
