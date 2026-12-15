@@ -1,0 +1,18 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:acid_block",
+        "hbm:toxic_block",
+        "hbm:sulfuric_acid_block",
+        "hbm:schrabidic_block",
+        "hbm:mud_block",
+        "hbm:corium_block",
+        "hbm:rad_lava_block",
+        "hbm:volcanic_lava_block",
+        "hbm:ore_sellafield_diamond",
+        "hbm:ore_sellafield_emerald",
+        "hbm:ore_sellafield_radgem",
+        "hbm:ore_sellafield_uranium_scorched",
+        "hbm:ore_sellafield_schrabidium"
+    ]
+}

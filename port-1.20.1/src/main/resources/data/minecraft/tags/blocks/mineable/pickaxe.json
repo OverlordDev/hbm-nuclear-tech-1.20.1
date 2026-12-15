@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
+    "hbm:ore_sellafield_diamond",
+    "hbm:ore_sellafield_emerald",
+    "hbm:ore_sellafield_radgem",
+    "hbm:ore_sellafield_uranium_scorched",
+    "hbm:ore_sellafield_schrabidium",
     "hbm:block_copper",
     "hbm:block_red_copper",
     "hbm:block_steel",

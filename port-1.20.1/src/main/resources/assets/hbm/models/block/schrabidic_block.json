@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "end": "hbm:block/schrabidic_acid_still",
+        "side": "hbm:block/schrabidic_acid_flowing"
+    }
+}

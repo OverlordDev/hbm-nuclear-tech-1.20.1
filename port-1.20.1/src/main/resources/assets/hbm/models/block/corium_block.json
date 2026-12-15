@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "end": "hbm:block/corium_still",
+        "side": "hbm:block/corium_flowing"
+    }
+}

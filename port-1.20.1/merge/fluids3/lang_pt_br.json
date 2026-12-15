@@ -1,0 +1,17 @@
+{
+    "block.hbm.acid_block": "Ácido",
+    "block.hbm.toxic_block": "Massa Verde Tóxica Estereotipada",
+    "block.hbm.sulfuric_acid_block": "Ácido Sulfúrico",
+    "block.hbm.schrabidic_block": "Ácido Schrabídico",
+    "block.hbm.mud_block": "Lama Venenosa",
+    "block.hbm.corium_block": "Corium",
+    "block.hbm.rad_lava_block": "Lava Vulcânica",
+    "block.hbm.volcanic_lava_block": "Lava Vulcânica",
+    "block.hbm.ore_sellafield_diamond": "Minério de Diamante Sellafita",
+    "block.hbm.ore_sellafield_emerald": "Minério de Esmeralda Sellafita",
+    "block.hbm.ore_sellafield_radgem": "Minério de Gema Radioativa Sellafita",
+    "block.hbm.ore_sellafield_uranium_scorched": "Minério de Urânio Chamuscado Sellafita",
+    "block.hbm.ore_sellafield_schrabidium": "Minério de Schrabídio Sellafita",
+    "death.attack.mudPoisoning": "%1$s morreu em lama venenosa.",
+    "achievement.sulfuric": "Eu não deveria ter mergulhado minhas bolas no ácido sulfúrico"
+}
