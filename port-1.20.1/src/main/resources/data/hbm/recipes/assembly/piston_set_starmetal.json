@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ingot_starmetal"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_saturnite"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/niobium"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/durasteel"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:piston_set_starmetal"
+  },
+  "duration": 200,
+  "power": 100
+}

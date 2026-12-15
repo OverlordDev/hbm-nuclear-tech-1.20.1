@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:shells/titanium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/copper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_compressor_compact"
+  },
+  "duration": 200,
+  "power": 100
+}

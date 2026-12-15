@@ -1,0 +1,41 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_pc"
+        },
+        {
+          "item": "hbm:ingot_pvc"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/copper"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:fusion_component",
+    "count": 4,
+    "nbt": "{\"FusionVariant\":3,\"CustomModelData\":3}"
+  },
+  "duration": 100,
+  "power": 100
+}

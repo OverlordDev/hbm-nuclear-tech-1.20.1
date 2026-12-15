@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/copper"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_polymer"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:coil_tungsten"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_analog"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_chemical_plant"
+  },
+  "duration": 200,
+  "power": 100
+}

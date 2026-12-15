@@ -1,0 +1,51 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/titanium"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/durasteel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:turbine_tungsten"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/gold"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 3
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_turbofan"
+  },
+  "duration": 300,
+  "power": 100
+}

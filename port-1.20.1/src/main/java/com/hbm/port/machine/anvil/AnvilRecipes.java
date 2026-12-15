@@ -4,16 +4,22 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.deco4.Deco4Registration;
 import com.hbm.port.block.deco2.PropRecycling;
+import com.hbm.port.block.machines3.Machines3Registration;
+import com.hbm.port.block.reactorleft.ReactorLeftRegistration;
 import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.item.food.FoodRegistration;
+import com.hbm.port.item.pipes.PipeMaterial;
+import com.hbm.port.item.pipes.PipesRegistration;
 import com.hbm.port.machine.annihilator.AnnihilatorRegistration;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.machine.autosawicf.AutosawIcfRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
 import com.hbm.port.machine.deuterium.DeuteriumRegistration;
 import com.hbm.port.machine.firebox.FireboxRegistration;
+import com.hbm.port.machine.fluidutil.FluidUtilRegistration;
 import com.hbm.port.machine.foundry.FoundryRegistration;
+import com.hbm.port.machine.fusion.FusionRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.machine.rbmk.RbmkAuxRegistration;
 import com.hbm.port.machine.rbmk.RbmkRegistration;
@@ -35,10 +41,12 @@ import com.hbm.port.material.parts2.Parts2Registration;
 import com.hbm.port.material.zirc.ZirconiumRegistration;
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Port of the anvil recipe registry ({@code com.hbm.inventory.recipes.anvil.AnvilRecipes}).
@@ -200,6 +208,7 @@ public final class AnvilRecipes {
         registerPortedShellConstruction();
         registerPortedRbmkRecycling();
         registerRemainingConstruction();
+        registerPipesConstruction();
     }
 
     /**
@@ -530,6 +539,89 @@ public final class AnvilRecipes {
                         new AnvilOutput(new ItemStack(CircuitRegistration.item(CircuitType.BASIC), 1)),
                         new AnvilOutput(new ItemStack(CircuitRegistration.item(CircuitType.BASIC), 1), 0.5F)
                 }).setTier(4));
+    }
+
+    /**
+     * Pipe-blocked entries from the original (lines 194-200, 226-232, 242-257, 280-303,
+     * 937-942 and 984-995), appended last. Plate inputs use their forge plate tag; DuraSteel
+     * and rubber have no such port tag, so their plate/ingot items are used directly, as in
+     * the assembly recipes. The electric heater (ANY_PLASTIC ingot) and the deuterium tower
+     * (sour-gas fluid-dict ingredient) stay absent.
+     */
+    private static void registerPipesConstruction() {
+        for (PipeMaterial material : PipeMaterial.values()) {
+            AnvilIngredient input = switch (material) {
+                case DURA -> new AnvilIngredient(new ItemStack(MissingItemsRegistration.item("plate_dura_steel")), 3);
+                case RUBBER -> new AnvilIngredient(new ItemStack(MissingItems2Registration.item("ingot_rubber")), 3);
+                default -> AnvilIngredient.tag("forge:plates/" + material.tagName(), 3);
+            };
+            CONSTRUCTION.add(new AnvilConstructionRecipe(input,
+                    new AnvilOutput(new ItemStack(PipesRegistration.item(material)))).setTier(1));
+        }
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:stone", 16),
+                AnvilIngredient.tag("forge:plates/steel", 4),
+                AnvilIngredient.tag("forge:pipes/copper", 1),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("motor")), 1)
+        }, new AnvilOutput(new ItemStack(Machines3Registration.MILL.get()))).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:cobblestone", 8),
+                AnvilIngredient.tag("minecraft:planks", 16),
+                AnvilIngredient.tag("forge:plates/copper", 8),
+                AnvilIngredient.tag("forge:pipes/lead", 2)
+        }, new AnvilOutput(new ItemStack(FluidUtilRegistration.PUMP_STEAM_ITEM.get()))).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.STONE_BRICKS), 8),
+                AnvilIngredient.tag("forge:plates/steel", 16),
+                AnvilIngredient.tag("forge:pipes/lead", 4),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("motor")), 2),
+                new AnvilIngredient(new ItemStack(CircuitRegistration.item(CircuitType.VACUUM_TUBE)), 4)
+        }, new AnvilOutput(new ItemStack(FluidUtilRegistration.PUMP_ELECTRIC_ITEM.get()))).setTier(3));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Components.TANK_STEEL.get()), 4),
+                AnvilIngredient.tag("forge:pipes/steel", 3),
+                AnvilIngredient.tag("forge:ingots/titanium", 12),
+                AnvilIngredient.tag("forge:ingots/copper", 8)
+        }, new AnvilOutput(new ItemStack(itemById("heater_oilburner")))).setTier(2));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(MissingItems2Registration.item("ingot_rubber")), 4),
+                AnvilIngredient.tag("forge:ingots/copper", 16),
+                AnvilIngredient.tag("forge:plates/steel", 16),
+                AnvilIngredient.tag("forge:pipes/steel", 3)
+        }, new AnvilOutput(new ItemStack(itemById("heater_heatex")))).setTier(3));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(RbmkAuxRegistration.RBMK_BOILER_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(PipesRegistration.item(PipeMaterial.COPPER), 6)),
+                        new AnvilOutput(new ItemStack(Parts2Registration.item("shell_copper"), 2))
+                }).setTier(4));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(ReactorLeftRegistration.HEATER.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(PipesRegistration.item(PipeMaterial.STEEL), 4)),
+                        new AnvilOutput(new ItemStack(PipesRegistration.item(PipeMaterial.COPPER), 2)),
+                        new AnvilOutput(new ItemStack(CircuitRegistration.item(CircuitType.ANALOG), 1), 0.5F)
+                }).setTier(1));
+
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(FusionRegistration.FUSION_HATCH_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(PipesRegistration.item(PipeMaterial.STEEL), 4)),
+                        new AnvilOutput(new ItemStack(PipesRegistration.item(PipeMaterial.COPPER), 4)),
+                        new AnvilOutput(new ItemStack(CircuitRegistration.item(CircuitType.ANALOG), 1), 0.75F)
+                }).setTier(1));
+    }
+
+    private static Item itemById(String id) {
+        return ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, id));
     }
 
     private static void decoBlock(String ingotTag, Block block) {

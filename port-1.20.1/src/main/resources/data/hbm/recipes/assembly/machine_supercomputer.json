@@ -1,0 +1,51 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/tcalloy"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/gold"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/copper"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_bismoid"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_supercomputer"
+  },
+  "duration": 400,
+  "power": 1000
+}

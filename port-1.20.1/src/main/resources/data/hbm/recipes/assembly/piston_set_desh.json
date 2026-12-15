@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/desh"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/tungsten"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/durasteel"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:piston_set_desh"
+  },
+  "duration": 200,
+  "power": 100
+}

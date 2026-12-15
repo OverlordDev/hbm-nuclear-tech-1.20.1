@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:turbine_titanium"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/gold"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/durasteel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 2
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_industrial_turbine"
+  },
+  "duration": 200,
+  "power": 100
+}

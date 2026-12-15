@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:pipes_iron",
+    "hbm:pipes_copper",
+    "hbm:pipes_aluminium",
+    "hbm:pipes_lead",
+    "hbm:pipes_steel",
+    "hbm:pipes_dura_steel",
+    "hbm:pipes_rubber"
+  ]
+}
