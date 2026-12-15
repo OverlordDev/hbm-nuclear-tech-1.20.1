@@ -42,6 +42,7 @@ import com.hbm.port.block.utility.UtilityRegistration;
 import com.hbm.port.block.depth.DepthRegistration;
 import com.hbm.port.block.crane.CraneRegistration;
 import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.block.plants.PlantsRegistration;
 import com.hbm.port.block.stones.StonesRegistration;
 import com.hbm.port.block.soyuz.SoyuzRegistration;
 import com.hbm.port.block.bombs2.Bombs2Registration;
@@ -432,6 +433,7 @@ public class HbmPort {
         Bombs2Registration.register(modBus);
         SoyuzRegistration.register(modBus);
         StonesRegistration.register(modBus);
+        PlantsRegistration.register(modBus);
         Deco2Registration.register(modBus);
         SlabRegistration.register(modBus);
         StairsRegistration.register(modBus);
