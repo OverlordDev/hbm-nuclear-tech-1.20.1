@@ -1,0 +1,46 @@
+{
+    "type": "hbm:pile_assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:pipes_steel"
+            },
+            "count": 12
+        },
+        {
+            "ingredient": {
+                "tag": "forge:ingots/steel"
+            },
+            "count": 24
+        },
+        {
+            "ingredient": {
+                "tag": "forge:plates/copper"
+            },
+            "count": 24
+        },
+        {
+            "ingredient": {
+                "tag": "forge:ingots/niobium"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "item": "hbm:ingot_rubber"
+            },
+            "count": 12
+        },
+        {
+            "ingredient": {
+                "item": "hbm:glass_quartz"
+            },
+            "count": 16
+        }
+    ],
+    "output": {
+        "item": "hbm:machine_hephaestus"
+    },
+    "duration": 200,
+    "power": 100
+}

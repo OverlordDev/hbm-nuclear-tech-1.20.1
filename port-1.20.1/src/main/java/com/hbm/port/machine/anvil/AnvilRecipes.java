@@ -91,6 +91,7 @@ public final class AnvilRecipes {
             recipes.add(com.hbm.port.block.machines3.Machines3Registration.thresherRecipe());
             recipes.addAll(com.hbm.port.block.pile.PileRegistration.anvilRecipes());
             com.hbm.port.block.powergen2.EngineRecipes.appendTo(recipes);
+            com.hbm.port.block.machines5.Machines5Registration.appendTowers(recipes);
             return List.copyOf(recipes);
         }
     }

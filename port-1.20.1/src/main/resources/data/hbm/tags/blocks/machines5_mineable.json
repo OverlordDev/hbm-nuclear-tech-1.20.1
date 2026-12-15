@@ -1,0 +1,10 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:machine_tower_large",
+        "hbm:machine_tower_small",
+        "hbm:machine_vacuum_distill",
+        "hbm:fraction_spacer",
+        "hbm:machine_hephaestus"
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "block.hbm.machine_tower_large": "大型冷却塔",
+    "block.hbm.machine_tower_small": "補助冷却塔",
+    "block.hbm.machine_vacuum_distill": "真空原油精製装置",
+    "block.hbm.fraction_spacer": "分留塔分離装置",
+    "block.hbm.machine_hephaestus": "地熱熱交換機",
+    "container.vacuumDistill": "真空原油精製装置"
+}
