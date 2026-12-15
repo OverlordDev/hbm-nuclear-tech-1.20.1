@@ -1,0 +1,8 @@
+{
+    "parent": "hbm:block/crashed_bomb",
+    "overrides": [
+        {"predicate": {"hbm:dud": 1}, "model": "hbm:block/bombs2/dud_conventional"},
+        {"predicate": {"hbm:dud": 2}, "model": "hbm:block/bombs2/dud_nuke"},
+        {"predicate": {"hbm:dud": 3}, "model": "hbm:block/bombs2/dud_salted"}
+    ]
+}

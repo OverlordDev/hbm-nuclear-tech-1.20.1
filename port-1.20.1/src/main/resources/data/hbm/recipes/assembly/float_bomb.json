@@ -1,0 +1,34 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:plates/titanium"
+            },
+            "count": 12
+        },
+        {
+            "ingredient": {
+                "item": "hbm:nugget_schrabidium"
+            },
+            "count": 3
+        },
+        {
+            "ingredient": {
+                "item": "hbm:circuit_advanced"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "item": "hbm:wire_dense_gold"
+            },
+            "count": 8
+        }
+    ],
+    "output": {
+        "item": "hbm:float_bomb"
+    },
+    "duration": 200,
+    "power": 100
+}

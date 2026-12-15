@@ -1,0 +1,28 @@
+{
+    "type": "minecraft:block",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "hbm:crashed_bomb",
+                    "functions": [
+                        {
+                            "function": "minecraft:copy_state",
+                            "block": "hbm:crashed_bomb",
+                            "properties": [
+                                "dud"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "conditions": [
+                {
+                    "condition": "minecraft:survives_explosion"
+                }
+            ]
+        }
+    ]
+}

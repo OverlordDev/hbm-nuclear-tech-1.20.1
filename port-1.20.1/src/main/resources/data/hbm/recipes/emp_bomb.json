@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "LML",
+        "LCL",
+        "LML"
+    ],
+    "key": {
+        "L": {
+            "tag": "forge:plates/lead"
+        },
+        "M": {
+            "item": "hbm:magnetron"
+        },
+        "C": {
+            "item": "hbm:circuit_advanced"
+        }
+    },
+    "result": {
+        "item": "hbm:emp_bomb",
+        "count": 1
+    }
+}

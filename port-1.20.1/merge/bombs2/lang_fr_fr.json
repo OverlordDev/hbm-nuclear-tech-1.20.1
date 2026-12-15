@@ -1,0 +1,13 @@
+{
+    "block.hbm.emp_bomb": "Bombe IEM",
+    "block.hbm.float_bomb": "Bombe à lévitation",
+    "block.hbm.flame_war": "Flame War in a box",
+    "block.hbm.det_miner": "Mining Charge",
+    "block.hbm.det_nuke": "Nuclear Charge",
+    "block.hbm.fireworks": "Firework Battery",
+    "block.hbm.fireworks.charges": "Charges Loaded: %s",
+    "block.hbm.fireworks.color": "Color: %s",
+    "block.hbm.fireworks.message": "Message: %s",
+    "block.hbm.fissure_bomb": "Fissure Bomb",
+    "block.hbm.crashed_bomb": "Dud"
+}

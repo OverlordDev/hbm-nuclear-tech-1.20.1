@@ -1,0 +1,13 @@
+{
+    "block.hbm.emp_bomb": "EMP-Ladung",
+    "block.hbm.float_bomb": "Schwebebombe",
+    "block.hbm.flame_war": "Flamewar aus der Box",
+    "block.hbm.det_miner": "Bergbau-Sprengladung",
+    "block.hbm.det_nuke": "Atomare Sprengladung",
+    "block.hbm.fireworks": "Feuerwerksbatterie",
+    "block.hbm.fireworks.charges": "Ladungen: %s",
+    "block.hbm.fireworks.color": "Farbe: %s",
+    "block.hbm.fireworks.message": "Nachricht: %s",
+    "block.hbm.fissure_bomb": "Geofissur-Bombe",
+    "block.hbm.crashed_bomb": "Blindgänger"
+}
