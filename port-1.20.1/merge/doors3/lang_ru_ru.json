@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_elevator": "Грузовой лифт",
+    "block.hbm.seal_controller": "Открыватель люка пусковой шахты",
+    "block.hbm.seal_frame": "Рама люка пусковой шахты",
+    "block.hbm.seal_hatch": "Люк пусковой шахты",
+    "block.hbm.sliding_blast_door": "Раздвижная дверь",
+    "block.hbm.sliding_seal_door": "Раздвижная герметичная дверь",
+    "block.hbm.transition_seal": "Транзитный люк",
+    "block.hbm.vault_door": "Дверь убежища Vault-Tec",
+    "block.hbm.water_door": "Подводная дверь"
+}

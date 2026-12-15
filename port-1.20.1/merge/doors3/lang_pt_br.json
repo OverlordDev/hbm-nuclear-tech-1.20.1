@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_elevator": "Elevador de Carga",
+    "block.hbm.seal_controller": "Abridor de Escotilha de Silo",
+    "block.hbm.seal_frame": "Estrutura da Escotilha de Silo",
+    "block.hbm.seal_hatch": "Escotilha de Silo",
+    "block.hbm.sliding_blast_door": "Porta Blindada Deslizante",
+    "block.hbm.sliding_seal_door": "Porta Deslizante de Vedação",
+    "block.hbm.transition_seal": "Vedação de Transição",
+    "block.hbm.vault_door": "Porta Blindada Vault-Tec",
+    "block.hbm.water_door": "Porta Estanque"
+}

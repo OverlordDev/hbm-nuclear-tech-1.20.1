@@ -1,0 +1,51 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:ingots/steel"
+            },
+            "count": 32
+        },
+        {
+            "ingredient": {
+                "tag": "forge:ingots/durasteel"
+            },
+            "count": 32
+        },
+        {
+            "ingredient": {
+                "tag": "forge:plates/cast_lead"
+            },
+            "count": 8
+        },
+        {
+            "ingredient": [
+                {
+                    "item": "hbm:ingot_rubber"
+                },
+                {
+                    "item": "hbm:ingot_biorubber"
+                }
+            ],
+            "count": 12
+        },
+        {
+            "ingredient": {
+                "item": "hbm:bolt_dura_steel"
+            },
+            "count": 32
+        },
+        {
+            "ingredient": {
+                "item": "hbm:motor"
+            },
+            "count": 3
+        }
+    ],
+    "output": {
+        "item": "hbm:vault_door"
+    },
+    "duration": 600,
+    "power": 100
+}

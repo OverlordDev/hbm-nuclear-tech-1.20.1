@@ -1,0 +1,51 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:cmb_brick_reinforced"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "tag": "forge:plates/steel"
+            },
+            "count": 64
+        },
+        {
+            "ingredient": [
+                {
+                    "item": "hbm:ingot_rubber"
+                },
+                {
+                    "item": "hbm:ingot_biorubber"
+                }
+            ],
+            "count": 36
+        },
+        {
+            "ingredient": {
+                "tag": "forge:storage_blocks/steel"
+            },
+            "count": 32
+        },
+        {
+            "ingredient": {
+                "item": "hbm:motor_desh"
+            },
+            "count": 16
+        },
+        {
+            "ingredient": {
+                "tag": "forge:dyes/yellow"
+            },
+            "count": 4
+        }
+    ],
+    "output": {
+        "item": "hbm:transition_seal"
+    },
+    "duration": 1200,
+    "power": 100
+}

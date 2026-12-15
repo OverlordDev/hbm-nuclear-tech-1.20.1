@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_elevator": "Frachtenaufzug",
+    "block.hbm.seal_controller": "Silolukenöffner",
+    "block.hbm.seal_frame": "Siloluke (Rahmen)",
+    "block.hbm.seal_hatch": "Siloluke (Deckel)",
+    "block.hbm.sliding_blast_door": "Sprengtür",
+    "block.hbm.sliding_seal_door": "Sliding Seal Door",
+    "block.hbm.transition_seal": "Übergangssiegel",
+    "block.hbm.vault_door": "Vault-Tec Sprengtür",
+    "block.hbm.water_door": "Water Door"
+}

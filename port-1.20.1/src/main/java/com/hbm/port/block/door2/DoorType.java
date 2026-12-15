@@ -19,7 +19,12 @@ public enum DoorType {
     ROUND_AIRLOCK_DOOR(10, 1000, 60, 1, 2, 4, 0, "airlock_door", "garage_move", "garage_stop", "", "clean", "green"),
     SECURE_ACCESS_DOOR(20, 2000, 120, 2, 2, 5, 0, "secure_door", "garage_move", "garage_stop", "", "grey", "black", "yellow"),
     SILO_HATCH(10, 100, 60, 2, 2, 1, 2, "silo_hatch", "wgh_big_start", "wgh_big_stop"),
-    SILO_HATCH_LARGE(10, 100, 60, 3, 3, 1, 3, "silo_hatch_large", "wgh_big_start", "wgh_big_stop");
+    SILO_HATCH_LARGE(10, 100, 60, 3, 3, 1, 3, "silo_hatch_large", "wgh_big_start", "wgh_big_stop"),
+    SLIDING_BLAST_DOOR(10, 750, 24, 3, 3, 4, 0, "blast_door", "sliding_door_opening", "sliding_door_opened", "", "industrial"),
+    SLIDING_SEAL_DOOR(10, 1000, 20, 0, 0, 2, 0, "seal_door", null, "sliding_seal_stop", "", "clean", "trefoil"),
+    TRANSITION_SEAL(10, 1000, 480, 12, 13, 24, 0, "seal", null, null),
+    VAULT_DOOR(10, 1000, 120, 2, 2, 5, 0, "vault_door", null, null, "101", "87", "106", "81", "111", "2", "99"),
+    WATER_DOOR(5, 50, 60, 1, 1, 3, 0, "water_door", "wgh_big_start", "wgh_big_stop", "", "clean");
 
     final int hardness, resistance, ticks, offset;
     final String model, loop, stop;
@@ -32,7 +37,7 @@ public enum DoorType {
         this.resistance = resistance;
         this.ticks = ticks;
         this.offset = offset;
-        this.model = (offset == 0 ? "pheodoors/" : "doors/") + model;
+        this.model = (offset == 0 && !model.equals("seal") ? "pheodoors/" : "doors/") + model;
         this.loop = loop;
         this.stop = stop;
         this.skins = skins;
@@ -45,6 +50,7 @@ public enum DoorType {
                 }
             }
         }
+        if (model.equals("vault_door")) for (int x = -2; x <= 2; x++) parts.add(new BlockPos(x, 0, 1));
         cells = List.copyOf(parts);
     }
 
@@ -62,6 +68,11 @@ public enum DoorType {
     float threshold(BlockPos p) {
         int x = p.getX(), y = p.getY(), z = p.getZ();
         return switch (this) {
+            case SLIDING_BLAST_DOOR -> Math.abs(x) <= 2 ? y / 3F : -1;
+            case SLIDING_SEAL_DOOR -> Float.NaN; // single-column range, j / (1 - 1)
+            case TRANSITION_SEAL -> x >= -9 && x <= 10 && y >= 2 && y <= 21 ? (y - 2) / 19F : -1;
+            case VAULT_DOOR -> Math.abs(x) <= 1 && y >= 1 && y <= 3 ? (x + 1) / 2F : -1;
+            case WATER_DOOR -> (1 - x) / 4F;
             case CARGO_DOOR -> y == 2 ? -1 : (y + 1) / 2F;
             case FIRE_DOOR, QE_CONTAINMENT -> y / 2F;
             case SECURE_ACCESS_DOOR -> (y - 1) / 3F;
@@ -89,6 +100,18 @@ public enum DoorType {
     }
 
     private AABB bounds(int z, int y, boolean open, boolean collision) {
+        if (this == SLIDING_SEAL_DOOR) return open && collision ? null : new AABB(0, 0, .75, 1, 1, 1);
+        if (this == WATER_DOOR) {
+            if (!open || y == 2) return new AABB(0, open ? .85 : 0, .75, 1, 1, 1);
+            return y == 0 && !collision ? new AABB(0, 0, .75, 1, .15, 1) : null;
+        }
+        if (this == SLIDING_BLAST_DOOR && open) {
+            if (y == 3) return new AABB(0, .5, 0, 1, 1, 1);
+            return y == 0 && !collision ? new AABB(0, 0, 0, 1, .08, 1) : null;
+        }
+        if (this == TRANSITION_SEAL || this == VAULT_DOOR) {
+            return open && (this != VAULT_DOOR || y > 0) ? null : new AABB(0, 0, 0, 1, 1, 1);
+        }
         if (this == QE_SLIDING) {
             if (open && collision) return new AABB(z == 0 ? .875 : 0, 0, .8125, z == 0 ? 1 : .125, 1, 1);
             return new AABB(0, 0, .8125, 1, 1, 1);

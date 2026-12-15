@@ -31,7 +31,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public final class GenericDoorBlock extends Block implements EntityBlock, ISpecialToolable, BombBlock {
+public class GenericDoorBlock extends Block implements EntityBlock, ISpecialToolable, BombBlock {
     // The general screwdriver fallback must never rotate just one segment.
     static final DirectionProperty FACING = DirectionProperty.create("door_facing", Direction.Plane.HORIZONTAL);
     static final BooleanProperty OPEN = BlockStateProperties.OPEN;
@@ -42,11 +42,19 @@ public final class GenericDoorBlock extends Block implements EntityBlock, ISpeci
         super(Properties.of().strength(type.hardness, type.resistance).sound(SoundType.STONE)
                 .pushReaction(PushReaction.BLOCK).noOcclusion().dynamicShape());
         this.type = type;
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(PART, 0).setValue(OPEN, false));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(part(), 0).setValue(OPEN, false));
+    }
+
+    IntegerProperty part() { return PART; }
+
+    static final class Transition extends GenericDoorBlock {
+        private static final IntegerProperty LARGE = IntegerProperty.create("part", 0, DoorType.TRANSITION_SEAL.cells.size() - 1);
+        Transition() { super(DoorType.TRANSITION_SEAL); }
+        @Override IntegerProperty part() { return LARGE; }
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, PART, OPEN);
+        builder.add(FACING, part(), OPEN);
     }
 
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx) {
@@ -58,7 +66,7 @@ public final class GenericDoorBlock extends Block implements EntityBlock, ISpeci
             if (level.isOutsideBuildHeight(p) || !level.getWorldBorder().isWithinBounds(p)
                     || !level.getBlockState(p).canBeReplaced()) return null;
         }
-        return defaultBlockState().setValue(FACING, facing).setValue(PART, type.cells.indexOf(new BlockPos(0, 0, -type.offset)));
+        return defaultBlockState().setValue(FACING, facing).setValue(part(), type.cells.indexOf(new BlockPos(0, 0, -type.offset)));
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
@@ -67,13 +75,13 @@ public final class GenericDoorBlock extends Block implements EntityBlock, ISpeci
         BlockPos core = pos.relative(facing, -type.offset);
         for (int i = 0; i < type.cells.size(); i++) {
             BlockPos p = core.offset(type.delta(i, facing));
-            if (!p.equals(pos)) level.setBlock(p, state.setValue(PART, i), UPDATE_ALL);
+            if (!p.equals(pos)) level.setBlock(p, state.setValue(part(), i), UPDATE_ALL);
         }
         if (level.getBlockEntity(core) instanceof GenericDoorEntity door) door.checkPower();
     }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return state.getValue(PART) == 0 ? new GenericDoorEntity(pos, state) : null;
+        return state.getValue(part()) == 0 ? new GenericDoorEntity(pos, state) : null;
     }
 
     @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> entity) {
@@ -81,7 +89,7 @@ public final class GenericDoorBlock extends Block implements EntityBlock, ISpeci
     }
 
     private int index(BlockState state) {
-        int i = state.getValue(PART);
+        int i = state.getValue(part());
         return i < type.cells.size() ? i : 0;
     }
 
@@ -99,7 +107,7 @@ public final class GenericDoorBlock extends Block implements EntityBlock, ISpeci
             for (int i = type.cells.size() - 1; i >= 0; i--) {
                 BlockPos p = door.getBlockPos().offset(type.delta(i, facing));
                 BlockState part = level.getBlockState(p);
-                if (part.is(this) && part.getValue(PART) == i && part.getValue(FACING) == facing) level.removeBlock(p, false);
+                if (part.is(this) && part.getValue(part()) == i && part.getValue(FACING) == facing) level.removeBlock(p, false);
             }
         }
         super.onRemove(state, level, pos, next, moving);

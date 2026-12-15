@@ -1,0 +1,34 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:ingots/durasteel"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "tag": "forge:plates/cast_steel"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "tag": "hbm:any_plastic_ingot"
+            },
+            "count": 4
+        },
+        {
+            "ingredient": {
+                "tag": "forge:wires/dense/mingrade"
+            },
+            "count": 4
+        }
+    ],
+    "output": {
+        "item": "hbm:seal_controller"
+    },
+    "duration": 100,
+    "power": 100
+}

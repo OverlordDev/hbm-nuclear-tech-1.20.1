@@ -1,0 +1,11 @@
+{
+    "block.hbm.cargo_elevator": "Cargo Elevator",
+    "block.hbm.seal_controller": "Commande de sas de silo",
+    "block.hbm.seal_frame": "cadre de sas de silo",
+    "block.hbm.seal_hatch": "Sas de silo",
+    "block.hbm.sliding_blast_door": "Sliding Blast Door",
+    "block.hbm.sliding_seal_door": "Sliding Seal Door",
+    "block.hbm.transition_seal": "Transition Seal",
+    "block.hbm.vault_door": "Vault-Tec Blast Door",
+    "block.hbm.water_door": "Water Door"
+}

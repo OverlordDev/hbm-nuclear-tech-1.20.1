@@ -20,7 +20,8 @@ public final class Door2Registration {
     private static final Map<DoorType, RegistryObject<GenericDoorBlock>> DOORS = new EnumMap<>(DoorType.class);
     static {
         for (DoorType type : DoorType.values()) {
-            var block = BLOCKS.register(type.id(), () -> new GenericDoorBlock(type));
+            var block = BLOCKS.register(type.id(), () -> type == DoorType.TRANSITION_SEAL
+                    ? new GenericDoorBlock.Transition() : new GenericDoorBlock(type));
             DOORS.put(type, block);
             ITEMS.register(type.id(), () -> new DoorItem(block.get()));
         }
