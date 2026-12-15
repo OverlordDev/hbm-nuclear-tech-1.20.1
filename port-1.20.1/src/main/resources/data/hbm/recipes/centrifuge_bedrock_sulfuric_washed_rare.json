@@ -1,0 +1,30 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 274,
+      "CustomModelData": 274
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_boron",
+      "count": 5
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_lanthanium",
+      "count": 3
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_niobium",
+      "count": 4
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":210,\"CustomModelData\":210}"
+    }
+  ]
+}

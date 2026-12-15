@@ -1,0 +1,27 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 181,
+      "CustomModelData": 181
+    }
+  },
+  "output1": [
+    "Redstone",
+    576
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:bedrock_ore_fragment_cinnabar",
+      "count": 16
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":213,\"CustomModelData\":213}"
+    }
+  ],
+  "duration": 20
+}

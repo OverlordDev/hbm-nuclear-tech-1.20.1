@@ -1,0 +1,22 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 101,
+      "CustomModelData": 101
+    }
+  },
+  "fluid": {
+    "fluid": "SOLVENT",
+    "amount": 250
+  },
+  "output": {
+    "item": "hbm:bedrock_ore",
+    "count": 1,
+    "nbt": "{\"BedrockOreVariant\":117,\"CustomModelData\":117}"
+  },
+  "duration": 200,
+  "item_amount": 1
+}

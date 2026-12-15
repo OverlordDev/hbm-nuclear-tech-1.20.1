@@ -1,0 +1,30 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 277,
+      "CustomModelData": 277
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_sodalite",
+      "count": 9
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_asbestos",
+      "count": 6
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_diamond",
+      "count": 3
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":213,\"CustomModelData\":213}"
+    }
+  ]
+}

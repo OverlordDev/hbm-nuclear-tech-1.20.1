@@ -1,0 +1,22 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 10,
+  "inputItem": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 354,
+      "CustomModelData": 354
+    }
+  },
+  "inputItemCount": 1,
+  "outputFluid": {
+    "fluid": "VITRIOL",
+    "amount": 50
+  },
+  "outputItem": {
+    "item": "hbm:bedrock_ore",
+    "count": 1,
+    "nbt": "{\"BedrockOreVariant\":370,\"CustomModelData\":370}"
+  }
+}

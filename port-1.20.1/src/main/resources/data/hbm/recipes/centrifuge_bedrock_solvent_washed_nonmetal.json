@@ -1,0 +1,30 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 340,
+      "CustomModelData": 340
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_phosphorus",
+      "count": 5
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_fluorite",
+      "count": 6
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_sulfur",
+      "count": 6
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":212,\"CustomModelData\":212}"
+    }
+  ]
+}

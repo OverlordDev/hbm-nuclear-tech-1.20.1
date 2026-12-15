@@ -1,0 +1,21 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 49,
+      "CustomModelData": 49
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_tungsten",
+      "count": 9
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_lead",
+      "count": 9
+    }
+  ]
+}

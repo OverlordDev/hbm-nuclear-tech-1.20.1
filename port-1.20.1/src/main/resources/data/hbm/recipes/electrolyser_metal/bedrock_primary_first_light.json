@@ -1,0 +1,27 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 176,
+      "CustomModelData": 176
+    }
+  },
+  "output1": [
+    "Iron",
+    576
+  ],
+  "output2": [
+    "Copper",
+    288
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":208,\"CustomModelData\":208}"
+    }
+  ],
+  "duration": 20
+}

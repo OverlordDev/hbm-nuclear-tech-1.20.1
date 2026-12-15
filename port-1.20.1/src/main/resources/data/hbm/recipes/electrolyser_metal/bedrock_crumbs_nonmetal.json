@@ -1,0 +1,26 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 212,
+      "CustomModelData": 212
+    }
+  },
+  "output1": [
+    "Slag",
+    144
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:bedrock_ore_fragment_coal",
+      "count": 18
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_sulfur",
+      "count": 18
+    }
+  ],
+  "duration": 20
+}

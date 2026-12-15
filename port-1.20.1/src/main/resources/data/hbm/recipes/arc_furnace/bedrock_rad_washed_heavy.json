@@ -1,0 +1,25 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 401,
+      "CustomModelData": 401
+    }
+  },
+  "fluid": [
+    {
+      "material": "Bismuth",
+      "amount": 48
+    },
+    {
+      "material": "Tantalum",
+      "amount": 48
+    },
+    {
+      "material": "Gold",
+      "amount": 144
+    }
+  ]
+}

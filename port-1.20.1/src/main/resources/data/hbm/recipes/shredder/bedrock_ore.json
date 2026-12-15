@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bedrock_ore"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

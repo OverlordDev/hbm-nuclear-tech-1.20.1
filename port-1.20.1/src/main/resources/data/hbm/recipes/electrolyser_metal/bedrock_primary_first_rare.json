@@ -1,0 +1,27 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 178,
+      "CustomModelData": 178
+    }
+  },
+  "output1": [
+    "Cobalt",
+    320
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:bedrock_ore_fragment_rareeearth",
+      "count": 20
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":210,\"CustomModelData\":210}"
+    }
+  ],
+  "duration": 20
+}

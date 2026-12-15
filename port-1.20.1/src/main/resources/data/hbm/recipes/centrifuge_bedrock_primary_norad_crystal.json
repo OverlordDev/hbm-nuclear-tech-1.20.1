@@ -1,0 +1,26 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 165,
+      "CustomModelData": 165
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_redstone",
+      "count": 9
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_cinnabar",
+      "count": 4
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":213,\"CustomModelData\":213}"
+    }
+  ]
+}

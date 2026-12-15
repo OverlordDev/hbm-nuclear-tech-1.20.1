@@ -1,0 +1,30 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 400,
+      "CustomModelData": 400
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_chlorocalcite",
+      "count": 6
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_lithium",
+      "count": 6
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_sodium",
+      "count": 6
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":208,\"CustomModelData\":208}"
+    }
+  ]
+}

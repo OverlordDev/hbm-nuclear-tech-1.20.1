@@ -1,0 +1,17 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 197,
+      "CustomModelData": 197
+    }
+  },
+  "fluid": [
+    {
+      "material": "Redstone",
+      "amount": 144
+    }
+  ]
+}

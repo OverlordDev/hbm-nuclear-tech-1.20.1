@@ -258,8 +258,14 @@ public class ElectrolyserGameTests {
         if (helper.getLevel().getRecipeManager().getAllRecipesFor(ElectrolyserRegistration.ELECTROLYSER_FLUID_TYPE.get()).size() != 1) {
             helper.fail("More than the single water fluid recipe is loaded"); return;
         }
-        if (!helper.getLevel().getRecipeManager().getAllRecipesFor(ElectrolyserRegistration.ELECTROLYSER_METAL_TYPE.get()).isEmpty()) {
-            helper.fail("A metal recipe exists even though no crystal item is ported"); return;
+        // bedrock1 slice: exactly the 18 bedrock-ore metal entries are loaded as data; the
+        // 18 crystal entries stay absent (no crystal item is ported) and the metal branch
+        // itself stays dark (see metalBranchIsDocumentedDark).
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(ElectrolyserRegistration.ELECTROLYSER_METAL_TYPE.get()).size() != 18) {
+            helper.fail("The metal table is not exactly the 18 bedrock entries"); return;
+        }
+        if (ElectrolyserMetalRecipe.find(helper.getLevel(), new ItemStack(HbmPort.INGOT_STEEL.get())) != null) {
+            helper.fail("A crystal metal recipe was invented for steel"); return;
         }
 
         ResourceLocation fluidType = net.minecraft.core.registries.BuiltInRegistries.RECIPE_TYPE.getKey(ElectrolyserRegistration.ELECTROLYSER_FLUID_TYPE.get());

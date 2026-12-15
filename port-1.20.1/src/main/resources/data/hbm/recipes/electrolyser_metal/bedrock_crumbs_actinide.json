@@ -1,0 +1,20 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 211,
+      "CustomModelData": 211
+    }
+  },
+  "output1": [
+    "Uranium",
+    64
+  ],
+  "output2": [
+    "Thorium232",
+    64
+  ],
+  "duration": 20
+}

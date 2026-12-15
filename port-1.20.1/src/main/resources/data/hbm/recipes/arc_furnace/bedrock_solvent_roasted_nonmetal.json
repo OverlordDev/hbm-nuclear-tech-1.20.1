@@ -1,0 +1,16 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 308,
+      "CustomModelData": 308
+    }
+  },
+  "solid": {
+    "item": "hbm:bedrock_ore",
+    "count": 4,
+    "nbt": "{\"BedrockOreVariant\":324,\"CustomModelData\":324}"
+  }
+}

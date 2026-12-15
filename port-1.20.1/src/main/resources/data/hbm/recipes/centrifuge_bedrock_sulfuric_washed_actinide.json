@@ -1,0 +1,30 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 275,
+      "CustomModelData": 275
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_radium",
+      "count": 2
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_radium",
+      "count": 2
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_polonium",
+      "count": 2
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":211,\"CustomModelData\":211}"
+    }
+  ]
+}

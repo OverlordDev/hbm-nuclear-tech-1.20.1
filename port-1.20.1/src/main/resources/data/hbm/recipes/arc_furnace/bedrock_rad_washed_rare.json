@@ -1,0 +1,25 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 402,
+      "CustomModelData": 402
+    }
+  },
+  "fluid": [
+    {
+      "material": "Niobium",
+      "amount": 120
+    },
+    {
+      "material": "Neodymium",
+      "amount": 120
+    },
+    {
+      "material": "Strontium",
+      "amount": 72
+    }
+  ]
+}
