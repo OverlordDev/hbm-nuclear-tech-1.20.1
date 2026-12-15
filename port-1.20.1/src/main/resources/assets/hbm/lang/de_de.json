@@ -3681,5 +3681,17 @@
   "block.hbm.sliding_seal_door": "Sliding Seal Door",
   "block.hbm.transition_seal": "Übergangssiegel",
   "block.hbm.vault_door": "Vault-Tec Sprengtür",
-  "block.hbm.water_door": "Water Door"
+  "block.hbm.water_door": "Water Door",
+  "block.hbm.capacitor_bus": "Kondensator-Bus (LEGACY)",
+  "block.hbm.capacitor_copper": "Alter Kondensator",
+  "block.hbm.capacitor_gold": "Goldkondensator (LEGACY)",
+  "block.hbm.capacitor_niobium": "Niobkondensator (LEGACY)",
+  "block.hbm.capacitor_tantalium": "Tantalkondensator (LEGACY)",
+  "block.hbm.capacitor_schrabidate": "Schrabidatkondensator (LEGACY)",
+  "block.hbm.meteor_battery": "Stermenmetall-Elektrostatikgenerator",
+  "block.hbm.charger": "Ladestation",
+  "block.hbm.tesla": "Teslaspule",
+  "death.attack.electricity": "%1$s bekam einen tödlichen Stromschlag.",
+  "block.hbm.capacitor_bus.desc.0": "Output für Kondensatoren",
+  "block.hbm.capacitor_bus.desc.1": "Kann in einer geraden Linie aneinandergereit werden"
 }

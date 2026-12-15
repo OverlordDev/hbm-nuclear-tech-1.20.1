@@ -3681,5 +3681,17 @@
   "block.hbm.sliding_seal_door": "Розсувні герметичні двері",
   "block.hbm.transition_seal": "Транзитний люк",
   "block.hbm.vault_door": "Двері сховища Волт-Тек",
-  "block.hbm.water_door": "Герметичні двері"
+  "block.hbm.water_door": "Герметичні двері",
+  "block.hbm.capacitor_bus": "Конденсаторна шина (ЗАСТАРІЛО)",
+  "block.hbm.capacitor_copper": "Старий конденсатор",
+  "block.hbm.capacitor_gold": "Золотий конденсатор (LEGACY)",
+  "block.hbm.capacitor_niobium": "Ніобієвий конденсатор (LEGACY)",
+  "block.hbm.capacitor_tantalium": "Танталовий конденсатор (LEGACY)",
+  "block.hbm.capacitor_schrabidate": "Шрабідатовий конденсатор (LEGACY)",
+  "block.hbm.meteor_battery": "Генератор статичної електрики з зіркового металу",
+  "block.hbm.charger": "Зарядна станція",
+  "block.hbm.tesla": "Котушка Тесли",
+  "death.attack.electricity": "%1$s був вбитий електричним струмом.",
+  "block.hbm.capacitor_bus.desc.0": "Вихідний блок для конденсаторів",
+  "block.hbm.capacitor_bus.desc.1": "Можна з'єднати у пряму лінію"
 }

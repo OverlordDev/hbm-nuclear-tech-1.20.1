@@ -3681,5 +3681,17 @@
   "block.hbm.sliding_seal_door": "スライド式密閉ドア",
   "block.hbm.transition_seal": "遷移開閉密閉扉",
   "block.hbm.vault_door": "Vault-Tec製耐爆ドア",
-  "block.hbm.water_door": "防水ドア"
+  "block.hbm.water_door": "防水ドア",
+  "block.hbm.capacitor_bus": "コンデンサ出力バス（廃止）",
+  "block.hbm.capacitor_copper": "旧型コンデンサ",
+  "block.hbm.capacitor_gold": "金のコンデンサ（廃止）",
+  "block.hbm.capacitor_niobium": "ニオブのコンデンサ（廃止）",
+  "block.hbm.capacitor_tantalium": "タンタルのコンデンサ（廃止）",
+  "block.hbm.capacitor_schrabidate": "シュラビ酸化コンデンサ（廃止）",
+  "block.hbm.meteor_battery": "スターメタル静電気発電装置",
+  "block.hbm.charger": "充電ステーション",
+  "block.hbm.tesla": "テスラコイル",
+  "death.attack.electricity": "%1$sは感電死してしまった",
+  "block.hbm.capacitor_bus.desc.0": "Output block for capacitors",
+  "block.hbm.capacitor_bus.desc.1": "Can be chained up in a straight line"
 }
