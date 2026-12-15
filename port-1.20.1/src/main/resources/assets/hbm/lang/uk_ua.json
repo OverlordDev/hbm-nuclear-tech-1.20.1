@@ -4091,5 +4091,22 @@
   "item.hbm.drone_patrol_express_chunkloading": "Швидкісний транспортний дрон Прогрузщик чанків",
   "item.hbm.drone_patrol_express_chunkloading.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.\nLoads chunks!",
   "item.hbm.drone_request": "Логістичний дрон",
-  "item.hbm.drone_request.desc": "Used by logistics drone docks to spawn logistics drones\nDrones will follow logistics drone waypoints\nAfter completing a request, the drone will return to the dock."
+  "item.hbm.drone_request.desc": "Used by logistics drone docks to spawn logistics drones\nDrones will follow logistics drone waypoints\nAfter completing a request, the drone will return to the dock.",
+  "item.hbm.powder_cement": "Цемент",
+  "item.hbm.ingot_c4": "Брусок C-4",
+  "item.hbm.chocolate": "Панцершоколад",
+  "item.hbm.fuel_additive_antiknock": "Тетраетилсвинцева антидетонувальна присадка",
+  "item.hbm.fuel_additive_deicer": "Стекломой",
+  "item.hbm.bacteria_agar": "Growth Medium",
+  "item.hbm.bacteria_anthrax_inert": "Inert Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_dead": "Dead Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_mutated": "Mutated Anthrax Bacteria",
+  "item.hbm.chunk_rare": "Шматок рідкоземельної руди",
+  "item.hbm.chunk_moonstone": "Місячний камінь",
+  "item.hbm.chunk_ilmenite": "Ilmenite Chunk",
+  "item.hbm.oil_tar_crack": "Дьоготь з крекінгової нафти",
+  "item.hbm.oil_tar_coal": "Вугільний дьоготь",
+  "item.hbm.oil_tar_wood": "Деревний дьоготь",
+  "item.hbm.oil_tar_wax": "Хлорований парафін",
+  "item.hbm.oil_tar_paraffin": "Парафіновий віск"
 }

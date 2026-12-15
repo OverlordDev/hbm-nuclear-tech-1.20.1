@@ -4091,5 +4091,22 @@
   "item.hbm.drone_patrol_express_chunkloading": "Chunkladende Express-Transportdrone",
   "item.hbm.drone_patrol_express_chunkloading.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.\nLoads chunks!",
   "item.hbm.drone_request": "Logistikdrone",
-  "item.hbm.drone_request.desc": "Used by logistics drone docks to spawn logistics drones\nDrones will follow logistics drone waypoints\nAfter completing a request, the drone will return to the dock."
+  "item.hbm.drone_request.desc": "Used by logistics drone docks to spawn logistics drones\nDrones will follow logistics drone waypoints\nAfter completing a request, the drone will return to the dock.",
+  "item.hbm.powder_cement": "Zement",
+  "item.hbm.ingot_c4": "C4-Tafel",
+  "item.hbm.chocolate": "Panzerschokolade",
+  "item.hbm.fuel_additive_antiknock": "Tetraethyblei-Antiklopfmittel",
+  "item.hbm.fuel_additive_deicer": "Enteisungsmittel",
+  "item.hbm.bacteria_agar": "Nährmedium",
+  "item.hbm.bacteria_anthrax_inert": "Inaktive Milzbrandbakterien",
+  "item.hbm.bacteria_anthrax_dead": "Tote Milzbrandbakterien",
+  "item.hbm.bacteria_anthrax_mutated": "Mutierte Milzbrandbakterien",
+  "item.hbm.chunk_rare": "Seltenerdenerz-Brocken",
+  "item.hbm.chunk_moonstone": "Mondstein",
+  "item.hbm.chunk_ilmenite": "Ilmenitbrocken",
+  "item.hbm.oil_tar_crack": "Crackölteer",
+  "item.hbm.oil_tar_coal": "Kohleteer",
+  "item.hbm.oil_tar_wood": "Holzteer",
+  "item.hbm.oil_tar_wax": "Chloriertes Petroleumwachs",
+  "item.hbm.oil_tar_paraffin": "Paraffinwachs"
 }

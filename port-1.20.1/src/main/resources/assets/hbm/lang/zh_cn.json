@@ -4091,5 +4091,22 @@
   "item.hbm.drone_patrol_express_chunkloading": "区块加载快速无人机",
   "item.hbm.drone_patrol_express_chunkloading.desc": "跟随航路点运动\n到达运输无人机坞时会尝试装货/卸货\n右键单击运输无人机坞顶面放置\n加载区块",
   "item.hbm.drone_request": "物流无人机",
-  "item.hbm.drone_request.desc": "用于使物流无人机坞生成物流无人机\n生成的物流无人机会跟随物流无人机航路点\n完成一次物流任务后会回到无人机坞"
+  "item.hbm.drone_request.desc": "用于使物流无人机坞生成物流无人机\n生成的物流无人机会跟随物流无人机航路点\n完成一次物流任务后会回到无人机坞",
+  "item.hbm.powder_cement": "水泥",
+  "item.hbm.ingot_c4": "一块C-4",
+  "item.hbm.chocolate": "“我是-镭牌”巧克力",
+  "item.hbm.fuel_additive_antiknock": "四乙基铅抗爆剂",
+  "item.hbm.fuel_additive_deicer": "除冰剂",
+  "item.hbm.bacteria_agar": "Growth Medium",
+  "item.hbm.bacteria_anthrax_inert": "Inert Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_dead": "Dead Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_mutated": "Mutated Anthrax Bacteria",
+  "item.hbm.chunk_rare": "稀土矿石块",
+  "item.hbm.chunk_moonstone": "月长石",
+  "item.hbm.chunk_ilmenite": "钛铁矿块",
+  "item.hbm.oil_tar_crack": "裂化焦油",
+  "item.hbm.oil_tar_coal": "煤焦油",
+  "item.hbm.oil_tar_wood": "木馏油",
+  "item.hbm.oil_tar_wax": "氯化石蜡",
+  "item.hbm.oil_tar_paraffin": "石蜡"
 }

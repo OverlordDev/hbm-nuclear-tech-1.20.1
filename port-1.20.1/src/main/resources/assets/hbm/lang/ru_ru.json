@@ -4091,5 +4091,22 @@
   "item.hbm.drone_patrol_express_chunkloading": "Быстрый транспортный дрон (Чанклоадер)",
   "item.hbm.drone_patrol_express_chunkloading.desc": "Путешествует по маршруту с путевыми точками\nПытается загрузиться/разгрузиться каждый раз, когда достигает ящика с дронами\nПравый клик поверх ящика с дронами для размещения.\nЗагружает чанки!",
   "item.hbm.drone_request": "Логистический дрон",
-  "item.hbm.drone_request.desc": "Используется доками логистических дронов для порождения логистических дронов\nДроны следуют по путевым точкам логистических дронов\nПосле выполнения запроса дрон возвращается в док."
+  "item.hbm.drone_request.desc": "Используется доками логистических дронов для порождения логистических дронов\nДроны следуют по путевым точкам логистических дронов\nПосле выполнения запроса дрон возвращается в док.",
+  "item.hbm.powder_cement": "Цемент",
+  "item.hbm.ingot_c4": "Брусок С-4",
+  "item.hbm.chocolate": "Фирменный радиевый шоколад",
+  "item.hbm.fuel_additive_antiknock": "Антидетонационное средство из Тетраэтилсвинца",
+  "item.hbm.fuel_additive_deicer": "Антиобледенитель",
+  "item.hbm.bacteria_agar": "Питательная среда",
+  "item.hbm.bacteria_anthrax_inert": "Инертные бактерии сибирской язвы",
+  "item.hbm.bacteria_anthrax_dead": "Мертвые бактерии сибирской язвы",
+  "item.hbm.bacteria_anthrax_mutated": "Мутировавшие бактерии сибирской язвы",
+  "item.hbm.chunk_rare": "Кусок редкоземельной руды",
+  "item.hbm.chunk_moonstone": "Лунный камень",
+  "item.hbm.chunk_ilmenite": "Кусок ильменита",
+  "item.hbm.oil_tar_crack": "Крекинговая нефтяная смола",
+  "item.hbm.oil_tar_coal": "Угольная смола",
+  "item.hbm.oil_tar_wood": "Древесная смола",
+  "item.hbm.oil_tar_wax": "Хлорированный нефтяной воск",
+  "item.hbm.oil_tar_paraffin": "Парафиновый воск"
 }

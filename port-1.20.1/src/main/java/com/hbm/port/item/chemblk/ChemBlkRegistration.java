@@ -12,10 +12,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -41,12 +37,8 @@ import net.minecraftforge.registries.RegistryObject;
  * the other families had no ore-dictionary entries in the original beyond the
  * single-item frames the recipes name directly.</p>
  *
- * <p>{@code HbmPort} is merge-owned and is not edited: this class self-registers
- * from {@link FMLConstructModEvent} through {@code @Mod.EventBusSubscriber} and
- * also exposes {@link #register(IEventBus)}; the {@code registered} guard makes
- * a second call harmless.</p>
+ * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ChemBlkRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
@@ -78,12 +70,6 @@ public final class ChemBlkRegistration {
             if (food != null) properties.food(food);
             return new Item(properties);
         }));
-    }
-
-    /** Self-registration for this isolated worktree; the merge call is covered by the guard. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     /** Registers the chemblk items on the mod bus. Safe to call more than once. */
