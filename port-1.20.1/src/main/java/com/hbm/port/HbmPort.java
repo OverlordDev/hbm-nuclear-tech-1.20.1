@@ -141,6 +141,7 @@ import com.hbm.port.machine.annihilator.AnnihilatorRegistration;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.machine.assemblyfactory.AssemblyFactoryRegistration;
 import com.hbm.port.machine.autosawicf.AutosawIcfRegistration;
+import com.hbm.port.machine.bedrock.BedrockRegistration;
 import com.hbm.port.machine.battery.BatteryRegistration;
 import com.hbm.port.machine.boiler.BoilerRegistration;
 import com.hbm.port.machine.centrifuge.CentrifugeRegistration;
@@ -380,6 +381,7 @@ public class HbmPort {
         ExpRegistration.register(modBus);
         MobRegistration.register(modBus);
         CombatRegistration.register(modBus);
+        BedrockRegistration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);
