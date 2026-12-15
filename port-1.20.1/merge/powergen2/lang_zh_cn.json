@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_steam_engine": "蒸汽机",
+    "block.hbm.machine_stirling": "斯特林发电机",
+    "block.hbm.machine_stirling_steel": "重型斯特林发电机",
+    "block.hbm.machine_stirling_creative": "创造斯特林发动机",
+    "block.hbm.machine_turbinegas": "联合循环燃气轮机",
+    "block.hbm.heater_heatex": "换热加热器",
+    "container.hbm.heaterHeatex": "热交换器",
+    "container.hbm.turbinegas": "联合循环燃气轮机"
+}

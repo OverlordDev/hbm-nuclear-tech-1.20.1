@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_steam_engine": "Паровой двигатель",
+    "block.hbm.machine_stirling": "Генератор Стирлинга",
+    "block.hbm.machine_stirling_steel": "Укреплённый генератор Стирлинга",
+    "block.hbm.machine_stirling_creative": "Творческий генератор Стирлинга",
+    "block.hbm.machine_turbinegas": "Газовая турбина комбинированного цикла",
+    "block.hbm.heater_heatex": "Теплообменный нагреватель",
+    "container.hbm.heaterHeatex": "Теплообменник",
+    "container.hbm.turbinegas": "Газовая турбина комбинированного цикла"
+}

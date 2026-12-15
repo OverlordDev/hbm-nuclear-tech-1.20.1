@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_steam_engine": "Steam Engine",
+    "block.hbm.machine_stirling": "Stirling Engine",
+    "block.hbm.machine_stirling_steel": "Heavy Stirling Engine",
+    "block.hbm.machine_stirling_creative": "Creative Stirling Engine",
+    "block.hbm.machine_turbinegas": "Combined Cycle Gas Turbine",
+    "block.hbm.heater_heatex": "Heat Exchanging Heater",
+    "container.hbm.heaterHeatex": "Heat Exchanger",
+    "container.hbm.turbinegas": "Combined Cycle Gas Turbine"
+}

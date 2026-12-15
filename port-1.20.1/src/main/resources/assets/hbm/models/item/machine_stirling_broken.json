@@ -1,0 +1,102 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/powergen2/stirling.obj",
+    "mtl_override": "hbm:models/block/powergen2/stirling.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/block_steel"
+    },
+    "render_type": "minecraft:cutout",
+    "display": {
+        "gui": {
+            "scale": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+            ],
+            "rotation": [
+                30,
+                225,
+                0
+            ]
+        },
+        "ground": {
+            "scale": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "fixed": {
+            "scale": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "firstperson_righthand": {
+            "scale": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "firstperson_lefthand": {
+            "scale": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "thirdperson_righthand": {
+            "scale": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "thirdperson_lefthand": {
+            "scale": [
+                0.3333333333333333,
+                0.3333333333333333,
+                0.3333333333333333
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        }
+    },
+    "visibility": {
+        "Cog": false
+    }
+}

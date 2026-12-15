@@ -1,0 +1,89 @@
+{
+    "parent": "hbm:block/machine_turbinegas",
+    "display": {
+        "gui": {
+            "scale": [
+                0.1,
+                0.1,
+                0.1
+            ],
+            "rotation": [
+                30,
+                225,
+                0
+            ]
+        },
+        "ground": {
+            "scale": [
+                0.1,
+                0.1,
+                0.1
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "fixed": {
+            "scale": [
+                0.1,
+                0.1,
+                0.1
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "firstperson_righthand": {
+            "scale": [
+                0.1,
+                0.1,
+                0.1
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "firstperson_lefthand": {
+            "scale": [
+                0.1,
+                0.1,
+                0.1
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "thirdperson_righthand": {
+            "scale": [
+                0.1,
+                0.1,
+                0.1
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        },
+        "thirdperson_lefthand": {
+            "scale": [
+                0.1,
+                0.1,
+                0.1
+            ],
+            "rotation": [
+                0,
+                0,
+                0
+            ]
+        }
+    }
+}

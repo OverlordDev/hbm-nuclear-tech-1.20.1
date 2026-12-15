@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_steam_engine": "Motor a Vapor",
+    "block.hbm.machine_stirling": "Motor Stirling",
+    "block.hbm.machine_stirling_steel": "Motor Stirling Pesado",
+    "block.hbm.machine_stirling_creative": "Motor Stirling Criativo",
+    "block.hbm.machine_turbinegas": "Turbina a Gás de Ciclo Combinado",
+    "block.hbm.heater_heatex": "Aquecedor de Troca de Calor",
+    "container.hbm.heaterHeatex": "Trocador de Calor",
+    "container.hbm.turbinegas": "Turbina a Gás de Ciclo Combinado"
+}

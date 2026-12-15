@@ -1,0 +1,10 @@
+{
+    "block.hbm.machine_steam_engine": "Dampfmaschine",
+    "block.hbm.machine_stirling": "Stirlingmotor",
+    "block.hbm.machine_stirling_steel": "Schwerer Stirlingmotor",
+    "block.hbm.machine_stirling_creative": "Kreativer Stirlingmotor",
+    "block.hbm.machine_turbinegas": "Kombizyklus-Gasturbine",
+    "block.hbm.heater_heatex": "Wärmetauschender Heizer",
+    "container.hbm.heaterHeatex": "Wärmetauscher",
+    "container.hbm.turbinegas": "Kombizyklus-Gasturbine"
+}

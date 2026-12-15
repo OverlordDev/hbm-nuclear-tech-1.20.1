@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:machine_steam_engine",
+        "hbm:machine_stirling",
+        "hbm:machine_stirling_steel",
+        "hbm:machine_stirling_creative",
+        "hbm:machine_turbinegas",
+        "hbm:heater_heatex",
+        "hbm:powergen2_part"
+    ]
+}
