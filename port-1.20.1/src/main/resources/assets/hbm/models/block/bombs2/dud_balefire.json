@@ -1,0 +1,11 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/bombs2/dud_balefire.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "textures": {
+        "particle": "hbm:block/block_rust",
+        "surface": "hbm:block/bombs2/dud_balefire"
+    }
+}

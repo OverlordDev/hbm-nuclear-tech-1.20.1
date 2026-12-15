@@ -1,0 +1,13 @@
+{
+    "block.hbm.emp_bomb": "Пристрій електромагнітного іпульсу",
+    "block.hbm.float_bomb": "Левітаційна бомба",
+    "block.hbm.flame_war": "Полум'яна війна в коробці",
+    "block.hbm.det_miner": "Шахтарський заряд",
+    "block.hbm.det_nuke": "Ядерний заряд",
+    "block.hbm.fireworks": "Батарея феєрверків",
+    "block.hbm.fireworks.charges": "Завантажено зарядів: %s",
+    "block.hbm.fireworks.color": "Колір: %s",
+    "block.hbm.fireworks.message": "Повідомлення: %s",
+    "block.hbm.fissure_bomb": "Бомба фісура",
+    "block.hbm.crashed_bomb": "Невибухнувша бомба"
+}

@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "dud=0": {
+            "model": "hbm:block/bombs2/dud_balefire"
+        },
+        "dud=1": {
+            "model": "hbm:block/bombs2/dud_conventional"
+        },
+        "dud=2": {
+            "model": "hbm:block/bombs2/dud_nuke"
+        },
+        "dud=3": {
+            "model": "hbm:block/bombs2/dud_salted"
+        }
+    }
+}

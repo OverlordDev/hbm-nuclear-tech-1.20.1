@@ -1,0 +1,12 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:emp_bomb",
+        "hbm:float_bomb",
+        "hbm:flame_war",
+        "hbm:det_miner",
+        "hbm:det_nuke",
+        "hbm:fireworks",
+        "hbm:crashed_bomb"
+    ]
+}

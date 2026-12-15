@@ -1,0 +1,13 @@
+{
+    "block.hbm.emp_bomb": "ЭМИ-бомба",
+    "block.hbm.float_bomb": "Левитационная бомба",
+    "block.hbm.flame_war": "Война в коробке",
+    "block.hbm.det_miner": "Шахтёрский заряд",
+    "block.hbm.det_nuke": "Ядерный заряд",
+    "block.hbm.fireworks": "Батарея фейерверков",
+    "block.hbm.fireworks.charges": "Зарядов: %s",
+    "block.hbm.fireworks.color": "Цвет: %s",
+    "block.hbm.fireworks.message": "Послание: %s",
+    "block.hbm.fissure_bomb": "Вулканическая бомба",
+    "block.hbm.crashed_bomb": "Неразорвавшаяся бомба"
+}

@@ -1,0 +1,26 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "SUS",
+        "RPR",
+        "SUS"
+    ],
+    "key": {
+        "S": {
+            "item": "hbm:semtex"
+        },
+        "U": {
+            "tag": "forge:storage_blocks/u238"
+        },
+        "R": {
+            "item": "hbm:ingot_tantalium"
+        },
+        "P": {
+            "item": "hbm:billet_pu239"
+        }
+    },
+    "result": {
+        "item": "hbm:fissure_bomb",
+        "count": 1
+    }
+}

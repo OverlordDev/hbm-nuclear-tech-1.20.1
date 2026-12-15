@@ -1,0 +1,13 @@
+{
+    "block.hbm.emp_bomb": "電磁パルス装置",
+    "block.hbm.float_bomb": "浮遊爆弾",
+    "block.hbm.flame_war": "箱詰めの火炎戦争",
+    "block.hbm.det_miner": "採掘用爆弾",
+    "block.hbm.det_nuke": "原子力爆弾",
+    "block.hbm.fireworks": "連発花火打ち上げ筒",
+    "block.hbm.fireworks.charges": "Charges Loaded: %s",
+    "block.hbm.fireworks.color": "色：%s",
+    "block.hbm.fireworks.message": "Message: %s",
+    "block.hbm.fissure_bomb": "核分裂爆弾",
+    "block.hbm.crashed_bomb": "不発弾"
+}
