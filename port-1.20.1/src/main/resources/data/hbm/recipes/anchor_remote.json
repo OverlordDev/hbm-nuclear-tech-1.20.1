@@ -1,0 +1,18 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "tag": "forge:gems/diamond"
+        },
+        {
+            "item": "hbm:ducttape"
+        },
+        {
+            "item": "hbm:circuit_basic"
+        }
+    ],
+    "result": {
+        "item": "hbm:anchor_remote",
+        "nbt": "{charge:0L}"
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "PPP",
+        "TCT",
+        "TST"
+    ],
+    "key": {
+        "P": {
+            "item": "hbm:plate_gunmetal"
+        },
+        "T": {
+            "tag": "forge:ingots/steel"
+        },
+        "C": {
+            "item": "minecraft:crafting_table"
+        },
+        "S": {
+            "tag": "forge:storage_blocks/steel"
+        }
+    },
+    "result": {
+        "item": "hbm:machine_weapon_table"
+    }
+}

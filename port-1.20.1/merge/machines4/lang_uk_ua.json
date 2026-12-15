@@ -1,0 +1,21 @@
+{
+    "block.hbm.machine_armor_table": "Стіл модифікації броні",
+    "block.hbm.machine_weapon_table": "Стіл модифікації зброї",
+    "block.hbm.machine_teleporter": "Телепорт",
+    "block.hbm.teleanchor": "Якір телепортації",
+    "block.hbm.field_disturber": "Заглушник високоенергетичного поля",
+    "item.hbm.anchor_remote": "Пристрій повернення",
+    "item.hbm.linker": "Телелінкер",
+    "armormod.inserthere": "Вставте броню, щоб модифікувати її...",
+    "armormod.type.battery": "Акумулятор",
+    "armormod.type.boots": "Чоботи",
+    "armormod.type.chestplate": "Нагрудник",
+    "armormod.type.cladding": "Обшивка",
+    "armormod.type.helmet": "Шолом",
+    "armormod.type.insert": "Вставка",
+    "armormod.type.leggings": "Наголінники",
+    "armormod.type.servo": "Сервоприводи",
+    "armormod.type.special": "Спеціальне",
+    "container.armortable": "Стіл модифікації броні",
+    "container.weaponstable": "Стіл модифікації зброї"
+}
