@@ -35,7 +35,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the chemical plant slice: the original 3 x 3 x 3 multiblock with its twelve
- * port connections, the 59 ported {@code hbm:chemical_plant} recipes, the 23-recipe skip list,
+ * port connections, the 62 ported {@code hbm:chemical_plant} recipes, the 20-recipe skip list,
  * the 20-tick water/coal-to-hydrogen operation and its stops, the original NBT keys, both
  * port networks and the 22-slot menu.
  *
@@ -484,9 +484,9 @@ public class ChemicalPlantGameTests {
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
         List<ChemicalPlantRecipe> loaded = ChemicalPlantRecipes.all(helper.getLevel());
-        if (loaded.size() != 59) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 59"); return; }
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 23) {
-            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 23"); return;
+        if (loaded.size() != 62) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 62"); return; }
+        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 20) {
+            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 20"); return;
         }
         if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_peroxide") == null) {
             helper.fail("chem.peroxide is not loaded"); return;
@@ -500,9 +500,9 @@ public class ChemicalPlantGameTests {
             helper.fail("A skipped recipe id exists in the recipe manager"); return;
         }
         // The remaining skipped recipes need items the port does not register (powder_cement,
-        // battery_pack, fuel_additive, part_generic, bacteria, ingot_c4, chocolate, chunk_ore) or
+        // battery_pack, fuel_additive, bacteria, ingot_c4, chocolate, chunk_ore) or
         // the full anyTar group, which the SKIPPED_NAMES loop above enforces.
-        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 59) {
+        if (ChemicalPlantRecipes.available(helper.getLevel(), null).size() != 62) {
             helper.fail("A ported chemical plant recipe was given a blueprint pool"); return;
         }
         helper.succeed();

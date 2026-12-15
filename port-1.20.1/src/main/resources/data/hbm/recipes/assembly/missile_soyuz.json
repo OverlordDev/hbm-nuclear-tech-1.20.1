@@ -1,0 +1,58 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/titanium"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "hbm:rocket_fuel"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "hbm:thruster_small"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:thruster_medium"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:part_generic_lde"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:drive_flash_flightsim"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:missile_soyuz"
+  },
+  "duration": 6000,
+  "power": 25000
+}

@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:shells/aluminum"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:photo_panel"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "item": "hbm:part_generic_lde"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:satellite_relay"
+  },
+  "duration": 1200,
+  "power": 25000
+}

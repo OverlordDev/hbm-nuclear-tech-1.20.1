@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:gunmetal_mechanism",
+    "hbm:weaponsteel_mechanism",
+    "hbm:saturnite_mechanism"
+  ]
+}

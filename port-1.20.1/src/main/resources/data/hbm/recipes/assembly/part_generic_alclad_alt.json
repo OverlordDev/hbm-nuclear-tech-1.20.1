@@ -1,0 +1,27 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:part_generic_alclad"
+  },
+  "duration": 600,
+  "power": 1000
+}

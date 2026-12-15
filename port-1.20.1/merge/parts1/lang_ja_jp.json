@@ -1,0 +1,14 @@
+{
+  "item.hbm.part_generic_piston_pneumatic": "空気圧ピストン",
+  "item.hbm.part_generic_piston_hydraulic": "水圧ピストン",
+  "item.hbm.part_generic_piston_electric": "電動ピストン",
+  "item.hbm.part_generic_lde": "低密度素子",
+  "item.hbm.part_generic_hde": "頑丈な素子",
+  "item.hbm.part_generic_glass_polarized": "偏光レンズ",
+  "item.hbm.part_generic_alclad": "Aviation Grade Sheeting",
+  "item.hbm.gunmetal_mechanism": "ガンメタル Mechanism",
+  "item.hbm.weaponsteel_mechanism": "武器鋼 Mechanism",
+  "item.hbm.saturnite_mechanism": "サターナイト Mechanism",
+  "item.hbm.shell_weaponsteel": "武器鋼 Shell",
+  "item.hbm.shell_saturnite": "サターナイト Shell"
+}

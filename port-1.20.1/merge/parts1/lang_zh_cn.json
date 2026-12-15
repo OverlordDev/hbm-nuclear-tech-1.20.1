@@ -1,0 +1,14 @@
+{
+  "item.hbm.part_generic_piston_pneumatic": "气动活塞",
+  "item.hbm.part_generic_piston_hydraulic": "液压活塞",
+  "item.hbm.part_generic_piston_electric": "电动活塞",
+  "item.hbm.part_generic_lde": "低密度元件",
+  "item.hbm.part_generic_hde": "重型元件",
+  "item.hbm.part_generic_glass_polarized": "偏光镜片",
+  "item.hbm.part_generic_alclad": "航空级板材",
+  "item.hbm.gunmetal_mechanism": "炮铜机构",
+  "item.hbm.weaponsteel_mechanism": "武器级钢机构",
+  "item.hbm.saturnite_mechanism": "土星机构",
+  "item.hbm.shell_weaponsteel": "武器级钢壳",
+  "item.hbm.shell_saturnite": "土星壳"
+}

@@ -1,0 +1,14 @@
+{
+  "item.hbm.part_generic_piston_pneumatic": "Pneumatischer Kolben",
+  "item.hbm.part_generic_piston_hydraulic": "Hydraulischer Kolben",
+  "item.hbm.part_generic_piston_electric": "Electrischer Kolben",
+  "item.hbm.part_generic_lde": "Leichtbauteil",
+  "item.hbm.part_generic_hde": "Schwerlastkomponente",
+  "item.hbm.part_generic_glass_polarized": "Polarisierte Linse",
+  "item.hbm.part_generic_alclad": "Blechkonstruktion für Luftfahrt",
+  "item.hbm.gunmetal_mechanism": "Maschinenmetallmechanismus",
+  "item.hbm.weaponsteel_mechanism": "Waffenstahlmechanismus",
+  "item.hbm.saturnite_mechanism": "Saturnitmechanismus",
+  "item.hbm.shell_weaponsteel": "Waffenstahlmantel",
+  "item.hbm.shell_saturnite": "Saturnitmantel"
+}

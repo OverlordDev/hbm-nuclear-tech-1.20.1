@@ -1,0 +1,44 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.carboncarbon",
+  "duration": 400,
+  "power": 100000,
+  "item_inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:coke_coal"
+        },
+        {
+          "item": "hbm:coke_lignite"
+        },
+        {
+          "item": "hbm:coke_petroleum"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "HEAVYOIL_VACUUM",
+      "amount": 1000
+    },
+    {
+      "fluid": "SYNGAS",
+      "amount": 8000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:part_generic_alclad",
+      "count": 1
+    }
+  ]
+}
