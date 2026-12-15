@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:brick_compound"
+    }
+  },
+  "result": {
+    "item": "hbm:brick_slab",
+    "count": 6,
+    "nbt": "{BlockStateTag:{variant:\"4\"}}"
+  }
+}

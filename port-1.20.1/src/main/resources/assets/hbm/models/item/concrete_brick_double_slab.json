@@ -1,0 +1,29 @@
+{
+  "parent": "hbm:block/concrete_brick_slab_0_double",
+  "overrides": [
+    {
+      "predicate": {
+        "hbm:variant": 0.25
+      },
+      "model": "hbm:block/concrete_brick_slab_1_double"
+    },
+    {
+      "predicate": {
+        "hbm:variant": 0.5
+      },
+      "model": "hbm:block/concrete_brick_slab_2_double"
+    },
+    {
+      "predicate": {
+        "hbm:variant": 0.75
+      },
+      "model": "hbm:block/concrete_brick_slab_3_double"
+    },
+    {
+      "predicate": {
+        "hbm:variant": 1.0
+      },
+      "model": "hbm:block/concrete_brick_slab_4_double"
+    }
+  ]
+}

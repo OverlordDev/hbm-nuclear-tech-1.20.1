@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:brick_slab",
+    "hbm:brick_double_slab",
+    "hbm:concrete_brick_slab",
+    "hbm:concrete_brick_double_slab",
+    "hbm:concrete_slab",
+    "hbm:concrete_double_slab",
+    "hbm:dungeon_spawner",
+    "hbm:meteor_spawner",
+    "hbm:event_tester",
+    "hbm:obj_tester"
+  ]
+}
