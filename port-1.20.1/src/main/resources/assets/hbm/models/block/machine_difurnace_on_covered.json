@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "hbm:block/difurnace_side_tall",
+    "north": "hbm:block/difurnace_front_on_tall",
+    "south": "hbm:block/difurnace_side_tall",
+    "east": "hbm:block/difurnace_side_tall",
+    "west": "hbm:block/difurnace_side_tall",
+    "up": "hbm:block/brick_fire",
+    "down": "hbm:block/brick_fire"
+  }
+}

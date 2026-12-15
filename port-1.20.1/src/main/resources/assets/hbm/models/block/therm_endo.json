@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "hbm:block/therm_endo",
+    "north": "hbm:block/therm_endo",
+    "south": "hbm:block/therm_endo",
+    "east": "hbm:block/therm_endo",
+    "west": "hbm:block/therm_endo",
+    "up": "hbm:block/therm_top",
+    "down": "hbm:block/therm_top"
+  }
+}
