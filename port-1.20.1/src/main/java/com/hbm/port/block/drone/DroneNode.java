@@ -41,8 +41,14 @@ abstract class DroneNode extends BlockEntity {
     List<ItemStack> offers() { return List.of(); }
 
     static void tick(Level level, BlockPos pos, BlockState state, DroneNode tile) {
-        if (level.getGameTime() % 20 == 0) tile.refresh();
+        if (level.getGameTime() % 20 == 0) {
+            tile.refresh();
+            tile.onDispatchTick();
+        }
     }
+
+    /** Twenty-tick hook after the network refresh; the dock overrides it to dispatch drones. */
+    void onDispatchTick() { }
 
     Map<BlockPos, Node> local(int radius) {
         Map<BlockPos, Node> result = new HashMap<>();
@@ -111,7 +117,7 @@ abstract class DroneNode extends BlockEntity {
 
     record Route(List<BlockPos> pickup, Request request, List<BlockPos> unload, List<BlockPos> dock) { }
 
-    // Called by a future REQUEST drone dispatcher after checking the dock's drone stack.
+    // Called by the dock dispatch (DockEntity.onDispatchTick) after checking the drone stack.
     Route plan() {
         if (role != Role.DOCK) return null;
         Map<BlockPos, Node> nodes = local(5);

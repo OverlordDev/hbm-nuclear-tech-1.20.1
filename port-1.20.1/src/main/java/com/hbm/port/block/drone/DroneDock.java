@@ -34,7 +34,10 @@ class DroneDock extends BaseEntityBlock {
 
     @Override public <T extends net.minecraft.world.level.block.entity.BlockEntity> BlockEntityTicker<T> getTicker(
             Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide || role == Role.TRANSPORT ? null : createTickerHelper(type, role.entity.get(), DroneNode::tick);
+        if (level.isClientSide) return null;
+        return role == Role.TRANSPORT
+                ? createTickerHelper(type, role.entity.get(), WaypointEntity.Transport::transportTick)
+                : createTickerHelper(type, role.entity.get(), DroneNode::tick);
     }
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {

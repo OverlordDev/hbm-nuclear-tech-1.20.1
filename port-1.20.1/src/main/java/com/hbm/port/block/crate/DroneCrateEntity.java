@@ -4,8 +4,10 @@ import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.block.drone.DroneLinkable;
+import com.hbm.port.entity.drone.EntityDeliveryDrone;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import com.hbm.port.sound.HbmSounds;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -26,14 +28,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 
 /**
  * Port of {@code TileEntityDroneCrate}: 18 item slots, one fluid identifier slot, a 64,000 mB tank,
  * a link target ({@code pos} int array, default -1/-1/-1) and the original item/fluid mode flags.
  * The tank takes its type from slot 18 every tick, exactly like {@code FluidTank.setType(18, slots)}.
- * Implements the transport link endpoint contract for the drone linker.
+ * Implements the transport link endpoint contract for the drone linker, and drives delivery
+ * drones hovering over the crate (load/unload by mode), exactly like the original update loop.
  */
-final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, DroneLinkable {
+public final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, DroneLinkable {
     /** {@code new TileEntityDroneCrate(): super(19)}. */
     public static final int SLOTS = 19;
     /** {@code new FluidTank(Fluids.NONE, 64_000)}. */
@@ -89,7 +93,7 @@ final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, Me
         crate.tick();
     }
 
-    /** Server-side {@code TileEntityDroneCrate.updateEntity}; drone logistics are not ported. */
+    /** Server-side {@code TileEntityDroneCrate.updateEntity}, including the drone drive loop. */
     void tick() {
         ItemStack identifier = items.get(18);
         if (identifier.getItem() instanceof ItemFluidIdentifier) {
@@ -98,6 +102,92 @@ final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, Me
                 tank.setTankType(type);
                 setChanged();
             }
+        }
+        if (nextY != -1 && level != null) {
+            for (EntityDeliveryDrone drone : level.getEntitiesOfClass(EntityDeliveryDrone.class, new AABB(getPoint()))) {
+                if (drone.getDeltaMovement().length() < 0.05D) {
+                    drone.setTarget(nextX + 0.5D, nextY, nextZ + 0.5D);
+                    if (sendingMode && itemType) loadItems(drone);
+                    if (!sendingMode && itemType) unloadItems(drone);
+                    if (sendingMode && !itemType) loadFluid(drone);
+                    if (!sendingMode && !itemType) unloadFluid(drone);
+                }
+            }
+        }
+    }
+
+    private void sound() {
+        HbmSounds.play(level, worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D,
+                worldPosition.getZ() + 0.5D, "item.unpack", 0.5F, 0.75F);
+    }
+
+    /** Original {@code loadItems}: copies slots 0..17 into an empty drone, no merging. */
+    private void loadItems(EntityDeliveryDrone drone) {
+        if (drone.getAppearance() != 0) return;
+        boolean loaded = false;
+        for (int i = 0; i < 18; i++) {
+            if (!items.get(i).isEmpty()) {
+                loaded = true;
+                drone.setItem(i, items.get(i).copy());
+                items.set(i, ItemStack.EMPTY);
+            }
+        }
+        if (loaded) {
+            setChanged();
+            drone.setAppearance(1);
+            sound();
+        }
+    }
+
+    /** Original {@code unloadItems}: per-slot copies into empty crate slots, no merging. */
+    private void unloadItems(EntityDeliveryDrone drone) {
+        if (drone.getAppearance() != 1) return;
+        boolean emptied = true;
+        for (int i = 0; i < 18; i++) {
+            ItemStack droneSlot = drone.getItem(i);
+            if (items.get(i).isEmpty() && !droneSlot.isEmpty()) {
+                items.set(i, droneSlot.copy());
+                drone.setItem(i, ItemStack.EMPTY);
+            } else if (!items.get(i).isEmpty() && !droneSlot.isEmpty()) {
+                emptied = false;
+            }
+        }
+        setChanged();
+        if (emptied) {
+            drone.setAppearance(0);
+            sound();
+        }
+    }
+
+    /** Original {@code loadFluid}: the whole tank fill rides on an empty drone. */
+    private void loadFluid(EntityDeliveryDrone drone) {
+        if (drone.getAppearance() != 0) return;
+        if (tank.getFill() > 0) {
+            drone.fluidType = tank.getTankType();
+            drone.fluidAmount = tank.getFill();
+            tank.setFill(0);
+            drone.setAppearance(2);
+            sound();
+            setChanged();
+        }
+    }
+
+    /** Original {@code unloadFluid}: same-type unload, excess stays on the drone. */
+    private void unloadFluid(EntityDeliveryDrone drone) {
+        if (drone.getAppearance() != 2) return;
+        if (drone.fluidAmount > 0 && drone.fluidType == tank.getTankType()) {
+            if (drone.fluidAmount + tank.getFill() <= tank.getMaxFill()) {
+                tank.setFill(tank.getFill() + drone.fluidAmount);
+                drone.fluidAmount = 0;
+                drone.fluidType = HbmFluids.NONE;
+                drone.setAppearance(0);
+            } else {
+                int overshoot = drone.fluidAmount + tank.getFill() - tank.getMaxFill();
+                tank.setFill(tank.getMaxFill());
+                drone.fluidAmount = overshoot;
+            }
+            sound();
+            setChanged();
         }
     }
 
@@ -125,12 +215,12 @@ final class DroneCrateEntity extends BlockEntity implements WorldlyContainer, Me
         setChanged();
     }
 
-    void toggleType() {
+    public void toggleType() {
         itemType = !itemType;
         setChanged();
     }
 
-    void toggleMode() {
+    public void toggleMode() {
         sendingMode = !sendingMode;
         setChanged();
     }
