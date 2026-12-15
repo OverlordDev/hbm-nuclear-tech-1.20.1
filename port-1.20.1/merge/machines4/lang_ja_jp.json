@@ -1,0 +1,21 @@
+{
+    "block.hbm.machine_armor_table": "防具改造台",
+    "block.hbm.machine_weapon_table": "武器改造台",
+    "block.hbm.machine_teleporter": "テレポーター",
+    "block.hbm.teleanchor": "テレポートアンカー",
+    "block.hbm.field_disturber": "高エネルギーフィールドジャマー",
+    "item.hbm.anchor_remote": "帰還装置",
+    "item.hbm.linker": "テレポーター目標指示装置",
+    "armormod.inserthere": "改造する防具を挿入...",
+    "armormod.type.battery": "バッテリー",
+    "armormod.type.boots": "ブーツ",
+    "armormod.type.chestplate": "チェストプレート",
+    "armormod.type.cladding": "被覆材",
+    "armormod.type.helmet": "ヘルメット",
+    "armormod.type.insert": "挿入材",
+    "armormod.type.leggings": "レギンス",
+    "armormod.type.servo": "サーボ",
+    "armormod.type.special": "スペシャル",
+    "container.armortable": "防具改造台",
+    "container.weaponstable": "武器改造台"
+}

@@ -1,0 +1,10 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:machine_armor_table",
+        "hbm:machine_weapon_table",
+        "hbm:machine_teleporter",
+        "hbm:teleanchor",
+        "hbm:field_disturber"
+    ]
+}

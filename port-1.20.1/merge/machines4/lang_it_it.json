@@ -1,0 +1,21 @@
+{
+    "block.hbm.machine_armor_table": "Armor Modification Table",
+    "block.hbm.machine_weapon_table": "Weapon Modification Table",
+    "block.hbm.machine_teleporter": "Teleporter",
+    "block.hbm.teleanchor": "Teleportation Anchor",
+    "block.hbm.field_disturber": "High Energy Field Jammer",
+    "item.hbm.anchor_remote": "Recall Device",
+    "item.hbm.linker": "Telelinker",
+    "armormod.inserthere": "Inserisci l'armatura da modificare...",
+    "armormod.type.battery": "Battery",
+    "armormod.type.boots": "Stivali",
+    "armormod.type.chestplate": "Corazza",
+    "armormod.type.cladding": "Rivestimento",
+    "armormod.type.helmet": "Elmetto",
+    "armormod.type.insert": "Inserisci",
+    "armormod.type.leggings": "Gambieri",
+    "armormod.type.servo": "Servo",
+    "armormod.type.special": "Speciale",
+    "container.armortable": "Armor Modification Table",
+    "container.weaponstable": "Weapon Modification Table"
+}
