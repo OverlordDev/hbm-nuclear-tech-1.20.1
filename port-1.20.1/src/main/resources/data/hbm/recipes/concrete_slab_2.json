@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:concrete_asbestos"
+    }
+  },
+  "result": {
+    "item": "hbm:concrete_slab",
+    "count": 6,
+    "nbt": "{BlockStateTag:{variant:\"2\"}}"
+  }
+}

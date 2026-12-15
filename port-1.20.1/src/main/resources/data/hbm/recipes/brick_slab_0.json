@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:reinforced_stone"
+    }
+  },
+  "result": {
+    "item": "hbm:brick_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "hbm:block/obj_tester"
+    },
+    "facing=east": {
+      "model": "hbm:block/obj_tester"
+    },
+    "facing=south": {
+      "model": "hbm:block/obj_tester"
+    },
+    "facing=west": {
+      "model": "hbm:block/obj_tester"
+    }
+  }
+}

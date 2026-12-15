@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:concrete_smooth"
+    }
+  },
+  "result": {
+    "item": "hbm:concrete_slab",
+    "count": 6
+  }
+}
