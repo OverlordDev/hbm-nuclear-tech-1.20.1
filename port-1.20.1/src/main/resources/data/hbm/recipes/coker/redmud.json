@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "REDMUD",
+    "amount": 450
+  },
+  "output": {
+    "item": "minecraft:iron_ingot",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "MERCURY",
+    "amount": 50
+  }
+}

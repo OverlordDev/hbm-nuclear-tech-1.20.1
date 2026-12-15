@@ -204,7 +204,8 @@ public class LiquefactorGameTests {
         if (liquefactor.power != 10_000L || liquefactor.tank.getFill() != 0 || liquefactor.progress != 0) {
             helper.fail("A liquefactor without an input processed anyway"); return;
         }
-        if (liquefactor.canPlaceItem(LiquefactorEntity.SLOT_INPUT, new ItemStack(Items.COAL))
+        // COAL gained its COALOIL liquefaction entry in the pyrofluids1 slice; a stick has none.
+        if (liquefactor.canPlaceItem(LiquefactorEntity.SLOT_INPUT, new ItemStack(Items.STICK))
                 || !liquefactor.canPlaceItem(LiquefactorEntity.SLOT_INPUT, new ItemStack(Items.SNOWBALL))) {
             helper.fail("The input slot does not accept exactly the ported recipes"); return;
         }
@@ -283,7 +284,9 @@ public class LiquefactorGameTests {
         }
 
         solidifier.setItem(SolidifierEntity.SLOT_OUTPUT, ItemStack.EMPTY);
-        solidifier.tank.setTankType(HbmFluids.DIESEL);
+        // HYDROGEN has no solidification entry in the original table (DIESEL gained its
+        // solid-fuel entry in the pyrofluids1 slice, at 9,000 mB).
+        solidifier.tank.setTankType(HbmFluids.HYDROGEN);
         solidifier.tank.setFill(5_000);
         for (int tick = 0; tick < 120; tick++) solidifier.tick();
         if (solidifier.tank.getFill() != 5_000 || solidifier.progress != 0) {
@@ -445,18 +448,22 @@ public class LiquefactorGameTests {
             if (recipe.getType() == LiquefactorRegistration.LIQUEFACTOR_TYPE.get()) liquefaction++;
             if (recipe.getType() == LiquefactorRegistration.SOLIDIFIER_TYPE.get()) solidification++;
         }
-        if (liquefaction != 6) { helper.fail("Expected six ported liquefaction recipes, found " + liquefaction); return; }
-        if (solidification != 10) { helper.fail("Expected ten ported solidification recipes, found " + solidification); return; }
+        if (liquefaction != 34) { helper.fail("Expected 34 liquefaction recipes, found " + liquefaction); return; }
+        if (solidification != 47) { helper.fail("Expected 47 solidification recipes, found " + solidification); return; }
 
-        if (LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.COAL)) != null
-                || LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.ENDER_PEARL)) != null
-                || LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Blocks.NETHERRACK)) != null) {
-            helper.fail("A skipped liquefaction recipe (COALOIL/LAVA/ENDERJUICE) is present"); return;
+        // pyrofluids1 slice: COALOIL/LAVA/ENDERJUICE liquefaction and the solid-fuel
+        // solidification entries are ported now; GAS solidification stays commented out
+        // in the original table.
+        if (LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.COAL)) == null
+                || LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.ENDER_PEARL)) == null
+                || LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Blocks.NETHERRACK)) == null) {
+            helper.fail("A pyrofluids1 liquefaction recipe (COALOIL/LAVA/ENDERJUICE) is missing"); return;
         }
-        if (SolidificationRecipes.find(helper.getLevel(), HbmFluids.DIESEL) != null
+        SolidificationRecipe dieselSolid = SolidificationRecipes.find(helper.getLevel(), HbmFluids.DIESEL);
+        if (dieselSolid == null || dieselSolid.amount() != 9_000
                 || SolidificationRecipes.find(helper.getLevel(), HbmFluids.GAS) != null
                 || SolidificationRecipes.find(helper.getLevel(), HbmFluids.NONE) != null) {
-            helper.fail("A skipped solidification recipe (solid fuel) is present"); return;
+            helper.fail("The DIESEL solid-fuel entry is missing, or a GAS/NONE solidification recipe was invented"); return;
         }
         LiquefactionRecipe snowball = LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.SNOWBALL));
         LiquefactionRecipe ice = LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.ICE));

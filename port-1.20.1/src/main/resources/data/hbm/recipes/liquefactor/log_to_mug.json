@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "tag": "minecraft:logs"
+  },
+  "output": {
+    "fluid": "MUG",
+    "amount": 100
+  }
+}

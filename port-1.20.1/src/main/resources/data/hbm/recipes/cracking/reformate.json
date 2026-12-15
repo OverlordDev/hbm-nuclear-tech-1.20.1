@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cracking",
+  "input": {
+    "fluid": "REFORMATE"
+  },
+  "output1": {
+    "fluid": "UNSATURATEDS",
+    "amount": 40
+  },
+  "output2": {
+    "fluid": "REFORMGAS",
+    "amount": 60
+  }
+}

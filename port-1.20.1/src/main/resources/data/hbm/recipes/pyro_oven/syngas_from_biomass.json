@@ -1,0 +1,15 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 100,
+  "inputItem": {
+    "item": "hbm:biomass"
+  },
+  "inputItemCount": 4,
+  "outputFluid": {
+    "fluid": "SYNGAS",
+    "amount": 1000
+  },
+  "outputItem": {
+    "item": "minecraft:charcoal"
+  }
+}

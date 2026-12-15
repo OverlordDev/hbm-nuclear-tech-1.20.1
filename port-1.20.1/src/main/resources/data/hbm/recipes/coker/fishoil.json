@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "FISHOIL",
+    "amount": 10000
+  },
+  "output": {
+    "item": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "MERCURY",
+    "amount": 1000
+  }
+}

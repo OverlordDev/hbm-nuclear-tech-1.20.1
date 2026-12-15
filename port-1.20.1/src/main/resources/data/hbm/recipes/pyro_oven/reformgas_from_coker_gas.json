@@ -1,0 +1,12 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 60,
+  "inputFluid": {
+    "fluid": "GAS_COKER",
+    "amount": 4000
+  },
+  "outputFluid": {
+    "fluid": "REFORMGAS",
+    "amount": 100
+  }
+}

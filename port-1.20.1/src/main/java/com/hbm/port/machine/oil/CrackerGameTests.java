@@ -286,7 +286,7 @@ public class CrackerGameTests {
     @GameTest(template = "empty")
     public static void crackingRecipesKeepOriginalPairs(GameTestHelper helper) {
         List<CrackingRecipe> loaded = CrackingRecipes.all(helper.getLevel());
-        if (loaded.size() != 6) { helper.fail(loaded.size() + " hbm:cracking recipes are loaded instead of 6"); return; }
+        if (loaded.size() != 12) { helper.fail(loaded.size() + " hbm:cracking recipes are loaded instead of 12"); return; }
         Map<HbmFluid, CrackingRecipe> byInput = loaded.stream()
                 .collect(Collectors.toMap(CrackingRecipe::input, Function.identity()));
 
@@ -296,6 +296,13 @@ public class CrackerGameTests {
         expectRecipe(helper, byInput, HbmFluids.GAS, HbmFluids.PETROLEUM, 30, HbmFluids.UNSATURATEDS, 20);
         expectRecipe(helper, byInput, HbmFluids.DIESEL, HbmFluids.KEROSENE, 40, HbmFluids.PETROLEUM, 30);
         expectRecipe(helper, byInput, HbmFluids.KEROSENE, HbmFluids.PETROLEUM, 60, HbmFluids.NONE, 0);
+        // pyrofluids1 slice: the six entries previously skipped for missing fluids.
+        expectRecipe(helper, byInput, HbmFluids.DIESEL_CRACK, HbmFluids.KEROSENE, 40, HbmFluids.PETROLEUM, 30);
+        expectRecipe(helper, byInput, HbmFluids.WOODOIL, HbmFluids.HEATINGOIL, 40, HbmFluids.AROMATICS, 10);
+        expectRecipe(helper, byInput, HbmFluids.XYLENE, HbmFluids.AROMATICS, 80, HbmFluids.PETROLEUM, 20);
+        expectRecipe(helper, byInput, HbmFluids.HEATINGOIL_VACUUM, HbmFluids.HEATINGOIL, 80, HbmFluids.REFORMGAS, 20);
+        expectRecipe(helper, byInput, HbmFluids.REFORMATE, HbmFluids.UNSATURATEDS, 40, HbmFluids.REFORMGAS, 60);
+        expectRecipe(helper, byInput, HbmFluids.BIOGAS, HbmFluids.PETROLEUM, 20, HbmFluids.AROMATICS, 20);
 
         ResourceLocation typeId = net.minecraft.core.registries.BuiltInRegistries.RECIPE_TYPE.getKey(CrackerRegistration.CRACKING_TYPE.get());
         if (typeId == null || !typeId.equals(new ResourceLocation(HbmPort.MOD_ID, "cracking"))) {
@@ -304,9 +311,9 @@ public class CrackerGameTests {
         if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, "cracking/bitumen")).isEmpty()) {
             helper.fail("The ported BITUMEN cracking recipe is not in the recipe manager"); return;
         }
-        for (String skipped : new String[]{"diesel_crack", "woodoil", "xylene", "heatingoil_vacuum", "reformate", "biogas"}) {
-            if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, "cracking/" + skipped)).isPresent()) {
-                helper.fail("A skipped cracking recipe was invented: " + skipped); return;
+        for (String added : new String[]{"diesel_crack", "woodoil", "xylene", "heatingoil_vacuum", "reformate", "biogas"}) {
+            if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, "cracking/" + added)).isEmpty()) {
+                helper.fail("A pyrofluids1 cracking recipe is missing: " + added); return;
             }
         }
 

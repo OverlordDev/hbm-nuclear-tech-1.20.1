@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "item": "minecraft:obsidian"
+  },
+  "output": {
+    "fluid": "LAVA",
+    "amount": 500
+  }
+}

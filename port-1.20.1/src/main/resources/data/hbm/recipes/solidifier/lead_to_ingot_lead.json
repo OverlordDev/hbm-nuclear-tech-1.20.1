@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "LEAD",
+    "amount": 100
+  },
+  "output": {
+    "item": "hbm:ingot_lead"
+  }
+}

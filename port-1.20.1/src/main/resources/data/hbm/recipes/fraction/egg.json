@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "EGG"
+  },
+  "output1": {
+    "fluid": "CHOLESTEROL",
+    "amount": 50
+  },
+  "output2": {
+    "fluid": "RADIOSOLVENT",
+    "amount": 50
+  }
+}

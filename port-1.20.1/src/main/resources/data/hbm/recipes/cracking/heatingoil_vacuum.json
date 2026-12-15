@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cracking",
+  "input": {
+    "fluid": "HEATINGOIL_VACUUM"
+  },
+  "output1": {
+    "fluid": "HEATINGOIL",
+    "amount": 80
+  },
+  "output2": {
+    "fluid": "REFORMGAS",
+    "amount": 20
+  }
+}

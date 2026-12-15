@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "LUBRICANT",
+    "amount": 12000
+  },
+  "output": {
+    "item": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "OIL_COKER",
+    "amount": 1200
+  }
+}

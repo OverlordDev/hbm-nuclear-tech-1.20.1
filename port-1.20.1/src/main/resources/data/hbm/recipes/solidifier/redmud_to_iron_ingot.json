@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "REDMUD",
+    "amount": 450
+  },
+  "output": {
+    "item": "minecraft:iron_ingot"
+  }
+}

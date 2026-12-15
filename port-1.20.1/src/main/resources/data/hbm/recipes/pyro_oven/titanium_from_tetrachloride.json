@@ -1,0 +1,16 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 60,
+  "inputFluid": {
+    "fluid": "TITANIUM_TETRACHLORIDE",
+    "amount": 1000
+  },
+  "outputFluid": {
+    "fluid": "CHLORINE",
+    "amount": 125
+  },
+  "outputItem": {
+    "item": "hbm:ingot_titanium",
+    "count": 5
+  }
+}

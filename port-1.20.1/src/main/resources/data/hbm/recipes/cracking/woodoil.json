@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cracking",
+  "input": {
+    "fluid": "WOODOIL"
+  },
+  "output1": {
+    "fluid": "HEATINGOIL",
+    "amount": 40
+  },
+  "output2": {
+    "fluid": "AROMATICS",
+    "amount": 10
+  }
+}

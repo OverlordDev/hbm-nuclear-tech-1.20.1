@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "REFORMATE"
+  },
+  "output1": {
+    "fluid": "AROMATICS",
+    "amount": 40
+  },
+  "output2": {
+    "fluid": "XYLENE",
+    "amount": 60
+  }
+}

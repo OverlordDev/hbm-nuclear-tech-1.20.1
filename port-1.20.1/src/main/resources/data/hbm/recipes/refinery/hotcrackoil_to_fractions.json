@@ -1,0 +1,27 @@
+{
+  "type": "hbm:refinery",
+  "input": {
+    "fluid": "HOTCRACKOIL"
+  },
+  "outputs": [
+    {
+      "fluid": "NAPHTHA_CRACK",
+      "amount": 40
+    },
+    {
+      "fluid": "LIGHTOIL_CRACK",
+      "amount": 30
+    },
+    {
+      "fluid": "AROMATICS",
+      "amount": 15
+    },
+    {
+      "fluid": "UNSATURATEDS",
+      "amount": 15
+    }
+  ],
+  "solid": {
+    "item": "hbm:oil_tar_crack"
+  }
+}

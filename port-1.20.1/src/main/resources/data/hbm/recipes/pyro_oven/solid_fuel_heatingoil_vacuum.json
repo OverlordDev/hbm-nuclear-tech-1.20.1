@@ -1,0 +1,11 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 60,
+  "inputFluid": {
+    "fluid": "HEATINGOIL_VACUUM",
+    "amount": 520
+  },
+  "outputItem": {
+    "item": "hbm:solid_fuel"
+  }
+}

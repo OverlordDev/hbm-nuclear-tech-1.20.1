@@ -1,0 +1,19 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 300,
+  "inputFluid": {
+    "fluid": "SYNGAS",
+    "amount": 2000
+  },
+  "inputItem": {
+    "tag": "forge:dusts/tungsten"
+  },
+  "inputItemCount": 1,
+  "outputFluid": {
+    "fluid": "SPENTSTEAM",
+    "amount": 1000
+  },
+  "outputItem": {
+    "item": "hbm:ingot_tungsten_carbide"
+  }
+}

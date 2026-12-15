@@ -1,0 +1,11 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 60,
+  "inputFluid": {
+    "fluid": "SOURGAS",
+    "amount": 2800
+  },
+  "outputItem": {
+    "item": "hbm:solid_fuel"
+  }
+}

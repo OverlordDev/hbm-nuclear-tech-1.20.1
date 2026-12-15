@@ -1,0 +1,14 @@
+{
+  "type": "hbm:cracking",
+  "input": {
+    "fluid": "BIOGAS"
+  },
+  "output1": {
+    "fluid": "PETROLEUM",
+    "amount": 20
+  },
+  "output2": {
+    "fluid": "AROMATICS",
+    "amount": 20
+  }
+}

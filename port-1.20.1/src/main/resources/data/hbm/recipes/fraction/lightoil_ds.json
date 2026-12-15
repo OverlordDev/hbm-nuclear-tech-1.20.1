@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "LIGHTOIL_DS"
+  },
+  "output1": {
+    "fluid": "DIESEL_REFORM",
+    "amount": 60
+  },
+  "output2": {
+    "fluid": "KEROSENE_REFORM",
+    "amount": 40
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "item": "hbm:oil_tar"
+  },
+  "output": {
+    "fluid": "BITUMEN",
+    "amount": 75
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "OIL_COKER"
+  },
+  "output1": {
+    "fluid": "CRACKOIL",
+    "amount": 30
+  },
+  "output2": {
+    "fluid": "HEATINGOIL",
+    "amount": 70
+  }
+}

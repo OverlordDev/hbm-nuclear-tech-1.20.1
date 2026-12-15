@@ -45,7 +45,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Contract tests for the pyro oven / coker slice: registration ids and block values, both exact
- * multiblock footprints and port tables, the 13 ported pyrolysis entries and the 7 coker entries,
+ * multiblock footprints and port tables, the ported pyrolysis entries and the coker entries,
  * the exact power and heat gates, the original pollution amounts, NBT round-trips, both menus and
  * the two port networks.
  *
@@ -296,8 +296,8 @@ public class PyroCokerGameTests {
         if (PyroOvenRecipes.find(level, HbmFluids.NONE, new ItemStack(Items.COAL)) != null) {
             helper.fail("A pyrolysis recipe matched without its fluid"); return;
         }
-        // SYNGAS is a registered fluid type since the fluid-table slice; the exact table above
-        // still has no syngas pyrolysis entry.
+        // The pyrofluids1 slice adds the syngas/coalgas/tetrachloride entries asserted in
+        // PyroFluids1GameTests; this slice's original 13 entries are pinned above.
         helper.succeed();
     }
 
@@ -311,14 +311,11 @@ public class PyroCokerGameTests {
         expectCoker(helper, level, "lightoil", HbmFluids.LIGHTOIL, 1_600, "hbm:coke_petroleum", 1, HbmFluids.GAS_COKER, 160);
         expectCoker(helper, level, "aromatics", HbmFluids.AROMATICS, 32_000, "hbm:coke_petroleum", 1, HbmFluids.GAS_COKER, 3_200);
         expectCoker(helper, level, "bitumen", HbmFluids.BITUMEN, 16_000, "hbm:coke_petroleum", 1, HbmFluids.OIL_COKER, 1_600);
+        // pyrofluids1 slice: COALCREOSOTE has its original registerAuto coker entry (250,000 TU bucket).
+        expectCoker(helper, level, "coalcreosote", HbmFluids.COALCREOSOTE, 3_200, "hbm:coke_petroleum", 1, HbmFluids.NAPHTHA_COKER, 320);
 
-        if (CokerRecipes.all(level).size() != 7) {
-            helper.fail("The coker loaded " + CokerRecipes.all(level).size() + " entries instead of 7"); return;
-        }
-        // COALCREOSOTE is ported by the utility-machine slice (combination oven) since this test
-        // was written; the coker still must not own a creosote recipe.
-        if (CokerRecipes.find(level, HbmFluids.fromName("COALCREOSOTE")) != null) {
-            helper.fail("COALCREOSOTE was invented for the ported coker"); return;
+        if (CokerRecipes.all(level).size() != 33) {
+            helper.fail("The coker loaded " + CokerRecipes.all(level).size() + " entries instead of 33"); return;
         }
 
         // The original AROMATICS entry needs 32,000 mB but the input tank only holds 16,000: the

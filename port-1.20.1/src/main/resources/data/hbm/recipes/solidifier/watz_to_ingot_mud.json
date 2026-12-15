@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "WATZ",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:ingot_mud"
+  }
+}

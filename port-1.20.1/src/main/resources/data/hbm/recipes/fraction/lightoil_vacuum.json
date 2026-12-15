@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "LIGHTOIL_VACUUM"
+  },
+  "output1": {
+    "fluid": "KEROSENE",
+    "amount": 70
+  },
+  "output2": {
+    "fluid": "REFORMGAS",
+    "amount": 30
+  }
+}

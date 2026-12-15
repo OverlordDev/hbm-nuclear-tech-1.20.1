@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "tag": "forge:dusts/lignite"
+  },
+  "output": {
+    "fluid": "COALOIL",
+    "amount": 150
+  }
+}

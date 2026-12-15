@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "SODIUM",
+    "amount": 100
+  },
+  "output": {
+    "item": "hbm:powder_sodium"
+  }
+}

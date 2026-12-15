@@ -230,12 +230,10 @@ public class FractionGameTests {
         for (Recipe<?> loaded : helper.getLevel().getRecipeManager().getRecipes()) {
             if (loaded instanceof FractionRecipe) count++;
         }
-        if (count != 1) { helper.fail(count + " hbm:fraction recipes are loaded instead of 1"); return; }
-        if (FractionRecipes.find(helper.getLevel(), HbmFluids.OIL) != null
-                || FractionRecipes.find(helper.getLevel(), HbmFluids.NAPHTHA) != null
-                || FractionRecipes.find(helper.getLevel(), HbmFluids.LIGHTOIL) != null
-                || FractionRecipes.find(helper.getLevel(), HbmFluids.SMEAR) != null) {
-            helper.fail("A fraction recipe was invented for a fluid whose original partners are not ported"); return;
+        if (count != 19) { helper.fail(count + " hbm:fraction recipes are loaded instead of 19"); return; }
+        // pyrofluids1 slice: SMEAR/NAPHTHA/LIGHTOIL gained their original entries; OIL still has none.
+        if (FractionRecipes.find(helper.getLevel(), HbmFluids.OIL) != null) {
+            helper.fail("A fraction recipe was invented for OIL, which the original table does not fractionate"); return;
         }
 
         FriendlyByteBuf buffer = new FriendlyByteBuf(Unpooled.buffer());

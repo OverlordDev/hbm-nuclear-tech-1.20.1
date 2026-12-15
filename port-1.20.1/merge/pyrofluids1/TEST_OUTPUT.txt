@@ -1,0 +1,17 @@
+Verification: delete run/world, then in port-1.20.1:
+  .\gradlew.bat build runGameTestServer --console=plain
+
+Final run (tail):
+[GameTestBatchRunner]: Running test batch 'pyrofluids1:1' (11 tests)...
+[GameTestServer]: ========= 2228 GAME TESTS COMPLETE ======================
+[GameTestServer]: All 2228 required tests passed :)
+
+BUILD SUCCESSFUL in 10m 28s
+
+Notes on intermediate runs: run 1 had 3 failures, all in this slice's area (33/34
+liquefaction recipes loaded: minecraft:short_grass is not an item id in 1.20.1, renamed
+to minecraft:grass; the pre-existing missingInputStopsLiquefaction test used COAL as its
+no-recipe item, updated to STICK). Run 2 (--no-daemon after two Gradle worker-daemon
+socket failures) passed everything in this slice and failed only the unrelated
+placementfacingmatchestheoriginalmetadatatables ("Could not place nuke_tsar ..."), which
+passed in runs 1 and 3. Run 3 (above) is fully green: 2217 pre-existing + 11 new tests.

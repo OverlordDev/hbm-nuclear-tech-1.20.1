@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "WOODOIL",
+    "amount": 3000
+  },
+  "output": {
+    "item": "minecraft:charcoal",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "GAS_COKER",
+    "amount": 300
+  }
+}

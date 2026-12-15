@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "SLOP",
+    "amount": 250
+  },
+  "output": {
+    "item": "hbm:ore_oil_sand"
+  }
+}

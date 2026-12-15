@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "HEAVYOIL_VACUUM",
+    "amount": 3500
+  },
+  "output": {
+    "item": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "REFORMATE",
+    "amount": 350
+  }
+}
