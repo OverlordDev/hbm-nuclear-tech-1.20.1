@@ -10,10 +10,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -34,10 +30,8 @@ import net.minecraftforge.registries.RegistryObject;
  * as {@code blueprint_folder_discover} (geology slice) and subtype 2 as
  * {@code blueprint_folder_secret} (stones slice), so only subtype 0 is registered here.</p>
  *
- * <p>Self-registration for this isolated worktree runs from {@link FMLConstructModEvent};
- * {@link HbmPort} can also call {@link #register(IEventBus)} and the guard makes it a no-op.</p>
+ * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class ExpRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
@@ -77,12 +71,6 @@ public final class ExpRegistration {
 
     private static void register(String id, java.util.function.Supplier<? extends Item> supplier) {
         ITEM_MAP.put(id, ITEMS.register(id, supplier));
-    }
-
-    /** Self-registration for this isolated worktree; the merge call is covered by the guard. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     /** Registers the exp1 items on the mod bus. Safe to call more than once. */
