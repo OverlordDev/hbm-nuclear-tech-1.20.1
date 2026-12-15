@@ -176,7 +176,17 @@ public class OreProcGameTests {
     public static void crystallizerRecipeCoverageIsExact(GameTestHelper helper) {
         List<CrystallizerRecipe> recipes = helper.getLevel().getRecipeManager()
                 .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get());
-        if (recipes.size() != 3) { helper.fail("Expected three ported crystallizer recipes, got " + recipes.size()); return; }
+        if (recipes.size() != 4) { helper.fail("Expected four ported crystallizer recipes, got " + recipes.size()); return; }
+
+        CrystallizerRecipe mustardwillow = crystallizerRecipe(helper, "mustardwillow_to_cadmium");
+        if (mustardwillow == null || !mustardwillow.input().test(new ItemStack(
+                net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, "plant_item_mustardwillow"))))
+                || !mustardwillow.output().is(com.hbm.port.material.missing.MissingItemsRegistration.item("powder_cadmium"))
+                || mustardwillow.output().getCount() != 100 || mustardwillow.acid() != HbmFluids.RADIOSOLVENT
+                || mustardwillow.acidAmount() != 250 || mustardwillow.duration() != 100
+                || mustardwillow.itemAmount() != 10 || Float.compare(mustardwillow.productivity(), 0F) != 0) {
+            helper.fail("mustardwillow_to_cadmium does not keep the original values"); return;
+        }
 
         CrystallizerRecipe redstone = crystallizerRecipe(helper, "redstone_block_to_mercury");
         if (redstone == null || !redstone.input().test(new ItemStack(Items.REDSTONE_BLOCK))

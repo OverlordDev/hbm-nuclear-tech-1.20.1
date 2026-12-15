@@ -1,0 +1,25 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:plant_dead",
+        "hbm:plant_dead_grass",
+        "hbm:plant_dead_flower",
+        "hbm:plant_dead_bigflower",
+        "hbm:plant_dead_fern",
+        "hbm:plant_flower",
+        "hbm:plant_flower_tobacco",
+        "hbm:plant_flower_nightshade",
+        "hbm:plant_flower_weed",
+        "hbm:plant_flower_cd0",
+        "hbm:plant_flower_cd1",
+        "hbm:plant_tall",
+        "hbm:plant_tall_cd2",
+        "hbm:plant_tall_cd3",
+        "hbm:plant_tall_cd4",
+        "hbm:plant_reeds",
+        "hbm:vine_phosphor",
+        "hbm:mush",
+        "hbm:mush_block",
+        "hbm:mush_block_stem"
+    ]
+}

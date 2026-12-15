@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_column",
+    "textures": {
+        "side": "hbm:block/mush_block_stem",
+        "end": "hbm:block/mush_block_inside"
+    }
+}

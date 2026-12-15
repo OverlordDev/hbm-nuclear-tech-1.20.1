@@ -445,7 +445,7 @@ public class LiquefactorGameTests {
             if (recipe.getType() == LiquefactorRegistration.LIQUEFACTOR_TYPE.get()) liquefaction++;
             if (recipe.getType() == LiquefactorRegistration.SOLIDIFIER_TYPE.get()) solidification++;
         }
-        if (liquefaction != 4) { helper.fail("Expected four ported liquefaction recipes, found " + liquefaction); return; }
+        if (liquefaction != 6) { helper.fail("Expected six ported liquefaction recipes, found " + liquefaction); return; }
         if (solidification != 2) { helper.fail("Expected two ported solidification recipes, found " + solidification); return; }
 
         if (LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.COAL)) != null

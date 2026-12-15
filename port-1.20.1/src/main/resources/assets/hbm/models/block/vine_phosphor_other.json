@@ -1,0 +1,9 @@
+{
+    "textures": {
+        "particle": "#base",
+        "base": "hbm:block/vine_phosphor_hang",
+        "spots": "hbm:block/vine_phosphor_spots"
+    },
+    "render_type": "minecraft:cutout",
+    "parent": "hbm:block/vine_phosphor"
+}

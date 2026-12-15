@@ -1,0 +1,19 @@
+﻿Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Result: 2023 game tests complete, all 2023 required tests passed, BUILD SUCCESSFUL in 8m 44s.
+13 new tests are in batch plants2:1 (PlantsGameTests); all 2010 pre-existing tests also passed.
+No unrelated flakes occurred in this final clean-world run.
+
+Relevant log lines (progress bars trimmed):
+[09:50:56] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'plants2:1' (13 tests)...
+[09:58:14] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2023 GAME TESTS COMPLETE ======================
+[09:58:14] [Server thread/INFO] [minecraft/GameTestServer]: All 2023 required tests passed :)
+[09:58:14] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+BUILD SUCCESSFUL in 8m 44s
+
+Notes:
+- The clean-world run above is the verification required by the task.
+- During development a temporary namespace-filtered GameTestServer run (removed before
+  finishing) exercised only the 13 PlantsGameTests and passed 13/13 before the full run.

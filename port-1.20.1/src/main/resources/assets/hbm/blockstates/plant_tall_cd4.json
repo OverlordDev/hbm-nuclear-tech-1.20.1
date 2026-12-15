@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "half=lower": {
+            "model": "hbm:block/plant_tall_cd4"
+        },
+        "half=upper": {
+            "model": "hbm:block/plant_tall_cd4_upper"
+        }
+    }
+}
