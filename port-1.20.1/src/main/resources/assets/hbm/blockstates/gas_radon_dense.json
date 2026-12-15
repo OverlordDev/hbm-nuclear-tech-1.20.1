@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "dormant=false": {
+            "model": "hbm:block/gas_radon_dense"
+        },
+        "dormant=true": {
+            "model": "hbm:block/gas_radon_dense"
+        }
+    }
+}

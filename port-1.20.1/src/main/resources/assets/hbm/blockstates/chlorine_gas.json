@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "dormant=false": {
+            "model": "hbm:block/chlorine_gas"
+        },
+        "dormant=true": {
+            "model": "hbm:block/chlorine_gas"
+        }
+    }
+}

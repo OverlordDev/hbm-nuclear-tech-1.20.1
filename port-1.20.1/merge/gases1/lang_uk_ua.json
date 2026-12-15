@@ -1,0 +1,17 @@
+{
+  "block.hbm.chlorine_gas": "Хлорний газ",
+  "block.hbm.gas_asbestos": "Частинки азбесту в повітрі",
+  "block.hbm.gas_coal": "Вугільний пил в повітрі",
+  "block.hbm.gas_explosive": "Вибухонебезпечний газ",
+  "block.hbm.gas_flammable": "Легкозаймистий газ",
+  "block.hbm.gas_meltdown": "Розплавляючий газ",
+  "block.hbm.gas_monoxide": "Чадний газ",
+  "block.hbm.gas_radon": "Радон",
+  "block.hbm.gas_radon_dense": "Щільний радон",
+  "block.hbm.gas_radon_tomb": "Могильний газ",
+  "death.attack.asbestos": "%1$s тепер має право на фінансову компенсацію.",
+  "death.attack.blacklung": "%1$s помер від антракозу легень.",
+  "death.attack.monoxide": "%1$s забув замінити батарейки у своєму детекторі чадного газу.",
+  "info.asbestos": "Мої легені горять.",
+  "info.coaldust": "Тут важко дихати."
+}

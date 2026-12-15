@@ -1,0 +1,17 @@
+{
+  "block.hbm.chlorine_gas": "Gás Cloro",
+  "block.hbm.gas_asbestos": "Partículas de Amianto Suspensas no Ar",
+  "block.hbm.gas_coal": "Poeira de Carvão Suspensa no Ar",
+  "block.hbm.gas_explosive": "Gás Explosivo",
+  "block.hbm.gas_flammable": "Gás Inflamável",
+  "block.hbm.gas_meltdown": "Gás de Fusão Nuclear",
+  "block.hbm.gas_monoxide": "Monóxido de Carbono",
+  "block.hbm.gas_radon": "Gás Radônio",
+  "block.hbm.gas_radon_dense": "Gás Radônio Denso",
+  "block.hbm.gas_radon_tomb": "Gás de Tumba",
+  "death.attack.asbestos": "%1$s agora tem direito a uma indenização.",
+  "death.attack.blacklung": "%1$s morreu de pneumoconiose.",
+  "death.attack.monoxide": "%1$s esqueceu de trocar as pilhas do detector de monóxido de carbono.",
+  "info.asbestos": "Meus pulmões estão queimando.",
+  "info.coaldust": "É difícil respirar aqui."
+}

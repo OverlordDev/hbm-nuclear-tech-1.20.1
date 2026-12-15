@@ -1,0 +1,17 @@
+{
+  "block.hbm.chlorine_gas": "Chlorgas",
+  "block.hbm.gas_asbestos": "Asbestpartikel",
+  "block.hbm.gas_coal": "Kohlestaub",
+  "block.hbm.gas_explosive": "Explosives Gas",
+  "block.hbm.gas_flammable": "Flammbares Gas",
+  "block.hbm.gas_meltdown": "Kernschmelzegas",
+  "block.hbm.gas_monoxide": "Koglenmonoxid",
+  "block.hbm.gas_radon": "Radongas",
+  "block.hbm.gas_radon_dense": "Dichtes Radongas",
+  "block.hbm.gas_radon_tomb": "Grabgas",
+  "death.attack.asbestos": "%1$s hat sich für finanzielle Entschädigung qualifiziert.",
+  "death.attack.blacklung": "%1$s starb an Kohlestaublunge.",
+  "death.attack.monoxide": "%1$s vergaß, die Batterien im Kohlenmonoxid-Detektor auszutauschen.",
+  "info.asbestos": "Meine Lunge brennt.",
+  "info.coaldust": "Das Atmen fällt mir schwer."
+}
