@@ -1,0 +1,14 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:broadcaster_pc",
+        "hbm:radio_autocal",
+        "hbm:radio_telex",
+        "hbm:radiobox",
+        "hbm:radiorec",
+        "hbm:tape_recorder",
+        "hbm:oc_cable_paintable",
+        "hbm:logic_block",
+        "hbm:logic_block_invis"
+    ]
+}

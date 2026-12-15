@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/broadcaster_pc"
+        },
+        "facing=south": {
+            "model": "hbm:block/broadcaster_pc"
+        },
+        "facing=east": {
+            "model": "hbm:block/broadcaster_pc"
+        },
+        "facing=west": {
+            "model": "hbm:block/broadcaster_pc"
+        }
+    }
+}

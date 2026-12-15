@@ -10,6 +10,8 @@
     "hbm:digamma",
     "hbm:monoxide",
     "hbm:asbestos",
-    "hbm:blacklung"
+    "hbm:blacklung",
+    "hbm:broadcast",
+    "hbm:enervation"
   ]
 }

@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/radio_telex"
+        },
+        "facing=south": {
+            "model": "hbm:block/radio_telex"
+        },
+        "facing=east": {
+            "model": "hbm:block/radio_telex"
+        },
+        "facing=west": {
+            "model": "hbm:block/radio_telex"
+        }
+    }
+}

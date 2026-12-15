@@ -1,0 +1,12 @@
+{
+    "block.hbm.broadcaster_pc": "破損した放送局",
+    "block.hbm.radio_autocal": "AUTOCAL - 自動計算機",
+    "block.hbm.radio_telex": "テレックス機",
+    "block.hbm.radiobox": "ローゼンバーグ害獣駆除ボックス",
+    "block.hbm.radiorec": "FMラジオ",
+    "block.hbm.tape_recorder": "テープレコーダー",
+    "block.hbm.oc_cable_paintable": "塗装可能ネットワークケーブル",
+    "block.hbm.logic_block": "ダンジョン動作ブロック",
+    "block.hbm.logic_block_invis": "Invisible Logic Block (DEBUG)",
+    "container.radiorec": "FMラジオ"
+}

@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/radio_autocal"
+        },
+        "facing=south": {
+            "model": "hbm:block/radio_autocal"
+        },
+        "facing=east": {
+            "model": "hbm:block/radio_autocal"
+        },
+        "facing=west": {
+            "model": "hbm:block/radio_autocal"
+        }
+    }
+}

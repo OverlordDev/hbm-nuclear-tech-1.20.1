@@ -1,0 +1,12 @@
+{
+    "block.hbm.broadcaster_pc": "Transmissor Corrompido",
+    "block.hbm.radio_autocal": "Calculadora Automática AUTOCAL",
+    "block.hbm.radio_telex": "Máquina de Télex",
+    "block.hbm.radiobox": "Caixa de Controle de Pragas Rosenberg",
+    "block.hbm.radiorec": "Rádio FM",
+    "block.hbm.tape_recorder": "Gravador de Fitas",
+    "block.hbm.oc_cable_paintable": "Cabo de Rede Pintável",
+    "block.hbm.logic_block": "Bloco de Ação da Masmorra",
+    "block.hbm.logic_block_invis": "Bloco Lógico Invisível (DEBUG)",
+    "container.radiorec": "Rádio FM"
+}

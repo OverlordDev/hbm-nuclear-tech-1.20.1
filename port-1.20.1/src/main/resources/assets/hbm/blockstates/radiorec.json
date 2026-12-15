@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/radiorec"
+        },
+        "facing=south": {
+            "model": "hbm:block/radiorec"
+        },
+        "facing=east": {
+            "model": "hbm:block/radiorec"
+        },
+        "facing=west": {
+            "model": "hbm:block/radiorec"
+        }
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "variants": {
+        "hidden=false": {
+            "model": "hbm:block/oc_cable_paintable"
+        },
+        "hidden=true": {
+            "model": "hbm:block/oc_cable_paintable"
+        }
+    }
+}
