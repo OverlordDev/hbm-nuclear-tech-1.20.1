@@ -115,7 +115,7 @@ public class Uf6GameTests {
     @GameTest(template = "empty")
     public static void uf6RecipesKeepOriginalValues(GameTestHelper helper) {
         List<ChemicalPlantRecipe> loaded = ChemicalPlantRecipes.all(helper.getLevel());
-        if (loaded.size() != 81) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 81"); return; }
+        if (loaded.size() != 82) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 82"); return; }
         for (String skipped : new String[]{"chem.yellowcake", "chem.uf6", "chem.puf6"}) {
             if (ChemicalPlantRecipes.SKIPPED_NAMES.contains(skipped)) {
                 helper.fail("Ported recipe " + skipped + " is still on the skip list"); return;
@@ -245,8 +245,8 @@ public class Uf6GameTests {
 
     @GameTest(template = "empty")
     public static void portedAndSkippedProbesStayCorrect(GameTestHelper helper) {
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 1) {
-            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 1"); return;
+        if (!ChemicalPlantRecipes.SKIPPED_NAMES.isEmpty()) {
+            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 0"); return;
         }
         for (String name : new String[]{"chem.yellowcake", "chem.uf6", "chem.puf6"}) {
             if (ChemicalPlantRecipes.SKIPPED_NAMES.contains(name)) {
@@ -258,17 +258,12 @@ public class Uf6GameTests {
                 || ChemicalPlantRecipes.byId(helper.getLevel(), PUF6_RECIPE) == null) {
             helper.fail("One of the three uranium fuel chain recipes is not in the recipe manager"); return;
         }
-        for (String name : new String[]{"chem.mutateanthrax"}) {
-            if (ChemicalPlantRecipes.byName(helper.getLevel(), name) != null) {
-                helper.fail("Skipped recipe " + name + " was loaded anyway"); return;
-            }
+        if (ChemicalPlantRecipes.byName(helper.getLevel(), "chem.mutateanthrax") == null
+                || ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_mutateanthrax") == null) {
+            helper.fail("chem.mutateanthrax is not loaded (exp1 weighted output support)"); return;
         }
-        if (ChemicalPlantRecipes.byId(helper.getLevel(), "hbm:chemical_plant/chem_mutateanthrax") != null) {
-            helper.fail("A skipped recipe id exists in the recipe manager"); return;
-        }
-        // chem.mutateanthrax stays skipped because its weighted ChanceOutputMulti pick cannot be
-        // expressed exactly; chem.c4/tarsand/concrete and the other former probes are loaded now,
-        // which the recipe count above covers.
+        // chem.mutateanthrax is loaded since exp1 ported the weighted ChanceOutputMulti pick;
+        // chem.c4/tarsand/concrete and the other former probes are covered by the count above.
         helper.succeed();
     }
 

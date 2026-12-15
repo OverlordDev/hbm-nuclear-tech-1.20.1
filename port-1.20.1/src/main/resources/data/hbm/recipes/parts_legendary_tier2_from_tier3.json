@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:parts_legendary_tier3"
+    }
+  ],
+  "result": {
+    "item": "hbm:parts_legendary_tier2",
+    "count": 3
+  }
+}

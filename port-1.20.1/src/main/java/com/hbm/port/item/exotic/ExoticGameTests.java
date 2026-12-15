@@ -235,7 +235,7 @@ public class ExoticGameTests {
 
     @GameTest(template = "empty", batch = "exotic1")
     public static void plasmaForgeWeldAndDfcRecipesMatchOriginal(GameTestHelper h) {
-        h.assertTrue(FusionForgeRecipes.all().size() == 16, "plasma forge total " + FusionForgeRecipes.all().size());
+        h.assertTrue(FusionForgeRecipes.all().size() == 29, "plasma forge total " + FusionForgeRecipes.all().size());
         h.assertTrue(FusionForgeRecipes.inGroup(FusionForgeRecipes.GROUP_PLATES).size() == 11, "weld group size");
         checkWeld(h, "plsm.weldzirconium", "plate_cast_zirconium", "plate_welded_zirconium", 300, 10_000L, null, 0);
         checkWeld(h, "plsm.weldtcalloy", "plate_cast_tcalloy", "plate_welded_tcalloy", 600, 1_000_000L, HbmFluids.OXYGEN, 1_000);
@@ -246,7 +246,7 @@ public class ExoticGameTests {
         checkDfc(h, "plsm.dfcreceiver", "dfc_receiver", "plate_cast_starmetal");
         checkDfc(h, "plsm.dfcinjector", "dfc_injector", "plate_cast_saturnite");
         checkDfc(h, "plsm.dfcstabilizer", "dfc_stabilizer", "wire_dense_schrabidate");
-        h.assertTrue(FusionForgeRecipes.byName("plsm.dfccore") == null, "dfccore stays absent (singularity not ported)");
+        h.assertTrue(FusionForgeRecipes.byName("plsm.dfccore") != null, "dfccore ported by exp1 (singularity now exists)");
         h.succeed();
     }
 

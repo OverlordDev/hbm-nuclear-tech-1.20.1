@@ -31,8 +31,11 @@ import net.minecraft.world.level.Level;
  * <p>The original item input rule is {@code stack.stackSize >= recipe.inputItem[i].stacksize}, and
  * the recipe consumes that many items; the port keeps the explicit counts for the same reason.
  * Chance outputs roll independently for every item of the stack, like
- * {@code GenericRecipes.ChanceOutput.collapse}. The internal name ({@code chem.hydrogen}) is kept
- * for documentation and lookup even though the port stores the recipe id in the machine.</p>
+ * {@code GenericRecipes.ChanceOutput.collapse}. One weighted group ({@code ChanceOutputMulti},
+ * JSON {@code weighted_item_output}) may precede the plain item outputs: exactly one candidate
+ * is picked by weight, like the original weighted pick, and its slot must be empty to run.
+ * The internal name ({@code chem.hydrogen}) is kept for documentation and lookup even though
+ * the port stores the recipe id in the machine.</p>
  */
 public class ChemicalPlantRecipe implements Recipe<Container> {
     public static final int MAX_ITEM_INPUTS = 3;
@@ -45,6 +48,7 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
     private final ItemInput[] itemInputs;
     private final FluidInput[] fluidInputs;
     private final ItemOutput[] itemOutputs;
+    private final WeightedOutput[] weightedOutputs;
     private final FluidOutput[] fluidOutputs;
     private final int duration;
     private final long power;
@@ -53,12 +57,23 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
     public ChemicalPlantRecipe(ResourceLocation id, String name, ItemInput[] itemInputs, FluidInput[] fluidInputs,
                                ItemOutput[] itemOutputs, FluidOutput[] fluidOutputs, int duration, long power,
                                @Nullable String pool) {
+        this(id, name, itemInputs, fluidInputs, itemOutputs, new WeightedOutput[0], fluidOutputs, duration, power, pool);
+    }
+
+    public ChemicalPlantRecipe(ResourceLocation id, String name, ItemInput[] itemInputs, FluidInput[] fluidInputs,
+                               ItemOutput[] itemOutputs, WeightedOutput[] weightedOutputs, FluidOutput[] fluidOutputs,
+                               int duration, long power, @Nullable String pool) {
         if (itemInputs.length > MAX_ITEM_INPUTS) throw new IllegalArgumentException("Chemical plant recipes take at most three item inputs");
         if (fluidInputs.length > MAX_FLUID_INPUTS) throw new IllegalArgumentException("Chemical plant recipes take at most three fluid inputs");
         if (itemOutputs.length > MAX_ITEM_OUTPUTS) throw new IllegalArgumentException("Chemical plant recipes produce at most three item outputs");
         if (fluidOutputs.length > MAX_FLUID_OUTPUTS) throw new IllegalArgumentException("Chemical plant recipes produce at most three fluid outputs");
+        if (weightedOutputs.length > 0 && itemOutputs.length + 1 > MAX_ITEM_OUTPUTS) throw new IllegalArgumentException("Chemical plant weighted output takes one output slot");
+        for (WeightedOutput weighted : weightedOutputs) {
+            if (weighted.weight() < 1) throw new IllegalArgumentException("Chemical plant weighted output weight must be positive");
+            if (weighted.stack().isEmpty()) throw new IllegalArgumentException("Chemical plant weighted output is empty");
+        }
         if (itemInputs.length + fluidInputs.length == 0) throw new IllegalArgumentException("Chemical plant recipe has no inputs");
-        if (itemOutputs.length + fluidOutputs.length == 0) throw new IllegalArgumentException("Chemical plant recipe has no outputs");
+        if (itemOutputs.length + weightedOutputs.length + fluidOutputs.length == 0) throw new IllegalArgumentException("Chemical plant recipe has no outputs");
         if (duration < 1) throw new IllegalArgumentException("Chemical plant recipe duration must be positive");
         if (power < 0) throw new IllegalArgumentException("Chemical plant recipe power must not be negative");
 
@@ -67,6 +82,7 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
         this.itemInputs = itemInputs.clone();
         this.fluidInputs = fluidInputs.clone();
         this.itemOutputs = itemOutputs.clone();
+        this.weightedOutputs = weightedOutputs.clone();
         this.fluidOutputs = fluidOutputs.clone();
         this.duration = duration;
         this.power = power;
@@ -82,6 +98,28 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
     public FluidInput fluidInput(int index) { return this.fluidInputs[index]; }
     public ItemOutput itemOutput(int index) { return this.itemOutputs[index]; }
     public FluidOutput fluidOutput(int index) { return this.fluidOutputs[index]; }
+
+    /** Candidates of the single weighted group, or empty when the recipe has none. */
+    public int weightedOutputCount() { return this.weightedOutputs.length; }
+    public WeightedOutput weightedOutput(int index) { return this.weightedOutputs[index]; }
+    public int weightedTotal() {
+        int total = 0;
+        for (WeightedOutput weighted : this.weightedOutputs) total += weighted.weight();
+        return total;
+    }
+
+    /** {@code ChanceOutputMulti.collapse}: pick exactly one candidate by weight. */
+    public ItemStack collapseWeighted(RandomSource random) {
+        if (this.weightedOutputs.length == 0) return ItemStack.EMPTY;
+        int roll = random.nextInt(this.weightedTotal());
+        int cursor = 0;
+        for (WeightedOutput weighted : this.weightedOutputs) {
+            cursor += weighted.weight();
+            if (roll < cursor) return weighted.stack().copy();
+        }
+        return this.weightedOutputs[this.weightedOutputs.length - 1].stack().copy();
+    }
+
     public int duration() { return this.duration; }
     public long power() { return this.power; }
     @Nullable public String pool() { return this.pool; }
@@ -118,11 +156,12 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
             ItemInput[] itemInputs = readItemInputs(json);
             FluidInput[] fluidInputs = readFluidInputs(json);
             ItemOutput[] itemOutputs = readItemOutputs(json);
+            WeightedOutput[] weightedOutputs = readWeightedOutputs(json);
             FluidOutput[] fluidOutputs = readFluidOutputs(json);
             int duration = GsonHelper.getAsInt(json, "duration");
             long power = GsonHelper.getAsLong(json, "power");
             String pool = json.has("pool") ? GsonHelper.getAsString(json, "pool") : null;
-            return new ChemicalPlantRecipe(id, name, itemInputs, fluidInputs, itemOutputs, fluidOutputs, duration, power, pool);
+            return new ChemicalPlantRecipe(id, name, itemInputs, fluidInputs, itemOutputs, weightedOutputs, fluidOutputs, duration, power, pool);
         }
 
         private static ItemInput[] readItemInputs(JsonObject json) {
@@ -174,6 +213,21 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
             return outputs;
         }
 
+        private static WeightedOutput[] readWeightedOutputs(JsonObject json) {
+            if (!json.has("weighted_item_output")) return new WeightedOutput[0];
+            JsonArray array = GsonHelper.getAsJsonArray(json, "weighted_item_output");
+            WeightedOutput[] outputs = new WeightedOutput[array.size()];
+            for (int i = 0; i < array.size(); i++) {
+                JsonObject entry = GsonHelper.convertToJsonObject(array.get(i), "weighted_item_output[" + i + "]");
+                ItemStack stack = ShapedRecipe.itemStackFromJson(entry);
+                if (stack.isEmpty()) throw new JsonSyntaxException("Chemical plant weighted output " + i + " is empty");
+                int weight = GsonHelper.getAsInt(entry, "weight");
+                if (weight < 1) throw new JsonSyntaxException("Chemical plant weighted output " + i + " has an invalid weight");
+                outputs[i] = new WeightedOutput(stack, weight);
+            }
+            return outputs;
+        }
+
         private static FluidOutput[] readFluidOutputs(JsonObject json) {
             if (!json.has("fluid_outputs")) return new FluidOutput[0];
             JsonArray array = GsonHelper.getAsJsonArray(json, "fluid_outputs");
@@ -198,12 +252,14 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
             for (int i = 0; i < fluidInputs.length; i++) fluidInputs[i] = new FluidInput(HbmFluids.fromName(buffer.readUtf()), buffer.readVarInt(), buffer.readVarInt());
             ItemOutput[] itemOutputs = new ItemOutput[buffer.readVarInt()];
             for (int i = 0; i < itemOutputs.length; i++) itemOutputs[i] = new ItemOutput(buffer.readItem(), buffer.readFloat());
+            WeightedOutput[] weightedOutputs = new WeightedOutput[buffer.readVarInt()];
+            for (int i = 0; i < weightedOutputs.length; i++) weightedOutputs[i] = new WeightedOutput(buffer.readItem(), buffer.readVarInt());
             FluidOutput[] fluidOutputs = new FluidOutput[buffer.readVarInt()];
             for (int i = 0; i < fluidOutputs.length; i++) fluidOutputs[i] = new FluidOutput(HbmFluids.fromName(buffer.readUtf()), buffer.readVarInt(), buffer.readVarInt());
             int duration = buffer.readVarInt();
             long power = buffer.readVarLong();
             String pool = buffer.readUtf();
-            return new ChemicalPlantRecipe(id, name, itemInputs, fluidInputs, itemOutputs, fluidOutputs, duration, power,
+            return new ChemicalPlantRecipe(id, name, itemInputs, fluidInputs, itemOutputs, weightedOutputs, fluidOutputs, duration, power,
                     pool.isEmpty() ? null : pool);
         }
 
@@ -224,6 +280,11 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
             for (ItemOutput output : recipe.itemOutputs) {
                 buffer.writeItem(output.stack());
                 buffer.writeFloat(output.chance());
+            }
+            buffer.writeVarInt(recipe.weightedOutputs.length);
+            for (WeightedOutput output : recipe.weightedOutputs) {
+                buffer.writeItem(output.stack());
+                buffer.writeVarInt(output.weight());
             }
             buffer.writeVarInt(recipe.fluidOutputs.length);
             for (FluidOutput output : recipe.fluidOutputs) {
@@ -266,6 +327,13 @@ public class ChemicalPlantRecipe implements Recipe<Container> {
             ItemStack result = this.stack.copy();
             result.setCount(size);
             return result;
+        }
+    }
+
+    /** One candidate of the weighted group; exactly one candidate is picked per operation. */
+    public record WeightedOutput(ItemStack stack, int weight) {
+        public WeightedOutput {
+            stack = stack.copy();
         }
     }
 

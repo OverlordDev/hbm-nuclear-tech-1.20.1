@@ -243,10 +243,12 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
         return true;
     }
 
-    /** {@code ModuleMachineBase.canFitOutput}. */
+    /** {@code ModuleMachineBase.canFitOutput}. A weighted group slot must be empty to run. */
     private boolean canFitOutput(ChemicalPlantRecipe selected) {
+        int offset = selected.weightedOutputCount() > 0 ? 1 : 0;
+        if (offset == 1 && !items.get(SLOT_ITEM_OUTPUT).isEmpty()) return false;
         for (int i = 0; i < selected.itemOutputCount(); i++) {
-            ItemStack existing = items.get(SLOT_ITEM_OUTPUT + i);
+            ItemStack existing = items.get(SLOT_ITEM_OUTPUT + offset + i);
             if (existing.isEmpty()) continue;
             ItemStack single = selected.itemOutput(i).stack();
             if (!ItemStack.isSameItem(existing, single)) return false;
@@ -287,11 +289,16 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
 
     /** {@code ModuleMachineBase.produceItem} plus the fluid outputs. */
     private void produce(ChemicalPlantRecipe selected) {
+        int offset = selected.weightedOutputCount() > 0 ? 1 : 0;
+        if (offset == 1) {
+            ItemStack rolled = selected.collapseWeighted(this.level.random);
+            if (!rolled.isEmpty() && items.get(SLOT_ITEM_OUTPUT).isEmpty()) items.set(SLOT_ITEM_OUTPUT, rolled);
+        }
         for (int i = 0; i < selected.itemOutputCount(); i++) {
             ItemStack collapsed = selected.itemOutput(i).collapse(this.level.random);
             if (collapsed.isEmpty()) continue;
-            ItemStack existing = items.get(SLOT_ITEM_OUTPUT + i);
-            if (existing.isEmpty()) items.set(SLOT_ITEM_OUTPUT + i, collapsed);
+            ItemStack existing = items.get(SLOT_ITEM_OUTPUT + offset + i);
+            if (existing.isEmpty()) items.set(SLOT_ITEM_OUTPUT + offset + i, collapsed);
             else existing.grow(collapsed.getCount());
         }
         for (int i = 0; i < selected.fluidOutputCount(); i++) {

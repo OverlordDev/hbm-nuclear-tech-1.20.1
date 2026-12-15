@@ -1,0 +1,48 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:item_expensive_heavy_frame"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:item_expensive_ferro_plating"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:plate_cast_bismuth_bronze"
+        },
+        {
+          "item": "hbm:plate_cast_arsenic_bronze"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_welded_zirconium"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:item_expensive_bronze_tubes",
+    "count": 1
+  },
+  "duration": 3000,
+  "power": 250000,
+  "fluid_input": {
+    "fluid": "PERFLUOROMETHYL_COLD",
+    "amount": 4000
+  },
+  "fluid_output": {
+    "fluid": "PERFLUOROMETHYL",
+    "amount": 4000
+  }
+}

@@ -28,8 +28,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ChemicalPlantAudit2GameTests {
-    /** The one remaining skipped entry: its weighted {@code ChanceOutputMulti} pick cannot be
-     *  expressed exactly by the port serializer, so it proves the skip list is live. */
+    /** Formerly the one remaining skipped entry; ported by exp1 with weighted output support. */
     private static final String MUTATEANTHRAX = "chem.mutateanthrax";
 
     private record ItemSpec(String[] ids, int count) { }
@@ -123,17 +122,15 @@ public class ChemicalPlantAudit2GameTests {
         if (ChemicalPlantRecipes.byName(helper.getLevel(), "chem.asphalt") == null) {
             helper.fail("chem.asphalt is not loaded"); return;
         }
-        for (String name : new String[]{MUTATEANTHRAX}) {
-            if (!ChemicalPlantRecipes.SKIPPED_NAMES.contains(name)) {
-                helper.fail(name + " is missing from the skip list"); return;
-            }
-            if (ChemicalPlantRecipes.byName(helper.getLevel(), name) != null) {
-                helper.fail("Skipped recipe " + name + " was loaded"); return;
-            }
-            String path = "hbm:chemical_plant/" + name.replace('.', '_');
-            if (ChemicalPlantRecipes.byId(helper.getLevel(), path) != null) {
-                helper.fail("Skipped recipe id " + path + " exists in the recipe manager"); return;
-            }
+        if (ChemicalPlantRecipes.SKIPPED_NAMES.contains(MUTATEANTHRAX)) {
+            helper.fail(MUTATEANTHRAX + " is still on the skip list"); return;
+        }
+        if (ChemicalPlantRecipes.byName(helper.getLevel(), MUTATEANTHRAX) == null) {
+            helper.fail("Ported recipe " + MUTATEANTHRAX + " was not loaded"); return;
+        }
+        String path = "hbm:chemical_plant/" + MUTATEANTHRAX.replace('.', '_');
+        if (ChemicalPlantRecipes.byId(helper.getLevel(), path) == null) {
+            helper.fail("Ported recipe id " + path + " is missing from the recipe manager"); return;
         }
         helper.succeed();
     }

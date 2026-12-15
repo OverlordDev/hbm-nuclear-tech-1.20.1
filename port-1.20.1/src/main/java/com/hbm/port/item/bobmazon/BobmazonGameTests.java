@@ -51,6 +51,8 @@ public class BobmazonGameTests {
             new Expect("minecraft:torch", 64, BobmazonOffers.Requirement.NONE, 2, 0, 0),
             new Expect("hbm:definitelyfood", 16, BobmazonOffers.Requirement.NONE, 4, 0, 1),
             new Expect("hbm:nitra", 4, BobmazonOffers.Requirement.CHEMICS, 16, 0, 2),
+            new Expect("hbm:blueprint_folder", 1, BobmazonOffers.Requirement.ASSEMBLY, 64, 0, 6),
+            new Expect("hbm:blueprint_folder_discover", 1, BobmazonOffers.Requirement.OIL, 256, 0, 7),
             new Expect("hbm:geiger_counter", 1, BobmazonOffers.Requirement.NONE, 16, 0, 4),
             new Expect("minecraft:jungle_sapling", 1, BobmazonOffers.Requirement.STEEL, 12, 9, 10)};
 
@@ -128,12 +130,12 @@ public class BobmazonGameTests {
                 || BobmazonOffers.originalCount(BobmazonOffers.CatalogKind.SPECIAL) != 55) {
             helper.fail("The original 34 standard / 55 special offer counts are not preserved"); return;
         }
-        if (BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) != 1
+        if (BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) != 2
                 || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 6) {
             helper.fail("The page counts do not follow the original (size - 1) / 3 formula"); return;
         }
         for (int i = 0; i < BobmazonOffers.STANDARD.size(); i++) {
-            if (BobmazonOffers.pageOf(i) != (i >= 3 ? 1 : 0)) {
+            if (BobmazonOffers.pageOf(i) != i / 3) {
                 helper.fail("Standard offer " + i + " is on the wrong page"); return;
             }
         }
@@ -143,8 +145,8 @@ public class BobmazonGameTests {
             }
         }
         if (!BobmazonOffers.STANDARD.get(0).itemId().equals("minecraft:torch")
-                || !BobmazonOffers.STANDARD.get(3).itemId().equals("hbm:geiger_counter")
-                || !BobmazonOffers.STANDARD.get(4).itemId().equals("minecraft:jungle_sapling")) {
+                || !BobmazonOffers.STANDARD.get(5).itemId().equals("hbm:geiger_counter")
+                || !BobmazonOffers.STANDARD.get(6).itemId().equals("minecraft:jungle_sapling")) {
             helper.fail("The retained standard offers are not in the original relative order"); return;
         }
         if (!BobmazonOffers.SPECIAL.get(0).itemId().equals("minecraft:iron_ingot")
@@ -152,7 +154,7 @@ public class BobmazonGameTests {
                 || !BobmazonOffers.SPECIAL.get(18).itemId().equals("hbm:ingot_electronium")) {
             helper.fail("The retained special offers are not in the original relative order"); return;
         }
-        if (BobmazonOffers.STANDARD.get(4).ratingBar() != 35 || BobmazonOffers.STANDARD.get(0).ratingBar() != -1) {
+        if (BobmazonOffers.STANDARD.get(6).ratingBar() != 35 || BobmazonOffers.STANDARD.get(0).ratingBar() != -1) {
             helper.fail("The original rating * 4 - 1 bar width changed"); return;
         }
         helper.succeed();
@@ -198,7 +200,7 @@ public class BobmazonGameTests {
             helper.fail("The page button did not update the page and the NBT tag"); return;
         }
         pageMenu.clickMenuButton(player, BobmazonMenu.PAGE_BUTTON_BASE + 99);
-        if (pageMenu.page() != 1) {
+        if (pageMenu.page() != 2) {
             helper.fail("The page button did not clamp past the last page"); return;
         }
         player.discard();
@@ -310,7 +312,7 @@ public class BobmazonGameTests {
             helper.fail("The page tag did not survive an item NBT round trip"); return;
         }
         CatalogItem.setPage(stack, BobmazonOffers.CatalogKind.STANDARD, 99);
-        if (CatalogItem.getPage(stack, BobmazonOffers.CatalogKind.STANDARD) != 1) {
+        if (CatalogItem.getPage(stack, BobmazonOffers.CatalogKind.STANDARD) != 2) {
             helper.fail("The standard page was not clamped to the last page"); return;
         }
         CatalogItem.setPage(stack, BobmazonOffers.CatalogKind.SPECIAL, 99);
@@ -349,12 +351,12 @@ public class BobmazonGameTests {
         }
         for (BobmazonOffers.Skipped skipped : BobmazonOffers.STANDARD_SKIPPED) standardSkipped += skipped.offers();
         for (BobmazonOffers.Skipped skipped : BobmazonOffers.SPECIAL_SKIPPED) specialSkipped += skipped.offers();
-        if (standard != 5 || special != 19 || standardSkipped != 29 || specialSkipped != 36
+        if (standard != 7 || special != 19 || standardSkipped != 27 || specialSkipped != 36
                 || standard + standardSkipped != 34 || special + specialSkipped != 55) {
             helper.fail("Catalog count table is " + standard + "+" + standardSkipped + " standard and "
                     + special + "+" + specialSkipped + " special"); return;
         }
-        if (standardCaps != 50 || specialCaps != 114 || standardSteel != 1 || specialSteel != 15 || specialHidden != 4) {
+        if (standardCaps != 370 || specialCaps != 114 || standardSteel != 1 || specialSteel != 15 || specialHidden != 4) {
             helper.fail("Catalog cost/requirement table is " + standardCaps + "/" + specialCaps
                     + " caps, " + standardSteel + "/" + specialSteel + " steel, " + specialHidden + " hidden"); return;
         }

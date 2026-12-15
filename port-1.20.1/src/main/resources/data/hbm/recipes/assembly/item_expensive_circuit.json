@@ -1,0 +1,33 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:circuit_basic"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_capacitor"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:item_expensive_circuit",
+    "count": 1
+  },
+  "duration": 400,
+  "power": 4000,
+  "fluid_input": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 1000
+  }
+}
