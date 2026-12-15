@@ -1,0 +1,12 @@
+{
+  "block.hbm.custom_machine_anchor": "Якорь для кастомных машин",
+  "block.hbm.machine_chungus": "Паровая турбина \"Левиафан\"",
+  "block.hbm.machine_chungus.desc": "Эффективность: 85%%",
+  "block.hbm.machine_satlink": "Спутниковая наземная станция",
+  "block.hbm.machine_satlink.freq": "Спутниковая частота",
+  "block.hbm.machine_satlink.connected": "Подключение",
+  "block.hbm.machine_satlink.yes": "Да",
+  "block.hbm.machine_satlink.no": "Нет",
+  "block.hbm.machine_tracking_radar": "Satellite Tracking Radar",
+  "container.hbm.machineTrackingRadar": "Satellite Tracking Radar"
+}

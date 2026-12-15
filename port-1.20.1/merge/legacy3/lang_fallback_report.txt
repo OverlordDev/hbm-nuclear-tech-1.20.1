@@ -1,0 +1,10 @@
+de_de: 10 keys, 5 fallback to en_US
+en_us: 10 keys, 0 fallback to en_US
+fr_fr: 10 keys, 10 fallback to en_US
+it_it: 10 keys, 7 fallback to en_US
+ja_jp: 10 keys, 2 fallback to en_US
+pl_pl: 10 keys, 8 fallback to en_US
+pt_br: 10 keys, 6 fallback to en_US
+ru_ru: 10 keys, 2 fallback to en_US
+uk_ua: 10 keys, 2 fallback to en_US
+zh_cn: 10 keys, 6 fallback to en_US
