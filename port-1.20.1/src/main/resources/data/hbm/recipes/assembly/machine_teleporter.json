@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_dura_steel"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/fine/gold"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:entanglement_kit"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:battery_pack_battery_lithium"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_teleporter"
+  },
+  "duration": 100,
+  "power": 100
+}

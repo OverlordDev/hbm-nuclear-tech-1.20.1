@@ -1,0 +1,27 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_pc"
+        },
+        {
+          "item": "hbm:ingot_pvc"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/tantalum"
+      },
+      "count": 24
+    }
+  ],
+  "output": {
+    "item": "hbm:battery_pack_capacitor_tantalum"
+  },
+  "duration": 100,
+  "power": 10000
+}

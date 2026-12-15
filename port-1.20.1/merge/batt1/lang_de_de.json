@@ -1,0 +1,14 @@
+{
+  "item.hbm.battery_pack": "Redstoneakku",
+  "item.hbm.battery_pack_battery_lead": "Bleisäure-Akku",
+  "item.hbm.battery_pack_battery_lithium": "Lithium-Ionen-Akku",
+  "item.hbm.battery_pack_battery_sodium": "Natrium-Eisen-Akku",
+  "item.hbm.battery_pack_battery_schrabidium": "Schrabidiumakku",
+  "item.hbm.battery_pack_battery_quantum": "Quantenakku",
+  "item.hbm.battery_pack_capacitor_copper": "Kupferkondensator",
+  "item.hbm.battery_pack_capacitor_gold": "Goldkondensator",
+  "item.hbm.battery_pack_capacitor_niobium": "Niobkondensator",
+  "item.hbm.battery_pack_capacitor_tantalum": "Tantalkondensator",
+  "item.hbm.battery_pack_capacitor_bismuth": "Bismutkondensator",
+  "item.hbm.battery_pack_capacitor_spark": "Spark-Kondensator"
+}

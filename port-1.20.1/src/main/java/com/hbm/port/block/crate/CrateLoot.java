@@ -64,7 +64,7 @@ enum CrateLoot {
             }
             case METAL -> {
                 add(pool, "machine_press machine_reactor_breeding machine_wood_burner machine_diesel machine_rtg red_pylon", 10, 6, 10, 8, 4, 9);
-                add(pool, "battery_pack_lead machine_electric_furnace machine_assembly_machine machine_fluidtank", 10, 8, 10, 7);
+                add(pool, "battery_pack_battery_lead machine_electric_furnace machine_assembly_machine machine_fluidtank", 10, 8, 10, 7);
                 add(pool, "centrifuge_element motor coil_tungsten photo_panel coil_copper blade_titanium piston_selenium", 6, 8, 7, 3, 10, 3, 6);
             }
             case RED -> add(pool, "mysteryshovel gun_heavy_revolver_lilmac gun_autoshotgun_sexy gun_maresleg_broken "

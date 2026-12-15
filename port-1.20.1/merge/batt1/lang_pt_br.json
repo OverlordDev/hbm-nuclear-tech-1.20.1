@@ -1,0 +1,14 @@
+{
+  "item.hbm.battery_pack": "Bateria de Redstone",
+  "item.hbm.battery_pack_battery_lead": "Bateria de Chumbo-Ácido",
+  "item.hbm.battery_pack_battery_lithium": "Bateria de Íon-Lítio",
+  "item.hbm.battery_pack_battery_sodium": "Bateria de Sódio-Ferro",
+  "item.hbm.battery_pack_battery_schrabidium": "Bateria de Schrabídio",
+  "item.hbm.battery_pack_battery_quantum": "Bateria Quântica",
+  "item.hbm.battery_pack_capacitor_copper": "Capacitor de Cobre",
+  "item.hbm.battery_pack_capacitor_gold": "Capacitor de Ouro",
+  "item.hbm.battery_pack_capacitor_niobium": "Capacitor de Nióbio",
+  "item.hbm.battery_pack_capacitor_tantalum": "Capacitor de Tântalo",
+  "item.hbm.battery_pack_capacitor_bismuth": "Capacitor de Bismuto",
+  "item.hbm.battery_pack_capacitor_spark": "Capacitor de Faísca"
+}

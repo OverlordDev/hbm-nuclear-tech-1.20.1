@@ -1,0 +1,38 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.batterylithium",
+  "duration": 100,
+  "power": 1000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_lithium"
+      },
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/cobalt"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "hbm:any_plastic_ingot"
+      },
+      "count": 4
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "OXYGEN",
+      "amount": 2000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:battery_pack_battery_lithium",
+      "count": 1
+    }
+  ]
+}
