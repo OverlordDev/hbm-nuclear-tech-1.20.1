@@ -1,0 +1,28 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_polymer"
+        },
+        {
+          "item": "hbm:ingot_bakelite"
+        }
+      ],
+      "count": 12
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/niobium"
+      },
+      "count": 24
+    }
+  ],
+  "output": {
+    "item": "hbm:battery_pack_capacitor_niobium",
+    "count": 1
+  },
+  "duration": 100,
+  "power": 1000
+}

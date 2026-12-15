@@ -15,8 +15,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Port of PressRecipes.getOutput, with the original recipe table translated to the port's items.
  *
  * <p>Ported: the four FLAT dust recipes whose dusts and outputs exist (quartz, lapis, diamond,
- * emerald), the five PLATE recipes whose ingots and plates exist, all seven WIRE recipes whose fine
- * wires exist, and the silicon CIRCUIT recipe. The remaining original recipes stay out because
+ * emerald), the five PLATE recipes whose ingots and plates exist, all eleven WIRE recipes whose fine
+ * wires exist, and the silicon CIRCUIT recipe. Carbon wire takes the graphite ingot directly: in
+ * 1.7.10 {@code CARBON.ingot(ingot_graphite)} registered it as {@code ingotCarbon}, and the port has
+ * no {@code forge:ingots/carbon} tag. The remaining original recipes stay out because
  * their content is not in the port: the FLAT biomass, coke, meteorite sword, resin, coal/lignite/wood
  * briquette entries need items the port does not have; the C9/C50 entries need the casing item; the
  * PRINTING entries need the page item. The ammo and printing stamps are likewise not registered.</p>
@@ -54,6 +56,10 @@ public final class PressRecipes {
         recipes.add(wire("ingots/aluminum", "wire_fine_aluminium"));
         recipes.add(wire("ingots/tungsten", "wire_fine_tungsten"));
         recipes.add(wire("ingots/gold", "wire_fine_gold"));
+        recipes.add(wireItem("ingot_graphite", "wire_fine_carbon"));
+        recipes.add(wireItem("ingot_schrabidium", "wire_fine_schrabidium"));
+        recipes.add(wire("ingots/zirconium", "wire_fine_zirconium"));
+        recipes.add(wireItem("ingot_magnetized_tungsten", "wire_fine_magnetized_tungsten"));
         recipes.add(new PressRecipe(StampType.CIRCUIT, null, id("billet_silicon"), id("circuit_silicon"), 1));
         return List.copyOf(recipes);
     }
@@ -69,6 +75,11 @@ public final class PressRecipes {
     /** The original WIRE loop always produced eight fine wires per ingot. */
     private static PressRecipe wire(String tag, String output) {
         return new PressRecipe(StampType.WIRE, forgeTag(tag), null, id(output), 8);
+    }
+
+    /** Direct-item variant for ingots that have no port Forge ingot tag. */
+    private static PressRecipe wireItem(String inputItem, String output) {
+        return new PressRecipe(StampType.WIRE, null, id(inputItem), id(output), 8);
     }
 
     private static TagKey<Item> forgeTag(String path) {

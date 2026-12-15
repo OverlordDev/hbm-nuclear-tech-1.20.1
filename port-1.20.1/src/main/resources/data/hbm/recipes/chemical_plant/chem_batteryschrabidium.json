@@ -1,0 +1,37 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.batteryschrabidium",
+  "duration": 100,
+  "power": 25000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_schrabidium"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:plate_cast_bismuth_bronze"
+        },
+        {
+          "item": "hbm:plate_cast_arsenic_bronze"
+        }
+      ],
+      "count": 8
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "HELIUM4",
+      "amount": 8000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:battery_pack_battery_schrabidium",
+      "count": 1
+    }
+  ]
+}

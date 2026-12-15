@@ -211,7 +211,7 @@ public final class HadronCoilsGameTests {
             if (recipe.getId().getNamespace().equals(HbmPort.MOD_ID)
                     && recipe.getId().getPath().startsWith("coils1/")) total++;
         }
-        h.assertTrue(total == 2, "expected 2 coils1 recipes, got " + total);
+        h.assertTrue(total == 8, "expected 8 coils1 recipes, got " + total);
         checkUncraft(h, "hadron_coil_gold_uncraft", "hadron_coil_gold", "wire_dense_gold", 4);
         checkUncraft(h, "hadron_coil_chlorophyte_uncraft", "hadron_coil_chlorophyte",
                 "powder_chlorophyte", 2);

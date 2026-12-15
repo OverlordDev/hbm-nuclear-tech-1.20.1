@@ -1,0 +1,21 @@
+{
+  "type": "hbm:arc_welder",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_cast_cdalloy"
+      },
+      "count": 2
+    }
+  ],
+  "fluid": {
+    "fluid": "OXYGEN",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:plate_welded_cdalloy",
+    "count": 1
+  },
+  "duration": 1200,
+  "consumption": 1000000
+}

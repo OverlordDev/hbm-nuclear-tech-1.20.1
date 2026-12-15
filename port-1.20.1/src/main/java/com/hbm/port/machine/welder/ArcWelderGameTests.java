@@ -246,7 +246,7 @@ public class ArcWelderGameTests {
     @GameTest(template = "empty")
     public static void recipesKeepOriginalValues(GameTestHelper helper) {
         List<ArcWelderRecipe> all = ArcWelderRecipes.all(helper.getLevel());
-        if (all.size() != 10) { helper.fail("Expected the ten ported arc welder recipes, got " + all.size()); return; }
+        if (all.size() != 15) { helper.fail("Expected the fifteen ported arc welder recipes, got " + all.size()); return; }
 
         ArcWelderRecipe motor = ArcWelderRecipes.byId(helper.getLevel(), new ResourceLocation(MOTOR));
         if (motor == null) { helper.fail("Missing the motor recipe"); return; }
@@ -617,19 +617,18 @@ public class ArcWelderGameTests {
 
     @GameTest(template = "empty")
     public static void skippedRecipesAndItemsAreAbsent(GameTestHelper helper) {
-        for (String skipped : new String[]{"plate_welded_zirconium", "plate_welded_tcalloy", "plate_welded_cdalloy",
-                "plate_welded_cmb", "plate_welded_osmiridium", "plate_welded_gold", "plate_welded_lead",
+        for (String skipped : new String[]{"plate_welded_cmb", "plate_welded_gold", "plate_welded_lead",
                 "part_lde_aluminium", "part_lde_titanium", "neutron_reflector", "thruster_small", "fuel_tank_small",
                 "missile_generic"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, "arc_welder/" + skipped)).isPresent()) {
                 helper.fail("Invented skipped recipe " + skipped); return;
             }
         }
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(WelderRegistration.ARC_WELDER_TYPE.get()).size() != 10) {
-            helper.fail("More than the ten ported recipes are loaded"); return;
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(WelderRegistration.ARC_WELDER_TYPE.get()).size() != 15) {
+            helper.fail("More than the fifteen ported recipes are loaded"); return;
         }
-        // REFORMGAS is a registered fluid type since the fluid-table slice; the CMB recipe stays
-        // skipped, which the list above enforces.
+        // The exotic welded plates (zirconium, TC/CD alloy, combine steel, osmiridium) are ported
+        // by the exotic1 slice under their material ids; their recipes are checked there.
         helper.succeed();
     }
 

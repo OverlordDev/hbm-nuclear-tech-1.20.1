@@ -59,7 +59,6 @@ public final class ChemicalPlantRecipes {
     public static final List<String> SKIPPED_NAMES = List.of(
             "chem.ticl4", "chem.tarsand", "chem.tel", "chem.deicer",
             "chem.concrete", "chem.concreteasbestos", "chem.ducrete", "chem.liquidconk",
-            "chem.batteryschrabidium", "chem.batteryquantum",
             "chem.meth", "chem.c4", "chem.agar", "chem.anthraxrecycling",
             "chem.growinertanthrax", "chem.growmutatedanthrax", "chem.mutateanthrax");
 }

@@ -1,0 +1,45 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:plate_welded_tcalloy"
+        },
+        {
+          "item": "hbm:plate_welded_cdalloy"
+        }
+      ],
+      "count": 8
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_pc"
+        },
+        {
+          "item": "hbm:ingot_pvc"
+        }
+      ],
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_bismoid"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "item": "hbm:drive_flash_particlesim"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:struct_torus_core",
+    "count": 1
+  },
+  "duration": 600,
+  "power": 100
+}

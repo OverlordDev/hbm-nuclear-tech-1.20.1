@@ -490,8 +490,7 @@ public final class CustomMachineGameTests {
         Set<String> registered = h.getLevel().getRecipeManager().getRecipeIds()
                 .filter(r -> r.getNamespace().equals(HbmPort.MOD_ID) && r.getPath().startsWith("cm1/"))
                 .map(ResourceLocation::getPath).collect(Collectors.toSet());
-        h.assertTrue(registered.size() == 22 && !registered.contains("cm1/cm_flux") && !registered.contains("cm1/cm_block_alloy")
-                && !registered.contains("cm1/cm_block_desh") && !registered.contains("cm1/cm_block_tcalloy"), "cm1 recipe ids " + registered);
+        h.assertTrue(registered.size() == 26, "cm1 recipe ids " + registered);
         h.succeed();
     }
 

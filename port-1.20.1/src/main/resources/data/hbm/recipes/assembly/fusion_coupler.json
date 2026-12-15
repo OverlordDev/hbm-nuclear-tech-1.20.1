@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:plate_welded_tcalloy"
+        },
+        {
+          "item": "hbm:plate_welded_cdalloy"
+        }
+      ],
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/copper"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/bscco"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_bismoid"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:fusion_coupler",
+    "count": 1
+  },
+  "duration": 300,
+  "power": 100
+}

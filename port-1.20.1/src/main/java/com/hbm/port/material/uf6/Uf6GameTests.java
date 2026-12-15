@@ -115,7 +115,7 @@ public class Uf6GameTests {
     @GameTest(template = "empty")
     public static void uf6RecipesKeepOriginalValues(GameTestHelper helper) {
         List<ChemicalPlantRecipe> loaded = ChemicalPlantRecipes.all(helper.getLevel());
-        if (loaded.size() != 65) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 65"); return; }
+        if (loaded.size() != 67) { helper.fail("The port loaded " + loaded.size() + " chemical plant recipes instead of 67"); return; }
         for (String skipped : new String[]{"chem.yellowcake", "chem.uf6", "chem.puf6"}) {
             if (ChemicalPlantRecipes.SKIPPED_NAMES.contains(skipped)) {
                 helper.fail("Ported recipe " + skipped + " is still on the skip list"); return;
@@ -245,8 +245,8 @@ public class Uf6GameTests {
 
     @GameTest(template = "empty")
     public static void portedAndSkippedProbesStayCorrect(GameTestHelper helper) {
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 17) {
-            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 17"); return;
+        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 15) {
+            helper.fail("The skip list has " + ChemicalPlantRecipes.SKIPPED_NAMES.size() + " entries instead of 15"); return;
         }
         for (String name : new String[]{"chem.yellowcake", "chem.uf6", "chem.puf6"}) {
             if (ChemicalPlantRecipes.SKIPPED_NAMES.contains(name)) {

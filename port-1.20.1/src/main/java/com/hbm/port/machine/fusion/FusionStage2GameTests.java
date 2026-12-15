@@ -330,8 +330,8 @@ public class FusionStage2GameTests {
 
     @GameTest(template = TEMPLATE)
     public static void plasmaForgeTableMatchesTheOriginal(GameTestHelper helper) {
-        if (FusionForgeRecipes.all().size() != 7) {
-            helper.fail("The plasma forge table does not have the seven ported entries: " + FusionForgeRecipes.all().size()); return;
+        if (FusionForgeRecipes.all().size() != 16) {
+            helper.fail("The plasma forge table does not have the sixteen ported entries: " + FusionForgeRecipes.all().size()); return;
         }
         FusionForgeRecipes.Recipe iron = FusionForgeRecipes.byName("plsm.weldiron");
         if (iron == null || iron.ignitionTemp() != 500_000L || iron.duration() != 50 || iron.power() != 100L
@@ -363,8 +363,8 @@ public class FusionStage2GameTests {
                 || !vessel.output().is(FusionRegistration.FUSION_TORUS_ITEM.get())) {
             helper.fail("plsm.fusionvessel does not match the original"); return;
         }
-        if (FusionForgeRecipes.inGroup(FusionForgeRecipes.GROUP_PLATES).size() != 6) {
-            helper.fail("The welded plate autoswitch group is not the six ported materials"); return;
+        if (FusionForgeRecipes.inGroup(FusionForgeRecipes.GROUP_PLATES).size() != 11) {
+            helper.fail("The welded plate autoswitch group is not the eleven ported materials"); return;
         }
         if (FusionForgeRecipes.boosters().size() != 14 || FusionForgeRecipes.maxBooster() != 1_200) {
             helper.fail("The booster table is not the fourteen ported original entries"); return;

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IPI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/desh"
+    },
+    "P": {
+      "tag": "forge:plates/cast_desh"
+    }
+  },
+  "result": {
+    "item": "hbm:cm_block_desh",
+    "count": 4
+  }
+}

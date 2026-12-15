@@ -1,0 +1,51 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:plate_welded_tcalloy"
+        },
+        {
+          "item": "hbm:plate_welded_cdalloy"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/welded/copper"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:plate_cast_bismuth_bronze"
+        },
+        {
+          "item": "hbm:plate_cast_arsenic_bronze"
+        }
+      ],
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/schrabidate"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_quantum"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:fusion_mhdt",
+    "count": 1
+  },
+  "duration": 1200,
+  "power": 100
+}

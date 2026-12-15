@@ -8,6 +8,7 @@ import com.hbm.port.block.machines3.Machines3Registration;
 import com.hbm.port.block.reactorleft.ReactorLeftRegistration;
 import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.item.HbmStamps;
+import com.hbm.port.item.exotic.ExoticRegistration;
 import com.hbm.port.item.food.FoodRegistration;
 import com.hbm.port.item.partsauto.AdditionalShellMaterial;
 import com.hbm.port.item.partsauto.PartsAutoRegistration;
@@ -238,6 +239,12 @@ public final class AnvilRecipes {
         // Gold fine wires come from the parts2 slice; the shared wire helper only knows the parts chain.
         CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag("forge:ingots/gold", 1),
                 new AnvilOutput(new ItemStack(Parts2Registration.item("wire_fine_gold"), 8))).setTier(4));
+        // Exotic fine wires (exotic1 slice); carbon takes the graphite ingot directly, as
+        // ingotCarbon in 1.7.10, and schrabidium/magnetized tungsten have no ingot Forge tag.
+        exoticWire(new AnvilIngredient(new ItemStack(itemById("ingot_graphite"))), "wire_fine_carbon");
+        exoticWire(new AnvilIngredient(new ItemStack(itemById("ingot_schrabidium"))), "wire_fine_schrabidium");
+        exoticWire(AnvilIngredient.tag("forge:ingots/zirconium", 1), "wire_fine_zirconium");
+        exoticWire(new AnvilIngredient(new ItemStack(itemById("ingot_magnetized_tungsten"))), "wire_fine_magnetized_tungsten");
 
         CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag("forge:dusts/coal", 1),
                 new AnvilOutput(new ItemStack(Items.COAL))).setTier(3));
@@ -668,6 +675,12 @@ public final class AnvilRecipes {
     private static void wire(String ingotTag, String wire) {
         CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag(ingotTag, 1),
                 new AnvilOutput(new ItemStack(PartsRegistration.item(wire), 8))).setTier(4));
+    }
+
+    /** AnvilRecipes lines 152-156 for the exotic1 fine wires: one ingot to eight wires, tier 4. */
+    private static void exoticWire(AnvilIngredient input, String wire) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(input,
+                new AnvilOutput(new ItemStack(ExoticRegistration.item(wire), 8))).setTier(4));
     }
 
     private static void stamp(Item flat, Item plate, int tier) {

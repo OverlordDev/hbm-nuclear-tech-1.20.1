@@ -6,6 +6,11 @@
     "hbm:plate_welded_copper",
     "hbm:plate_welded_titanium",
     "hbm:plate_welded_aluminium",
-    "hbm:plate_welded_tungsten"
+    "hbm:plate_welded_tungsten",
+    "hbm:plate_welded_zirconium",
+    "hbm:plate_welded_osmiridium",
+    "hbm:plate_welded_tcalloy",
+    "hbm:plate_welded_cdalloy",
+    "hbm:plate_welded_combine_steel"
   ]
 }

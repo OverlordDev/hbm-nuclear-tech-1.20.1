@@ -1,0 +1,11 @@
+Command (from port-1.20.1, after deleting run/world):
+.\gradlew.bat build runGameTestServer --console=plain
+
+[18:25:43] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-exotic1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/assets/.mcassetsroot' uses unexpected schema
+[18:25:43] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-exotic1/port-1.20.1/.gradle/mavenizer/repo/net/minecraftforge/forge/1.20.1-47.4.29/forge-1.20.1-47.4.29.jar%23191!/data/.mcassetsroot' uses unexpected schema
+[18:26:17] [Server thread/INFO] [minecraft/GameTestServer]: 2150 tests are now running!
+[18:26:22] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'exotic1:1' (11 tests)...
+[18:33:57] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2150 GAME TESTS COMPLETE ======================
+[18:33:57] [Server thread/INFO] [minecraft/GameTestServer]: All 2150 required tests passed :)
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-exotic1/port-1.20.1/build/reports/problems/problems-report.html
+BUILD SUCCESSFUL in 9m 41s
