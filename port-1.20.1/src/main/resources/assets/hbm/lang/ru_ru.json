@@ -3827,5 +3827,15 @@
   "block.hbm.safe": "Сейф",
   "block.hbm.lox_barrel": "Бочка с жидким кислородом",
   "block.hbm.taint_barrel": "Бочка с осадком IMP",
-  "block.hbm.vitrified_barrel": "Бочка с остеклованными ядерными отходами"
+  "block.hbm.vitrified_barrel": "Бочка с остеклованными ядерными отходами",
+  "block.hbm.broadcaster_pc": "Повреждённый передатчик",
+  "block.hbm.radio_autocal": "Автоматический калькулятор AUTOCAL",
+  "block.hbm.radio_telex": "Телекс",
+  "block.hbm.radiobox": "Коробка управления вредителями Розенберга",
+  "block.hbm.radiorec": "FM радио",
+  "block.hbm.tape_recorder": "Магнитофон",
+  "block.hbm.oc_cable_paintable": "Окрашиваемый сетевой кабель",
+  "block.hbm.logic_block": "Блок действия подземелья",
+  "block.hbm.logic_block_invis": "Invisible Logic Block (DEBUG)",
+  "container.radiorec": "FM радио"
 }

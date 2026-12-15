@@ -16,10 +16,6 @@ import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.simple.SimpleChannel;
@@ -32,7 +28,6 @@ import net.minecraftforge.registries.RegistryObject;
  * radio_telex, radiobox, radiorec, tape_recorder, oc_cable_paintable, logic_block,
  * logic_block_invis and the two hidden dummy blocks of the original BlockDummyable machines.
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class RadioRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -116,11 +111,6 @@ public final class RadioRegistration {
                 consumer.accept(RadioRenderer.extensions());
             }
         });
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static synchronized void register(IEventBus bus) {

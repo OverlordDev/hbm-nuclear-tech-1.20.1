@@ -3827,5 +3827,15 @@
   "block.hbm.safe": "Panzerschrank",
   "block.hbm.lox_barrel": "LOX-Fass",
   "block.hbm.taint_barrel": "IMP-Rückstandsfass",
-  "block.hbm.vitrified_barrel": "Fass voll vitrifiziertem Atommüll"
+  "block.hbm.vitrified_barrel": "Fass voll vitrifiziertem Atommüll",
+  "block.hbm.broadcaster_pc": "Korrupter Sender",
+  "block.hbm.radio_autocal": "AUTOCAL-Rechenautomat",
+  "block.hbm.radio_telex": "Telex-Maschine",
+  "block.hbm.radiobox": "Rosenberg Ungeziefervernichter",
+  "block.hbm.radiorec": "UKW Radio",
+  "block.hbm.tape_recorder": "Tonbandgerät",
+  "block.hbm.oc_cable_paintable": "Paintable Network Cable",
+  "block.hbm.logic_block": "Dungeon Action Block",
+  "block.hbm.logic_block_invis": "Invisible Logic Block (DEBUG)",
+  "container.radiorec": "UKW Radio"
 }

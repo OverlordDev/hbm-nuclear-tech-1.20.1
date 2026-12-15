@@ -3821,5 +3821,15 @@
   "block.hbm.safe": "Safe",
   "block.hbm.lox_barrel": "LOX Barrel",
   "block.hbm.taint_barrel": "IMP Residue Barrel",
-  "block.hbm.vitrified_barrel": "Vitrified Nuclear Waste Drum"
+  "block.hbm.vitrified_barrel": "Vitrified Nuclear Waste Drum",
+  "block.hbm.broadcaster_pc": "Corrupted Broadcaster",
+  "block.hbm.radio_autocal": "AUTOCAL Automatic Calculator",
+  "block.hbm.radio_telex": "Telex Machine",
+  "block.hbm.radiobox": "Rosenberg Pest Control Box",
+  "block.hbm.radiorec": "FM Radio",
+  "block.hbm.tape_recorder": "Tape Recorder",
+  "block.hbm.oc_cable_paintable": "Paintable Network Cable",
+  "block.hbm.logic_block": "Dungeon Action Block",
+  "block.hbm.logic_block_invis": "Invisible Logic Block (DEBUG)",
+  "container.radiorec": "FM Radio"
 }
