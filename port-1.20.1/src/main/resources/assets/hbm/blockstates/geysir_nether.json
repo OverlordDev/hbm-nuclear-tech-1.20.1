@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "hbm:block/geysir_nether"
+    },
+    "active=true": {
+      "model": "hbm:block/geysir_nether"
+    }
+  }
+}

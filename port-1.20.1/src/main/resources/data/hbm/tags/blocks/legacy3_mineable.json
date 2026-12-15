@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:machine_lpw2",
+    "hbm:machine_chungus",
+    "hbm:machine_satlink",
+    "hbm:machine_tracking_radar",
+    "hbm:custom_machine",
+    "hbm:custom_machine_anchor",
+    "hbm:structure_anchor",
+    "hbm:geysir_chlorine",
+    "hbm:geysir_nether"
+  ]
+}

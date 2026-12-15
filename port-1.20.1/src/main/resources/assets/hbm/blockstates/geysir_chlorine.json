@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "active=false": {
+      "model": "hbm:block/geysir_chlorine"
+    },
+    "active=true": {
+      "model": "hbm:block/geysir_chlorine"
+    }
+  }
+}

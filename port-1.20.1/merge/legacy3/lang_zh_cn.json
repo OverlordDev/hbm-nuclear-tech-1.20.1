@@ -1,0 +1,12 @@
+{
+  "block.hbm.custom_machine_anchor": "自定义机器结构定位锚",
+  "block.hbm.machine_chungus": "“利维坦”巨型汽轮机",
+  "block.hbm.machine_chungus.desc": "效率: 85%%",
+  "block.hbm.machine_satlink": "卫星地面站",
+  "block.hbm.machine_satlink.freq": "Freq",
+  "block.hbm.machine_satlink.connected": "Connected",
+  "block.hbm.machine_satlink.yes": "Yes",
+  "block.hbm.machine_satlink.no": "No",
+  "block.hbm.machine_tracking_radar": "Satellite Tracking Radar",
+  "container.hbm.machineTrackingRadar": "Satellite Tracking Radar"
+}

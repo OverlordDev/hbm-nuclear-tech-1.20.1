@@ -1,0 +1,12 @@
+{
+  "block.hbm.custom_machine_anchor": "カスタム機械構造用位置決めアンカー",
+  "block.hbm.machine_chungus": "リヴァイアサン蒸気タービン発電機",
+  "block.hbm.machine_chungus.desc": "効率：85%%",
+  "block.hbm.machine_satlink": "Satellite Ground Station",
+  "block.hbm.machine_satlink.freq": "Freq",
+  "block.hbm.machine_satlink.connected": "Connected",
+  "block.hbm.machine_satlink.yes": "Yes",
+  "block.hbm.machine_satlink.no": "No",
+  "block.hbm.machine_tracking_radar": "Satellite Tracking Radar",
+  "container.hbm.machineTrackingRadar": "Satellite Tracking Radar"
+}

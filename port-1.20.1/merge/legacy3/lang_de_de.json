@@ -1,0 +1,12 @@
+{
+  "block.hbm.custom_machine_anchor": "Custom Machine Structure Positioning Anchor",
+  "block.hbm.machine_chungus": "Leviathan-Dampfturbine",
+  "block.hbm.machine_chungus.desc": "Effizienz: 85%%",
+  "block.hbm.machine_satlink": "Satelliten-Bodenstation",
+  "block.hbm.machine_satlink.freq": "Freq",
+  "block.hbm.machine_satlink.connected": "Connected",
+  "block.hbm.machine_satlink.yes": "Yes",
+  "block.hbm.machine_satlink.no": "No",
+  "block.hbm.machine_tracking_radar": "Satelliten-Verfolgungsradar",
+  "container.hbm.machineTrackingRadar": "Satellite-Verfolgungsradar"
+}
