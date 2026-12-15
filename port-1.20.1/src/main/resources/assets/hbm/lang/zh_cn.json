@@ -3651,5 +3651,10 @@
   "death.attack.blacklung": "%1$s 死于尘肺病",
   "death.attack.monoxide": "%1$s忘了换一氧化碳探测器的电池",
   "info.asbestos": "我感觉我的肺在燃烧。",
-  "info.coaldust": "在这里很难呼吸。"
+  "info.coaldust": "在这里很难呼吸。",
+  "block.hbm.fluid_duct_box": "通用流体管道（方形）",
+  "block.hbm.fluid_duct_exhaust": "排气管",
+  "block.hbm.fluid_duct_gauge": "流量计管",
+  "block.hbm.fluid_duct_paintable": "可喷漆涂层通用流体导管",
+  "block.hbm.fluid_duct_paintable_block_exhaust": "可涂漆排气管"
 }

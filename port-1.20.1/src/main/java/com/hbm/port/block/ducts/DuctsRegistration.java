@@ -18,15 +18,10 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.common.util.ForgeSoundType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class DuctsRegistration {
     static final SoundType PIPE = new ForgeSoundType(0.85F, 0.85F,
             () -> HbmSounds.get("block.pipePlaced"), SoundType.STONE::getStepSound,
@@ -43,10 +38,7 @@ public final class DuctsRegistration {
             BlockEntityType.Builder.of(DuctEntity::create, BOX.get(), EXHAUST.get(), GAUGE.get(), PAINT.get(), PAINT_EXHAUST.get()).build(null));
     private static boolean registered;
 
-    @SubscribeEvent public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
-
+    
     public static synchronized void register(IEventBus bus) {
         if (registered) return;
         registered = true;

@@ -3651,5 +3651,10 @@
   "death.attack.blacklung": "%1$s помер від антракозу легень.",
   "death.attack.monoxide": "%1$s забув замінити батарейки у своєму детекторі чадного газу.",
   "info.asbestos": "Мої легені горять.",
-  "info.coaldust": "Тут важко дихати."
+  "info.coaldust": "Тут важко дихати.",
+  "block.hbm.fluid_duct_box": "Універсальний рідинний трубопровід (Boxduct)",
+  "block.hbm.fluid_duct_exhaust": "Вихлопна труба",
+  "block.hbm.fluid_duct_gauge": "Вимірювальна труба",
+  "block.hbm.fluid_duct_paintable": "Універсальний рідинний трубопровід, який можна пофарбувати",
+  "block.hbm.fluid_duct_paintable_block_exhaust": "Вихлопна труба, яку можна пофарбувати"
 }

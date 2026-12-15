@@ -3651,5 +3651,10 @@
   "death.attack.blacklung": "%1$sは黒肺病で死亡した",
   "death.attack.monoxide": "%1$sは一酸化炭素検知器の電池を替え忘れてしまった",
   "info.asbestos": "肺が焼け付くように痛い。",
-  "info.coaldust": "ここでは息をするのが苦しい。"
+  "info.coaldust": "ここでは息をするのが苦しい。",
+  "block.hbm.fluid_duct_box": "ユニバーサル流体導管（箱型導管）",
+  "block.hbm.fluid_duct_exhaust": "排気パイプ",
+  "block.hbm.fluid_duct_gauge": "流量計器パイプ",
+  "block.hbm.fluid_duct_paintable": "塗装可能被覆ユニバーサル流体導管",
+  "block.hbm.fluid_duct_paintable_block_exhaust": "塗装可能被覆排気パイプ"
 }

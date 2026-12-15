@@ -3645,5 +3645,10 @@
   "death.attack.blacklung": "%1$s died from black lung disease.",
   "death.attack.monoxide": "%1$s forgot to change the batteries in their carbon monoxide detector.",
   "info.asbestos": "I miei polmoni bruciano.",
-  "info.coaldust": "È faticoso respirare qua."
+  "info.coaldust": "È faticoso respirare qua.",
+  "block.hbm.fluid_duct_box": "Universal Fluid Duct (Boxduct)",
+  "block.hbm.fluid_duct_exhaust": "Exhaust Pipe",
+  "block.hbm.fluid_duct_gauge": "Flow Gauge Pipe",
+  "block.hbm.fluid_duct_paintable": "Paintable Coated Universal Fluid Duct",
+  "block.hbm.fluid_duct_paintable_block_exhaust": "Paintable Coated Exhaust Pipe"
 }

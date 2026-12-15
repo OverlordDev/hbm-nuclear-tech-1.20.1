@@ -3652,5 +3652,10 @@
   "death.attack.blacklung": "%1$s morreu de pneumoconiose.",
   "death.attack.monoxide": "%1$s esqueceu de trocar as pilhas do detector de monóxido de carbono.",
   "info.asbestos": "Meus pulmões estão queimando.",
-  "info.coaldust": "É difícil respirar aqui."
+  "info.coaldust": "É difícil respirar aqui.",
+  "block.hbm.fluid_duct_box": "Duto Universal de Fluidos (Duto Caixa)",
+  "block.hbm.fluid_duct_exhaust": "Tubo de Exaustão",
+  "block.hbm.fluid_duct_gauge": "Tubo Medidor de Fluxo",
+  "block.hbm.fluid_duct_paintable": "Duto Universal de Fluidos Revestido Pintável",
+  "block.hbm.fluid_duct_paintable_block_exhaust": "Tubo de Exaustão Revestido Pintável"
 }

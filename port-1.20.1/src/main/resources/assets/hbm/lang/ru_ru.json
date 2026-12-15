@@ -3651,5 +3651,10 @@
   "death.attack.blacklung": "%1$s умер от болезни чёрных лёгких.",
   "death.attack.monoxide": "%1$s забыл сменить батарейки в своем детекторе угарного газа.",
   "info.asbestos": "Мои лёгкие горят.",
-  "info.coaldust": "Здесь тяжело дышать."
+  "info.coaldust": "Здесь тяжело дышать.",
+  "block.hbm.fluid_duct_box": "Универсальная жидкостная труба (Boxduct)",
+  "block.hbm.fluid_duct_exhaust": "Выхлопная труба",
+  "block.hbm.fluid_duct_gauge": "Труба с измерителем потока",
+  "block.hbm.fluid_duct_paintable": "Окрашиваемая универсальная жидкостная труба",
+  "block.hbm.fluid_duct_paintable_block_exhaust": "Окрашиваемая покрытая выхлопная труба"
 }

@@ -3651,5 +3651,10 @@
   "death.attack.blacklung": "%1$s starb an Kohlestaublunge.",
   "death.attack.monoxide": "%1$s vergaß, die Batterien im Kohlenmonoxid-Detektor auszutauschen.",
   "info.asbestos": "Meine Lunge brennt.",
-  "info.coaldust": "Das Atmen fällt mir schwer."
+  "info.coaldust": "Das Atmen fällt mir schwer.",
+  "block.hbm.fluid_duct_box": "Universelles Flüssigkeitsrohr (Boxrohr)",
+  "block.hbm.fluid_duct_exhaust": "Abgasrohr",
+  "block.hbm.fluid_duct_gauge": "Flussmessrohr",
+  "block.hbm.fluid_duct_paintable": "Geschirmtes universelles Flüssigkeitsrohr (Färbbar)",
+  "block.hbm.fluid_duct_paintable_block_exhaust": "Geschirmtes Abgasrohr (Färbbar)"
 }
