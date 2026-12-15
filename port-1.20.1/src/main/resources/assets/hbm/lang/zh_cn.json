@@ -4118,5 +4118,19 @@
   "item.hbm.padlock_unbreakable": "牢不可破的挂锁",
   "item.hbm.key_kit": "钥匙仿制套件",
   "item.hbm.pin": "发夹",
-  "item.hbm.upgrade_muffler": "消音器"
+  "item.hbm.upgrade_muffler": "消音器",
+  "block.hbm.det_cord": "炸药引信",
+  "block.hbm.det_charge": "炸药",
+  "item.hbm.defuser": "高科技拆弹装置",
+  "item.hbm.ingot_semtex": "塞姆汀塑胶炸药块",
+  "item.hbm.ingot_semtex.desc": "塞姆汀-H 塑胶炸药$用途多样的高性能炸药$可食用",
+  "item.hbm.stick_dynamite": "炸药棒",
+  "item.hbm.flame_pony": "卡通小马画",
+  "item.hbm.flame_pony.desc": "黄马胜于蓝马，这是不争的事实！",
+  "item.hbm.flame_conspiracy": "阴谋论",
+  "item.hbm.flame_conspiracy.desc": "钢梁不能熔化喷气燃料！",
+  "item.hbm.flame_politics": "政治话题",
+  "item.hbm.flame_politics.desc": "唐老鸭将会修建一堵墙！",
+  "item.hbm.flame_opinion": "个人观点",
+  "item.hbm.flame_opinion.desc": "呃，我喜欢..."
 }

@@ -4118,5 +4118,19 @@
   "item.hbm.padlock_unbreakable": "Несокрушимый замок",
   "item.hbm.key_kit": "Набор имитации ключей",
   "item.hbm.pin": "Отмычка",
-  "item.hbm.upgrade_muffler": "Улучшение \"Глушитель\""
+  "item.hbm.upgrade_muffler": "Улучшение \"Глушитель\"",
+  "block.hbm.det_cord": "Детонирующий шнур",
+  "block.hbm.det_charge": "Заряд взрывчатки",
+  "item.hbm.defuser": "Высокотехнологичное устройство для разминирования",
+  "item.hbm.ingot_semtex": "Брусок семтекса",
+  "item.hbm.ingot_semtex.desc": "Пластиковая взрывчатка Семтекс H$Эффективное взрывчатое вещество для многих применений.$Съедобно",
+  "item.hbm.stick_dynamite": "Динамитная шашка",
+  "item.hbm.flame_pony": "Картинка цветной лошади",
+  "item.hbm.flame_pony.desc": "Жёлтая лошадь побеждает синюю лошадь, это доказанный факт!",
+  "item.hbm.flame_conspiracy": "Конспирологическая теория",
+  "item.hbm.flame_conspiracy.desc": "Стальные балки не могут расплавить реактивное топливо!",
+  "item.hbm.flame_politics": "Политическая тема",
+  "item.hbm.flame_politics.desc": "Дональд Дак построит стену!",
+  "item.hbm.flame_opinion": "Собственное мнение",
+  "item.hbm.flame_opinion.desc": "Что ж, мне это нравится..."
 }

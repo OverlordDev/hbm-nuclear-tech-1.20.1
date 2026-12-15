@@ -99,6 +99,7 @@ import com.hbm.port.entity.drone.DroneEntityRegistration;
 import com.hbm.port.item.chemblk.ChemBlkRegistration;
 import com.hbm.port.item.copytool.CopyToolRegistration;
 import com.hbm.port.item.lock.LockItemsRegistration;
+import com.hbm.port.item.deton.DetonRegistration;
 import com.hbm.port.item.exotic.ExoticRegistration;
 import com.hbm.port.item.partsauto.PartsAutoRegistration;
 import com.hbm.port.item.pipes.PipesRegistration;
@@ -372,6 +373,7 @@ public class HbmPort {
         ChemBlkRegistration.register(modBus);
         CopyToolRegistration.register(modBus);
         LockItemsRegistration.register(modBus);
+        DetonRegistration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);

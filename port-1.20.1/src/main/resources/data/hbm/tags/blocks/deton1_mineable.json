@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:det_cord",
+    "hbm:det_charge"
+  ]
+}

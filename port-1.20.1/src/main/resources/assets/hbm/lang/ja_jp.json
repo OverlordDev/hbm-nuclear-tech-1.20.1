@@ -4118,5 +4118,19 @@
   "item.hbm.padlock_unbreakable": "不可壊南京錠",
   "item.hbm.key_kit": "カギ偽造セット",
   "item.hbm.pin": "ヘアピン",
-  "item.hbm.upgrade_muffler": "消音器"
+  "item.hbm.upgrade_muffler": "消音器",
+  "block.hbm.det_cord": "導爆線",
+  "block.hbm.det_charge": "高威力爆弾",
+  "item.hbm.defuser": "ハイテク爆弾解除装置",
+  "item.hbm.ingot_semtex": "セムテックスバー",
+  "item.hbm.ingot_semtex.desc": "Semtex H Plastic Explosive$Performant explosive for many applications.$Edible",
+  "item.hbm.stick_dynamite": "ダイナマイトのスティック",
+  "item.hbm.flame_pony": "漫画のポニーの絵",
+  "item.hbm.flame_pony.desc": "Yellow horse beats blue horse, that's a proven fact!",
+  "item.hbm.flame_conspiracy": "陰謀論",
+  "item.hbm.flame_conspiracy.desc": "Steel beams can't melt jet fuel!",
+  "item.hbm.flame_politics": "政治トピック",
+  "item.hbm.flame_politics.desc": "Donald Duck will build the wall!",
+  "item.hbm.flame_opinion": "自身の意見",
+  "item.hbm.flame_opinion.desc": "Well, I like it..."
 }

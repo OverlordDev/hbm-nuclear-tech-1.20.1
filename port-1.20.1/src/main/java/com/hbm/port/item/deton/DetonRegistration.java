@@ -16,10 +16,6 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -34,9 +30,8 @@ import net.minecraftforge.registries.RegistryObject;
  * already exist in the port (chemblk and plain3 slices) and are not re-registered here.
  *
  * <p>Both blocks use the original {@code ModBlocks} values (Material.iron, hardness 0.1F,
- * resistance 0) with the bombs2 iron-block property pattern. {@link #onConstruct} self-registers
- * this slice for the isolated worktree; the guard makes a merge-time explicit
- * {@code DetonRegistration.register(modBus)} call a no-op.</p>
+ * resistance 0) with the bombs2 iron-block property pattern. {@link HbmPort} calls
+ * {@link #register(IEventBus)} on the mod bus.</p>
  */
 public final class DetonRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
@@ -138,17 +133,6 @@ public final class DetonRegistration {
             event.accept(FLAME_CONSPIRACY.get());
             event.accept(FLAME_POLITICS.get());
             event.accept(FLAME_OPINION.get());
-        }
-    }
-
-    /** Self-registration for the isolated worktree; the guard makes a later explicit call a no-op. */
-    @Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
-    public static final class Bootstrap {
-        private Bootstrap() { }
-
-        @SubscribeEvent
-        public static void onConstruct(FMLConstructModEvent event) {
-            DetonRegistration.register(FMLJavaModLoadingContext.get().getModEventBus());
         }
     }
 }

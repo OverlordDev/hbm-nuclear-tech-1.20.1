@@ -341,6 +341,7 @@
     "#hbm:wands1_mineable",
     "#hbm:rails1_mineable",
     "#hbm:legacy2_mineable",
-    "#hbm:final1_mineable"
+    "#hbm:final1_mineable",
+    "#hbm:deton1_mineable"
   ]
 }
