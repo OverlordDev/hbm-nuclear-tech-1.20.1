@@ -3811,5 +3811,21 @@
   "block.hbm.mush_block": "Leuchtender Pilz",
   "block.hbm.mush_block_stem": "Leuchtender Pilz",
   "block.hbm.plant_reeds": "Schilf",
-  "block.hbm.vine_phosphor": "Phosphorranken"
+  "block.hbm.vine_phosphor": "Phosphorranken",
+  "block.hbm.ancient_scrap": "Antikes Altmetall",
+  "block.hbm.block_electrical_scrap": "Elektroschrottblock",
+  "block.hbm.block_scrap": "Schrottblock",
+  "block.hbm.block_slag": "Schlackeblock",
+  "block.hbm.block_slag_broken": "Schlackeblock",
+  "block.hbm.block_meteor_molten": "Heißer Meteoritenpflasterstein",
+  "block.hbm.block_cap": "Nuka Kronkorkenblock",
+  "block.hbm.block_cap_quantum": "Nuka Cola Quantum Kronkorkenblock",
+  "block.hbm.block_cap_sparkle": "S~Cola Kronkorkenblock",
+  "block.hbm.block_cap_rad": "S~Cola RAD Kronkorkenblock",
+  "block.hbm.block_cap_korl": "Korl Kronkorkenblock",
+  "block.hbm.block_cap_fritz": "Fritz-Kola Kronkorkenblock",
+  "block.hbm.safe": "Panzerschrank",
+  "block.hbm.lox_barrel": "LOX-Fass",
+  "block.hbm.taint_barrel": "IMP-Rückstandsfass",
+  "block.hbm.vitrified_barrel": "Fass voll vitrifiziertem Atommüll"
 }

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:scrap"
+    }
+  },
+  "result": {
+    "item": "hbm:block_scrap",
+    "count": 1
+  }
+}

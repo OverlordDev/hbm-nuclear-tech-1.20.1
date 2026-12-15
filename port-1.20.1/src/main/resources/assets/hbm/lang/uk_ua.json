@@ -3811,5 +3811,21 @@
   "block.hbm.mush_block": "Сяючий гриб",
   "block.hbm.mush_block_stem": "Сяючий гриб",
   "block.hbm.plant_reeds": "Очерет",
-  "block.hbm.vine_phosphor": "Phosphor Vines"
+  "block.hbm.vine_phosphor": "Phosphor Vines",
+  "block.hbm.ancient_scrap": "Стародавній металобрухт",
+  "block.hbm.block_electrical_scrap": "Блок зламаної електротехніки",
+  "block.hbm.block_scrap": "Блок брухту",
+  "block.hbm.block_slag": "Блок шлаку",
+  "block.hbm.block_slag_broken": "Блок шлаку",
+  "block.hbm.block_meteor_molten": "Гарячий метеоритний кругляк",
+  "block.hbm.block_cap": "Блок кришок від пляшок Ядер-Коли",
+  "block.hbm.block_cap_quantum": "Блок кришок від пляшок Квантової Ядер-Коли",
+  "block.hbm.block_cap_sparkle": "Блок кришок від пляшок С~Коли",
+  "block.hbm.block_cap_rad": "Блок кришок від пляшок С~Коли РАД",
+  "block.hbm.block_cap_korl": "Блок кришок від пляшок Корлу",
+  "block.hbm.block_cap_fritz": "Блок кришок від пляшок Фріц-Коли",
+  "block.hbm.safe": "Сейф",
+  "block.hbm.lox_barrel": "Бочка рідкого кисню",
+  "block.hbm.taint_barrel": "Бочка з залишками IMP",
+  "block.hbm.vitrified_barrel": "Бочка засклованих ядерних відходів"
 }

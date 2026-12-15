@@ -3805,5 +3805,21 @@
   "block.hbm.mush_block": "Glowing Mushroom",
   "block.hbm.mush_block_stem": "Glowing Mushroom",
   "block.hbm.plant_reeds": "Reeds",
-  "block.hbm.vine_phosphor": "Phosphor Vines"
+  "block.hbm.vine_phosphor": "Phosphor Vines",
+  "block.hbm.ancient_scrap": "Ancient Scrap Metal",
+  "block.hbm.block_electrical_scrap": "Block of Electrical Scrap",
+  "block.hbm.block_scrap": "Block of Scrap",
+  "block.hbm.block_slag": "Block of Slag",
+  "block.hbm.block_slag_broken": "Block of Slag",
+  "block.hbm.block_meteor_molten": "Hot Meteorite Cobblestone",
+  "block.hbm.block_cap": "Block of Nuka Cola Bottle Caps",
+  "block.hbm.block_cap_quantum": "Block of Nuka Cola Quantum Bottle Caps",
+  "block.hbm.block_cap_sparkle": "Block of S~Cola Bottle Caps",
+  "block.hbm.block_cap_rad": "Block of S~Cola RAD Bottle Caps",
+  "block.hbm.block_cap_korl": "Block of Korl Bottle Caps",
+  "block.hbm.block_cap_fritz": "Block of Fritz Cola Bottle Caps",
+  "block.hbm.safe": "Safe",
+  "block.hbm.lox_barrel": "LOX Barrel",
+  "block.hbm.taint_barrel": "IMP Residue Barrel",
+  "block.hbm.vitrified_barrel": "Vitrified Nuclear Waste Drum"
 }

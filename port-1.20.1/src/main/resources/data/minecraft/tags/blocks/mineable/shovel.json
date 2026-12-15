@@ -6,6 +6,7 @@
     "hbm:block_red_phosphorus",
     "hbm:block_yellowcake",
     "hbm:sandbags",
-    "#hbm:stones1_shovel"
+    "#hbm:stones1_shovel",
+    "hbm:block_scrap"
   ]
 }

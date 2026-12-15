@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "particle": "hbm:block/safe_side",
+    "down": "hbm:block/safe_side",
+    "up": "hbm:block/safe_side",
+    "north": "hbm:block/safe_front",
+    "south": "hbm:block/safe_side",
+    "west": "hbm:block/safe_side",
+    "east": "hbm:block/safe_side"
+  }
+}

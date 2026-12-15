@@ -1,6 +1,7 @@
 package com.hbm.port.block.crate;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.block.miscmat.MiscMatRegistration;
 import com.hbm.port.material.tool.ToolRegistration;
 import java.util.function.Supplier;
 import net.minecraft.world.inventory.MenuType;
@@ -44,7 +45,17 @@ public final class CrateRegistration {
     public static final RegistryObject<Item> CROWBAR = ITEMS.register("crowbar",
             () -> new SwordItem(ToolRegistration.STEEL, 5, -2.4F, new Item.Properties()));
     public static final RegistryObject<BlockEntityType<CrateEntity>> ENTITY = ENTITIES.register("storage_crate",
-            () -> BlockEntityType.Builder.of(CrateEntity::new, IRON.get(), DESH.get()).build(null));
+            () -> BlockEntityType.Builder.of(CrateEntity::new, IRON.get(), DESH.get(), MiscMatRegistration.SAFE.get()).build(null));
+
+    public static Block safe(Properties properties) {
+        return new BlockStorageCrate(properties, 15) {
+            { registerDefaultState(defaultBlockState().setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING, net.minecraft.core.Direction.SOUTH)); }
+        };
+    }
+
+    public static Item storageItem(Block block) {
+        return new StorageCrateItem((BlockStorageCrate) block);
+    }
     public static final RegistryObject<MenuType<CrateMenu>> MENU = MENUS.register("storage_crate",
             () -> IForgeMenuType.create(CrateMenu::new));
 
