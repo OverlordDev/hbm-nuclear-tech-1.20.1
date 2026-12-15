@@ -1,0 +1,56 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "result": {
+        "item": "hbm:platemetal",
+        "count": 1
+    },
+    "ingredients": [
+        [
+            {
+                "item": "hbm:platemetal"
+            },
+            {
+                "item": "hbm:platemetal_black"
+            },
+            {
+                "item": "hbm:platemetal_white"
+            },
+            {
+                "item": "hbm:platemetal_red"
+            },
+            {
+                "item": "hbm:platemetal_green"
+            },
+            {
+                "item": "hbm:platemetal_light_gray"
+            },
+            {
+                "item": "hbm:platemetal_blue"
+            },
+            {
+                "item": "hbm:platemetal_purple"
+            },
+            {
+                "item": "hbm:platemetal_cyan"
+            },
+            {
+                "item": "hbm:platemetal_pink"
+            },
+            {
+                "item": "hbm:platemetal_lime"
+            },
+            {
+                "item": "hbm:platemetal_yellow"
+            },
+            {
+                "item": "hbm:platemetal_light_blue"
+            },
+            {
+                "item": "hbm:platemetal_magenta"
+            },
+            {
+                "item": "hbm:platemetal_orange"
+            }
+        ]
+    ]
+}

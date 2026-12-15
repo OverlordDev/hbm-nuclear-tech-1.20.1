@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cube_all",
+    "textures": {
+        "all": "hbm:block/platemetal.orange",
+        "ct": "hbm:block/platemetal.orange_ct"
+    }
+}

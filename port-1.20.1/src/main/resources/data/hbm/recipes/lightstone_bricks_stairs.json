@@ -1,0 +1,6 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": ["#  ", "## ", "###"],
+    "key": {"#": {"item": "hbm:lightstone_bricks"}},
+    "result": {"item": "hbm:lightstone_bricks_stairs", "count": 4}
+}

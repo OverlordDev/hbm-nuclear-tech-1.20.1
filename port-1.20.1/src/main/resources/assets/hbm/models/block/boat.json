@@ -1,0 +1,132 @@
+{
+    "loader": "forge:obj",
+    "model": "hbm:models/blocks/duchessgambit.obj",
+    "mtl_override": "hbm:models/blocks/duchessgambit.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "textures": {
+        "particle": "hbm:block/asphalt"
+    },
+    "display": {
+        "gui": {
+            "rotation": [
+                0,
+                -90,
+                0
+            ],
+            "scale": [
+                0.0546875,
+                0.0546875,
+                0.0546875
+            ],
+            "translation": [
+                -1.5,
+                -0.3125,
+                0
+            ]
+        },
+        "ground": {
+            "rotation": [
+                0,
+                -90,
+                0
+            ],
+            "scale": [
+                0.0546875,
+                0.0546875,
+                0.0546875
+            ],
+            "translation": [
+                -1.5,
+                -0.3125,
+                0
+            ]
+        },
+        "fixed": {
+            "rotation": [
+                0,
+                -90,
+                0
+            ],
+            "scale": [
+                0.0546875,
+                0.0546875,
+                0.0546875
+            ],
+            "translation": [
+                -1.5,
+                -0.3125,
+                0
+            ]
+        },
+        "firstperson_righthand": {
+            "rotation": [
+                0,
+                -90,
+                0
+            ],
+            "scale": [
+                0.0546875,
+                0.0546875,
+                0.0546875
+            ],
+            "translation": [
+                -1.5,
+                -0.3125,
+                0
+            ]
+        },
+        "firstperson_lefthand": {
+            "rotation": [
+                0,
+                -90,
+                0
+            ],
+            "scale": [
+                0.0546875,
+                0.0546875,
+                0.0546875
+            ],
+            "translation": [
+                -1.5,
+                -0.3125,
+                0
+            ]
+        },
+        "thirdperson_righthand": {
+            "rotation": [
+                0,
+                -90,
+                0
+            ],
+            "scale": [
+                0.0546875,
+                0.0546875,
+                0.0546875
+            ],
+            "translation": [
+                -1.5,
+                -0.3125,
+                0
+            ]
+        },
+        "thirdperson_lefthand": {
+            "rotation": [
+                0,
+                -90,
+                0
+            ],
+            "scale": [
+                0.0546875,
+                0.0546875,
+                0.0546875
+            ],
+            "translation": [
+                -1.5,
+                -0.3125,
+                0
+            ]
+        }
+    }
+}

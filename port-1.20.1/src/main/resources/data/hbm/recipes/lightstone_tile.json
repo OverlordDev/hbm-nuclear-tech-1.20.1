@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:lightstone_tile",
+        "count": 4
+    },
+    "pattern": [
+        "CC",
+        "CC"
+    ],
+    "key": {
+        "C": {
+            "item": "hbm:lightstone"
+        }
+    }
+}

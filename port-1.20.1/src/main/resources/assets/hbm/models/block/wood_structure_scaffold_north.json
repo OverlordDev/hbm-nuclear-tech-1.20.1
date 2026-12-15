@@ -1,0 +1,41 @@
+{
+    "parent": "minecraft:block/block",
+    "textures": {
+        "particle": "hbm:block/wood_barrier",
+        "wood": "hbm:block/wood_barrier"
+    },
+    "elements": [
+        {
+            "from": [
+                0,
+                8,
+                0
+            ],
+            "to": [
+                16,
+                12,
+                1
+            ],
+            "faces": {
+                "up": {
+                    "texture": "#wood"
+                },
+                "down": {
+                    "texture": "#wood"
+                },
+                "north": {
+                    "texture": "#wood"
+                },
+                "south": {
+                    "texture": "#wood"
+                },
+                "west": {
+                    "texture": "#wood"
+                },
+                "east": {
+                    "texture": "#wood"
+                }
+            }
+        }
+    ]
+}

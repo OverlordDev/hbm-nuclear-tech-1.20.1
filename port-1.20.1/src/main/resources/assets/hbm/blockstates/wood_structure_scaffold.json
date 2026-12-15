@@ -1,0 +1,52 @@
+{
+    "multipart": [
+        {
+            "when": {
+                "west": "false"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_scaffold_west"
+            }
+        },
+        {
+            "when": {
+                "east": "false"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_scaffold_east"
+            }
+        },
+        {
+            "when": {
+                "north": "false"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_scaffold_north"
+            }
+        },
+        {
+            "when": {
+                "south": "false"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_scaffold_south"
+            }
+        },
+        {
+            "when": {
+                "up": "false"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_scaffold_up"
+            }
+        },
+        {
+            "when": {
+                "up": "true"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_scaffold_stacked"
+            }
+        }
+    ]
+}

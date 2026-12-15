@@ -1,0 +1,13 @@
+{
+    "variants": {
+        "type=bottom": {
+            "model": "hbm:block/stones_slab_bricks"
+        },
+        "type=top": {
+            "model": "hbm:block/stones_slab_bricks_top"
+        },
+        "type=double": {
+            "model": "hbm:block/stones_double_slab_bricks"
+        }
+    }
+}

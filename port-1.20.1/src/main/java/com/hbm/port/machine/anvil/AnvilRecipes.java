@@ -2,6 +2,7 @@ package com.hbm.port.machine.anvil;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.block.deco4.Deco4Registration;
 import com.hbm.port.block.deco2.PropRecycling;
 import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.item.HbmStamps;
@@ -379,7 +380,8 @@ public final class AnvilRecipes {
                 AnvilIngredient.tag("forge:ingots/copper", 8)
         }, new AnvilOutput(new ItemStack(AnnihilatorRegistration.MACHINE_ANNIHILATOR_ITEM.get()))).setTier(2));
 
-        // Lines 178-185: one ingot to four deco blocks, tier 1, construction overlay. The platemetal entry is absent in the port.
+        // Lines 178-185: one plate or ingot to four deco blocks, tier 1, construction overlay.
+        decoBlock("forge:plates/iron", Deco4Registration.PLATEMETAL.get());
         decoBlock("forge:ingots/aluminum", DecoRegistration.DECO_ALUMINIUM.get());
         decoBlock("forge:ingots/beryllium", DecoRegistration.DECO_BERYLLIUM.get());
         decoBlock("forge:ingots/lead", DecoRegistration.DECO_LEAD.get());
@@ -455,6 +457,7 @@ public final class AnvilRecipes {
         decoRecycling(DecoRegistration.DECO_RUSTY_STEEL.get(), 8, HbmPort.INGOT_STEEL.get());
         decoRecycling(DecoRegistration.DECO_LEAD.get(), 4, HbmPort.INGOT_LEAD.get());
         decoRecycling(DecoRegistration.DECO_BERYLLIUM.get(), 4, HbmPort.INGOT_BERYLLIUM.get());
+        decoRecycling(Deco4Registration.PLATEMETAL.get(), 4, Components.PLATE_IRON.get());
 
         registerRemainingRbmkRecycling();
 

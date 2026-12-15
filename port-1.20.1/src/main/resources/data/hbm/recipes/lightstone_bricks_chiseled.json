@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "result": {
+        "item": "hbm:lightstone_bricks_chiseled",
+        "count": 1
+    },
+    "ingredients": [
+        {
+            "item": "hbm:lightstone_bricks"
+        }
+    ]
+}
