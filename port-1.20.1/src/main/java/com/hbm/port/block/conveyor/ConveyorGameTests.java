@@ -378,7 +378,8 @@ public class ConveyorGameTests {
         // Keep the entry point well inside the straight side (dX + dZ = 0.55 < 1.0); the old 0.1
         // offset sat exactly on the 1.0 boundary where double rounding depends on the origin.
         Vec3 entry = new Vec3(pos.getX() + 0.5D, pos.getY() + 0.25D, pos.getZ() + 0.05D);
-        Vec3 farCorner = new Vec3(pos.getX() + 0.9D, pos.getY() + 0.25D, pos.getZ() + 0.9D);
+        // Clearly past the 1.0 corner threshold (0.1 + 0.95 = 1.05); 0.9/0.9 sat exactly on it.
+        Vec3 farCorner = new Vec3(pos.getX() + 0.9D, pos.getY() + 0.25D, pos.getZ() + 0.95D);
 
         helper.getLevel().setBlockAndUpdate(pos, left);
         if (belt.getTravelDirection(helper.getLevel(), pos, entry) != Direction.NORTH
