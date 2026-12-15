@@ -1,0 +1,11 @@
+{
+    "block.hbm.barrel_plastic": "安全桶",
+    "block.hbm.barrel_corroded": "被腐蚀的桶",
+    "block.hbm.barrel_antimatter": "磁约束反物质容器",
+    "block.hbm.barrel_tcalloy": "锝-钢合金桶",
+    "block.hbm.refueler": "燃料装填站",
+    "block.hbm.vent_chlorine": "氯气排气口",
+    "block.hbm.vent_cloud": "云排气口",
+    "block.hbm.vent_pink_cloud": "粉雾排气口",
+    "block.hbm.vent_chlorine_seal": "氯气容器"
+}

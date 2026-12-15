@@ -1,0 +1,11 @@
+{
+    "block.hbm.barrel_plastic": "Sicheres Fass™",
+    "block.hbm.barrel_corroded": "Verrostetes Fass",
+    "block.hbm.barrel_antimatter": "Magnetischer Antimaterie-Behälter",
+    "block.hbm.barrel_tcalloy": "Technetiumstahlfass",
+    "block.hbm.refueler": "Refueling Station",
+    "block.hbm.vent_chlorine": "Chlorgas-Auslass",
+    "block.hbm.vent_cloud": "Wolken-Auslass",
+    "block.hbm.vent_pink_cloud": "Pinker Wolken-Auslass",
+    "block.hbm.vent_chlorine_seal": "Chlorgassiegel"
+}

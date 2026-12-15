@@ -1,0 +1,25 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "IGI",
+        "ICI",
+        "IDI"
+    ],
+    "key": {
+        "I": {
+            "tag": "forge:plates/iron"
+        },
+        "G": {
+            "item": "minecraft:iron_bars"
+        },
+        "C": {
+            "item": "hbm:pellet_gas"
+        },
+        "D": {
+            "item": "minecraft:dispenser"
+        }
+    },
+    "result": {
+        "item": "hbm:vent_chlorine"
+    }
+}
