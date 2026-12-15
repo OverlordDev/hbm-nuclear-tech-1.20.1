@@ -104,6 +104,8 @@ public final class BobmazonOffers {
             offer("hbm:ingot_dineutronium", 1, Requirement.STEEL, 16, 0, 12),
             offer("hbm:ingot_u235", 16, Requirement.STEEL, 1, 0, 15),
             offer("hbm:ingot_pu239", 16, Requirement.STEEL, 1, 0, 16),
+            // mobs1: spawn_worm (source index 39) retained now that the item is ported.
+            offer("hbm:spawn_worm", 1, Requirement.STEEL, 10, 0, 39),
             offer("hbm:sat_laser", 1, Requirement.HIDDEN, 8, 0, 41),
             offer("hbm:sat_gerald", 1, Requirement.HIDDEN, 32, 0, 42),
             offer("hbm:billet_yharonite", 4, Requirement.HIDDEN, 16, 0, 43),
@@ -135,7 +137,6 @@ public final class BobmazonOffers {
             new Skipped(36, "crate_ammo", 1, "block not ported"),
             new Skipped(37, "crucible:3", 1, "damaged crucible sword not ported (the foundry crucible is a different block)"),
             new Skipped(38, "spawn_chopper", 1, "item not ported"),
-            new Skipped(39, "spawn_worm", 1, "item not ported"),
             new Skipped(40, "spawn_ufo", 1, "item not ported"),
             new Skipped(44, "ingot_chainsteel", 1, "item not ported"),
             new Skipped(46, "book_of_", 1, "item not ported"),

@@ -1,0 +1,46 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_welded_titanium"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:ingot_rubber"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "hbm:wire_dense_gold"
+      },
+      "count": 64
+    },
+    {
+      "ingredient": {
+        "item": "hbm:block_uranium"
+      },
+      "count": 10
+    },
+    {
+      "ingredient": {
+        "item": "hbm:mech_key"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:spawn_worm"
+  },
+  "duration": 1200,
+  "power": 100
+}
