@@ -1,0 +1,17 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:block_graphite",
+        "hbm:block_graphite_detector",
+        "hbm:block_graphite_drilled",
+        "hbm:block_graphite_fuel",
+        "hbm:block_graphite_lithium",
+        "hbm:block_graphite_plutonium",
+        "hbm:block_graphite_rod",
+        "hbm:block_graphite_source",
+        "hbm:block_graphite_tritium",
+        "hbm:pile_block",
+        "hbm:pile_brick",
+        "hbm:pile_device"
+    ]
+}

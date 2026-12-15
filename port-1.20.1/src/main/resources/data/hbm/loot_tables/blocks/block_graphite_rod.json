@@ -1,0 +1,101 @@
+{
+    "type": "minecraft:block",
+    "pools": [
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "hbm:ingot_graphite",
+                    "functions": [
+                        {
+                            "function": "minecraft:set_count",
+                            "count": 8
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "hbm:shell_aluminium"
+                }
+            ],
+            "conditions": [
+                {
+                    "condition": "minecraft:any_of",
+                    "terms": [
+                        {
+                            "condition": "minecraft:block_state_property",
+                            "block": "hbm:block_graphite_rod",
+                            "properties": {
+                                "meta": "4"
+                            }
+                        },
+                        {
+                            "condition": "minecraft:block_state_property",
+                            "block": "hbm:block_graphite_rod",
+                            "properties": {
+                                "meta": "5"
+                            }
+                        },
+                        {
+                            "condition": "minecraft:block_state_property",
+                            "block": "hbm:block_graphite_rod",
+                            "properties": {
+                                "meta": "6"
+                            }
+                        },
+                        {
+                            "condition": "minecraft:block_state_property",
+                            "block": "hbm:block_graphite_rod",
+                            "properties": {
+                                "meta": "7"
+                            }
+                        },
+                        {
+                            "condition": "minecraft:block_state_property",
+                            "block": "hbm:block_graphite_rod",
+                            "properties": {
+                                "meta": "12"
+                            }
+                        },
+                        {
+                            "condition": "minecraft:block_state_property",
+                            "block": "hbm:block_graphite_rod",
+                            "properties": {
+                                "meta": "13"
+                            }
+                        },
+                        {
+                            "condition": "minecraft:block_state_property",
+                            "block": "hbm:block_graphite_rod",
+                            "properties": {
+                                "meta": "14"
+                            }
+                        },
+                        {
+                            "condition": "minecraft:block_state_property",
+                            "block": "hbm:block_graphite_rod",
+                            "properties": {
+                                "meta": "15"
+                            }
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "rolls": 1,
+            "entries": [
+                {
+                    "type": "minecraft:item",
+                    "name": "hbm:pile_rod_boron"
+                }
+            ]
+        }
+    ]
+}

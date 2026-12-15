@@ -88,6 +88,7 @@ public final class AnvilRecipes {
         private static List<AnvilConstructionRecipe> withMachines() {
             List<AnvilConstructionRecipe> recipes = new ArrayList<>(RECIPES);
             recipes.add(com.hbm.port.block.machines3.Machines3Registration.thresherRecipe());
+            recipes.addAll(com.hbm.port.block.pile.PileRegistration.anvilRecipes());
             return List.copyOf(recipes);
         }
     }

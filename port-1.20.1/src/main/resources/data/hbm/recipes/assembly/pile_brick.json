@@ -1,0 +1,28 @@
+{
+    "type": "hbm:pile_assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "minecraft:planks"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "item": "hbm:ingot_graphite"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "tag": "forge:bolts/steel"
+            },
+            "count": 2
+        }
+    ],
+    "output": {
+        "item": "hbm:pile_brick"
+    },
+    "duration": 20,
+    "power": 250
+}

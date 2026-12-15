@@ -1,0 +1,13 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/blocks/pile_vent_pipe.obj",
+    "mtl_override": "hbm:models/blocks/pile_vent.mtl",
+    "flip_v": true,
+    "automatic_culling": false,
+    "emissive_ambient": false,
+    "render_type": "minecraft:cutout",
+    "textures": {
+        "particle": "hbm:block/pile_vent"
+    }
+}

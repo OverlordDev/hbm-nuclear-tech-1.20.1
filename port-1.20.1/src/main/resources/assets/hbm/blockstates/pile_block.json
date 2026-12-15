@@ -1,0 +1,31 @@
+{
+    "variants": {
+        "role=0": {
+            "model": "hbm:block/pile_block"
+        },
+        "role=1": {
+            "model": "hbm:block/pile_block_core"
+        },
+        "role=2": {
+            "model": "hbm:block/pile_block"
+        },
+        "role=3": {
+            "model": "hbm:block/pile_block_input"
+        },
+        "role=4": {
+            "model": "hbm:block/pile_block_output"
+        },
+        "role=5": {
+            "model": "hbm:block/pile_block_input"
+        },
+        "role=6": {
+            "model": "hbm:block/pile_block_output"
+        },
+        "role=7": {
+            "model": "hbm:block/pile_block_control_top"
+        },
+        "role=8": {
+            "model": "hbm:block/pile_block"
+        }
+    }
+}

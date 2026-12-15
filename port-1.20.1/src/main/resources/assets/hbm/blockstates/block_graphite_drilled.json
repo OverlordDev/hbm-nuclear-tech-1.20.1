@@ -1,0 +1,64 @@
+{
+    "variants": {
+        "meta=0": {
+            "model": "hbm:block/block_graphite_drilled"
+        },
+        "meta=1": {
+            "model": "hbm:block/block_graphite_drilled",
+            "x": 90
+        },
+        "meta=2": {
+            "model": "hbm:block/block_graphite_drilled",
+            "x": 90,
+            "y": 90
+        },
+        "meta=3": {
+            "model": "hbm:block/block_graphite"
+        },
+        "meta=4": {
+            "model": "hbm:block/block_graphite_drilled_aluminum"
+        },
+        "meta=5": {
+            "model": "hbm:block/block_graphite_drilled_aluminum",
+            "x": 90
+        },
+        "meta=6": {
+            "model": "hbm:block/block_graphite_drilled_aluminum",
+            "x": 90,
+            "y": 90
+        },
+        "meta=7": {
+            "model": "hbm:block/block_graphite"
+        },
+        "meta=8": {
+            "model": "hbm:block/block_graphite_drilled"
+        },
+        "meta=9": {
+            "model": "hbm:block/block_graphite_drilled",
+            "x": 90
+        },
+        "meta=10": {
+            "model": "hbm:block/block_graphite_drilled",
+            "x": 90,
+            "y": 90
+        },
+        "meta=11": {
+            "model": "hbm:block/block_graphite"
+        },
+        "meta=12": {
+            "model": "hbm:block/block_graphite_drilled_aluminum"
+        },
+        "meta=13": {
+            "model": "hbm:block/block_graphite_drilled_aluminum",
+            "x": 90
+        },
+        "meta=14": {
+            "model": "hbm:block/block_graphite_drilled_aluminum",
+            "x": 90,
+            "y": 90
+        },
+        "meta=15": {
+            "model": "hbm:block/block_graphite"
+        }
+    }
+}

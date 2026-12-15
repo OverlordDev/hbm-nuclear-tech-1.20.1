@@ -1,0 +1,25 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " M ",
+        "ACA",
+        " S "
+    ],
+    "key": {
+        "A": {
+            "item": "hbm:plate_aluminium"
+        },
+        "M": {
+            "item": "hbm:motor"
+        },
+        "C": {
+            "tag": "forge:shells/copper"
+        },
+        "S": {
+            "tag": "forge:plates/cast_steel"
+        }
+    },
+    "result": {
+        "item": "hbm:pile_device_vent"
+    }
+}

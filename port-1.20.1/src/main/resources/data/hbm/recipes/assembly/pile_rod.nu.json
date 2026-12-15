@@ -1,0 +1,18 @@
+{
+    "type": "hbm:pile_assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:billet_uranium"
+            },
+            "count": 3
+        }
+    ],
+    "output": {
+        "item": "hbm:pile_rod.nu",
+        "count": 1
+    },
+    "duration": 40,
+    "power": 200,
+    "group": "autoswitch.pilerod"
+}

@@ -4,6 +4,7 @@ import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.block.barbwire.BarbwireRegistration;
 import com.hbm.port.block.deco.Deco2Registration;
+import com.hbm.port.block.pile.PileRegistration;
 import javax.annotation.Nullable;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -31,6 +32,9 @@ public final class CrystallizerRecipes {
             return new CrystallizerRecipe(ResourceLocation.parse("hbm:crystallizer/rebar_to_concrete_rebar"),
                     Ingredient.of(BarbwireRegistration.REBAR.get()), type, 1000, 1, 1, 0,
                     new ItemStack(Deco2Registration.CONCRETE_REBAR.get()));
+        }
+        if (type == HbmFluids.PEROXIDE && stack.is(net.minecraft.world.item.Items.COAL_BLOCK)) {
+            return PileRegistration.graphiteRecipe();
         }
         return null;
     }
