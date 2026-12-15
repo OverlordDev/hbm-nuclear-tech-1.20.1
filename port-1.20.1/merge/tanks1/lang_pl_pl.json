@@ -1,0 +1,11 @@
+{
+    "block.hbm.barrel_plastic": "Safe Barrel™",
+    "block.hbm.barrel_corroded": "Corroded Barrel",
+    "block.hbm.barrel_antimatter": "Magnetic Antimatter Container",
+    "block.hbm.barrel_tcalloy": "Technetium Steel Barrel",
+    "block.hbm.refueler": "Refueling Station",
+    "block.hbm.vent_chlorine": "Chlorine Vent",
+    "block.hbm.vent_cloud": "Cloud Vent",
+    "block.hbm.vent_pink_cloud": "Pink Cloud Vent",
+    "block.hbm.vent_chlorine_seal": "Chlorine Seal"
+}

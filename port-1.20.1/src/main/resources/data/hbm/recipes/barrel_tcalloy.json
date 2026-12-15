@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "IPI",
+        "I I",
+        "IPI"
+    ],
+    "key": {
+        "I": {
+            "tag": "forge:ingots/tcalloy"
+        },
+        "P": {
+            "tag": "forge:plates/titanium"
+        }
+    },
+    "result": {
+        "item": "hbm:barrel_tcalloy"
+    }
+}

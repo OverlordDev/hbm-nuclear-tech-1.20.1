@@ -1,0 +1,14 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:barrel_plastic",
+        "hbm:barrel_corroded",
+        "hbm:barrel_antimatter",
+        "hbm:barrel_tcalloy",
+        "hbm:refueler",
+        "hbm:vent_chlorine",
+        "hbm:vent_cloud",
+        "hbm:vent_pink_cloud",
+        "hbm:vent_chlorine_seal"
+    ]
+}

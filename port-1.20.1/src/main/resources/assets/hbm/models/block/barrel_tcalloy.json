@@ -1,0 +1,11 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/tanks_barrel.obj",
+    "flip_v": true,
+    "automatic_culling": false,
+    "textures": {
+        "particle": "hbm:block/barrel_tcalloy",
+        "surface": "hbm:block/barrel_tcalloy"
+    }
+}

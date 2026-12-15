@@ -1,0 +1,11 @@
+{
+    "block.hbm.barrel_plastic": "Безпечна бочка™",
+    "block.hbm.barrel_corroded": "Проржавіла бочка",
+    "block.hbm.barrel_antimatter": "Магнітний контейнер для антиматерії",
+    "block.hbm.barrel_tcalloy": "Бочка з технецієвої сталі",
+    "block.hbm.refueler": "Заправна станція",
+    "block.hbm.vent_chlorine": "Випускач хлору",
+    "block.hbm.vent_cloud": "Випускач хмари",
+    "block.hbm.vent_pink_cloud": "Випускач рожевої хмари",
+    "block.hbm.vent_chlorine_seal": "Хлорний ущильнювач"
+}

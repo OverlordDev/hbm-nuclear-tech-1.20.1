@@ -4,6 +4,8 @@ import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.block.tanks.FluidBarrelBlock;
+import com.hbm.port.fluid.container.FluidContainerRegistry;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import javax.annotation.Nullable;
@@ -24,6 +26,7 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -41,7 +44,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * original one-item-per-tick, capacity and fluid-type rules. The type is set by the fluid
  * identifier either directly (sneak right click on the block) or by placing the identifier in
  * slot 0, which is still consumed into slot 1 exactly like {@code FluidTank.setType(0, 1, ...)}.
- * Antimatter/corrosive barrel interactions need the fluid trait system and are not ported.</p>
+ * Fluid interactions are shared with the other barrel materials.</p>
  */
 public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
     /** {@code ModBlocks.barrel_steel}: new BlockFluidBarrel(Material.iron, 16_000). */
@@ -72,7 +75,12 @@ public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuP
         @Override public int getCount() { return 5; }
     };
 
-    public BarrelEntity(BlockPos pos, BlockState state) { super(BarrelRegistration.BARREL_ENTITY.get(), pos, state); }
+    public BarrelEntity(BlockPos pos, BlockState state) { this(BarrelRegistration.BARREL_ENTITY.get(), pos, state); }
+
+    public BarrelEntity(BlockEntityType<BarrelEntity> type, BlockPos pos, BlockState state) {
+        super(type, pos, state);
+        if (state.getBlock() instanceof FluidBarrelBlock block) tank.changeTankSize(block.capacity);
+    }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, BarrelEntity barrel) { barrel.tick(); }
 
@@ -81,6 +89,8 @@ public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuP
         this.applyIdentifierSlot();
         if (FluidContainerSlots.drainInto(this.tank, this.items, 2, 3)) this.setChanged();
         if (FluidContainerSlots.fillFrom(this.tank, this.items, 4, 5)) this.setChanged();
+        if (level != null && tank.getFill() > 0) FluidBarrelBlock.react(this, level.random);
+        if (isRemoved()) return;
         byte comparator = this.getComparatorPower();
         if (comparator != this.lastRedstone) {
             this.lastRedstone = comparator;
@@ -168,7 +178,15 @@ public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuP
     @Override public void clearContent() { this.items.clear(); this.setChanged(); }
     @Override public boolean canPlaceItem(int slot, ItemStack stack) { return slot != 0 || stack.getItem() instanceof ItemFluidIdentifier; }
     @Override public int[] getSlotsForFace(Direction side) { return new int[]{2, 3, 4, 5}; }
-    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return slot == 2 || slot == 4; }
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
+        HbmFluid type = tank.getTankType();
+        if (slot == 4) {
+            ItemStack full = FluidContainerRegistry.getFullContainer(stack, type);
+            return full != null && FluidContainerRegistry.getFluidContent(full, type) <= tank.getMaxFill();
+        }
+        int content = FluidContainerRegistry.getFluidContent(stack, type);
+        return slot == 2 && content > 0 && content <= tank.getMaxFill();
+    }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == 3 || slot == 5; }
 
     /// NBT ///
