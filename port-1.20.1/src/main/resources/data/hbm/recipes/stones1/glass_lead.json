@@ -1,0 +1,9 @@
+{
+    "type": "minecraft:smelting",
+    "ingredient": {
+        "item": "hbm:sand_mix_lead"
+    },
+    "result": "hbm:glass_lead",
+    "experience": 0.25,
+    "cookingtime": 200
+}

@@ -1,0 +1,36 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "tag": "minecraft:sand"
+        },
+        {
+            "item": "hbm:powder_boron"
+        }
+    ],
+    "result": {
+        "item": "hbm:sand_mix",
+        "count": 8
+    }
+}

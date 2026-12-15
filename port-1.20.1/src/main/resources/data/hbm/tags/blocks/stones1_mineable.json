@@ -1,0 +1,30 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:stone_biome",
+        "hbm:stone_biome_woodland",
+        "hbm:stone_resource",
+        "hbm:stone_resource_asbestos",
+        "hbm:stone_resource_hematite",
+        "hbm:stone_resource_malachite",
+        "hbm:stone_resource_limestone",
+        "hbm:stone_resource_bauxite",
+        "hbm:stone_keyhole",
+        "hbm:stone_keyhole_meta",
+        "hbm:stone_porous",
+        "hbm:stalagmite",
+        "hbm:stalagmite_asbestos",
+        "hbm:stalagmite_ice",
+        "hbm:stalagmite_snow",
+        "hbm:stalagmite_glyphid1",
+        "hbm:stalagmite_glyphid2",
+        "hbm:stalagmite_glyphid3",
+        "hbm:stalactite",
+        "hbm:stalactite_asbestos",
+        "hbm:stalactite_ice",
+        "hbm:stalactite_snow",
+        "hbm:stalactite_glyphid1",
+        "hbm:stalactite_glyphid2",
+        "hbm:stalactite_glyphid3"
+    ]
+}

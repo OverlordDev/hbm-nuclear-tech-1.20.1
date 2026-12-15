@@ -1,0 +1,11 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:sand_mix",
+        "hbm:sand_mix_lead",
+        "hbm:sand_mix_uranium",
+        "hbm:sand_mix_polonium",
+        "hbm:sand_mix_quartz",
+        "hbm:sand_boron_layer"
+    ]
+}

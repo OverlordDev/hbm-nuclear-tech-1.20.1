@@ -1,0 +1,16 @@
+{
+    "type": "hbm:mixer",
+    "output": {
+        "fluid": "BAUXITE_SOLUTION",
+        "amount": 300
+    },
+    "duration": 80,
+    "input1": {
+        "fluid": "LYE",
+        "amount": 50
+    },
+    "solid": {
+        "item": "hbm:stone_resource_bauxite"
+    },
+    "solid_count": 1
+}

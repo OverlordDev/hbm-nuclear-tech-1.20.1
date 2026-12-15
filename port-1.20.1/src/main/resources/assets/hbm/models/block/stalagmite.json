@@ -1,0 +1,7 @@
+{
+    "parent": "minecraft:block/cross",
+    "textures": {
+        "cross": "hbm:block/stalagmite"
+    },
+    "render_type": "minecraft:cutout"
+}

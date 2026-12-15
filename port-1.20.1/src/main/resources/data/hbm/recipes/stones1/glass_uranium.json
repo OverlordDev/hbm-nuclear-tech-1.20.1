@@ -1,0 +1,9 @@
+{
+    "type": "minecraft:smelting",
+    "ingredient": {
+        "item": "hbm:sand_mix_uranium"
+    },
+    "result": "hbm:glass_uranium",
+    "experience": 0.25,
+    "cookingtime": 200
+}

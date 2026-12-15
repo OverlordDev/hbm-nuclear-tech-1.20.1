@@ -1,0 +1,10 @@
+{
+    "type": "hbm:arc_furnace",
+    "input": {
+        "item": "hbm:sand_mix_quartz"
+    },
+    "solid": {
+        "item": "hbm:glass_quartz",
+        "count": 1
+    }
+}

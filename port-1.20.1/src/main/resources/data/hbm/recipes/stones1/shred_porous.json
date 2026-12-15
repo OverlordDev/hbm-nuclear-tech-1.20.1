@@ -1,0 +1,12 @@
+{
+    "type": "hbm:shredder",
+    "ingredient": {
+        "item": "hbm:stone_porous"
+    },
+    "outputs": [
+        {
+            "item": "hbm:scrap_oil",
+            "count": 1
+        }
+    ]
+}
