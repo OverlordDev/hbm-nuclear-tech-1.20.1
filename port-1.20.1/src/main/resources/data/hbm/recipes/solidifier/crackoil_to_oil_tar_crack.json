@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "CRACKOIL",
+    "amount": 200
+  },
+  "output": {
+    "item": "hbm:oil_tar_crack"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.meth",
+  "duration": 60,
+  "power": 300,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "minecraft:wheat"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:cocoa_beans"
+      },
+      "count": 2
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "LUBRICANT",
+      "amount": 400
+    },
+    {
+      "fluid": "PEROXIDE",
+      "amount": 500
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:chocolate",
+      "count": 4
+    }
+  ]
+}

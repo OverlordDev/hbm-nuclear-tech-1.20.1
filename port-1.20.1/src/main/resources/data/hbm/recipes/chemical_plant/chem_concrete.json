@@ -1,0 +1,38 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.concrete",
+  "duration": 100,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_cement"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:gravel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:sand"
+      },
+      "count": 8
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 2000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:concrete_smooth",
+      "count": 16
+    }
+  ]
+}

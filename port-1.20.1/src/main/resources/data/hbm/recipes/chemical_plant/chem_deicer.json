@@ -1,0 +1,22 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.deicer",
+  "duration": 40,
+  "power": 100,
+  "fluid_inputs": [
+    {
+      "fluid": "GAS",
+      "amount": 100
+    },
+    {
+      "fluid": "HYDROGEN",
+      "amount": 50
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:fuel_additive_deicer",
+      "count": 1
+    }
+  ]
+}

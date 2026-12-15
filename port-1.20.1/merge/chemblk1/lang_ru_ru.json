@@ -1,0 +1,19 @@
+{
+  "item.hbm.powder_cement": "Цемент",
+  "item.hbm.ingot_c4": "Брусок С-4",
+  "item.hbm.chocolate": "Фирменный радиевый шоколад",
+  "item.hbm.fuel_additive_antiknock": "Антидетонационное средство из Тетраэтилсвинца",
+  "item.hbm.fuel_additive_deicer": "Антиобледенитель",
+  "item.hbm.bacteria_agar": "Питательная среда",
+  "item.hbm.bacteria_anthrax_inert": "Инертные бактерии сибирской язвы",
+  "item.hbm.bacteria_anthrax_dead": "Мертвые бактерии сибирской язвы",
+  "item.hbm.bacteria_anthrax_mutated": "Мутировавшие бактерии сибирской язвы",
+  "item.hbm.chunk_rare": "Кусок редкоземельной руды",
+  "item.hbm.chunk_moonstone": "Лунный камень",
+  "item.hbm.chunk_ilmenite": "Кусок ильменита",
+  "item.hbm.oil_tar_crack": "Крекинговая нефтяная смола",
+  "item.hbm.oil_tar_coal": "Угольная смола",
+  "item.hbm.oil_tar_wood": "Древесная смола",
+  "item.hbm.oil_tar_wax": "Хлорированный нефтяной воск",
+  "item.hbm.oil_tar_paraffin": "Парафиновый воск"
+}

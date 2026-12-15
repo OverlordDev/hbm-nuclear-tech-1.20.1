@@ -55,10 +55,13 @@ public final class ChemicalPlantRecipes {
         }
     }
 
-    /** Ids that the original machine had but that cannot be expressed with the ported content. */
-    public static final List<String> SKIPPED_NAMES = List.of(
-            "chem.ticl4", "chem.tarsand", "chem.tel", "chem.deicer",
-            "chem.concrete", "chem.concreteasbestos", "chem.ducrete", "chem.liquidconk",
-            "chem.meth", "chem.c4", "chem.agar", "chem.anthraxrecycling",
-            "chem.growinertanthrax", "chem.growmutatedanthrax", "chem.mutateanthrax");
+    /**
+     * Ids that the original machine had but that cannot be expressed with the ported content.
+     * Only {@code chem.mutateanthrax} remains: its first output is a weighted
+     * {@code ChanceOutputMulti} (1 mutated / 79 dead / 20 inert anthrax) plus a tiny
+     * nuclear-waste output, and the port serializer only rolls independent per-item
+     * chances with at most three item outputs, so the mutually exclusive pick cannot
+     * be expressed exactly.
+     */
+    public static final List<String> SKIPPED_NAMES = List.of("chem.mutateanthrax");
 }

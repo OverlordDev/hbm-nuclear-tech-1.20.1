@@ -28,10 +28,9 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
 public class ChemicalPlantAudit2GameTests {
-    /** Closest skipped entry: only the {@code anyTar} input is missing, so it proves the skip list is live. */
-    private static final String TARSAND = "chem.tarsand";
-    /** Another skipped entry whose block output exists but whose cement input does not. */
-    private static final String CONCRETE = "chem.concrete";
+    /** The one remaining skipped entry: its weighted {@code ChanceOutputMulti} pick cannot be
+     *  expressed exactly by the port serializer, so it proves the skip list is live. */
+    private static final String MUTATEANTHRAX = "chem.mutateanthrax";
 
     private record ItemSpec(String[] ids, int count) { }
     private record FluidSpec(String fluid, int amount, int pressure) { }
@@ -124,7 +123,7 @@ public class ChemicalPlantAudit2GameTests {
         if (ChemicalPlantRecipes.byName(helper.getLevel(), "chem.asphalt") == null) {
             helper.fail("chem.asphalt is not loaded"); return;
         }
-        for (String name : new String[]{TARSAND, CONCRETE}) {
+        for (String name : new String[]{MUTATEANTHRAX}) {
             if (!ChemicalPlantRecipes.SKIPPED_NAMES.contains(name)) {
                 helper.fail(name + " is missing from the skip list"); return;
             }

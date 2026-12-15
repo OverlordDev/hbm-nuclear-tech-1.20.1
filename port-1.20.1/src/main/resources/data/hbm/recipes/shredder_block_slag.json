@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:block_slag"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_cement",
+      "count": 4
+    }
+  ]
+}

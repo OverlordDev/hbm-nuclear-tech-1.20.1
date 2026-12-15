@@ -1,0 +1,19 @@
+{
+  "item.hbm.powder_cement": "Zement",
+  "item.hbm.ingot_c4": "C4-Tafel",
+  "item.hbm.chocolate": "Panzerschokolade",
+  "item.hbm.fuel_additive_antiknock": "Tetraethyblei-Antiklopfmittel",
+  "item.hbm.fuel_additive_deicer": "Enteisungsmittel",
+  "item.hbm.bacteria_agar": "Nährmedium",
+  "item.hbm.bacteria_anthrax_inert": "Inaktive Milzbrandbakterien",
+  "item.hbm.bacteria_anthrax_dead": "Tote Milzbrandbakterien",
+  "item.hbm.bacteria_anthrax_mutated": "Mutierte Milzbrandbakterien",
+  "item.hbm.chunk_rare": "Seltenerdenerz-Brocken",
+  "item.hbm.chunk_moonstone": "Mondstein",
+  "item.hbm.chunk_ilmenite": "Ilmenitbrocken",
+  "item.hbm.oil_tar_crack": "Crackölteer",
+  "item.hbm.oil_tar_coal": "Kohleteer",
+  "item.hbm.oil_tar_wood": "Holzteer",
+  "item.hbm.oil_tar_wax": "Chloriertes Petroleumwachs",
+  "item.hbm.oil_tar_paraffin": "Paraffinwachs"
+}

@@ -1,0 +1,19 @@
+{
+  "item.hbm.powder_cement": "セメント",
+  "item.hbm.ingot_c4": "コンポジションC-4バー",
+  "item.hbm.chocolate": "イティスブランドのラジウムチョコレート",
+  "item.hbm.fuel_additive_antiknock": "テトラエチル鉛アンチノック剤",
+  "item.hbm.fuel_additive_deicer": "凍結防止剤",
+  "item.hbm.bacteria_agar": "Growth Medium",
+  "item.hbm.bacteria_anthrax_inert": "Inert Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_dead": "Dead Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_mutated": "Mutated Anthrax Bacteria",
+  "item.hbm.chunk_rare": "レアアースの塊",
+  "item.hbm.chunk_moonstone": "月の石",
+  "item.hbm.chunk_ilmenite": "Ilmenite Chunk",
+  "item.hbm.oil_tar_crack": "分解オイルタール",
+  "item.hbm.oil_tar_coal": "コールタール",
+  "item.hbm.oil_tar_wood": "ウッドタール",
+  "item.hbm.oil_tar_wax": "塩素化石油ワックス",
+  "item.hbm.oil_tar_paraffin": "パラフィンワックス"
+}

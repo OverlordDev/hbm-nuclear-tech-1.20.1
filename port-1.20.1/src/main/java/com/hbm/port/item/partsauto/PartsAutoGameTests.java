@@ -215,12 +215,12 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void chemicalPlantRecipesUnblocked(GameTestHelper helper) {
-        if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 67) {
-            helper.fail("Expected 67 chemical plant recipes, got " + ChemicalPlantRecipes.all(helper.getLevel()).size());
+        if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 81) {
+            helper.fail("Expected 81 chemical plant recipes, got " + ChemicalPlantRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 15) {
-            helper.fail("Expected 15 skipped chemical plant recipes, got " + ChemicalPlantRecipes.SKIPPED_NAMES.size());
+        if (ChemicalPlantRecipes.SKIPPED_NAMES.size() != 1) {
+            helper.fail("Expected 1 skipped chemical plant recipes, got " + ChemicalPlantRecipes.SKIPPED_NAMES.size());
             return;
         }
         ChemicalPlantRecipe light = ChemicalPlantRecipes.byName(helper.getLevel(), "chem.lightconstruction");
@@ -285,7 +285,7 @@ public class PartsAutoGameTests {
                 return;
             }
         }
-        for (String name : new String[]{"chem.c4", "chem.concrete", "chem.tarsand", "chem.tel"}) {
+        for (String name : new String[]{"chem.mutateanthrax"}) {
             if (ChemicalPlantRecipes.byName(helper.getLevel(), name) != null
                     || !ChemicalPlantRecipes.SKIPPED_NAMES.contains(name)) {
                 helper.fail("Still-blocked chemical plant recipe mishandled: " + name);

@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.growmutatedanthrax",
+  "duration": 600,
+  "power": 500,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:bacteria_anthrax_mutated"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:bacteria_agar"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 4000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:bacteria_anthrax_mutated",
+      "count": 2
+    }
+  ]
+}

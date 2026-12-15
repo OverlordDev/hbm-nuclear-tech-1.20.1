@@ -1,0 +1,19 @@
+{
+  "item.hbm.powder_cement": "Цемент",
+  "item.hbm.ingot_c4": "Брусок C-4",
+  "item.hbm.chocolate": "Панцершоколад",
+  "item.hbm.fuel_additive_antiknock": "Тетраетилсвинцева антидетонувальна присадка",
+  "item.hbm.fuel_additive_deicer": "Стекломой",
+  "item.hbm.bacteria_agar": "Growth Medium",
+  "item.hbm.bacteria_anthrax_inert": "Inert Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_dead": "Dead Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_mutated": "Mutated Anthrax Bacteria",
+  "item.hbm.chunk_rare": "Шматок рідкоземельної руди",
+  "item.hbm.chunk_moonstone": "Місячний камінь",
+  "item.hbm.chunk_ilmenite": "Ilmenite Chunk",
+  "item.hbm.oil_tar_crack": "Дьоготь з крекінгової нафти",
+  "item.hbm.oil_tar_coal": "Вугільний дьоготь",
+  "item.hbm.oil_tar_wood": "Деревний дьоготь",
+  "item.hbm.oil_tar_wax": "Хлорований парафін",
+  "item.hbm.oil_tar_paraffin": "Парафіновий віск"
+}

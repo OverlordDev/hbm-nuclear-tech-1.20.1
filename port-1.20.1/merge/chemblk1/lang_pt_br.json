@@ -1,0 +1,19 @@
+{
+  "item.hbm.powder_cement": "Cimento",
+  "item.hbm.ingot_c4": "Barra de Composição C-4",
+  "item.hbm.chocolate": "Chocolate de Rádio da Marca Ithis",
+  "item.hbm.fuel_additive_antiknock": "Agente Antidetonante de Chumbo Tetraetila",
+  "item.hbm.fuel_additive_deicer": "Anticongelante",
+  "item.hbm.bacteria_agar": "Growth Medium",
+  "item.hbm.bacteria_anthrax_inert": "Inert Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_dead": "Dead Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_mutated": "Mutated Anthrax Bacteria",
+  "item.hbm.chunk_rare": "Fragmento de Minério de Terra Rara",
+  "item.hbm.chunk_moonstone": "Pedra Lunar",
+  "item.hbm.chunk_ilmenite": "Ilmenite Chunk",
+  "item.hbm.oil_tar_crack": "Alcatrão de Craqueamento",
+  "item.hbm.oil_tar_coal": "Alcatrão de Carvão",
+  "item.hbm.oil_tar_wood": "Alcatrão de Madeira",
+  "item.hbm.oil_tar_wax": "Cera de Petróleo Clorada",
+  "item.hbm.oil_tar_paraffin": "Cera de Parafina"
+}

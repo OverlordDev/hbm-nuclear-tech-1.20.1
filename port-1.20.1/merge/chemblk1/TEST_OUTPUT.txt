@@ -1,0 +1,36 @@
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Run 1: 2165 tests, 1 failure — onlyportedrecipesexist (solidification recipe
+count 2 -> 10 after adding the eight tar solidifier recipes; assertion updated).
+All 8 new chemblk1 tests passed in run 1.
+
+Run 2 tail:
+
+[19:04:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'defaultBatch:19' (23 tests)...
+[19:04:52] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mininglaser:1' (11 tests)...
+[19:04:53] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'lighting:1' (9 tests)...
+[19:04:56] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'stones1:1' (11 tests)...
+[19:05:02] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'orbusprecass:1' (12 tests)...
+[19:05:03] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'assetGaps:1' (2 tests)...
+[19:05:04] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'final1:1' (13 tests)...
+[19:05:05] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[19:05:06] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'parts1:1' (7 tests)...
+[19:05:07] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'power3:1' (9 tests)...
+[19:05:07] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'soyuz1:1' (10 tests)...
+[19:05:07] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2165 GAME TESTS COMPLETE ======================
+[19:05:07] [Server thread/INFO] [minecraft/GameTestServer]: All 2165 required tests passed :)
+[19:05:07] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[19:05:07] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[19:05:34] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-chemblk1/port-1.20.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 8m 47s
+6 actionable tasks: 4 executed, 2 up-to-date
+Configuration cache entry reused.
+
+All 2165 required tests passed: 2157 pre-existing tests plus the 8 new
+chemblk1 tests, including the updated chemical plant (81 loaded / 1 skipped),
+mixer (48 loaded / 2 skipped) and solidifier (10 recipes) count assertions.

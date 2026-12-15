@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.tarsand",
+  "duration": 200,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ore_oil_sand"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "forge:oil_tar"
+      },
+      "count": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "minecraft:sand",
+      "count": 16
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "BITUMEN",
+      "amount": 1000
+    }
+  ]
+}

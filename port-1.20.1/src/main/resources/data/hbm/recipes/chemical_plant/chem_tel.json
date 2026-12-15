@@ -1,0 +1,36 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.tel",
+  "duration": 40,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:oil_tar"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/lead"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "PETROLEUM",
+      "amount": 100
+    },
+    {
+      "fluid": "STEAM",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:fuel_additive_antiknock",
+      "count": 1
+    }
+  ]
+}
