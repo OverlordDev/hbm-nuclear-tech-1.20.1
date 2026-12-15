@@ -1,0 +1,34 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        [
+            {
+                "item": "hbm:concrete_colored_ext"
+            },
+            {
+                "item": "hbm:concrete_colored_ext_machine_stripe"
+            },
+            {
+                "item": "hbm:concrete_colored_ext_indigo"
+            },
+            {
+                "item": "hbm:concrete_colored_ext_purple"
+            },
+            {
+                "item": "hbm:concrete_colored_ext_pink"
+            },
+            {
+                "item": "hbm:concrete_colored_ext_hazard"
+            },
+            {
+                "item": "hbm:concrete_colored_ext_sand"
+            },
+            {
+                "item": "hbm:concrete_colored_ext_bronze"
+            }
+        ]
+    ],
+    "result": {
+        "item": "hbm:concrete_smooth"
+    }
+}

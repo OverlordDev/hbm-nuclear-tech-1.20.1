@@ -1,0 +1,18 @@
+{
+    "block.hbm.concrete_colored_ext": "Бетон \"Вибір будівельника\" - Промисловий відтінок",
+    "block.hbm.concrete_colored_ext_machine_stripe": "Бетон \"Вибір будівельника\" - Промислова смуга",
+    "block.hbm.concrete_colored_ext_indigo": "Бетон \"Вибір будівельника\" - Глибокий індиго",
+    "block.hbm.concrete_colored_ext_purple": "Бетон \"Вибір будівельника\" - Таємничий фіолетовий",
+    "block.hbm.concrete_colored_ext_pink": "Бетон \"Вибір будівельника\" - Мужній рожевий",
+    "block.hbm.concrete_colored_ext_hazard": "Бетон \"Вибір будівельника\" - Смуги небезпеки",
+    "block.hbm.concrete_colored_ext_sand": "Бетон \"Вибір будівельника\" - Буря в пустелі",
+    "block.hbm.concrete_colored_ext_bronze": "Бетон \"Вибір будівельника\" - Бронзове покриття",
+    "block.hbm.deco_asbestos": "Азбестоцементний шифер",
+    "block.hbm.brick_asbestos": "Азбестова цегла",
+    "block.hbm.deco_emitter": "Декоративний випромінювач світла",
+    "block.hbm.part_emitter": "Декоративний випромінювач частинок",
+    "block.hbm.pole_top": "Верхівка антени",
+    "block.hbm.pole_satellite_receiver": "Супутникова тарілка",
+    "tile.nospawn": "Моби не можуть з'являтися на цьому блоці!",
+    "trait.asbestos": "Азбест"
+}

@@ -1,0 +1,20 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/pole_satellite_receiver",
+            "y": 0
+        },
+        "facing=east": {
+            "model": "hbm:block/pole_satellite_receiver",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "hbm:block/pole_satellite_receiver",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "hbm:block/pole_satellite_receiver",
+            "y": 270
+        }
+    }
+}

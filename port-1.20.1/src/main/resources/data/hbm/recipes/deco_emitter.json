@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "IDI",
+        "DRD",
+        "IDI"
+    ],
+    "key": {
+        "I": {
+            "tag": "forge:ingots/iron"
+        },
+        "D": {
+            "tag": "forge:gems/diamond"
+        },
+        "R": {
+            "tag": "forge:storage_blocks/redstone"
+        }
+    },
+    "result": {
+        "item": "hbm:deco_emitter",
+        "count": 1
+    }
+}
