@@ -914,7 +914,10 @@ public final class Legacy3GameTests {
         h.assertTrue(!tile.hasSpace(recipe), "different output item blocks");
         tile.setItem(16, ItemStack.EMPTY);
 
-        // pollution conversion and overflow
+        // pollution conversion and overflow. The direct tick loop above does not advance
+        // level time, so when it happens to sit on a 20-tick boundary every call emitted
+        // smoke; reset the tank so this assertion starts from a known empty state.
+        tile.smoke.setFill(0);
         int sootBefore = tile.smoke.getFill();
         tile.pollution(recipe);
         h.assertTrue(tile.smoke.getFill() == sootBefore + 3, "pollution 3 mB per call " + tile.smoke.getFill());
