@@ -1,0 +1,16 @@
+{
+  "block.hbm.det_cord": "Детонуючий шнур",
+  "block.hbm.det_charge": "Вибуховий заряд",
+  "item.hbm.defuser": "Високотехнологічний пристрій для знешкодження бомб",
+  "item.hbm.ingot_semtex": "Брусок Семтексу",
+  "item.hbm.ingot_semtex.desc": "Пластична вибухівка Семтекс H$Високоефективна вибухівка для різного застосування.$Їстівна",
+  "item.hbm.stick_dynamite": "Шашка динаміту",
+  "item.hbm.flame_pony": "Малюнок мультяшного поні",
+  "item.hbm.flame_pony.desc": "Жовтий кінь перемагає синього коня, це доведений факт!",
+  "item.hbm.flame_conspiracy": "Конспірологічна теорія",
+  "item.hbm.flame_conspiracy.desc": "Сталеві балки не можуть бути розплавлені авіаційним паливом!",
+  "item.hbm.flame_politics": "Політична тема",
+  "item.hbm.flame_politics.desc": "Дональд Дак збудує стіну!",
+  "item.hbm.flame_opinion": "Власна думка",
+  "item.hbm.flame_opinion.desc": "Ну, мені подобається..."
+}

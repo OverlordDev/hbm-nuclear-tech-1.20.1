@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "DSD",
+        "SCS",
+        "DSD"
+    ],
+    "key": {
+        "D": {
+            "item": "hbm:ingot_phosphorus"
+        },
+        "S": {
+            "item": "hbm:ammo_arty_phosphorus"
+        },
+        "C": {
+            "item": "hbm:det_cord"
+        }
+    },
+    "result": {
+        "item": "hbm:ammo_arty_phosphorus_multi",
+        "count": 1
+    }
+}

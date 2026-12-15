@@ -1,0 +1,56 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "tag": "forge:plates/steel"
+            },
+            "count": 24
+        },
+        {
+            "ingredient": [
+                {
+                    "item": "hbm:ingot_polymer"
+                },
+                {
+                    "item": "hbm:ingot_bakelite"
+                }
+            ],
+            "count": 24
+        },
+        {
+            "ingredient": {
+                "item": "hbm:rocket_fuel"
+            },
+            "count": 48
+        },
+        {
+            "ingredient": {
+                "tag": "forge:ingots/plastic_explosive"
+            },
+            "count": 18
+        },
+        {
+            "ingredient": [
+                {
+                    "item": "hbm:ball_tnt"
+                },
+                {
+                    "item": "hbm:ball_tatb"
+                }
+            ],
+            "count": 48
+        },
+        {
+            "ingredient": {
+                "item": "hbm:circuit_basic"
+            },
+            "count": 6
+        }
+    ],
+    "output": {
+        "item": "hbm:ammo_himars_standard_he"
+    },
+    "duration": 100,
+    "power": 100
+}

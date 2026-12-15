@@ -1,0 +1,16 @@
+{
+  "block.hbm.det_cord": "Cordão Detonante",
+  "block.hbm.det_charge": "Carga Explosiva",
+  "item.hbm.defuser": "Dispositivo de Desarme de Bombas de Alta Tecnologia",
+  "item.hbm.ingot_semtex": "Barra de Semtex",
+  "item.hbm.ingot_semtex.desc": "Explosivo Plástico Semtex H$Explosivo de alto desempenho para diversas aplicações.$Comestível",
+  "item.hbm.stick_dynamite": "Cartucho de Dinamite",
+  "item.hbm.flame_pony": "Pintura de um Pônei de Desenho Animado",
+  "item.hbm.flame_pony.desc": "Cavalo amarelo vence cavalo azul, isso é um fato comprovado!",
+  "item.hbm.flame_conspiracy": "Teoria da Conspiração",
+  "item.hbm.flame_conspiracy.desc": "As urnas eletrônicas foram fraudadas!",
+  "item.hbm.flame_politics": "Tópico Político",
+  "item.hbm.flame_politics.desc": "Companheiro eu vou distribuir picanha...",
+  "item.hbm.flame_opinion": "Opinião Própria",
+  "item.hbm.flame_opinion.desc": "Bem, eu gosto disso..."
+}

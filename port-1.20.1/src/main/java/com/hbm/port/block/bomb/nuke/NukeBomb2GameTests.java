@@ -356,8 +356,14 @@ public class NukeBomb2GameTests {
                 || entries.get(NukeBomb2Registration.EGG_BALEFIRE.get()).value() != 150F) {
             helper.fail("Custom/schrabidium/balefire entries are missing"); return;
         }
-        if (entries.containsKey(item("det_cord")) || entries.containsKey(item("yellow_barrel"))) {
+        if (entries.containsKey(item("yellow_barrel"))) {
             helper.fail("The table claims an item that is not ported"); return;
+        }
+        // The deton1 slice ports det_cord / det_charge / ingot_semtex with the original values.
+        if (entries.get(item("det_cord")) == null || entries.get(item("det_cord")).value() != 1.5F
+                || entries.get(item("det_charge")) == null || entries.get(item("det_charge")).value() != 15F
+                || entries.get(item("ingot_semtex")) == null || entries.get(item("ingot_semtex")).value() != 8F) {
+            helper.fail("The deton1 custom-nuke entries are missing or carry wrong values"); return;
         }
         Container grid = new net.minecraft.world.SimpleContainer(27);
         grid.setItem(0, new ItemStack(NukeBomb2Registration.CUSTOM_TNT.get(), 2));

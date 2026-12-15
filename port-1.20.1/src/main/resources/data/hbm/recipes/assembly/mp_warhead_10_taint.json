@@ -1,0 +1,38 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:seg_10"
+            },
+            "count": 1
+        },
+        {
+            "ingredient": {
+                "tag": "forge:plates/steel"
+            },
+            "count": 12
+        },
+        {
+            "ingredient": {
+                "item": "hbm:det_cord"
+            },
+            "count": 2
+        },
+        {
+            "ingredient": {
+                "item": "hbm:powder_magic"
+            },
+            "count": 12
+        }
+    ],
+    "output": {
+        "item": "hbm:mp_warhead_10_taint"
+    },
+    "duration": 100,
+    "power": 100,
+    "fluid_input": {
+        "fluid": "WATZ",
+        "amount": 1000
+    }
+}
