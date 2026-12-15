@@ -1,0 +1,40 @@
+{
+    "multipart": [
+        {
+            "when": {
+                "west": "false",
+                "east": "false"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_roof_00"
+            }
+        },
+        {
+            "when": {
+                "west": "false",
+                "east": "true"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_roof_01"
+            }
+        },
+        {
+            "when": {
+                "west": "true",
+                "east": "false"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_roof_10"
+            }
+        },
+        {
+            "when": {
+                "west": "true",
+                "east": "true"
+            },
+            "apply": {
+                "model": "hbm:block/wood_structure_roof_11"
+            }
+        }
+    ]
+}

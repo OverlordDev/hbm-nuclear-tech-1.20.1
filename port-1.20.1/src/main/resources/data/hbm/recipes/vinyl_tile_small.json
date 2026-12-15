@@ -1,0 +1,16 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:vinyl_tile_small",
+        "count": 4
+    },
+    "pattern": [
+        "BB",
+        "BB"
+    ],
+    "key": {
+        "B": {
+            "item": "hbm:vinyl_tile"
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "result": {
+        "item": "hbm:wood_structure_ceiling",
+        "count": 16
+    },
+    "pattern": [
+        "F F",
+        "SSS"
+    ],
+    "key": {
+        "S": {
+            "tag": "minecraft:wooden_slabs"
+        },
+        "F": {
+            "item": "minecraft:oak_fence"
+        }
+    }
+}

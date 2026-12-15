@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "result": {
+        "item": "hbm:vinyl_tile",
+        "count": 1
+    },
+    "ingredients": [
+        {
+            "item": "hbm:vinyl_tile_small"
+        }
+    ]
+}

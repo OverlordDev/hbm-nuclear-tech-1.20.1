@@ -1,0 +1,33 @@
+{
+    "replace": false,
+    "values": [
+        "hbm:boat",
+        "hbm:boxcar",
+        "hbm:lightstone",
+        "hbm:lightstone_tile",
+        "hbm:stones_slab",
+        "hbm:stones_double_slab",
+        "hbm:lightstone_bricks",
+        "hbm:stones_slab_bricks",
+        "hbm:stones_double_slab_bricks",
+        "hbm:lightstone_bricks_chiseled",
+        "hbm:lightstone_chiseled",
+        "hbm:platemetal",
+        "hbm:platemetal_black",
+        "hbm:platemetal_white",
+        "hbm:platemetal_red",
+        "hbm:platemetal_green",
+        "hbm:platemetal_light_gray",
+        "hbm:platemetal_blue",
+        "hbm:platemetal_purple",
+        "hbm:platemetal_cyan",
+        "hbm:platemetal_pink",
+        "hbm:platemetal_lime",
+        "hbm:platemetal_yellow",
+        "hbm:platemetal_light_blue",
+        "hbm:platemetal_magenta",
+        "hbm:platemetal_orange",
+        "hbm:vinyl_tile",
+        "hbm:vinyl_tile_small"
+    ]
+}
