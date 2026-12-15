@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "COALOIL"
+  },
+  "output1": {
+    "fluid": "COALGAS",
+    "amount": 30
+  },
+  "output2": {
+    "fluid": "OIL",
+    "amount": 70
+  }
+}

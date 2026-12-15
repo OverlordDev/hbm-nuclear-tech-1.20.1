@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "tag": "hbm:liquefactor_fish"
+  },
+  "output": {
+    "fluid": "FISHOIL",
+    "amount": 100
+  }
+}

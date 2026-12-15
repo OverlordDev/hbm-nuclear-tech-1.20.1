@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "ENDERJUICE",
+    "amount": 100
+  },
+  "output": {
+    "item": "minecraft:ender_pearl"
+  }
+}

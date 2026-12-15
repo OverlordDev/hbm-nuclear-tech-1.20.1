@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "HEAVYOIL_VACUUM"
+  },
+  "output1": {
+    "fluid": "SMEAR",
+    "amount": 40
+  },
+  "output2": {
+    "fluid": "HEATINGOIL_VACUUM",
+    "amount": 60
+  }
+}

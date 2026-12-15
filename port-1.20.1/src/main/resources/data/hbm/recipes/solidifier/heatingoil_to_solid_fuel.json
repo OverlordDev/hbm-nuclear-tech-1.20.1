@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "HEATINGOIL",
+    "amount": 12000
+  },
+  "output": {
+    "item": "hbm:solid_fuel"
+  }
+}

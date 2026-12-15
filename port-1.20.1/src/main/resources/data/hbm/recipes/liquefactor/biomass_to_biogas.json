@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "item": "hbm:biomass"
+  },
+  "output": {
+    "fluid": "BIOGAS",
+    "amount": 125
+  }
+}

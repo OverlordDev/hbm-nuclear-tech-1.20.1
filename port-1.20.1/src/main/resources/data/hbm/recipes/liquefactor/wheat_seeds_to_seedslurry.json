@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "item": "minecraft:wheat_seeds"
+  },
+  "output": {
+    "fluid": "SEEDSLURRY",
+    "amount": 50
+  }
+}

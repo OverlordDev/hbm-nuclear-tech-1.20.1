@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "SALIENT",
+    "amount": 1280
+  },
+  "output": {
+    "item": "hbm:bio_wafer",
+    "count": 8
+  }
+}

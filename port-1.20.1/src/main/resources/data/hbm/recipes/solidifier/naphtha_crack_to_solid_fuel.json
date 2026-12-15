@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "NAPHTHA_CRACK",
+    "amount": 14000
+  },
+  "output": {
+    "item": "hbm:solid_fuel"
+  }
+}

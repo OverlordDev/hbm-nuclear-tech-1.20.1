@@ -1,0 +1,11 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "BIOGAS",
+    "amount": 250
+  },
+  "output": {
+    "item": "hbm:biomass_compressed",
+    "count": 4
+  }
+}

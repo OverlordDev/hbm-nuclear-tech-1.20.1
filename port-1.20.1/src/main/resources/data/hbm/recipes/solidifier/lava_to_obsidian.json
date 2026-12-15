@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "LAVA",
+    "amount": 1000
+  },
+  "output": {
+    "item": "minecraft:obsidian"
+  }
+}

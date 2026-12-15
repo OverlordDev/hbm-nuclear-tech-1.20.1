@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "XYLENE",
+    "amount": 570
+  },
+  "output": {
+    "item": "hbm:solid_fuel"
+  }
+}

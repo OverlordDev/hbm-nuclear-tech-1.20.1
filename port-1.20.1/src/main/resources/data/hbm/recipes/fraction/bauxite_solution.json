@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "BAUXITE_SOLUTION"
+  },
+  "output1": {
+    "fluid": "REDMUD",
+    "amount": 50
+  },
+  "output2": {
+    "fluid": "SODIUM_ALUMINATE",
+    "amount": 50
+  }
+}

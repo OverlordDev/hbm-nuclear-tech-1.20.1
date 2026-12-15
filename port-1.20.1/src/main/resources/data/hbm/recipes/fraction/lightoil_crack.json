@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "LIGHTOIL_CRACK"
+  },
+  "output1": {
+    "fluid": "KEROSENE",
+    "amount": 70
+  },
+  "output2": {
+    "fluid": "PETROLEUM",
+    "amount": 30
+  }
+}

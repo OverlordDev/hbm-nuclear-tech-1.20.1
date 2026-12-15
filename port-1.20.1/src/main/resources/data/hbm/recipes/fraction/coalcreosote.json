@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "COALCREOSOTE"
+  },
+  "output1": {
+    "fluid": "COALOIL",
+    "amount": 10
+  },
+  "output2": {
+    "fluid": "BITUMEN",
+    "amount": 90
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "LIGHTOIL",
+    "amount": 9000
+  },
+  "output": {
+    "item": "hbm:solid_fuel"
+  }
+}

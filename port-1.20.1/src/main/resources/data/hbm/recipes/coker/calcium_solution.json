@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "CALCIUM_SOLUTION",
+    "amount": 125
+  },
+  "output": {
+    "item": "hbm:powder_calcium",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "SPENTSTEAM",
+    "amount": 100
+  }
+}

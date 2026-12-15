@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "DIESEL_CRACK",
+    "amount": 1800
+  },
+  "output": {
+    "item": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "GAS_COKER",
+    "amount": 180
+  }
+}

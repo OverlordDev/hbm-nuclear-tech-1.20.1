@@ -1,0 +1,16 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 100,
+  "inputFluid": {
+    "fluid": "STEAM",
+    "amount": 250
+  },
+  "inputItem": {
+    "tag": "hbm:any_coke"
+  },
+  "inputItemCount": 1,
+  "outputFluid": {
+    "fluid": "SYNGAS",
+    "amount": 1000
+  }
+}

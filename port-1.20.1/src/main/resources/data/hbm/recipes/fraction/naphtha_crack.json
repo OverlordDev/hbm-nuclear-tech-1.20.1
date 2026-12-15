@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "NAPHTHA_CRACK"
+  },
+  "output1": {
+    "fluid": "HEATINGOIL",
+    "amount": 30
+  },
+  "output2": {
+    "fluid": "DIESEL_CRACK",
+    "amount": 70
+  }
+}

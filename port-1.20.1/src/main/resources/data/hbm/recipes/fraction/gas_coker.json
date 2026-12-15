@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "GAS_COKER"
+  },
+  "output1": {
+    "fluid": "AROMATICS",
+    "amount": 25
+  },
+  "output2": {
+    "fluid": "CARBONDIOXIDE",
+    "amount": 75
+  }
+}

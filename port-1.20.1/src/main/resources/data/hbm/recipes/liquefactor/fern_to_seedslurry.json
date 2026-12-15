@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "item": "minecraft:fern"
+  },
+  "output": {
+    "fluid": "SEEDSLURRY",
+    "amount": 100
+  }
+}

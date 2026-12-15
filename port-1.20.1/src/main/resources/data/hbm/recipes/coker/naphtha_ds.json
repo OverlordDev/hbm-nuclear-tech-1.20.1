@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "NAPHTHA_DS",
+    "amount": 2400
+  },
+  "output": {
+    "item": "hbm:coke_petroleum",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "NAPHTHA_COKER",
+    "amount": 240
+  }
+}

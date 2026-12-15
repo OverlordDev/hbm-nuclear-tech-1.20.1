@@ -1,0 +1,16 @@
+{
+  "type": "hbm:pyro_oven",
+  "duration": 50,
+  "inputFluid": {
+    "fluid": "HEAVYOIL",
+    "amount": 500
+  },
+  "inputItem": {
+    "tag": "forge:dusts/coal"
+  },
+  "inputItemCount": 1,
+  "outputFluid": {
+    "fluid": "COALGAS",
+    "amount": 1000
+  }
+}

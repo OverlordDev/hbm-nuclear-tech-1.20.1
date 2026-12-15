@@ -1,0 +1,27 @@
+{
+  "type": "hbm:refinery",
+  "input": {
+    "fluid": "HOTCRACKOIL_DS"
+  },
+  "outputs": [
+    {
+      "fluid": "NAPHTHA_DS",
+      "amount": 35
+    },
+    {
+      "fluid": "LIGHTOIL_DS",
+      "amount": 35
+    },
+    {
+      "fluid": "AROMATICS",
+      "amount": 15
+    },
+    {
+      "fluid": "UNSATURATEDS",
+      "amount": 15
+    }
+  ],
+  "solid": {
+    "item": "hbm:oil_tar_paraffin"
+  }
+}

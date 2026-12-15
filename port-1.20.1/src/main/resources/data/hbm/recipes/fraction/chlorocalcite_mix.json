@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "CHLOROCALCITE_MIX"
+  },
+  "output1": {
+    "fluid": "CHLOROCALCITE_CLEANED",
+    "amount": 50
+  },
+  "output2": {
+    "fluid": "COLLOID",
+    "amount": 50
+  }
+}

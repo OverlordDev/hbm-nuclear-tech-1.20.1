@@ -1,0 +1,15 @@
+{
+  "type": "hbm:coker",
+  "input": {
+    "fluid": "SOURGAS",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:sulfur",
+    "count": 1
+  },
+  "byproduct": {
+    "fluid": "GAS_COKER",
+    "amount": 150
+  }
+}

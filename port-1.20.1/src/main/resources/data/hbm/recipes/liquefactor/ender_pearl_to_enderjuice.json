@@ -1,0 +1,10 @@
+{
+  "type": "hbm:liquefactor",
+  "input": {
+    "item": "minecraft:ender_pearl"
+  },
+  "output": {
+    "fluid": "ENDERJUICE",
+    "amount": 100
+  }
+}

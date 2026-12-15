@@ -1,0 +1,14 @@
+{
+  "type": "hbm:fraction",
+  "input": {
+    "fluid": "NAPHTHA_DS"
+  },
+  "output1": {
+    "fluid": "XYLENE",
+    "amount": 60
+  },
+  "output2": {
+    "fluid": "DIESEL_REFORM",
+    "amount": 40
+  }
+}
