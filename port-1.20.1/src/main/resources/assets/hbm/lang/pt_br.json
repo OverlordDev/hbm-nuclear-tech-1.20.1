@@ -4112,5 +4112,12 @@
   "item.hbm.oil_tar_paraffin": "Cera de Parafina",
   "item.hbm.settings_tool": "Ferramenta de Configuração",
   "hbm.key.copyToolAlt": "Ferramenta de Cópia: Alternar Colagem",
-  "hbm.key.copyToolCtrl": "Ferramenta de Cópia: Colar em Tubulações"
+  "hbm.key.copyToolCtrl": "Ferramenta de Cópia: Colar em Tubulações",
+  "item.hbm.padlock": "Cadeado",
+  "item.hbm.padlock_rusty": "Cadeado Enferrujado",
+  "item.hbm.padlock_reinforced": "Cadeado Reforçado",
+  "item.hbm.padlock_unbreakable": "Cadeado Inquebrável",
+  "item.hbm.key_kit": "Kit de Cópia de Chaves",
+  "item.hbm.pin": "Grampo de Arrombamento",
+  "item.hbm.upgrade_muffler": "Silenciador"
 }

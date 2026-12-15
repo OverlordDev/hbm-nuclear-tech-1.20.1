@@ -4111,5 +4111,12 @@
   "item.hbm.oil_tar_paraffin": "Paraffinwachs",
   "item.hbm.settings_tool": "Settings Tool",
   "hbm.key.copyToolAlt": "Kopierwerkzeug: Einfügen umschalten",
-  "hbm.key.copyToolCtrl": "Kopierwerkzeug: Auf Rohre einfügen"
+  "hbm.key.copyToolCtrl": "Kopierwerkzeug: Auf Rohre einfügen",
+  "item.hbm.padlock": "Vorhängeschloss",
+  "item.hbm.padlock_rusty": "Rostiges Vorhängeschloss",
+  "item.hbm.padlock_reinforced": "Verstärktes Vorhängeschloss",
+  "item.hbm.padlock_unbreakable": "Unzerstörbares Vorhängeschloss",
+  "item.hbm.key_kit": "Schlüssel-Imitationskit",
+  "item.hbm.pin": "Haarklammer",
+  "item.hbm.upgrade_muffler": "Schalldämpfer"
 }

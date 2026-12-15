@@ -4111,5 +4111,12 @@
   "item.hbm.oil_tar_paraffin": "石蜡",
   "item.hbm.settings_tool": "设定工具",
   "hbm.key.copyToolAlt": "设定工具 - 切换粘贴内容",
-  "hbm.key.copyToolCtrl": "设定工具 - 粘贴至相连管道"
+  "hbm.key.copyToolCtrl": "设定工具 - 粘贴至相连管道",
+  "item.hbm.padlock": "挂锁",
+  "item.hbm.padlock_rusty": "生锈的挂锁",
+  "item.hbm.padlock_reinforced": "加强挂锁",
+  "item.hbm.padlock_unbreakable": "牢不可破的挂锁",
+  "item.hbm.key_kit": "钥匙仿制套件",
+  "item.hbm.pin": "发夹",
+  "item.hbm.upgrade_muffler": "消音器"
 }

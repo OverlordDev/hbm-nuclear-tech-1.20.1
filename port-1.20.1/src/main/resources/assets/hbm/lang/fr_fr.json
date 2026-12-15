@@ -4091,5 +4091,12 @@
   "item.hbm.oil_tar_paraffin": "Paraffin Wax",
   "item.hbm.settings_tool": "Settings Tool",
   "hbm.key.copyToolAlt": "Copy Tool: Switch Paste",
-  "hbm.key.copyToolCtrl": "Copy Tool: Paste to Pipes"
+  "hbm.key.copyToolCtrl": "Copy Tool: Paste to Pipes",
+  "item.hbm.padlock": "Padlock",
+  "item.hbm.padlock_rusty": "Rusty Padlock",
+  "item.hbm.padlock_reinforced": "Reinforced Padlock",
+  "item.hbm.padlock_unbreakable": "Unbreakable Padlock",
+  "item.hbm.key_kit": "Key Imitation Kit",
+  "item.hbm.pin": "Bobby Pin",
+  "item.hbm.upgrade_muffler": "Muffler"
 }
