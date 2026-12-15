@@ -1,8 +1,8 @@
 package com.hbm.port.block.gases;
 
+import com.hbm.port.armor.ArmorUtil;
 import com.hbm.port.material.armor.ArmorAbilities.HazardClass;
 import com.hbm.port.material.armor.HbmArmorItem;
-import com.hbm.port.material.armor.mask.GasMask;
 import com.hbm.port.material.armor.mask.MaskProtection;
 import java.util.EnumSet;
 import java.util.Set;
@@ -16,9 +16,8 @@ import net.minecraft.world.item.ItemStack;
  *
  * <p>Original slot 3 is the helmet (1.7.10 equipment index 4). The protection list is the ported
  * mask protection ({@link MaskProtection}: mask base hazards plus the fitted filter minus the
- * mask's blacklist) plus the {@code ArmorFSB} hazard list carried by {@code HbmArmorItem}
- * helmets (powered armour). The original {@code ArmorModHandler} helmet-only attachment recursion
- * is not ported.</p>
+ * mask's blacklist, including the {@code ArmorModHandler} attachment recursion) plus the
+ * {@code ArmorFSB} hazard list carried by {@code HbmArmorItem} helmets (powered armour).</p>
  */
 public final class GasProtection {
     private GasProtection() { }
@@ -41,9 +40,8 @@ public final class GasProtection {
         return getProtection(living).containsAll(Set.of(hazards));
     }
 
-    /** {@code ArmorUtil.damageGasMaskFilter(entity, damage)}: only IGasMask helmets hold a filter. */
+    /** {@code ArmorUtil.damageGasMaskFilter(entity, damage)}, including attachment recursion. */
     public static void damageGasMaskFilter(LivingEntity living, int damage) {
-        ItemStack helmet = living.getItemBySlot(EquipmentSlot.HEAD);
-        if (helmet.getItem() instanceof GasMask mask) mask.damageFilter(helmet, damage);
+        ArmorUtil.damageGasMaskFilter(living, damage);
     }
 }

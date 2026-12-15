@@ -49,6 +49,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import com.hbm.port.api.fluid.trait.PollutionType;
+import com.hbm.port.armor.IResistanceProvider;
+import com.hbm.port.explosion.BlockAllocatorGlyphidDig;
+import com.hbm.port.explosion.BlockProcessorStandard;
+import com.hbm.port.explosion.ExplosionVNT;
 import com.hbm.port.item.food.FoodRegistration;
 import com.hbm.port.pollution.PollutionHandler;
 
@@ -61,15 +65,16 @@ import com.hbm.port.pollution.PollutionHandler;
  * hitbox {@code setSize(1.75F, 1F)} lives on the entity type builder in
  * {@code GlyphidRegistration}, as 1.20.1 takes entity dimensions from the type.</p>
  *
- * <p>Substitutions, all documented in {@code merge/glyphids/NOTES.md}: the global
- * {@code DamageResistanceHandler} is not ported, so its glyphid contribution (threshold from the
- * armour plate count, resistance multiplier, the "threshold cancels the hit" rule) is applied
- * directly in {@link #hurtSuperclass}; the 1.7.10 partial pathfinder becomes
+ * <p>Substitutions, all documented in {@code merge/glyphids/NOTES.md}: the glyphid contribution
+ * to {@code DamageResistanceHandler} (threshold from the armour plate count, resistance
+ * multiplier, the "threshold cancels the hit" rule) is applied directly in {@link #hurtSuperclass}
+ * through the {@link IResistanceProvider} implementation, and the global handler skips provider
+ * entities so it is not applied twice; the 1.7.10 partial pathfinder becomes
  * {@code PathNavigation.moveTo}; the {@code blindness} lantern-breaking loop is dropped because
  * no lantern block exists in the port; infected death maggots, the giblet particle packet and the
  * debug waypoint particles need unported systems.</p>
  */
-public class EntityGlyphid extends Monster {
+public class EntityGlyphid extends Monster implements IResistanceProvider {
     public static final int TASK_IDLE = 0;
     /** Walk to the waypoint, then hand out the FOLLOW task to nearby glyphids. */
     public static final int TASK_RETREAT_FOR_REINFORCEMENTS = 1;
@@ -556,49 +561,17 @@ public class EntityGlyphid extends Monster {
     }
 
     /**
-     * {@code ExplosionVNT} with {@code BlockAllocatorGlyphidDig} and
-     * {@code BlockProcessorStandard().setNoDrop()} at the original 16 x 16 x 16 shell resolution
-     * and 0.3 block step: blocks up to {@link #blastResToDig} are removed without drops, tougher
-     * blocks stop the ray. Entities and players are left alone, as in the original.
+     * The original dig blast: {@code ExplosionVNT} at the task position with
+     * {@code BlockAllocatorGlyphidDig(blastResToDig)} and
+     * {@code BlockProcessorStandard().setNoDrop()}, no entity or player processors, no SFX.
      */
     protected void digExplosion(int x, int y, int z, int radius) {
-        Set<BlockPos> affected = new HashSet<>();
-        int resolution = 16;
-        for (int i = 0; i < resolution; i++) {
-            for (int j = 0; j < resolution; j++) {
-                for (int k = 0; k < resolution; k++) {
-                    boolean shell = i == 0 || i == resolution - 1 || j == 0 || j == resolution - 1
-                            || k == 0 || k == resolution - 1;
-                    if (!shell) continue;
-                    double dirX = (double) ((float) i / (resolution - 1F) * 2F - 1F);
-                    double dirY = (double) ((float) j / (resolution - 1F) * 2F - 1F);
-                    double dirZ = (double) ((float) k / (resolution - 1F) * 2F - 1F);
-                    double length = Math.sqrt(dirX * dirX + dirY * dirY + dirZ * dirZ);
-                    dirX /= length;
-                    dirY /= length;
-                    dirZ /= length;
-
-                    double currentX = x;
-                    double currentY = y;
-                    double currentZ = z;
-                    double distance = 0D;
-                    while (distance <= radius) {
-                        double deltaX = currentX - x;
-                        double deltaY = currentY - y;
-                        double deltaZ = currentZ - z;
-                        distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
-                        BlockPos pos = new BlockPos(Mth.floor(currentX), Mth.floor(currentY), Mth.floor(currentZ));
-                        BlockState state = this.level().getBlockState(pos);
-                        if (!state.isAir() && state.getBlock().getExplosionResistance() > this.blastResToDig) break;
-                        affected.add(pos);
-                        currentX += dirX * 0.3D;
-                        currentY += dirY * 0.3D;
-                        currentZ += dirZ * 0.3D;
-                    }
-                }
-            }
-        }
-        for (BlockPos pos : affected) this.level().destroyBlock(pos, false);
+        ExplosionVNT vnt = new ExplosionVNT(this.level(), x, y, z, radius, this);
+        vnt.setBlockAllocator(new BlockAllocatorGlyphidDig(this.blastResToDig));
+        vnt.setBlockProcessor(new BlockProcessorStandard().setNoDrop());
+        vnt.setEntityProcessor(null);
+        vnt.setPlayerProcessor(null);
+        vnt.explode();
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.hbm.port.block.legacy2;
 
+import com.hbm.port.armor.ArmorUtil;
 import com.hbm.port.block.deco.DecoRegistration;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -154,16 +155,7 @@ public final class LegacyThermoExplosion {
     }
 
     private static boolean checkForAsbestos(Player player) {
-        String[] ids = {"asbestos_helmet", "asbestos_plate", "asbestos_legs", "asbestos_boots"};
-        net.minecraft.world.entity.EquipmentSlot[] slots = {net.minecraft.world.entity.EquipmentSlot.HEAD,
-                net.minecraft.world.entity.EquipmentSlot.CHEST, net.minecraft.world.entity.EquipmentSlot.LEGS,
-                net.minecraft.world.entity.EquipmentSlot.FEET};
-        for (int i = 0; i < ids.length; i++) {
-            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", ids[i]));
-            if (item == null || item == Items.AIR) return false;
-            if (!player.getItemBySlot(slots[i]).is(item)) return false;
-        }
-        return true;
+        return ArmorUtil.checkForAsbestos(player);
     }
 
     public static void setEntitiesOnFire(Level level, double x, double y, double z, int radius) {

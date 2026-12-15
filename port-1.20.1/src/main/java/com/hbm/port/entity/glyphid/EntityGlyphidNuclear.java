@@ -1,10 +1,12 @@
 package com.hbm.port.entity.glyphid;
 
-import com.hbm.port.block.bomb.BombExplosion;
+import com.hbm.port.explosion.BlockAllocatorStandard;
+import com.hbm.port.explosion.BlockMutatorDebris;
+import com.hbm.port.explosion.BlockProcessorStandard;
+import com.hbm.port.explosion.EntityProcessorStandard;
+import com.hbm.port.explosion.ExplosionVNT;
+import com.hbm.port.explosion.PlayerProcessorStandard;
 import java.util.List;
-import java.util.Set;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
@@ -15,14 +17,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 
 /**
  * Port of {@code com.hbm.entity.mob.glyphid.EntityGlyphidNuclear}, Big Man Johnson.
@@ -37,8 +34,7 @@ import net.minecraft.world.phys.Vec3;
  * itself (the original applies {@code addPotionEffect} to {@code this} inside the loop, which is
  * reproduced), and at tick 100 it explodes with radius 25. The explosion is
  * {@code ExplosionVNT} with {@code BlockAllocatorStandard(24)}, no drops, entity and player
- * damage; the {@code BlockMutatorDebris(volcanic_lava_block)} shell is approximated with magma
- * blocks because the volcanic lava block is not ported. An infected subtype skips the block
+ * damage, and the {@code BlockMutatorDebris(volcanic_lava_block)} shell. An infected subtype skips the block
  * destruction and instead spawns 15-20 {@code EntityParasiteMaggot}s, which is not ported, so
  * only the entity damage remains for that branch. The muke sound is played through the port's
  * {@code hbm:weapon.mukeexplosion} sound event; the {@code AuxParticlePacketNT("muke")} cloud,
@@ -145,87 +141,23 @@ public class EntityGlyphidNuclear extends EntityGlyphid {
         }
     }
 
-    /** {@code ExplosionVNT.explode()} with the glyphid nuclear processors. */
+    /** The original nuclear death blast, as an {@code ExplosionVNT} with its exact wiring. */
     protected void explodeNuclear() {
-        float size = EXPLOSION_RADIUS;
-
-        if (getSubtype() == TYPE_INFECTED) {
-            // The original spawns its maggots here and leaves the block processors null.
-            hurtEntities(size);
-            return;
+        ExplosionVNT vnt = new ExplosionVNT(this.level(), getX(), getY(), getZ(), EXPLOSION_RADIUS, this);
+        if (getSubtype() != TYPE_INFECTED) {
+            vnt.setBlockAllocator(new BlockAllocatorStandard(ALLOCATOR_RESOLUTION));
+            // BlockMutatorDebris(volcanic_lava_block) with the registered block; magma is the fallback.
+            net.minecraft.world.level.block.Block volcanic = net.minecraftforge.registries.ForgeRegistries.BLOCKS
+                    .getValue(new net.minecraft.resources.ResourceLocation("hbm", "volcanic_lava_block"));
+            var debris = volcanic != null && volcanic != Blocks.AIR
+                    ? volcanic.defaultBlockState() : Blocks.MAGMA_BLOCK.defaultBlockState();
+            vnt.setBlockProcessor(new BlockProcessorStandard()
+                    .withBlockEffect(new BlockMutatorDebris(debris))
+                    .setNoDrop());
         }
-
-        Set<BlockPos> affected = BombExplosion.allocate(this.level(), getX(), getY(), getZ(), size,
-                ALLOCATOR_RESOLUTION, BombExplosion.Allocator.STANDARD);
-        hurtEntities(size);
-
-        for (BlockPos pos : affected) {
-            BlockState state = this.level().getBlockState(pos);
-            if (state.isAir()) continue;
-            this.level().removeBlock(pos, false);
-        }
-
-        // BlockMutatorDebris(volcanic_lava_block): the crater rim is replaced with magma.
-        for (BlockPos pos : affected) {
-            for (Direction direction : Direction.values()) {
-                BlockPos neighbour = pos.relative(direction);
-                BlockState state = this.level().getBlockState(neighbour);
-                if (state.isRedstoneConductor(this.level(), neighbour)
-                        && !state.is(Blocks.MAGMA_BLOCK)) {
-                    this.level().setBlock(pos, Blocks.MAGMA_BLOCK.defaultBlockState(), 3);
-                    break;
-                }
-            }
-        }
-    }
-
-    /**
-     * {@code EntityProcessorStandard.process} plus the player knockback map: the vanilla explosion
-     * damage formula over a {@code size * 2 + 1} box, with the port's line-of-sight density
-     * approximation.
-     */
-    protected void hurtEntities(float size) {
-        double extent = size * 2D;
-        double boxSize = extent + 1D;
-        AABB box = new AABB(getX() - boxSize, getY() - boxSize, getZ() - boxSize,
-                getX() + boxSize, getY() + boxSize, getZ() + boxSize);
-
-        for (Entity entity : this.level().getEntities(this, box, Entity::isAlive)) {
-            double distanceScaled = entity.position().distanceTo(position()) / extent;
-            if (distanceScaled > 1D) continue;
-
-            Vec3 delta = new Vec3(entity.getX() - getX(),
-                    entity.getY() + entity.getEyeHeight() - getY(), entity.getZ() - getZ());
-            double distance = delta.length();
-            if (distance == 0D) continue;
-
-            Vec3 direction = delta.scale(1D / distance);
-            double density = blockDensity(entity.getBoundingBox());
-            double knockback = (1D - distanceScaled) * density;
-            float dealt = (float) ((int) ((knockback * knockback + knockback) / 2D * 8D * extent + 1D));
-            entity.hurt(this.level().damageSources().explosion(this, this), dealt);
-            entity.push(direction.x * knockback, direction.y * knockback, direction.z * knockback);
-            entity.hurtMarked = true;
-        }
-    }
-
-    /** {@code World.getBlockDensity}: centre plus the six axis nodes, LOS only. */
-    private double blockDensity(AABB box) {
-        Vec3 to = new Vec3((box.minX + box.maxX) / 2D, (box.minY + box.maxY) / 2D,
-                (box.minZ + box.maxZ) / 2D);
-        Vec3 from = position();
-        if (!blocked(from, to)) return 1D;
-        Vec3[] nodes = {
-                from.add(0D, -2D, 0D), from.add(0D, 2D, 0D),
-                from.add(0D, 0D, -2D), from.add(0D, 0D, 2D),
-                from.add(-2D, 0D, 0D), from.add(2D, 0D, 0D)};
-        for (Vec3 node : nodes) if (!blocked(node, to)) return 1D;
-        return 0D;
-    }
-
-    private boolean blocked(Vec3 from, Vec3 to) {
-        BlockHitResult hit = this.level().clip(new ClipContext(from, to,
-                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, this));
-        return hit.getType() != HitResult.Type.MISS;
+        // Infected: the original spawns maggots and leaves the block processors null (no block damage).
+        vnt.setEntityProcessor(new EntityProcessorStandard());
+        vnt.setPlayerProcessor(new PlayerProcessorStandard());
+        vnt.explode();
     }
 }

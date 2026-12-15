@@ -1,6 +1,12 @@
 package com.hbm.port.machine.satellite;
 
-import com.hbm.port.block.bomb.BombExplosion;
+import com.hbm.port.armor.DamageResistanceHandler.DamageClass;
+import com.hbm.port.explosion.BlockAllocatorStandard;
+import com.hbm.port.explosion.BlockProcessorStandard;
+import com.hbm.port.explosion.EntityProcessorCrossSmooth;
+import com.hbm.port.explosion.ExplosionEffectWeapon;
+import com.hbm.port.explosion.ExplosionVNT;
+import com.hbm.port.explosion.PlayerProcessorStandard;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -17,14 +23,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * five-tick container that called {@code ExplosionVNT.explode()} in the same statement that spawned
  * it, so the port calls the explosion directly.
  *
- * <p>Explosion values are the original ones: size 5, standard block allocator (16 rays per axis)
- * and standard block processor (drop chance {@code 1 / size}), entity processor
- * {@code EntityProcessorCrossSmooth(1, 1_000F)}. The entity half is the ported
- * {@link BombExplosion#hurtSmooth} formula {@code 1_000 * (1 - distanceScaled)} with the original
- * {@code density < 0.125} cut-off. The original {@code setupPiercing(50F, 0.5F)} and the
- * {@code LASER} damage class only feed the unported armor DT/DR pipeline, so they have no port
- * counterpart; the weapon SFX {@code ExplosionEffectWeapon(15, 3.5F, 1.25F)} becomes the port's
- * generic explosion sound and particle.</p>
+ * <p>Explosion values are the original {@code EntityOrbitalLaser.explode()} wiring, run through
+ * the ported {@link ExplosionVNT}: size 5, standard block allocator and processor (drop chance
+ * {@code 1 / size}), {@code EntityProcessorCrossSmooth(1, 1_000F)} with
+ * {@code setupPiercing(50F, 0.5F)} and the {@code LASER} damage class feeding the ported armor
+ * DT/DR pipeline, and weapon SFX {@code ExplosionEffectWeapon(15, 3.5F, 1.25F)}.</p>
  */
 public class SatellitePrecisionLaser extends SatelliteBase {
     public static final String CMD_FIRE = "fire";
@@ -38,7 +41,7 @@ public class SatellitePrecisionLaser extends SatelliteBase {
     /** {@code new EntityProcessorCrossSmooth(1, 1_000F)}. */
     public static final double NODE_DIST = 1D;
     public static final float FIXED_DAMAGE = 1_000F;
-    /** {@code setupPiercing(50F, 0.5F)}: kept as data, the armor pipeline is unported. */
+    /** {@code setupPiercing(50F, 0.5F)}: fed into the armor DT/DR pipeline by the cross-smooth processor. */
     public static final float PIERCE_DT = 50F;
     public static final float PIERCE_DR = 0.5F;
 
@@ -134,8 +137,13 @@ public class SatellitePrecisionLaser extends SatelliteBase {
         this.lastShot = level.getGameTime();
         this.markDirty();
 
-        BombExplosion.standard(level, null, x, y, z, BLAST_SIZE, 16, BombExplosion.DropMode.NORMAL,
-                false, false, 0);
-        BombExplosion.hurtSmooth(level, null, x, y, z, BLAST_SIZE, 1F, FIXED_DAMAGE, NODE_DIST);
+        ExplosionVNT vnt = new ExplosionVNT(level, x, y, z, BLAST_SIZE);
+        vnt.setBlockAllocator(new BlockAllocatorStandard());
+        vnt.setBlockProcessor(new BlockProcessorStandard());
+        vnt.setEntityProcessor(new EntityProcessorCrossSmooth(NODE_DIST, FIXED_DAMAGE)
+                .setupPiercing(PIERCE_DT, PIERCE_DR).setDamageClass(DamageClass.LASER));
+        vnt.setPlayerProcessor(new PlayerProcessorStandard());
+        vnt.setSFX(new ExplosionEffectWeapon(15, 3.5F, 1.25F));
+        vnt.explode();
     }
 }

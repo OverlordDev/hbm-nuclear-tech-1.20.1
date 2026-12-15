@@ -1,7 +1,9 @@
 package com.hbm.port.block.bomb.multi;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.armor.ArmorUtil;
 import com.hbm.port.entity.glyphid.GlyphidDamage;
+import com.hbm.port.material.armor.ArmorAbilities.HazardClass;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -53,13 +55,12 @@ import net.minecraft.world.phys.AABB;
  *       an {@code EntityLivingBase}).</li>
  * </ul>
  *
- * <p>Deviations: the {@code GAS_LUNG} gas-mask protection check and the gas mask filter damage
- * ({@code ArmorRegistry.hasAllProtection} / {@code ArmorUtil.damageGasMaskFilter}) and the suit
- * damage ({@code ArmorUtil.damageSuit}) are not ported - the port has no {@code ArmorRegistry} -
- * so every living entity in the box is affected, exactly like the ported
- * {@code GlyphidAcidMistEntity}. The client-side particle tower ({@code MainRegistry.proxy.effectNT},
- * {@code "tower"} particles in the fluid colour) is not reimplemented: the cloud entity itself is
- * invisible on the client, like the ported acid mist.</p>
+ * <p>The toxin branch runs the original {@code FT_Toxin.ToxinEntry.isProtected} check through
+ * {@link ArmorUtil#isProtectedFromToxin}: a wearer protected against {@code GAS_LUNG} takes no
+ * toxin damage and the fitted filter (or its helmet attachment's) takes one point. The corrosion
+ * branch and the suit damage stay as they were. The client-side particle tower
+ * ({@code MainRegistry.proxy.effectNT}, {@code "tower"} particles in the fluid colour) is not
+ * reimplemented: the cloud entity itself is invisible on the client, like the ported acid mist.</p>
  */
 public class ChlorineMistEntity extends Entity {
     /** {@code ModDamageSource.cloud}: data/hbm/damage_type/cloud.json. */
@@ -135,7 +136,9 @@ public class ChlorineMistEntity extends Entity {
     private void affect(LivingEntity living, float intensity) {
         // FT_Corrosive(25): attackEntityFromIgnoreIFrame(living, ModDamageSource.acid, rating / 60F)
         GlyphidDamage.attackIgnoreIFrame(living, GlyphidDamage.acid(this.level()), CORROSION_DAMAGE);
-        // FT_Toxin -> ToxinDirectDamage(cloud, 2F, 20): world time modulo delay, scaled by intensity
+        // FT_Toxin -> ToxinDirectDamage(cloud, 2F, 20, GAS_LUNG, false): protected wearers are
+        // spared and spend one filter point instead (ArmorUtil.isProtectedFromToxin).
+        if (ArmorUtil.isProtectedFromToxin(living, HazardClass.GAS_LUNG)) return;
         if (this.level().getGameTime() % TOXIN_DELAY == 0L) {
             living.hurt(cloud(this.level()), TOXIN_DAMAGE * intensity);
         }

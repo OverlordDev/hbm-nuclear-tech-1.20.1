@@ -1,6 +1,10 @@
 package com.hbm.port.machine.keyforgemisc;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.explosion.EntityProcessorCrossSmooth;
+import com.hbm.port.explosion.ExplosionEffectWeapon;
+import com.hbm.port.explosion.ExplosionVNT;
+import com.hbm.port.explosion.PlayerProcessorStandard;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.battery.BatteryEntity;
 import javax.annotation.Nullable;
@@ -103,7 +107,14 @@ public class MicrowaveEntity extends BlockEntity implements WorldlyContainer, Me
             if (this.speed >= MAX_SPEED) {
                 BlockPos pos = this.worldPosition;
                 this.level.removeBlock(pos, false);
-                this.level.explode(null, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 5.0F, Level.ExplosionInteraction.TNT);
+                // Original TicketEntityMicrowave: ExplosionVNT(5) with cross-smooth entity
+                // damage (50), player processor and weapon SFX; no block allocator.
+                ExplosionVNT vnt = new ExplosionVNT(this.level, pos.getX() + 0.5D, pos.getY() + 0.5D,
+                        pos.getZ() + 0.5D, 5);
+                vnt.setEntityProcessor(new EntityProcessorCrossSmooth(1, 50));
+                vnt.setPlayerProcessor(new PlayerProcessorStandard());
+                vnt.setSFX(new ExplosionEffectWeapon(10, 2.5F, 1F));
+                vnt.explode();
                 return;
             }
 

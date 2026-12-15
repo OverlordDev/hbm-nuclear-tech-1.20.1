@@ -358,7 +358,9 @@ public class BobmazonGameTests {
             helper.fail("Catalog count table is " + standard + "+" + standardSkipped + " standard and "
                     + special + "+" + specialSkipped + " special"); return;
         }
-        if (standardCaps != 370 || specialCaps != 124 || standardSteel != 1 || specialSteel != 15 || specialHidden != 4) {
+        // specialSteel is 16, not the stale 15: the mobs1 merge retained the spawn_worm STEEL
+        // offer (original BobmazonOfferFactory, STEEL cost 10), which the 124 caps already include.
+        if (standardCaps != 370 || specialCaps != 124 || standardSteel != 1 || specialSteel != 16 || specialHidden != 4) {
             helper.fail("Catalog cost/requirement table is " + standardCaps + "/" + specialCaps
                     + " caps, " + standardSteel + "/" + specialSteel + " steel, " + specialHidden + " hidden"); return;
         }
