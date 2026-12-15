@@ -1,0 +1,12 @@
+{
+    "block.hbm.broadcaster_pc": "腐败广播",
+    "block.hbm.radio_autocal": "AUTOCAL自动计算机",
+    "block.hbm.radio_telex": "电报机",
+    "block.hbm.radiobox": "无线怪物清除箱",
+    "block.hbm.radiorec": "坏掉的收音机",
+    "block.hbm.tape_recorder": "录音机",
+    "block.hbm.oc_cable_paintable": "可涂漆网线",
+    "block.hbm.logic_block": "地牢逻辑砖块",
+    "block.hbm.logic_block_invis": "Invisible Logic Block (DEBUG)",
+    "container.radiorec": "FM收音机"
+}

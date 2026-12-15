@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "PLP",
+        "PSP",
+        "PLP"
+    ],
+    "key": {
+        "P": {
+            "item": "hbm:plate_steel"
+        },
+        "L": {
+            "item": "hbm:plate_dura_steel"
+        },
+        "S": {
+            "item": "hbm:ring_starmetal"
+        }
+    },
+    "result": {
+        "item": "hbm:radiobox",
+        "count": 1
+    }
+}

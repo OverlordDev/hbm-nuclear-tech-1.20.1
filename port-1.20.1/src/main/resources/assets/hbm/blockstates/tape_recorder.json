@@ -1,0 +1,16 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/tape_recorder"
+        },
+        "facing=south": {
+            "model": "hbm:block/tape_recorder"
+        },
+        "facing=east": {
+            "model": "hbm:block/tape_recorder"
+        },
+        "facing=west": {
+            "model": "hbm:block/tape_recorder"
+        }
+    }
+}

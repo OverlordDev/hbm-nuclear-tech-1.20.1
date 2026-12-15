@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "WRW",
+        "RIR",
+        "WRW"
+    ],
+    "key": {
+        "W": {
+            "tag": "forge:plates/steel"
+        },
+        "R": {
+            "tag": "forge:wires/fine/mingrade"
+        },
+        "I": {
+            "tag": "forge:dusts/redstone"
+        }
+    },
+    "result": {
+        "item": "hbm:oc_cable_paintable",
+        "count": 16
+    }
+}

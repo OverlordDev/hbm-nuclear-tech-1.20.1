@@ -1,0 +1,28 @@
+{
+    "variants": {
+        "facing=north,on=false": {
+            "model": "hbm:block/radiobox"
+        },
+        "facing=north,on=true": {
+            "model": "hbm:block/radiobox"
+        },
+        "facing=south,on=false": {
+            "model": "hbm:block/radiobox"
+        },
+        "facing=south,on=true": {
+            "model": "hbm:block/radiobox"
+        },
+        "facing=east,on=false": {
+            "model": "hbm:block/radiobox"
+        },
+        "facing=east,on=true": {
+            "model": "hbm:block/radiobox"
+        },
+        "facing=west,on=false": {
+            "model": "hbm:block/radiobox"
+        },
+        "facing=west,on=true": {
+            "model": "hbm:block/radiobox"
+        }
+    }
+}

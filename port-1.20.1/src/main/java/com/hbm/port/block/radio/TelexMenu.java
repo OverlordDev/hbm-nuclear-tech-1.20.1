@@ -1,0 +1,32 @@
+package com.hbm.port.block.radio;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.item.ItemStack;
+
+public final class TelexMenu extends AbstractContainerMenu implements RadioNetwork.EditMenu {
+    final RadioTelexEntity entity;
+
+    TelexMenu(int id, Inventory inv, RadioTelexEntity entity) {
+        super(RadioRegistration.TELEX_MENU.get(), id);
+        this.entity = entity;
+    }
+
+    TelexMenu(int id, Inventory inv, FriendlyByteBuf buf) {
+        this(id, inv, (RadioTelexEntity) inv.player.level().getBlockEntity(buf.readBlockPos()));
+    }
+
+    @Override public void applyEdit(CompoundTag tag) { entity.applyControl(tag); }
+
+    @Override public boolean stillValid(Player player) {
+        return entity.getLevel() == player.level()
+                && player.distanceToSqr(entity.getBlockPos().getX() + 0.5, entity.getBlockPos().getY() + 0.5,
+                        entity.getBlockPos().getZ() + 0.5) < 16.0 * 16.0
+                && player.level().getBlockEntity(entity.getBlockPos()) == entity;
+    }
+
+    @Override public ItemStack quickMoveStack(Player player, int index) { return ItemStack.EMPTY; }
+}

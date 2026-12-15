@@ -1,0 +1,26 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "TAR",
+        "PAP",
+        "PAP"
+    ],
+    "key": {
+        "T": {
+            "item": "hbm:radio_torch_sender"
+        },
+        "A": {
+            "item": "hbm:circuit_analog"
+        },
+        "R": {
+            "item": "hbm:radio_torch_receiver"
+        },
+        "P": {
+            "item": "hbm:plate_cast_copper"
+        }
+    },
+    "result": {
+        "item": "hbm:radio_autocal",
+        "count": 1
+    }
+}
