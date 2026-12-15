@@ -1,0 +1,11 @@
+{
+    "config.hbm.enable_mycelium_spread": "Enable Mycelium Spread",
+    "config.hbm.enable_expensive_mode": "Enable Expensive Mode",
+    "config.hbm.enable528_mode": "Enable 528 Mode",
+    "config.hbm.scale_rtg_power": "Scale RTG Power",
+    "config.hbm.do_rtgs_decay": "RTGs Decay",
+    "config.hbm.enable_hives": "Enable Glyphid Hives",
+    "config.hbm.hive_spawn": "Hive Spawn (chunks per hive)",
+    "config.hbm.rampant_mode": "Rampant Mode",
+    "config.hbm.pollution_mult": "Pollution Multiplier"
+}

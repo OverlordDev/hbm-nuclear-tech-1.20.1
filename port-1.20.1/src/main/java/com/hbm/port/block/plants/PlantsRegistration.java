@@ -27,6 +27,11 @@ public final class PlantsRegistration {
     private static final Map<String, RegistryObject<Block>> PLANTS = new LinkedHashMap<>();
     private static final ForgeConfigSpec.Builder CONFIG = new ForgeConfigSpec.Builder();
     static final ForgeConfigSpec.BooleanValue MYCELIUM = CONFIG.define("enableMyceliumSpread", false);
+
+    /** The slice-local {@code enableMyceliumSpread} value (the central config1 value is separate). */
+    public static boolean myceliumEnabled() {
+        return MYCELIUM.get();
+    }
     private static boolean registered;
 
     static {

@@ -2,6 +2,7 @@ package com.hbm.port.block.plants;
 
 import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.radiation.RadiationBlocksRegistration;
+import com.hbm.port.config.HbmConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -71,7 +72,9 @@ final class BlockMush extends Block implements IPlantable, BonemealableBlock {
 
     @Override public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         if (!state.canSurvive(level, pos)) level.destroyBlock(pos, true);
-        if (PlantsRegistration.MYCELIUM.get() && level.getBlockState(pos.below()).is(DecoRegistration.WASTE_EARTH.get())
+        // GeneralConfig.enableMyceliumSpread: the central hbm.toml value, or the plants slice's own
+        // hbm-plants.toml value (both default false; the merge may drop the slice-local one).
+        if ((PlantsRegistration.MYCELIUM.get() || HbmConfig.enableMyceliumSpread()) && level.getBlockState(pos.below()).is(DecoRegistration.WASTE_EARTH.get())
                 && random.nextInt(5) == 0) {
             level.setBlockAndUpdate(pos.below(), DecoRegistration.WASTE_MYCELIUM.get().defaultBlockState());
         }

@@ -1,5 +1,7 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.config.HbmConfig;
+
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns8Registration;
 import java.util.List;
@@ -73,7 +75,7 @@ public class TurretHowardEntity extends TurretEntity {
 
         if (this.timer % 2 == 0) {
             this.loaded--;
-            if (this.level.random.nextInt(100) + 1 <= CIWS_HITRATE && this.target != null) {
+            if (this.level.random.nextInt(100) + 1 <= HbmConfig.ciwsAccuracy() && this.target != null) {
                 this.attackIgnoreIFrame(this.target, this.level.damageSources().generic(),
                         this.getBaseDamage() + this.level.random.nextInt(2));
             }

@@ -1,10 +1,12 @@
 package com.hbm.port.machine.anvil;
 
+import com.hbm.port.config.HbmConfig;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Port of {@code com.hbm.inventory.recipes.anvil.AnvilSmithingRecipe}.
- * The 1.7.10 LBSM config override is intentionally absent because GeneralConfig is not ported.
+ * Port of {@code com.hbm.inventory.recipes.anvil.AnvilSmithingRecipe}, including the LBSM
+ * override: with {@code enableLBSM && enableLBSMUnlockAnvil} (from {@code HbmConfig}, both
+ * defaulting as in 1.7.10) every recipe's tier drops to 1.
  */
 public class AnvilSmithingRecipe {
     public int tier;
@@ -15,6 +17,7 @@ public class AnvilSmithingRecipe {
 
     public AnvilSmithingRecipe(int tier, ItemStack out, AnvilIngredient left, AnvilIngredient right) {
         this.tier = tier;
+        if (HbmConfig.enableLBSM() && HbmConfig.enableLBSMUnlockAnvil()) this.tier = 1;
         this.output = out;
         this.left = left;
         this.right = right;

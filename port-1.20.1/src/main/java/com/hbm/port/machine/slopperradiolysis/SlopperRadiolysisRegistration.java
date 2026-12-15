@@ -94,7 +94,7 @@ public final class SlopperRadiolysisRegistration {
     static {
         for (Pellet pellet : Pellet.values()) {
             RTG_PELLETS.put(pellet, ITEMS.register(pellet.id,
-                    () -> new RtgPelletItem(new Item.Properties().stacksTo(1), pellet.heat, pellet.decay, pellet.lifespan())));
+                    () -> new RtgPelletItem(new Item.Properties().stacksTo(1), pellet.heat, pellet.heatNoDecay, pellet.decay, pellet.lifespan())));
         }
     }
 

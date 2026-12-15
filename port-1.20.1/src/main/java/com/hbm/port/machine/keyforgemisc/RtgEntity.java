@@ -1,6 +1,7 @@
 package com.hbm.port.machine.keyforgemisc;
 
 import com.hbm.port.api.energy.IEnergyProvider;
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.tileport.MachinePorts;
@@ -40,8 +41,9 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * <p>Fifteen pellet slots, no inputs or outputs. Every tick {@code RTGUtil.updateRTGs} sums the
  * heat of the pellets in the slots and decays each of them by one tick, the heat is clamped to
  * {@code heatMax} and {@code heat * 5} HE is added to the 100,000 HE buffer. The original
- * {@code heatMax} is {@code VersatileConfig.rtgDecay() ? 600 : 200}; the port's RTG pellet slice
- * documents the config default as on, so the port uses 600.</p>
+ * {@code heatMax} is {@code VersatileConfig.rtgDecay() ? 600 : 200}, now read from
+ * {@code HbmConfig.rtgDecay()} each tick; {@link #HEAT_MAX} keeps the decay-mode value (600)
+ * for the GUI scale.</p>
  *
  * <p>Automation cannot insert or extract anything: the original inherits
  * {@code isItemValidForSlot == false} and overrides {@code canExtractItem == false}, so pellets are
@@ -51,8 +53,12 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
 public class RtgEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyProvider, IPortManaged {
     public static final int SLOT_COUNT = 15;
     public static final int[] SLOT_IO = { 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14 };
+    /** Decay-mode {@code heatMax}; with RTG decay off the tick clamp is 200 (see {@link #heatMax()}). */
     public static final int HEAT_MAX = 600;
     public static final long POWER_MAX = 100_000L;
+
+    /** {@code TileEntityMachineRTG.heatMax}: {@code VersatileConfig.rtgDecay() ? 600 : 200}. */
+    public static int heatMax() { return HbmConfig.rtgDecay() ? 600 : 200; }
 
     public static final int DATA_POWER_LOW = 0;
     public static final int DATA_POWER_HIGH = 1;
@@ -106,7 +112,8 @@ public class RtgEntity extends BlockEntity implements WorldlyContainer, MenuProv
         }
 
         this.heat = RtgPellets.updateRtgs(this.items, SLOT_IO);
-        if (this.heat > HEAT_MAX) this.heat = HEAT_MAX;
+        int heatMax = heatMax();
+        if (this.heat > heatMax) this.heat = heatMax;
 
         this.power += this.heat * 5L;
         if (this.power > POWER_MAX) this.power = POWER_MAX;

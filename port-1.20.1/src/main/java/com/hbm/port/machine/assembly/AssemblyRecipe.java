@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.fluid.container.FluidContainerItem;
 import java.util.Arrays;
 import javax.annotation.Nullable;
@@ -30,10 +31,11 @@ import net.minecraft.world.level.Level;
  * exactly like the original {@code new FluidStack(type, amount)} assembly registrations.
  *
  * <p>{@code fluid_input_ex} carries the original {@code inputFluidsEx} expensive-mode alternate
- * (only {@code ass.pwrheatex} has one). The port has no expensive-mode config, mirroring the
- * original default {@code GeneralConfig.enableExpensiveMode = false}, under which that call is
- * a no-op, so the field is stored for completeness but never consumed; {@code inputItemsEx}
- * alternates remain dropped as before.</p>
+ * (only {@code ass.pwrheatex} has one): with {@code GeneralConfig.enableExpensiveMode} on
+ * ({@code HbmConfig.enableExpensiveMode()}, default off as in the original) the expensive fluid
+ * replaces the normal one, exactly like {@code GenericRecipe.inputFluidsEx};
+ * {@link #effectiveInputFluid()} / {@link #effectiveInputFluidAmount()} are what the machine
+ * consumes. {@code inputItemsEx} alternates remain dropped as before (no per-recipe data).</p>
  */
 public class AssemblyRecipe implements Recipe<Container> {
     private final ResourceLocation id;
@@ -104,9 +106,19 @@ public class AssemblyRecipe implements Recipe<Container> {
     /** Recipe fluid output produced per operation, {@code null} for fluid-less recipes. */
     @Nullable public HbmFluid outputFluid() { return outputFluid; }
     public int outputFluidAmount() { return outputFluidAmount; }
-    /** Expensive-mode alternate fluid input ({@code inputFluidsEx}); inert without that config. */
+    /** Expensive-mode alternate fluid input ({@code inputFluidsEx}). */
     @Nullable public HbmFluid inputFluidEx() { return inputFluidEx; }
     public int inputFluidExAmount() { return inputFluidExAmount; }
+
+    /** The fluid the machine actually consumes: the expensive alternate when expensive mode is on and one is set. */
+    @Nullable public HbmFluid effectiveInputFluid() {
+        return HbmConfig.enableExpensiveMode() && inputFluidEx != null ? inputFluidEx : inputFluid;
+    }
+
+    /** The amount of {@link #effectiveInputFluid()} consumed per operation. */
+    public int effectiveInputFluidAmount() {
+        return HbmConfig.enableExpensiveMode() && inputFluidEx != null ? inputFluidExAmount : inputFluidAmount;
+    }
 
     /**
      * One positional input. A full fluid-container input in a fluid-output recipe must carry

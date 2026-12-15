@@ -1,5 +1,6 @@
 package com.hbm.port.nuke;
 
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.machine.satellite.SatelliteDetector;
 import com.hbm.port.radiation.RadiationContamination;
 import com.hbm.port.radiation.RadiationContamination.ContaminationType;
@@ -109,8 +110,8 @@ public class NukeExplosion extends Entity {
         }
 
         if (!this.explosion.isComplete()) {
-            this.explosion.cacheChunksTick(NukeConfig.MK5_BUDGET_MS);
-            this.explosion.destructionTick(NukeConfig.MK5_BUDGET_MS);
+            this.explosion.cacheChunksTick(HbmConfig.mk5());
+            this.explosion.destructionTick(HbmConfig.mk5());
         } else {
             if (this.fallout) {
                 FalloutRain rain = new FalloutRain(NukeRegistration.FALLOUT_RAIN.get(), this.level(),
@@ -200,7 +201,7 @@ public class NukeExplosion extends Entity {
 
     /** {@code setScale((int)(length * 2.5 + falloutAdd) * BombConfig.falloutRange / 100)}. */
     public static int falloutScale(int length, int falloutAdd) {
-        return (int) (length * 2.5D + falloutAdd) * NukeConfig.FALLOUT_RANGE / 100;
+        return (int) (length * 2.5D + falloutAdd) * HbmConfig.falloutRange() / 100;
     }
 
     /** {@code moreFallout(int)}: adds to the fallout radius of the rain. */

@@ -1,5 +1,7 @@
 package com.hbm.port.radiation;
 
+import com.hbm.port.config.HbmConfig;
+
 import javax.annotation.Nullable;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -46,21 +48,21 @@ public final class EntityRadiation implements ICapabilitySerializable<CompoundTa
 
     /** {@code HbmLivingProps.getRadiation}. */
     public static float getRadiation(Entity entity) {
-        if (!RadiationConfig.ENABLE_CONTAMINATION) return 0F;
+        if (!HbmConfig.enableContamination()) return 0F;
         EntityRadiation data = get(entity);
         return data == null ? 0F : data.radiation;
     }
 
     /** {@code HbmLivingProps.setRadiation}, clamped to the original 0..2500 range. */
     public static void setRadiation(Entity entity, float rad) {
-        if (!RadiationConfig.ENABLE_CONTAMINATION) return;
+        if (!HbmConfig.enableContamination()) return;
         EntityRadiation data = get(entity);
         if (data != null) data.setRadiationValue(rad);
     }
 
     /** {@code HbmLivingProps.incrementRadiation}. */
     public static void incrementRadiation(Entity entity, float rad) {
-        if (!RadiationConfig.ENABLE_CONTAMINATION) return;
+        if (!HbmConfig.enableContamination()) return;
         EntityRadiation data = get(entity);
         if (data != null) data.setRadiationValue(data.radiation + rad);
     }

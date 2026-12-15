@@ -1,5 +1,7 @@
 package com.hbm.port.radiation;
 
+import com.hbm.port.config.HbmConfig;
+
 import com.hbm.port.radiation.RadiationContamination.ContaminationType;
 import com.hbm.port.radiation.contamination.Contamination;
 import net.minecraft.util.Mth;
@@ -86,9 +88,9 @@ public final class EntityRadiationHandler {
         int z = Mth.floor(entity.getZ());
         float rad = RadiationData.get(level, x, y, z);
 
-        if (level.dimension() == Level.NETHER && RadiationConfig.HELL_RADIATION > 0D
-                && rad < RadiationConfig.HELL_RADIATION) {
-            rad = (float) RadiationConfig.HELL_RADIATION;
+        if (level.dimension() == Level.NETHER && HbmConfig.hellRad() > 0D
+                && rad < HbmConfig.hellRad()) {
+            rad = (float) HbmConfig.hellRad();
         }
 
         if (rad > 0F) RadiationContamination.contaminate(entity, ContaminationType.CREATIVE, rad / 20F);

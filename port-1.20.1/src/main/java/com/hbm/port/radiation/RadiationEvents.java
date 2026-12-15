@@ -1,5 +1,7 @@
 package com.hbm.port.radiation;
 
+import com.hbm.port.config.HbmConfig;
+
 import com.hbm.port.HbmPort;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -28,7 +30,7 @@ public final class RadiationEvents {
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
-        if (!RadiationConfig.ENABLE_CHUNK_RADIATION) {
+        if (!HbmConfig.enableChunkRads()) {
             chunkTimer = 0;
             return;
         }

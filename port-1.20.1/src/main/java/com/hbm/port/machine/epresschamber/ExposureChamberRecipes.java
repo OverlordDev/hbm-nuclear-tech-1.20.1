@@ -1,5 +1,6 @@
 package com.hbm.port.machine.epresschamber;
 
+import com.hbm.port.config.HbmConfig;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.registries.Registries;
@@ -21,13 +22,16 @@ import net.minecraftforge.registries.ForgeRegistries;
  *       non-expensive branch; {@code enableExpensiveMode} defaults to {@code false}).</li>
  * </ul>
  *
+ * <p>With expensive mode on ({@code HbmConfig.enableExpensiveMode()}), the sparkticle branch is
+ * the original expensive one instead: {@code particle_sparkticle +
+ * item_expensive_degenerate_matter -> ingot_dineutronium}, and the schrabidate ingredient no
+ * longer matches, exactly as in the original registration.</p>
+ *
  * <p>Dropped entries: {@code particle_higgs + ingotUranium -> ingot_schraranium} because
  * {@code ingot_schraranium} is not ported (only {@code crystal_schraranium} is), and
  * {@code particle_dark + ingotPlutonium -> ingot_euphemium} because {@code ingot_euphemium} is not
- * ported (only the nugget, plate and powder are). The expensive-mode
- * {@code item_expensive(DEGENERATE_MATTER)} ingredient is not ported either. All four are documented
- * in {@code merge/epresschamber/NOTES.md}; the machine stays usable in creative with the two ported
- * recipes.</p>
+ * ported (only the nugget, plate and powder are). All documented in
+ * {@code merge/epresschamber/NOTES.md}.</p>
  *
  * <p>The original matches {@code OreDictStack}/{@code ComparableStack} with
  * {@code matchesRecipe(stack, true)}: the ingredient is a forge tag where the port has one
@@ -54,11 +58,22 @@ public final class ExposureChamberRecipes {
             new Recipe(id("particle_sparkticle"), null, id("ingot_schrabidate"), id("ingot_dineutronium"), 1)
     );
 
+    /** The expensive-mode branch of the sparkticle recipe (original line 4, {@code if} arm). */
+    public static final Recipe EXPENSIVE_RECIPE = new Recipe(id("particle_sparkticle"), null,
+            id("item_expensive_degenerate_matter"), id("ingot_dineutronium"), 1);
+
     private ExposureChamberRecipes() { }
 
-    /** {@code ExposureChamberRecipes.getRecipe(particle, input)}. */
+    /**
+     * {@code ExposureChamberRecipes.getRecipe(particle, input)}, with the expensive-mode
+     * branch: when expensive mode is on, a sparkticle only matches the degenerate-matter
+     * recipe (the schrabidate recipe is not registered in that mode).
+     */
     @Nullable public static Recipe getRecipe(ItemStack particle, ItemStack input) {
         if (particle.isEmpty() || input.isEmpty()) return null;
+        if (HbmConfig.enableExpensiveMode() && EXPENSIVE_RECIPE.matchesParticle(particle)) {
+            return EXPENSIVE_RECIPE.matchesIngredient(input) ? EXPENSIVE_RECIPE : null;
+        }
         for (Recipe recipe : RECIPES) {
             if (recipe.matchesParticle(particle) && recipe.matchesIngredient(input)) return recipe;
         }

@@ -1,5 +1,6 @@
 package com.hbm.port.block.bomb.nuke;
 
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.nuke.NukeConfig;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
@@ -121,11 +122,11 @@ public enum NukeBomb2Kind {
     /** The original {@code BombConfig} radius of the first-stage explosion, 0 for the custom bomb. */
     public int radius() {
         return switch (this) {
-            case FLEIJA -> NukeConfig.FLEIJA_RADIUS;
-            case TSAR -> NukeConfig.MAN_RADIUS;
-            case PROTOTYPE -> NukeConfig.PROTOTYPE_RADIUS;
-            case SOLINIUM -> NukeConfig.SOLINIUM_RADIUS;
-            case N2 -> NukeConfig.N2_RADIUS;
+            case FLEIJA -> HbmConfig.fleijaRadius();
+            case TSAR -> HbmConfig.manRadius();
+            case PROTOTYPE -> HbmConfig.prototypeRadius();
+            case SOLINIUM -> HbmConfig.soliniumRadius();
+            case N2 -> HbmConfig.n2Radius();
             case BALEFIRE -> NukeCustomNuke.BALEFIRE_RADIUS;
             case CUSTOM -> 0;
         };

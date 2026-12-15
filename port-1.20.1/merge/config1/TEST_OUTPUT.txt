@@ -1,0 +1,27 @@
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Result: 2313 game tests complete, all 2313 required tests passed, BUILD SUCCESSFUL in 12m 37s.
+12 new tests are in batch config1:1 (ConfigGameTests); all 2301 pre-existing tests also passed.
+No known flakes occurred in this final clean-world run (no re-run was needed).
+
+Relevant log lines (progress bars trimmed):
+[00:40:23] [Server thread/INFO] [minecraft/GameTestServer]: 2313 tests are now running!
+[00:40:31] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'config1:1' (12 tests)...
+[00:50:46] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2313 GAME TESTS COMPLETE ======================
+[00:50:46] [Server thread/INFO] [minecraft/GameTestServer]: All 2313 required tests passed :)
+[00:50:46] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+BUILD SUCCESSFUL in 12m 37s
+
+Notes:
+- The clean-world run above is the verification required by the task (run/world deleted first).
+- During development, an earlier full run (aborted by a truncated output pipe, then re-run
+  cleanly above) exposed two bugs in the new tests themselves (a double-offset
+  GameTestHelper.setBlock in the mycelium test and an over-strict emptiness assertion on
+  PrecAssRecipes.available) and the two stale Bedrock1GameTests counts (46/226 at base,
+  corrected to the HEAD values 47/227; see NOTES.md Deviations 5). All were fixed before the
+  final run; no test was weakened (the Bedrock1 assertions remain exact counts).
+- Generated artifacts verified in the run directory: run/world/serverconfig/hbm.toml (central
+  config at original defaults) and run/config/hbmConfig/hbmMachines.json (crucible entry with
+  the original info comment).

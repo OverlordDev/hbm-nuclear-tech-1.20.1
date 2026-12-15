@@ -1,6 +1,7 @@
 package com.hbm.port.block.pile;
 
 import com.hbm.port.block.pile.Channel.Kind;
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.radiation.RadiationContamination;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,14 +19,22 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 
 public final class LegacyEntity extends BlockEntity {
+    /** Non-528 fuel life ({@code TileEntityPileFuel.maxProgress} with {@code enable528} off). */
     static final int LIFE = 50000, LITHIUM = 30000;
+
+    /** {@code TileEntityPileFuel.maxProgress}: 75000 in 528 mode, 50000 otherwise. */
+    public static int life() { return HbmConfig.enable528() ? 75000 : LIFE; }
+
+    /** {@code TileEntityPileBreedingFuel.maxProgress}: 50000 in 528 mode, 30000 otherwise. */
+    public static int lithiumLife() { return HbmConfig.enable528() ? 50000 : LITHIUM; }
+
     final Kind kind;
     int progress, heat, neutrons, lastNeutrons, maxNeutrons = 10;
 
     LegacyEntity(BlockPos p, BlockState s) {
         super(PileRegistration.LEGACY.get(), p, s);
         kind = ((Channel) s.getBlock()).kind;
-        if (kind == Kind.FUEL && (s.getValue(Channel.META) & 8) != 0) progress = LIFE - 1000;
+        if (kind == Kind.FUEL && (s.getValue(Channel.META) & 8) != 0) progress = life() - 1000;
     }
 
     public void applyFan() {
@@ -50,7 +59,7 @@ public final class LegacyEntity extends BlockEntity {
             case LITHIUM -> {
                 progress += flux;
                 if (flux > 0) emit(2, 1);
-                if (progress >= LITHIUM) level.setBlockAndUpdate(worldPosition, Kind.TRITIUM.state(m));
+                if (progress >= lithiumLife()) level.setBlockAndUpdate(worldPosition, Kind.TRITIUM.state(m));
                 else if (flux != 0) setChanged();
             }
             case FUEL -> {
@@ -62,11 +71,11 @@ public final class LegacyEntity extends BlockEntity {
                     heat += reaction;
                     emit(12, Math.max(1, reaction / 4));
                 }
-                if (Mth.clamp(old * 16 / LIFE, 0, 15) != Mth.clamp(progress * 16 / LIFE, 0, 15)) {
+                if (Mth.clamp(old * 16 / life(), 0, 15) != Mth.clamp(progress * 16 / life(), 0, 15)) {
                     level.updateNeighborsAt(worldPosition, s.getBlock());
                 }
-                if ((m & 8) != 0) progress = Math.max(progress, LIFE - 1000);
-                else if (progress >= LIFE - 1000) level.setBlockAndUpdate(worldPosition, Kind.FUEL.state(m | 8));
+                if ((m & 8) != 0) progress = Math.max(progress, life() - 1000);
+                else if (progress >= life() - 1000) level.setBlockAndUpdate(worldPosition, Kind.FUEL.state(m | 8));
                 Vec3 at = Vec3.atCenterOf(worldPosition);
                 if (heat >= 1000) {
                     level.explode(null, at.x, at.y, at.z, 4, true, Level.ExplosionInteraction.BLOCK);
@@ -77,7 +86,7 @@ public final class LegacyEntity extends BlockEntity {
                     ((ServerLevel) level).sendParticles(ParticleTypes.SMOKE, at.x - 0.25 + level.random.nextDouble() * 0.5,
                             at.y + 0.5, at.z - 0.25 + level.random.nextDouble() * 0.5, 0, 0, 0.05, 0, 1);
                 }
-                if (progress >= LIFE) level.setBlockAndUpdate(worldPosition, Kind.PLUTONIUM.state(m & 7));
+                if (progress >= life()) level.setBlockAndUpdate(worldPosition, Kind.PLUTONIUM.state(m & 7));
                 else if (!isRemoved()) setChanged();
             }
             default -> { }

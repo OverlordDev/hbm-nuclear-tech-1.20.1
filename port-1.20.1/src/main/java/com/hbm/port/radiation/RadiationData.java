@@ -1,5 +1,7 @@
 package com.hbm.port.radiation;
 
+import com.hbm.port.config.HbmConfig;
+
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.nbt.CompoundTag;
@@ -55,7 +57,7 @@ public final class RadiationData extends SavedData {
     }
 
     public static float getChunk(Level level, int chunkX, int chunkZ) {
-        if (!RadiationConfig.ENABLE_CHUNK_RADIATION) return 0F;
+        if (!HbmConfig.enableChunkRads()) return 0F;
         return get(level).getChunkValue(chunkX, chunkZ);
     }
 
@@ -70,7 +72,7 @@ public final class RadiationData extends SavedData {
     }
 
     public static void setChunk(Level level, int chunkX, int chunkZ, float rad) {
-        if (!RadiationConfig.ENABLE_CHUNK_RADIATION) return;
+        if (!HbmConfig.enableChunkRads()) return;
         RadiationData data = get(level);
         data.radiation.put(ChunkPos.asLong(chunkX, chunkZ), Mth.clamp(rad, 0F, MAX_RADIATION));
         data.setDirty();
@@ -90,7 +92,7 @@ public final class RadiationData extends SavedData {
 
     /** One diffusion step, exactly the body of {@code ChunkRadiationHandlerSimple.updateSystem}. */
     public void tick() {
-        if (!RadiationConfig.ENABLE_CHUNK_RADIATION) return;
+        if (!HbmConfig.enableChunkRads()) return;
         Map<Long, Float> buff = new HashMap<>(radiation);
         radiation.clear();
 

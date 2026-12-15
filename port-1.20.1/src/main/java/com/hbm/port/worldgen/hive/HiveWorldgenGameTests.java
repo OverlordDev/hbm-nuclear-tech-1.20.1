@@ -1,6 +1,7 @@
 package com.hbm.port.worldgen.hive;
 
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.hbm.port.HbmPort;
@@ -30,15 +31,15 @@ import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
-import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
- * Contract tests for the hive worldgen: the feature type and datapack entries, the 1-in-256
- * placed-feature rarity, the overworld biome modifier, the exact 11 x 11 x 5 layout and its block
- * counts, the infested and non-infested block sets, and the original three-above/one-below ground
- * search.
+ * Contract tests for the hive worldgen: the feature type and datapack entries, the placed
+ * feature shape (the 1-in-{@code hiveSpawn} chunk roll lives in the feature itself since the
+ * config1 slice, defaulting to the former 1-in-256 rarity filter), the overworld biome
+ * modifier, the exact 11 x 11 x 5 layout and its block counts, the infested and non-infested
+ * block sets, and the original three-above/one-below ground search.
  *
  * <p>The random rolls are driven by {@link FixedRandom}, so the spawner and skull branches are
  * asserted at both ends of their range instead of relying on a seed. The nest roll (case 3 of
@@ -75,23 +76,20 @@ public class HiveWorldgenGameTests {
             helper.fail("The placed hive feature is missing or points elsewhere"); return;
         }
 
-        if (placed.placement().size() != 5) {
-            helper.fail("The hive has " + placed.placement().size() + " placement modifiers, not 5"); return;
+        if (placed.placement().size() != 4) {
+            helper.fail("The hive has " + placed.placement().size() + " placement modifiers, not 4"); return;
         }
-        if (!(placed.placement().get(0) instanceof RarityFilter)) {
-            helper.fail("The first hive modifier is not the rarity filter"); return;
+        if (!(placed.placement().get(0) instanceof InSquarePlacement)) {
+            helper.fail("The first hive modifier is not in_square (the rarity roll is in the feature)"); return;
         }
-        if (!(placed.placement().get(1) instanceof InSquarePlacement)) {
-            helper.fail("The second hive modifier is not in_square"); return;
+        if (!(placed.placement().get(1) instanceof RandomOffsetPlacement)) {
+            helper.fail("The second hive modifier is not the random offset"); return;
         }
-        if (!(placed.placement().get(2) instanceof RandomOffsetPlacement)) {
-            helper.fail("The third hive modifier is not the random offset"); return;
+        if (!(placed.placement().get(2) instanceof HeightmapPlacement)) {
+            helper.fail("The third hive modifier is not the heightmap"); return;
         }
-        if (!(placed.placement().get(3) instanceof HeightmapPlacement)) {
-            helper.fail("The fourth hive modifier is not the heightmap"); return;
-        }
-        if (!(placed.placement().get(4) instanceof BiomeFilter)) {
-            helper.fail("The fifth hive modifier is not the biome filter"); return;
+        if (!(placed.placement().get(3) instanceof BiomeFilter)) {
+            helper.fail("The fourth hive modifier is not the biome filter"); return;
         }
         helper.succeed();
     }
@@ -105,29 +103,34 @@ public class HiveWorldgenGameTests {
         }
 
         JsonArray placement = placed.getAsJsonArray("placement");
-        if (placement.size() != 5) {
-            helper.fail("The placed feature has " + placement.size() + " modifiers, not 5"); return;
+        if (placement.size() != 4) {
+            helper.fail("The placed feature has " + placement.size() + " modifiers, not 4"); return;
         }
-        JsonObject rarity = placement.get(0).getAsJsonObject();
-        if (!"minecraft:rarity_filter".equals(rarity.get("type").getAsString())
-                || rarity.get("chance").getAsInt() != GlyphidHiveFeature.RARITY_CHUNKS) {
-            helper.fail("The hive rarity is not the original 1/256 per chunk"); return;
+        // The 1-in-hiveSpawn chunk roll moved into GlyphidHiveFeature.shouldGenerate (config1);
+        // at the default 256 it is exactly the former rarity_filter chance asserted here before.
+        if (GlyphidHiveFeature.RARITY_CHUNKS != 256) {
+            helper.fail("The hive default rarity is not the original 1/256 per chunk"); return;
         }
-        if (!"minecraft:in_square".equals(placement.get(1).getAsJsonObject().get("type").getAsString())) {
+        for (JsonElement modifier : placement) {
+            if ("minecraft:rarity_filter".equals(modifier.getAsJsonObject().get("type").getAsString())) {
+                helper.fail("The placed feature still carries a rarity_filter"); return;
+            }
+        }
+        if (!"minecraft:in_square".equals(placement.get(0).getAsJsonObject().get("type").getAsString())) {
             helper.fail("The hive is not placed in square"); return;
         }
-        JsonObject offset = placement.get(2).getAsJsonObject();
+        JsonObject offset = placement.get(1).getAsJsonObject();
         if (!"minecraft:random_offset".equals(offset.get("type").getAsString())
                 || offset.getAsJsonObject("xz_spread").get("value").getAsInt() != 8
                 || offset.getAsJsonObject("y_spread").get("value").getAsInt() != 0) {
             helper.fail("The original +8 x/z population offset is not kept"); return;
         }
-        JsonObject height = placement.get(3).getAsJsonObject();
+        JsonObject height = placement.get(2).getAsJsonObject();
         if (!"minecraft:heightmap".equals(height.get("type").getAsString())
                 || !"WORLD_SURFACE_WG".equals(height.get("heightmap").getAsString())) {
             helper.fail("The hive does not use the world-surface heightmap"); return;
         }
-        if (!"minecraft:biome".equals(placement.get(4).getAsJsonObject().get("type").getAsString())) {
+        if (!"minecraft:biome".equals(placement.get(3).getAsJsonObject().get("type").getAsString())) {
             helper.fail("The hive has no biome filter"); return;
         }
 

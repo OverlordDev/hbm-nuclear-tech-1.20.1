@@ -42,18 +42,26 @@ public final class RtgPellets {
         ACTINIUM("pellet_rtg_actinium", 20, 21.8F, HalfLifeType.MEDIUM, DepletedRtgMaterial.LEAD),
         AMERICIUM("pellet_rtg_americium", 20, 4.7F, HalfLifeType.LONG, DepletedRtgMaterial.NEPTUNIUM),
         POLONIUM("pellet_rtg_polonium", 50, 138.0F, HalfLifeType.SHORT, DepletedRtgMaterial.LEAD),
-        GOLD("pellet_rtg_gold", 200, 2.7F, HalfLifeType.SHORT, DepletedRtgMaterial.MERCURY),
-        LEAD("pellet_rtg_lead", 600, 0.3F, HalfLifeType.SHORT, DepletedRtgMaterial.BISMUTH);
+        GOLD("pellet_rtg_gold", 200, 100, 2.7F, HalfLifeType.SHORT, DepletedRtgMaterial.MERCURY),
+        LEAD("pellet_rtg_lead", 600, 200, 0.3F, HalfLifeType.SHORT, DepletedRtgMaterial.BISMUTH);
 
         public final String id;
+        /** Decay-mode heat ({@code ModItems} with {@code VersatileConfig.rtgDecay()} on). */
         public final int heat;
+        /** Heat with decay off; only gold (100) and lead (200) differ, per the original conditional. */
+        public final int heatNoDecay;
         public final float halfLife;
         public final HalfLifeType halfLifeType;
         public final DepletedRtgMaterial decay;
 
         Pellet(String id, int heat, float halfLife, HalfLifeType halfLifeType, DepletedRtgMaterial decay) {
+            this(id, heat, heat, halfLife, halfLifeType, decay);
+        }
+
+        Pellet(String id, int heat, int heatNoDecay, float halfLife, HalfLifeType halfLifeType, DepletedRtgMaterial decay) {
             this.id = id;
             this.heat = heat;
+            this.heatNoDecay = heatNoDecay;
             this.halfLife = halfLife;
             this.halfLifeType = halfLifeType;
             this.decay = decay;

@@ -2,8 +2,9 @@ package com.hbm.port.pollution;
 
 /**
  * Compile-time replacement for the pollution half of {@code com.hbm.config.RadiationConfig} and
- * {@code com.hbm.config.MobConfig}. The port has no configuration file yet, so the runtime
- * defaults of the original Forge configuration are kept as constants.
+ * {@code com.hbm.config.MobConfig}. Since the config1 slice the runtime values are read from
+ * {@code com.hbm.port.config.HbmConfig} ({@code hbm.toml}); these constants remain as the
+ * documented original defaults (and {@link #MAX_POLLUTION}, which is not a config value).
  *
  * <p>{@code MobConfig.pollutionMult} is initialised to {@code 3} in the field declaration but is
  * replaced by {@code createConfigDouble(..., 1)} during pre-init, so the value a running 1.7.10

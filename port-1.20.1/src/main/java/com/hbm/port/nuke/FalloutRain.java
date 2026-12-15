@@ -1,5 +1,6 @@
 package com.hbm.port.nuke;
 
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.radiation.RadiationData;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -58,7 +59,7 @@ public class FalloutRain extends Entity {
             SynchedEntityData.defineId(FalloutRain.class, EntityDataSerializers.INT);
 
     private boolean firstTick = true;
-    private int tickDelay = NukeConfig.FALLOUT_DELAY;
+    private int tickDelay = HbmConfig.falloutDelay();
     private final List<Long> chunksToProcess = new ArrayList<>();
     private final List<Long> outerChunksToProcess = new ArrayList<>();
     private final ForcedChunkTicket chunkTicket = new ForcedChunkTicket(this);
@@ -86,9 +87,9 @@ public class FalloutRain extends Entity {
         }
 
         if (this.tickDelay == 0) {
-            this.tickDelay = NukeConfig.FALLOUT_DELAY;
+            this.tickDelay = HbmConfig.falloutDelay();
 
-            while (System.currentTimeMillis() < start + NukeConfig.MK5_BUDGET_MS) {
+            while (System.currentTimeMillis() < start + HbmConfig.mk5()) {
                 if (!this.chunksToProcess.isEmpty()) {
                     long chunkPos = this.chunksToProcess.remove(this.chunksToProcess.size() - 1);
                     this.processChunk(ChunkPos.getX(chunkPos), ChunkPos.getZ(chunkPos), true);
@@ -245,7 +246,7 @@ public class FalloutRain extends Entity {
         this.setScale(tag.getInt("scale"));
         this.readChunks(tag.getLongArray("chunks"), this.chunksToProcess);
         this.readChunks(tag.getLongArray("outerChunks"), this.outerChunksToProcess);
-        this.tickDelay = tag.contains("tickDelay") ? tag.getInt("tickDelay") : NukeConfig.FALLOUT_DELAY;
+        this.tickDelay = tag.contains("tickDelay") ? tag.getInt("tickDelay") : HbmConfig.falloutDelay();
         this.firstTick = !tag.contains("firstTick") || tag.getBoolean("firstTick");
     }
 

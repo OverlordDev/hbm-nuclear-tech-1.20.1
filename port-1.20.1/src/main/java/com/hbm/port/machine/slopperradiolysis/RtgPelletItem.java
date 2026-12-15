@@ -1,5 +1,6 @@
 package com.hbm.port.machine.slopperradiolysis;
 
+import com.hbm.port.config.HbmConfig;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -14,28 +15,43 @@ import net.minecraft.world.level.Level;
  * Port of {@code com.hbm.items.machine.ItemRTGPellet}: a heat source for the radiolysis chamber.
  *
  * <p>The heat is an item property, the stack size is 1 and the decay counter lives in the original
- * {@code PELLET_DEPLETION} long tag. {@code ItemRTGPellet.getScaledPower} only applies when the
- * {@code scaleRTGPower} config is enabled (default off), so the port always uses the full heat. The
- * {@code rtgDecay} config defaults to on, which is why gold and lead keep their decay-enabled heat
- * values (200 and 600) and every pellet gets its original lifespan. The "did you know" chat message
- * of the plain Pu-238 pellet is not ported.</p>
+ * {@code PELLET_DEPLETION} long tag. The RTG config gates are wired through
+ * {@code com.hbm.port.config.HbmConfig} with the original semantics: {@code scaleRTGPower()}
+ * (528 mode or {@code 9.00_scaleRTGPower}, default off) scales the power by the remaining
+ * lifespan, and {@code rtgDecay()} (528 mode or {@code 9.01_doRTGsDecay}, default on) controls
+ * both the decay itself and the gold/lead heat values (200/600 with decay, 100/200 without,
+ * exactly the original {@code ModItems} conditional). The "did you know" chat message of the
+ * plain Pu-238 pellet is not ported.</p>
  */
 public class RtgPelletItem extends Item {
     public static final String TAG_DEPLETION = "PELLET_DEPLETION";
 
     private final short heat;
+    private final short heatNoDecay;
     private final long lifespan;
     @Nullable private final RtgPelletDepletedItem.DepletedRtgMaterial decayMaterial;
 
     public RtgPelletItem(Properties properties, int heat, @Nullable RtgPelletDepletedItem.DepletedRtgMaterial decayMaterial,
             long lifespan) {
+        this(properties, heat, heat, decayMaterial, lifespan);
+    }
+
+    public RtgPelletItem(Properties properties, int heat, int heatNoDecay,
+            @Nullable RtgPelletDepletedItem.DepletedRtgMaterial decayMaterial, long lifespan) {
         super(properties);
         this.heat = (short) heat;
+        this.heatNoDecay = (short) heatNoDecay;
         this.decayMaterial = decayMaterial;
         this.lifespan = decayMaterial == null ? 0L : lifespan;
     }
 
+    /** {@code ItemRTGPellet.getHeat} at the current config: gold/lead drop to 100/200 when decay is off. */
     public short heat() {
+        return HbmConfig.rtgDecay() ? this.heat : this.heatNoDecay;
+    }
+
+    /** The stored decay-mode heat, before the no-decay config value is applied. */
+    public short decayHeat() {
         return this.heat;
     }
 
@@ -66,17 +82,26 @@ public class RtgPelletItem extends Item {
         stack.getOrCreateTag().putLong(TAG_DEPLETION, Math.max(this.lifespan(stack) - 1L, 0L));
     }
 
-    /** {@code RTGUtil.updateRTGs}: the updated stack, or the depleted item once the life is used up. */
+    /**
+     * {@code ItemRTGPellet.handleDecay}: with RTG decay off the pellet never depletes and is
+     * never replaced; otherwise the updated stack, or the depleted item once the life is used up.
+     */
     public ItemStack update(ItemStack stack) {
-        if (!this.decays()) return stack;
+        if (!this.decays() || !HbmConfig.rtgDecay()) return stack;
         if (this.lifespan(stack) <= 0L) return this.decayItem();
         this.decay(stack);
         return stack;
     }
 
-    /** {@code RTGUtil.getPower}: the full pellet heat, the decay scaling config defaults to off. */
+    /**
+     * {@code RTGUtil.getPower}: scaled by the remaining lifespan when
+     * {@code VersatileConfig.scaleRTGPower()} holds ({@code ItemRTGPellet.getScaledPower}:
+     * {@code ceil(heat * lifespan / maxLifespan)}), otherwise the full effective heat.
+     */
     public int power(ItemStack stack) {
-        return this.heat;
+        int heat = this.heat();
+        if (!this.decays() || !HbmConfig.scaleRTGPower()) return heat;
+        return (short) Math.ceil(heat * ((double) this.lifespan(stack) / (double) Math.max(this.lifespan, 1L)));
     }
 
     @Override

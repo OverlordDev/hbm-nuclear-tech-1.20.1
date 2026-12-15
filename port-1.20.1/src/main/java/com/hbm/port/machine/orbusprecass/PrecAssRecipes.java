@@ -2,6 +2,7 @@ package com.hbm.port.machine.orbusprecass;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.circuit.CircuitType;
@@ -32,13 +33,15 @@ import net.minecraft.world.item.Items;
  * recipes ({@code plate_cast_saturnite}, {@code saturnite_mechanism} and
  * {@code parts_legendary_tier2}). {@link #SKIPPED} is therefore empty.</p>
  *
- * <p>The 528 recipes behave like {@code GeneralConfig.enable528 = false}: they are built but hidden
- * until {@link #ENABLE_528} is set, which is the port's stand-in for the original config toggle.
- * The expensive-mode alternates of the two orbital recipes are irrelevant because those recipes are
- * not ported at all.</p>
+ * <p>The 528 recipes behave like {@code GeneralConfig.enable528 = false} at the default: they
+ * are built but hidden until either the legacy stand-in {@link #ENABLE_528} or the central
+ * {@code HbmConfig.enable528()} (the {@code enable528Mode} option of {@code hbm.toml}) is set.
+ * The expensive-mode chance/reclaim alternates of the pairs are baked into the ported tables
+ * at their non-expensive values, so {@code enableExpensiveMode} does not change them (see the
+ * config1 NOTES for the original per-pair values that would need storing).</p>
  */
 public final class PrecAssRecipes {
-    /** Port stand-in for {@code GeneralConfig.enable528}; the original default is {@code false}. */
+    /** Legacy stand-in for {@code GeneralConfig.enable528}; the central toggle is {@code HbmConfig.enable528()}. */
     public static boolean ENABLE_528 = false;
 
     /** Original recipes that cannot be expressed with the ported items, in registration order. */
@@ -55,7 +58,7 @@ public final class PrecAssRecipes {
         String actual = pool == null ? "" : pool;
         List<PrecAssRecipe> result = new ArrayList<>();
         for (PrecAssRecipe recipe : ALL) {
-            if (recipe.enable528() && !ENABLE_528) continue;
+            if (recipe.enable528() && !ENABLE_528 && !HbmConfig.enable528()) continue;
             if (recipe.pool() != null && !recipe.pool().equals(actual)) continue;
             result.add(recipe);
         }

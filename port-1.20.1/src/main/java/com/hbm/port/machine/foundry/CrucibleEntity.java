@@ -1,9 +1,13 @@
 package com.hbm.port.machine.foundry;
 
+import com.google.gson.JsonObject;
+import com.google.gson.stream.JsonWriter;
 import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.api.tile.IHeatSource;
+import com.hbm.port.config.IConfigurableMachine;
 import com.hbm.port.pollution.PollutionHandler;
 import com.hbm.port.pollution.PollutionSources;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -36,14 +40,40 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
 /**
  * Port of {@code com.hbm.tileentity.machine.TileEntityCrucible}. Heat, smelting, alloying,
  * the molten buffers, pouring, NBT and the original slot layout are kept. Pollution, particles
- * and the aux-particle network are intentionally absent, as are the config-file hooks.
+ * and the aux-particle network are intentionally absent. The original
+ * {@code IConfigurableMachine} hooks are ported ({@code crucible} entry of
+ * {@code hbmMachines.json}, see {@code MachineDynConfig}).
  */
-public class CrucibleEntity extends BlockEntity implements WorldlyContainer, MenuProvider, FoundryAcceptor {
+public class CrucibleEntity extends BlockEntity implements WorldlyContainer, MenuProvider, FoundryAcceptor, IConfigurableMachine {
     public static int recipeZCapacity = MoltenShapes.BLOCK.q(16);
     public static int wasteZCapacity = MoltenShapes.BLOCK.q(16);
     public static int processTime = 20_000;
     public static double diffusion = 0.25D;
     public static int maxHeat = 100_000;
+
+    @Override public String getConfigName() { return "crucible"; }
+
+    @Override public void readIfPresent(JsonObject obj) { readMachineConfig(obj); }
+
+    @Override public void writeConfig(JsonWriter writer) throws IOException { writeMachineConfig(writer); }
+
+    /** {@code TileEntityCrucible.readIfPresent}: the exact original keys over the static fields. */
+    public static void readMachineConfig(JsonObject obj) {
+        recipeZCapacity = IConfigurableMachine.grab(obj, "I:recipeCapacity", recipeZCapacity);
+        wasteZCapacity = IConfigurableMachine.grab(obj, "I:wasteCapacity", wasteZCapacity);
+        processTime = IConfigurableMachine.grab(obj, "I:processHeat", processTime);
+        diffusion = IConfigurableMachine.grab(obj, "D:diffusion", diffusion);
+        maxHeat = IConfigurableMachine.grab(obj, "I:heatCap", maxHeat);
+    }
+
+    /** {@code TileEntityCrucible.writeConfig}: the exact original keys over the static fields. */
+    public static void writeMachineConfig(JsonWriter writer) throws IOException {
+        writer.name("I:recipeCapacity").value(recipeZCapacity);
+        writer.name("I:wasteCapacity").value(wasteZCapacity);
+        writer.name("I:processHeat").value(processTime);
+        writer.name("D:diffusion").value(diffusion);
+        writer.name("I:heatCap").value(maxHeat);
+    }
 
     public int heat;
     public int progress;
