@@ -1,0 +1,30 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 401,
+      "CustomModelData": 401
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_bismuth",
+      "count": 2
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_tantalium",
+      "count": 2
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_gold",
+      "count": 6
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":209,\"CustomModelData\":209}"
+    }
+  ]
+}

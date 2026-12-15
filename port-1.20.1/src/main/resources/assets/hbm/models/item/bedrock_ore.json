@@ -33,6 +33,906 @@
         "custom_model_data": 5
       },
       "model": "hbm:item/bedrock_ore_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 16
+      },
+      "model": "hbm:item/bedrock_ore_base_roasted_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 17
+      },
+      "model": "hbm:item/bedrock_ore_base_roasted_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 18
+      },
+      "model": "hbm:item/bedrock_ore_base_roasted_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 19
+      },
+      "model": "hbm:item/bedrock_ore_base_roasted_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 20
+      },
+      "model": "hbm:item/bedrock_ore_base_roasted_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 21
+      },
+      "model": "hbm:item/bedrock_ore_base_roasted_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 32
+      },
+      "model": "hbm:item/bedrock_ore_base_washed_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 33
+      },
+      "model": "hbm:item/bedrock_ore_base_washed_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 34
+      },
+      "model": "hbm:item/bedrock_ore_base_washed_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 35
+      },
+      "model": "hbm:item/bedrock_ore_base_washed_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 36
+      },
+      "model": "hbm:item/bedrock_ore_base_washed_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 37
+      },
+      "model": "hbm:item/bedrock_ore_base_washed_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 48
+      },
+      "model": "hbm:item/bedrock_ore_primary_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 49
+      },
+      "model": "hbm:item/bedrock_ore_primary_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 50
+      },
+      "model": "hbm:item/bedrock_ore_primary_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 51
+      },
+      "model": "hbm:item/bedrock_ore_primary_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 52
+      },
+      "model": "hbm:item/bedrock_ore_primary_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 53
+      },
+      "model": "hbm:item/bedrock_ore_primary_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 64
+      },
+      "model": "hbm:item/bedrock_ore_primary_roasted_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 65
+      },
+      "model": "hbm:item/bedrock_ore_primary_roasted_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 66
+      },
+      "model": "hbm:item/bedrock_ore_primary_roasted_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 67
+      },
+      "model": "hbm:item/bedrock_ore_primary_roasted_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 68
+      },
+      "model": "hbm:item/bedrock_ore_primary_roasted_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 69
+      },
+      "model": "hbm:item/bedrock_ore_primary_roasted_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 80
+      },
+      "model": "hbm:item/bedrock_ore_primary_sulfuric_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 81
+      },
+      "model": "hbm:item/bedrock_ore_primary_sulfuric_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 82
+      },
+      "model": "hbm:item/bedrock_ore_primary_sulfuric_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 83
+      },
+      "model": "hbm:item/bedrock_ore_primary_sulfuric_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 84
+      },
+      "model": "hbm:item/bedrock_ore_primary_sulfuric_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 85
+      },
+      "model": "hbm:item/bedrock_ore_primary_sulfuric_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 96
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosulfuric_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 97
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosulfuric_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 98
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosulfuric_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 99
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosulfuric_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 100
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosulfuric_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 101
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosulfuric_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 112
+      },
+      "model": "hbm:item/bedrock_ore_primary_solvent_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 113
+      },
+      "model": "hbm:item/bedrock_ore_primary_solvent_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 114
+      },
+      "model": "hbm:item/bedrock_ore_primary_solvent_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 115
+      },
+      "model": "hbm:item/bedrock_ore_primary_solvent_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 116
+      },
+      "model": "hbm:item/bedrock_ore_primary_solvent_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 117
+      },
+      "model": "hbm:item/bedrock_ore_primary_solvent_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 128
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosolvent_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 129
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosolvent_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 130
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosolvent_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 131
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosolvent_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 132
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosolvent_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 133
+      },
+      "model": "hbm:item/bedrock_ore_primary_nosolvent_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 144
+      },
+      "model": "hbm:item/bedrock_ore_primary_rad_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 145
+      },
+      "model": "hbm:item/bedrock_ore_primary_rad_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 146
+      },
+      "model": "hbm:item/bedrock_ore_primary_rad_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 147
+      },
+      "model": "hbm:item/bedrock_ore_primary_rad_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 148
+      },
+      "model": "hbm:item/bedrock_ore_primary_rad_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 149
+      },
+      "model": "hbm:item/bedrock_ore_primary_rad_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 160
+      },
+      "model": "hbm:item/bedrock_ore_primary_norad_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 161
+      },
+      "model": "hbm:item/bedrock_ore_primary_norad_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 162
+      },
+      "model": "hbm:item/bedrock_ore_primary_norad_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 163
+      },
+      "model": "hbm:item/bedrock_ore_primary_norad_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 164
+      },
+      "model": "hbm:item/bedrock_ore_primary_norad_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 165
+      },
+      "model": "hbm:item/bedrock_ore_primary_norad_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 176
+      },
+      "model": "hbm:item/bedrock_ore_primary_first_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 177
+      },
+      "model": "hbm:item/bedrock_ore_primary_first_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 178
+      },
+      "model": "hbm:item/bedrock_ore_primary_first_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 179
+      },
+      "model": "hbm:item/bedrock_ore_primary_first_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 180
+      },
+      "model": "hbm:item/bedrock_ore_primary_first_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 181
+      },
+      "model": "hbm:item/bedrock_ore_primary_first_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 192
+      },
+      "model": "hbm:item/bedrock_ore_primary_second_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 193
+      },
+      "model": "hbm:item/bedrock_ore_primary_second_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 194
+      },
+      "model": "hbm:item/bedrock_ore_primary_second_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 195
+      },
+      "model": "hbm:item/bedrock_ore_primary_second_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 196
+      },
+      "model": "hbm:item/bedrock_ore_primary_second_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 197
+      },
+      "model": "hbm:item/bedrock_ore_primary_second_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 208
+      },
+      "model": "hbm:item/bedrock_ore_crumbs_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 209
+      },
+      "model": "hbm:item/bedrock_ore_crumbs_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 210
+      },
+      "model": "hbm:item/bedrock_ore_crumbs_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 211
+      },
+      "model": "hbm:item/bedrock_ore_crumbs_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 212
+      },
+      "model": "hbm:item/bedrock_ore_crumbs_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 213
+      },
+      "model": "hbm:item/bedrock_ore_crumbs_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 224
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_byproduct_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 225
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_byproduct_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 226
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_byproduct_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 227
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_byproduct_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 228
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_byproduct_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 229
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_byproduct_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 240
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_roasted_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 241
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_roasted_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 242
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_roasted_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 243
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_roasted_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 244
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_roasted_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 245
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_roasted_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 256
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_arc_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 257
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_arc_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 258
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_arc_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 259
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_arc_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 260
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_arc_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 261
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_arc_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 272
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_washed_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 273
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_washed_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 274
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_washed_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 275
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_washed_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 276
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_washed_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 277
+      },
+      "model": "hbm:item/bedrock_ore_sulfuric_washed_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 288
+      },
+      "model": "hbm:item/bedrock_ore_solvent_byproduct_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 289
+      },
+      "model": "hbm:item/bedrock_ore_solvent_byproduct_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 290
+      },
+      "model": "hbm:item/bedrock_ore_solvent_byproduct_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 291
+      },
+      "model": "hbm:item/bedrock_ore_solvent_byproduct_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 292
+      },
+      "model": "hbm:item/bedrock_ore_solvent_byproduct_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 293
+      },
+      "model": "hbm:item/bedrock_ore_solvent_byproduct_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 304
+      },
+      "model": "hbm:item/bedrock_ore_solvent_roasted_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 305
+      },
+      "model": "hbm:item/bedrock_ore_solvent_roasted_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 306
+      },
+      "model": "hbm:item/bedrock_ore_solvent_roasted_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 307
+      },
+      "model": "hbm:item/bedrock_ore_solvent_roasted_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 308
+      },
+      "model": "hbm:item/bedrock_ore_solvent_roasted_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 309
+      },
+      "model": "hbm:item/bedrock_ore_solvent_roasted_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 320
+      },
+      "model": "hbm:item/bedrock_ore_solvent_arc_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 321
+      },
+      "model": "hbm:item/bedrock_ore_solvent_arc_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 322
+      },
+      "model": "hbm:item/bedrock_ore_solvent_arc_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 323
+      },
+      "model": "hbm:item/bedrock_ore_solvent_arc_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 324
+      },
+      "model": "hbm:item/bedrock_ore_solvent_arc_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 325
+      },
+      "model": "hbm:item/bedrock_ore_solvent_arc_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 336
+      },
+      "model": "hbm:item/bedrock_ore_solvent_washed_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 337
+      },
+      "model": "hbm:item/bedrock_ore_solvent_washed_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 338
+      },
+      "model": "hbm:item/bedrock_ore_solvent_washed_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 339
+      },
+      "model": "hbm:item/bedrock_ore_solvent_washed_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 340
+      },
+      "model": "hbm:item/bedrock_ore_solvent_washed_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 341
+      },
+      "model": "hbm:item/bedrock_ore_solvent_washed_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 352
+      },
+      "model": "hbm:item/bedrock_ore_rad_byproduct_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 353
+      },
+      "model": "hbm:item/bedrock_ore_rad_byproduct_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 354
+      },
+      "model": "hbm:item/bedrock_ore_rad_byproduct_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 355
+      },
+      "model": "hbm:item/bedrock_ore_rad_byproduct_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 356
+      },
+      "model": "hbm:item/bedrock_ore_rad_byproduct_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 357
+      },
+      "model": "hbm:item/bedrock_ore_rad_byproduct_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 368
+      },
+      "model": "hbm:item/bedrock_ore_rad_roasted_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 369
+      },
+      "model": "hbm:item/bedrock_ore_rad_roasted_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 370
+      },
+      "model": "hbm:item/bedrock_ore_rad_roasted_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 371
+      },
+      "model": "hbm:item/bedrock_ore_rad_roasted_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 372
+      },
+      "model": "hbm:item/bedrock_ore_rad_roasted_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 373
+      },
+      "model": "hbm:item/bedrock_ore_rad_roasted_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 384
+      },
+      "model": "hbm:item/bedrock_ore_rad_arc_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 385
+      },
+      "model": "hbm:item/bedrock_ore_rad_arc_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 386
+      },
+      "model": "hbm:item/bedrock_ore_rad_arc_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 387
+      },
+      "model": "hbm:item/bedrock_ore_rad_arc_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 388
+      },
+      "model": "hbm:item/bedrock_ore_rad_arc_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 389
+      },
+      "model": "hbm:item/bedrock_ore_rad_arc_crystal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 400
+      },
+      "model": "hbm:item/bedrock_ore_rad_washed_light"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 401
+      },
+      "model": "hbm:item/bedrock_ore_rad_washed_heavy"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 402
+      },
+      "model": "hbm:item/bedrock_ore_rad_washed_rare"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 403
+      },
+      "model": "hbm:item/bedrock_ore_rad_washed_actinide"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 404
+      },
+      "model": "hbm:item/bedrock_ore_rad_washed_nonmetal"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 405
+      },
+      "model": "hbm:item/bedrock_ore_rad_washed_crystal"
     }
   ]
 }

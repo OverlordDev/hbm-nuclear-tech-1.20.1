@@ -38,7 +38,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * recipe those slices skipped solely for those fluids. Amounts follow the original registration
  * maths on the port's constructor trait table where a fluid has one, and on the original
  * {@code registerCalculatedFuel} values where it does not (see {@code merge/pyrofluids1/NOTES.md}).
- * The 30 bedrock-ore pyro entries stay skipped: {@code ItemBedrockOreNew} is not ported.
+ * The 30 bedrock-ore pyro entries were ported by the later bedrock1 slice (70 loaded, 0 skipped).
  */
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -357,21 +357,30 @@ public class PyroFluids1GameTests {
     @GameTest(template = "empty", batch = "pyrofluids1")
     public static void loadedAndSkippedCountsAreExact(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        expectCount(helper, level, PyroCokerRegistration.PYRO_OVEN_TYPE.get(), 40, "pyro_oven");
+        expectCount(helper, level, PyroCokerRegistration.PYRO_OVEN_TYPE.get(), 70, "pyro_oven");
         expectCount(helper, level, PyroCokerRegistration.COKER_TYPE.get(), 33, "coker");
         expectCount(helper, level, CrackerRegistration.CRACKING_TYPE.get(), 12, "cracking");
         expectCount(helper, level, FractionRegistration.FRACTION_TYPE.get(), 19, "fraction");
         expectCount(helper, level, RefineryRegistration.REFINERY_TYPE.get(), 4, "refinery");
         expectCount(helper, level, LiquefactorRegistration.LIQUEFACTOR_TYPE.get(), 34, "liquefactor");
         expectCount(helper, level, LiquefactorRegistration.SOLIDIFIER_TYPE.get(), 47, "solidifier");
-        // The 30 bedrock-ore pyro entries are the only remaining pyro skips: ItemBedrockOreNew
-        // (156 grade/type variants across six machines) is not ported, so no pyro recipe may
-        // accept the BASE bedrock ore item the slopper produces.
-        ItemStack bedrockBase = new ItemStack(SlopperRadiolysisRegistration.BEDROCK_ORE.get());
+        // The 30 bedrock-ore pyro entries (bedrock1 slice): BASE light roasts into BASE_ROASTED
+        // light + 50 mB VITRIOL in 10 ticks, and no other pyro recipe accepts that variant.
+        ItemStack bedrockBase = com.hbm.port.machine.slopperradiolysis.BedrockOreItem.make(
+                com.hbm.port.machine.slopperradiolysis.BedrockOreGrade.BASE,
+                com.hbm.port.machine.slopperradiolysis.BedrockOreType.LIGHT_METAL);
+        int bedrockMatches = 0;
         for (Recipe<?> recipe : level.getRecipeManager().getRecipes()) {
             if (recipe instanceof PyroOvenRecipe pyro && pyro.hasInputItem() && pyro.inputItem().test(bedrockBase)) {
-                helper.fail("A bedrock-ore pyro recipe was invented without ItemBedrockOreNew: " + pyro.getId()); return;
+                bedrockMatches++;
+                if (pyro.duration() != 10 || pyro.outputFluid() == null
+                        || pyro.outputFluid().fluid() != HbmFluids.VITRIOL || pyro.outputFluid().amount() != 50) {
+                    helper.fail("The BASE light bedrock roast is not 10 t -> roasted + 50 VITRIOL: " + pyro.getId()); return;
+                }
             }
+        }
+        if (bedrockMatches != 1) {
+            helper.fail("Expected exactly one pyro recipe for BASE light bedrock ore, found " + bedrockMatches); return;
         }
         helper.succeed();
     }

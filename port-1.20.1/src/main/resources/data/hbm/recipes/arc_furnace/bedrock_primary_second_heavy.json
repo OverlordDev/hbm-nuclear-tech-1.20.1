@@ -1,0 +1,21 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 193,
+      "CustomModelData": 193
+    }
+  },
+  "fluid": [
+    {
+      "material": "Tungsten",
+      "amount": 144
+    },
+    {
+      "material": "Lead",
+      "amount": 360
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 209,
+      "CustomModelData": 209
+    }
+  },
+  "output1": [
+    "Tungsten",
+    144
+  ],
+  "output2": [
+    "Lead",
+    144
+  ],
+  "duration": 20
+}

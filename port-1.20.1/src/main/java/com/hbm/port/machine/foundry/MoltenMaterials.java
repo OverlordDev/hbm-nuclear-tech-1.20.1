@@ -21,7 +21,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * provided: the {@code forge:<shape>/<material>} item tags, plus the few fixed {@code MatDistribution}
  * entries whose tags do not exist (coal, charcoal, flux powder, slag ingot).
  *
- * <p>Only the materials referenced by {@code CrucibleRecipes} are defined. No metal is invented.</p>
+ * <p>Only the materials referenced by {@code CrucibleRecipes} are defined, plus the smeltable
+ * bedrock-ore outputs {@code ItemBedrockOreNew.toFluid} produces (bedrock1 slice). No metal is
+ * invented.</p>
  */
 public final class MoltenMaterials {
     private static final Map<Integer, MoltenMaterial> BY_ID = new LinkedHashMap<>();
@@ -63,6 +65,25 @@ public final class MoltenMaterials {
     public static final MoltenMaterial SCHRABIDIUM = smeltable(12626, "Schrabidium", "schrabidium", 0x32FFFF, 0x005C5C, 0x32FFFF);
     public static final MoltenMaterial STRONTIUM = smeltable(3800, "Strontium", "strontium", 0xF1E8BA, 0x271E00, 0xCAC193);
     public static final MoltenMaterial CALCIUM = smeltable(2000, "Calcium", "calcium", 0xCFCFA6, 0x747F6E, 0xB7B784);
+    // Bedrock-ore outputs (ItemBedrockOreNew.toFluid), original Mats ids/colours/behaviour.
+    public static final MoltenMaterial GOLD = smeltable(7900, "Gold", "gold", 0xFFFF8B, 0xC26E00, 0xE8D754);
+    public static final MoltenMaterial LEAD = smeltable(8200, "Lead", "lead", 0xA6A6B2, 0x03030F, 0x646470);
+    public static final MoltenMaterial BERYLLIUM = smeltable(400, "Beryllium", "beryllium", 0xB2B2A6, 0x0F0F03, 0xAE9572);
+    public static final MoltenMaterial TANTALUM = smeltable(7300, "Tantalum", "tantalum", 0xFFFFFF, 0x1D1D36, 0xA89B74);
+    public static final MoltenMaterial BORON = smeltable(500, "Boron", "boron", 0xBDC8D2, 0x29343E, 0xAD72AE);
+    public static final MoltenMaterial BORAX = smeltable(501, "Borax", "borax", 0xFFFFFF, 0x946E23, 0xFFECC6);
+    public static final MoltenMaterial LANTHANUM = smeltable(5700, "Lanthanum", "lanthanium", 0xC8E0E0, 0x3B5353, 0xA1B9B9);
+    public static final MoltenMaterial NIOBIUM = smeltable(4100, "Niobium", "niobium", 0xB76EC9, 0x2F2D42, 0xD576B1);
+    public static final MoltenMaterial NEODYMIUM = smeltable(6000, "Neodymium", "neodymium", 0xE6E6B6, 0x1C1C00, 0x8F8F5F);
+    public static final MoltenMaterial ZIRCONIUM = smeltable(4000, "Zirconium", "zirconium", 0xE3DCBE, 0x3E3719, 0xADA688);
+    public static final MoltenMaterial URANIUM = smeltable(9200, "Uranium", "uranium", 0xC1C7BD, 0x2B3227, 0x9AA196);
+    public static final MoltenMaterial THORIUM232 = smeltable(9032, "Thorium232", "thorium", 0xBF825F, 0x1C0000, 0xBF825F);
+    public static final MoltenMaterial RADIUM226 = smeltable(8826, "Radium226", "radium", 0xFCFCFC, 0xADBFBA, 0xE9FAF6);
+    public static final MoltenMaterial POLONIUM210 = smeltable(8410, "Polonium210", "polonium", 0x968779, 0x3D1509, 0x715E4A);
+    public static final MoltenMaterial LITHIUM = smeltable(300, "Lithium", "lithium", 0xFFFFFF, 0x818181, 0xD6D6D6);
+    public static final MoltenMaterial SODIUM = smeltable(1100, "Sodium", "sodium", 0xD3BF9E, 0x3A5A6B, 0x7E9493);
+    public static final MoltenMaterial SILICON = smeltable(1400, "Silicon", "silicon", 0xD1D7DF, 0x1A1A3D, 0x878B9E);
+    public static final MoltenMaterial ASBESTOS = smeltable(1401, "Asbestos", "asbestos", 0xD8D9CF, 0x616258, 0xB0B3A8);
 
     private MoltenMaterials() { }
 

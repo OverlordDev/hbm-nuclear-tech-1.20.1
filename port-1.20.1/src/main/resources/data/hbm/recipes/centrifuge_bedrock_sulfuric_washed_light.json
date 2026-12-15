@@ -1,0 +1,30 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 272,
+      "CustomModelData": 272
+    }
+  },
+  "outputs": [
+    {
+      "item": "hbm:bedrock_ore_fragment_ilmenite",
+      "count": 6
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_bauxite",
+      "count": 9
+    },
+    {
+      "item": "hbm:bedrock_ore_fragment_cryolite",
+      "count": 3
+    },
+    {
+      "item": "hbm:bedrock_ore",
+      "count": 1,
+      "nbt": "{\"BedrockOreVariant\":208,\"CustomModelData\":208}"
+    }
+  ]
+}

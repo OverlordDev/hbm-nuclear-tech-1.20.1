@@ -1,5 +1,6 @@
 package com.hbm.port.block.legacy3;
 
+import com.hbm.port.machine.slopperradiolysis.BedrockOreItem;
 import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -40,7 +41,7 @@ public class Legacy3PatternMatcher {
                 }
             }
         }
-        this.modes[index] = MODE_WILDCARD;
+        this.modes[index] = stack.getItem() instanceof BedrockOreItem ? MODE_BEDROCK : MODE_WILDCARD;
     }
 
     public void nextMode(Level world, ItemStack pattern, int index) {
@@ -54,6 +55,8 @@ public class Legacy3PatternMatcher {
         if (current == null) {
             this.modes[index] = MODE_EXACT;
         } else if (MODE_EXACT.equals(current)) {
+            this.modes[index] = pattern.getItem() instanceof BedrockOreItem ? MODE_BEDROCK : MODE_WILDCARD;
+        } else if (MODE_BEDROCK.equals(current)) {
             this.modes[index] = MODE_WILDCARD;
         } else if (MODE_WILDCARD.equals(current)) {
             List<String> tags = tagNames(pattern);
@@ -74,7 +77,10 @@ public class Legacy3PatternMatcher {
         }
         if (MODE_EXACT.equals(mode)) return ItemStack.isSameItemSameTags(input, filter);
         if (MODE_WILDCARD.equals(mode)) return input.is(filter.getItem());
-        if (MODE_BEDROCK.equals(mode)) return false;
+        if (MODE_BEDROCK.equals(mode)) {
+            return input.is(filter.getItem()) && input.getItem() instanceof BedrockOreItem
+                    && BedrockOreItem.grade(input) == BedrockOreItem.grade(filter);
+        }
         return tagNames(input).contains(mode);
     }
 

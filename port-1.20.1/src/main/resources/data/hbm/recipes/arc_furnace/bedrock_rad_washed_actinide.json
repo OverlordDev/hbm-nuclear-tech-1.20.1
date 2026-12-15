@@ -1,0 +1,25 @@
+{
+  "type": "hbm:arc_furnace",
+  "input": {
+    "type": "forge:partial_nbt",
+    "item": "hbm:bedrock_ore",
+    "nbt": {
+      "BedrockOreVariant": 403,
+      "CustomModelData": 403
+    }
+  },
+  "fluid": [
+    {
+      "material": "Technetium99",
+      "amount": 24
+    },
+    {
+      "material": "Technetium99",
+      "amount": 24
+    },
+    {
+      "material": "Uranium238",
+      "amount": 24
+    }
+  ]
+}
