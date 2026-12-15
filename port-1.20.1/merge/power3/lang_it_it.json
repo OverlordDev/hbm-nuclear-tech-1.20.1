@@ -1,0 +1,14 @@
+{
+    "block.hbm.capacitor_bus": "Capacitor Bus",
+    "block.hbm.capacitor_copper": "Copper Capacitor",
+    "block.hbm.capacitor_gold": "Golden Capacitor",
+    "block.hbm.capacitor_niobium": "Niobium Capacitor",
+    "block.hbm.capacitor_tantalium": "Tantalium Capacitor",
+    "block.hbm.capacitor_schrabidate": "Schrabidate Capacitor",
+    "block.hbm.meteor_battery": "Starmetal Static Electricity Generator",
+    "block.hbm.charger": "Charging Station",
+    "block.hbm.tesla": "Tesla Coil",
+    "death.attack.electricity": "%1$s was electrocuted.",
+    "block.hbm.capacitor_bus.desc.0": "Output block for capacitors",
+    "block.hbm.capacitor_bus.desc.1": "Can be chained up in a straight line"
+}

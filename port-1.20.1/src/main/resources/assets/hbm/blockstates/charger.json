@@ -1,0 +1,20 @@
+{
+    "variants": {
+        "facing=north": {
+            "model": "hbm:block/charger",
+            "y": 0
+        },
+        "facing=east": {
+            "model": "hbm:block/charger",
+            "y": 90
+        },
+        "facing=south": {
+            "model": "hbm:block/charger",
+            "y": 180
+        },
+        "facing=west": {
+            "model": "hbm:block/charger",
+            "y": 270
+        }
+    }
+}

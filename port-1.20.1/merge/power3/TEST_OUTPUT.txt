@@ -1,0 +1,32 @@
+Power3 | Forge 1.20.1 | selected Gradle and GameTest output
+Working directory: port-1.20.1
+Removed run/world before the run.
+.\gradlew.bat build runGameTestServer --console=plain
+
+> Task :processTestResources NO-SOURCE
+> Task :slimeLauncherMetadataForForge UP-TO-DATE
+> Task :processResources
+> Task :compileJava
+> Task :classes
+> Task :compileTestJava NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :runGameTestServer
+> Task :jar
+> Task :runGameTestServer
+> Task :renameJar
+> Task :assemble
+> Task :build
+> Task :runGameTestServer
+[06:54:51] [Server thread/INFO] [minecraft/GameTestServer]: 1971 tests are now running!
+[07:02:19] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'power3zap:1' (1 tests)...
+[07:02:39] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'power3:1' (9 tests)...
+[07:02:40] [Server thread/INFO] [minecraft/GameTestServer]: ========= 1971 GAME TESTS COMPLETE ======================
+[07:02:40] [Server thread/INFO] [minecraft/GameTestServer]: All 1971 required tests passed :)
+BUILD SUCCESSFUL in 10m 11s
+6 actionable tasks: 5 executed, 1 up-to-date
+
+Exit code 0
+Earlier run: power3stationwarmupandequipment failed its slot-order assertion.
+The creative battery ignores charge changes. The passing run uses the rechargeable cube_power fixture.

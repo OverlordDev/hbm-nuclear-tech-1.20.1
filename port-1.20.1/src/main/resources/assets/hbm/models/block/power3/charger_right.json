@@ -1,0 +1,17 @@
+{
+    "parent": "minecraft:block/block",
+    "loader": "forge:obj",
+    "model": "hbm:models/block/power3/charger.obj",
+    "mtl_override": "hbm:models/block/power3/charger.mtl",
+    "automatic_culling": false,
+    "flip_v": true,
+    "textures": {
+        "particle": "hbm:block/charger_model"
+    },
+    "visibility": {
+        "Base": false,
+        "Left": false,
+        "Light": false,
+        "Slide": false
+    }
+}

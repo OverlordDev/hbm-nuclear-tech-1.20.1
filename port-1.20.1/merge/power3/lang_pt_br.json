@@ -1,0 +1,14 @@
+{
+    "block.hbm.capacitor_bus": "Barramento de Capacitores (LEGADO)",
+    "block.hbm.capacitor_copper": "Capacitor Antigo",
+    "block.hbm.capacitor_gold": "Capacitor Dourado (LEGADO)",
+    "block.hbm.capacitor_niobium": "Capacitor de Nióbio (LEGADO)",
+    "block.hbm.capacitor_tantalium": "Capacitor de Tântalo (LEGADO)",
+    "block.hbm.capacitor_schrabidate": "Capacitor de Schrabidato (LEGADO)",
+    "block.hbm.meteor_battery": "Gerador de Eletricidade Estática de Starmetal",
+    "block.hbm.charger": "Estação de Carregamento",
+    "block.hbm.tesla": "Bobina de Tesla",
+    "death.attack.electricity": "%1$s foi eletrocutado.",
+    "block.hbm.capacitor_bus.desc.0": "Bloco de saída para capacitores",
+    "block.hbm.capacitor_bus.desc.1": "Pode ser conectado em linha reta"
+}
