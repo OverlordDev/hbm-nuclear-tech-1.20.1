@@ -313,6 +313,7 @@
     "#hbm:machines3_mineable",
     "#hbm:dfc1_mineable",
     "#hbm:pile1_mineable",
-    "#hbm:powergen2_mineable"
+    "#hbm:powergen2_mineable",
+    "#hbm:machines4_mineable"
   ]
 }
