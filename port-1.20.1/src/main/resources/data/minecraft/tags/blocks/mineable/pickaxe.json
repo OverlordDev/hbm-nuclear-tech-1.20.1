@@ -324,6 +324,7 @@
     "#hbm:collect1_mineable",
     "#hbm:rad2_mineable",
     "#hbm:wiring2_mineable",
-    "#hbm:fluids3_mineable"
+    "#hbm:fluids3_mineable",
+    "#hbm:tanks1_mineable"
   ]
 }

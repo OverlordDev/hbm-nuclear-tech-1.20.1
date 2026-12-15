@@ -3621,5 +3621,14 @@
   "block.hbm.ore_sellafield_uranium_scorched": "Scorched Sellafite Uranium Ore",
   "block.hbm.ore_sellafield_schrabidium": "Sellafite Schrabidium Ore",
   "death.attack.mudPoisoning": "%1$s died in poisonous mud.",
-  "achievement.sulfuric": "Non avrei dovuto immergere le mie palle nell'acido solforico."
+  "achievement.sulfuric": "Non avrei dovuto immergere le mie palle nell'acido solforico.",
+  "block.hbm.barrel_plastic": "Safe Barrel™",
+  "block.hbm.barrel_corroded": "Corroded Barrel",
+  "block.hbm.barrel_antimatter": "Magnetic Antimatter Container",
+  "block.hbm.barrel_tcalloy": "Technetium Steel Barrel",
+  "block.hbm.refueler": "Refueling Station",
+  "block.hbm.vent_chlorine": "Chlorine Vent",
+  "block.hbm.vent_cloud": "Cloud Vent",
+  "block.hbm.vent_pink_cloud": "Pink Cloud Vent",
+  "block.hbm.vent_chlorine_seal": "Chlorine Seal"
 }

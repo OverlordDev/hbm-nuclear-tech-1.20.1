@@ -3627,5 +3627,14 @@
   "block.hbm.ore_sellafield_uranium_scorched": "焦げ付いたセラファイトウラン鉱石",
   "block.hbm.ore_sellafield_schrabidium": "セラファイトシュラビジウム鉱石",
   "death.attack.mudPoisoning": "%1$sは有毒な泥によって死亡した",
-  "achievement.sulfuric": "金玉を硫酸に浸すべきじゃなかった"
+  "achievement.sulfuric": "金玉を硫酸に浸すべきじゃなかった",
+  "block.hbm.barrel_plastic": "安全バレル™",
+  "block.hbm.barrel_corroded": "腐食したバレル",
+  "block.hbm.barrel_antimatter": "磁気反物質格納容器",
+  "block.hbm.barrel_tcalloy": "テクネチウム鋼のバレル",
+  "block.hbm.refueler": "給油器",
+  "block.hbm.vent_chlorine": "塩素排気口",
+  "block.hbm.vent_cloud": "クラウド排気口",
+  "block.hbm.vent_pink_cloud": "ピンククラウド排気口",
+  "block.hbm.vent_chlorine_seal": "塩素シール"
 }

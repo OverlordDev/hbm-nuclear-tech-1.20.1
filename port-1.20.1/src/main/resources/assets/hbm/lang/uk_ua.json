@@ -3627,5 +3627,14 @@
   "block.hbm.ore_sellafield_uranium_scorched": "Випалена селлафітова уранова руда",
   "block.hbm.ore_sellafield_schrabidium": "Селлафітова шрабідієва руда",
   "death.attack.mudPoisoning": "%1$s помер в токсичних відходах",
-  "achievement.sulfuric": "Я не повинен був занурювати свої яйця в сірчану кислоту."
+  "achievement.sulfuric": "Я не повинен був занурювати свої яйця в сірчану кислоту.",
+  "block.hbm.barrel_plastic": "Безпечна бочка™",
+  "block.hbm.barrel_corroded": "Проржавіла бочка",
+  "block.hbm.barrel_antimatter": "Магнітний контейнер для антиматерії",
+  "block.hbm.barrel_tcalloy": "Бочка з технецієвої сталі",
+  "block.hbm.refueler": "Заправна станція",
+  "block.hbm.vent_chlorine": "Випускач хлору",
+  "block.hbm.vent_cloud": "Випускач хмари",
+  "block.hbm.vent_pink_cloud": "Випускач рожевої хмари",
+  "block.hbm.vent_chlorine_seal": "Хлорний ущильнювач"
 }
