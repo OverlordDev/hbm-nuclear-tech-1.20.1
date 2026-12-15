@@ -3741,5 +3741,15 @@
   "block.hbm.fireworks.color": "颜色: %s",
   "block.hbm.fireworks.message": "信息: %s",
   "block.hbm.fissure_bomb": "裂缝炸弹",
-  "block.hbm.crashed_bomb": "哑弹"
+  "block.hbm.crashed_bomb": "哑弹",
+  "block.hbm.launchpad_lambda": "Lambda火箭发射台",
+  "block.hbm.launchpad_soyuz": "联盟号发射台",
+  "block.hbm.soyuz_launcher": "联盟号发射平台",
+  "block.hbm.soyuz_capsule": "货物着陆舱",
+  "block.hbm.struct_soyuz_core": "联盟号发射器核心组件",
+  "block.hbm.struct_launcher": "发射台部件",
+  "block.hbm.struct_scaffold": "发射台骨架",
+  "item.hbm.missile_soyuz": "联盟-FG运载火箭",
+  "item.hbm.missile_soyuz_1": "联盟-FG运载火箭",
+  "item.hbm.missile_soyuz_2": "联盟-FG运载火箭"
 }

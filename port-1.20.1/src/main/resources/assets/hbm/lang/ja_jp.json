@@ -3741,5 +3741,15 @@
   "block.hbm.fireworks.color": "色：%s",
   "block.hbm.fireworks.message": "Message: %s",
   "block.hbm.fissure_bomb": "核分裂爆弾",
-  "block.hbm.crashed_bomb": "不発弾"
+  "block.hbm.crashed_bomb": "不発弾",
+  "block.hbm.launchpad_lambda": "Lambda Launch Pad",
+  "block.hbm.launchpad_soyuz": "Soyuz Launch Pad",
+  "block.hbm.soyuz_launcher": "ソユーズ打ち上げプラットホーム",
+  "block.hbm.soyuz_capsule": "貨物着陸カプセル",
+  "block.hbm.struct_soyuz_core": "ソユーズ発射台コア部品",
+  "block.hbm.struct_launcher": "発射台部品ブロック",
+  "block.hbm.struct_scaffold": "発射台足場ブロック",
+  "item.hbm.missile_soyuz": "ソユーズFG",
+  "item.hbm.missile_soyuz_1": "ソユーズFG",
+  "item.hbm.missile_soyuz_2": "ソユーズFG"
 }

@@ -3741,5 +3741,15 @@
   "block.hbm.fireworks.color": "Farbe: %s",
   "block.hbm.fireworks.message": "Nachricht: %s",
   "block.hbm.fissure_bomb": "Geofissur-Bombe",
-  "block.hbm.crashed_bomb": "Blindgänger"
+  "block.hbm.crashed_bomb": "Blindgänger",
+  "block.hbm.launchpad_lambda": "Lambda Startrampe",
+  "block.hbm.launchpad_soyuz": "Soyuz Startrampe",
+  "block.hbm.soyuz_launcher": "Soyuz-Startplatform",
+  "block.hbm.soyuz_capsule": "Landekapsel",
+  "block.hbm.struct_soyuz_core": "Soyuz-Startrampe-Kernkomponente",
+  "block.hbm.struct_launcher": "Startrampe-Komponentenblock",
+  "block.hbm.struct_scaffold": "Startrampe-Gerüstblock",
+  "item.hbm.missile_soyuz": "Soyuz-FG",
+  "item.hbm.missile_soyuz_1": "Soyuz-FG",
+  "item.hbm.missile_soyuz_2": "Soyuz-FG"
 }

@@ -3741,5 +3741,15 @@
   "block.hbm.fireworks.color": "Колір: %s",
   "block.hbm.fireworks.message": "Повідомлення: %s",
   "block.hbm.fissure_bomb": "Бомба фісура",
-  "block.hbm.crashed_bomb": "Невибухнувша бомба"
+  "block.hbm.crashed_bomb": "Невибухнувша бомба",
+  "block.hbm.launchpad_lambda": "Lambda Launch Pad",
+  "block.hbm.launchpad_soyuz": "Soyuz Launch Pad",
+  "block.hbm.soyuz_launcher": "Стартова площадка \"Союза\"",
+  "block.hbm.soyuz_capsule": "Вантажна посадкова капсула",
+  "block.hbm.struct_soyuz_core": "Основний компонент стартової площадки \"Союза\"",
+  "block.hbm.struct_launcher": "Компонентний блок стартового майданчика",
+  "block.hbm.struct_scaffold": "Блок риштування стартового майданчика",
+  "item.hbm.missile_soyuz": "Ракета-носій \"Союз\"",
+  "item.hbm.missile_soyuz_1": "Ракета-носій \"Союз\"",
+  "item.hbm.missile_soyuz_2": "Ракета-носій \"Союз\""
 }
