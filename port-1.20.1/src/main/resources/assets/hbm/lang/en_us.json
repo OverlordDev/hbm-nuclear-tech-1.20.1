@@ -4025,5 +4025,17 @@
   "item.hbm.pipes_aluminium": "Aluminium Pipe",
   "item.hbm.pipes_lead": "Lead Pipe",
   "item.hbm.pipes_dura_steel": "High-Speed Steel Pipe",
-  "item.hbm.pipes_rubber": "Rubber Pipe"
+  "item.hbm.pipes_rubber": "Rubber Pipe",
+  "item.hbm.battery_pack": "Redstone Battery",
+  "item.hbm.battery_pack_battery_lead": "Lead-Acid Battery",
+  "item.hbm.battery_pack_battery_lithium": "Lithium-Ion Battery",
+  "item.hbm.battery_pack_battery_sodium": "Sodium-Iron Battery",
+  "item.hbm.battery_pack_battery_schrabidium": "Schrabidium Battery",
+  "item.hbm.battery_pack_battery_quantum": "Quantum Battery",
+  "item.hbm.battery_pack_capacitor_copper": "Copper Capacitor",
+  "item.hbm.battery_pack_capacitor_gold": "Gold Capacitor",
+  "item.hbm.battery_pack_capacitor_niobium": "Niobium Capacitor",
+  "item.hbm.battery_pack_capacitor_tantalum": "Tantalum Capacitor",
+  "item.hbm.battery_pack_capacitor_bismuth": "Bismuth Capacitor",
+  "item.hbm.battery_pack_capacitor_spark": "Spark Capacitor"
 }

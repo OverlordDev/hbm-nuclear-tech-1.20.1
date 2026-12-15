@@ -1,0 +1,32 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.batterylead",
+  "duration": 100,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/lead"
+      },
+      "count": 4
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "SULFURIC_ACID",
+      "amount": 8000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:battery_pack_battery_lead",
+      "count": 1
+    }
+  ]
+}

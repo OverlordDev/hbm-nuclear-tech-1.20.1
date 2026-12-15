@@ -4025,5 +4025,17 @@
   "item.hbm.pipes_aluminium": "アルミニウムパイプ",
   "item.hbm.pipes_lead": "鉛パイプ",
   "item.hbm.pipes_dura_steel": "ハイス鋼パイプ",
-  "item.hbm.pipes_rubber": "ゴムパイプ"
+  "item.hbm.pipes_rubber": "ゴムパイプ",
+  "item.hbm.battery_pack": "レッドストーン電池",
+  "item.hbm.battery_pack_battery_lead": "鉛蓄電池",
+  "item.hbm.battery_pack_battery_lithium": "リチウムイオン電池",
+  "item.hbm.battery_pack_battery_sodium": "ナトリウム-鉄電池",
+  "item.hbm.battery_pack_battery_schrabidium": "シュラビジウム電池",
+  "item.hbm.battery_pack_battery_quantum": "量子電池",
+  "item.hbm.battery_pack_capacitor_copper": "銅のコンデンサ",
+  "item.hbm.battery_pack_capacitor_gold": "金のコンデンサ",
+  "item.hbm.battery_pack_capacitor_niobium": "ニオブのコンデンサ",
+  "item.hbm.battery_pack_capacitor_tantalum": "タンタルのコンデンサ",
+  "item.hbm.battery_pack_capacitor_bismuth": "ビスマスのコンデンサ",
+  "item.hbm.battery_pack_capacitor_spark": "スパークコンデンサ"
 }

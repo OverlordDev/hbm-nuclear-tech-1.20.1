@@ -31,12 +31,12 @@ public class AssemblyDataGameTests {
     @GameTest(template = "empty")
     public static void portedRecipesLoadAndCarryOriginalValues(GameTestHelper helper) {
         // Sixteen recipes predate the excavator slice, which adds the machine plus ten drill bits.
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 211) {
-            helper.fail("Expected 211 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 215) {
+            helper.fail("Expected 215 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 208) {
-            helper.fail("The plate blueprint pool does not expose all 208 available recipes");
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 212) {
+            helper.fail("The plate blueprint pool does not expose all 212 available recipes");
             return;
         }
 
@@ -191,7 +191,7 @@ public class AssemblyDataGameTests {
                 return;
             }
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 211) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 215) {
             helper.fail("Unexpected assembly recipe count: " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }

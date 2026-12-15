@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:wires/dense/gold"
+      },
+      "count": 16
+    }
+  ],
+  "output": {
+    "item": "hbm:battery_pack_capacitor_gold"
+  },
+  "duration": 100,
+  "power": 100
+}

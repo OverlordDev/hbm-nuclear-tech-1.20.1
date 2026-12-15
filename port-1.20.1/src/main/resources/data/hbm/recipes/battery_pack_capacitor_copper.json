@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IRI",
+    "PRP",
+    "IRI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:plates/steel"
+    },
+    "R": {
+      "item": "hbm:block_copper"
+    },
+    "P": {
+      "item": "hbm:plate_polymer"
+    }
+  },
+  "result": {
+    "item": "hbm:battery_pack_capacitor_copper"
+  }
+}

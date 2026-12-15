@@ -94,6 +94,7 @@ import com.hbm.port.material.uf6.Uf6Registration;
 import com.hbm.port.material.waste.WasteRegistration;
 import com.hbm.port.radiation.RadiationRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
+import com.hbm.port.item.battpack.BattPackRegistration;
 import com.hbm.port.item.pipes.PipesRegistration;
 import com.hbm.port.item.plain3.Plain3Registration;
 import com.hbm.port.material.missing.MissingItemsRegistration;
@@ -358,6 +359,7 @@ public class HbmPort {
         MissingItemsRegistration.register(modBus);
         Plain3Registration.register(modBus);
         PipesRegistration.register(modBus);
+        BattPackRegistration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);

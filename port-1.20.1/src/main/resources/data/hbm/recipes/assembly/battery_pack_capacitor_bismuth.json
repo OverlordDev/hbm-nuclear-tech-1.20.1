@@ -1,0 +1,33 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": [
+        {
+          "item": "hbm:ingot_pc"
+        },
+        {
+          "item": "hbm:ingot_pvc"
+        }
+      ],
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/bismuth"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_chip_quantum"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:battery_pack_capacitor_bismuth"
+  },
+  "duration": 100,
+  "power": 25000
+}

@@ -1,0 +1,14 @@
+{
+  "item.hbm.battery_pack": "Редстоуновый аккумулятор",
+  "item.hbm.battery_pack_battery_lead": "Свинцово-серный аккумулятор",
+  "item.hbm.battery_pack_battery_lithium": "Литий-ионный аккумулятор",
+  "item.hbm.battery_pack_battery_sodium": "Натриево-железный аккумулятор",
+  "item.hbm.battery_pack_battery_schrabidium": "Шрабидиевый аккумулятор",
+  "item.hbm.battery_pack_battery_quantum": "Квантовый аккумулятор",
+  "item.hbm.battery_pack_capacitor_copper": "Медный конденсатор",
+  "item.hbm.battery_pack_capacitor_gold": "Золотой конденсатор",
+  "item.hbm.battery_pack_capacitor_niobium": "Ниобиевый конденсатор",
+  "item.hbm.battery_pack_capacitor_tantalum": "Танталовый конденсатор",
+  "item.hbm.battery_pack_capacitor_bismuth": "Висмутовый конденсатор",
+  "item.hbm.battery_pack_capacitor_spark": "Спарк-конденсатор"
+}

@@ -4025,5 +4025,17 @@
   "item.hbm.pipes_aluminium": "Труба Алюміній",
   "item.hbm.pipes_lead": "Труба Свинець",
   "item.hbm.pipes_dura_steel": "Труба Швидкорізальна сталь",
-  "item.hbm.pipes_rubber": "Труба Гума"
+  "item.hbm.pipes_rubber": "Труба Гума",
+  "item.hbm.battery_pack": "Редстоун акумулятор",
+  "item.hbm.battery_pack_battery_lead": "Свинцево-кислотний акумулятор",
+  "item.hbm.battery_pack_battery_lithium": "Літій-іонний акумулятор",
+  "item.hbm.battery_pack_battery_sodium": "Натрій-залізний акумулятор",
+  "item.hbm.battery_pack_battery_schrabidium": "Шрабідієвий акумулятор",
+  "item.hbm.battery_pack_battery_quantum": "Квантовий акумулятор",
+  "item.hbm.battery_pack_capacitor_copper": "Мідний конденсатор",
+  "item.hbm.battery_pack_capacitor_gold": "Золотий конденсатор",
+  "item.hbm.battery_pack_capacitor_niobium": "Ніобієвий конденсатор",
+  "item.hbm.battery_pack_capacitor_tantalum": "Танталовий конденсатор",
+  "item.hbm.battery_pack_capacitor_bismuth": "Вісмутовий конденсатор",
+  "item.hbm.battery_pack_capacitor_spark": "Спарк конденсатор"
 }
