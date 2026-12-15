@@ -1,0 +1,38 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.ducrete",
+  "duration": 150,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_cement"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/ferrouranium"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:sand"
+      },
+      "count": 8
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 2000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ducrete_smooth",
+      "count": 8
+    }
+  ]
+}

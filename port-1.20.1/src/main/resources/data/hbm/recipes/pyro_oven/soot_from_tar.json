@@ -2,7 +2,7 @@
   "type": "hbm:pyro_oven",
   "duration": 40,
   "inputItem": {
-    "item": "hbm:oil_tar"
+    "tag": "forge:oil_tar"
   },
   "inputItemCount": 4,
   "outputFluid": {

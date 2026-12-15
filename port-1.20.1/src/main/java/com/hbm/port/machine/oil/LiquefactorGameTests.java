@@ -446,7 +446,7 @@ public class LiquefactorGameTests {
             if (recipe.getType() == LiquefactorRegistration.SOLIDIFIER_TYPE.get()) solidification++;
         }
         if (liquefaction != 6) { helper.fail("Expected six ported liquefaction recipes, found " + liquefaction); return; }
-        if (solidification != 2) { helper.fail("Expected two ported solidification recipes, found " + solidification); return; }
+        if (solidification != 10) { helper.fail("Expected ten ported solidification recipes, found " + solidification); return; }
 
         if (LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.COAL)) != null
                 || LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.ENDER_PEARL)) != null
@@ -456,7 +456,7 @@ public class LiquefactorGameTests {
         if (SolidificationRecipes.find(helper.getLevel(), HbmFluids.DIESEL) != null
                 || SolidificationRecipes.find(helper.getLevel(), HbmFluids.GAS) != null
                 || SolidificationRecipes.find(helper.getLevel(), HbmFluids.NONE) != null) {
-            helper.fail("A skipped solidification recipe (solid fuel / bitumen) is present"); return;
+            helper.fail("A skipped solidification recipe (solid fuel) is present"); return;
         }
         LiquefactionRecipe snowball = LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.SNOWBALL));
         LiquefactionRecipe ice = LiquefactionRecipes.find(helper.getLevel(), new ItemStack(Items.ICE));

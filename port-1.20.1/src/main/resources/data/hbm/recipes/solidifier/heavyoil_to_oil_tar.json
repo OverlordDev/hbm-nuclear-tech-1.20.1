@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "HEAVYOIL",
+    "amount": 150
+  },
+  "output": {
+    "item": "hbm:oil_tar"
+  }
+}

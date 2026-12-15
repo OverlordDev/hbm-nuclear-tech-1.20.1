@@ -1,0 +1,10 @@
+{
+  "type": "hbm:solidifier",
+  "input": {
+    "fluid": "LUBRICANT",
+    "amount": 100
+  },
+  "output": {
+    "item": "hbm:oil_tar_paraffin"
+  }
+}

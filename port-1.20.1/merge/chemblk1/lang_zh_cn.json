@@ -1,0 +1,19 @@
+{
+  "item.hbm.powder_cement": "水泥",
+  "item.hbm.ingot_c4": "一块C-4",
+  "item.hbm.chocolate": "“我是-镭牌”巧克力",
+  "item.hbm.fuel_additive_antiknock": "四乙基铅抗爆剂",
+  "item.hbm.fuel_additive_deicer": "除冰剂",
+  "item.hbm.bacteria_agar": "Growth Medium",
+  "item.hbm.bacteria_anthrax_inert": "Inert Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_dead": "Dead Anthrax Bacteria",
+  "item.hbm.bacteria_anthrax_mutated": "Mutated Anthrax Bacteria",
+  "item.hbm.chunk_rare": "稀土矿石块",
+  "item.hbm.chunk_moonstone": "月长石",
+  "item.hbm.chunk_ilmenite": "钛铁矿块",
+  "item.hbm.oil_tar_crack": "裂化焦油",
+  "item.hbm.oil_tar_coal": "煤焦油",
+  "item.hbm.oil_tar_wood": "木馏油",
+  "item.hbm.oil_tar_wax": "氯化石蜡",
+  "item.hbm.oil_tar_paraffin": "石蜡"
+}

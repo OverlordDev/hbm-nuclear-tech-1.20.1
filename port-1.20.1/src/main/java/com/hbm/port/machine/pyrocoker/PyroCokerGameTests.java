@@ -290,7 +290,7 @@ public class PyroCokerGameTests {
                 HbmFluids.HEAVYOIL, 1_000, 100);
         expectPyro(helper, level, "hydrogen_from_natural_gas", HbmFluids.GAS, 12_000, null, 0, "hbm:ingot_graphite", 1,
                 HbmFluids.HYDROGEN, 8_000, 60);
-        expectPyro(helper, level, "soot_from_tar", null, 0, "hbm:oil_tar", 4, "hbm:ash_soot", 1,
+        expectPyro(helper, level, "soot_from_tar", null, 0, "#forge:oil_tar", 4, "hbm:ash_soot", 1,
                 HbmFluids.CARBONDIOXIDE, 1_000, 40);
 
         if (PyroOvenRecipes.find(level, HbmFluids.NONE, new ItemStack(Items.COAL)) != null) {

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "GASOLINE_LEADED",
+    "amount": 12000
+  },
+  "duration": 40,
+  "input1": {
+    "fluid": "GASOLINE",
+    "amount": 10000
+  },
+  "solid": {
+    "item": "hbm:fuel_additive_antiknock"
+  },
+  "solid_count": 1
+}

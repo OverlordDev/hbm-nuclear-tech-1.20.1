@@ -6,7 +6,7 @@
   },
   "duration": 20,
   "solid": {
-    "item": "hbm:oil_tar"
+    "tag": "forge:oil_tar"
   },
   "solid_count": 1
 }

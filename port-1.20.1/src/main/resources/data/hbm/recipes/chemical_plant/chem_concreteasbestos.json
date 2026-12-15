@@ -1,0 +1,38 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.concreteasbestos",
+  "duration": 100,
+  "power": 100,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_cement"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:ingots/asbestos"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:sand"
+      },
+      "count": 8
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "WATER",
+      "amount": 2000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:concrete_asbestos",
+      "count": 16
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.ticl4",
+  "duration": 60,
+  "power": 500,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:chunk_ilmenite"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": [
+        {
+          "item": "hbm:coke_coal"
+        },
+        {
+          "item": "hbm:coke_lignite"
+        },
+        {
+          "item": "hbm:coke_petroleum"
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "CHLORINE",
+      "amount": 500
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "TITANIUM_TETRACHLORIDE",
+      "amount": 4000
+    }
+  ]
+}

@@ -45,7 +45,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the industrial mixer slice: the original 1 x 3 x 1 multiblock with its six
- * port connections, the 45 ported {@code hbm:mixer} recipes and the five-entry skip list, the
+ * port connections, the 48 ported {@code hbm:mixer} recipes and the two-entry skip list, the
  * 20-tick FRACKSOL operation with its 50 HE/t draw and its stops, the original NBT keys, both port
  * networks, the FRACKSOL traits and the five-slot menu.
  *
@@ -189,7 +189,7 @@ public class MixerGameTests {
     @GameTest(template = "empty")
     public static void portedRecipeKeepsOriginalValues(GameTestHelper helper) {
         List<MixerRecipe> loaded = MixerRecipes.all(helper.getLevel());
-        if (loaded.size() != 45) { helper.fail("The port loaded " + loaded.size() + " mixer recipes instead of 45"); return; }
+        if (loaded.size() != 48) { helper.fail("The port loaded " + loaded.size() + " mixer recipes instead of 48"); return; }
         MixerRecipe recipe = loaded.stream().filter(r -> r.getId().toString().equals(FRACKSOL)).findFirst().orElse(null);
         if (recipe == null) { helper.fail("Missing the ported FRACKSOL recipe"); return; }
         if (!recipe.getId().toString().equals(FRACKSOL)) { helper.fail("The ported recipe id is " + recipe.getId()); return; }
@@ -461,14 +461,14 @@ public class MixerGameTests {
 
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
-        if (MixerRecipes.all(helper.getLevel()).size() != 45) {
-            helper.fail("The port loaded " + MixerRecipes.all(helper.getLevel()).size() + " mixer recipes instead of 45"); return;
+        if (MixerRecipes.all(helper.getLevel()).size() != 48) {
+            helper.fail("The port loaded " + MixerRecipes.all(helper.getLevel()).size() + " mixer recipes instead of 48"); return;
         }
-        if (MixerRecipes.SKIPPED_ENTRIES.size() != 5) {
-            helper.fail("The entry skip list has " + MixerRecipes.SKIPPED_ENTRIES.size() + " entries instead of 5"); return;
+        if (MixerRecipes.SKIPPED_ENTRIES.size() != 2) {
+            helper.fail("The entry skip list has " + MixerRecipes.SKIPPED_ENTRIES.size() + " entries instead of 2"); return;
         }
-        if (MixerRecipes.SKIPPED_OUTPUTS.size() != 5) {
-            helper.fail("The output skip list has " + MixerRecipes.SKIPPED_OUTPUTS.size() + " entries instead of 5"); return;
+        if (MixerRecipes.SKIPPED_OUTPUTS.size() != 2) {
+            helper.fail("The output skip list has " + MixerRecipes.SKIPPED_OUTPUTS.size() + " entries instead of 2"); return;
         }
         for (String name : MixerRecipes.SKIPPED_OUTPUTS) {
             HbmFluid fluid = HbmFluids.fromName(name);
@@ -476,12 +476,13 @@ public class MixerGameTests {
                 helper.fail("Skipped output " + name + " has a loaded recipe"); return;
             }
         }
-        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/petroil_leaded")).isPresent()
-                || helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/pheromone_m")).isPresent()) {
+        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/pheromone_m")).isPresent()
+                || helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/bauxite_solution")).isPresent()) {
             helper.fail("A skipped recipe id exists in the recipe manager"); return;
         }
-        // The five skipped outputs are registered fluid types; the SKIPPED_OUTPUTS loop above
-        // still finds no recipe for any of them.
+        // The two skipped outputs are registered fluid types; the SKIPPED_OUTPUTS loop above
+        // still finds no recipe for any of them. The three leaded fuels now load (chemblk
+        // registered fuel_additive_antiknock), which the recipe count above covers.
         helper.succeed();
     }
 

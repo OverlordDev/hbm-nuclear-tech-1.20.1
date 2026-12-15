@@ -1,0 +1,27 @@
+{
+  "type": "hbm:chemical_plant",
+  "name": "chem.c4",
+  "duration": 100,
+  "power": 1000,
+  "item_inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:dusts/saltpeter"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "UNSATURATEDS",
+      "amount": 500,
+      "pressure": 1
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:ingot_c4",
+      "count": 4
+    }
+  ]
+}
