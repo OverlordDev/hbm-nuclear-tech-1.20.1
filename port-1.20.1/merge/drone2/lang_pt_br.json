@@ -1,0 +1,12 @@
+{
+    "item.hbm.drone": "Drone de Transporte",
+    "item.hbm.drone.desc": "Segue uma rota de pontos de passagem\nTenta carregar/descarregar sempre que alcança uma caixa de drones\nClique com o botão direito sobre uma caixa de drones para posicioná-lo.",
+    "item.hbm.drone_patrol_chunkloading": "Drone de Transporte com Carregamento de Chunks",
+    "item.hbm.drone_patrol_chunkloading.desc": "Segue uma rota de pontos de passagem\nTenta carregar/descarregar sempre que alcança uma caixa de drones\nClique com o botão direito sobre uma caixa de drones para posicioná-lo.\nCarrega chunks!",
+    "item.hbm.drone_patrol_express": "Drone de Transporte Expresso",
+    "item.hbm.drone_patrol_express.desc": "Segue uma rota de pontos de passagem\nTenta carregar/descarregar sempre que alcança uma caixa de drones\nClique com o botão direito sobre uma caixa de drones para posicioná-lo.",
+    "item.hbm.drone_patrol_express_chunkloading": "Drone de Transporte Expresso com Carregamento de Chunks",
+    "item.hbm.drone_patrol_express_chunkloading.desc": "Segue uma rota de pontos de passagem\nTenta carregar/descarregar sempre que alcança uma caixa de drones\nClique com o botão direito sobre uma caixa de drones para posicioná-lo.\nCarrega chunks!",
+    "item.hbm.drone_request": "Drone Logístico",
+    "item.hbm.drone_request.desc": "Usado por docas de drones logísticos para gerar drones logísticos\nOs drones seguirão os pontos de passagem logísticos\nApós concluir uma solicitação, o drone retornará à doca."
+}

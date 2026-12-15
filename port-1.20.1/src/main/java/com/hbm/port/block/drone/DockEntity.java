@@ -2,6 +2,11 @@ package com.hbm.port.block.drone;
 
 import com.hbm.port.block.crane.CranePatternMatcher;
 import com.hbm.port.block.drone.DroneRegistration.Role;
+import com.hbm.port.entity.drone.DroneEntityRegistration;
+import com.hbm.port.entity.drone.EntityRequestDrone;
+import com.hbm.port.entity.drone.EntityRequestDrone.DroneProgram;
+import com.hbm.port.entity.drone.ItemDrone.Kind;
+import com.hbm.port.sound.HbmSounds;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -20,10 +25,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 
-final class DockEntity extends DroneNode implements WorldlyContainer, MenuProvider {
+public final class DockEntity extends DroneNode implements WorldlyContainer, MenuProvider {
     private static final int[] NONE = {}, INPUT = {0,1,2,3,4,5,6,7,8}, OUTPUT = {9,10,11,12,13,14,15,16,17};
     private final NonNullList<ItemStack> items;
-    final CranePatternMatcher matcher = new CranePatternMatcher(9);
+    public final CranePatternMatcher matcher = new CranePatternMatcher(9);
     private String name;
 
     DockEntity(Role role, BlockPos pos, BlockState state) {
@@ -63,8 +68,8 @@ final class DockEntity extends DroneNode implements WorldlyContainer, MenuProvid
     @Override public boolean canPlaceItemThroughFace(int i, ItemStack stack, Direction side) { return canPlaceItem(i, stack); }
     @Override public boolean canTakeItemThroughFace(int i, ItemStack stack, Direction side) { return role == Role.REQUESTER && i >= 9; }
 
-    record Request(ItemStack pattern, String mode) {
-        boolean matches(ItemStack input) {
+    public record Request(ItemStack pattern, String mode) {
+        public boolean matches(ItemStack input) {
             if (input.isEmpty()) return false;
             return switch (mode) {
                 case "exact" -> input.is(pattern.getItem()) && input.getDamageValue() == pattern.getDamageValue();
@@ -89,7 +94,7 @@ final class DockEntity extends DroneNode implements WorldlyContainer, MenuProvid
         return role == Role.PROVIDER ? items.stream().filter(s -> !s.isEmpty()).map(ItemStack::copy).toList() : List.of();
     }
 
-    ItemStack pickup(Request request) {
+    public ItemStack pickup(Request request) {
         if (role == Role.PROVIDER) for (int i = 0; i < 9; i++) {
             if (request.matches(getItem(i))) return removeItem(i, getItem(i).getCount());
         }
@@ -97,7 +102,7 @@ final class DockEntity extends DroneNode implements WorldlyContainer, MenuProvid
     }
 
     // The drone keeps any remainder. Unloading does not consult the paired filter.
-    void unload(ItemStack cargo) {
+    public void unload(ItemStack cargo) {
         if (role != Role.REQUESTER) return;
         for (int i = 9; i < 18 && !cargo.isEmpty(); i++) {
             ItemStack slot = getItem(i);
@@ -111,7 +116,7 @@ final class DockEntity extends DroneNode implements WorldlyContainer, MenuProvid
         setChanged();
     }
 
-    boolean dock(ItemStack drone, ItemStack cargo) {
+    public boolean dock(ItemStack drone, ItemStack cargo) {
         if (role != Role.DOCK || drone.isEmpty()) return false;
         for (int i = 0; i < 9; i++) {
             ItemStack slot = getItem(i);
@@ -125,6 +130,44 @@ final class DockEntity extends DroneNode implements WorldlyContainer, MenuProvid
             return true;
         }
         return false;
+    }
+
+    /**
+     * Port of {@code TileEntityDroneDock.updateEntity} + {@code tryEmbark}: every 20 ticks
+     * (after the network refresh, from {@link DroneNode#tick}) a dock holding a request drone
+     * item plans a route and, only after the route succeeds, consumes one item and launches
+     * the programmed request drone. The route legs already end at the provider, requester and
+     * dock points, matching the original program construction.
+     */
+    @Override void onDispatchTick() {
+        if (role != Role.DOCK) return;
+        boolean hasDrone = false;
+        for (int i = 0; i < getContainerSize(); i++) {
+            if (getItem(i).is(DroneEntityRegistration.item(Kind.REQUEST))) {
+                hasDrone = true;
+                break;
+            }
+        }
+        if (!hasDrone) return;
+        var route = plan();
+        if (route == null) return;
+        for (int i = 0; i < getContainerSize(); i++) {
+            if (getItem(i).is(DroneEntityRegistration.item(Kind.REQUEST))) {
+                removeItem(i, 1);
+                break;
+            }
+        }
+        EntityRequestDrone drone = new EntityRequestDrone(level);
+        drone.setPos(Vec3.atBottomCenterOf(getPoint()));
+        drone.program.addAll(route.pickup());
+        drone.program.add(route.request());
+        drone.program.addAll(route.unload());
+        drone.program.add(DroneProgram.UNLOAD);
+        drone.program.addAll(route.dock());
+        drone.program.add(DroneProgram.DOCK);
+        level.addFreshEntity(drone);
+        HbmSounds.play(level, worldPosition.getX() + 0.5D, worldPosition.getY() + 0.5D,
+                worldPosition.getZ() + 0.5D, "block.storageOpen", 2.0F, 1.0F);
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {

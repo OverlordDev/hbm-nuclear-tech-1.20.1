@@ -1,0 +1,12 @@
+{
+    "item.hbm.drone": "Transportdrone",
+    "item.hbm.drone.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.",
+    "item.hbm.drone_patrol_chunkloading": "Chunkladende Transportdrone",
+    "item.hbm.drone_patrol_chunkloading.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.\nLoads chunks!",
+    "item.hbm.drone_patrol_express": "Express-Transportdrone",
+    "item.hbm.drone_patrol_express.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.",
+    "item.hbm.drone_patrol_express_chunkloading": "Chunkladende Express-Transportdrone",
+    "item.hbm.drone_patrol_express_chunkloading.desc": "Follows a route of waypoints\nTries to load/unload every time it reaches a drone crate\nRight click on top of a drone crate to place.\nLoads chunks!",
+    "item.hbm.drone_request": "Logistikdrone",
+    "item.hbm.drone_request.desc": "Used by logistics drone docks to spawn logistics drones\nDrones will follow logistics drone waypoints\nAfter completing a request, the drone will return to the dock."
+}

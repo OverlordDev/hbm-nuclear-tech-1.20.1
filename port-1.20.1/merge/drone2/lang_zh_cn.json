@@ -1,0 +1,12 @@
+{
+    "item.hbm.drone": "运输无人机",
+    "item.hbm.drone.desc": "跟随航路点运动\n到达运输无人机坞时会尝试装货/卸货\n右键单击运输无人机坞顶面放置",
+    "item.hbm.drone_patrol_chunkloading": "区块加载无人机",
+    "item.hbm.drone_patrol_chunkloading.desc": "跟随航路点运动\n到达运输无人机坞时会尝试装货/卸货\n右键单击运输无人机坞顶面放置\n加载区块",
+    "item.hbm.drone_patrol_express": "快速无人机",
+    "item.hbm.drone_patrol_express.desc": "跟随航路点运动\n到达运输无人机坞时会尝试装货/卸货\n右键单击运输无人机坞顶面放置",
+    "item.hbm.drone_patrol_express_chunkloading": "区块加载快速无人机",
+    "item.hbm.drone_patrol_express_chunkloading.desc": "跟随航路点运动\n到达运输无人机坞时会尝试装货/卸货\n右键单击运输无人机坞顶面放置\n加载区块",
+    "item.hbm.drone_request": "物流无人机",
+    "item.hbm.drone_request.desc": "用于使物流无人机坞生成物流无人机\n生成的物流无人机会跟随物流无人机航路点\n完成一次物流任务后会回到无人机坞"
+}

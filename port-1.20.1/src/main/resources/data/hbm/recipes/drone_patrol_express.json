@@ -1,0 +1,12 @@
+{
+    "type": "minecraft:crafting_shapeless",
+    "ingredients": [
+        {
+            "item": "hbm:drone_patrol_express_chunkloading"
+        }
+    ],
+    "result": {
+        "item": "hbm:drone_patrol_express",
+        "count": 1
+    }
+}
