@@ -1,0 +1,46 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.watzboron",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:watz_pellet_depleted_boron"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "KEROSENE",
+      "amount": 500
+    },
+    {
+      "fluid": "NITRIC_ACID",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:powder_coal_tiny",
+      "count": 12
+    },
+    {
+      "item": "hbm:nugget_co60",
+      "count": 6
+    },
+    {
+      "item": "hbm:nuclear_waste",
+      "count": 2
+    }
+  ],
+  "fluid_outputs": [
+    {
+      "fluid": "WATZ",
+      "amount": 1000
+    }
+  ],
+  "duration": 60,
+  "power": 10000,
+  "auto_switch": "autoswitch.watz",
+  "name_wrapper": "purex.recycle"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "hbm:mixer",
+  "output": {
+    "fluid": "PHEROMONE_M",
+    "amount": 2000
+  },
+  "duration": 10,
+  "input1": {
+    "fluid": "PHEROMONE",
+    "amount": 1500
+  },
+  "input2": {
+    "fluid": "BLOOD",
+    "amount": 500
+  },
+  "solid": {
+    "item": "hbm:pill_herbal"
+  },
+  "solid_count": 1
+}

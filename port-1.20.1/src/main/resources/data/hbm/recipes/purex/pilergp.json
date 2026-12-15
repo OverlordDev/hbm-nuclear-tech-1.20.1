@@ -1,0 +1,32 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.pilergp",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:pile_rod.rgp"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "SULFURIC_ACID",
+      "amount": 100
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:billet_pu_mix",
+      "count": 2
+    },
+    {
+      "item": "hbm:billet_nuclear_waste",
+      "count": 1
+    }
+  ],
+  "duration": 40,
+  "power": 100,
+  "auto_switch": "autoswitch.pile",
+  "name_wrapper": "purex.recycle"
+}

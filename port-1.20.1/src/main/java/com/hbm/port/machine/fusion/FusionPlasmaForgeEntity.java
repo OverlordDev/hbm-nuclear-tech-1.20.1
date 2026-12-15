@@ -2,7 +2,7 @@ package com.hbm.port.machine.fusion;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
-import com.hbm.port.api.fluid.IFluidStandardReceiver;
+import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.fluid.HbmFluidTank;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -39,10 +39,14 @@ import net.minecraft.world.level.block.state.BlockState;
  * because {@code IBatteryItem} is not ported, so the buffer is filled from the energy network
  * instead of items; the blueprint slot is inert because blueprints do not exist, so every ported
  * recipe is always selectable; the arm/ring animation, the striker sound and the OpenComputers and
- * redstone-over-radio values are not ported.</p>
+ * redstone-over-radio values are not ported. The recipes2b slice adds the single fluid-output
+ * tank the original {@code GenericRecipe.outputFluid} presupposes: {@code ModuleMachinePlasma}
+ * declares zero output tanks, so {@code plsm.bronzetubes} silently drops its perfluoromethyl in
+ * 1.7.10; the port conforms, fits-checks and fills one 16,000 mB output tank instead, exposed as
+ * a sending tank (no GUI gauge, as in the original).</p>
  */
 public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyContainer, IEnergyReceiver,
-        IFluidStandardReceiver, IFusionPowerReceiver, net.minecraft.world.MenuProvider {
+        IFluidStandardTransceiver, IFusionPowerReceiver, net.minecraft.world.MenuProvider {
     public static final int INVENTORY_SIZE = 16;
     public static final int SLOT_BATTERY = 0;
     public static final int SLOT_BLUEPRINT = 1;
@@ -62,6 +66,9 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
     public static final double USE_RANGE = 12D;
 
     public final HbmFluidTank inputTank = new HbmFluidTank(HbmFluids.NONE, TANK_CAPACITY);
+
+    /** The {@code GenericRecipe.outputFluid} tank (recipes2b); conformed to the selected recipe. */
+    public final HbmFluidTank outputTank = new HbmFluidTank(HbmFluids.NONE, TANK_CAPACITY);
 
     public long power;
     public long maxPower = DEFAULT_MAX_POWER;
@@ -202,6 +209,14 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
             this.inputTank.resetTank();
             this.inputTank.changeTankSize(TANK_CAPACITY);
         }
+        // ModuleMachineBase.setupTanks output conform (the plasma module resizes only its input).
+        if (recipe.hasFluidOutput()) {
+            this.outputTank.setTankType(recipe.outputFluid());
+            this.outputTank.withPressure(0);
+        } else {
+            this.outputTank.resetTank();
+            this.outputTank.changeTankSize(TANK_CAPACITY);
+        }
     }
 
     /** {@code ModuleMachineBase.canProcess}, including the autoswitch group of the welded plates. */
@@ -237,6 +252,9 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
     }
 
     protected boolean canFitOutput(FusionForgeRecipes.Recipe recipe) {
+        // ModuleMachineBase.canFitOutput: the fluid output must fit its tank as well.
+        if (recipe.hasFluidOutput()
+                && recipe.outputFluidAmount() + this.outputTank.getFill() > this.outputTank.getMaxFill()) return false;
         ItemStack current = this.items.get(SLOT_OUTPUT);
         if (current.isEmpty()) return true;
         ItemStack single = recipe.output();
@@ -273,6 +291,7 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
         ItemStack single = recipe.output();
         if (current.isEmpty()) this.items.set(SLOT_OUTPUT, single.copy());
         else current.grow(single.getCount());
+        if (recipe.hasFluidOutput()) this.outputTank.setFill(this.outputTank.getFill() + recipe.outputFluidAmount());
         this.markDirty = true;
         this.setChanged();
     }
@@ -298,8 +317,9 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
 
     /// FLUID NETWORK ///
 
-    @Override public HbmFluidTank[] getAllTanks() { return new HbmFluidTank[]{this.inputTank}; }
+    @Override public HbmFluidTank[] getAllTanks() { return new HbmFluidTank[]{this.inputTank, this.outputTank}; }
     @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[]{this.inputTank}; }
+    @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[]{this.outputTank}; }
     @Override public boolean isLoaded() { return this.loaded && !this.isRemoved() && this.level != null; }
 
     @Override public void onChunkUnloaded() { this.loaded = false; super.onChunkUnloaded(); }
@@ -409,6 +429,7 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
         super.load(tag);
         ContainerHelper.loadAllItems(tag, this.items);
         this.inputTank.readFromNBT(tag, "i");
+        this.outputTank.readFromNBT(tag, "o");
         this.power = tag.getLong("power");
         this.maxPower = tag.getLong("maxPower");
         this.booster = tag.getInt("booster");
@@ -424,6 +445,7 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
         super.saveAdditional(tag);
         ContainerHelper.saveAllItems(tag, this.items);
         this.inputTank.writeToNBT(tag, "i");
+        this.outputTank.writeToNBT(tag, "o");
         tag.putLong("power", this.power);
         tag.putLong("maxPower", this.maxPower);
         tag.putInt("booster", this.booster);

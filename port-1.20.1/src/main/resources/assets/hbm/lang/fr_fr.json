@@ -4246,5 +4246,7 @@
   "hbmmat.emerald": "Emerald",
   "hbmmat.borax": "Borax",
   "hbmmat.molysite": "Molysite",
-  "entity.hbm.entity_c_package": "Conveyor Package"
+  "entity.hbm.entity_c_package": "Conveyor Package",
+  "item.hbm.upgrade_radius.name": "Emitter Radius Upgrade",
+  "item.hbm.upgrade_health.name": "Emitter Health Upgrade"
 }

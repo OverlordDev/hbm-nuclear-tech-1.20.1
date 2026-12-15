@@ -4266,5 +4266,7 @@
   "hbmmat.emerald": "绿宝石",
   "hbmmat.borax": "硼砂",
   "hbmmat.molysite": "氯化铁",
-  "entity.hbm.entity_c_package": "Conveyor Package"
+  "entity.hbm.entity_c_package": "Conveyor Package",
+  "item.hbm.upgrade_radius.name": "青色力场发生器升级",
+  "item.hbm.upgrade_health.name": "粉色力场发生器升级"
 }

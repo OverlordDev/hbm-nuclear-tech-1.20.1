@@ -213,6 +213,77 @@ public final class AnvilRecipes {
         registerRemainingConstruction();
         registerPipesConstruction();
         registerPartsShellConstruction();
+        registerRecipes2Construction();
+    }
+
+    /**
+     * Recipes2b entries appended last so existing packet indices stay stable: the four
+     * dust-to-item conversions (the powder items exist directly; the port has no dust tags for
+     * them), the bat9000 recycling (welded TC-alloy plate now exists), and the construction
+     * recipes that were blocked only by the missing ANY_PLASTIC ingot/dust tags, which the
+     * {@code forge:ingots/plastic} and {@code forge:dusts/plastic} tags now provide. The
+     * deuterium tower stays absent: its sour-gas fluid-dict ingredient cannot be expressed.
+     */
+    private static void registerRecipes2Construction() {
+        // AnvilRecipes lines 159-162: quartz, lapis, diamond and emerald dust back to the item, tier 3.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(MissingItemsRegistration.item("powder_quartz"))),
+                new AnvilOutput(new ItemStack(Items.QUARTZ))).setTier(3));
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(MissingItemsRegistration.item("powder_lapis"))),
+                new AnvilOutput(new ItemStack(Items.LAPIS_LAZULI))).setTier(3));
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(MissingItemsRegistration.item("powder_diamond"))),
+                new AnvilOutput(new ItemStack(Items.DIAMOND))).setTier(3));
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(MissingItemsRegistration.item("powder_emerald"))),
+                new AnvilOutput(new ItemStack(Items.EMERALD))).setTier(3));
+
+        // Lines 733-739: bat9000 recycling, tier 3.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(itemById("machine_bat9000")), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(ExoticRegistration.item("plate_welded_tcalloy"), 4)),
+                        new AnvilOutput(new ItemStack(HbmPort.PLATE_STEEL.get(), 16))
+                }).setTier(3));
+
+        // Lines 288-295: electric heater, tier 3.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:ingots/plastic", 4),
+                AnvilIngredient.tag("forge:ingots/copper", 8),
+                AnvilIngredient.tag("forge:plates/steel", 8),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("coil_tungsten")), 8),
+                new AnvilIngredient(new ItemStack(CircuitRegistration.item(CircuitType.BASIC)), 1)
+        }, new AnvilOutput(new ItemStack(itemById("heater_electric")))).setTier(3));
+
+        // Lines 212-214: desh motor, tier 3.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("motor")), 1),
+                AnvilIngredient.tag("forge:ingots/plastic", 2),
+                AnvilIngredient.tag("forge:ingots/desh", 2),
+                new AnvilIngredient(new ItemStack(Parts2Registration.item("wire_dense_gold")), 1)
+        }, new AnvilOutput(new ItemStack(MissingItemsRegistration.item("motor_desh")))).setTier(3));
+
+        // Lines 396-401: industrial boiler, tier 3.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/cast_steel", 8),
+                AnvilIngredient.tag("forge:ingots/copper", 8),
+                AnvilIngredient.tag("forge:ingots/plastic", 4)
+        }, new AnvilOutput(new ItemStack(itemById("machine_industrial_boiler")))).setTier(3));
+
+        // Lines 540-542: HEV armor plate, tier 4 (DuraSteel plate item directly, as in the pipe loop).
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(MissingItemsRegistration.item("plate_dura_steel")), 4),
+                new AnvilIngredient(new ItemStack(MissingItems2Registration.item("plate_armor_titanium")), 1),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("wire_fine_tungsten")), 8)
+        }, new AnvilOutput(new ItemStack(MissingItems2Registration.item("plate_armor_hev")))).setTier(4));
+
+        // Lines 527-529: four desh plates, tier 3.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:ingots/desh", 4),
+                AnvilIngredient.tag("forge:dusts/plastic", 2),
+                AnvilIngredient.tag("forge:ingots/durasteel", 1)
+        }, new AnvilOutput(new ItemStack(MissingItemsRegistration.item("plate_desh"), 4))).setTier(3));
     }
 
     /**
@@ -555,8 +626,9 @@ public final class AnvilRecipes {
      * Pipe-blocked entries from the original (lines 194-200, 226-232, 242-257, 280-303,
      * 937-942 and 984-995), appended last. Plate inputs use their forge plate tag; DuraSteel
      * and rubber have no such port tag, so their plate/ingot items are used directly, as in
-     * the assembly recipes. The electric heater (ANY_PLASTIC ingot) and the deuterium tower
-     * (sour-gas fluid-dict ingredient) stay absent.
+     * the assembly recipes. The electric heater joined in {@link #registerRecipes2Construction}
+     * once the ANY_PLASTIC ingot tag existed; the deuterium tower (sour-gas fluid-dict
+     * ingredient) stays absent.
      */
     private static void registerPipesConstruction() {
         for (PipeMaterial material : PipeMaterial.values()) {

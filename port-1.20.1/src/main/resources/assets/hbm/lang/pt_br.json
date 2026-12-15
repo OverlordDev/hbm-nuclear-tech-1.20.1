@@ -4267,5 +4267,7 @@
   "hbmmat.emerald": "Esmeralda",
   "hbmmat.borax": "Bórax",
   "hbmmat.molysite": "Molysita",
-  "entity.hbm.entity_c_package": "Conveyor Package"
+  "entity.hbm.entity_c_package": "Conveyor Package",
+  "item.hbm.upgrade_radius.name": "Melhoria de Alcance do Emissor",
+  "item.hbm.upgrade_health.name": "Melhoria de Integridade do Emissor"
 }

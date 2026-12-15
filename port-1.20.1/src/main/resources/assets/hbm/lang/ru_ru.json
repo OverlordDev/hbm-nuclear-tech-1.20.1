@@ -4266,5 +4266,7 @@
   "hbmmat.emerald": "Изумруд",
   "hbmmat.borax": "Бура",
   "hbmmat.molysite": "Молизит",
-  "entity.hbm.entity_c_package": "Conveyor Package"
+  "entity.hbm.entity_c_package": "Conveyor Package",
+  "item.hbm.upgrade_radius.name": "Улучшение радиуса излучателя",
+  "item.hbm.upgrade_health.name": "Улучшение прочности излучателя"
 }

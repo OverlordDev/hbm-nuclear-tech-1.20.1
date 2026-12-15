@@ -304,7 +304,7 @@ public class WorkshopGameTests {
     @GameTest(template = "empty")
     public static void solderingRecipesKeepOriginalValues(GameTestHelper helper) {
         List<SolderingRecipe> all = SolderingRecipes.all(helper.getLevel());
-        if (all.size() != 25) { helper.fail("Expected the 25 ported soldering recipes (exp1 added the three fortune upgrades), got " + all.size()); return; }
+        if (all.size() != 27) { helper.fail("Expected the 27 ported soldering recipes (exp1 added the three fortune upgrades, recipes2b the radius/health upgrades), got " + all.size()); return; }
 
         SolderingRecipe analog = SolderingRecipes.byId(helper.getLevel(), new ResourceLocation(SOLDERING_ANALOG));
         if (analog == null) { helper.fail("Missing the analog circuit recipe"); return; }
@@ -361,7 +361,7 @@ public class WorkshopGameTests {
             helper.fail("The power upgrade recipe differs from the original"); return;
         }
         for (String skipped : new String[]{
-                "upgrade_radius", "upgrade_health", "rtty_card"}) {
+                "rtty_card"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:soldering/" + skipped)).isPresent()) {
                 helper.fail("Invented skipped soldering recipe " + skipped); return;
             }

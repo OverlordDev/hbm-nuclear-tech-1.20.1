@@ -4266,5 +4266,7 @@
   "hbmmat.emerald": "Смарагд",
   "hbmmat.borax": "Бура",
   "hbmmat.molysite": "Трихлорид заліза",
-  "entity.hbm.entity_c_package": "Conveyor Package"
+  "entity.hbm.entity_c_package": "Conveyor Package",
+  "item.hbm.upgrade_radius.name": "Покращення випромінювача \"Радіус\"",
+  "item.hbm.upgrade_health.name": "Покращення випромінювача \"Захист\""
 }

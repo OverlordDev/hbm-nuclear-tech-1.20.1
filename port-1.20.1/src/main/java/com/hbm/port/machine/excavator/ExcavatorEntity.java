@@ -687,7 +687,7 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
             case SPEED -> MAX_SPEED_LEVEL;
             case POWER -> MAX_POWER_LEVEL;
             case EFFECT -> MAX_EFFECT_LEVEL;
-            case OVERDRIVE, AFTERBURN, FORTUNE -> 0;
+            case OVERDRIVE, AFTERBURN, FORTUNE, SPECIAL -> 0;
         });
     }
 

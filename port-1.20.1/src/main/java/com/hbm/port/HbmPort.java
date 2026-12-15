@@ -103,6 +103,7 @@ import com.hbm.port.item.lock.LockItemsRegistration;
 import com.hbm.port.item.deton.DetonRegistration;
 import com.hbm.port.item.exp.ExpRegistration;
 import com.hbm.port.armor.CombatRegistration;
+import com.hbm.port.item.recipes2.Recipes2Registration;
 import com.hbm.port.item.exotic.ExoticRegistration;
 import com.hbm.port.item.partsauto.PartsAutoRegistration;
 import com.hbm.port.item.pipes.PipesRegistration;
@@ -382,6 +383,7 @@ public class HbmPort {
         MobRegistration.register(modBus);
         CombatRegistration.register(modBus);
         BedrockRegistration.register(modBus);
+        Recipes2Registration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);

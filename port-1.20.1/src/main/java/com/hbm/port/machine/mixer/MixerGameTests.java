@@ -189,7 +189,7 @@ public class MixerGameTests {
     @GameTest(template = "empty")
     public static void portedRecipeKeepsOriginalValues(GameTestHelper helper) {
         List<MixerRecipe> loaded = MixerRecipes.all(helper.getLevel());
-        if (loaded.size() != 48) { helper.fail("The port loaded " + loaded.size() + " mixer recipes instead of 48"); return; }
+        if (loaded.size() != 50) { helper.fail("The port loaded " + loaded.size() + " mixer recipes instead of 50"); return; }
         MixerRecipe recipe = loaded.stream().filter(r -> r.getId().toString().equals(FRACKSOL)).findFirst().orElse(null);
         if (recipe == null) { helper.fail("Missing the ported FRACKSOL recipe"); return; }
         if (!recipe.getId().toString().equals(FRACKSOL)) { helper.fail("The ported recipe id is " + recipe.getId()); return; }
@@ -461,28 +461,22 @@ public class MixerGameTests {
 
     @GameTest(template = "empty")
     public static void skippedRecipesAreAbsent(GameTestHelper helper) {
-        if (MixerRecipes.all(helper.getLevel()).size() != 48) {
-            helper.fail("The port loaded " + MixerRecipes.all(helper.getLevel()).size() + " mixer recipes instead of 48"); return;
+        if (MixerRecipes.all(helper.getLevel()).size() != 50) {
+            helper.fail("The port loaded " + MixerRecipes.all(helper.getLevel()).size() + " mixer recipes instead of 50"); return;
         }
-        if (MixerRecipes.SKIPPED_ENTRIES.size() != 2) {
-            helper.fail("The entry skip list has " + MixerRecipes.SKIPPED_ENTRIES.size() + " entries instead of 2"); return;
+        if (!MixerRecipes.SKIPPED_ENTRIES.isEmpty() || !MixerRecipes.SKIPPED_OUTPUTS.isEmpty()) {
+            helper.fail("The mixer skip lists are not empty"); return;
         }
-        if (MixerRecipes.SKIPPED_OUTPUTS.size() != 2) {
-            helper.fail("The output skip list has " + MixerRecipes.SKIPPED_OUTPUTS.size() + " entries instead of 2"); return;
+        // PHEROMONE_M and BAUXITE_SOLUTION joined in the recipes2b slice (pill_herbal and the
+        // bauxite stone block are registered); both must load with one recipe each.
+        if (MixerRecipes.forOutput(helper.getLevel(), HbmFluids.PHEROMONE_M).size() != 1
+                || MixerRecipes.forOutput(helper.getLevel(), HbmFluids.BAUXITE_SOLUTION).size() != 1) {
+            helper.fail("The pheromone_m / bauxite_solution recipes are not loaded exactly once"); return;
         }
-        for (String name : MixerRecipes.SKIPPED_OUTPUTS) {
-            HbmFluid fluid = HbmFluids.fromName(name);
-            if (!MixerRecipes.forOutput(helper.getLevel(), fluid).isEmpty()) {
-                helper.fail("Skipped output " + name + " has a loaded recipe"); return;
-            }
+        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/pheromone_m")).isEmpty()
+                || helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/bauxite_solution")).isEmpty()) {
+            helper.fail("A recipes2b mixer recipe id is missing from the recipe manager"); return;
         }
-        if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/pheromone_m")).isPresent()
-                || helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:mixer/bauxite_solution")).isPresent()) {
-            helper.fail("A skipped recipe id exists in the recipe manager"); return;
-        }
-        // The two skipped outputs are registered fluid types; the SKIPPED_OUTPUTS loop above
-        // still finds no recipe for any of them. The three leaded fuels now load (chemblk
-        // registered fuel_additive_antiknock), which the recipe count above covers.
         helper.succeed();
     }
 

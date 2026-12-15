@@ -25,6 +25,7 @@ import com.hbm.port.machine.firebox.FireboxRegistration;
 import com.hbm.port.machine.oil.OilRegistration;
 import com.hbm.port.machine.oven.OvenRegistration;
 import com.hbm.port.material.missing.MissingItemsRegistration;
+import com.hbm.port.material.missing2.MissingItems2Registration;
 import com.hbm.port.machine.powergen.PowerGenRegistration;
 import com.hbm.port.machine.pyrocoker.PyroCokerRegistration;
 import com.hbm.port.pollution.PollutionHandler;
@@ -153,8 +154,8 @@ public class UtilMachinesGameTests {
 
     @GameTest(template = "empty")
     public static void combinationRecipeTableIsExact(GameTestHelper helper) {
-        if (CombinationRecipes.count() != 46) {
-            helper.fail("The ported combination table has " + CombinationRecipes.count() + " entries instead of 46 (16 + 30 bedrock roasts)"); return;
+        if (CombinationRecipes.count() != 47) {
+            helper.fail("The ported combination table has " + CombinationRecipes.count() + " entries instead of 47 (16 + 1 sodalite + 30 bedrock roasts)"); return;
         }
         expectRecipe(helper, new ItemStack(Items.COAL), PyroCokerRegistration.COKE_COAL.get(), HbmFluids.COALCREOSOTE, 100);
         expectRecipe(helper, new ItemStack(HbmPort.POWDER_COAL.get()), PyroCokerRegistration.COKE_COAL.get(), HbmFluids.COALCREOSOTE, 100);
@@ -164,6 +165,7 @@ public class UtilMachinesGameTests {
         expectRecipe(helper, new ItemStack(missingItem("powder_molysite")), Items.IRON_INGOT, HbmFluids.CHLORINE, 250);
         expectRecipe(helper, new ItemStack(missingItem("crystal_cinnebar")), HbmPort.SULFUR.get(), HbmFluids.MERCURY, 100);
         expectRecipe(helper, new ItemStack(Items.GLOWSTONE_DUST), HbmPort.SULFUR.get(), HbmFluids.CHLORINE, 100);
+        expectRecipe(helper, new ItemStack(MissingItems2Registration.item("gem_sodalite")), missingItem("powder_sodium"), HbmFluids.CHLORINE, 100);
         expectRecipe(helper, new ItemStack(HbmPort.CHUNK_CRYOLITE.get()), HbmPort.POWDER_ALUMINIUM.get(), HbmFluids.LYE, 150);
         expectFluidOnly(helper, new ItemStack(missingItem("powder_sodium")), HbmFluids.SODIUM, 100);
         expectRecipe(helper, new ItemStack(missingItem("powder_limestone")), missingItem("powder_calcium"), HbmFluids.CARBONDIOXIDE, 50);

@@ -4,6 +4,8 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.item.exotic.ExoticRegistration;
+import com.hbm.port.machine.icf.IcfRegistration;
+import com.hbm.port.machine.icf.IcfVariantItem;
 import com.hbm.port.material.circuit.CircuitRegistration;
 import com.hbm.port.material.circuit.CircuitType;
 import com.hbm.port.material.parts2.Parts2Registration;
@@ -33,13 +35,17 @@ import net.minecraftforge.registries.ForgeRegistries;
  * recipes (their singularity inputs now exist), the two singularity conversions
  * ({@code plsm.bhole}, {@code plsm.sparksing}) and six expensive-mode recipes
  * ({@code plsm.exsteelplating}, {@code plsm.excircuit}, {@code plsm.exleadplating},
- * {@code plsm.excomputer}, {@code plsm.exgold}, {@code plsm.cmbtubes}). Still omitted:
- * {@code plsm.exheavyframe}/{@code exferroplating}/{@code explastic} (ANY-group ingot inputs the
- * single-item {@link Input} cannot express), {@code plsm.bronzetubes} (ANY-group input plus a
- * fluid output, which the port recipe has no field for) and the rest of the original table,
- * which needs materials or machines that are not ported (euphemium/chlorophyte plates as
- * outputs, ICF parts, {@code part_generic}); the ICF entries additionally need ANY-group inputs
- * and variant outputs the port's single-item {@link Input} cannot express.</p>
+ * {@code plsm.excomputer}, {@code plsm.exgold}, {@code plsm.cmbtubes}). The recipes2b slice extends
+ * {@link Input} with ANY-group item arrays and {@link Recipe} with the original
+ * {@code GenericRecipe.outputFluid} field, and adds {@code plsm.platednt},
+ * {@code plsm.exheavyframe}/{@code exferroplating}/{@code explastic}/{@code bronzetubes},
+ * {@code plsm.hde}, the twelve ICF recipes and {@code plsm.gerald}. Still omitted, because an
+ * input or output item is not registered in the port: {@code plsm.plateeuphemium} (no
+ * {@code ingot_euphemium}), {@code plsm.schrabhammer} (no {@code schrabidium_hammer}) and
+ * {@code ass.fensusan} (no {@code ingot_u238m2}). The original {@code ModuleMachinePlasma} declares
+ * zero output tanks, so its one fluid-output recipe silently drops the fluid; the port implements
+ * the {@code GenericRecipe.outputFluid} semantics with a single output tank instead (see
+ * {@code FusionPlasmaForgeEntity}).</p>
  *
  * <p>The original recipe manager keys recipes by name and drives the autoswitch groups; the port
  * keeps both, with the original declaration order as the group order. Recipes are not pooled: the
@@ -49,33 +55,66 @@ public final class FusionForgeRecipes {
     /** {@code GenericRecipes.POOL_PREFIX_528} is irrelevant outside 528 mode; only the group remains. */
     public static final String GROUP_PLATES = "autoswitch.weldPlates";
 
-    /** One input slot of a recipe: at least {@code count} of {@code stack}, optionally tagged. */
-    public record Input(ItemStack stack, int count, int variant) {
+    /**
+     * One input slot of a recipe: at least {@code count} of {@code stack}, optionally tagged.
+     * An ANY-group ore-dictionary input ({@code OreDictStack(ANY_...)}) is an item array:
+     * {@code alternatives} holds every group member (never empty when built through
+     * {@link #anyOf}), with {@code stack} as the first member for display.
+     */
+    public record Input(ItemStack stack, int count, int variant, List<ItemStack> alternatives) {
+        public Input(ItemStack stack, int count, int variant) { this(stack, count, variant, List.of()); }
+
         public static Input of(ItemStack stack, int count) { return new Input(stack, count, -1); }
 
         public static Input variant(int variant, int count) {
             return new Input(FusionComponentItem.createStack(variant, 1), count, variant);
         }
 
+        /** {@code OreDictStack(ANY_GROUP...)}: any one of {@code stacks} satisfies the slot. */
+        public static Input anyOf(List<ItemStack> stacks, int count) {
+            return new Input(stacks.get(0), count, -1, List.copyOf(stacks));
+        }
+
+        private boolean isType(ItemStack other) {
+            if (!this.alternatives.isEmpty()) {
+                for (ItemStack alternative : this.alternatives) if (other.is(alternative.getItem())) return true;
+                return false;
+            }
+            return other.is(this.stack.getItem());
+        }
+
         /** {@code AStack.matchesRecipe(stack, false)}: type, optional variant and stack size. */
         public boolean matches(ItemStack other) {
-            if (other.isEmpty() || !other.is(this.stack.getItem()) || other.getCount() < this.count) return false;
+            if (other.isEmpty() || other.getCount() < this.count || !this.isType(other)) return false;
             return this.variant < 0 || FusionComponentItem.variantOf(other) == this.variant;
         }
 
         /** {@code AStack.matchesRecipe(stack, true)}: the size is ignored by the autoswitch check. */
         public boolean matchesIngredient(ItemStack other) {
-            if (other.isEmpty() || !other.is(this.stack.getItem())) return false;
+            if (other.isEmpty() || !this.isType(other)) return false;
             return this.variant < 0 || FusionComponentItem.variantOf(other) == this.variant;
         }
     }
 
-    /** One {@code PlasmaForgeRecipe}. {@code inputFluid} is the single original fluid input. */
+    /**
+     * One {@code PlasmaForgeRecipe}. {@code inputFluid} is the single original fluid input and
+     * {@code outputFluid} the single original {@code GenericRecipe.outputFluid} (only
+     * {@code plsm.bronzetubes} sets one in the original table).
+     */
     public record Recipe(String name, long ignitionTemp, int duration, long power, List<Input> inputs,
                          @Nullable HbmFluid inputFluid, int inputFluidAmount, ItemStack output,
+                         @Nullable HbmFluid outputFluid, int outputFluidAmount,
                          @Nullable String group) {
 
+        public Recipe(String name, long ignitionTemp, int duration, long power, List<Input> inputs,
+                      @Nullable HbmFluid inputFluid, int inputFluidAmount, ItemStack output,
+                      @Nullable String group) {
+            this(name, ignitionTemp, duration, power, inputs, inputFluid, inputFluidAmount, output, null, 0, group);
+        }
+
         public boolean hasFluidInput() { return this.inputFluid != null && this.inputFluidAmount > 0; }
+
+        public boolean hasFluidOutput() { return this.outputFluid != null && this.outputFluidAmount > 0; }
     }
 
     /** One entry of {@code TileEntityFusionPlasmaForge.boosters}: item and the ticks it lasts. */
@@ -108,6 +147,7 @@ public final class FusionForgeRecipes {
         addFusionVessel(list);
         addDfcRecipes(list);
         addExp1Recipes(list);
+        addRecipes2Recipes(list);
 
         recipes = List.copyOf(list);
         return recipes;
@@ -210,6 +250,148 @@ public final class FusionForgeRecipes {
                         input(ExoticRegistration.item("wire_dense_schrabidate"), 64),
                         input(ExoticRegistration.item("wire_dense_starmetal"), 64), input(byId("part_generic_hde"), 32),
                         input(byId("plate_dineutronium"), 64)));
+    }
+
+    /**
+     * Recipes2b plasma-forge entries (original lines 55-111, 170-217 and 261-285): the dineutronium
+     * plate, the four expensive-mode recipes that need ANY-group inputs and the one fluid output,
+     * {@code plsm.hde}, the twelve ICF recipes (expensive-mode alternates and 528 pools dropped, as
+     * everywhere in the port; the non-expensive inputs are the original defaults) and
+     * {@code plsm.gerald}. ANY-group member order follows the {@code OreDictManager} group order.
+     */
+    private static void addRecipes2Recipes(List<Recipe> list) {
+        // platednt outputs four plates, so it cannot go through the single-item forge() helper.
+        icfOut(list, "plsm.platednt", plateStack("plate_dineutronium", 4), 600, null, 0, List.of(
+                input(byId("ingot_dineutronium"), 4), input(byId("powder_spark_mix"), 2),
+                input(byId("ingot_desh"), 1)));
+        // icfOut would set ignition 1,000,000 / power 10,000,000 for the ICF family; platednt
+        // shares both values (1,000,000 / 600 ticks / 10,000,000), so the helper fits it too.
+        forge(list, "plsm.exheavyframe", "item_expensive_heavy_frame", 1_000_000L, 120, 100_000L, null, 0,
+                List.of(input(byId("item_expensive_steel_plating"), 3), anyPlastic(8),
+                        input(byId("plate_welded_copper"), 4), input(byId("ingot_desh"), 1),
+                        input(byId("bolt_dura_steel"), 32)));
+        forge(list, "plsm.exferroplating", "item_expensive_ferro_plating", 1_000_000L, 240, 100_000L,
+                HbmFluids.UNSATURATEDS, 1_000,
+                List.of(input(byId("item_expensive_lead_plating"), 3), input(byId("plate_cast_ferrouranium"), 4),
+                        anyResistant(4)));
+        forge(list, "plsm.explastic", "item_expensive_plastic", 1_000_000L, 120, 100_000L,
+                HbmFluids.SOLVENT, 1_000,
+                List.of(anyHardPlastic(4), anyPlastic(16), input(byId("ingot_rubber"), 8)));
+        forgeOut(list, "plsm.bronzetubes", "item_expensive_bronze_tubes", 10_000_000L, 600, 1_000_000L,
+                HbmFluids.PERFLUOROMETHYL_COLD, 4_000, HbmFluids.PERFLUOROMETHYL, 4_000,
+                List.of(input(byId("item_expensive_heavy_frame"), 3), input(byId("item_expensive_ferro_plating"), 1),
+                        anyBismoidCast(4), input(byId("plate_welded_zirconium"), 1)));
+        forge(list, "plsm.hde", "part_generic_hde", 10_000_000L, 600, 25_000_000L,
+                HbmFluids.STELLAR_FLUX, 4_000,
+                List.of(anyBismoidCast(2), input(byId("plate_welded_combine_steel"), 1),
+                        input(byId("ingot_cft"), 1)));
+        addIcfRecipes(list);
+        forge(list, "plsm.gerald", "sat_gerald", 25_000_000L, 12_000, 50_000_000L, null, 0,
+                List.of(input(byId("plate_cast_schrabidate"), 64), input(byId("plate_cast_schrabidate"), 64),
+                        input(ExoticRegistration.item("wire_dense_bscco"), 64),
+                        input(ExoticRegistration.item("wire_dense_bscco"), 64),
+                        input(byId("det_nuke"), 64), input(byId("part_generic_hde"), 64),
+                        input(byId("part_generic_hde"), 64), input(byId("part_generic_hde"), 64),
+                        input(byId("part_generic_hde"), 64),
+                        input(CircuitRegistration.item(CircuitType.CONTROLLER_QUANTUM), 64),
+                        input(CircuitRegistration.item(CircuitType.CRYSTAL), 12),
+                        input(byId("drive_disk_orbitdata_processed"), 16)));
+    }
+
+    /** The twelve {@code plsm.icf*} recipes: ignition 1,000,000, 800 ticks / 10,000,000 HE except the core. */
+    private static void addIcfRecipes(List<Recipe> list) {
+        icf(list, "plsm.icfcell", true, 2, 800, null, 0, List.of(
+                input(byId("ingot_cft"), 2), anyBismoidCast(4), input(byId("glass_quartz"), 16)));
+        icf(list, "plsm.icfemitter", true, 3, 800, HbmFluids.XENON, 16_000, List.of(
+                input(byId("plate_welded_tungsten"), 4),
+                input(ExoticRegistration.item("wire_dense_magnetized_tungsten"), 16)));
+        icf(list, "plsm.icfcapacitor", true, 4, 800, null, 0, List.of(
+                anyResistantWelded(1), input(ExoticRegistration.item("wire_dense_neodymium"), 16),
+                input(ExoticRegistration.item("wire_dense_schrabidate"), 2)));
+        icf(list, "plsm.icfturbo", true, 5, 800, null, 0, List.of(
+                anyResistantWelded(2), input(ExoticRegistration.item("wire_dense_dineutronium"), 4),
+                input(ExoticRegistration.item("wire_dense_schrabidate"), 4)));
+        icf(list, "plsm.icfcasing", true, 0, 800, null, 0, List.of(
+                anyBismoidCast(4), input(byId("plate_cast_saturnite"), 4), anyHardPlastic(16)));
+        icf(list, "plsm.icfport", true, 1, 800, null, 0, List.of(
+                anyBismoidCast(4), anyHardPlastic(16),
+                input(ExoticRegistration.item("wire_dense_neodymium"), 16)));
+        icfOut(list, "plsm.icfcontroller", plateStack("icf_controller", 1), 800, null, 0, List.of(
+                input(byId("ingot_cft"), 16), anyBismoidCast(4), anyHardPlastic(16),
+                input(CircuitRegistration.item(CircuitType.BISMOID), 16)));
+        icf(list, "plsm.icfscaffold", false, 0, 800, null, 0, List.of(
+                input(byId("plate_welded_steel"), 4), input(byId("plate_welded_titanium"), 2)));
+        icf(list, "plsm.icfvessel", false, 1, 800, null, 0, List.of(
+                input(byId("ingot_cft"), 1), input(byId("plate_cast_combine_steel"), 1),
+                input(byId("plate_welded_tungsten"), 2)));
+        icf(list, "plsm.icfstructural", false, 3, 800, null, 0, List.of(
+                input(byId("plate_welded_steel"), 2), input(byId("plate_welded_copper"), 2), anyBismoidCast(1)));
+        icfOut(list, "plsm.icfcore", plateStack("struct_icf_core", 1), 3_000, null, 0, List.of(
+                input(byId("plate_welded_combine_steel"), 16), anyResistantWelded(16), anyBismoidCast(16),
+                input(ExoticRegistration.item("wire_dense_schrabidate"), 32),
+                input(CircuitRegistration.item(CircuitType.BISMOID), 32),
+                input(CircuitRegistration.item(CircuitType.QUANTUM), 16)));
+        icfOut(list, "plsm.icfpress", plateStack("machine_icf_press", 1), 800, null, 0, List.of(
+                input(byId("plate_cast_gold"), 8), input(byId("motor"), 4),
+                input(CircuitRegistration.item(CircuitType.BISMOID), 1)));
+    }
+
+    /** ICF variant output: laser parts (0 casing, 1 port, 2 cell, 3 emitter, 4 capacitor, 5 turbo). */
+    private static void icf(List<Recipe> list, String name, boolean laser, int variant, int duration,
+                            @Nullable HbmFluid fluid, int fluidAmount, List<Input> inputs) {
+        Item item = laser ? IcfRegistration.ICF_LASER_COMPONENT_ITEM.get() : IcfRegistration.ICF_COMPONENT_ITEM.get();
+        if (item == null) return;
+        icfOut(list, name, IcfVariantItem.stack(item, variant), duration, fluid, fluidAmount, inputs);
+    }
+
+    private static ItemStack plateStack(String id, int count) {
+        Item item = byId(id);
+        return item == null ? ItemStack.EMPTY : new ItemStack(item, count);
+    }
+
+    private static void icfOut(List<Recipe> list, String name, ItemStack output, int duration,
+                               @Nullable HbmFluid fluid, int fluidAmount, List<Input> inputs) {
+        if (output.isEmpty() || output.getItem() == null || inputs.stream().anyMatch(java.util.Objects::isNull)) return;
+        list.add(new Recipe(name, 1_000_000L, duration, 10_000_000L, List.copyOf(inputs), fluid, fluidAmount,
+                output, null, 0, null));
+    }
+
+    /** {@code ANY_PLASTIC.ingot()}: polymer, bakelite. */
+    private static Input anyPlastic(int count) { return anyOf(count, "ingot_polymer", "ingot_bakelite"); }
+
+    /** {@code ANY_HARDPLASTIC.ingot()}: polycarbonate, PVC. */
+    private static Input anyHardPlastic(int count) { return anyOf(count, "ingot_pc", "ingot_pvc"); }
+
+    /** {@code ANY_RESISTANTALLOY.ingot()}: TC alloy, CD alloy. */
+    private static Input anyResistant(int count) { return anyOf(count, "ingot_tcalloy", "ingot_cdalloy"); }
+
+    /** {@code ANY_RESISTANTALLOY.plateWelded()}: welded TC alloy, welded CD alloy. */
+    private static Input anyResistantWelded(int count) {
+        return anyOf(count, "plate_welded_tcalloy", "plate_welded_cdalloy");
+    }
+
+    /** {@code ANY_BISMOIDBRONZE.plateCast()}: bismuth-bronze cast, arsenic-bronze cast. */
+    private static Input anyBismoidCast(int count) {
+        return anyOf(count, "plate_cast_bismuth_bronze", "plate_cast_arsenic_bronze");
+    }
+
+    private static Input anyOf(int count, String... ids) {
+        List<ItemStack> stacks = new ArrayList<>();
+        for (String id : ids) {
+            Item item = byId(id);
+            if (item == null) return null;
+            stacks.add(new ItemStack(item));
+        }
+        return Input.anyOf(stacks, count);
+    }
+
+    private static void forgeOut(List<Recipe> list, String name, String outputId, long ignition, int duration, long power,
+                                 @Nullable HbmFluid fluid, int fluidAmount,
+                                 @Nullable HbmFluid outFluid, int outFluidAmount, List<Input> inputs) {
+        Item output = byId(outputId);
+        if (output == null || inputs.stream().anyMatch(java.util.Objects::isNull)) return;
+        list.add(new Recipe(name, ignition, duration, power, List.copyOf(inputs), fluid, fluidAmount,
+                new ItemStack(output), outFluid, outFluidAmount, null));
     }
 
     private static void forge(List<Recipe> list, String name, String outputId, long ignition, int duration, long power,

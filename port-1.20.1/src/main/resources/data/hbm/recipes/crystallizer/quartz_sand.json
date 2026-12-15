@@ -1,0 +1,17 @@
+{
+    "type": "hbm:crystallizer",
+    "input": {
+        "item": "hbm:sand_mix_quartz"
+    },
+    "fluid": {
+        "fluid": "NITROGLYCERIN",
+        "amount": 1000
+    },
+    "output": {
+        "item": "hbm:ball_dynamite",
+        "count": 16
+    },
+    "duration": 20,
+    "item_amount": 1,
+    "productivity": 0.0
+}

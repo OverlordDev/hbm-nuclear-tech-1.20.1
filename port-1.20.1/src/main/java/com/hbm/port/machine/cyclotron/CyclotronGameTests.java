@@ -231,11 +231,11 @@ public class CyclotronGameTests {
     public static void cyclotronRecipesKeepOriginalValues(GameTestHelper helper) {
         if (CyclotronRecipes.ENUMERATED_RECIPES != 42) { helper.fail("The original cyclotron table has 42 recipes"); return; }
         if (CyclotronRecipes.examinedCount() != 42) { helper.fail("Examined " + CyclotronRecipes.examinedCount() + " recipes instead of 42"); return; }
-        if (CyclotronRecipes.portedCount() != 28) { helper.fail("Ported " + CyclotronRecipes.portedCount() + " recipes instead of 28"); return; }
-        if (CyclotronRecipes.skippedCount() != 14) { helper.fail("Skipped " + CyclotronRecipes.skippedCount() + " recipes instead of 14"); return; }
+        if (CyclotronRecipes.portedCount() != 40) { helper.fail("Ported " + CyclotronRecipes.portedCount() + " recipes instead of 40"); return; }
+        if (CyclotronRecipes.skippedCount() != 2) { helper.fail("Skipped " + CyclotronRecipes.skippedCount() + " recipes instead of 2"); return; }
         Map<String, Integer> skipped = CyclotronRecipes.skippedReasons();
-        if (skipped.getOrDefault("part_lithium", 0) != 13 || skipped.getOrDefault("dustPhosphorus", 0) != 1) {
-            helper.fail("The skip list is not 13 lithium + 1 phosphorus lines: " + skipped); return;
+        if (skipped.getOrDefault("part_lithium", 0) != 0 || skipped.getOrDefault("dustPhosphorus", 0) != 2) {
+            helper.fail("The skip list is not the two phosphorus lines: " + skipped); return;
         }
 
         CyclotronRecipes.Result result = CyclotronRecipes.getOutput(itemStack("powder_quartz"), itemStack("part_beryllium"));
@@ -249,8 +249,9 @@ public class CyclotronGameTests {
         if (tennessine == null || !tennessine.output().is(item("nugget_schrabidium")) || tennessine.antimatter() != 1_000) {
             helper.fail("The charged-pellet recipe is not nugget_schrabidium with 1000 antimatter"); return;
         }
-        if (CyclotronRecipes.getOutput(itemStack("powder_quartz"), itemStack("part_lithium")) != null) {
-            helper.fail("A lithium recipe survived without the part_lithium item"); return;
+        CyclotronRecipes.Result lithium = CyclotronRecipes.getOutput(itemStack("powder_quartz"), itemStack("part_lithium"));
+        if (lithium == null || !lithium.output().is(item("powder_fire")) || lithium.antimatter() != 50) {
+            helper.fail("The lithium/quartz recipe is not powder_fire with 50 antimatter"); return;
         }
         if (CyclotronRecipes.getOutput(new ItemStack(Items.DIRT), itemStack("part_beryllium")) != null) {
             helper.fail("The cyclotron accepts an unrelated item as a target"); return;
@@ -263,11 +264,11 @@ public class CyclotronGameTests {
 
     @GameTest(template = "oil_layout")
     public static void purexRecipesKeepOriginalValues(GameTestHelper helper) {
-        if (PurexRecipes.all(helper.getLevel()).size() != 30) {
-            helper.fail("Loaded " + PurexRecipes.all(helper.getLevel()).size() + " PUREX recipes instead of 30"); return;
+        if (PurexRecipes.all(helper.getLevel()).size() != 42) {
+            helper.fail("Loaded " + PurexRecipes.all(helper.getLevel()).size() + " PUREX recipes instead of 42"); return;
         }
         if (PurexRecipes.ORIGINAL_RECIPES != 52) { helper.fail("The original PUREX table has 52 entries"); return; }
-        if (PurexRecipes.SKIPPED_NAMES.size() != 22) { helper.fail("The PUREX skip list is not 22 entries"); return; }
+        if (PurexRecipes.SKIPPED_NAMES.size() != 10) { helper.fail("The PUREX skip list is not 10 entries"); return; }
 
         PurexRecipe uzh = PurexRecipes.byName(helper.getLevel(), "purex.uzh");
         if (uzh == null) { helper.fail("purex.uzh is not loaded"); return; }
@@ -317,8 +318,10 @@ public class CyclotronGameTests {
         }
         if (PurexRecipes.group(helper.getLevel(), "autoswitch.zirnox").size() != 9
                 || PurexRecipes.group(helper.getLevel(), "autoswitch.pwr").size() != 13
-                || PurexRecipes.group(helper.getLevel(), "autoswitch.schrab").size() != 3) {
-            helper.fail("The auto-switch groups are not 9 zirnox / 13 PWR / 3 schrabidium recipes"); return;
+                || PurexRecipes.group(helper.getLevel(), "autoswitch.schrab").size() != 3
+                || PurexRecipes.group(helper.getLevel(), "autoswitch.pile").size() != 4
+                || PurexRecipes.group(helper.getLevel(), "autoswitch.watz").size() != 8) {
+            helper.fail("The auto-switch groups are not 9 zirnox / 13 PWR / 3 schrabidium / 4 pile / 8 watz recipes"); return;
         }
         helper.succeed();
     }

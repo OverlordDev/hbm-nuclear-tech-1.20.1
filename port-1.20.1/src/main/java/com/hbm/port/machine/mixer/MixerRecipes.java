@@ -29,17 +29,15 @@ public final class MixerRecipes {
 
     /**
      * Output fluids of the original {@code MixerRecipes.registerDefaults} table that are not ported.
-     * PHEROMONE_M needs the unported {@code pill_herbal} and BAUXITE_SOLUTION needs the unported
-     * bauxite stone block. (The three leaded fuels were ported once the chemblk slice registered
-     * {@code fuel_additive_antiknock}.)
+     * Empty since the recipes2b slice: PHEROMONE_M joined once {@code pill_herbal} was registered
+     * and BAUXITE_SOLUTION once the bauxite stone block was. (The three leaded fuels were ported
+     * once the chemblk slice registered {@code fuel_additive_antiknock}.)
      */
-    public static final List<String> SKIPPED_OUTPUTS = List.of(
-            "PHEROMONE_M", "BAUXITE_SOLUTION");
+    public static final List<String> SKIPPED_OUTPUTS = List.of();
 
     /**
-     * The 2 original recipe entries that cannot be expressed with the ported items and fluids.
-     * Labels repeat the output fluid and, for multi-entry outputs, the distinguishing input.
+     * The original recipe entries that cannot be expressed with the ported items and fluids.
+     * Empty: the full 50-entry table is loaded.
      */
-    public static final List<String> SKIPPED_ENTRIES = List.of(
-            "PHEROMONE_M", "BAUXITE_SOLUTION");
+    public static final List<String> SKIPPED_ENTRIES = List.of();
 }

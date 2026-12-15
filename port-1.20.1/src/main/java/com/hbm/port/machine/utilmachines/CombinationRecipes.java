@@ -34,10 +34,11 @@ import net.minecraftforge.common.crafting.PartialNBTIngredient;
  *
  * <p>Every entry whose items exist in the port is transferred with the original amounts. The
  * entries that are not transferred are listed in {@code merge/utilmachines/NOTES.md}: the three
- * {@code ModItems.briquette} entries, the sodalite entry and the three non-crude {@code oil_tar}
- * subtypes. The thirty bedrock-ore roast entries were added by the bedrock1 slice: their items
- * are {@code forge:partial_nbt} ingredients on the single {@code hbm:bedrock_ore} item, matched
- * by the {@code BedrockOreVariant} tag, exactly like the original metadata keys.</p>
+ * {@code ModItems.briquette} entries and the three non-crude {@code oil_tar} subtypes. The
+ * sodalite entry joined the table in the recipes2b slice once {@code gem_sodalite} was registered.
+ * The thirty bedrock-ore roast entries were added by the bedrock1 slice: their items are
+ * {@code forge:partial_nbt} ingredients on the single {@code hbm:bedrock_ore} item, matched by the
+ * {@code BedrockOreVariant} tag, exactly like the original metadata keys.</p>
  */
 public final class CombinationRecipes {
     private static final List<CombinationRecipe> RECIPES = build();
@@ -63,6 +64,9 @@ public final class CombinationRecipes {
         recipes.add(exact(item("powder_molysite"), new ItemStack(Items.IRON_INGOT), HbmFluids.CHLORINE, 250));
         recipes.add(exact(item("crystal_cinnebar"), new ItemStack(HbmPort.SULFUR.get()), HbmFluids.MERCURY, 100));
         recipes.add(exact(Items.GLOWSTONE_DUST, new ItemStack(HbmPort.SULFUR.get()), HbmFluids.CHLORINE, 100));
+        recipes.add(exact(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new ResourceLocation(HbmPort.MOD_ID, "gem_sodalite")),
+                stack(item("powder_sodium")), HbmFluids.CHLORINE, 100));
         recipes.add(exact(HbmPort.CHUNK_CRYOLITE.get(), new ItemStack(HbmPort.POWDER_ALUMINIUM.get()), HbmFluids.LYE, 150));
         recipes.add(exact(item("powder_sodium"), ItemStack.EMPTY, HbmFluids.SODIUM, 100));
         recipes.add(exact(item("powder_limestone"), stack(item("powder_calcium")), HbmFluids.CARBONDIOXIDE, 50));
