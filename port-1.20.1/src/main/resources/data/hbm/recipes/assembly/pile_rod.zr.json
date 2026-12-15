@@ -1,0 +1,18 @@
+{
+    "type": "hbm:pile_assembly",
+    "inputs": [
+        {
+            "ingredient": {
+                "item": "hbm:billet_zirconium"
+            },
+            "count": 1
+        }
+    ],
+    "output": {
+        "item": "hbm:pile_rod.zr",
+        "count": 3
+    },
+    "duration": 40,
+    "power": 200,
+    "group": "autoswitch.pilerod"
+}

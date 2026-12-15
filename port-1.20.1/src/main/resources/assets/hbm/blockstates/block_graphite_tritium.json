@@ -1,0 +1,64 @@
+{
+    "variants": {
+        "meta=0": {
+            "model": "hbm:block/block_graphite_tritium"
+        },
+        "meta=1": {
+            "model": "hbm:block/block_graphite_tritium",
+            "x": 90
+        },
+        "meta=2": {
+            "model": "hbm:block/block_graphite_tritium",
+            "x": 90,
+            "y": 90
+        },
+        "meta=3": {
+            "model": "hbm:block/block_graphite"
+        },
+        "meta=4": {
+            "model": "hbm:block/block_graphite_tritium_aluminum"
+        },
+        "meta=5": {
+            "model": "hbm:block/block_graphite_tritium_aluminum",
+            "x": 90
+        },
+        "meta=6": {
+            "model": "hbm:block/block_graphite_tritium_aluminum",
+            "x": 90,
+            "y": 90
+        },
+        "meta=7": {
+            "model": "hbm:block/block_graphite"
+        },
+        "meta=8": {
+            "model": "hbm:block/block_graphite_tritium"
+        },
+        "meta=9": {
+            "model": "hbm:block/block_graphite_tritium",
+            "x": 90
+        },
+        "meta=10": {
+            "model": "hbm:block/block_graphite_tritium",
+            "x": 90,
+            "y": 90
+        },
+        "meta=11": {
+            "model": "hbm:block/block_graphite"
+        },
+        "meta=12": {
+            "model": "hbm:block/block_graphite_tritium_aluminum"
+        },
+        "meta=13": {
+            "model": "hbm:block/block_graphite_tritium_aluminum",
+            "x": 90
+        },
+        "meta=14": {
+            "model": "hbm:block/block_graphite_tritium_aluminum",
+            "x": 90,
+            "y": 90
+        },
+        "meta=15": {
+            "model": "hbm:block/block_graphite"
+        }
+    }
+}

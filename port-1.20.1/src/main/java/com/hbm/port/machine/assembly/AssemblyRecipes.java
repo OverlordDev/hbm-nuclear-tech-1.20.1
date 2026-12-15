@@ -1,5 +1,6 @@
 package com.hbm.port.machine.assembly;
 
+import com.hbm.port.block.pile.PileRegistration;
 import java.util.Comparator;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -39,11 +40,19 @@ public final class AssemblyRecipes {
         if (level == null || !actualPool.isEmpty()) return available;
         var recipes = new java.util.ArrayList<>(available);
         recipes.add(com.hbm.port.block.machines3.Machines3Registration.strandRecipe());
+        recipes.addAll(pileRecipes(level));
         return List.copyOf(recipes);
+    }
+
+    private static List<AssemblyRecipe> pileRecipes(Level level) {
+        if (level == null) return List.of();
+        return level.getRecipeManager().getAllRecipesFor(PileRegistration.ASSEMBLY.get()).stream()
+                .sorted(Comparator.comparing(AssemblyRecipe::getId)).toList();
     }
 
     public static List<AssemblyRecipe> inGroup(Level level, @Nullable String group) {
         if (group == null) return List.of();
-        return all(level).stream().filter(recipe -> group.equals(recipe.group())).toList();
+        return java.util.stream.Stream.concat(all(level).stream(), pileRecipes(level).stream())
+                .filter(recipe -> group.equals(recipe.group())).toList();
     }
 }
