@@ -3602,5 +3602,15 @@
   "block.hbm.digamma_matter": "Digamma Matter",
   "block.hbm.fire_digamma": "挥之不去的迪伽马之火",
   "block.hbm.taint": "腐质",
-  "death.attack.digamma": "%1$s 踏入深渊"
+  "death.attack.digamma": "%1$s 踏入深渊",
+  "block.hbm.red_pylon_large": "大型输电塔",
+  "block.hbm.red_cable_box": "紫铜盒式电缆",
+  "block.hbm.red_cable_gauge": "功率计",
+  "block.hbm.red_cable_paintable": "可涂漆紫铜线",
+  "block.hbm.red_wire_coated": "密封紫铜电缆",
+  "block.hbm.red_cable_classic": "紫铜电缆（经典型）",
+  "block.hbm.red_pylon_medium_wood": "中型木制电线杆",
+  "block.hbm.red_pylon_medium_wood_transformer": "中型木制电线杆（带变压器）",
+  "block.hbm.red_pylon_medium_steel": "中型钢制电线杆",
+  "block.hbm.red_pylon_medium_steel_transformer": "中型钢制电线杆（带变压器）"
 }

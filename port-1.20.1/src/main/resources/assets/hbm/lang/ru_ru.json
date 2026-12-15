@@ -3602,5 +3602,15 @@
   "block.hbm.digamma_matter": "Digamma Matter",
   "block.hbm.fire_digamma": "Затяжная Дигамма",
   "block.hbm.taint": "Порча",
-  "death.attack.digamma": "%1$s шагнул в пустоту."
+  "death.attack.digamma": "%1$s шагнул в пустоту.",
+  "block.hbm.red_pylon_large": "Большая опора ЛЭП",
+  "block.hbm.red_cable_box": "Красномедный кабель (Boxcable)",
+  "block.hbm.red_cable_gauge": "Датчик мощности",
+  "block.hbm.red_cable_paintable": "Окрашиваемый красномедный кабель",
+  "block.hbm.red_wire_coated": "Красномедный кабель с покрытием",
+  "block.hbm.red_cable_classic": "Красномедный кабель (Старый)",
+  "block.hbm.red_pylon_medium_wood": "Средняя опора ЛЭП (Дерево)",
+  "block.hbm.red_pylon_medium_wood_transformer": "Средняя опора ЛЭП с трансформатором (Дерево)",
+  "block.hbm.red_pylon_medium_steel": "Средняя опора ЛЭП (Сталь)",
+  "block.hbm.red_pylon_medium_steel_transformer": "Средняя опора ЛЭП с трансформатором (Сталь)"
 }

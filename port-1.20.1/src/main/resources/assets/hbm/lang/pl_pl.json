@@ -3591,5 +3591,15 @@
   "block.hbm.digamma_matter": "Digamma Matter",
   "block.hbm.fire_digamma": "Lingering Digamma",
   "block.hbm.taint": "Taint",
-  "death.attack.digamma": "%1$s wszedł w przepaść."
+  "death.attack.digamma": "%1$s wszedł w przepaść.",
+  "block.hbm.red_pylon_large": "Large Electricity Pylon",
+  "block.hbm.red_cable_box": "Red Copper Boxcable",
+  "block.hbm.red_cable_gauge": "Power Gauge",
+  "block.hbm.red_cable_paintable": "Paintable Red Copper Cable",
+  "block.hbm.red_wire_coated": "Coated Red Copper Cable",
+  "block.hbm.red_cable_classic": "Red Copper Cable (Classic)",
+  "block.hbm.red_pylon_medium_wood": "Medium Wooden Electricity Pylon",
+  "block.hbm.red_pylon_medium_wood_transformer": "Medium Wooden Electricity Pylon with Transformer",
+  "block.hbm.red_pylon_medium_steel": "Medium Steel Electricity Pylon",
+  "block.hbm.red_pylon_medium_steel_transformer": "Medium Steel Electricity Pylon with Transformer"
 }

@@ -3602,5 +3602,15 @@
   "block.hbm.digamma_matter": "Digamma Matter",
   "block.hbm.fire_digamma": "Затяжна Дігамма",
   "block.hbm.taint": "Порча",
-  "death.attack.digamma": "%1$s ступив у безодню."
+  "death.attack.digamma": "%1$s ступив у безодню.",
+  "block.hbm.red_pylon_large": "Велика опора лінії електропередач",
+  "block.hbm.red_cable_box": "Червономідний бокскабель",
+  "block.hbm.red_cable_gauge": "Датчик потужності",
+  "block.hbm.red_cable_paintable": "Червономідний кабель, який можна пофарбувати",
+  "block.hbm.red_wire_coated": "Покритий червономідний кабель",
+  "block.hbm.red_cable_classic": "Червономідний кабель (Класичний)",
+  "block.hbm.red_pylon_medium_wood": "Середня дерев'яна опора лінії електропередач",
+  "block.hbm.red_pylon_medium_wood_transformer": "Середня дерев'яна опора лінії електропередач з трансформатором",
+  "block.hbm.red_pylon_medium_steel": "Середня сталева опора лінії електропередач",
+  "block.hbm.red_pylon_medium_steel_transformer": "Середня сталева опора лінії електропередач з трансформатором"
 }
