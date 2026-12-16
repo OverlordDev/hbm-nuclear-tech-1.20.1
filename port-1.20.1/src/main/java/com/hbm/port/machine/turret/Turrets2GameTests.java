@@ -295,7 +295,7 @@ public class Turrets2GameTests {
             helper.fail("Assembly recipe count is " + AssemblyRecipes.all(level).size() + " instead of 559"); return;
         }
         List<AssemblyRecipe> available = AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES);
-        if (available.size() != 555) {
+        if (available.size() != 556) {
             helper.fail("Plate-pool available assembly recipes are " + available.size() + " instead of 556"); return;
         }
         int copperIndex = -1;

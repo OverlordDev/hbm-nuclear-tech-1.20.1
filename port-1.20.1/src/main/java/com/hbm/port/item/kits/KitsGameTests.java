@@ -1170,7 +1170,7 @@ public class KitsGameTests {
         var assembly = AssemblyRecipes.all(helper.getLevel());
         AssemblyRecipe chopper = assembly.stream().filter(r -> r.getId().toString().equals("hbm:assembly/ass_chopper"))
                 .findFirst().orElse(null);
-        if (assembly.size() != 558 || chopper == null || chopper.inputCount() != 5
+        if (assembly.size() != 559 || chopper == null || chopper.inputCount() != 5
                 || !chopper.output().is(item("spawn_chopper")) || chopper.duration() != 1200
                 || chopper.power() != 100 || !chopper.input(0).test(stack("plate_cast_combine_steel"))
                 || chopper.count(0) != 24 || !chopper.input(1).test(stack("plate_steel")) || chopper.count(1) != 32
@@ -1182,7 +1182,7 @@ public class KitsGameTests {
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        if (available.size() != 555 || copper != 478) {
+        if (available.size() != 556 || copper != 478) {
             helper.fail("Assembly available/index wrong: " + available.size() + "/" + copper); return;
         }
         // Anvil: wings_limp construction (tier 2) and wings_murk smithing (tier 1916169).

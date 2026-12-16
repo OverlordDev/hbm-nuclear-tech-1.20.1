@@ -846,8 +846,10 @@ public class Mob2GameTests {
             }
             String reg = new String(resource("/com/hbm/port/entity/mob2/Mob2Registration.class"),
                     StandardCharsets.ISO_8859_1);
-            if (!reg.contains("FMLConstructModEvent") || !reg.contains("register")) {
-                h.fail("Mob2Registration lacks self-registration"); return;
+            String hbmPort = new String(resource("/com/hbm/port/HbmPort.class"), StandardCharsets.ISO_8859_1);
+            if (!reg.contains("register") || reg.contains("FMLConstructModEvent")
+                    || !hbmPort.contains("Mob2Registration")) {
+                h.fail("Mob2Registration is not wired through HbmPort"); return;
             }
             for (String key : new String[]{"entity.ducc", "entity.megaquacc", "entity.chopperCharge",
                     "entity.chopperDrop", "entity.chopperDamage", "entity.ufoBeam", "entity.ufoBlast",

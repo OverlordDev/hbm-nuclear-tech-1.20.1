@@ -587,7 +587,7 @@ public class ClientGui3GameTests {
         expected.put("textures/gui/processing/gui_purex.png", "e43d7c0ee56e89f4f3d57fcc7f68d101cbfbe5edb77491e6c2c78fd7218734a8");
         expected.put("textures/gui/processing/gui_rockmill.png", "b817c05ca609fe283765b47d6983e60675ae6c7c1d2b47f7f912229f6d1af772");
         expected.put("textures/gui/processing/gui_supercomputer.png", "372c6f8c503c8f2b6202c9b5ed18a520ccfab22d929d5fbf26efbfc26305a41b");
-        expected.put("textures/gui/processing/gui_assembly_machine.png", "34572bde30e5372afc3bb29556dad72104eed3525a08cb40ddbd144859229cc1");
+        expected.put("textures/gui/processing/gui_assembly_machine.png", "34572bde30e5372afc3bb29555dad72104eed3525a08cb40ddbd144859229cc1");
         expected.put("textures/gui/processing/gui_custom.png", "237fa4a221282fb890f76c5691706258780fa7a5fdaf616f06621f43b9df8059");
         for (Map.Entry<String, String> entry : expected.entrySet()) {
             Path file = ROOT.resolve("src/main/resources/assets/hbm").resolve(entry.getKey());
