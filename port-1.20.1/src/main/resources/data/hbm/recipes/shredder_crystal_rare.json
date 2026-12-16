@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:crystal_rare"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_desh_mix",
+      "count": 2
+    }
+  ]
+}

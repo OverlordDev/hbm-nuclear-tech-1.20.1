@@ -37,10 +37,11 @@ public final class DepthRegistration {
     public record DepthDeposit(String id, String ore, String filler, String target, int size, double fill,
             int minY, int maxY, int chance) { }
 
-    /** The four original calls: HbmWorldGen lines for cinnebar/borax (size 5, fill 0.8) and nether neodymium (size 7, fill 0.6, bands at 0 and 125). */
+    /** The five original calls: HbmWorldGen lines for cinnebar/borax/zirconium (size 5, fill 0.8) and nether neodymium (size 7, fill 0.6, bands at 0 and 125). */
     public static final List<DepthDeposit> DEPOSITS = List.of(
             new DepthDeposit("ore_depth_cinnebar", "ore_depth_cinnebar", "stone_depth", "minecraft:stone", 5, 0.8D, 0, 2, 16),
             new DepthDeposit("ore_depth_borax", "ore_depth_borax", "stone_depth", "minecraft:stone", 5, 0.8D, 0, 2, 16),
+            new DepthDeposit("ore_depth_zirconium", "ore_depth_zirconium", "stone_depth", "minecraft:stone", 5, 0.8D, 0, 2, 16),
             new DepthDeposit("ore_depth_nether_neodymium", "ore_depth_nether_neodymium", "stone_depth_nether",
                     "minecraft:netherrack", 7, 0.6D, 0, 2, 16),
             new DepthDeposit("ore_depth_nether_neodymium_high", "ore_depth_nether_neodymium", "stone_depth_nether",

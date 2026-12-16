@@ -326,8 +326,7 @@ public class Loot2GameTests {
                 }
             } catch (IOException e) { helper.fail("Texture read failed: " + extra); return; }
         }
-        // Lang fragments: all new keys in every locale, and none already in the merged files.
-        JsonObject existing = JsonParser.parseString(readResource("/assets/hbm/lang/en_us.json")).getAsJsonObject();
+        // Lang fragments: all new keys in every locale; the merged language files carry the same values.
         Set<String> expectedKeys = new HashSet<>();
         for (String id : Loot2Registration.ids()) expectedKeys.add("item.hbm." + id);
         expectedKeys.add("item.hbm.siox.desc");
@@ -350,7 +349,11 @@ public class Loot2GameTests {
                 }
                 for (String key : json.keySet()) {
                     if (!expectedKeys.contains(key)) { helper.fail("Lang " + code + " has unexpected key " + key); return; }
-                    if (existing.has(key)) { helper.fail("Lang " + code + " repeats existing key " + key); return; }
+                    JsonObject merged = JsonParser.parseString(
+                            readResource("/assets/hbm/lang/" + code + ".json")).getAsJsonObject();
+                    if (!merged.has(key) || !merged.get(key).getAsString().equals(json.get(key).getAsString())) {
+                        helper.fail("Lang " + code + " merged file does not match fragment for " + key); return;
+                    }
                 }
                 if (code.equals("en_us")) {
                     String alt = json.get("item.hbm.ammo_container_alt.desc").getAsString();
@@ -668,8 +671,10 @@ public class Loot2GameTests {
                 new ItemStack(item("stamp_9"))).is(item("casing_small"))
                 || !PressRecipes.getOutput(new ItemStack(item("plate_gunmetal")),
                 new ItemStack(item("stamp_44"))).isEmpty()
-                || PressRecipes.recipeCount() != 25 || PressRecipes.recipeCount(StampType.C9) != 2
-                || PressRecipes.recipeCount(StampType.C50) != 2) {
+                || PressRecipes.recipeCount() != 36 || PressRecipes.recipeCount(StampType.FLAT) != 7
+                || PressRecipes.recipeCount(StampType.PLATE) != 13 || PressRecipes.recipeCount(StampType.WIRE) != 11
+                || PressRecipes.recipeCount(StampType.CIRCUIT) != 1
+                || PressRecipes.recipeCount(StampType.C9) != 2 || PressRecipes.recipeCount(StampType.C50) != 2) {
             helper.fail("Press casing recipe table changed"); return;
         }
         // Recipes blocked on unported fluid-dictionary ingredients or the magic table stay absent.

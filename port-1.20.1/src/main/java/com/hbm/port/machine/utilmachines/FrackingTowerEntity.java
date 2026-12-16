@@ -23,6 +23,7 @@ import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
 import com.hbm.port.machine.oil.OilRegistration;
+import com.hbm.port.material.oreworld.OreWorldRegistration;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -55,9 +56,11 @@ import net.minecraft.world.level.block.state.BlockState;
  * original {@code getPowerReqEff}/{@code getDelayEff} formulas.</p>
  *
  * <p>The original has no direct {@code pollute()} call; its environmental effect is the oil spot
- * that {@code onSuck} spawns around the tower, which {@link OilSpot} reproduces. The bedrock-oil
- * branches (100 mB oil, 10..50 mB gas) are omitted because {@code ModBlocks.ore_bedrock_oil} is not
- * ported, and the battery slot is inert because the port has no battery item API.</p>
+ * that {@code onSuck} spawns around the tower, which {@link OilSpot} reproduces. Both deposit
+ * branches are ported: {@code ore_oil} yields 1,000 mB OIL and 100..500 mB GAS with the 2%
+ * replacement by {@code ore_oil_empty}, while {@code ore_bedrock_oil} yields 100 mB OIL and
+ * 10..50 mB GAS and never drains; both consume 10 mB FRACKSOL and generate the 75-block oil
+ * spot. The battery slot is inert because the port has no battery item API.</p>
  */
 public class FrackingTowerEntity extends BlockEntity
         implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT, IUpgradeInfoProvider {
@@ -279,9 +282,10 @@ public class FrackingTowerEntity extends BlockEntity
         return this.suckRec(pos, 0);
     }
 
-    /** {@code canSuckBlock}: the two oil deposit blocks; the bedrock deposit is not ported. */
+    /** {@code canSuckBlock}: the two oil deposit blocks plus {@code ore_bedrock_oil}. */
     private boolean canSuckBlock(BlockState state) {
-        return state.is(OilRegistration.ORE_OIL.get()) || state.is(OilRegistration.ORE_OIL_EMPTY.get());
+        return state.is(OilRegistration.ORE_OIL.get()) || state.is(OilRegistration.ORE_OIL_EMPTY.get())
+                || state.is(OreWorldRegistration.ORE_BEDROCK_OIL.get());
     }
 
     /** {@code suckRec}: depth-first search through adjacent empty deposits until a deposit is found. */
@@ -290,7 +294,7 @@ public class FrackingTowerEntity extends BlockEntity
         if (layer > MAX_SUCK_LAYER) return false;
 
         BlockState state = this.level.getBlockState(pos);
-        if (state.is(OilRegistration.ORE_OIL.get())) {
+        if (state.is(OilRegistration.ORE_OIL.get()) || state.is(OreWorldRegistration.ORE_BEDROCK_OIL.get())) {
             this.onSuck(pos);
             return true;
         }
@@ -311,15 +315,31 @@ public class FrackingTowerEntity extends BlockEntity
         return false;
     }
 
-    /** {@code TileEntityMachineFrackingTower.onSuck}: oil, gas, solution and the oil spot. */
+    /**
+     * {@code TileEntityMachineFrackingTower.onSuck}: 1,000 OIL + 100..500 GAS + 2% drain for
+     * {@code ore_oil}; 100 OIL + 10..50 GAS with no drain for {@code ore_bedrock_oil}; both spend
+     * 10 mB FRACKSOL and spawn the oil spot.
+     */
     public void onSuck(BlockPos pos) {
-        if (this.level.random.nextDouble() < DRAIN_CHANCE) {
-            this.level.setBlock(pos, OilRegistration.ORE_OIL_EMPTY.get().defaultBlockState(), 3);
+        BlockState state = this.level.getBlockState(pos);
+        int oil = 0;
+        int gas = 0;
+        if (state.is(OilRegistration.ORE_OIL.get())) {
+            oil = OIL_PER_DEPOSIT;
+            gas = GAS_PER_DEPOSIT_MIN + this.level.random.nextInt(GAS_PER_DEPOSIT_MAX - GAS_PER_DEPOSIT_MIN + 1);
+            if (this.level.random.nextDouble() < DRAIN_CHANCE) {
+                this.level.setBlock(pos, OilRegistration.ORE_OIL_EMPTY.get().defaultBlockState(), 3);
+            }
         }
-
-        this.tanks[0].setFill(this.tanks[0].getFill() + OIL_PER_DEPOSIT);
-        this.tanks[1].setFill(this.tanks[1].getFill()
-                + GAS_PER_DEPOSIT_MIN + this.level.random.nextInt(GAS_PER_DEPOSIT_MAX - GAS_PER_DEPOSIT_MIN + 1));
+        if (state.is(OreWorldRegistration.ORE_BEDROCK_OIL.get())) {
+            oil = OIL_PER_BEDROCK_DEPOSIT;
+            gas = GAS_PER_BEDROCK_DEPOSIT_MIN
+                    + this.level.random.nextInt(GAS_PER_BEDROCK_DEPOSIT_MAX - GAS_PER_BEDROCK_DEPOSIT_MIN + 1);
+        }
+        this.tanks[0].setFill(this.tanks[0].getFill() + oil);
+        if (this.tanks[0].getFill() > this.tanks[0].getMaxFill()) this.tanks[0].setFill(this.tanks[0].getMaxFill());
+        this.tanks[1].setFill(this.tanks[1].getFill() + gas);
+        if (this.tanks[1].getFill() > this.tanks[1].getMaxFill()) this.tanks[1].setFill(this.tanks[1].getMaxFill());
         this.tanks[2].setFill(this.tanks[2].getFill() - SOLUTION_REQUIRED);
         this.setChanged();
 

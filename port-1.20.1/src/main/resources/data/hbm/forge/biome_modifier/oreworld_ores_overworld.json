@@ -1,0 +1,11 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "hbm:ore_rare",
+    "hbm:ore_gneiss_rare",
+    "hbm:ore_alexandrite",
+    "hbm:ore_bedrock_oil"
+  ],
+  "step": "underground_ores"
+}

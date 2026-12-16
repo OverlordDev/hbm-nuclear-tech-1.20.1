@@ -46,12 +46,17 @@ public class OreGameTests {
     private static final float EPSILON = 1.0E-4F;
     private static final String[] TAGS = {"uranium", "asbestos", "copper", "iron", "gold"};
     /**
-     * The ores that the audit keeps out, with the reason recorded in {@code merge/ores/NOTES.md}
-     * and {@code merge/ores2/NOTES.md}. The second ore pass removed the ids it added.
+     * Legacy 1.7.10 lang-only ids listed in {@code MainRegistry.ignoreMappings}. They never had
+     * a {@code ModBlocks} entry or texture (the eight legacy meteor ids predate the five-metadata
+     * {@code BlockMeteorOre}; only its five typed variants are real blocks and all five are
+     * ported by Ores2Registration). The nine ids previously in this list were registered by the
+     * ore-world slice.
      */
     private static final String[] ABSENT = {
-            "ore_tikite", "ore_rare", "ore_nether_coal", "ore_nether_smoldering", "ore_nether_fire",
-            "ore_gneiss_rare", "ore_alexandrite", "ore_bedrock_oil", "ore_volcano"};
+            "ore_coal_oil", "ore_coal_oil_burning", "ore_daffergon", "ore_reiium", "ore_unobtainium",
+            "ore_verticium", "ore_weidanium", "ore_bedrock_coltan", "ore_meteor_lead", "ore_meteor_lithium",
+            "ore_meteor_starmetal", "ore_meteor_sulfur", "ore_meteor_thorium", "ore_meteor_titanium",
+            "ore_meteor_tungsten", "ore_meteor_uranium"};
 
     @GameTest(template = "empty")
     public static void everyOreIsRegisteredWithOriginalIdsAndAssets(GameTestHelper helper) {

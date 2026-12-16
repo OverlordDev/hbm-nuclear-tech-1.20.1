@@ -1,6 +1,7 @@
 package com.hbm.port.machine.oil;
 
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.material.oreworld.OreWorldRegistration;
 
 import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
 import com.hbm.port.api.upgrade.UpgradeManagerNT;
@@ -49,7 +50,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * drill interval, 750 mB OIL and 50..250 mB GAS per deposit, a 2.5% chance to replace the drained
  * {@code ore_oil} with {@code ore_oil_empty}, one 64,000 mB tank per fluid, a scan from
  * {@code y - 1} down to y 5 and the 64-layer flood fill through empty deposits
- * ({@code suckRec}).</p>
+ * ({@code suckRec}, which also treats {@code ore_bedrock_oil} as a deposit hit like the original
+ * base class; the pumpjack never overrides {@code canSuckBlock} or {@code doSuck}, so the hit
+ * yields nothing).</p>
  *
  * <p>Deviations, all documented in {@code merge/oil/NOTES.md}: radiation/asbestos venting in
  * {@code onDrill} is omitted because neither gas block exists in the port; the three upgrade
@@ -271,14 +274,17 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
 
     /**
      * {@code suckRec}: depth-first search through adjacent empty deposits until a real deposit is
-     * found. The original also accepted {@code ore_bedrock_oil}, a block this port does not have.
+     * found. Like the original base {@code TileEntityOilDrillBase}, it treats both {@code ore_oil}
+     * and {@code ore_bedrock_oil} as deposit hits; {@link #doSuck} still yields only for
+     * {@code ore_oil}, exactly like the original base {@code doSuck} (the pumpjack does not
+     * override it, so a bedrock deposit terminates the flood fill with no product).
      */
     private boolean suckRec(BlockPos pos, int layer) {
         if (!this.trace.add(pos)) return false;
         if (layer > MAX_SUCK_LAYER) return false;
 
         BlockState state = this.level.getBlockState(pos);
-        if (state.is(OilRegistration.ORE_OIL.get())) {
+        if (state.is(OilRegistration.ORE_OIL.get()) || state.is(OreWorldRegistration.ORE_BEDROCK_OIL.get())) {
             this.doSuck(pos);
             return true;
         }

@@ -96,22 +96,22 @@ public class SilexGameTests {
         // ingot_schraranium, nugget_euphemium and ash_fullerene, which activates the schraranium
         // ingot recipe, both schrabidium waste recipes and the FULLERENE fluid recipe, bringing
         // coverage to thirty-nine. The rbmkpellet1 slice registers all 32 pellet families and ports
-        // all 255 original pellet recipes (51 entries x 5 damage states): coverage is now 294 of
-        // 295, with only the ore_tikite block row left skipped.
-        if (SilexRecipes.portedCount() != 294) {
-            helper.fail("Expected 294 active recipes, got " + SilexRecipes.portedCount()); return;
+        // all 255 original pellet recipes (51 entries x 5 damage states) and the final ore_tikite
+        // row registered by the ore-world slice: coverage is now 295 of 295 with zero skips.
+        if (SilexRecipes.portedCount() != 295) {
+            helper.fail("Expected 295 active recipes, got " + SilexRecipes.portedCount()); return;
         }
         if (SilexRecipes.examinedCount() != 295) {
             helper.fail("Expected 295 examined recipes, got " + SilexRecipes.examinedCount()); return;
         }
-        if (SilexRecipes.skippedCount() != 1) {
-            helper.fail("Expected 1 skipped recipe, got " + SilexRecipes.skippedCount()); return;
+        if (SilexRecipes.skippedCount() != 0) {
+            helper.fail("Expected 0 skipped recipes, got " + SilexRecipes.skippedCount()); return;
         }
         var reasons = SilexRecipes.skippedReasons();
-        if (reasons.size() != 1 || reasons.getOrDefault("missing ore_tikite block", 0) != 1) {
-            helper.fail("The only skip reason must be the missing ore_tikite block: " + reasons); return;
+        if (!reasons.isEmpty()) {
+            helper.fail("Expected no SILEX skip reasons, got " + reasons); return;
         }
-        if (SilexRecipes.entries().size() != 294) { helper.fail("The entry list is not the 294 active recipes"); return; }
+        if (SilexRecipes.entries().size() != 295) { helper.fail("The entry list is not the 295 active recipes"); return; }
         helper.succeed();
     }
 

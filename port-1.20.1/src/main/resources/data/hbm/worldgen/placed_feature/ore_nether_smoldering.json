@@ -1,0 +1,8 @@
+{
+  "feature": "hbm:ore_nether_smoldering",
+  "placement": [
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

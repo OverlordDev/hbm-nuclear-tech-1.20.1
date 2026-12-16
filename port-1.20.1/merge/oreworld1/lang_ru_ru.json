@@ -1,0 +1,12 @@
+{
+    "block.hbm.ore_rare": "Редкоземельная руда",
+    "block.hbm.ore_gneiss_rare": "Сланцевая редкоземельная руда",
+    "block.hbm.ore_nether_coal": "Горящая руда адского угля",
+    "block.hbm.ore_nether_smoldering": "Тлеющий адский камень",
+    "block.hbm.ore_nether_fire": "Адская фосфорная руда",
+    "block.hbm.ore_alexandrite": "Александритовая руда",
+    "block.hbm.ore_depth_zirconium": "Глубинная циркониевая руда",
+    "block.hbm.ore_bedrock_oil": "Бедроковый нефтяной пласт",
+    "block.hbm.ore_volcano": "Геотермальный источник",
+    "block.hbm.ore_tikite": "Трикситовая руда"
+}

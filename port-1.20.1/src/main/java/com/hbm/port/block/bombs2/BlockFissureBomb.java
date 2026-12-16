@@ -27,7 +27,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.registries.ForgeRegistries;
 
-final class BlockFissureBomb extends ExplosiveTntBlock {
+public final class BlockFissureBomb extends ExplosiveTntBlock {
     BlockFissureBomb() { super(Properties.of().strength(0, 0).sound(SoundType.GRASS), 20, true); }
 
     @Override
@@ -59,7 +59,14 @@ final class BlockFissureBomb extends ExplosiveTntBlock {
         convert(level, pos);
     }
 
-    private void convert(Level level, BlockPos pos) {
+    /**
+     * Port of {@code BlockFissureBomb.explodeEntity}'s 11 x 11 x 11 block conversion:
+     * {@code ore_bedrock} becomes {@code ore_volcano} and {@code ore_bedrock_oil} becomes
+     * vanilla bedrock. The original crater metadata branch reads {@code BiomeGenCraterBase},
+     * which the port does not have, so the vent is placed in its default
+     * {@code crater=false} state; the lava type branch is preserved through the block state.
+     */
+    public void convert(Level level, BlockPos pos) {
         Block ore = lookup("ore_bedrock");
         Block oil = lookup("ore_bedrock_oil");
         Block vent = lookup("ore_volcano");

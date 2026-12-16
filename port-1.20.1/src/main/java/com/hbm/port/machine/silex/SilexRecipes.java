@@ -39,10 +39,10 @@ import net.minecraft.world.item.Items;
  * RBMK pellet recipes (51 entries x 5 damage states, with the original xenon states, weights and
  * laser strengths). The four tiny waste families translate to their normal counterparts with the
  * original {@code fluidProduced / 900 * 100} rule, so those four recipes also accept the tiny
- * items. The only skipped original recipe is the {@code ore_tikite} block row: the block is kept
- * out by the ore slices. The four registered pellets {@code lea}, {@code mea}, {@code hea241}
- * and {@code hea242} had no SILEX recipe in the original table. Pellet keys normalize the stack
- * damage-state tag when looking up a recipe.</p>
+ * items. All 295 original entries are loaded (0 skipped); the {@code ore_tikite} block row was
+ * activated by the ore-world slice that registered {@code ore_tikite}. The four registered pellets
+ * {@code lea}, {@code mea}, {@code hea241} and {@code hea242} had no SILEX recipe in the original
+ * table. Pellet keys normalize the stack damage-state tag when looking up a recipe.</p>
  *
  * <p>The two fluid translations of the original {@code itemTranslation} are kept natively:
  * {@code UF6} behaves as the uranium ingot recipe and {@code PUF6} as the plutonium ingot recipe.</p>
@@ -180,7 +180,7 @@ public final class SilexRecipes {
                 new Out("nugget_australium_lesser", 5), new Out("nugget_australium_greater", 1));
         add("crystal_schraranium", 900, 100, FelWavelength.UV, "schraranium/australium/tikite/trixite items",
                 new Out("nugget_schrabidium", 5), new Out("nugget_uranium", 2), new Out("nugget_neptunium", 2));
-        add("ore_tikite", 900, 100, FelWavelength.UV, "missing ore_tikite block",
+        add("ore_tikite", 900, 100, FelWavelength.UV, "missing ore_tikite item or output",
                 new Out("powder_plutonium", 2), new Out("powder_cobalt", 3), new Out("powder_niobium", 3),
                 new Out("powder_nitan_mix", 2));
         add("crystal_trixite", 1200, 100, FelWavelength.UV, "schraranium/australium/tikite/trixite items",
@@ -778,7 +778,7 @@ public final class SilexRecipes {
         return RECIPES.size() + skippedCount;
     }
 
-    /** Skip reasons with their counts, sorted; only the ore_tikite row remains skipped. */
+    /** Skip reasons with their counts, sorted; empty when all 295 original rows are loaded. */
     public static Map<String, Integer> skippedReasons() {
         build();
         return new TreeMap<>(SKIPPED);

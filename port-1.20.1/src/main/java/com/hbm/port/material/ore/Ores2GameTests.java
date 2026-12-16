@@ -57,8 +57,11 @@ public class Ores2GameTests {
     private static final String[][] TAGS = {
             {"ore_basalt_asbestos", "asbestos"}, {"ore_basalt_sulfur", "sulfur"},
             {"ore_basalt_fluorite", "fluorite"}, {"ore_depth_cinnebar", "cinnebar"}};
-    /** Ids this pass keeps out; the reasons are in {@code merge/ores2/NOTES.md}. */
-    private static final String[] SKIPPED = {"ore_rare", "ore_gneiss_rare", "ore_alexandrite"};
+    /** Legacy lang-only ids never registered as blocks; documented in {@code merge/oreworld1/NOTES.md}. */
+    private static final String[] SKIPPED = {"ore_coal_oil", "ore_coal_oil_burning", "ore_daffergon", "ore_reiium",
+            "ore_unobtainium", "ore_verticium", "ore_weidanium", "ore_bedrock_coltan", "ore_meteor_lead",
+            "ore_meteor_lithium", "ore_meteor_starmetal", "ore_meteor_sulfur", "ore_meteor_thorium",
+            "ore_meteor_titanium", "ore_meteor_tungsten", "ore_meteor_uranium"};
     /** The two metadata blocks are flattened, so the 1.7.10 parent ids stay unregistered. */
     private static final String[] FLATTENED_PARENTS = {"ore_basalt", "ore_meteor"};
 
@@ -476,15 +479,16 @@ public class Ores2GameTests {
     @GameTest(template = "empty")
     public static void documentedSkipsStayAbsent(GameTestHelper helper) {
         for (String name : SKIPPED) {
-            if (BuiltInRegistries.BLOCK.get(id(name)) != Blocks.AIR || BuiltInRegistries.ITEM.get(id(name)) != Items.AIR
-                    || Ores2Registration.block(name) != null || Ores2Registration.item(name) != null) {
-                helper.fail("Documented absent ore is registered: " + name);
+            if (BuiltInRegistries.BLOCK.get(id(name)) != Blocks.AIR || BuiltInRegistries.ITEM.get(id(name)) != Items.AIR) {
+                helper.fail("Legacy lang-only ore id is registered: " + name);
                 return;
             }
         }
-        if (BuiltInRegistries.BLOCK.get(id("ore_depth_zirconium")) != Blocks.AIR) {
-            helper.fail("ore_depth_zirconium is pinned out by ZirconiumGameTests");
-            return;
+        for (String name : new String[]{"ore_rare", "ore_gneiss_rare", "ore_alexandrite", "ore_depth_zirconium"}) {
+            if (BuiltInRegistries.BLOCK.get(id(name)) == Blocks.AIR || BuiltInRegistries.ITEM.get(id(name)) == Items.AIR) {
+                helper.fail("Ore-world ore block is missing: " + name);
+                return;
+            }
         }
         helper.succeed();
     }

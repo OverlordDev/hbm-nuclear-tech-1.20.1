@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:ore_tikite"
+  },
+  "fluid": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:crystal_trixite"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.05
+}

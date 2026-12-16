@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:ore_nether_fire"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_fire",
+      "count": 6
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#minecraft:is_nether",
+  "features": [
+    "hbm:ore_nether_fire",
+    "hbm:ore_nether_coal",
+    "hbm:ore_nether_smoldering"
+  ],
+  "step": "underground_ores"
+}

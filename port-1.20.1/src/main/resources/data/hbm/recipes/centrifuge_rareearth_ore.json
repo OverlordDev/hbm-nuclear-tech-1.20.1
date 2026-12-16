@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "tag": "forge:ores/rare_earth"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_desh_mix",
+      "count": 1
+    },
+    {
+      "item": "hbm:nugget_zirconium",
+      "count": 1
+    },
+    {
+      "item": "hbm:nugget_zirconium",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

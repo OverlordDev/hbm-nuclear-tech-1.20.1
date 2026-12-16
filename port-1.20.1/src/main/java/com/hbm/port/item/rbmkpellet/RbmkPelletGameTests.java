@@ -470,22 +470,22 @@ public class RbmkPelletGameTests {
     }
 
     @GameTest(template = "empty", batch = "rbmkpellet1")
-    public static void silexTableAccountsForAll295RecipesWithOnlyOreTikiteSkipped(GameTestHelper helper) {
+    public static void silexTableAccountsForAll295RecipesWithNoSkips(GameTestHelper helper) {
         if (SilexRecipes.ORIGINAL_RECIPES != 295 || SilexRecipes.ENUMERATED_RECIPES != 40
                 || SilexRecipes.RBMK_RECIPES != 255 || SilexRecipes.RBMK_ENTRIES != 51
                 || SilexRecipes.RBMK_DAMAGE_STATES != 5 || SilexRecipes.PROCESS_TIME != 100
                 || SilexRecipes.PRIME != 137) {
             helper.fail("SILEX recipe constants changed"); return;
         }
-        if (SilexRecipes.portedCount() != 294 || SilexRecipes.examinedCount() != 295
-                || SilexRecipes.skippedCount() != 1 || SilexRecipes.entries().size() != 294) {
+        if (SilexRecipes.portedCount() != 295 || SilexRecipes.examinedCount() != 295
+                || SilexRecipes.skippedCount() != 0 || SilexRecipes.entries().size() != 295) {
             helper.fail("SILEX counts are wrong: ported=" + SilexRecipes.portedCount()
                     + " examined=" + SilexRecipes.examinedCount() + " skipped=" + SilexRecipes.skippedCount()
                     + " entries=" + SilexRecipes.entries().size()); return;
         }
         Map<String, Integer> reasons = SilexRecipes.skippedReasons();
-        if (!reasons.equals(Map.of("missing ore_tikite block", 1))) {
-            helper.fail("Expected only the missing ore_tikite block skip, got " + reasons); return;
+        if (!reasons.isEmpty()) {
+            helper.fail("Expected no SILEX skip reasons, got " + reasons); return;
         }
         Set<String> pelletKeys = new HashSet<>();
         for (SilexRecipes.Entry entry : SilexRecipes.entries()) {
@@ -681,13 +681,17 @@ public class RbmkPelletGameTests {
     }
 
     @GameTest(template = "empty", batch = "rbmkpellet1")
-    public static void skippedRemainderIsOnlyTheOreTikiteRow(GameTestHelper helper) {
-        if (SilexRecipes.skippedCount() != 1 || !SilexRecipes.skippedReasons().equals(Map.of("missing ore_tikite block", 1))) {
+    public static void noSkippedRowsRemainAndOreTikiteRowIsLoaded(GameTestHelper helper) {
+        if (SilexRecipes.skippedCount() != 0 || !SilexRecipes.skippedReasons().isEmpty()) {
             helper.fail("SILEX remainder changed: " + SilexRecipes.skippedReasons()); return;
         }
-        if (BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(HbmPort.MOD_ID, "ore_tikite"))
-                || BuiltInRegistries.ITEM.containsKey(new ResourceLocation(HbmPort.MOD_ID, "ore_tikite"))) {
-            helper.fail("ore_tikite unexpectedly exists, so the skipped SILEX row is stale"); return;
+        if (!BuiltInRegistries.BLOCK.containsKey(new ResourceLocation(HbmPort.MOD_ID, "ore_tikite"))
+                || !BuiltInRegistries.ITEM.containsKey(new ResourceLocation(HbmPort.MOD_ID, "ore_tikite"))) {
+            helper.fail("ore_tikite is not registered, so the SILEX ore_tikite row must be skipped"); return;
+        }
+        if (SilexRecipes.getOutput(new ItemStack(BuiltInRegistries.ITEM.get(
+                new ResourceLocation(HbmPort.MOD_ID, "ore_tikite")))) == null) {
+            helper.fail("The SILEX ore_tikite row is not loaded"); return;
         }
         for (String id : NO_SILEX) {
             RbmkPelletType type = RbmkPelletType.byId(id);
