@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/nuke_tsar"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/tsar_bomba"
+  }
 }

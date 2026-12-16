@@ -42,6 +42,33 @@ public class TurretArtyEntity extends TurretArtilleryEntity {
     public static final int DELAY_CANNON = 40;
 
     public int timer;
+    /** Original client-only barrel recoil position (0..1). */
+    public double barrelPos;
+    public double lastBarrelPos;
+    public boolean retracting;
+    /** Server one-shot pulse, synced then cleared like the original {@code serialize}. */
+    public boolean didJustShoot;
+
+    /** Original client {@code updateEntity}: +0.5/t retract, -0.05/t push. */
+    @Override public void clientTick() {
+        super.clientTick();
+        this.lastBarrelPos = this.barrelPos;
+        if (this.retracting) {
+            this.barrelPos += 0.5;
+            if (this.barrelPos >= 1) this.retracting = false;
+        } else {
+            this.barrelPos -= 0.05;
+            if (this.barrelPos < 0) this.barrelPos = 0;
+        }
+    }
+
+    @Override protected void writeRenderSync(net.minecraft.nbt.CompoundTag tag) {
+        tag.putBoolean("didJustShoot", this.didJustShoot);
+    }
+    @Override protected void readRenderSync(net.minecraft.nbt.CompoundTag tag) {
+        if (tag.contains("didJustShoot")) this.retracting = tag.getBoolean("didJustShoot");
+    }
+    @Override protected void afterRenderSync() { this.didJustShoot = false; }
 
     public TurretArtyEntity(BlockPos pos, BlockState state) {
         this(Turret2Registration.TURRET_ARTY_ENTITY.get(), pos, state);
@@ -145,6 +172,7 @@ public class TurretArtyEntity extends TurretArtilleryEntity {
             projectile.setCargo(ItemStack.of(stack.getTag().getCompound("cargo")));
         }
         if (this.mode != MODE_CANNON) projectile.setWhistle(true);
+        this.didJustShoot = true;
         this.level.addFreshEntity(projectile);
         return projectile;
     }

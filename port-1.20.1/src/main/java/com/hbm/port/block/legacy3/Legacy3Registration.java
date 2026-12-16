@@ -1,5 +1,6 @@
 package com.hbm.port.block.legacy3;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import java.util.function.Supplier;
 import net.minecraft.resources.ResourceLocation;
@@ -66,9 +67,9 @@ public final class Legacy3Registration {
     public static final RegistryObject<Item> MACHINE_CHUNGUS_ITEM = ITEMS.register("machine_chungus",
             () -> new DescBlockItem(MACHINE_CHUNGUS.get(), new Item.Properties(), "block.hbm.machine_chungus.desc"));
     public static final RegistryObject<Item> MACHINE_SATLINK_ITEM = ITEMS.register("machine_satlink",
-            () -> new BlockItem(MACHINE_SATLINK.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_SATLINK.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_TRACKING_RADAR_ITEM = ITEMS.register("machine_tracking_radar",
-            () -> new BlockItem(MACHINE_TRACKING_RADAR.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_TRACKING_RADAR.get(), new Item.Properties()));
     public static final RegistryObject<Item> CUSTOM_MACHINE_ITEM = ITEMS.register("custom_machine",
             () -> new CustomMachineItem(CUSTOM_MACHINE.get(), new Item.Properties()));
     public static final RegistryObject<Item> CUSTOM_MACHINE_ANCHOR_ITEM = ITEMS.register("custom_machine_anchor",

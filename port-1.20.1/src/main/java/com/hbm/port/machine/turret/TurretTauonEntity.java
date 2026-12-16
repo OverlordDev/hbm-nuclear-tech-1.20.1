@@ -32,8 +32,32 @@ public class TurretTauonEntity extends TurretEntity {
     public static final double BARREL = 2.0D - 0.0625D;
 
     public int timer;
-    /** Original render-only beam counter. */
+    /** Original render-only beam counter; set to 3 on each shot, decayed client-side. */
     public int beam;
+    /** Original client-only rotor spin in degrees. */
+    public float spin;
+    public float lastSpin;
+    /** Original client-side beam length to the synced target position. */
+    public double lastDist;
+
+    /** Original client {@code updateEntity}: beam decay, target distance, +45 deg/t spin. */
+    @Override public void clientTick() {
+        super.clientTick();
+        if (this.tPos != null) this.lastDist = this.tPos.distanceTo(this.getTurretPos());
+        if (this.beam > 0) this.beam--;
+        this.lastSpin = this.spin;
+        if (this.tPos != null) this.spin += 45F;
+        if (this.spin >= 360F) {
+            this.spin -= 360F;
+            this.lastSpin -= 360F;
+        }
+    }
+
+    @Override protected void writeRenderSync(net.minecraft.nbt.CompoundTag tag) { tag.putInt("beam", this.beam); }
+    @Override protected void readRenderSync(net.minecraft.nbt.CompoundTag tag) {
+        if (tag.contains("beam")) this.beam = tag.getInt("beam");
+    }
+    @Override protected void afterRenderSync() { this.beam = 0; }
 
     public TurretTauonEntity(BlockPos pos, BlockState state) {
         this(Turret2Registration.TURRET_TAUON_ENTITY.get(), pos, state);
@@ -70,6 +94,7 @@ public class TurretTauonEntity extends TurretEntity {
 
         this.target.hurt(this.level.damageSources().generic(),
                 this.getBaseDamage() * (1F + this.level.random.nextFloat() / 3F));
+        this.beam = 3;
         this.consumeAmmo(config);
         HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
                 this.worldPosition.getZ(), "weapon.tauShoot", 4.0F,

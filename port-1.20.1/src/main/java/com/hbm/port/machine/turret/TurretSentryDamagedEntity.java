@@ -58,6 +58,8 @@ public class TurretSentryDamagedEntity extends TurretSentryEntity {
                     this.worldPosition.getZ(), "turret.sentry_fire", 2.0F, this.shotSide ? 1.0F : 0.75F);
             if (this.shotSide) this.spawnBullet(config);
         }
+        if (this.shotSide) this.didJustShootLeft = true;
+        else this.didJustShootRight = true;
         this.shotSide = !this.shotSide;
     }
 }

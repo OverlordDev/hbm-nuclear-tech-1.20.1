@@ -33,6 +33,20 @@ public class TurretHowardEntity extends TurretEntity {
 
     public int loaded;
     public int timer;
+    /** Original client-only barrel spin in degrees, shared with the damaged Howard. */
+    public float spin;
+    public float lastSpin;
+
+    /** Original client {@code updateEntity}: +45 deg/t while a target position is synced. */
+    @Override public void clientTick() {
+        super.clientTick();
+        this.lastSpin = this.spin;
+        if (this.tPos != null) this.spin += 45F;
+        if (this.spin >= 360F) {
+            this.spin -= 360F;
+            this.lastSpin -= 360F;
+        }
+    }
 
     public TurretHowardEntity(BlockPos pos, BlockState state) {
         this(TurretRegistration.TURRET_HOWARD_ENTITY.get(), pos, state);

@@ -12,6 +12,12 @@ import net.minecraft.world.level.block.Block;
 public class AmmoPressItem extends BlockItem {
     public AmmoPressItem(Block block, Properties properties) { super(block, properties); }
 
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            com.hbm.port.client.tesr.Render2Items.attach(this, consumer);
+        }
+    }
+
     @Override @Nullable public BlockPlaceContext updatePlacementContext(BlockPlaceContext context) {
         BlockPos core = context.getClickedPos();
         Level level = context.getLevel();

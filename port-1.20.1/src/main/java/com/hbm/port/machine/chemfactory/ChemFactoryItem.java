@@ -23,6 +23,12 @@ public class ChemFactoryItem extends BlockItem {
         this.descKey = descKey;
     }
 
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            com.hbm.port.client.tesr.Render2Items.attach(this, consumer);
+        }
+    }
+
     @Override public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         if (this.descKey == null) return;
         for (String line : Component.translatable(this.descKey).getString().split("\n")) {

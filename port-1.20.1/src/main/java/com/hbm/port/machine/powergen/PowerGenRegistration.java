@@ -1,5 +1,6 @@
 package com.hbm.port.machine.powergen;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
@@ -53,9 +54,9 @@ public final class PowerGenRegistration {
             () -> new TurbofanPartBlock(part()));
 
     public static final RegistryObject<Item> MACHINE_COMBUSTION_ENGINE_ITEM = ITEMS.register("machine_combustion_engine",
-            () -> new BlockItem(MACHINE_COMBUSTION_ENGINE.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_COMBUSTION_ENGINE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_TURBOFAN_ITEM = ITEMS.register("machine_turbofan",
-            () -> new BlockItem(MACHINE_TURBOFAN.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_TURBOFAN.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<CombustionEngineEntity>> MACHINE_COMBUSTION_ENGINE_ENTITY = BLOCK_ENTITIES.register("machine_combustion_engine",
             () -> BlockEntityType.Builder.of(CombustionEngineEntity::new, MACHINE_COMBUSTION_ENGINE.get()).build(null));

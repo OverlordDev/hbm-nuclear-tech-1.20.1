@@ -1,5 +1,6 @@
 package com.hbm.port.machine.converters;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import com.hbm.port.machine.utilmachines.UtilMachineItem;
 import java.util.List;
@@ -65,7 +66,7 @@ public final class ConverterRegistration {
     public static final RegistryObject<Item> MACHINE_CONVERTER_RF_HE_ITEM = ITEMS.register("machine_converter_rf_he",
             () -> new BlockItem(MACHINE_CONVERTER_RF_HE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_DRAIN_ITEM = ITEMS.register("machine_drain",
-            () -> new BlockItem(MACHINE_DRAIN.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_DRAIN.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_FUNNEL_ITEM = ITEMS.register("machine_funnel",
             () -> new UtilMachineItem(MACHINE_FUNNEL.get(), new Item.Properties(), "block.hbm.machine_funnel.desc"));
 

@@ -1,5 +1,7 @@
 package com.hbm.port.block.bomb.multi;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
+
 import com.hbm.port.HbmPort;
 import java.util.List;
 import net.minecraft.world.entity.EntityType;
@@ -65,7 +67,7 @@ public final class BombMultiRegistration {
                     .requiresCorrectToolForDrops().noOcclusion()));
 
     public static final RegistryObject<Item> BOMB_MULTI_ITEM = ITEMS.register(BLOCK_ID,
-            () -> new BlockItem(BOMB_MULTI.get(), new Item.Properties()));
+            () -> new Render2BlockItem(BOMB_MULTI.get(), new Item.Properties()));
 
     /** {@code TileEntityBombMulti} under its original {@code TileMappings} id. */
     public static final RegistryObject<BlockEntityType<BombMultiEntity>> BOMB_MULTI_ENTITY =

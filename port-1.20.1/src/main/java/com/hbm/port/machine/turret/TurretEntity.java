@@ -36,7 +36,11 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -75,6 +79,12 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
     /* Original public rotation/state fields. */
     public double rotationYaw;
     public double rotationPitch;
+    /** Client interpolation previous values ({@code lastRotationYaw/Pitch} in the original). */
+    public double lastRotationYaw;
+    public double lastRotationPitch;
+    /** Client approach targets fed by {@link #getUpdateTag()} ({@code syncRotationYaw/Pitch}). */
+    public double syncRotationYaw;
+    public double syncRotationPitch;
     public boolean isOn;
     public boolean aligned;
     public int searchTimer;
@@ -86,7 +96,7 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
     @Nullable public Entity target;
     @Nullable public Vec3 tPos;
     public int stattrak;
-    /** Client-only interpolation counter of the original; kept for parity, unused without a renderer. */
+    /** Client-only interpolation counter of the original; set to 2 by each client tick. */
     protected int turnProgress;
 
     protected TurretEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -143,8 +153,76 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
         if (this.aligned) this.updateFiringTick();
 
         // Library.chargeTEFromItems(slots, 10, power, maxPower) is not ported: IBatteryItem is absent.
+        this.syncRenderState();
         this.setChanged();
     }
+
+    /**
+     * Server half of the original {@code networkPackNT(250)} every tick: copies the live
+     * rotation into the sync holders and pushes the update tag to tracking clients.
+     * Subclass pulses ({@code didJustShoot*} etc.) are cleared by {@link #afterRenderSync()}
+     * after the packet has been built, exactly like the original {@code serialize} cleared
+     * them after writing.
+     */
+    public void syncRenderState() {
+        if (this.level == null || this.level.isClientSide) return;
+        this.syncRotationYaw = this.rotationYaw;
+        this.syncRotationPitch = this.rotationPitch;
+        this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        this.afterRenderSync();
+    }
+
+    /** Clears this tick's one-shot render pulses after the sync packet was built. */
+    protected void afterRenderSync() { }
+
+    /** Extra fields for {@link #getUpdateTag()}, beyond the base {@code serialize} set. */
+    protected void writeRenderSync(CompoundTag tag) { }
+
+    /** Reads the extra fields written by {@link #writeRenderSync(CompoundTag)} in {@link #load}. */
+    protected void readRenderSync(CompoundTag tag) { }
+
+    /**
+     * Client half of the original {@code updateEntity}: last = current, current = sync, with
+     * the 360 degree wrap fix on the yaw interpolation. Called by the client ticker only;
+     * subclasses override to advance their client-only spin/barrel animations.
+     */
+    public void clientTick() {
+        if (this.level == null) return;
+        this.turnProgress = 2;
+        this.lastRotationPitch = this.rotationPitch;
+        this.lastRotationYaw = this.rotationYaw;
+        this.rotationPitch = this.syncRotationPitch;
+        this.rotationYaw = this.syncRotationYaw;
+        if (Math.abs(this.lastRotationYaw - this.rotationYaw) > Math.PI) {
+            if (this.lastRotationYaw < this.rotationYaw) this.lastRotationYaw += Math.PI * 2;
+            else this.lastRotationYaw -= Math.PI * 2;
+        }
+    }
+
+    /**
+     * Render origin of the turret model relative to the core block's minimum corner: the centre
+     * junction of the port footprint (the original {@code getHorizontalOffset()}), or the block
+     * centre for the single-block sentries.
+     */
+    public Vec3 getRenderOffset() {
+        BlockState state = this.getBlockState();
+        com.hbm.port.api.multiblock.MultiblockShape shape = null;
+        if (state.getBlock() instanceof TurretBaseBlock block) shape = block.shape();
+        if (shape == null) return new Vec3(0.5, 0, 0.5);
+        Direction facing = state.hasProperty(BlockStateProperties.FACING)
+                ? state.getValue(BlockStateProperties.FACING) : Direction.NORTH;
+        int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE, minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE;
+        for (var cell : shape.cells(facing)) {
+            minX = Math.min(minX, cell.relative().getX());
+            maxX = Math.max(maxX, cell.relative().getX());
+            minZ = Math.min(minZ, cell.relative().getZ());
+            maxZ = Math.max(maxZ, cell.relative().getZ());
+        }
+        return new Vec3((minX + maxX + 1) / 2.0, 0, (minZ + maxZ + 1) / 2.0);
+    }
+
+    /** The original {@code getHorizontalOffset()} name for {@link #getRenderOffset()}. */
+    public Vec3 getHorizontalOffset() { return this.getRenderOffset(); }
 
     public abstract void updateFiringTick();
 
@@ -446,6 +524,39 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
         this.targetMachines = tag.getBoolean("targetMachines");
         this.stattrak = tag.getInt("stattrak");
         this.loadTurret(tag);
+        // Client sync channels (absent from the disk save, like the original serialize set):
+        // rotation lands in the sync holders only; clientTick() approaches it from rotation.
+        if (tag.contains("rotationYaw")) {
+            this.syncRotationYaw = tag.getDouble("rotationYaw");
+            this.syncRotationPitch = tag.getDouble("rotationPitch");
+        }
+        if (tag.contains("hasTPos")) {
+            this.tPos = tag.getBoolean("hasTPos")
+                    ? new Vec3(tag.getDouble("tPosX"), tag.getDouble("tPosY"), tag.getDouble("tPosZ")) : null;
+        }
+        this.readRenderSync(tag);
+    }
+
+    /**
+     * The original {@code serialize} set (rotation, target position, power, flags) layered on
+     * the persistent save tag, pushed every server tick by {@link #syncRenderState()}.
+     */
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = this.saveWithoutMetadata();
+        tag.putDouble("rotationYaw", this.rotationYaw);
+        tag.putDouble("rotationPitch", this.rotationPitch);
+        tag.putBoolean("hasTPos", this.tPos != null);
+        if (this.tPos != null) {
+            tag.putDouble("tPosX", this.tPos.x);
+            tag.putDouble("tPosY", this.tPos.y);
+            tag.putDouble("tPosZ", this.tPos.z);
+        }
+        this.writeRenderSync(tag);
+        return tag;
+    }
+
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {

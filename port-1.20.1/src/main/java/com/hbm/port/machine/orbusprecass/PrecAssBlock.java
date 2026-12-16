@@ -34,8 +34,8 @@ import net.minecraftforge.network.NetworkHooks;
  * ring cells are the original {@code TilePortShapes.assembler} port cells and carry the proxy
  * entity; every other dummy cell is a plain invisible shell.
  *
- * <p>The original TESR with the rotating ring, arms and strikers is not ported; the core renders
- * the steel cube and the animation state is omitted.</p>
+ * <p>The original TESR with the rotating ring, arms and strikers is ported by the render2
+ * slice ({@code PrecAssRenderer}); the core block model is the empty TESR model.</p>
  */
 public class PrecAssBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -59,7 +59,12 @@ public class PrecAssBlock extends BaseEntityBlock {
     @Override @Nullable public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new PrecAssEntity(pos, state); }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, OrbusPrecassRegistration.PRECASS_ENTITY.get(), PrecAssEntity::serverTick);
+        if (level.isClientSide) {
+            return (tickLevel, pos, tickState, entity) -> {
+                if (entity instanceof PrecAssEntity precAss) precAss.clientTick();
+            };
+        }
+        return createTickerHelper(type, OrbusPrecassRegistration.PRECASS_ENTITY.get(), PrecAssEntity::serverTick);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {

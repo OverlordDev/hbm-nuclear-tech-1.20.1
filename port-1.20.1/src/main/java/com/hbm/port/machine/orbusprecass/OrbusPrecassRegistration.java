@@ -1,5 +1,6 @@
 package com.hbm.port.machine.orbusprecass;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -42,7 +43,7 @@ public final class OrbusPrecassRegistration {
             () -> new OrbusPartBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F).sound(SoundType.METAL)
                     .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> MACHINE_ORBUS_ITEM = ITEMS.register("machine_orbus",
-            () -> new BlockItem(MACHINE_ORBUS.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_ORBUS.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<OrbusEntity>> ORBUS_ENTITY = BLOCK_ENTITIES.register("machine_orbus",
             () -> BlockEntityType.Builder.of(OrbusEntity::new, MACHINE_ORBUS.get()).build(null));
     public static final RegistryObject<BlockEntityType<OrbusPartEntity>> ORBUS_PART_ENTITY = BLOCK_ENTITIES.register("machine_orbus_part",
@@ -57,7 +58,7 @@ public final class OrbusPrecassRegistration {
             () -> new PrecAssPartBlock(BlockBehaviour.Properties.of().strength(5.0F, 30.0F).sound(SoundType.METAL)
                     .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> MACHINE_PRECASS_ITEM = ITEMS.register("machine_precass",
-            () -> new BlockItem(MACHINE_PRECASS.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_PRECASS.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<PrecAssEntity>> PRECASS_ENTITY = BLOCK_ENTITIES.register("machine_precass",
             () -> BlockEntityType.Builder.of(PrecAssEntity::new, MACHINE_PRECASS.get()).build(null));
     public static final RegistryObject<BlockEntityType<PrecAssPartEntity>> PRECASS_PART_ENTITY = BLOCK_ENTITIES.register("machine_precass_part",

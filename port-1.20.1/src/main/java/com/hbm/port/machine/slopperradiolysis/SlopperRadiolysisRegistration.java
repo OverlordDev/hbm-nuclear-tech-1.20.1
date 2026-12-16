@@ -1,5 +1,6 @@
 package com.hbm.port.machine.slopperradiolysis;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import com.hbm.port.machine.slopperradiolysis.RtgPellets.Pellet;
 import java.util.LinkedHashMap;
@@ -60,9 +61,9 @@ public final class SlopperRadiolysisRegistration {
                     .sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> ORE_SLOPPER_ITEM = ITEMS.register("machine_ore_slopper",
-            () -> new BlockItem(ORE_SLOPPER.get(), new Item.Properties()));
+            () -> new Render2BlockItem(ORE_SLOPPER.get(), new Item.Properties()));
     public static final RegistryObject<Item> RADIOLYSIS_ITEM = ITEMS.register("machine_radiolysis",
-            () -> new BlockItem(RADIOLYSIS.get(), new Item.Properties()));
+            () -> new Render2BlockItem(RADIOLYSIS.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<OreSlopperEntity>> ORE_SLOPPER_ENTITY = BLOCK_ENTITIES.register("machine_ore_slopper",
             () -> BlockEntityType.Builder.of(OreSlopperEntity::new, ORE_SLOPPER.get()).build(null));

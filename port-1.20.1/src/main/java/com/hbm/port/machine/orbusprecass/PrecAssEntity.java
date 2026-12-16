@@ -53,8 +53,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * production helpers. Battery item charging ({@code Library.chargeTEFromItems}) is not ported
  * because the port has no {@code IBatteryItem}, so slot 0 stays inert like in the other machines.</p>
  *
- * <p>The client-side ring/arm/striker animation and the TESR/sounds are not ported; only
- * {@code didProcess} is kept, because the GUI LEDs use it.</p>
+ * <p>The client-side ring/arm/striker animation state is ported ({@link #clientTick()}),
+ * driven by the synced {@code didProcess} flag exactly like the original client branch.</p>
  */
 public class PrecAssEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged, IUpgradeInfoProvider {
     public static final long BASE_MAX_POWER = 100_000L;
@@ -97,6 +97,22 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
     public boolean didProcess;
     /** Server loop state for the original {@code block.motor} client loop. */
     public final LoopAudio loopAudio = new LoopAudio();
+    /* Original TileEntityMachinePrecAss client animation state (RenderPrecAss). */
+    public boolean frame;
+    public double prevRing;
+    public double ring;
+    public double ringSpeed;
+    public double ringTarget;
+    public int ringDelay;
+    public double[] armAngles = new double[] {45, -15, -5};
+    public double[] prevArmAngles = new double[] {45, -15, -5};
+    public double[] strikers = new double[4];
+    public double[] prevStrikers = new double[4];
+    public boolean[] strikerDir = new boolean[4];
+    protected int strikerIndex;
+    protected int strikerDelay;
+    public double[] NULL_POSITION = new double[] {45, -30, 45};
+    public double[] WORKING_POSITION = new double[] {45, -15, -5};
     private String recipe = "null";
     private boolean restrictedMode;
     private boolean loaded = true;
@@ -164,6 +180,91 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
 
         if (this.update(speed, pow)) this.setChanged();
         this.loopAudio.tick(this.level, this.worldPosition, this.didProcess, LoopAudio.MOTOR);
+        // Original networkPackNT(100) every tick; the client ring/arm animation keys off didProcess.
+        this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+    }
+
+    /**
+     * Original client {@code updateEntity} ring/arm/striker choreography, minus the client
+     * strike/start/stop sounds (the port has no muffled flag or client sound helper here).
+     * Runs only from the client ticker; the state fields are plain doubles so the GameTests
+     * can drive it directly.
+     */
+    public void clientTick() {
+        if (this.level == null) return;
+        if (this.level.getGameTime() % 20 == 0) {
+            this.frame = !this.level.getBlockState(this.worldPosition.above(3)).isAir();
+        }
+        for (int i = 0; i < 3; i++) this.prevArmAngles[i] = this.armAngles[i];
+        for (int i = 0; i < 4; i++) this.prevStrikers[i] = this.strikers[i];
+        this.prevRing = this.ring;
+        for (int i = 0; i < 4; i++) {
+            if (this.strikerDir[i]) {
+                this.strikers[i] = -0.75D;
+                this.strikerDir[i] = false;
+            } else {
+                this.strikers[i] = Math.max(-0.75D, Math.min(0D, this.strikers[i] + 0.5D));
+            }
+        }
+        if (this.ring != this.ringTarget) {
+            double ringDelta = Math.abs(this.ringTarget - this.ring);
+            if (ringDelta <= this.ringSpeed) this.ring = this.ringTarget;
+            if (this.ringTarget > this.ring) this.ring += this.ringSpeed;
+            if (this.ringTarget < this.ring) this.ring -= this.ringSpeed;
+            if (this.ringTarget == this.ring) {
+                double sub = this.ringTarget >= 360 ? -360D : 360D;
+                this.ringTarget += sub;
+                this.ring += sub;
+                this.prevRing += sub;
+                this.ringDelay = 100 + this.level.random.nextInt(21);
+            }
+        }
+        if (this.didProcess) {
+            if (this.ring == this.ringTarget) {
+                if (this.ringDelay > 0) this.ringDelay--;
+                if (this.ringDelay <= 0) {
+                    this.ringTarget += 45 * (this.level.random.nextBoolean() ? -1 : 1);
+                    this.ringSpeed = 10D + this.level.random.nextDouble() * 5D;
+                }
+            }
+            if (!this.isInWorkingPosition(this.armAngles) && this.canArmsMove()) this.move(this.WORKING_POSITION);
+            if (this.isInWorkingPosition(this.armAngles)) {
+                this.strikerDelay--;
+                if (this.strikerDelay <= 0) {
+                    this.strikerDir[this.strikerIndex] = true;
+                    this.strikerIndex = (this.strikerIndex + 1) % this.strikers.length;
+                    this.strikerDelay = this.strikerIndex == 3 ? (10 + this.level.random.nextInt(3)) : 2;
+                }
+            }
+        } else {
+            for (int i = 0; i < 4; i++) this.strikerDir[i] = false;
+            if (this.canArmsMove()) this.move(this.NULL_POSITION);
+        }
+    }
+
+    private boolean canArmsMove() {
+        for (int i = 0; i < 4; i++) if (this.strikers[i] != 0) return false;
+        return true;
+    }
+
+    private boolean isInWorkingPosition(double[] arms) {
+        for (int i = 0; i < 3; i++) if (arms[i] != this.WORKING_POSITION[i]) return false;
+        return true;
+    }
+
+    private boolean move(double[] targetAngles) {
+        boolean didMove = false;
+        for (int i = 0; i < this.armAngles.length; i++) {
+            if (this.armAngles[i] == targetAngles[i]) continue;
+            didMove = true;
+            double angle = this.armAngles[i];
+            double target = targetAngles[i];
+            double delta = Math.abs(angle - target);
+            if (delta <= 15D) { this.armAngles[i] = targetAngles[i]; continue; }
+            if (angle < target) this.armAngles[i] += 15D;
+            else this.armAngles[i] -= 15D;
+        }
+        return !didMove;
     }
 
     /** {@code ModuleMachineBase.update}: pool gate, tank conformance, process or reset progress. */
@@ -443,6 +544,18 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
         this.progress = tag.getDouble("progress0");
         this.recipe = tag.getString("recipe0");
         this.restrictedMode = tag.getBoolean("restrictedMode");
+        if (tag.contains("didProcess")) this.didProcess = tag.getBoolean("didProcess");
+    }
+
+    /** {@code serialize}/{@code deserialize}: the persistent save plus the {@code didProcess} flag. */
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = this.saveWithoutMetadata();
+        tag.putBoolean("didProcess", this.didProcess);
+        return tag;
+    }
+
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {

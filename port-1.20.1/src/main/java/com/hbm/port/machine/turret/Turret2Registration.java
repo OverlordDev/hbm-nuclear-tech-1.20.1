@@ -1,5 +1,7 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
+
 import com.hbm.port.HbmPort;
 import com.hbm.port.machine.turret.Turret2Ammo.Pod;
 import com.hbm.port.machine.turret.Turret2Ammo.Shell;
@@ -117,7 +119,7 @@ public final class Turret2Registration {
                 BlockBehaviour.Properties.of().strength(5F, resistance).sound(SoundType.METAL)
                         .noOcclusion().requiresCorrectToolForDrops(),
                 factory, hasGui, dropsContents, shape));
-        CREATIVE_ITEMS.add(ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
+        CREATIVE_ITEMS.add(ITEMS.register(name, () -> new Render2BlockItem(block.get(), new Item.Properties())));
         return block;
     }
 

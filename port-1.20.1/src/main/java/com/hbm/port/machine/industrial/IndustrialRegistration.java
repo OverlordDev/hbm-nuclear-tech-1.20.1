@@ -1,5 +1,6 @@
 package com.hbm.port.machine.industrial;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import com.hbm.port.material.missing2.MissingItems2Registration;
 import java.util.concurrent.atomic.AtomicReference;
@@ -122,7 +123,7 @@ public final class IndustrialRegistration {
         MACHINE_INDUSTRIAL_GENERATOR_ITEM = reg(event, Registries.ITEM, "machine_industrial_generator",
                 () -> new BlockItem(MACHINE_INDUSTRIAL_GENERATOR, new Item.Properties()));
         MACHINE_HYDROTREATER_ITEM = reg(event, Registries.ITEM, "machine_hydrotreater",
-                () -> new BlockItem(MACHINE_HYDROTREATER, new Item.Properties()));
+                () -> new Render2BlockItem(MACHINE_HYDROTREATER, new Item.Properties()));
     }
 
     @SuppressWarnings("unchecked")

@@ -1,5 +1,6 @@
 package com.hbm.port.machine.pyrocoker;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -53,7 +54,7 @@ public final class PyroCokerRegistration {
                     .strength(5.0F, 10.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_PYROOVEN_ITEM = ITEMS.register("machine_pyrooven",
-            () -> new BlockItem(MACHINE_PYROOVEN.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_PYROOVEN.get(), new Item.Properties()));
     /** {@code ITooltipProvider.addStandardInfo}: the coker carries {@code tile.machine_coker.desc}. */
     public static final RegistryObject<Item> MACHINE_COKER_ITEM = ITEMS.register("machine_coker",
             () -> new CokerItem(MACHINE_COKER.get(), new Item.Properties()));

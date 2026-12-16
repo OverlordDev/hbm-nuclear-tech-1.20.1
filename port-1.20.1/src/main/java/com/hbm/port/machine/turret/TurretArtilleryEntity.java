@@ -109,6 +109,7 @@ public abstract class TurretArtilleryEntity extends TurretEntity {
 
         if (this.aligned) this.updateFiringTick();
 
+        this.syncRenderState();
         this.setChanged();
     }
 

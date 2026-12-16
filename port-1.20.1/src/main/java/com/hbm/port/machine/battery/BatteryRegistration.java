@@ -1,5 +1,6 @@
 package com.hbm.port.machine.battery;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import com.hbm.port.item.battery.ItemBattery;
 import com.hbm.port.item.battery.ItemBatteryCreative;
@@ -95,9 +96,9 @@ public final class BatteryRegistration {
             () -> new BatteryMultiblockItem(MACHINE_BATTERY_SOCKET.get(), new Item.Properties(),
                     "block.hbm.machine_battery_socket.desc"));
     public static final RegistryObject<Item> MACHINE_BATTERY_REDD_ITEM = ITEMS.register("machine_battery_redd",
-            () -> new BlockItem(MACHINE_BATTERY_REDD.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_BATTERY_REDD.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_BAT9000_ITEM = ITEMS.register("machine_bat9000",
-            () -> new BlockItem(MACHINE_BAT9000.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_BAT9000.get(), new Item.Properties()));
 
     /** {@code ModItems.battery_potato}: 1000 HE, charge 0, discharge 100. */
     public static final RegistryObject<Item> BATTERY_POTATO = ITEMS.register("battery_potato",
