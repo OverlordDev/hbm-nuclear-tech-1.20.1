@@ -61,7 +61,7 @@ public class BlockAllocatorGlyphidDig implements IBlockAllocator {
                         if (!level.isInWorldBounds(pos)) break;
                         BlockState state = level.getBlockState(pos);
                         if (!state.isAir()) {
-                            float resistance = state.getExplosionResistance(level, pos, null);
+                            float resistance = state.getExplosionResistance(level, pos, explosion.compat);
                             if (maximum < resistance || isGlyphidSpawner(state)) break;
                         }
                         affectedBlocks.add(pos.immutable());

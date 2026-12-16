@@ -1,0 +1,13 @@
+{
+  "armorMod.all": "Всему",
+  "armorMod.applicableTo": "Применяется к:",
+  "armorMod.boots": "Ботинкам",
+  "armorMod.chestplates": "Нагруднику",
+  "armorMod.helmets": "Шлему",
+  "armorMod.leggings": "Поножам",
+  "death.attack.microwave": "%1$s взорвался от микроволнового излучения.",
+  "death.attack.plasma": "%1$s был испарён %2$s.",
+  "death.attack.subatomic": "Атомы %1$s были уничтожены %2$s.",
+  "item.hbm.jackt": "Чертовски стильная баллистическая куртка",
+  "item.hbm.jackt2": "Чертовски стильная баллистическая куртка 2: Токийский Дрифт"
+}

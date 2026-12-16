@@ -1,0 +1,13 @@
+{
+  "armorMod.all": "全て",
+  "armorMod.applicableTo": "適用可能：",
+  "armorMod.boots": "ブーツ",
+  "armorMod.chestplates": "チェストプレート",
+  "armorMod.helmets": "ヘルメット",
+  "armorMod.leggings": "レギンス",
+  "death.attack.microwave": "%1$sはマイクロ波放射によって爆散した",
+  "death.attack.plasma": "%1$sは%2$sによって焼き殺された",
+  "death.attack.subatomic": "%1$sの原子は%2$sによって破壊された",
+  "item.hbm.jackt": "エグいかっけえバリスティックジャケット",
+  "item.hbm.jackt2": "エグいかっけえバリスティックジャケット2：東京ドリフト"
+}

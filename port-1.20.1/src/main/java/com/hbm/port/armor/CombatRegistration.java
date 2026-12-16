@@ -1,6 +1,8 @@
 package com.hbm.port.armor;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.explosion.CombatNetwork;
+import com.hbm.port.material.armor.ArmorRegistration;
 import com.hbm.port.material.armor.HbmArmorItem;
 import com.hbm.port.material.armor.mask.MaskRegistration;
 import java.util.ArrayList;
@@ -15,6 +17,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -26,8 +31,12 @@ import net.minecraftforge.registries.RegistryObject;
  * {@code asbestos_1}/{@code asbestos_2}), and the three armor mods the original mask/cladding
  * hooks use ({@code attachment_mask}, {@code attachment_mask_mono}, {@code cladding_iron}).
  *
- * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus.</p>
+ * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus; {@link #onConstruct} also
+ * self-registers from {@code FMLConstructModEvent} and the guard makes the second call a no-op.
+ * The combat2 slice adds the {@code jackt}/{@code jackt2} chestplates ({@code ModArmor} on the
+ * steel material, slot 1) and registers the explosion packet channel.</p>
  */
+@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class CombatRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final DeferredRegister<MobEffect> EFFECTS =
@@ -59,6 +68,13 @@ public final class CombatRegistration {
             () -> new AttachmentMaskItem(true));
     public static final RegistryObject<Item> CLADDING_IRON = ITEMS.register("cladding_iron",
             IronCladdingItem::new);
+    /** {@code ModArmor(aMatSteel, 1)}: steel chestplate stats, own item and armor textures. */
+    public static final RegistryObject<Item> JACKT = ITEMS.register("jackt",
+            () -> new HbmArmorItem(ArmorRegistration.STEEL, ArmorItem.Type.CHESTPLATE,
+                    "hbm:textures/armor/jackt.png", new Properties().stacksTo(1)));
+    public static final RegistryObject<Item> JACKT2 = ITEMS.register("jackt2",
+            () -> new HbmArmorItem(ArmorRegistration.STEEL, ArmorItem.Type.CHESTPLATE,
+                    "hbm:textures/armor/jackt2.png", new Properties().stacksTo(1)));
 
     static {
         ITEM_MAP.put("asbestos_plate", ASBESTOS_PLATE);
@@ -67,6 +83,8 @@ public final class CombatRegistration {
         ITEM_MAP.put("attachment_mask", ATTACHMENT_MASK);
         ITEM_MAP.put("attachment_mask_mono", ATTACHMENT_MASK_MONO);
         ITEM_MAP.put("cladding_iron", CLADDING_IRON);
+        ITEM_MAP.put("jackt", JACKT);
+        ITEM_MAP.put("jackt2", JACKT2);
     }
 
     private CombatRegistration() { }
@@ -77,6 +95,13 @@ public final class CombatRegistration {
         ITEMS.register(modBus);
         EFFECTS.register(modBus);
         modBus.addListener(CombatRegistration::addCreativeItems);
+        CombatNetwork.register();
+    }
+
+    /** Self-registration for isolated worktrees; the HbmPort merge call stays a guarded no-op. */
+    @SubscribeEvent
+    public static void onConstruct(FMLConstructModEvent event) {
+        register(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static Item item(String name) {

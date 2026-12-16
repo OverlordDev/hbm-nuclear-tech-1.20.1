@@ -49,7 +49,7 @@ public class BlockAllocatorStandard implements IBlockAllocator {
                         if (!level.isInWorldBounds(pos)) break;
                         BlockState state = level.getBlockState(pos);
                         if (!state.isAir()) {
-                            float resistance = state.getExplosionResistance(level, pos, null);
+                            float resistance = state.getExplosionResistance(level, pos, explosion.compat);
                             powerRemaining -= (resistance + 0.3F) * stepSize;
                         }
                         if (powerRemaining > 0F) affectedBlocks.add(pos.immutable());

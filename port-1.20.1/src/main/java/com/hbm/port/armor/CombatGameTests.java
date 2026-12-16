@@ -594,10 +594,13 @@ public class CombatGameTests {
 
     @GameTest(template = "empty", batch = "combat1")
     public static void stillBlockedPiecesStayAbsent(GameTestHelper helper) {
-        // Documented still-blocked pieces: no crash, lookups fail closed like the original port code.
-        if (ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "jackt")) != Items.AIR
-                && ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "jackt")) != null) {
-            helper.fail("jackt unexpectedly registered; update the DR defaults documentation");
+        // combat2 update: jackt/jackt2 are now registered (CombatRegistration); the shimmer
+        // fiend weapons remain absent, so checkForFiend still fails closed (see combat2 tests).
+        if (ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "jackt")) == Items.AIR
+                || ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "jackt")) == null
+                || ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "jackt2")) == Items.AIR
+                || ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "jackt2")) == null) {
+            helper.fail("jackt/jackt2 should be registered since combat2");
             return;
         }
         if (BuiltInRegistries.BLOCK.get(new ResourceLocation("hbm", "volcanic_lava_block")) == null

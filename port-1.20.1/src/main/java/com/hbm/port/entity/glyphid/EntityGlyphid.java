@@ -50,6 +50,8 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.armor.IResistanceProvider;
+import com.hbm.port.entity.mob.EntityParasiteMaggot;
+import com.hbm.port.entity.mob.MobRegistration;
 import com.hbm.port.explosion.BlockAllocatorGlyphidDig;
 import com.hbm.port.explosion.BlockProcessorStandard;
 import com.hbm.port.explosion.ExplosionVNT;
@@ -72,8 +74,8 @@ import com.hbm.port.pollution.PollutionHandler;
  * through the {@link IResistanceProvider} implementation, and the global handler skips provider
  * entities so it is not applied twice; the 1.7.10 partial pathfinder becomes
  * {@code PathNavigation.moveTo}; the {@code blindness} lantern-breaking loop is dropped because
- * no lantern block exists in the port; infected death maggots, the giblet particle packet and the
- * debug waypoint particles need unported systems.</p>
+ * no lantern block exists in the port; the giblet particle packet and the debug waypoint
+ * particles need unported systems. Infected death maggots are ported in {@link #die}.</p>
  */
 public class EntityGlyphid extends Monster implements IResistanceProvider {
     public static final int TASK_IDLE = 0;
@@ -438,6 +440,40 @@ public class EntityGlyphid extends Monster implements IResistanceProvider {
     /** The original expression {@code ((int) getScale() * 2) + looting}. */
     public int meatDropCount(int looting) {
         return ((int) getGlyphidScale() * 2) + looting;
+    }
+
+    /** Original {@code doesInfectedSpawnMaggots} (the nuclear glyphid overrides it to false). */
+    public boolean doesInfectedSpawnMaggots() {
+        return true;
+    }
+
+    /**
+     * Original {@code onDeath} maggot branch: an infected glyphid that may spawn maggots leaves
+     * {@code 2 + rand(3)} parasite maggots at {@code y + 0.5} with the original alternating
+     * quarter-block offsets and matching horizontal motion, plus the woodbreak sound. The
+     * {@code AuxParticlePacketNT("giblets")} packet is not ported.
+     */
+    @Override
+    public void die(DamageSource source) {
+        super.die(source);
+        if (this.level().isClientSide || !doesInfectedSpawnMaggots() || getSubtype() != TYPE_INFECTED) return;
+        spawnParasiteMaggots(2 + this.random.nextInt(3));
+        this.level().playSound(null, getX(), getY(), getZ(), SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR,
+                net.minecraft.sounds.SoundSource.HOSTILE, 2.0F, 0.95F + this.level().random.nextFloat() * 0.2F);
+    }
+
+    /** Spawns {@code count} parasite maggots with the original offset/motion formula. */
+    public void spawnParasiteMaggots(int count) {
+        for (int k = 0; k < count; ++k) {
+            float f = ((float) (k % 2) - 0.5F) * 0.5F;
+            float f1 = ((float) (k / 2) - 0.5F) * 0.5F;
+            EntityParasiteMaggot maggot = new EntityParasiteMaggot(MobRegistration.PARASITE_MAGGOT.get(), this.level());
+            maggot.moveTo(getX() + (double) f, getY() + 0.5D, getZ() + (double) f1,
+                    this.random.nextFloat() * 360.0F, 0.0F);
+            maggot.setDeltaMovement(f, maggot.getDeltaMovement().y, f1);
+            maggot.hurtMarked = true;
+            this.level().addFreshEntity(maggot);
+        }
     }
 
     @Override

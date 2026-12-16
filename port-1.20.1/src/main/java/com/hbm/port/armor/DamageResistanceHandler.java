@@ -1,8 +1,20 @@
 package com.hbm.port.armor;
 
+import com.google.gson.Gson;
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.stream.JsonWriter;
 import com.hbm.port.HbmPort;
+import com.hbm.port.entity.mob.EntityCreeperNuclear;
 import com.hbm.port.material.armor.HbmArmorItem;
 import com.hbm.port.material.armor.powered.PoweredArmorItem;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -29,6 +41,7 @@ import net.minecraft.world.item.Items;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.registries.ForgeRegistries;
 
 /**
@@ -49,7 +62,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * becomes the {@code bypasses_armor} tag; the exact key {@code onFire} matches the 1.20.1
  * {@code inFire} message id. The defaults table is the original {@code initDefaults}, resolved by
  * registry id so sets whose pieces the port does not have yet are skipped instead of failing.
- * The JSON config file layer ({@code hbmArmor.json}) is not ported; defaults always apply.
+ * The original JSON layer is ported in {@link #init(Path)}: with no {@code hbmArmor.json} the
+ * defaults apply and a {@code _hbmArmor.json} template is written; when the file exists it
+ * fully replaces the tables (not the {@code MachineDynConfig} rewrite protocol).
  */
 @Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class DamageResistanceHandler {
@@ -63,8 +78,13 @@ public final class DamageResistanceHandler {
     public static final String CATEGORY_PHYSICAL = "PHYS";
     public static final String CATEGORY_ENERGY = "EN";
 
-    /** HBM damage types that were {@code setDamageIsAbsolute()} in the original. */
-    private static final Set<String> ABSOLUTE_TYPES = Set.of("microwave", "asbestos", "blacklung",
+    /**
+     * HBM damage types that were {@code setDamageIsAbsolute()} in the original. {@code microwave}
+     * is deliberately absent: {@code ModDamageSource.microwave} was absolute, but the Sedna
+     * {@code BulletConfig} source the VNT damage classes use was not, and the port has one
+     * {@code hbm:microwave} type for both names.
+     */
+    private static final Set<String> ABSOLUTE_TYPES = Set.of("asbestos", "blacklung",
             "monoxide", "cloud", "digamma", "pc", "taint", "blender", "broadcast",
             "enervation", "lead", "lunar", "mku", "vacuum", "overdose", "exhaust", "tauBlast",
             "blackhole", "meteorite", "boxcar", "boat", "building", "ams", "amsCore", "bang");
@@ -125,6 +145,57 @@ public final class DamageResistanceHandler {
         public ResistanceStats setOther(float threshold, float resistance) {
             otherResistance = new Resistance(threshold, resistance);
             return this;
+        }
+
+        /** Original {@code ResistanceStats.serialize}: exact/category arrays plus other pair. */
+        public void serialize(JsonWriter writer) throws IOException {
+            if (!exactResistances.isEmpty()) {
+                writer.name("exact").beginArray();
+                for (Map.Entry<String, Resistance> entry : exactResistances.entrySet()) {
+                    writer.beginArray().setIndent("");
+                    writer.value(entry.getKey()).value(entry.getValue().threshold)
+                            .value(entry.getValue().resistance).endArray().setIndent("  ");
+                }
+                writer.endArray();
+            }
+            if (!categoryResistances.isEmpty()) {
+                writer.name("category").beginArray();
+                for (Map.Entry<String, Resistance> entry : categoryResistances.entrySet()) {
+                    writer.beginArray().setIndent("");
+                    writer.value(entry.getKey()).value(entry.getValue().threshold)
+                            .value(entry.getValue().resistance).endArray().setIndent("  ");
+                }
+                writer.endArray();
+            }
+            if (otherResistance != null) {
+                writer.name("other").beginArray().setIndent("");
+                writer.value(otherResistance.threshold).value(otherResistance.resistance)
+                        .endArray().setIndent("  ");
+            }
+        }
+
+        /** Original {@code ResistanceStats.deserialize}; absent sections stay empty. */
+        public static ResistanceStats deserialize(JsonObject json) {
+            ResistanceStats stats = new ResistanceStats();
+            if (json.has("exact")) {
+                for (JsonElement element : json.get("exact").getAsJsonArray()) {
+                    JsonArray array = element.getAsJsonArray();
+                    stats.exactResistances.put(array.get(0).getAsString(),
+                            new Resistance(array.get(1).getAsFloat(), array.get(2).getAsFloat()));
+                }
+            }
+            if (json.has("category")) {
+                for (JsonElement element : json.get("category").getAsJsonArray()) {
+                    JsonArray array = element.getAsJsonArray();
+                    stats.categoryResistances.put(array.get(0).getAsString(),
+                            new Resistance(array.get(1).getAsFloat(), array.get(2).getAsFloat()));
+                }
+            }
+            if (json.has("other")) {
+                JsonArray other = json.get("other").getAsJsonArray();
+                stats.otherResistance = new Resistance(other.get(0).getAsFloat(), other.get(1).getAsFloat());
+            }
+            return stats;
         }
     }
 
@@ -365,10 +436,172 @@ public final class DamageResistanceHandler {
         itemInfoSet.computeIfAbsent(item, key -> new ArrayList<>()).add(set);
     }
 
+    public static final Gson GSON = new Gson();
+
+    /** 1.7.10 class names that have a different port class, for config files written by either. */
+    private static final Map<String, Class<? extends Entity>> LEGACY_ENTITY_CLASSES = Map.of(
+            "net.minecraft.entity.monster.EntityCreeper", Creeper.class,
+            "com.hbm.entity.mob.EntityCreeperNuclear", EntityCreeperNuclear.class);
+
+    /** Original startup call: {@code <config>/hbmConfig/hbmArmor.json} under FMLPaths. */
+    public static void init() {
+        init(FMLPaths.CONFIGDIR.get().resolve("hbmConfig"));
+    }
+
+    /**
+     * Original {@code init()} against an explicit folder: clears the tables, then either reads
+     * {@code hbmArmor.json} (full replacement) or registers the defaults and writes the
+     * {@code _hbmArmor.json} template. A file that cannot be read falls back to the defaults
+     * (the original only fell back on {@code FileNotFoundException}; the port also swallows
+     * malformed JSON so a broken config cannot crash startup).
+     */
+    public static synchronized void init(Path folder) {
+        clearSystem();
+        File config = folder.resolve("hbmArmor.json").toFile();
+        File template = folder.resolve("_hbmArmor.json").toFile();
+        if (!config.exists()) {
+            initDefaults();
+            writeDefault(template);
+        } else {
+            readConfig(config);
+        }
+        initialized = true;
+    }
+
+    /** Reloads the tables from the given folder (the same {@code init} protocol). */
+    public static void reload(Path folder) {
+        init(folder);
+    }
+
+    private static void clearSystem() {
+        itemStats.clear();
+        setStats.clear();
+        entityStats.clear();
+        itemInfoSet.clear();
+    }
+
+    private static void writeDefault(File file) {
+        try {
+            if (file.getParentFile() != null) Files.createDirectories(file.getParentFile().toPath());
+            JsonWriter writer = new JsonWriter(new FileWriter(file));
+            writer.setIndent("  ");
+            writer.beginObject();
+            writer.name("comment").value("Template file, remove the underscore ('_') from the name to enable the config.");
+            serialize(writer);
+            writer.endObject();
+            writer.close();
+        } catch (IOException ignored) {
+            // The original printed the stack trace; a template that cannot be written is not fatal.
+        }
+    }
+
+    private static void readConfig(File file) {
+        try (FileReader reader = new FileReader(file)) {
+            JsonObject json = GSON.fromJson(reader, JsonObject.class);
+            if (json == null) throw new IOException("empty armor config");
+            deserialize(json);
+        } catch (Exception ex) {
+            clearSystem();
+            initDefaults();
+        }
+    }
+
+    /** Original {@code serialize}: itemStats, setStats and entityStats arrays. */
+    public static void serialize(JsonWriter writer) throws IOException {
+        writer.name("itemStats").beginArray();
+        for (Map.Entry<Item, ResistanceStats> entry : itemStats.entrySet()) {
+            writer.beginArray().setIndent("");
+            writer.value(itemName(entry.getKey())).setIndent("  ");
+            writer.beginObject();
+            entry.getValue().serialize(writer);
+            writer.setIndent("");
+            writer.endObject().endArray().setIndent("  ");
+        }
+        writer.endArray();
+
+        writer.name("setStats").beginArray();
+        for (Map.Entry<Quartet, ResistanceStats> entry : setStats.entrySet()) {
+            writer.beginArray().setIndent("");
+            writer.value(itemName(entry.getKey().helmet())).value(itemName(entry.getKey().plate()))
+                    .value(itemName(entry.getKey().legs())).value(itemName(entry.getKey().boots())).setIndent("  ");
+            writer.beginObject();
+            entry.getValue().serialize(writer);
+            writer.setIndent("");
+            writer.endObject().endArray().setIndent("  ");
+        }
+        writer.endArray();
+
+        writer.name("entityStats").beginArray();
+        for (Map.Entry<Class<? extends Entity>, ResistanceStats> entry : entityStats.entrySet()) {
+            writer.beginArray().setIndent("");
+            writer.value(entry.getKey().getName()).setIndent("  ");
+            writer.beginObject();
+            entry.getValue().serialize(writer);
+            writer.setIndent("");
+            writer.endObject().endArray().setIndent("  ");
+        }
+        writer.endArray();
+    }
+
+    /**
+     * Original {@code deserialize}. Unlike the original, missing arrays are treated as empty
+     * and unknown item ids are skipped (set pieces become {@code null}, as for a JSON null), so
+     * a config written against a smaller registry still loads.
+     */
+    public static void deserialize(JsonObject json) {
+        if (json.has("itemStats")) {
+            for (JsonElement element : json.get("itemStats").getAsJsonArray()) {
+                JsonArray statArray = element.getAsJsonArray();
+                Item item = lookupItem(statArray.get(0));
+                if (item == null) continue;
+                itemStats.put(item, ResistanceStats.deserialize(statArray.get(1).getAsJsonObject()));
+            }
+        }
+        if (json.has("setStats")) {
+            for (JsonElement element : json.get("setStats").getAsJsonArray()) {
+                JsonArray statArray = element.getAsJsonArray();
+                registerSet(lookupItem(statArray.get(0)), lookupItem(statArray.get(1)),
+                        lookupItem(statArray.get(2)), lookupItem(statArray.get(3)),
+                        ResistanceStats.deserialize(statArray.get(4).getAsJsonObject()));
+            }
+        }
+        if (json.has("entityStats")) {
+            for (JsonElement element : json.get("entityStats").getAsJsonArray()) {
+                JsonArray statArray = element.getAsJsonArray();
+                Class<? extends Entity> clazz = lookupEntityClass(statArray.get(0).getAsString());
+                if (clazz == null) continue;
+                entityStats.put(clazz, ResistanceStats.deserialize(statArray.get(1).getAsJsonObject()));
+            }
+        }
+    }
+
+    private static String itemName(Item item) {
+        return item == null ? null : BuiltInRegistries.ITEM.getKey(item).toString();
+    }
+
+    private static Item lookupItem(JsonElement element) {
+        if (element == null || element.isJsonNull()) return null;
+        ResourceLocation id = ResourceLocation.tryParse(element.getAsString());
+        if (id == null) return null;
+        Item item = ForgeRegistries.ITEMS.getValue(id);
+        return item == null || item == Items.AIR ? null : item;
+    }
+
+    private static Class<? extends Entity> lookupEntityClass(String name) {
+        Class<? extends Entity> legacy = LEGACY_ENTITY_CLASSES.get(name);
+        if (legacy != null) return legacy;
+        try {
+            Class<?> clazz = Class.forName(name);
+            return Entity.class.isAssignableFrom(clazz) ? clazz.asSubclass(Entity.class) : null;
+        } catch (ClassNotFoundException ex) {
+            return null;
+        }
+    }
+
     private static synchronized void ensureInitialized() {
         if (initialized) return;
         if (item("asbestos_helmet") == null) return;
-        initDefaults();
+        init();
         initialized = true;
     }
 
@@ -380,7 +613,7 @@ public final class DamageResistanceHandler {
         itemInfoSet.clear();
 
         entityStats.put(Creeper.class, new ResistanceStats().addCategory(CATEGORY_EXPLOSION, 2F, 0.25F));
-        // The original also registered EntityCreeperNuclear (EXPL 5/0.35); that mob is not ported.
+        entityStats.put(EntityCreeperNuclear.class, new ResistanceStats().addCategory(CATEGORY_EXPLOSION, 5F, 0.35F));
 
         putItem("jackt", new ResistanceStats().addCategory(CATEGORY_PHYSICAL, 1F, 0.20F));
         putItem("jackt2", new ResistanceStats().addCategory(CATEGORY_PHYSICAL, 2F, 0.25F));

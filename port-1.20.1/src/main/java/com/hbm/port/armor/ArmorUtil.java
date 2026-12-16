@@ -204,6 +204,31 @@ public final class ArmorUtil {
         }
     }
 
+    /**
+     * {@code ArmorUtil.resetFlightTime}: the original reflected the 1.7.10 server handler's
+     * {@code floatingTickCount} back to zero for jetpack wearers. 1.20.1's anti-fly check is
+     * time-based with no equivalent counter to reset (the same conclusion as
+     * {@code PoweredArmorHandler}), so this is a documented no-op kept for call-site parity.
+     */
+    public static void resetFlightTime(Player player) { }
+
+    /** {@code ArmorUtil.checkForFiend}: jackt chestplate and a held shimmer sledge. */
+    public static boolean checkForFiend(Player player) {
+        return checkArmorPiece(player, item("jackt"), EquipmentSlot.CHEST)
+                && checkForHeld(player, item("shimmer_sledge"));
+    }
+
+    /** {@code ArmorUtil.checkForFiend2}: jackt2 chestplate and a held shimmer axe. */
+    public static boolean checkForFiend2(Player player) {
+        return checkArmorPiece(player, item("jackt2"), EquipmentSlot.CHEST)
+                && checkForHeld(player, item("shimmer_axe"));
+    }
+
+    /** {@code Library.checkForHeld}; a missing item (shimmer weapons are not ported) never matches. */
+    private static boolean checkForHeld(Player player, @Nullable Item item) {
+        return item != null && player.getMainHandItem().is(item);
+    }
+
     /** Helmet protection of {@code ArmorRegistry.hasAllProtection} through the mask recursion. */
     public static boolean hasAllProtection(LivingEntity living, HazardClass... hazards) {
         ItemStack helmet = living.getItemBySlot(EquipmentSlot.HEAD);
