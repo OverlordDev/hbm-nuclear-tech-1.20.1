@@ -4,7 +4,9 @@ import com.hbm.port.config.HbmConfig;
 
 import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
+import com.hbm.port.weapon.CasingEjector;
 import com.hbm.port.weapon.Guns8Registration;
+import com.hbm.port.weapon.SpentCasing;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -23,10 +25,11 @@ import net.minecraft.world.phys.Vec3;
  * chance against the current target for {@code damage + rand(2)}. Howard fired no projectile, so
  * neither does the port; the original shrapnel damage type is mapped to generic damage.</p>
  *
- * <p>The original's radar command receiver is not ported because the port has no radar network;
- * Howard therefore acquires targets with the normal detector. Casings and sounds are omitted.</p>
+ * <p>Howard receives radar-designated targets through {@link TurretRadarCommandEntity}, ejects
+ * two DGK casings per firing tick with the original ejector payload and plays the original
+ * reload/fire sounds.</p>
  */
-public class TurretHowardEntity extends TurretEntity {
+public class TurretHowardEntity extends TurretRadarCommandEntity {
     public static final long MAX_POWER = 50_000L;
     public static final long CONSUMPTION = 500L;
     public static final int BURST = 100;
@@ -85,18 +88,24 @@ public class TurretHowardEntity extends TurretEntity {
         super.tick();
     }
 
-    /** Original {@code updateFiringTick}: one hit roll every second tick of a loaded burst. */
+    /** Original {@code updateFiringTick}: casing pair and burst damage, one hit roll every second tick. */
     @Override public void updateFiringTick() {
         this.timer++;
         if (this.loaded <= 0 || this.tPos == null) return;
 
+        SpentCasing casing = TurretAmmo.CASING_DGK;
+        HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                this.worldPosition.getZ(), "turret.howard_fire", 4.0F,
+                0.9F + this.level.random.nextFloat() * 0.3F);
+        HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                this.worldPosition.getZ(), "turret.howard_fire", 4.0F,
+                1.0F + this.level.random.nextFloat() * 0.3F);
+        for (int i = 0; i < 2; i++) {
+            this.cachedCasingConfig = casing;
+            this.spawnCasing();
+        }
+
         if (this.timer % 2 == 0) {
-            HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
-                    this.worldPosition.getZ(), "turret.howard_fire", 4.0F,
-                    0.9F + this.level.random.nextFloat() * 0.3F);
-            HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
-                    this.worldPosition.getZ(), "turret.howard_fire", 4.0F,
-                    1.0F + this.level.random.nextFloat() * 0.3F);
             this.loaded--;
             if (this.level.random.nextInt(100) + 1 <= HbmConfig.ciwsAccuracy() && this.target != null) {
                 this.attackIgnoreIFrame(this.target, this.level.damageSources().generic(),
@@ -104,6 +113,23 @@ public class TurretHowardEntity extends TurretEntity {
             }
         }
     }
+
+    @Override protected Vec3 getCasingSpawnPos() {
+        Vec3 pos = this.getTurretPos();
+        Vec3 vec = new Vec3(-0.875D, 0.2D, -0.125D)
+                .zRot((float) -this.rotationPitch)
+                .yRot((float) -(this.rotationYaw + Math.PI * 0.5D));
+        return pos.add(vec);
+    }
+
+    private static final CasingEjector HOWARD_EJECTOR = new CasingEjector()
+            .setAngleRange(0.01F, 0.01F).setMotion(0D, 0D, -0.1D);
+
+    @Override protected CasingEjector getEjector() {
+        return HOWARD_EJECTOR.setMotion(0.4D, 0D, 0D).setAngleRange(0.02F, 0.03F);
+    }
+
+    @Override public boolean usesCasings() { return true; }
 
     @Override protected void loadTurret(CompoundTag tag) { this.loaded = tag.getInt("loaded"); }
     @Override protected void saveTurret(CompoundTag tag) { tag.putInt("loaded", this.loaded); }

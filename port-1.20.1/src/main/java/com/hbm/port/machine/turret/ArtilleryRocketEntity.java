@@ -8,10 +8,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.projectile.Projectile;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -31,9 +33,10 @@ import net.minecraft.world.phys.Vec3;
  * {@code momentum * 1.5} the steering is dropped and the velocity becomes
  * {@code normalize(delta) * momentum}.</p>
  *
- * <p>Not ported: the chunk-loader ticket, the client interpolation and the {@code exKerosene}
- * render trail. The impact lambdas are the {@code ItemAmmoHIMARS} ones, reduced exactly like the
- * artillery shells (see {@link Turret2Impacts}).</p>
+ * <p>The chunk ticket is ported with {@code ServerLevel.setChunkForced}; not ported: the client
+ * interpolation and the {@code exKerosene} render trail. The impact lambdas are the
+ * {@code ItemAmmoHIMARS} ones, reduced exactly like the artillery shells (see
+ * {@link Turret2Impacts}).</p>
  */
 public class ArtilleryRocketEntity extends Projectile {
     /** {@code TileEntityTurretHIMARS.spawnShell}: {@code setThrowableHeading(..., 25F, 0F)}. */
@@ -56,6 +59,7 @@ public class ArtilleryRocketEntity extends Projectile {
     private boolean steering = true;
     private final double[][] targetMotion = new double[20][3];
     public int health = HEALTH;
+    @Nullable private ChunkPos forcedChunk;
 
     public ArtilleryRocketEntity(EntityType<? extends ArtilleryRocketEntity> type, Level level) {
         super(type, level);
@@ -110,14 +114,46 @@ public class ArtilleryRocketEntity extends Projectile {
     @Override
     protected void defineSynchedData() { }
 
+    /** {@code EntityArtilleryRocket.loadNeighboringChunks}: single ticket chunk via setChunkForced. */
+    public void loadNeighboringChunks(int newChunkX, int newChunkZ) {
+        if (!(this.level() instanceof ServerLevel server)) return;
+        if (this.forcedChunk != null && this.forcedChunk.x == newChunkX
+                && this.forcedChunk.z == newChunkZ) return;
+        if (this.forcedChunk != null) {
+            server.setChunkForced(this.forcedChunk.x, this.forcedChunk.z, false);
+        }
+        server.setChunkForced(newChunkX, newChunkZ, true);
+        this.forcedChunk = new ChunkPos(newChunkX, newChunkZ);
+    }
+
+    /** {@code EntityArtilleryRocket.clearChunkLoader}. */
+    public void clearChunkLoader() {
+        if (this.forcedChunk != null && this.level() instanceof ServerLevel server) {
+            server.setChunkForced(this.forcedChunk.x, this.forcedChunk.z, false);
+        }
+        this.forcedChunk = null;
+    }
+
+    public void killAndClear() {
+        this.discard();
+    }
+
+    @Override
+    public void remove(RemovalReason reason) {
+        this.clearChunkLoader();
+        super.remove(reason);
+    }
+
     @Override
     public void tick() {
         super.tick();
         if (this.level().isClientSide) return;
-        if (this.tickCount > MAX_AGE || this.lastTargetPos == null) {
+        if (this.lastTargetPos == null) {
             this.discard();
             return;
         }
+        this.loadNeighboringChunks((int) Math.floor(this.getX() / 16D),
+                (int) Math.floor(this.getZ() / 16D));
 
         Pod pod = this.getPodType();
         if (pod == null) {
@@ -270,13 +306,18 @@ public class ArtilleryRocketEntity extends Projectile {
             this.discard();
             return;
         }
+        Vec3 motion = this.getDeltaMovement();
+        Vec3 direction = motion.lengthSqr() > 1.0E-12D ? motion.normalize() : Vec3.ZERO;
+        double x = at.x - direction.x;
+        double y = at.y - direction.y;
+        double z = at.z - direction.z;
         switch (pod.impact) {
-            case MINI_NUKE -> Turret2Impacts.miniNuke(this.level(), at.x, at.y, at.z);
-            case PHOSPHORUS -> Turret2Impacts.phosphorus(this.level(), at.x, at.y, at.z, pod.size,
-                    pod.rangeMod);
+            case MINI_NUKE -> Turret2Impacts.miniNuke(this.level(), x, y, z);
+            case PHOSPHORUS -> Turret2Impacts.phosphorus(this.level(), x, y, z, at.x, at.y, at.z,
+                    pod.size, pod.rangeMod, 20, 30D, this);
             case NUKE -> Turret2Impacts.nuke(this.level(), at.x, at.y, at.z);
-            default -> Turret2Impacts.standard(this.level(), at.x, at.y, at.z, pod.size,
-                    pod.rangeMod, pod.breaksBlocks);
+            default -> Turret2Impacts.standard(this.level(), x, y, z, pod.size, pod.rangeMod,
+                    pod.breaksBlocks);
         }
         Turret2Impacts.mushroom(this.level(), at.x, at.y, at.z, pod.mushroom);
         this.discard();

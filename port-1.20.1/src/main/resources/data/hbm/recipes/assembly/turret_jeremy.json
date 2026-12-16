@@ -1,0 +1,17 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {"ingredient": {"item": "hbm:battery_pack_battery_lead"}, "count": 1},
+        {"ingredient": {"tag": "forge:ingots/steel"}, "count": 16},
+        {"ingredient": {"item": "hbm:motor"}, "count": 2},
+        {"ingredient": {"item": "hbm:circuit_advanced"}, "count": 1},
+        {"ingredient": {"item": "hbm:motor_desh"}, "count": 1},
+        {"ingredient": {"tag": "forge:shells/steel"}, "count": 3},
+        {"ingredient": {"tag": "forge:mechanisms/weaponsteel"}, "count": 3},
+        {"ingredient": {"item": "hbm:crate_steel"}, "count": 1},
+        {"ingredient": {"item": "hbm:crt_display"}, "count": 1}
+    ],
+    "output": {"item": "hbm:turret_jeremy"},
+    "duration": 200,
+    "power": 100
+}

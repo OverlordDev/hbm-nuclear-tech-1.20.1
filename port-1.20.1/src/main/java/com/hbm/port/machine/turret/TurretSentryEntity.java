@@ -2,10 +2,12 @@ package com.hbm.port.machine.turret;
 
 import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
+import com.hbm.port.weapon.CasingEjector;
 import com.hbm.port.weapon.Guns8Registration;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Port of {@code TileEntityTurretSentry}: "Brown", the 9mm sentry turret.
@@ -13,9 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>Exact values: depression 20, elevation 20, detector interval 10, range 24, grace 2, max power
  * 1,000, consumption 5 HE/tick, barrel length 1.25, firing inaccuracy 15, no thermal vision and base
  * damage 5. It fires one round every ten ticks from the four {@code XFactory9mm} rounds
- * ({@code p9_sp/fmj/jhp/ap}) and consumes one item per shot. The original alternated the two barrel
- * muzzles for its muzzle flash and casing eject; both are cosmetic and not ported, so the port fires
- * straight from the pivot without the side offset.</p>
+ * ({@code p9_sp/fmj/jhp/ap}) and consumes one item per shot. The casing eject uses the original
+ * sentry ejector payload; the alternating muzzle flash particles are not ported, so the port
+ * fires straight from the pivot without the side offset.</p>
  */
 public class TurretSentryEntity extends TurretEntity {
     public static final long MAX_POWER = 1_000L;
@@ -113,6 +115,7 @@ public class TurretSentryEntity extends TurretEntity {
 
         BulletConfig config = this.getFirstConfigLoaded();
         if (config == null) return;
+        this.cachedCasingConfig = config.casing;
         this.spawnBullet(config);
         this.consumeAmmo(config);
         HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
@@ -120,5 +123,22 @@ public class TurretSentryEntity extends TurretEntity {
         if (this.shotSide) this.didJustShootLeft = true;
         else this.didJustShootRight = true;
         this.shotSide = !this.shotSide;
+    }
+
+    private static final CasingEjector SENTRY_EJECTOR = new CasingEjector()
+            .setMotion(-0.3D, 0.6D, 0D).setAngleRange(0.01F, 0.01F);
+
+    @Override protected CasingEjector getEjector() {
+        return SENTRY_EJECTOR.setMotion(0.2D, 0.2D, 0D);
+    }
+
+    @Override public boolean usesCasings() { return true; }
+
+    @Override protected Vec3 getCasingSpawnPos() {
+        Vec3 pos = this.getTurretPos();
+        Vec3 vec = new Vec3(0D, 0.25D, -0.125D)
+                .zRot((float) -this.rotationPitch)
+                .yRot((float) -(this.rotationYaw + Math.PI * 0.5D));
+        return pos.add(vec);
     }
 }

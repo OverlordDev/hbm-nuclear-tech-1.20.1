@@ -1,5 +1,7 @@
 package com.hbm.port.machine.satellite;
 
+import com.hbm.port.machine.satellite.RadarScreenEntity;
+import com.hbm.port.machine.turret.RadarCommandReceiver;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -20,9 +22,9 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  * {@code posZ}, with the original {@code X:}/{@code Y:}/{@code Z:} tooltip and the red
  * {@code No position set!} line.
  *
- * <p>The original accepted every {@code IRadarCommandReceiver} as well; that interface does not
- * exist in the port yet, so only the radar screen can be linked (documented in
- * {@code merge/satellite/NOTES.md}). The {@code techBleep} sound is not ported.</p>
+ * <p>Like the original it also accepts every {@link com.hbm.port.machine.turret.RadarCommandReceiver}
+ * (and resolves a turret dummy block to its core), so it links both radar screens and turret
+ * receivers.</p>
  */
 public class RadarLinkerItem extends Item {
     public RadarLinkerItem(Properties properties) {
@@ -43,7 +45,14 @@ public class RadarLinkerItem extends Item {
         BlockPos pos = context.getClickedPos();
         BlockPos target = level.getBlockState(pos).getBlock() instanceof SatellitePartBlock
                 ? SatellitePartBlock.core(pos, level.getBlockState(pos)) : pos;
-        if (!(level.getBlockEntity(target) instanceof RadarScreenEntity)) return InteractionResult.PASS;
+        if (level.getBlockState(target).getBlock() instanceof com.hbm.port.machine.turret.TurretPartBlock) {
+            target = ((com.hbm.port.machine.turret.TurretPartBlock) level.getBlockState(target).getBlock())
+                    .coreOf(target, level.getBlockState(target));
+        }
+        if (!(level.getBlockEntity(target) instanceof RadarScreenEntity)
+                && !(level.getBlockEntity(target) instanceof RadarCommandReceiver)) {
+            return InteractionResult.PASS;
+        }
 
         if (!level.isClientSide) {
             CompoundTag tag = context.getItemInHand().getOrCreateTag();

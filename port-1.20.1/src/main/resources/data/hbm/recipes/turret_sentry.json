@@ -1,0 +1,32 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "PPL",
+        " MD",
+        " SC"
+    ],
+    "key": {
+        "P": {
+            "tag": "forge:plates/steel"
+        },
+        "L": {
+            "item": "hbm:gunmetal_mechanism"
+        },
+        "M": {
+            "item": "hbm:motor"
+        },
+        "D": {
+            "item": "hbm:crt_display"
+        },
+        "S": {
+            "item": "hbm:steel_scaffold"
+        },
+        "C": {
+            "item": "hbm:circuit_basic"
+        }
+    },
+    "result": {
+        "item": "hbm:turret_sentry",
+        "count": 1
+    }
+}

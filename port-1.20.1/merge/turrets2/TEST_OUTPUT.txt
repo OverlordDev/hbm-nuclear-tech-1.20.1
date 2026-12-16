@@ -1,0 +1,49 @@
+Verification command:
+    cd port-1.20.1
+    Remove-Item -Recurse -Force run\world   (deleted before the run)
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Final run (2026-12-16):
+    GameTestServer: 2562 GAME TESTS COMPLETE
+    batch turrets2:1: 13 tests, all passed (Turrets2GameTests)
+    remaining failure: 1 required test failed - assetsmodelsandlangfragments
+
+Log excerpt:
+[10:59:02] [Server thread/ERROR] [minecraft/LogTestReporter]: assetsmodelsandlangfragments failed! Lang fragment parse failed for de_de
+[10:59:12] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'turrets2:1' (13 tests)...
+[11:11:31] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2562 GAME TESTS COMPLETE ======================
+[11:11:31] [Server thread/INFO] [minecraft/GameTestServer]: 1 required tests failed :(
+[11:11:31] [Server thread/INFO] [minecraft/GameTestServer]:    - assetsmodelsandlangfragments
+[11:11:31] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+> Task :runGameTestServer FAILED
+BUILD FAILED in 14m 51s
+
+Note on the single remaining failure (pre-existing, unrelated to turrets2):
+`assetsmodelsandlangfragments` is `com.hbm.port.item.loot2.Loot2GameTests.assetsModelsAndLangFragments`.
+At the starting HEAD `bce121872` ("Integrate loot2 registration language and docs") all 56 loot2
+language keys were merged into `src/main/resources/assets/hbm/lang/*.json`, while this test still
+asserts that the keys in `merge/loot2/lang_<code>.json` are absent from
+`/assets/hbm/lang/en_us.json` (`if (existing.has(key)) helper.fail(...)`; the `helper.fail` exception
+is inside the method's try/catch and is reported as "Lang fragment parse failed for de_de"). Nothing
+in this slice touches loot2, the existing lang JSONs or `Loot2GameTests`; the test and the existing
+lang JSONs were left untouched per the task constraints (do not edit unrelated tests or existing
+lang JSONs). All other 2561 tests pass, including the whole `turrets2` batch.
+
+First verification run (before fixing our own new-test expectations and the two affected existing
+assertions):
+[10:45:02] chipwhitelistbiometryandtargetfilter failed! Turret OC callbacks returned unexpected values
+[10:45:02] gasshellsspawnoriginalmistsandpollution failed! Phosgene first mist is not at the exact original position
+[10:44:43] turretfritztanksyncstomenudata failed! Fritz tank sync changed: count=14 fill=7000 type=44
+[10:51:37] stillblockedrecipesstayabsent failed! Still-blocked assembly recipe was added: turret_chekhov
+[10:59:02] assetsmodelsandlangfragments failed! Lang fragment parse failed for de_de  (pre-existing)
+
+Fixes after that run:
+- `Turrets2GameTests.chipWhitelistBiometryAndTargetFilter` now accepts the original
+  `getWhitelisted` payload `{null}` for an empty chip (and an empty String[]).
+- `Turrets2GameTests.gasShellsSpawnOriginalMistsAndPollution` expects the phosgene/mustard first
+  mist at `hitY - direction.y - 5` (`hitY - 0.8 - 5` for the test direction `(0.6, 0.8, 0)`).
+- `ClientGui2GameTests.turretFritzTankSyncsToMenuData` updated `ContainerData` count 13 -> 14 and
+  `TurretMenu.DATA_COUNT` 13 -> 14 for the added `stattrak` index 13.
+- `PartsAutoGameTests.stillBlockedRecipesStayAbsent` removed the now-ported `turret_chekhov` from
+  its still-blocked list; all ten turret-family assemblies are asserted present in
+  `Turrets2GameTests.assemblyTurretRecipesAndNewCounts`.

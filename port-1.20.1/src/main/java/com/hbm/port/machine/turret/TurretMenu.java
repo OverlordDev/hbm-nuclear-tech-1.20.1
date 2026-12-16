@@ -1,6 +1,10 @@
 package com.hbm.port.machine.turret;
 
 import com.hbm.port.machine.ShortSync;
+import java.util.List;
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,10 +19,13 @@ import net.minecraft.world.item.ItemStack;
  * Port of {@code ContainerTurretBase}: the chip slot at (98, 27), the 3x3 ammo grid at
  * (80..116, 63..99), the battery slot at (152, 99) and the original player inventory offsets.
  * The original GUI buttons (power and the four target flags) are sent through
- * {@link #clickMenuButton(Player, int)} with the original button ids 0..4.
+ * {@link #clickMenuButton(Player, int)} with the original button ids 0..4; button 5 cycles the
+ * artillery mode. The whitelist field of the AI chip is driven through {@link TurretNetwork} and
+ * read from the (client/server) block entity carried by the menu, exactly like the original
+ * container/TE pair.
  */
 public class TurretMenu extends AbstractContainerMenu {
-    public static final int DATA_COUNT = 13;
+    public static final int DATA_COUNT = 14;
     public static final int BUTTON_POWER = 0;
     public static final int BUTTON_PLAYERS = 1;
     public static final int BUTTON_ANIMALS = 2;
@@ -29,21 +36,40 @@ public class TurretMenu extends AbstractContainerMenu {
 
     private final Container container;
     private final ContainerData data;
-    private final TurretEntity turret;
+    @Nullable private final TurretEntity turret;
+    @Nullable private final BlockPos pos;
 
     public TurretMenu(int id, Inventory inventory) {
         this(id, inventory, new SimpleContainer(TurretEntity.SLOT_COUNT),
-                new SimpleContainerData(DATA_COUNT), null);
+                new SimpleContainerData(DATA_COUNT), null, null);
+    }
+
+    /** Client factory: the block position arrives in the open-screen extra data. */
+    public TurretMenu(int id, Inventory inventory, FriendlyByteBuf buffer) {
+        this(id, inventory, buffer.readBlockPos());
+    }
+
+    private TurretMenu(int id, Inventory inventory, BlockPos pos) {
+        this(id, inventory, new SimpleContainer(TurretEntity.SLOT_COUNT),
+                new SimpleContainerData(DATA_COUNT),
+                inventory.player.level().getBlockEntity(pos) instanceof TurretEntity entity ? entity : null,
+                pos);
     }
 
     public TurretMenu(int id, Inventory inventory, Container container, ContainerData data,
-            TurretEntity turret) {
+            @Nullable TurretEntity turret) {
+        this(id, inventory, container, data, turret, turret == null ? null : turret.getBlockPos());
+    }
+
+    private TurretMenu(int id, Inventory inventory, Container container, ContainerData data,
+            @Nullable TurretEntity turret, @Nullable BlockPos pos) {
         super(TurretRegistration.TURRET_MENU.get(), id);
         checkContainerSize(container, TurretEntity.SLOT_COUNT);
         checkContainerDataCount(data, DATA_COUNT);
         this.container = container;
         this.data = data;
         this.turret = turret;
+        this.pos = pos;
 
         this.addSlot(new Slot(container, TurretEntity.SLOT_CHIP, 98, 27));
         for (int row = 0; row < 3; row++) {
@@ -69,6 +95,9 @@ public class TurretMenu extends AbstractContainerMenu {
         return new TurretMenu(id, inventory, turret, turret.containerData(), turret);
     }
 
+    @Nullable public BlockPos pos() { return this.pos; }
+    @Nullable public List<String> whitelist() { return this.turret == null ? null : this.turret.getWhitelist(); }
+
     public long power() { return ShortSync.join(this.data.get(0), this.data.get(1)); }
     public long maxPower() { return ShortSync.join(this.data.get(8), this.data.get(9)); }
     public boolean isOn() { return this.data.get(2) != 0; }
@@ -84,6 +113,8 @@ public class TurretMenu extends AbstractContainerMenu {
     public int tankFill() { return this.data.get(11); }
     /** Fritz tank fluid id (0 for other turrets). */
     public int tankTypeId() { return this.data.get(12); }
+    /** Original {@code stattrak} counter synced on the network packet for the tally marks. */
+    public int stattrak() { return this.data.get(13); }
 
     /** Original {@code GUI} button packets: toggles the matching turret flag. */
     @Override public boolean clickMenuButton(Player player, int id) {
@@ -117,12 +148,19 @@ public class TurretMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
         if (index < TurretEntity.SLOT_COUNT) {
-            if (!this.moveItemStackTo(stack, TurretEntity.SLOT_COUNT, this.slots.size(), true)) return ItemStack.EMPTY;
-            slot.onQuickCraft(stack, original);
-        } else if (!this.moveItemStackTo(stack, TurretEntity.SLOT_CHIP, TurretEntity.SLOT_BATTERY + 1, false)) {
+            if (!this.moveItemStackTo(stack, TurretEntity.SLOT_COUNT, this.slots.size(), true)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (stack.getItem() == TurretRegistration.TURRET_CHIP.get()) {
+            if (!this.moveItemStackTo(stack, TurretEntity.SLOT_CHIP, TurretEntity.SLOT_CHIP + 1, false)) {
+                return ItemStack.EMPTY;
+            }
+        } else if (!this.moveItemStackTo(stack, TurretEntity.SLOT_AMMO_FIRST,
+                TurretEntity.SLOT_BATTERY + 1, false)) {
             return ItemStack.EMPTY;
         }
-        if (stack.isEmpty()) slot.set(ItemStack.EMPTY); else slot.setChanged();
+        if (stack.isEmpty()) slot.set(ItemStack.EMPTY);
+        else slot.setChanged();
         slot.onTake(player, stack);
         return original;
     }

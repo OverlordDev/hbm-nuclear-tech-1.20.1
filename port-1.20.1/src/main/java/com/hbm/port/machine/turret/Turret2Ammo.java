@@ -2,6 +2,8 @@ package com.hbm.port.machine.turret;
 
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns3Registration;
+import com.hbm.port.weapon.SpentCasing;
+import com.hbm.port.weapon.SpentCasing.CasingType;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.world.item.Item;
@@ -63,6 +65,8 @@ public final class Turret2Ammo {
         public final double deviation;
         /** Filled during the item registry event. */
         public Item item;
+        /** Filled in the static casing table below ({@code SIXTEEN_INCH_CASE.clone().register(name)}). */
+        public SpentCasing casing;
 
         private Shell(int meta, String itemId, Impact impact, float size, float rangeMod,
                 boolean breaksBlocks) {
@@ -196,6 +200,21 @@ public final class Turret2Ammo {
 
     /** {@code TileEntityTurretSentryDamaged}: {@code XFactory9mm.p9_fmj}. */
     public static final BulletConfig SENTRY_DAMAGED = Guns3Registration.P9_FMJ;
+
+    static {
+        /* ItemAmmoArty.SIXTEEN_INCH_CASE and the per-shell colour table. */
+        SpentCasing sixteenInch = new SpentCasing(CasingType.STRAIGHT).setScale(15F, 15F, 10F)
+                .setupSmoke(1F, 1D, 200, 60).setMaxAge(300).setBounceMotion(1F, 0.5F);
+        for (Shell shell : SHELLS) {
+            int color = switch (shell.meta) {
+                case SHELL_MINI_NUKE, SHELL_NUKE, SHELL_MINI_NUKE_MULTI, SHELL_PHOSGENE,
+                        SHELL_MUSTARD -> SpentCasing.COLOR_CASE_16INCH_NUKE;
+                case SHELL_PHOSPHORUS, SHELL_PHOSPHORUS_MULTI -> SpentCasing.COLOR_CASE_16INCH_PHOS;
+                default -> SpentCasing.COLOR_CASE_16INCH;
+            };
+            shell.casing = sixteenInch.clone().register(shell.itemId).setColor(color);
+        }
+    }
 
     @Nullable
     public static Shell shellOf(@Nullable Item item) {

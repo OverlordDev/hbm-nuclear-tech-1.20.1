@@ -7,13 +7,14 @@ import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Port of {@code TileEntityTurretJeremy}: the 240mm autocannon.
  *
  * <p>Exact values: detector grace 16, depression 45, max power 10,000, barrel length 4.25, range 80
- * and a 40 tick cycle with no spin-up. One shell is consumed per shot; the original reloading
- * sound twenty ticks later and the shell casings are not ported.</p>
+ * and a 40 tick cycle with no spin-up. One shell is consumed per shot; the reloading sound and the
+ * deferred composeEffect casing (22 tick delay) are ported.</p>
  */
 public class TurretJeremyEntity extends TurretEntity {
     public static final long MAX_POWER = 10_000L;
@@ -54,6 +55,7 @@ public class TurretJeremyEntity extends TurretEntity {
         if (this.timer % CYCLE == 0) {
             BulletConfig config = this.getFirstConfigLoaded();
             if (config != null) {
+                this.cachedCasingConfig = config.casing;
                 this.spawnBullet(config);
                 this.consumeAmmo(config);
                 HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
@@ -61,5 +63,27 @@ public class TurretJeremyEntity extends TurretEntity {
                 this.reload = 20;
             }
         }
+    }
+
+    @Override public boolean usesCasings() { return true; }
+    @Override public int casingDelay() { return 22; }
+
+    @Override protected Vec3 getCasingSpawnPos() {
+        Vec3 pos = this.getTurretPos();
+        Vec3 vec = new Vec3(-2D, 0D, 0D)
+                .zRot((float) -this.rotationPitch)
+                .yRot((float) -(this.rotationYaw + Math.PI * 0.5D));
+        return pos.add(vec);
+    }
+
+    @Override protected void spawnCasing() {
+        if (this.cachedCasingConfig == null || this.level == null) return;
+        Vec3 spawn = this.getCasingSpawnPos();
+        float yaw = (float) Math.toDegrees(this.rotationYaw);
+        float pitch = (float) -Math.toDegrees(this.rotationPitch);
+        TurretCasings.composeEffect(this.level, spawn.x, spawn.y, spawn.z, yaw, pitch,
+                -0.2D, -0.2D, 0D, 0.01D, -5F, 0F, this.cachedCasingConfig.getName(), true, 100,
+                0.5D, 20);
+        this.cachedCasingConfig = null;
     }
 }

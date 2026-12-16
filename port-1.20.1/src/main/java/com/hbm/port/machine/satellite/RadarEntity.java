@@ -3,6 +3,8 @@ package com.hbm.port.machine.satellite;
 import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
+import com.hbm.port.machine.turret.RadarCommandReceiver;
+import com.hbm.port.machine.turret.TurretRadarCommandEntity;
 import com.hbm.port.missile.MissileEntity;
 import com.hbm.port.missile.MissileProfile;
 import java.util.ArrayList;
@@ -53,9 +55,9 @@ import net.minecraftforge.network.NetworkHooks;
  * <p>Not ported, documented in {@code merge/satellite/NOTES.md}: the digamma jammer check (no
  * digamma value in the port), the sonar ping sound, the rotating dish (client field still ticks),
  * the OpenComputers component, the RTTY and ray-scan event reports (the satellite detector's MEDIUM
- * burst report is ported), the turret command path ({@code IRadarCommandReceiver} does not exist
- * yet) and the launch-from-map hotkeys. The map is still scanned and saved, and the GUI still shows
- * it.</p>
+ * burst report is ported) and the launch-from-map hotkeys. The turret command path (linkers in
+ * slots 0..7, {@code getNearestEntry} and {@code commandLinkedTurrets}) is ported by turrets2.
+ * The map is still scanned and saved, and the GUI still shows it.</p>
  */
 public class RadarEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider {
     public static final int SLOT_COUNT = 10;
@@ -191,6 +193,7 @@ public class RadarEntity extends BlockEntity implements IEnergyReceiver, Worldly
 
         if (this.showMap) this.sampleMap();
         this.pushToLinkedScreen();
+        this.commandLinkedTurrets();
 
         if (this.clearFlag) {
             this.map = new byte[MAP_SIZE];
@@ -320,6 +323,48 @@ public class RadarEntity extends BlockEntity implements IEnergyReceiver, Worldly
         }
     }
 
+    /** {@code TileEntityMachineRadarNT.getNearestEntry}. */
+    @Nullable
+    public RadarEntry getNearestEntry() {
+        if (this.entries.isEmpty()) return null;
+        RadarEntry nearestEntry = null;
+        double nearestDist = this.getRange() * (double) this.getRange();
+        for (RadarEntry entry : this.entries) {
+            double dist = Math.sqrt(Math.pow(entry.posX - this.worldPosition.getX(), 2D)
+                    + Math.pow(entry.posY - this.worldPosition.getY(), 2D)
+                    + Math.pow(entry.posZ - this.worldPosition.getZ(), 2D));
+            if (dist <= nearestDist) {
+                Entity entity = this.level instanceof ServerLevel server
+                        ? server.getEntity(entry.entityID) : null;
+                if (entity == null || !entity.isAlive()) continue;
+                nearestDist = dist;
+                nearestEntry = entry;
+            }
+        }
+        return nearestEntry;
+    }
+
+    /**
+     * Original radar-to-turret command path: {{@code slots[0..7] == radar_linker}} pointing at a
+     * {@code TileEntityTurretRadarCommandBase} receive the nearest radar entry's entity through
+     * {@code sendCommandEntity}.
+     */
+    public void commandLinkedTurrets() {
+        if (!(this.level instanceof ServerLevel server)) return;
+        RadarEntry nearestEntry = this.getNearestEntry();
+        if (nearestEntry == null) return;
+        for (int i = 0; i < LINKER_SLOTS; i++) {
+            ItemStack slot = this.items.get(i);
+            if (!(slot.getItem() instanceof RadarLinkerItem)) continue;
+            BlockPos pos = RadarLinkerItem.getPosition(slot);
+            if (pos == null || !this.level.hasChunkAt(pos)) continue;
+            if (this.level.getBlockEntity(pos) instanceof TurretRadarCommandEntity turret) {
+                Entity entity = server.getEntity(nearestEntry.entityID);
+                if (entity != null && entity.isAlive()) turret.sendCommandEntity(entity);
+            }
+        }
+    }
+
     /** Number of ticks between two target-list packets; the original sent every 50 ticks. */
     protected int entryInterval() { return 10; }
 
@@ -432,8 +477,12 @@ public class RadarEntity extends BlockEntity implements IEnergyReceiver, Worldly
     @Override public void clearContent() { this.items.clear(); this.setChanged(); }
 
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot >= 0 && slot < LINKER_SLOTS) {
+            return stack.getItem() instanceof RadarLinkerItem
+                    || slot == 0 && BatterySlots.isBatteryItem(stack);
+        }
         if (slot == SLOT_LINKER) return stack.getItem() instanceof RadarLinkerItem;
-        if (slot == SLOT_BATTERY || slot == 0) return BatterySlots.isBatteryItem(stack);
+        if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         return false;
     }
 

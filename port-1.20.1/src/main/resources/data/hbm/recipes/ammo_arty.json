@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "CIC",
+        "CSC",
+        "CCC"
+    ],
+    "key": {
+        "C": {
+            "item": "hbm:cordite"
+        },
+        "I": {
+            "item": "minecraft:iron_block"
+        },
+        "S": {
+            "item": "hbm:shell_copper"
+        }
+    },
+    "result": {
+        "item": "hbm:ammo_arty",
+        "count": 1
+    }
+}

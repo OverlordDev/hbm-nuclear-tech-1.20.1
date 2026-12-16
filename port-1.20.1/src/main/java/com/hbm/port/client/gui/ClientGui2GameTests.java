@@ -287,7 +287,7 @@ public class ClientGui2GameTests {
         fritz.tank.setTankType(HbmFluids.BALEFIRE);
         fritz.tank.setFill(7_000);
         ContainerData data = fritz.containerData();
-        if (data.getCount() != 13 || TurretMenu.DATA_COUNT != 13
+        if (data.getCount() != 14 || TurretMenu.DATA_COUNT != 14
                 || data.get(11) != 7_000 || data.get(12) != HbmFluids.BALEFIRE.getId()) {
             helper.fail("Fritz tank sync changed: count=" + data.getCount() + " fill=" + data.get(11)
                     + " type=" + data.get(12)); return;
@@ -346,8 +346,8 @@ public class ClientGui2GameTests {
         if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 82) {
             helper.fail("Chemical plant recipe count changed from 82"); return;
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 547) {
-            helper.fail("Assembly recipe count changed from 547"); return;
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 557) {
+            helper.fail("Assembly recipe count changed from 557"); return;
         }
         helper.succeed();
     }

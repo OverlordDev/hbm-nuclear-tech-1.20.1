@@ -1,0 +1,15 @@
+{
+    "type": "hbm:assembly",
+    "inputs": [
+        {"ingredient": {"item": "hbm:battery_pack_battery_lead"}, "count": 1},
+        {"ingredient": {"tag": "forge:ingots/steel"}, "count": 16},
+        {"ingredient": {"item": "hbm:motor"}, "count": 3},
+        {"ingredient": {"item": "hbm:circuit_advanced"}, "count": 1},
+        {"ingredient": {"tag": "forge:pipes/steel"}, "count": 8},
+        {"ingredient": {"tag": "forge:mechanisms/gunmetal"}, "count": 3},
+        {"ingredient": {"item": "hbm:barrel_steel"}, "count": 1}
+    ],
+    "output": {"item": "hbm:turret_fritz"},
+    "duration": 200,
+    "power": 100
+}

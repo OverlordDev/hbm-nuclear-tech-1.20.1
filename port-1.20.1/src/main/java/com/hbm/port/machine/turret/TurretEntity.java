@@ -2,13 +2,17 @@ package com.hbm.port.machine.turret;
 
 import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.rtty.ComputerPeripheral;
 import com.hbm.port.entity.train.EntityRailCarBase;
 import com.hbm.port.block.signals.RadioEndpoint;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.missile.MissileEntity;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.BulletMK4Entity;
+import com.hbm.port.weapon.CasingEjector;
+import com.hbm.port.weapon.SpentCasing;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -51,8 +55,8 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.util.FakePlayer;
 
 /**
- * Port of {@code com.hbm.tileentity.turret.TileEntityTurretBaseNT} (plus the part of
- * {@code TileEntityTurretRadarCommandBase} that matters without a radar network).
+ * Port of {@code com.hbm.tileentity.turret.TileEntityTurretBaseNT}; the radar command
+ * subclass lives in {@link TurretRadarCommandEntity}.
  *
  * <p>Transferred exactly: the eleven slots (0 = AI chip, 1..9 = ammo, 10 = battery), the rotation
  * state in radians, the 4.5 deg/t yaw and 3 deg/t pitch default speeds, 30 deg elevation and
@@ -62,13 +66,14 @@ import net.minecraftforge.common.util.FakePlayer;
  * {@code alignTurret}/{@code turnTowardsAngle} with the 360 degree wrap-around handling, the ammo
  * lookup by slot order and the original NBT keys.</p>
  *
- * <p>Not ported, all documented in {@code merge/turrets/NOTES.md}: the OpenComputers/ROR hooks,
- * the {@code turret_chip} whitelist (the item does not exist in the port, so
- * {@link #getWhitelist()} is always null), the {@code IBatteryItem} charging of slot 10, the
- * casing particle ejects, the radar command receiver of Howard (the port has no radar network)
- * and the sound effects.</p>
+ * <p>The turrets2 slice adds the original biometry chip whitelist ({@link #getWhitelist()},
+ * {@code addName}/{@code removeName}/{@code receiveControl}), the RoR functions, the
+ * {@link ComputerPeripheral} OpenComputers callbacks, slot 10 battery charging, the casing
+ * payloads ({@link TurretCasings}) and the radar command receiver. The remaining deviations
+ * (casing particle renderer, OpenComputers driver) are documented in
+ * {@code merge/turrets2/NOTES.md}.</p>
  */
-public abstract class TurretEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, RadioEndpoint.Interactive {
+public abstract class TurretEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, RadioEndpoint.Interactive, ComputerPeripheral {
     public static final int SLOT_CHIP = 0;
     public static final int SLOT_AMMO_FIRST = 1;
     public static final int SLOT_AMMO_LAST = 9;
@@ -99,6 +104,9 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
     @Nullable public Entity target;
     @Nullable public Vec3 tPos;
     public int stattrak;
+    /** Original casing countdown and pending casing config (not persisted, like the original). */
+    public int casingDelay;
+    @Nullable protected SpentCasing cachedCasingConfig;
     /** Client-only interpolation counter of the original; set to 2 by each client tick. */
     protected int turnProgress;
 
@@ -158,6 +166,11 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
         // Library.chargeTEFromItems(slots, 10, power, maxPower), after the firing pass.
         this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
         this.syncRenderState();
+
+        if (this.usesCasings() && this.casingDelay() > 0) {
+            if (this.casingDelay > 0) this.casingDelay--;
+            else this.spawnCasing();
+        }
         this.setChanged();
     }
 
@@ -262,10 +275,14 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
         if (e.isRemoved() || !e.isAlive()) return false;
 
         List<String> whitelist = this.getWhitelist();
-        if (whitelist != null && e instanceof Player player
-                && whitelist.contains(player.getDisplayName().getString())) return false;
-        if (whitelist != null && e instanceof Mob mob && mob.hasCustomName()
-                && whitelist.contains(mob.getCustomName().getString())) return false;
+        if (whitelist != null) {
+            if (e instanceof Player player) {
+                if (whitelist.contains(player.getDisplayName().getString())) return false;
+            } else if (e instanceof LivingEntity living) {
+                String custom = living.getCustomName() == null ? "" : living.getCustomName().getString();
+                if (whitelist.contains(custom)) return false;
+            }
+        }
 
         if (this.targetAnimals) {
             if (e instanceof Animal || e instanceof WaterAnimal || e instanceof AmbientCreature) return true;
@@ -283,6 +300,8 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
             if (e instanceof MissileEntity missile) return missile.getDeltaMovement().y < 0;
             if (e instanceof AbstractMinecart) return true;
             if (e instanceof EntityRailCarBase) return true;
+            if (e instanceof ArtilleryShellEntity) return true;
+            if (e instanceof ArtilleryRocketEntity) return true;
         }
 
         if (this.targetPlayers) {
@@ -402,6 +421,14 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
                 (float) this.rotationYaw, (float) this.rotationPitch);
         projectile.setPos(pos.x + vec.x, pos.y + vec.y, pos.z + vec.z);
         this.level.addFreshEntity(projectile);
+
+        if (this.usesCasings()) {
+            if (this.casingDelay() == 0) {
+                this.spawnCasing();
+            } else {
+                this.casingDelay = this.casingDelay();
+            }
+        }
     }
 
     public abstract float getBaseDamage();
@@ -437,10 +464,72 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
     @Nullable
     public abstract List<BulletConfig> getAmmoList();
 
-    /** Original {@code getWhitelist}: always null, the turret chip is not ported. */
+    /** Original {@code getWhitelist}: null without a chip, otherwise the chip's name list. */
     @Nullable
     public List<String> getWhitelist() {
+        ItemStack stack = this.items.get(SLOT_CHIP);
+        if (!stack.isEmpty() && stack.getItem() == TurretRegistration.TURRET_CHIP.get()) {
+            String[] array = ItemTurretBiometry.getNames(stack);
+            if (array == null) return new ArrayList<>();
+            return Arrays.asList(array);
+        }
         return null;
+    }
+
+    /** Original {@code addName}: appends to the chip in slot 0, no-op without one. */
+    public void addName(String name) {
+        ItemStack stack = this.items.get(SLOT_CHIP);
+        if (!stack.isEmpty() && stack.getItem() == TurretRegistration.TURRET_CHIP.get()) {
+            ItemTurretBiometry.addName(stack, name);
+            this.setChanged();
+        }
+    }
+
+    /** Original {@code removeName}: removes one entry from the chip's name list. */
+    public void removeName(int index) {
+        ItemStack stack = this.items.get(SLOT_CHIP);
+        if (!stack.isEmpty() && stack.getItem() == TurretRegistration.TURRET_CHIP.get()) {
+            String[] array = ItemTurretBiometry.getNames(stack);
+            if (array == null) return;
+            List<String> names = new ArrayList<>(Arrays.asList(array));
+            ItemTurretBiometry.clearNames(stack);
+            if (index >= 0 && index < names.size()) names.remove(index);
+            for (String name : names) ItemTurretBiometry.addName(stack, name);
+            this.setChanged();
+        }
+    }
+
+    /** Original {@code IControlReceiver.receiveControl}: {@code name} adds, {@code del} removes. */
+    public void receiveControl(CompoundTag data) {
+        if (data.contains("del")) {
+            this.removeName(data.getInt("del"));
+        } else if (data.contains("name")) {
+            this.addName(data.getString("name"));
+        }
+    }
+
+    /** Original {@code TileEntityMachineBase.isUseableByPlayer}: 12 block range and self check. */
+    public boolean hasPermission(Player player) {
+        if (this.level == null || this.level.getBlockEntity(this.worldPosition) != this) return false;
+        return player.distanceToSqr(this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 0.5D,
+                this.worldPosition.getZ() + 0.5D) <= 12D * 12D;
+    }
+
+    /* ------------------------------------------------------------------ casings */
+
+    public boolean usesCasings() { return false; }
+    public int casingDelay() { return 0; }
+    protected Vec3 getCasingSpawnPos() { return this.getTurretPos(); }
+    @Nullable protected CasingEjector getEjector() { return null; }
+
+    /** Original {@code spawnCasing}: sends the casing aux payload and clears the pending config. */
+    protected void spawnCasing() {
+        if (this.cachedCasingConfig == null || this.level == null) return;
+        CasingEjector ejector = this.getEjector();
+        Vec3 spawn = this.getCasingSpawnPos();
+        TurretCasings.spawnCasing(this.level, this.cachedCasingConfig, ejector,
+                spawn.x, spawn.y, spawn.z, (float) -this.rotationPitch, (float) this.rotationYaw);
+        this.cachedCasingConfig = null;
     }
 
     /* Original TileEntityTurretBaseNT RoR command surface. */
@@ -475,12 +564,20 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
             try { this.targetMachines = Integer.parseInt(params[0]) == 1; this.setChanged(); } catch (NumberFormatException ignored) { }
         }
         if ("FUN:addwhitelist".equals(name) && params.length > 0) {
+            String playerName = params[0];
             List<String> whitelist = this.getWhitelist();
-            if (whitelist != null && !whitelist.contains(params[0])) this.setChanged();
+            if (whitelist != null) {
+                if (!whitelist.contains(playerName)) this.addName(playerName);
+                this.setChanged();
+            }
         }
         if ("FUN:removewhitelist".equals(name) && params.length > 0) {
+            String playerName = params[0];
             List<String> whitelist = this.getWhitelist();
-            if (whitelist != null && whitelist.contains(params[0])) this.setChanged();
+            if (whitelist != null) {
+                if (whitelist.contains(playerName)) this.removeName(whitelist.indexOf(playerName));
+                this.setChanged();
+            }
         }
     }
 
@@ -545,7 +642,7 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
         if (stack.getCount() > this.getMaxStackSize()) stack.setCount(this.getMaxStackSize());
         this.setChanged();
     }
-    @Override public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }
+    @Override public boolean stillValid(Player player) { return this.hasPermission(player); }
     @Override public void clearContent() { this.items.clear(); this.setChanged(); }
     /** Original {@code isItemValidForSlot} returns true for every slot. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) { return true; }
@@ -669,16 +766,83 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
                     case 10 -> TurretEntity.this.modeIndex();
                     case 11 -> TurretEntity.this instanceof TurretFritzEntity fritz ? fritz.tank.getFill() : 0;
                     case 12 -> TurretEntity.this instanceof TurretFritzEntity fritz ? fritz.tank.getTankType().getId() : 0;
+                    case 13 -> TurretEntity.this.stattrak;
                     default -> 0;
                 };
             }
             @Override public void set(int index, int value) { }
-            @Override public int getCount() { return 13; }
+            @Override public int getCount() { return 14; }
         };
     }
 
     public List<BulletConfig> ammoTypesForDisplay() {
         List<BulletConfig> list = this.getAmmoList();
         return list == null ? new ArrayList<>() : list;
+    }
+
+    /* ------------------------------------------------------------------ ComputerPeripheral (original OC surface) */
+
+    @Override public String componentName() { return "ntm_turret"; }
+
+    @Override
+    public String[] methods() {
+        return new String[]{
+                "setActive", "isActive", "getEnergyInfo", "getWhitelisted", "addWhitelist",
+                "removeWhitelist", "setTargeting", "getTargeting", "hasTarget", "getAngle",
+                "isAligned", "getPos"};
+    }
+
+    @Override
+    public Object[] invoke(String method, ComputerPeripheral.Arguments args) throws Exception {
+        switch (method) {
+            case "setActive":
+                this.isOn = args.checkBoolean(0);
+                return new Object[]{};
+            case "isActive":
+                return new Object[]{this.isOn};
+            case "getEnergyInfo":
+                return new Object[]{this.getPower(), this.getMaxPower()};
+            case "getWhitelisted":
+                if (!this.items.get(SLOT_CHIP).isEmpty()
+                        && this.items.get(SLOT_CHIP).getItem() == TurretRegistration.TURRET_CHIP.get()) {
+                    return new Object[]{ItemTurretBiometry.getNames(this.items.get(SLOT_CHIP))};
+                }
+                return new Object[]{};
+            case "addWhitelist": {
+                String name = args.checkString(0);
+                if (this.getWhitelist() != null && this.getWhitelist().contains(name)) {
+                    return new Object[]{false};
+                }
+                this.addName(name);
+                return new Object[]{true};
+            }
+            case "removeWhitelist": {
+                List<String> names = this.getWhitelist();
+                String name = args.checkString(0);
+                if (names == null || !names.contains(name)) return new Object[]{false};
+                this.removeName(names.indexOf(name));
+                return new Object[]{true};
+            }
+            case "setTargeting":
+                this.targetPlayers = args.checkBoolean(0);
+                this.targetAnimals = args.checkBoolean(1);
+                this.targetMobs = args.checkBoolean(2);
+                this.targetMachines = args.checkBoolean(3);
+                return new Object[]{};
+            case "getTargeting":
+                return new Object[]{this.targetPlayers, this.targetAnimals, this.targetMobs,
+                        this.targetMachines};
+            case "hasTarget":
+                return new Object[]{this.target != null};
+            case "getAngle":
+                return new Object[]{Math.toDegrees(this.rotationPitch), Math.toDegrees(this.rotationYaw)};
+            case "isAligned":
+                return new Object[]{this.aligned};
+            case "getPos":
+                return new Object[]{this.worldPosition.getX(), this.worldPosition.getY(),
+                        this.worldPosition.getZ()};
+            default:
+                throw new NoSuchMethodException();
+        }
     }
 }

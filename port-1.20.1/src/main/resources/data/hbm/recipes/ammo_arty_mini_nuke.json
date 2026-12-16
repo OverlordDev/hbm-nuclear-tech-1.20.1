@@ -1,0 +1,23 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        " P ",
+        "NSN",
+        " P "
+    ],
+    "key": {
+        "P": {
+            "item": "hbm:nugget_pu239"
+        },
+        "N": {
+            "item": "hbm:neutron_reflector"
+        },
+        "S": {
+            "item": "hbm:ammo_arty"
+        }
+    },
+    "result": {
+        "item": "hbm:ammo_arty_mini_nuke",
+        "count": 1
+    }
+}
