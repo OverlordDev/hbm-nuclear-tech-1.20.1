@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
  * flips V ({@code 1 - v}); triangles were drawn as degenerate quads by {@code ObjUtil}, which is
  * reproduced here for 1.20.1 quad vertex consumers.
  */
-final class RailMesh {
+public final class RailMesh {
     private static final Map<String, RailMesh> CACHE = new HashMap<>();
     private record Vertex(float[] point, float[] uv, float[] normal) { }
 
@@ -28,7 +28,7 @@ final class RailMesh {
         CACHE.clear();
     }
 
-    static RailMesh get(String file) {
+    public static RailMesh get(String file) {
         return CACHE.computeIfAbsent(file, RailMesh::new);
     }
 
@@ -71,7 +71,7 @@ final class RailMesh {
         }
     }
 
-    void draw(String part, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
+    public void draw(String part, PoseStack.Pose pose, VertexConsumer buffer, int light, int overlay) {
         List<Vertex> vertices = part == null ? all : parts.get(part);
         if (vertices == null) return;
         for (Vertex v : vertices) {
