@@ -154,8 +154,8 @@ public class UtilMachinesGameTests {
 
     @GameTest(template = "empty")
     public static void combinationRecipeTableIsExact(GameTestHelper helper) {
-        if (CombinationRecipes.count() != 47) {
-            helper.fail("The ported combination table has " + CombinationRecipes.count() + " entries instead of 47 (16 + 1 sodalite + 30 bedrock roasts)"); return;
+        if (CombinationRecipes.count() != 50) {
+            helper.fail("The ported combination table has " + CombinationRecipes.count() + " entries instead of 50 (base + 3 tar + sodalite + 30 bedrock roasts)"); return;
         }
         expectRecipe(helper, new ItemStack(Items.COAL), PyroCokerRegistration.COKE_COAL.get(), HbmFluids.COALCREOSOTE, 100);
         expectRecipe(helper, new ItemStack(HbmPort.POWDER_COAL.get()), PyroCokerRegistration.COKE_COAL.get(), HbmFluids.COALCREOSOTE, 100);

@@ -1,0 +1,29 @@
+{
+  "type": "hbm:rotary_furnace",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:bedrock_ore_fragment_iron"
+      },
+      "count": 9
+    },
+    {
+      "ingredient": {
+        "tag": "forge:gems/coke"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_flux"
+      },
+      "count": 1
+    }
+  ],
+  "output": [
+    "Steel",
+    288
+  ],
+  "duration": 400,
+  "steam": 25
+}

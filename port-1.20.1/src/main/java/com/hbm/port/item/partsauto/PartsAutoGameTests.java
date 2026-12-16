@@ -265,8 +265,8 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void anvilShellLoopUnblocked(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 123) {
-            helper.fail("Expected 123 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 158) {
+            helper.fail("Expected 158 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!checkShellLoop(helper, AdditionalShellMaterial.WEAPONSTEEL, "plate_weaponsteel")) return;

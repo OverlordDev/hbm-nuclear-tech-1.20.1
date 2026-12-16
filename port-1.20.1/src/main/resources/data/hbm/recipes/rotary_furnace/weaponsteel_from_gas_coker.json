@@ -1,0 +1,27 @@
+{
+  "type": "hbm:rotary_furnace",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/steel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_flux"
+      },
+      "count": 2
+    }
+  ],
+  "fluid": {
+    "fluid": "GAS_COKER",
+    "amount": 100
+  },
+  "output": [
+    "WeaponSteel",
+    72
+  ],
+  "duration": 200,
+  "steam": 400
+}

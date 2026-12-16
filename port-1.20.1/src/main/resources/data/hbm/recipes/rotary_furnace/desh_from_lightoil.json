@@ -1,0 +1,21 @@
+{
+  "type": "hbm:rotary_furnace",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_desh_ready"
+      },
+      "count": 1
+    }
+  ],
+  "fluid": {
+    "fluid": "LIGHTOIL",
+    "amount": 100
+  },
+  "output": [
+    "WorkersAlloy",
+    72
+  ],
+  "duration": 100,
+  "steam": 200
+}

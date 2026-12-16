@@ -70,7 +70,7 @@ public class FoundryGameTests {
             helper.fail("Redstone does not smelt into the original 72 quanta of redstone");
             return;
         }
-        if (CrucibleRecipes.ALL.size() != 6 || CrucibleRecipes.SKIPPED.length != 7 || CrucibleRecipes.GT6_ONLY.length != 3) {
+        if (CrucibleRecipes.ALL.size() != 13 || CrucibleRecipes.SKIPPED.length != 0 || CrucibleRecipes.GT6_ONLY.length != 3) {
             helper.fail("Crucible recipe accounting is wrong");
             return;
         }

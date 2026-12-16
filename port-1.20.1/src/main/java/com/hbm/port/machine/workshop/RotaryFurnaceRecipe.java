@@ -28,7 +28,8 @@ import net.minecraft.world.level.Level;
  * <p>Values are the original ones: up to three item ingredients with counts, an optional fluid
  * input, a molten {@code [material, amount]} output, a {@code duration} in ticks and a
  * {@code steam} cost per tick. The output keeps the original material name and unit amount
- * (72 units per ingot).</p>
+ * (72 units per ingot). A recipe may have no item ingredients when it has a fluid input, as in
+ * the original fluid-only {@code aluminium_from_sodium_aluminate} row.</p>
  */
 public class RotaryFurnaceRecipe implements Recipe<Container> {
     public static final int INPUT_SLOTS = 3;
@@ -44,7 +45,7 @@ public class RotaryFurnaceRecipe implements Recipe<Container> {
 
     public RotaryFurnaceRecipe(ResourceLocation id, List<WorkshopIngredient> ingredients, @Nullable HbmFluid fluid,
             int fluidAmount, RotaryMaterial output, int outputAmount, int duration, int steam) {
-        if (ingredients.isEmpty()) throw new IllegalArgumentException("Rotary furnace recipe needs at least one input");
+        if (ingredients.isEmpty() && fluid == null) throw new IllegalArgumentException("Rotary furnace recipe needs at least one input");
         if (output == null) throw new IllegalArgumentException("Rotary furnace recipe needs an output material");
         if (outputAmount <= 0) throw new IllegalArgumentException("Rotary furnace output must be positive");
         if (outputAmount > RotaryMaterial.MAX_OUTPUT) throw new IllegalArgumentException("Rotary furnace output exceeds maxOutput");
@@ -128,7 +129,6 @@ public class RotaryFurnaceRecipe implements Recipe<Container> {
     public static class Serializer implements RecipeSerializer<RotaryFurnaceRecipe> {
         @Override public RotaryFurnaceRecipe fromJson(ResourceLocation id, JsonObject json) {
             JsonArray inputArray = GsonHelper.getAsJsonArray(json, "inputs");
-            if (inputArray.isEmpty()) throw new JsonSyntaxException("Rotary furnace recipe needs at least one input");
             List<WorkshopIngredient> ingredients = new ArrayList<>(inputArray.size());
             for (int i = 0; i < inputArray.size(); i++) {
                 JsonObject inputJson = GsonHelper.convertToJsonObject(inputArray.get(i), "inputs[" + i + "]");
@@ -143,6 +143,9 @@ public class RotaryFurnaceRecipe implements Recipe<Container> {
                 JsonObject fluidJson = GsonHelper.getAsJsonObject(json, "fluid");
                 fluid = WorkshopIngredient.readFluid(fluidJson);
                 fluidAmount = GsonHelper.getAsInt(fluidJson, "amount");
+            }
+            if (ingredients.isEmpty() && fluid == null) {
+                throw new JsonSyntaxException("Rotary furnace recipe needs at least one item or fluid input");
             }
 
             JsonArray outputArray = GsonHelper.getAsJsonArray(json, "output");

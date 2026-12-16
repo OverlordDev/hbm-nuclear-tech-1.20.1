@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "HCH",
+    " B "
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:ingots/plastic"
+    },
+    "H": {
+      "item": "hbm:pipes_steel"
+    },
+    "C": {
+      "item": "hbm:circuit_vacuum_tube"
+    },
+    "B": {
+      "item": "hbm:shell_steel"
+    }
+  },
+  "result": {
+    "item": "hbm:drone",
+    "count": 2
+  }
+}

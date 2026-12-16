@@ -20,8 +20,8 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Game tests for the completed stamp family and every press recipe whose input and output exist in
- * the port: the four dust FLAT recipes, the five PLATE recipes, the eleven WIRE recipes and the
- * silicon CIRCUIT recipe.
+ * the port: the seven FLAT recipes, the thirteen PLATE recipes, the eleven WIRE recipes and the
+ * silicon CIRCUIT recipe (32 total).
  */
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -170,9 +170,9 @@ public class PressStampGameTests {
             helper.fail("Circuit recipe accepted an ingot instead of a billet");
             return;
         }
-        if (PressRecipes.recipeCount() != 21
-                || PressRecipes.recipeCount(StampType.FLAT) != 4
-                || PressRecipes.recipeCount(StampType.PLATE) != 5
+        if (PressRecipes.recipeCount() != 32
+                || PressRecipes.recipeCount(StampType.FLAT) != 7
+                || PressRecipes.recipeCount(StampType.PLATE) != 13
                 || PressRecipes.recipeCount(StampType.WIRE) != 11
                 || PressRecipes.recipeCount(StampType.CIRCUIT) != 1
                 || PressRecipes.recipeCount(StampType.C9) != 0

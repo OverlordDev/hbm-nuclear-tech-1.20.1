@@ -45,7 +45,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Contract tests for the workshop slice: registrations, both multiblocks and their port tables,
- * the 25 soldering and two rotary recipes, the exact process times and power/steam costs, the
+ * the 27 soldering and 13 rotary recipes, the exact process times and power/steam costs, the
  * stop conditions, the upgrade formulas, the original NBT keys, both port networks and the two
  * menus.
  *
@@ -614,45 +614,102 @@ public class WorkshopGameTests {
     @GameTest(template = "empty")
     public static void rotaryRecipesKeepOriginalValues(GameTestHelper helper) {
         List<RotaryFurnaceRecipe> all = RotaryFurnaceRecipes.all(helper.getLevel());
-        if (all.size() != 2) { helper.fail("Expected the two ported rotary recipes, got " + all.size()); return; }
+        if (all.size() != 13) { helper.fail("Expected the 13 ported rotary recipes, got " + all.size()); return; }
+
+        if (!expectRotary(helper, "steel_from_iron", RotaryMaterial.STEEL, 72, 100, 100, null, 0,
+                new Object[][]{{"tag", "forge:ingots/iron", 1}, {"tag", "forge:gems/coal", 1}})) return;
+        if (!expectRotary(helper, "steel_from_coke", RotaryMaterial.STEEL, 72, 100, 100, null, 0,
+                new Object[][]{{"tag", "forge:ingots/iron", 1}, {"tag", "forge:gems/coke", 1}})) return;
+        if (!expectRotary(helper, "steel_from_fragments_and_coal", RotaryMaterial.STEEL, 144, 200, 25, null, 0,
+                new Object[][]{{"item", "hbm:bedrock_ore_fragment_iron", 9}, {"tag", "forge:gems/coal", 1}})) return;
+        if (!expectRotary(helper, "steel_from_fragments_and_coke", RotaryMaterial.STEEL, 144, 200, 25, null, 0,
+                new Object[][]{{"item", "hbm:bedrock_ore_fragment_iron", 9}, {"tag", "forge:gems/coke", 1}})) return;
+        if (!expectRotary(helper, "steel_from_fragments_coke_and_flux", RotaryMaterial.STEEL, 288, 400, 25, null, 0,
+                new Object[][]{{"item", "hbm:bedrock_ore_fragment_iron", 9}, {"tag", "forge:gems/coke", 1},
+                        {"item", "hbm:powder_flux", 1}})) return;
+        if (!expectRotary(helper, "desh_from_lightoil", RotaryMaterial.DESH, 72, 100, 200, HbmFluids.LIGHTOIL, 100,
+                new Object[][]{{"item", "hbm:powder_desh_ready", 1}})) return;
+        if (!expectRotary(helper, "gunmetal_from_copper", RotaryMaterial.GUNMETAL, 288, 200, 100, null, 0,
+                new Object[][]{{"item", "hbm:ingot_copper", 3}, {"item", "hbm:ingot_aluminium", 1}})) return;
+        if (!expectRotary(helper, "weaponsteel_from_gas_coker", RotaryMaterial.WEAPONSTEEL, 72, 200, 400,
+                HbmFluids.GAS_COKER, 100,
+                new Object[][]{{"tag", "forge:ingots/steel", 1}, {"item", "hbm:powder_flux", 2}})) return;
+        if (!expectRotary(helper, "saturnite_from_reformgas", RotaryMaterial.SATURNITE, 144, 200, 400,
+                HbmFluids.REFORMGAS, 250,
+                new Object[][]{{"item", "hbm:powder_dura_steel", 4}, {"tag", "forge:dusts/copper", 1}})) return;
+        if (!expectRotary(helper, "saturnite_from_reformgas_and_borax", RotaryMaterial.SATURNITE, 288, 200, 300,
+                HbmFluids.REFORMGAS, 250,
+                new Object[][]{{"item", "hbm:powder_dura_steel", 4}, {"tag", "forge:dusts/copper", 1},
+                        {"item", "hbm:powder_borax", 1}})) return;
+        if (!expectRotary(helper, "aluminium_from_sodium_aluminate", RotaryMaterial.ALUMINIUM, 144, 100, 400,
+                HbmFluids.SODIUM_ALUMINATE, 150, new Object[][]{})) return;
+        if (!expectRotary(helper, "aluminium_from_sodium_aluminate_and_flux", RotaryMaterial.ALUMINIUM, 216, 40, 200,
+                HbmFluids.SODIUM_ALUMINATE, 150,
+                new Object[][]{{"item", "hbm:powder_flux", 2}})) return;
+        if (!expectRotary(helper, "titanium_from_tetrachloride", RotaryMaterial.TITANIUM, 288, 40, 100,
+                HbmFluids.TITANIUM_TETRACHLORIDE, 1_000,
+                new Object[][]{{"item", "hbm:powder_flux", 1}})) return;
 
         RotaryFurnaceRecipe steel = RotaryFurnaceRecipes.byId(helper.getLevel(), new ResourceLocation(ROTARY_STEEL));
         if (steel == null) { helper.fail("Missing the rotary steel recipe"); return; }
-        if (steel.output() != RotaryMaterial.STEEL || steel.outputAmount() != 72 || steel.duration() != 100
-                || steel.steam() != 100 || steel.fluid() != null) {
-            helper.fail("The rotary steel recipe does not keep Steel x72 / 100 ticks / 100 steam"); return;
-        }
-        if (steel.ingredients().size() != 2 || steel.ingredients().get(0).count() != 1 || steel.ingredients().get(1).count() != 1
-                || !steel.ingredients().get(0).ingredient().test(new ItemStack(Items.IRON_INGOT))
-                || !steel.ingredients().get(1).ingredient().test(new ItemStack(Items.COAL))) {
-            helper.fail("The rotary steel recipe is not iron ingot + coal"); return;
-        }
         if (!steel.matches(List.of(new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COAL)))
                 || steel.matches(List.of(new ItemStack(Items.IRON_INGOT)))
                 || steel.matches(List.of(new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COAL), new ItemStack(Items.DIRT)))) {
             helper.fail("The rotary steel recipe matcher differs from the original"); return;
         }
-
-        RotaryFurnaceRecipe gunmetal = RotaryFurnaceRecipes.byId(helper.getLevel(), new ResourceLocation(ROTARY_GUNMETAL));
-        if (gunmetal == null || gunmetal.output() != RotaryMaterial.GUNMETAL || gunmetal.outputAmount() != 288
-                || gunmetal.duration() != 200 || gunmetal.steam() != 100) {
-            helper.fail("The rotary gunmetal recipe does not keep GunMetal x288 / 200 ticks / 100 steam"); return;
-        }
-        if (gunmetal.ingredients().get(0).count() != 3
-                || !gunmetal.ingredients().get(0).ingredient().test(new ItemStack(HbmPort.INGOT_COPPER.get()))
-                || !gunmetal.ingredients().get(1).ingredient().test(new ItemStack(HbmPort.INGOT_ALUMINIUM.get()))) {
-            helper.fail("The rotary gunmetal recipe is not three copper + one aluminium"); return;
-        }
         if (RotaryFurnaceRecipes.find(helper.getLevel(), HbmFluids.NONE, new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COAL)) != steel) {
             helper.fail("The rotary lookup does not find the steel recipe"); return;
         }
-        for (String skipped : new String[]{"steel_from_coke", "steel_from_fragments", "desh", "weaponsteel",
-                "saturnite", "aluminium", "titanium"}) {
-            if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:rotary_furnace/" + skipped)).isPresent()) {
-                helper.fail("Invented skipped rotary recipe " + skipped); return;
+        if (RotaryFurnaceRecipes.byId(helper.getLevel(), new ResourceLocation(ROTARY_GUNMETAL)) == null) {
+            helper.fail("Missing the gunmetal recipe"); return;
+        }
+        for (String absent : new String[]{"steel_from_coke_v1", "desh", "weaponsteel", "saturnite", "aluminium", "titanium"}) {
+            if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm:rotary_furnace/" + absent)).isPresent()) {
+                helper.fail("Unexpected extra rotary recipe " + absent); return;
             }
         }
         helper.succeed();
+    }
+
+    private static boolean expectRotary(GameTestHelper helper, String name, RotaryMaterial material, int amount,
+            int duration, int steam, com.hbm.port.api.fluid.HbmFluid fluid, int fluidAmount, Object[][] ingredients) {
+        RotaryFurnaceRecipe recipe = RotaryFurnaceRecipes.byId(helper.getLevel(),
+                new ResourceLocation("hbm:rotary_furnace/" + name));
+        if (recipe == null) { helper.fail("Missing rotary recipe " + name); return false; }
+        if (recipe.output() != material || recipe.outputAmount() != amount || recipe.duration() != duration
+                || recipe.steam() != steam || recipe.fluid() != fluid || recipe.fluidAmount() != fluidAmount) {
+            helper.fail("Rotary recipe " + name + " values differ from the original"); return false;
+        }
+        if (recipe.ingredients().size() != ingredients.length) {
+            helper.fail("Rotary recipe " + name + " has " + recipe.ingredients().size() + " ingredients instead of " + ingredients.length);
+            return false;
+        }
+        for (int i = 0; i < ingredients.length; i++) {
+            String kind = (String) ingredients[i][0];
+            String value = (String) ingredients[i][1];
+            int count = (Integer) ingredients[i][2];
+            WorkshopIngredient actual = recipe.ingredients().get(i);
+            if (actual.count() != count) { helper.fail("Rotary recipe " + name + " ingredient " + i + " count differs"); return false; }
+            if (kind.equals("item")) {
+                net.minecraft.world.item.Item item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(value));
+                if (item == null || !actual.ingredient().test(new ItemStack(item))) {
+                    helper.fail("Rotary recipe " + name + " ingredient " + i + " does not accept " + value); return false;
+                }
+            } else {
+                var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, new ResourceLocation(value));
+                var items = net.minecraftforge.registries.ForgeRegistries.ITEMS.tags().getTag(tag);
+                if (items.isEmpty()) { helper.fail("Rotary recipe " + name + " tag " + value + " is empty"); return false; }
+                for (net.minecraft.world.item.Item item : items) {
+                    if (!actual.ingredient().test(new ItemStack(item))) {
+                        helper.fail("Rotary recipe " + name + " ingredient " + i + " misses " + item); return false;
+                    }
+                }
+            }
+            if (actual.ingredient().test(new ItemStack(Items.DIRT))) {
+                helper.fail("Rotary recipe " + name + " ingredient " + i + " accepts dirt"); return false;
+            }
+        }
+        return true;
     }
 
     @GameTest(template = "oil_layout", timeoutTicks = 300)

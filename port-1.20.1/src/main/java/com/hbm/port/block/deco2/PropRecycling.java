@@ -32,6 +32,10 @@ public final class PropRecycling {
         }
         recipes.add(recycle("filing_cabinet", 1, out("plate_steel", 2), out("plate_steel", 2, .5F),
                 out("plate_polymer", 2, .25F), out("scrap", 1)));
+        // AnvilRecipes 803-811 and 812-818: radio and tape recorder recycling, tier 2.
+        recipes.add(recycle("radiorec", 2, out("plate_steel", 4), out("wire_fine_copper", 1),
+                out("circuit_vacuum_tube", 1, .5F), out("ingot_polymer", 1, .25F)));
+        recipes.add(recycle("tape_recorder", 2, out("ingot_steel", 1), out("ingot_tungsten", 1, .25F)));
         return recipes;
     }
 }

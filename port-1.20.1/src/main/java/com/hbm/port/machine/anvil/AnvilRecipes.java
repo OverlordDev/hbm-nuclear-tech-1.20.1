@@ -5,11 +5,13 @@ import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.deco4.Deco4Registration;
 import com.hbm.port.block.deco2.PropRecycling;
 import com.hbm.port.block.machines3.Machines3Registration;
+import com.hbm.port.block.machines7.Machines7Registration;
 import com.hbm.port.block.reactorleft.ReactorLeftRegistration;
 import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.item.HbmStamps;
 import com.hbm.port.item.exotic.ExoticRegistration;
 import com.hbm.port.item.food.FoodRegistration;
+import com.hbm.port.item.oreproc2.OreProc2Registration;
 import com.hbm.port.item.partsauto.AdditionalShellMaterial;
 import com.hbm.port.item.partsauto.PartsAutoRegistration;
 import com.hbm.port.item.pipes.PipeMaterial;
@@ -214,6 +216,7 @@ public final class AnvilRecipes {
         registerPipesConstruction();
         registerPartsShellConstruction();
         registerRecipes2Construction();
+        registerRecipeUnblockConstruction();
     }
 
     /**
@@ -299,6 +302,107 @@ public final class AnvilRecipes {
                         new AnvilOutput(new ItemStack(itemById("fragment_neodymium")), 0.5F),
                         new AnvilOutput(new ItemStack(itemById("fragment_niobium")), 0.5F)
                 }).setTier(2));
+    }
+
+    /**
+     * Entries that became expressible after later slices ported their items, blocks and tags,
+     * appended last so every earlier packet index stays stable: the remaining six ingot-to-plate
+     * loop materials (the iron/gold/copper/steel/lead/titanium/aluminium rows were already
+     * present), the depth DNT construction, the arc welder, substation and industrial chimney
+     * constructions, vitrified barrel construction/recycling, the lunar armor plate, the doomsday
+     * missile, RBMK storage recycling and the twenty siren track cassettes. The original recipe
+     * lines are 143-150, 187-189, 388-394, 481-488, 498-505, 513-518, 543-545, 553-559, 626-630,
+     * 918-922 and 969-974. Rows still blocked by absent items, blocks or fluid-dictionary inputs
+     * stay out (yellow barrel, open demon core, wings_limp, fau plate, deuterium tower, toaster
+     * recycling because fusion_core is absent, ammo stamps and molds 16/17/22-28).
+     */
+    private static void registerRecipeUnblockConstruction() {
+        // Lines 143-150: ingot -> plate loop material remainder, tier 3.
+        plate("forge:ingots/durasteel", "plate_dura_steel");
+        plateItem("ingot_combine_steel", "plate_combine_steel");
+        plateItem("ingot_gunmetal", "plate_gunmetal");
+        plateItem("ingot_schrabidium", "plate_schrabidium");
+        plateItem("ingot_weaponsteel", "plate_weaponsteel");
+        plate("forge:ingots/saturnite", "plate_saturnite");
+
+        // Lines 187-189: iron/lead bombs and bricks -> depth DNT, original tier 1916169.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(itemById("ingot_dineutronium")), 4),
+                new AnvilIngredient(new ItemStack(itemById("depth_brick")), 1)
+        }, new AnvilOutput(new ItemStack(itemById("depth_dnt")))).setTier(1916169));
+
+        // Lines 388-394: 4 cast steel plates, 8 tungsten ingots, transformer, 2 arc electrodes.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/cast_steel", 4),
+                AnvilIngredient.tag("forge:ingots/tungsten", 8),
+                new AnvilIngredient(new ItemStack(itemById("machine_transformer")), 1),
+                new AnvilIngredient(new ItemStack(itemById("arc_electrode")), 2)
+        }, new AnvilOutput(new ItemStack(itemById("machine_arc_welder")))).setTier(2));
+
+        // Lines 481-488: 8 any-concrete, 8 steel ingots, 12 polymer plates, 8 copper coils -> 2 substations.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("hbm:machines3_concrete", 8),
+                AnvilIngredient.tag("forge:ingots/steel", 8),
+                new AnvilIngredient(new ItemStack(Components.PLATE_POLYMER.get()), 12),
+                new AnvilIngredient(new ItemStack(PartsRegistration.item("coil_copper")), 8)
+        }, new AnvilOutput(new ItemStack(itemById("substation"), 2))).setTier(2));
+
+        // Lines 498-505: 16 steel plates, 64 any-concrete, 4 steel grates, 4 coal filters.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                AnvilIngredient.tag("forge:plates/steel", 16),
+                AnvilIngredient.tag("hbm:machines3_concrete", 64),
+                new AnvilIngredient(new ItemStack(SteelFurnaceRegistration.STEEL_GRATE.get()), 4),
+                new AnvilIngredient(new ItemStack(itemById("filter_coal")), 4)
+        }, new AnvilOutput(new ItemStack(itemById("chimney_industrial")))).setTier(3));
+
+        // Lines 513-518: steel tank, 2 lead plates, 10 vitrified waste -> vitrified barrel.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Components.TANK_STEEL.get()), 1),
+                AnvilIngredient.tag("forge:plates/lead", 2),
+                new AnvilIngredient(new ItemStack(OreProc2Registration.item("nuclear_waste_vitrified")), 10)
+        }, new AnvilOutput(new ItemStack(itemById("vitrified_barrel")))).setTier(3));
+
+        // Lines 543-545: 4 weapon steel plates, 1 starmetal ingot, 8 magnetized tungsten fine wires.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(itemById("plate_weaponsteel")), 4),
+                new AnvilIngredient(new ItemStack(itemById("ingot_starmetal")), 1),
+                AnvilIngredient.tag("forge:wires/fine/magnetizedtungsten", 8)
+        }, new AnvilOutput(new ItemStack(itemById("plate_armor_lunar")))).setTier(4));
+
+        // Lines 553-559: rusted doomsday missile, 8 hard-plastic ingots, 2 welded aluminium plates,
+        // 3 Pu-239 billets -> doomsday missile.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(itemById("missile_doomsday_rusted")), 1),
+                AnvilIngredient.tag("forge:ingots/hardplastic", 8),
+                AnvilIngredient.tag("forge:plates/welded/aluminum", 2),
+                new AnvilIngredient(new ItemStack(itemById("billet_pu239")), 3)
+        }, new AnvilOutput(new ItemStack(itemById("missile_doomsday")))).setTier(5));
+
+        // Lines 969-974: vitrified barrel recycling, tier 3.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(
+                new AnvilIngredient(new ItemStack(itemById("vitrified_barrel")), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(Components.TANK_STEEL.get(), 1)),
+                        new AnvilOutput(new ItemStack(HbmPort.PLATE_LEAD.get(), 2)),
+                        new AnvilOutput(new ItemStack(OreProc2Registration.item("nuclear_waste_vitrified"), 10))
+                }).setTier(3));
+
+        // Lines 918-922: RBMK storage recycling, tier 4.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(
+                new AnvilIngredient(new ItemStack(RbmkAuxRegistration.RBMK_STORAGE_ITEM.get()), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(RbmkRegistration.RBMK_BLANK_ITEM.get(), 1)),
+                        new AnvilOutput(new ItemStack(itemById("crate_steel"), 2))
+                }).setTier(4));
+
+        // Lines 626-630: 1 steel plate plus 1 polymer plate -> each siren track cassette (metadata
+        // 1..20 in the original, matching Track.values() order in the port), tier 2, construction overlay.
+        for (String siren : Machines7Registration.sirenTrackIds()) {
+            CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                    AnvilIngredient.tag("forge:plates/steel", 1),
+                    new AnvilIngredient(new ItemStack(Components.PLATE_POLYMER.get()), 1)
+            }, new AnvilOutput(new ItemStack(itemById(siren)))).setTier(2).setOverlay(OverlayType.CONSTRUCTION));
+        }
     }
 
     /**
@@ -757,6 +861,18 @@ public final class AnvilRecipes {
     private static void plate(String ingotTag, Item plate) {
         CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag(ingotTag, 1),
                 new AnvilOutput(new ItemStack(plate))).setTier(3));
+    }
+
+    /** Ingot-tag to direct plate item id, for plates without a forge plate tag. */
+    private static void plate(String ingotTag, String plateId) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(AnvilIngredient.tag(ingotTag, 1),
+                new AnvilOutput(new ItemStack(itemById(plateId)))).setTier(3));
+    }
+
+    /** Direct ingot item to direct plate item, for materials with neither forge tag. */
+    private static void plateItem(String ingotId, String plateId) {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(new ItemStack(itemById(ingotId)), 1),
+                new AnvilOutput(new ItemStack(itemById(plateId)))).setTier(3));
     }
 
     private static void wire(String ingotTag, String wire) {
