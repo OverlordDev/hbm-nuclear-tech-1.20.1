@@ -26,10 +26,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * The seven original crate loot pools. Missing entries drop out at build time (relative
- * weights are preserved). After the loot2 slice only the unported gun implementations
- * ({@code gun_liberator}/{@code gun_flaregun} in WEAPON, {@code gun_autoshotgun_sexy} in RED),
- * the unported {@code EnumAmmoSecret} equestrian rounds in RED and the unported {@code ntm_dirt}
- * block in RED stay unresolved; {@code machine_reactor_breeding} maps to the port's
+ * weights are preserved). After the weapons1 slice every gun and ammunition entry resolves,
+ * including {@code gun_liberator}/{@code gun_flaregun} in WEAPON, {@code gun_autoshotgun_sexy}
+ * and the three equestrian rounds in RED; only the unported {@code ntm_dirt} block in RED stays
+ * unresolved (13 of 14 RED entries resolve). {@code machine_reactor_breeding} maps to the port's
  * {@code machine_reactor} block. The CAN pool is fully resolved (36 entries).
  */
 public enum CrateLoot {

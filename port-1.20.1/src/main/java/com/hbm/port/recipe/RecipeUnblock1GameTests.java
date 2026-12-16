@@ -732,9 +732,14 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilStillBlockedRowsStayAbsent(GameTestHelper helper) {
+        for (String present : new String[]{"hbm:stamp_9", "hbm:stamp_50", "hbm:stamp_desh_9", "hbm:stamp_desh_50"}) {
+            if (missingItem(present)) {
+                helper.fail("Restored ammo stamp unexpectedly missing: " + present);
+                return;
+            }
+        }
         for (String absent : new String[]{"hbm:yellow_barrel", "hbm:demon_core_open", "hbm:wings_limp",
-                "hbm:ingot_meteorite_forged", "hbm:fusion_core", "hbm:stamp_9", "hbm:stamp_50",
-                "hbm:stamp_desh_9", "hbm:stamp_desh_50"}) {
+                "hbm:ingot_meteorite_forged", "hbm:fusion_core"}) {
             if (!missingItem(absent)) {
                 helper.fail("Still-blocked anvil item unexpectedly exists: " + absent);
                 return;

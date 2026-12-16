@@ -40,6 +40,8 @@ public class LingeringFireEntity extends Entity {
     public static final int TYPE_BALEFIRE = 1;
     /** {@code EntityFireLingering.TYPE_PHOSPHORUS}; used by the white phosphorus grenade. */
     public static final int TYPE_PHOSPHORUS = 2;
+    /** {@code EntityFireLingering.TYPE_BLACK}; used by the .35-800 black-lightning round. */
+    public static final int TYPE_BLACK = 3;
 
     private static final EntityDataAccessor<Integer> DATA_TYPE =
             SynchedEntityData.defineId(LingeringFireEntity.class, EntityDataSerializers.INT);
@@ -101,6 +103,10 @@ public class LingeringFireEntity extends Entity {
                     }
                     if (this.getFireType() == TYPE_PHOSPHORUS && living.getRemainingFireTicks() < 300) {
                         living.setRemainingFireTicks(300);
+                    }
+                    /* The original blackFire living NBT is unported; vanilla burn is its closest equivalent. */
+                    if (this.getFireType() == TYPE_BLACK && living.getRemainingFireTicks() < 200) {
+                        living.setRemainingFireTicks(200);
                     }
                 } else {
                     entity.setSecondsOnFire(4);

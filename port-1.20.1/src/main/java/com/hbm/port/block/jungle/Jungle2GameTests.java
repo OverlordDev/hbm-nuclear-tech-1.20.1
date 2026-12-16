@@ -407,9 +407,9 @@ public final class Jungle2GameTests {
                 .getOptional(Jungle2Registration.id("jungle_dungeon"));
         h.assertTrue(jungleDungeon.isEmpty(), "cellular jungle dungeon still blocked");
         long corrupted = BulletConfig.CONFIGS.stream().filter(config -> config.corrupted).count();
-        h.assertTrue(corrupted == 1, "only the laser config is corrupted so far, hell/rebar still blocked: " + corrupted);
+        h.assertTrue(corrupted == 3, "only the laser, hell pellet and rebar configs are corrupted: " + corrupted);
         Item aberratorGun = item("gun_aberrator");
-        h.assertTrue(aberratorGun == null || aberratorGun == Items.AIR, "aberrator gun item still blocked");
+        h.assertTrue(aberratorGun != null && aberratorGun != Items.AIR, "aberrator gun item is ported");
         Block spikesBlock = block("spikes");
         h.assertTrue(spikesBlock == null || spikesBlock == Blocks.AIR, "spikes block still blocked");
         h.succeed();

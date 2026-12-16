@@ -88,11 +88,11 @@ public final class TurretRegistration {
 
     /* ------------------------------------------------------------------ .50 BMG ammo */
 
-    public static final RegistryObject<Item> AMMO_BMG50_SP = ammo("ammo_bmg50_sp", TurretAmmo.BMG50_SP);
-    public static final RegistryObject<Item> AMMO_BMG50_FMJ = ammo("ammo_bmg50_fmj", TurretAmmo.BMG50_FMJ);
-    public static final RegistryObject<Item> AMMO_BMG50_JHP = ammo("ammo_bmg50_jhp", TurretAmmo.BMG50_JHP);
-    public static final RegistryObject<Item> AMMO_BMG50_AP = ammo("ammo_bmg50_ap", TurretAmmo.BMG50_AP);
-    public static final RegistryObject<Item> AMMO_BMG50_DU = ammo("ammo_bmg50_du", TurretAmmo.BMG50_DU);
+    public static final RegistryObject<Item> AMMO_BMG50_SP = ammo("ammo_bmg50_sp", com.hbm.port.weapon.EnumAmmo.BMG50_SP);
+    public static final RegistryObject<Item> AMMO_BMG50_FMJ = ammo("ammo_bmg50_fmj", com.hbm.port.weapon.EnumAmmo.BMG50_FMJ);
+    public static final RegistryObject<Item> AMMO_BMG50_JHP = ammo("ammo_bmg50_jhp", com.hbm.port.weapon.EnumAmmo.BMG50_JHP);
+    public static final RegistryObject<Item> AMMO_BMG50_AP = ammo("ammo_bmg50_ap", com.hbm.port.weapon.EnumAmmo.BMG50_AP);
+    public static final RegistryObject<Item> AMMO_BMG50_DU = ammo("ammo_bmg50_du", com.hbm.port.weapon.EnumAmmo.BMG50_DU);
 
     private static RegistryObject<Block> turret(String name, float resistance,
             TurretBaseBlock.EntityFactory factory, boolean hasGui) {
@@ -110,13 +110,12 @@ public final class TurretRegistration {
                 () -> BlockEntityType.Builder.of(supplier, block.get()).build(null));
     }
 
-    /** Original {@code ammo_standard} stack size 64; the item is built during the item event. */
-    private static RegistryObject<Item> ammo(String name, com.hbm.port.weapon.BulletConfig config) {
-        RegistryObject<Item> registered = ITEMS.register(name, () -> {
-            Item item = new Item(new Item.Properties().stacksTo(64));
-            config.setItem(item);
-            return item;
-        });
+    /**
+     * Original {@code ammo_standard} stack size 64; the item is built during the item event and is
+     * the canonical {@code EnumAmmo.*.item()} instance shared with the Sedna magazines and press.
+     */
+    private static RegistryObject<Item> ammo(String name, com.hbm.port.weapon.EnumAmmo type) {
+        RegistryObject<Item> registered = ITEMS.register(name, type::asItem);
         CREATIVE_ITEMS.add(registered);
         return registered;
     }

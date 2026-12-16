@@ -258,7 +258,12 @@ public class World1GameTests {
         applyAndCheck(helper, level, spots.get(2), LootGenerator.LOOT_BONES, -1);
         applyAndCheck(helper, level, spots.get(3), "LOOT_DOES_NOT_EXIST", -1);
         applyAndCheck(helper, level, spots.get(4), LootGenerator.LOOT_BOOKLET, 1);
-        applyAndCheck(helper, level, spots.get(5), LootGenerator.LOOT_FLAREGUN, 0);
+        LootGenerator.applyLoot(level, spots.get(5), LootGenerator.LOOT_FLAREGUN, RandomSource.create(42));
+        if (!(level.getBlockEntity(spots.get(5)) instanceof LootPile flare) || flare.items().size() < 4
+                || flare.items().size() > 7 || flare.items().stream().anyMatch(i -> i.stack().isEmpty())
+                || flare.items().stream().noneMatch(i -> i.stack().is(item("gun_flaregun")))) {
+            helper.fail("Flare gun layout did not resolve the ported flare gun and G26 rounds"); return;
+        }
         applyAndCheck(helper, level, spots.get(6), LootGenerator.LOOT_METEOR, 0);
         applyAndCheck(helper, level, spots.get(7), LootGenerator.LOOT_GLYPHID_HIVE, -1);
 

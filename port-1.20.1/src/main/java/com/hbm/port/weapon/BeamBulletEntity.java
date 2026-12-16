@@ -216,6 +216,10 @@ public class BeamBulletEntity extends Projectile {
     }
 
     private void applyEntityImpact(Entity entity, Vec3 hitVec, BulletConfig config) {
+        if (config.shredderSubmunition != null) {
+            this.shredderSubmunitions(hitVec, new Vec3(-this.headingX, -this.headingY, -this.headingZ), config);
+            return;
+        }
         switch (config.beamImpact) {
             case LIGHTNING -> {
                 this.lightningExplosion(hitVec);
@@ -232,6 +236,12 @@ public class BeamBulletEntity extends Projectile {
             }
             case ROCKET_LASER -> this.laserExplosion(hitVec);
             case FOLLY -> { }
+            case BLACK -> {
+                this.standardEntityImpact(entity, config);
+                if (!this.level().isClientSide && entity instanceof LivingEntity living) {
+                    living.setRemainingFireTicks(Math.max(living.getRemainingFireTicks(), 200));
+                }
+            }
             default -> this.standardEntityImpact(entity, config);
         }
     }
@@ -240,6 +250,11 @@ public class BeamBulletEntity extends Projectile {
         /* EntityBulletBeamBase.onImpact: a corrupted beam hitting a meta-15 red brick builds its shaft first. */
         if (config.corrupted && this.level() instanceof net.minecraft.server.level.ServerLevel server) {
             com.hbm.port.block.jungle.RedBrick.corruptedImpact(server, hit);
+        }
+        if (config.shredderSubmunition != null) {
+            Direction face = hit.getDirection();
+            this.shredderSubmunitions(hit.getLocation(), new Vec3(face.getStepX(), face.getStepY(), face.getStepZ()), config);
+            return;
         }
         switch (config.beamImpact) {
             case LIGHTNING, LIGHTNING_SPLIT -> {
@@ -255,7 +270,39 @@ public class BeamBulletEntity extends Projectile {
                 this.laserExplosion(point);
             }
             case FOLLY -> { }
+            case BLACK -> {
+                if (!this.level().isClientSide) {
+                    LingeringFireEntity fire = new LingeringFireEntity(this.level())
+                            .setArea(7.5F, 2F).setDuration(200).setType(LingeringFireEntity.TYPE_BLACK);
+                    fire.setPos(hit.getLocation().x, hit.getLocation().y, hit.getLocation().z);
+                    this.level().addFreshEntity(fire);
+                }
+            }
             default -> { }
+        }
+    }
+
+    /**
+     * {@code XFactory12ga.makeShredderConfig} beam impact: spawns the original submunition count
+     * around the hit point with damage {@code beam.damage * submunition.damageMult}. The original
+     * 0.75-block LASER splash and pulse particles are approximated by the submunition spread.
+     */
+    private void shredderSubmunitions(Vec3 at, Vec3 baseDirection, BulletConfig config) {
+        if (this.level().isClientSide) return;
+        BulletConfig sub = config.shredderSubmunition;
+        int count = sub.projectilesMin;
+        if (sub.projectilesMax > sub.projectilesMin) {
+            count += this.random.nextInt(sub.projectilesMax - sub.projectilesMin + 1);
+        }
+        Vec3 dir = baseDirection.lengthSqr() < 1.0E-6D ? new Vec3(0, 1, 0) : baseDirection.normalize();
+        for (int i = 0; i < count; i++) {
+            Vec3 spreadDir = dir.add(this.random.nextGaussian() * 0.2D, this.random.nextGaussian() * 0.2D,
+                    this.random.nextGaussian() * 0.2D).normalize();
+            BulletMK4Entity bullet = new BulletMK4Entity(this.level(), sub, this.damage * sub.damageMult,
+                    0.2F, 0F, 0F);
+            bullet.setPos(at.x, at.y, at.z);
+            bullet.setDeltaMovement(spreadDir.scale(sub.velocity));
+            this.level().addFreshEntity(bullet);
         }
     }
 

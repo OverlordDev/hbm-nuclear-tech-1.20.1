@@ -46,8 +46,8 @@ public class ClientItems1GameTests {
 
     @GameTest(template = "empty", batch = "clientitems1")
     public static void gunSpecsResolveToPortedGuns(GameTestHelper helper) {
-        if (GunSpecs.count() != 44) {
-            helper.fail("Expected 44 gun specs, got " + GunSpecs.count()); return;
+        if (GunSpecs.count() != 73) {
+            helper.fail("Expected 73 gun specs, got " + GunSpecs.count()); return;
         }
         for (String gunId : GunSpecs.all().keySet()) {
             Item gunItem = item(gunId);

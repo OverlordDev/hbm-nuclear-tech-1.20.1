@@ -39,6 +39,7 @@ public class ItemGunStandard extends ItemGunBase {
             BeamBulletEntity beam = new BeamBulletEntity(ctx.entity.level(), ctx.entity, bullet, damage, spread,
                     side, height, forward);
             ctx.entity.level().addFreshEntity(beam);
+            onProjectileSpawned(stack, ctx, bullet, beam);
             return true;
         }
         if (bullet.rocket) {
@@ -47,11 +48,13 @@ public class ItemGunStandard extends ItemGunBase {
             RocketEntity rocket = new RocketEntity(ctx.entity.level(), ctx.entity, bullet, damage, spread,
                     side, height, forward, target);
             ctx.entity.level().addFreshEntity(rocket);
+            onProjectileSpawned(stack, ctx, bullet, rocket);
             return true;
         }
         BulletMK4Entity projectile = new BulletMK4Entity(ctx.entity.level(), ctx.entity, bullet, damage, spread,
                 side, height, forward);
         ctx.entity.level().addFreshEntity(projectile);
+        onProjectileSpawned(stack, ctx, bullet, projectile);
         return true;
     }
 }

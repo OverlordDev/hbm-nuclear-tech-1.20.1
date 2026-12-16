@@ -59,16 +59,19 @@ public class AmmoPressGameTests {
 
     @GameTest(template = "empty")
     public static void ammoPressRecipeTableIsExact(GameTestHelper helper) {
-        if (AmmoPressRecipes.recipeCount() != 13) {
-            helper.fail("Ammo press ported " + AmmoPressRecipes.recipeCount() + " recipes instead of 13");
+        if (AmmoPressRecipes.recipeCount() != 92) {
+            helper.fail("Ammo press ported " + AmmoPressRecipes.recipeCount() + " recipes instead of 92");
             return;
         }
         Object[][] expected = {
-                {"ammo_flame_napalm", 1}, {"ammo_capacitor", 4}, {"ammo_capacitor_overcharge", 4},
-                {"ammo_capacitor_ir", 4}, {"ammo_tau_uranium", 16}, {"ammo_coil_tungsten", 4},
-                {"ammo_coil_ferrouranium", 4}, {"ammo_nuke_standard", 1}, {"ammo_nuke_demo", 1},
-                {"ammo_nuke_high", 1}, {"ammo_nuke_tots", 1}, {"ammo_nuke_balefire", 1},
-                {"ammo_dgk", 1}
+                {"ammo_m357_bp", 16}, {"ammo_m357_sp", 8}, {"ammo_m44_bp", 12},
+                {"ammo_bmg50_sp", 12}, {"ammo_g12_bp", 6}, {"ammo_g12", 6},
+                {"ammo_g10_shrapnel", 4}, {"ammo_g26_flare", 4}, {"ammo_g40_inc", 4},
+                {"ammo_g40_he", 4}, {"ammo_rocket_he", 2}, {"ammo_rocket_inc", 2},
+                {"ammo_flame_diesel", 1}, {"ammo_flame_gas", 1}, {"ammo_flame_balefire", 1},
+                {"ammo_flame_napalm", 1},
+                {"ammo_capacitor", 4}, {"ammo_tau_uranium", 16}, {"ammo_nuke_standard", 1},
+                {"ammo_ct_hook", 16}, {"ammo_ct_mortar", 4}, {"ammo_dgk", 1}
         };
         for (Object[] entry : expected) {
             int index = AmmoPressRecipes.indexOf((String) entry[0]);
@@ -81,11 +84,6 @@ public class AmmoPressGameTests {
                 helper.fail("Wrong output for ammo press recipe " + entry[0]);
                 return;
             }
-        }
-        if (AmmoPressRecipes.indexOf("ammo_m357_bp") >= 0 || AmmoPressRecipes.indexOf("ammo_g12") >= 0
-                || AmmoPressRecipes.indexOf("ammo_rocket_he") >= 0) {
-            helper.fail("A casing recipe that the port cannot support was ported anyway");
-            return;
         }
         helper.succeed();
     }

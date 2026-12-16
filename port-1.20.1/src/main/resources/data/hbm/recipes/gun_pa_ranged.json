@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "C",
+    "W",
+    "P"
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:circuit_basic"
+    },
+    "W": {
+      "item": "hbm:wire_dense_gold"
+    },
+    "P": {
+      "tag": "hbm:any_plastic_ingot"
+    }
+  },
+  "result": {
+    "item": "hbm:gun_pa_ranged",
+    "count": 1
+  }
+}

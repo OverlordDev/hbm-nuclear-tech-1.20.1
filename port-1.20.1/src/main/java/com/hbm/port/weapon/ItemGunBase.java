@@ -184,13 +184,39 @@ public class ItemGunBase extends Item {
 
         if (state == GunState.COOLDOWN) {
             boolean refire = receiver.getRefireOnHold(stack) && getPrimary(stack, index) && getMode(stack, index) == 0;
-            if (refire && canFire(stack, ctx, receiver)) {
-                fireConfigured(stack, ctx, 0, 0);
-                setState(stack, index, GunState.COOLDOWN);
-                setTimer(stack, index, receiver.getDelayAfterFire(stack));
+            if (refire) {
+                if (canFire(stack, ctx, receiver)) {
+                    fireReceiver(stack, ctx, receiver);
+                    setState(stack, index, GunState.COOLDOWN);
+                    setTimer(stack, index, receiver.getDelayAfterFire(stack));
+                } else if (receiver.getDoesDryFireAfterAuto(stack)) {
+                    setLastAnim(stack, index, GunAnimation.CYCLE_DRY);
+                    setState(stack, index, receiver.getRefireAfterDry(stack) ? GunState.COOLDOWN : GunState.DRAWING);
+                    setTimer(stack, index, receiver.getDelayAfterDryFire(stack));
+                } else {
+                    setState(stack, index, GunState.IDLE);
+                    setTimer(stack, index, 0);
+                }
             } else {
-                setState(stack, index, GunState.IDLE);
-                setTimer(stack, index, 0);
+                IMagazine magazine = receiver.getMagazine(stack);
+                /* GunStateDecider.deciderStandardReload: only non-refiring guns auto-reload on empty. */
+                if (receiver.getReloadOnEmpty(stack) && magazine.getAmount(stack, ctx.inventory) <= 0) {
+                    setIsAiming(stack, false);
+                    if (magazine.canReload(stack, ctx.inventory)) {
+                        int loaded = magazine.getAmount(stack, ctx.inventory);
+                        setAmountBeforeReload(stack, index, loaded);
+                        setState(stack, index, GunState.RELOADING);
+                        setTimer(stack, index, receiver.getReloadBeginDuration(stack)
+                                + (loaded <= 0 ? receiver.getReloadPreDuration(stack) : 0));
+                        setLastAnim(stack, index, GunAnimation.RELOAD);
+                    } else {
+                        setState(stack, index, GunState.IDLE);
+                        setTimer(stack, index, 0);
+                    }
+                } else {
+                    setState(stack, index, GunState.IDLE);
+                    setTimer(stack, index, 0);
+                }
             }
         }
     }
@@ -224,7 +250,7 @@ public class ItemGunBase extends Item {
         if (level.isClientSide) return InteractionResultHolder.success(stack);
         if (receiver.getLockon(stack)) RocketGuidance.acquire(stack, player, receiver);
         if (canFire(stack, ctx, receiver)) {
-            fireConfigured(stack, ctx, 0, 0);
+            fireReceiver(stack, ctx, receiver);
             if (receiver.getLockon(stack)) setIsLockedOn(stack, false);
             if (receiver.getFireSound(stack) != null) {
                 /* 1.7.10 resource locations were case-insensitive; 1.20.1 rejects uppercase. */
@@ -272,6 +298,24 @@ public class ItemGunBase extends Item {
         return receiver.getInnateSpread(stack) + bullet.spread * receiver.getAmmoSpread(stack) + hipfire + wearSpread;
     }
 
+    /** Fire path shared by the use() click and the auto-refire state. */
+    protected int fireReceiver(ItemStack stack, LambdaContext ctx, Receiver receiver) {
+        IMagazine magazine = receiver.getMagazine(stack);
+        /* Magazines without a BulletConfig (chemthrower fuel, drill engine) implement their firing
+         * entirely in the receiver's original onFire lambda. */
+        if (magazine.getType(stack, ctx.inventory) == null && receiver.getOnFire(stack) != null) {
+            int fired = 0;
+            int rounds = Math.max(1, receiver.getRoundsPerCycle(stack));
+            for (int i = 0; i < rounds; i++) {
+                if (!canFire(stack, ctx, receiver)) break;
+                receiver.getOnFire(stack).accept(stack, ctx);
+                fired++;
+            }
+            return fired;
+        }
+        return fireConfigured(stack, ctx, 0, 0);
+    }
+
     /**
      * Spawns the projectile group of one trigger pull. The original {@code Lego.doStandardFire}
      * rolled {@code projectilesMin..projectilesMax}, multiplied by the receiver's split factor,
@@ -316,7 +360,9 @@ public class ItemGunBase extends Item {
             if (spawned == 0) break;
             fired += spawned;
             magazine.useUpAmmo(stack, ctx.inventory, 1);
-            setWear(stack, index, Math.min(getWear(stack, index) + bullet.wear, config.getDurability(stack)));
+            if (!receiver.getIgnoresWear(stack)) {
+                setWear(stack, index, Math.min(getWear(stack, index) + bullet.wear, config.getDurability(stack)));
+            }
             if (receiver.getOnFire(stack) != null) receiver.getOnFire(stack).accept(stack, ctx);
         }
         return fired;
@@ -336,6 +382,9 @@ public class ItemGunBase extends Item {
             float spread, float divergence) {
         return false;
     }
+
+    /** Called after a concrete gun spawned a projectile (charge-thrower hook tracking). */
+    protected void onProjectileSpawned(ItemStack stack, LambdaContext ctx, BulletConfig bullet, Entity projectile) { }
 
     /* ---------------- NBT accessors (original key names) ---------------- */
 

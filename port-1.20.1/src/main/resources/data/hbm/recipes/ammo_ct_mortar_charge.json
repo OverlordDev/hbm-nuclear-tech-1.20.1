@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:ammo_ct_mortar"
+    },
+    {
+      "item": "hbm:ammo_ct_mortar"
+    },
+    {
+      "item": "hbm:ammo_ct_mortar"
+    },
+    {
+      "item": "hbm:ammo_ct_mortar"
+    },
+    {
+      "item": "hbm:ammo_ct_mortar"
+    },
+    {
+      "item": "hbm:ammo_ct_mortar"
+    },
+    {
+      "item": "hbm:ammo_ct_mortar"
+    },
+    {
+      "item": "hbm:ducttape"
+    },
+    {
+      "item": "hbm:ducttape"
+    }
+  ],
+  "result": {
+    "item": "hbm:ammo_ct_mortar_charge",
+    "count": 1
+  }
+}

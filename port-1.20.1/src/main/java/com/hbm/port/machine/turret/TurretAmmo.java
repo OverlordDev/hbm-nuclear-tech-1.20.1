@@ -1,6 +1,7 @@
 package com.hbm.port.machine.turret;
 
 import com.hbm.port.weapon.BulletConfig;
+import com.hbm.port.weapon.EnumAmmo;
 import com.hbm.port.weapon.Guns4Registration;
 import com.hbm.port.weapon.Guns8Registration;
 import com.hbm.port.weapon.RocketsRegistration;
@@ -28,20 +29,26 @@ public final class TurretAmmo {
     /* The ammo items are constructed inside the item RegisterEvent; the configs are filled there
        through setItem, exactly like the Guns8 ammo_dgk entry. */
 
+    /**
+     * The fifth weapon slice declared the five .50 BMG configs as raw configs without an EnumAmmo
+     * association because {@code XFactory50} was not ported yet. The tenth weapon slice appends the
+     * original {@code EnumAmmo.BMG50_*} constants and binds the canonical configs to them so the
+     * Chekhov, gun_amat/gun_m2 and the ammo press all share the same items and configs.
+     */
     /** {@code XFactory50.bmg50_sp}: plain round. */
-    public static final BulletConfig BMG50_SP = new BulletConfig();
+    public static final BulletConfig BMG50_SP = new BulletConfig().setAmmo(EnumAmmo.BMG50_SP);
     /** {@code bmg50_fmj}: damage 0.8, threshold negation 7, armor piercing 0.1. */
-    public static final BulletConfig BMG50_FMJ = new BulletConfig()
+    public static final BulletConfig BMG50_FMJ = new BulletConfig().setAmmo(EnumAmmo.BMG50_FMJ)
             .setDamageMult(0.8F).setThresholdNegation(7F).setArmorPiercing(0.1F);
     /** {@code bmg50_jhp}: damage 1.5, headshot 1.5, armor piercing -0.25. */
-    public static final BulletConfig BMG50_JHP = new BulletConfig()
+    public static final BulletConfig BMG50_JHP = new BulletConfig().setAmmo(EnumAmmo.BMG50_JHP)
             .setDamageMult(1.5F).setHeadshot(1.5F).setArmorPiercing(-0.25F);
     /** {@code bmg50_ap}: penetrates, no falloff by pen, damage 1.25, threshold 17.5, AP 0.15. */
-    public static final BulletConfig BMG50_AP = new BulletConfig()
+    public static final BulletConfig BMG50_AP = new BulletConfig().setAmmo(EnumAmmo.BMG50_AP)
             .setDoesPenetrate(true).setDamageFalloffByPen(false).setDamageMult(1.25F)
             .setThresholdNegation(17.5F).setArmorPiercing(0.15F);
     /** {@code bmg50_du}: penetrates, no falloff by pen, damage 1.5, threshold 21, AP 0.25. */
-    public static final BulletConfig BMG50_DU = new BulletConfig()
+    public static final BulletConfig BMG50_DU = new BulletConfig().setAmmo(EnumAmmo.BMG50_DU)
             .setDoesPenetrate(true).setDamageFalloffByPen(false).setDamageMult(1.5F)
             .setThresholdNegation(21F).setArmorPiercing(0.25F);
 

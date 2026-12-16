@@ -49,6 +49,7 @@ public class BulletMK4Entity extends Projectile {
     private float damage;
     private int life = 30;
     private int ricochets;
+    private boolean stuck;
 
     public BulletMK4Entity(EntityType<? extends BulletMK4Entity> type, Level level) {
         super(type, level);
@@ -123,6 +124,10 @@ public class BulletMK4Entity extends Projectile {
         BulletConfig config = getBulletConfig();
         if (config == null || this.tickCount > life) {
             this.discard();
+            return;
+        }
+        if (this.stuck) {
+            /* XFactoryTool.LAMBDA_HOOK: the grapple stayed planted at the block face. */
             return;
         }
         if (this.level().isClientSide) {
@@ -234,6 +239,52 @@ public class BulletMK4Entity extends Projectile {
                 this.explode(config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE ? 1.5F : 2F);
                 return true;
             }
+            case BMG50_HE -> {
+                this.setPos(hitVec);
+                this.explode(2F);
+                return true;
+            }
+            case G40_HE, G40_DEMO -> {
+                this.setPos(hitVec);
+                this.explode(5F);
+                return true;
+            }
+            case G40_HEAT -> {
+                this.setPos(hitVec);
+                if (!this.level().isClientSide) {
+                    DamageSource source = this.level().damageSources().thrown(this, this.getOwner());
+                    hit.hurt(source, this.damage * 3F);
+                }
+                this.explode(3.5F);
+                return true;
+            }
+            case G40_INC -> {
+                this.setPos(hitVec);
+                this.explode(3F);
+                this.spawnLingeringFire(hitVec, 5F, 2F, 200, LingeringFireEntity.TYPE_DIESEL);
+                return true;
+            }
+            case G40_PHOSPHORUS -> {
+                this.setPos(hitVec);
+                this.explode(3F);
+                this.spawnLingeringFire(hitVec, 5F, 2F, 400, LingeringFireEntity.TYPE_PHOSPHORUS);
+                return true;
+            }
+            case CT_MORTAR -> {
+                this.setPos(hitVec);
+                this.explode(5F);
+                return true;
+            }
+            case CT_MORTAR_CHARGE -> {
+                this.setPos(hitVec);
+                this.explode(15F);
+                return true;
+            }
+            case EQUESTRIAN_BOXCAR, EQUESTRIAN_TORPEDO, EQUESTRIAN_BOAT, EQUESTRIAN_BUILDING -> {
+                /* Unported EntityBoxcar/EntityTorpedo/EntityDuchessGambit/EntityBuilding spawn: inert. */
+                this.discard();
+                return true;
+            }
             case B75_TINY -> {
                 this.setPos(hitVec);
                 this.explode(2F);
@@ -291,12 +342,27 @@ public class BulletMK4Entity extends Projectile {
             }
             if (config.damageFalloffByPen) this.damage -= lost * 0.5F;
         }
-        if (!this.level().isClientSide && hit instanceof LivingEntity living) {
+        if (config.impactEffect == BulletConfig.ImpactEffect.IGNITE
+                || config.impactEffect == BulletConfig.ImpactEffect.FIREEXT_WATER
+                || config.impactEffect == BulletConfig.ImpactEffect.FIREEXT_FOAM
+                || config.impactEffect == BulletConfig.ImpactEffect.FIREEXT_SAND) {
+            if (!this.level().isClientSide) {
+                if (config.impactEffect == BulletConfig.ImpactEffect.IGNITE) {
+                    if (hit instanceof LivingEntity living) {
+                        living.setRemainingFireTicks(Math.max(living.getRemainingFireTicks(), 200));
+                    }
+                } else {
+                    hit.clearFire();
+                }
+            }
+        } else if (!this.level().isClientSide && hit instanceof LivingEntity living) {
             if (config.flamer == BulletConfig.FlamerType.BALEFIRE) {
                 living.setRemainingFireTicks(Math.max(living.getRemainingFireTicks(), 200));
             } else if (config.flamer != BulletConfig.FlamerType.NONE) {
                 living.setRemainingFireTicks(Math.max(living.getRemainingFireTicks(), 100));
             }
+        }
+        if (!this.level().isClientSide && hit instanceof LivingEntity living) {
             if (config.impactEffect == BulletConfig.ImpactEffect.PHOSPHORUS) living.setSecondsOnFire(15);
             if (config.impactEffect == BulletConfig.ImpactEffect.ANTHRAX) {
                 living.addEffect(new MobEffectInstance(MobEffects.POISON, 15 * 20, 1));
@@ -349,6 +415,74 @@ public class BulletMK4Entity extends Projectile {
             case EXPLODE, TINY_EXPLODE -> {
                 this.setPos(hit.getLocation());
                 this.explode(config.impactEffect == BulletConfig.ImpactEffect.TINY_EXPLODE ? 1.5F : 2F);
+                return;
+            }
+            case BMG50_HE -> {
+                this.setPos(hit.getLocation());
+                this.explode(2F);
+                return;
+            }
+            case G40_HE, G40_DEMO -> {
+                this.setPos(hit.getLocation());
+                this.explode(5F);
+                return;
+            }
+            case G40_HEAT -> {
+                this.setPos(hit.getLocation());
+                this.explode(3.5F);
+                return;
+            }
+            case G40_INC -> {
+                this.setPos(hit.getLocation());
+                this.explode(3F);
+                this.spawnLingeringFire(hit.getLocation(), 5F, 2F, 200, LingeringFireEntity.TYPE_DIESEL);
+                return;
+            }
+            case G40_PHOSPHORUS -> {
+                this.setPos(hit.getLocation());
+                this.explode(3F);
+                this.spawnLingeringFire(hit.getLocation(), 5F, 2F, 400, LingeringFireEntity.TYPE_PHOSPHORUS);
+                return;
+            }
+            case CT_HOOK -> {
+                Vec3 at = hit.getLocation();
+                this.setPos(at.x, at.y, at.z);
+                this.setDeltaMovement(Vec3.ZERO);
+                this.stuck = true;
+                return;
+            }
+            case CT_MORTAR -> {
+                this.setPos(hit.getLocation());
+                this.explode(5F);
+                return;
+            }
+            case CT_MORTAR_CHARGE -> {
+                this.setPos(hit.getLocation());
+                this.explode(15F);
+                return;
+            }
+            case EQUESTRIAN_BOXCAR, EQUESTRIAN_TORPEDO, EQUESTRIAN_BOAT, EQUESTRIAN_BUILDING -> {
+                this.discard();
+                return;
+            }
+            case FIREEXT_WATER -> {
+                if (!this.level().isClientSide) {
+                    BlockPos origin = hit.getBlockPos();
+                    for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) {
+                        BlockPos p = origin.offset(dx, dy, dz);
+                        BlockState s = this.level().getBlockState(p);
+                        if (s.is(net.minecraft.world.level.block.Blocks.FIRE)
+                                || s.is(net.minecraft.world.level.block.Blocks.SOUL_FIRE)) {
+                            this.level().removeBlock(p, false);
+                        }
+                    }
+                }
+                this.discard();
+                return;
+            }
+            case FIREEXT_FOAM, FIREEXT_SAND -> {
+                /* Foam/sand layer placement and IRepairable block entities are unported. */
+                this.discard();
                 return;
             }
             case B75_TINY -> {
@@ -497,6 +631,7 @@ public class BulletMK4Entity extends Projectile {
         tag.putFloat("damage", this.damage);
         tag.putInt("life", this.life);
         tag.putInt("ricochets", this.ricochets);
+        tag.putBoolean("stuck", this.stuck);
     }
 
     @Override
@@ -507,6 +642,7 @@ public class BulletMK4Entity extends Projectile {
         int savedLife = tag.getInt("life");
         this.life = savedLife <= 0 ? 30 : savedLife;
         this.ricochets = tag.getInt("ricochets");
+        this.stuck = tag.getBoolean("stuck");
     }
 
     @Override

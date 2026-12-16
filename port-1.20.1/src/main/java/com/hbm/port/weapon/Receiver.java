@@ -28,10 +28,14 @@ public class Receiver {
     protected boolean refireOnHold;
     protected boolean refireAfterDry;
     protected boolean doesDryFire = true;
+    protected boolean doesDryFireAfterAuto;
+    protected boolean fireIgnoresWear;
     protected boolean reloadOnEmpty;
+    protected int reloadPreDuration;
     protected int reloadBeginDuration;
     protected int reloadCycleDuration;
     protected int reloadEndDuration;
+    protected int reloadPostDuration;
     protected int jamDuration;
     protected double offsetForward;
     protected double offsetHeight;
@@ -42,6 +46,11 @@ public class Receiver {
     protected String fireSound;
     protected float fireVolume = 1F;
     protected float firePitch = 1F;
+    /** Original {@code recoil(BiConsumer)} lambdas, stored as pitch/yaw gaussian means and deviations. */
+    protected float recoilPitchMean;
+    protected float recoilPitchDeviation;
+    protected float recoilYawMean;
+    protected float recoilYawDeviation;
     protected boolean lockon;
     protected boolean lockonRequired;
     protected double lockonRange = 150D;
@@ -64,6 +73,10 @@ public class Receiver {
     public Receiver auto(boolean auto) { this.refireOnHold = auto; return this; }
     public Receiver autoAfterDry(boolean auto) { this.refireAfterDry = auto; return this; }
     public Receiver dryfire(boolean dryfire) { this.doesDryFire = dryfire; return this; }
+    /** Original {@code dryfireAfterAuto(boolean)}: whether a held auto trigger dry-fires on an empty magazine. */
+    public Receiver dryfireAfterAuto(boolean dryfire) { this.doesDryFireAfterAuto = dryfire; return this; }
+    /** Original {@code LAMBDA_NOWEAR_FIRE}: the fire path skips adding bullet wear. */
+    public Receiver nowear(boolean ignore) { this.fireIgnoresWear = ignore; return this; }
     public Receiver reloadOnEmpty(boolean reload) { this.reloadOnEmpty = reload; return this; }
     public Receiver mag(IMagazine magazine) { this.magazine = magazine; return this; }
     public Receiver jam(int jam) { this.jamDuration = jam; return this; }
@@ -91,9 +104,22 @@ public class Receiver {
     public Receiver reload(int delay) { return reload(0, delay, delay, 0, 0); }
     public Receiver reload(int begin, int cycle, int end, int cock) { return reload(0, begin, cycle, end, cock); }
     public Receiver reload(int pre, int begin, int cycle, int end, int post) {
+        this.reloadPreDuration = pre;
         this.reloadBeginDuration = begin;
         this.reloadCycleDuration = cycle;
         this.reloadEndDuration = end;
+        this.reloadPostDuration = post;
+        return this;
+    }
+    /**
+     * Original {@code recoil(BiConsumer<ItemStack, LambdaContext>)} lambda, reduced to its gaussian
+     * parameters: {@code pitch = pitchMean + gaussian * pitchDeviation}, same for yaw.
+     */
+    public Receiver recoil(float pitchMean, float pitchDeviation, float yawMean, float yawDeviation) {
+        this.recoilPitchMean = pitchMean;
+        this.recoilPitchDeviation = pitchDeviation;
+        this.recoilYawMean = yawMean;
+        this.recoilYawDeviation = yawDeviation;
         return this;
     }
 
@@ -140,11 +166,19 @@ public class Receiver {
     public boolean getRefireOnHold(ItemStack stack) { return refireOnHold; }
     public boolean getRefireAfterDry(ItemStack stack) { return refireAfterDry; }
     public boolean getDoesDryFire(ItemStack stack) { return doesDryFire; }
+    public boolean getDoesDryFireAfterAuto(ItemStack stack) { return doesDryFireAfterAuto; }
+    public boolean getIgnoresWear(ItemStack stack) { return fireIgnoresWear; }
     public boolean getReloadOnEmpty(ItemStack stack) { return reloadOnEmpty; }
+    public int getReloadPreDuration(ItemStack stack) { return reloadPreDuration; }
     public int getReloadBeginDuration(ItemStack stack) { return reloadBeginDuration; }
     public int getReloadCycleDuration(ItemStack stack) { return reloadCycleDuration; }
     public int getReloadEndDuration(ItemStack stack) { return reloadEndDuration; }
+    public int getReloadPostDuration(ItemStack stack) { return reloadPostDuration; }
     public int getJamDuration(ItemStack stack) { return jamDuration; }
+    public float getRecoilPitchMean(ItemStack stack) { return recoilPitchMean; }
+    public float getRecoilPitchDeviation(ItemStack stack) { return recoilPitchDeviation; }
+    public float getRecoilYawMean(ItemStack stack) { return recoilYawMean; }
+    public float getRecoilYawDeviation(ItemStack stack) { return recoilYawDeviation; }
     public double getOffsetForward(ItemStack stack) { return offsetForward; }
     public double getOffsetHeight(ItemStack stack) { return offsetHeight; }
     public double getOffsetSide(ItemStack stack) { return offsetSide; }

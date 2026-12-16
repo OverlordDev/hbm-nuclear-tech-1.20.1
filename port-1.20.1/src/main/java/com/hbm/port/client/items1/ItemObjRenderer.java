@@ -98,6 +98,17 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                     && fatmanBalefire(stack)
                     ? tex("textures/models/weapons/fatman_balefire.png")
                     : this.texture(left);
+            if (spec.kind == GunSpec.Kind.FIREEXT) {
+                var type = stack.getItem() instanceof ItemGunBase gun && gun.getConfigCount() > 0
+                        ? gun.getConfig(stack, 0).getReceivers(stack)[0].getMagazine(stack).getType(stack, null)
+                        : null;
+                String ammoId = type == null || type.ammoId == null ? "" : type.ammoId;
+                if (spec.altTexture1 != null && ammoId.equals("ammo_fireext_foam")) {
+                    texture = tex(spec.altTexture1);
+                } else if (spec.altTexture2 != null && ammoId.equals("ammo_fireext_sand")) {
+                    texture = tex(spec.altTexture2);
+                }
+            }
             var out = buffer(buffers, texture);
             if (this.spec.parts == null) {
                 mesh.drawAll(pose.last(), out, light, overlay, -1);
@@ -156,6 +167,12 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                     || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
             this.paInventory = context == ItemDisplayContext.GUI;
             pose.pushPose();
+            if (spec.kind == GunSpec.Kind.FIREEXT) {
+                fireExt(context, pose);
+                drawParts(pose, buffers, stack, light, overlay, left);
+                pose.popPose();
+                return;
+            }
             switch (context) {
                 case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> firstPerson(stack, pose, left);
                 case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> thirdPerson(pose, left);
@@ -249,6 +266,38 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
             pose.translate(spec.invx, spec.invy, spec.invz);
             pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
             if (spec.otherRotY != 0F) pose.mulPose(Axis.YP.rotationDegrees(spec.otherRotY));
+        }
+
+        /** Exact static transforms of the original {@code ItemRenderFireExt} (non-Sedna renderer). */
+        private void fireExt(ItemDisplayContext context, PoseStack pose) {
+            switch (context) {
+                case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> {
+                    pose.mulPose(Axis.ZP.rotationDegrees(25F));
+                    pose.translate(0.5D, -0.5D, -0.5D);
+                    pose.mulPose(Axis.YP.rotationDegrees(80F));
+                    pose.scale(0.35F, 0.35F, 0.35F);
+                }
+                case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
+                    pose.scale(0.5F, 0.5F, 0.5F);
+                    pose.mulPose(Axis.ZP.rotationDegrees(20F));
+                    pose.mulPose(new org.joml.Quaternionf().rotationAxis(
+                            (float) Math.toRadians(-5F), 0F, (float) Math.sqrt(0.5D), (float) Math.sqrt(0.5D)));
+                    pose.mulPose(Axis.YP.rotationDegrees(10F));
+                    pose.mulPose(Axis.XP.rotationDegrees(15F));
+                    pose.translate(0.75D, -2.75D, 0.5D);
+                }
+                case GUI -> {
+                    pose.translate(0.5D, 0.5D, 0.5D);
+                    pose.scale(1F, 1F, -1F);
+                    pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
+                    pose.translate(2D, 14D, 0D);
+                    pose.mulPose(Axis.YP.rotationDegrees(-90F));
+                    pose.mulPose(Axis.XP.rotationDegrees(-135F));
+                    pose.mulPose(Axis.YP.rotationDegrees(System.currentTimeMillis() / 10L % 360L));
+                    pose.scale(4.5F, 4.5F, -4.5F);
+                }
+                default -> pose.scale(0.3F, 0.3F, 0.3F);
+            }
         }
 
         /** The PA-melee arms pose from {@code ItemRenderPAMelee.renderOther}. */
