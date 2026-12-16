@@ -11,7 +11,7 @@ public class LiquefactorPartBlock extends OilMachinePartBlock {
         super(properties);
     }
 
-    @Override protected Block coreBlock() { return LiquefactorRegistration.MACHINE_LIQUEFACTOR.get(); }
+    @Override public Block coreBlock() { return LiquefactorRegistration.MACHINE_LIQUEFACTOR.get(); }
     @Override protected Block partBlock() { return LiquefactorRegistration.MACHINE_LIQUEFACTOR_PART.get(); }
 
     @Override protected BlockEntity createPartEntity(BlockPos pos, BlockState state) {

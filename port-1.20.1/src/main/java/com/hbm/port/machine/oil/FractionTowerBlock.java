@@ -1,6 +1,8 @@
 package com.hbm.port.machine.oil;
 
 import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import java.util.HashSet;
 import java.util.Set;
@@ -39,8 +41,13 @@ import net.minecraft.world.phys.BlockHitResult;
  * fractioning tower three blocks below refuses the change with a red chat message. The look-overlay
  * tank display and the TESR model are not ported; the core renders as the steel cube.</p>
  */
-public class FractionTowerBlock extends BaseEntityBlock {
+public class FractionTowerBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {2, 0, 1, 1, 1, 1}} with {@code getOffset() 1}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 1, 1, 1, 1}, 1);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return FractionRegistration.MACHINE_FRACTION_TOWER_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public FractionTowerBlock(Properties properties) {

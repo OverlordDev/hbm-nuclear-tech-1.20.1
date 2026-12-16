@@ -1,5 +1,7 @@
 package com.hbm.port.machine.turbine;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -31,8 +33,13 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
  * the turbine audio loop are also out of scope; the in-world appearance is the static
  * {@code block_steel} cube.</p>
  */
-public class IndustrialTurbineBlock extends BaseEntityBlock {
+public class IndustrialTurbineBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {2, 0, 3, 3, 1, 1}} with {@code getOffset() 3}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 3, 3, 1, 1}, 3);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return TurbineRegistration.MACHINE_INDUSTRIAL_TURBINE_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public IndustrialTurbineBlock(Properties properties) {

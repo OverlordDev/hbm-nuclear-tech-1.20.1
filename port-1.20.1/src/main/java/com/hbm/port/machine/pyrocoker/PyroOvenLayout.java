@@ -11,8 +11,8 @@ import net.minecraft.world.level.Level;
  *
  * <p>{@code getDimensions()} is {@code {2, 0, 3, 3, 2, 2}} with placement offset 3: the core sits
  * three blocks behind the clicked anchor, the footprint is a 5 x 7 base and the box is three blocks
- * tall, 105 cells. All four horizontal extents are symmetric about the core, so the rotated
- * {@code fillSpace} volume is the same for every facing.</p>
+ * tall, 105 cells. The extents are symmetric about the core, but {@code fillSpace} still rotates
+ * the box: EAST/WEST facings transpose the 5 x 7 base to 7 x 5 (dummyable2).</p>
  *
  * <p>The ports come from {@code TileEntityMachinePyroOven.getPorts()}: five cells two blocks along
  * {@code rot = dir.getRotation(DOWN)} (counter-clockwise in 1.20 terms, i.e.
@@ -43,19 +43,25 @@ final class PyroOvenLayout {
         return anchor.relative(facing.getOpposite(), OFFSET);
     }
 
-    /** Every cell of the 5 x 7 x 3 box around the core, core first. */
-    static List<BlockPos> occupiedPositions(BlockPos core) {
+    /** Every cell of the rotated 5 x 7 x 3 box around the core, core first. */
+    static List<BlockPos> occupiedPositions(BlockPos core, Direction facing) {
+        int[] rot = com.hbm.port.api.multiblock.MultiblockShape.rotate(DIMENSIONS, facing);
         List<BlockPos> result = new ArrayList<>(VOLUME);
         result.add(core);
-        for (int y = 0; y <= HEIGHT; y++) {
-            for (int x = -RADIUS_X; x <= RADIUS_X; x++) {
-                for (int z = -RADIUS_Z; z <= RADIUS_Z; z++) {
+        for (int y = -rot[1]; y <= rot[0]; y++) {
+            for (int x = -rot[4]; x <= rot[5]; x++) {
+                for (int z = -rot[2]; z <= rot[3]; z++) {
                     BlockPos pos = core.offset(x, y, z);
                     if (!pos.equals(core)) result.add(pos);
                 }
             }
         }
         return List.copyOf(result);
+    }
+
+    /** SOUTH-authored box (identity rotation); kept for the slice tests that build facing SOUTH. */
+    static List<BlockPos> occupiedPositions(BlockPos core) {
+        return occupiedPositions(core, Direction.SOUTH);
     }
 
     /** {@code TileEntityMachinePyroOven.getPorts()}, in declaration order. */
@@ -85,8 +91,8 @@ final class PyroOvenLayout {
      * Port of {@code MultiblockHandlerXR.checkSpace}: every cell except the clicked anchor must be
      * replaceable. The anchor is skipped because the item is about to replace it.
      */
-    static boolean canPlace(Level level, BlockPos core, BlockPos anchor) {
-        for (BlockPos pos : occupiedPositions(core)) {
+    static boolean canPlace(Level level, BlockPos core, BlockPos anchor, Direction facing) {
+        for (BlockPos pos : occupiedPositions(core, facing)) {
             if (pos.equals(anchor)) continue;
             if (level.isOutsideBuildHeight(pos) || !level.hasChunkAt(pos) || !level.getWorldBorder().isWithinBounds(pos)) return false;
             if (!level.getBlockState(pos).canBeReplaced()) return false;

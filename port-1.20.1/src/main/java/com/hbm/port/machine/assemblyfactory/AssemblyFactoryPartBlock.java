@@ -1,12 +1,16 @@
 package com.hbm.port.machine.assemblyfactory;
 
+import com.hbm.port.api.multiblock.IDummyPart;
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -22,7 +26,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * the original {@code MachineAssemblyFactory.fillSpace} upgraded exactly the {@code purex} ring cells
  * to {@code TileEntityProxyDyn}.
  */
-public class AssemblyFactoryPartBlock extends BaseEntityBlock {
+public class AssemblyFactoryPartBlock extends BaseEntityBlock implements IDummyPart {
     public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 4);
     public static final IntegerProperty DY = IntegerProperty.create("dy", 0, 2);
     public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 4);
@@ -45,6 +49,26 @@ public class AssemblyFactoryPartBlock extends BaseEntityBlock {
 
     public static BlockPos core(BlockPos pos, BlockState state) {
         return pos.offset(2 - state.getValue(DX), -state.getValue(DY), 2 - state.getValue(DZ));
+    }
+
+    @Override public BlockPos coreOf(BlockPos pos, BlockState state) { return core(pos, state); }
+
+    @Override public Block coreBlock() { return AssemblyFactoryRegistration.MACHINE_ASSEMBLY_FACTORY.get(); }
+
+    @Override public boolean isExtra(BlockState state) { return state.getValue(PORT); }
+
+    /** {@code BlockDummyable.onNeighborBlockChange}: an orphan shell removes itself. */
+    @Override public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
+        MultiblockHelper.destroyIfOrphan(level, pos, this);
+    }
+
+    @Override public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, false) : 0;
+    }
+
+    @Override public int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, true) : 0;
     }
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {

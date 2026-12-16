@@ -1,5 +1,7 @@
 package com.hbm.port.machine.orbusprecass;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -50,8 +52,13 @@ import net.minecraftforge.network.NetworkHooks;
  * not ported; the core renders the steel cube. The tank contents survive breaking because the drop
  * keeps the block entity tag through the loot table's {@code copy_nbt} function.</p>
  */
-public class OrbusBlock extends BaseEntityBlock implements IPersistentInfoProvider {
+public class OrbusBlock extends BaseEntityBlock implements IPersistentInfoProvider, IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {4, 0, 2, 1, 2, 1}} with {@code getOffset() 1}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{4, 0, 2, 1, 2, 1}, 1);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return OrbusPrecassRegistration.ORBUS_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public OrbusBlock(Properties properties) {

@@ -1,5 +1,7 @@
 package com.hbm.port.machine.cyclotron;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -40,8 +42,13 @@ import net.minecraftforge.network.NetworkHooks;
  * installed. The original TESR model is replaced by the flat core texture; see
  * {@code merge/cyclotron/NOTES.md}.</p>
  */
-public class CyclotronBlock extends BaseEntityBlock {
+public class CyclotronBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {2, 0, 2, 2, 2, 2}} with {@code getOffset() 2}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 2, 2, 2, 2}, 2);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return CyclotronRegistration.MACHINE_CYCLOTRON_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public CyclotronBlock(Properties properties) {

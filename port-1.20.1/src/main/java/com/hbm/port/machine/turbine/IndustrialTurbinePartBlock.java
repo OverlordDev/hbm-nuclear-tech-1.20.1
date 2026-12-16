@@ -1,5 +1,8 @@
 package com.hbm.port.machine.turbine;
 
+import com.hbm.port.api.multiblock.IDummyPart;
+import com.hbm.port.block.multiblock.MultiblockHelper;
+import net.minecraft.core.Direction;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
@@ -20,7 +23,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * original {@code TileEntityProxyCombo().fluid().power()} created by {@code makeExtra}; every
  * other shell has no block entity and therefore cannot be used as a port.
  */
-public class IndustrialTurbinePartBlock extends BaseEntityBlock {
+public class IndustrialTurbinePartBlock extends BaseEntityBlock implements IDummyPart {
     public static final IntegerProperty DX = IntegerProperty.create("dx", 0, TurbineLayout.DEPTH * 2);
     public static final IntegerProperty DY = IntegerProperty.create("dy", 0, TurbineLayout.HEIGHT);
     public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, TurbineLayout.DEPTH * 2);
@@ -44,6 +47,26 @@ public class IndustrialTurbinePartBlock extends BaseEntityBlock {
 
     public static BlockPos core(BlockPos pos, BlockState state) {
         return pos.offset(TurbineLayout.DEPTH - state.getValue(DX), -state.getValue(DY), TurbineLayout.DEPTH - state.getValue(DZ));
+    }
+
+    @Override public BlockPos coreOf(BlockPos pos, BlockState state) { return core(pos, state); }
+
+    @Override public Block coreBlock() { return TurbineRegistration.MACHINE_INDUSTRIAL_TURBINE.get(); }
+
+    @Override public boolean isExtra(BlockState state) { return state.getValue(PORT); }
+
+    /** {@code BlockDummyable.onNeighborBlockChange}: an orphan shell removes itself. */
+    @Override public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
+        MultiblockHelper.destroyIfOrphan(level, pos, this);
+    }
+
+    @Override public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, false) : 0;
+    }
+
+    @Override public int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, true) : 0;
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {

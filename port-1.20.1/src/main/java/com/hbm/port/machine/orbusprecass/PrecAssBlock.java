@@ -1,5 +1,7 @@
 package com.hbm.port.machine.orbusprecass;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -37,8 +39,13 @@ import net.minecraftforge.network.NetworkHooks;
  * <p>The original TESR with the rotating ring, arms and strikers is not ported; the core renders
  * the steel cube and the animation state is omitted.</p>
  */
-public class PrecAssBlock extends BaseEntityBlock {
+public class PrecAssBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code MachineAssemblyMachine.getDimensions() {2, 0, 1, 1, 1, 1}} with {@code getOffset() 1}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 1, 1, 1, 1}, 1);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return OrbusPrecassRegistration.PRECASS_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public PrecAssBlock(Properties properties) {
