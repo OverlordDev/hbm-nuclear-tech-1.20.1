@@ -2,6 +2,7 @@ package com.hbm.port.machine.industrial;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -16,8 +17,7 @@ import net.minecraft.world.item.ItemStack;
  * and the four 64,000/64,000/24,000/24,000 mB gauges at (35, 18), (53, 18), (125, 18) and
  * (143, 18), each 16 x 52.
  *
- * <p>The original renders the fluid texture atlas inside the gauges; the port fills them with the
- * tank's fluid colour, like the other ported machine screens. The original power bar arithmetic is
+ * <p>The original renders the fluid texture atlas inside the gauges; the port draws the atlas tiles. The original power bar arithmetic is
  * {@code power * 54 / maxPower}, which can exceed the 52-pixel sprite by two pixels; the port keeps
  * the 54-based value for the tooltip ratio but clamps the drawn sprite to 52 pixels. The empty
  * catalyst slot shows the original ghost catalytic converter with its item tooltip.</p>
@@ -57,11 +57,8 @@ public class HydrotreaterScreen extends AbstractContainerScreen<HydrotreaterMenu
     }
 
     private void drawTank(GuiGraphics graphics, int x, int y, int height, int fill, int capacity, int typeId) {
-        int bar = (int) Math.min(height, Math.max(0L, (long) fill * height / Math.max(1, capacity)));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + y + height - bar, this.leftPos + x + 16, this.topPos + y + height,
-                0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + y, 16, height);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

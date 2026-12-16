@@ -2,6 +2,8 @@ package com.hbm.port.machine.zirnox;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
@@ -71,17 +73,15 @@ public class ZirnoxScreen extends AbstractContainerScreen<ZirnoxMenu> {
             graphics.blit(TEXTURE, this.leftPos + 157, this.topPos + 26, 230, 0, 16, 16);
         }
 
-        this.drawInfoIcon(graphics, 36, 0xFF3AA0C8, "i");
-        this.drawInfoIcon(graphics, 52, 0xFFC89A3A, "i");
-        if (this.menu.waterFill() <= 0) this.drawInfoIcon(graphics, 68, 0xFFC83A3A, "!");
-        if (this.menu.carbonDioxideFill() <= 4000) this.drawInfoIcon(graphics, 84, 0xFFC83A3A, "!");
+        GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 36, 2);
+        GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 52, 3);
+        if (this.menu.waterFill() <= 0) GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 68, 6);
+        if (this.menu.carbonDioxideFill() <= 4000) GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 84, 6);
     }
 
     private void drawTankBar(GuiGraphics graphics, int x, int y, int fill, int capacity, int typeId) {
-        int width = (int) Math.min(TANK_WIDTH, Math.max(0L, (long) fill * TANK_WIDTH / Math.max(1, capacity)));
-        if (width <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + y, this.leftPos + x + width, this.topPos + y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawHorizontalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     /** The original {@code GUIElements.drawSmoothGauge} needle, drawn as a one-pixel line. */
@@ -95,12 +95,6 @@ public class ZirnoxScreen extends AbstractContainerScreen<ZirnoxMenu> {
         graphics.fill(this.leftPos + centerX - 1, this.topPos + centerY - 1, this.leftPos + centerX + 2, this.topPos + centerY + 2, color);
     }
 
-    private void drawInfoIcon(GuiGraphics graphics, int y, int color, String glyph) {
-        int x = this.leftPos - 16;
-        int top = this.topPos + y;
-        graphics.fill(x, top, x + 16, top + 16, 0xAA000000 | color);
-        graphics.drawString(this.font, glyph, x + 6, top + 4, 0xFFFFFFFF, false);
-    }
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
         if (button == 0) {

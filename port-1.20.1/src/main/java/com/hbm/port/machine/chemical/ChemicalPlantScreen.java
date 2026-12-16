@@ -2,6 +2,7 @@ package com.hbm.port.machine.chemical;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.machine.assembly.BlueprintItem;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -21,7 +22,7 @@ import net.minecraft.world.level.Level;
  * (152, 18) 16 x 61, the 70 px progress bar at (62, 126) and the two status LEDs at (51, 121).
  *
  * <p>The original renders the fluid texture atlas inside the gauges and opens the global recipe
- * selector; the port fills the gauges with the tank's fluid colour and cycles the ported recipes
+ * selector; the port draws the atlas tiles and cycles the ported recipes
  * with a button at the original selector position, like the assembly machine screen. Ghost recipe
  * icons inside empty slots are not drawn.</p>
  */
@@ -101,11 +102,8 @@ public class ChemicalPlantScreen extends AbstractContainerScreen<ChemicalPlantMe
     }
 
     private void drawTank(GuiGraphics graphics, int x, int fill, int typeId) {
-        int bar = (int) Math.min(TANK_HEIGHT, Math.max(0L, (long) fill * TANK_HEIGHT / ChemicalPlantEntity.TANK_CAPACITY));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + TANK_Y + TANK_HEIGHT - bar,
-                this.leftPos + x + 16, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, ChemicalPlantEntity.TANK_CAPACITY,
+                this.leftPos + x, this.topPos + TANK_Y, 16, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

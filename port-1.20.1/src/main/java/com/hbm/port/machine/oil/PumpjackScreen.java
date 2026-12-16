@@ -1,6 +1,8 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -53,15 +55,13 @@ public class PumpjackScreen extends AbstractContainerScreen<PumpjackMenu> {
         // The original covers the unused third tank column when tanks.length < 3.
         graphics.blit(TEXTURE, this.leftPos + 48, this.topPos + 44, 200, 0, 18, 34);
 
-        drawTank(graphics, OIL_X, this.menu.oilFill(), this.menu.oilCapacity(), HbmFluids.OIL.getColor());
-        drawTank(graphics, GAS_X, this.menu.gasFill(), this.menu.gasCapacity(), HbmFluids.GAS.getColor());
+        drawTank(graphics, OIL_X, this.menu.oilFill(), this.menu.oilCapacity(), HbmFluids.OIL);
+        drawTank(graphics, GAS_X, this.menu.gasFill(), this.menu.gasCapacity(), HbmFluids.GAS);
     }
 
-    private void drawTank(GuiGraphics graphics, int x, int fill, int capacity, int color) {
-        int height = (int) Math.min(TANK_HEIGHT, Math.max(0, fill * (long) TANK_HEIGHT / Math.max(1, capacity)));
-        if (height <= 0) return;
-        int top = this.topPos + TANK_Y + TANK_HEIGHT - height;
-        graphics.fill(this.leftPos + x, top, this.leftPos + x + TANK_WIDTH, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | color);
+    private void drawTank(GuiGraphics graphics, int x, int fill, int capacity, HbmFluid fluid) {
+        FluidGuiRenderer.drawVerticalTank(graphics, fluid, fill, capacity,
+                this.leftPos + x, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

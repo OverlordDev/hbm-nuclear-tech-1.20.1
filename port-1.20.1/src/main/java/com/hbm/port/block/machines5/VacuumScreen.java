@@ -1,5 +1,6 @@
 package com.hbm.port.block.machines5;
 
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -38,8 +39,8 @@ public final class VacuumScreen extends AbstractContainerScreen<VacuumMenu> {
         g.blit(GUI, leftPos + 26, topPos + 70 - j, 176, 52 - j, 16, j);
         for (int i = 0; i < X.length; i++) {
             var tank = m.tanks[i];
-            int height = tank.getFill() * 52 / tank.getMaxFill();
-            g.fill(leftPos + X[i], topPos + 70 - height, leftPos + X[i] + 16, topPos + 70, 0xff000000 | tank.getTankType().getColor());
+            FluidGuiRenderer.drawVerticalTank(g, tank.getTankType(), tank.getFill(), tank.getMaxFill(),
+                    leftPos + X[i], topPos + 18, 16, 52);
         }
     }
 

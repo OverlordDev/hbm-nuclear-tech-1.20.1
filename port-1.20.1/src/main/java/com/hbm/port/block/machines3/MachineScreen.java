@@ -1,6 +1,7 @@
 package com.hbm.port.block.machines3;
 
 import com.hbm.port.fluid.HbmFluidTank;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -61,8 +62,8 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     }
 
     private void tank(GuiGraphics g, HbmFluidTank tank, int x, int y, int w, int h) {
-        int fill = tank.getFill() * h / tank.getMaxFill();
-        g.fill(leftPos + x, topPos + y + h - fill, leftPos + x + w, topPos + y + h, 0xff000000 | tank.getTankType().getColor());
+        if (machine.mill) FluidGuiRenderer.drawHorizontalTank(g, tank.getTankType(), tank.getFill(), tank.getMaxFill(), leftPos + x, topPos + y, w, h);
+        else FluidGuiRenderer.drawVerticalTank(g, tank.getTankType(), tank.getFill(), tank.getMaxFill(), leftPos + x, topPos + y, w, h);
     }
 
     @Override public void render(GuiGraphics g, int x, int y, float partial) {

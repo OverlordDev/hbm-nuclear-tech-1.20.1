@@ -2,6 +2,7 @@ package com.hbm.port.machine.cyclotron;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -21,7 +22,7 @@ import net.minecraft.world.level.Level;
  * recipe icon at (8, 126).
  *
  * <p>The original opens the global recipe selector; the port cycles the ported recipes with a
- * button at the same selector position and fills the gauges with the tank colour, like the
+ * button at the same selector position and draws the atlas tiles, like the
  * chemical plant screen.</p>
  */
 public class PurexScreen extends AbstractContainerScreen<PurexMenu> {
@@ -100,11 +101,8 @@ public class PurexScreen extends AbstractContainerScreen<PurexMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int tank, int x, int bottom) {
-        int fill = this.menu.tankFill(tank);
-        int bar = (int) Math.min(TANK_HEIGHT, Math.max(0L, (long) fill * TANK_HEIGHT / PurexEntity.TANK_CAPACITY));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId(tank));
-        graphics.fill(this.leftPos + x, this.topPos + bottom - bar, this.leftPos + x + 16, this.topPos + bottom, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId(tank)), this.menu.tankFill(tank),
+                PurexEntity.TANK_CAPACITY, this.leftPos + x, this.topPos + bottom - TANK_HEIGHT, 16, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

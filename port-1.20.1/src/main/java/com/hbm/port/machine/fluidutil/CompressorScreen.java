@@ -1,6 +1,7 @@
 package com.hbm.port.machine.fluidutil;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -62,11 +63,8 @@ public class CompressorScreen extends AbstractContainerScreen<CompressorMenu> {
 
     /** The original {@code renderTank}: a bottom-up coloured column. */
     private void drawTank(GuiGraphics graphics, int x, int fill, int typeId) {
-        int height = fill * TANK_HEIGHT / Math.max(1, this.menu.tankCapacity());
-        if (height <= 0) return;
-        int color = 0xFF000000 | HbmFluids.fromId(typeId).getColor();
-        int top = this.topPos + TANK_BOTTOM - height;
-        graphics.fill(this.leftPos + x, top, this.leftPos + x + TANK_WIDTH, this.topPos + TANK_BOTTOM, color);
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, this.menu.tankCapacity(),
+                this.leftPos + x, this.topPos + TANK_TOP, TANK_WIDTH, TANK_HEIGHT);
     }
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {

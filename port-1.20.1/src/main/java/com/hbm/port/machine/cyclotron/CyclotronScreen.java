@@ -2,6 +2,7 @@ package com.hbm.port.machine.cyclotron;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -12,11 +13,11 @@ import net.minecraft.world.entity.player.Inventory;
 /**
  * Port of {@code com.hbm.inventory.gui.GUIMachineCyclotron}: the original 190 x 215
  * {@code textures/gui/machine/gui_cyclotron.png}, the 63 px energy bar at (168, 18), the 34 x 34
- * progress bar at (48, 27), the activity LED at (172, 4) and the three gauges at (11, 88) 34 x 7,
- * (11, 97) 34 x 7 and (107, 97) 34 x 16.
+ * progress bar at (48, 27), the activity LED at (172, 4) and the three horizontal gauges at
+ * (11, 81) 34 x 7, (11, 90) 34 x 7 and (107, 81) 34 x 16 (original bottom edges 88/97/97).
  *
- * <p>The original draws the fluid atlas inside the gauges; the port fills them with the tank colour,
- * like the chemical plant screen. The upgrade info panel is not drawn because the upgrade info
+ * <p>The original draws the fluid atlas inside the gauges; the port draws the atlas tiles
+ * (horizontal, orientation 1), like the chemical plant screen. The upgrade info panel is not drawn because the upgrade info
  * provider is not ported.</p>
  */
 public class CyclotronScreen extends AbstractContainerScreen<CyclotronMenu> {
@@ -58,19 +59,15 @@ public class CyclotronScreen extends AbstractContainerScreen<CyclotronMenu> {
         if (progress > 0) graphics.blit(TEXTURE, this.leftPos + PROGRESS_X, this.topPos + PROGRESS_Y, 206, 0, progress, PROGRESS_HEIGHT);
         if (progress > 0) graphics.blit(TEXTURE, this.leftPos + LED_X, this.topPos + LED_Y, 190, 63, 9, 12);
 
-        this.drawTank(graphics, 0, 11, 88, 34, 7);
-        this.drawTank(graphics, 1, 11, 97, 34, 7);
-        this.drawTank(graphics, 2, 107, 97, 34, 16);
+        this.drawTank(graphics, 0, 11, 81, 34, 7);
+        this.drawTank(graphics, 1, 11, 90, 34, 7);
+        this.drawTank(graphics, 2, 107, 81, 34, 16);
     }
 
     /** Coloured gauge fill; the original stretches the fluid atlas over the same rectangle. */
     private void drawTank(GuiGraphics graphics, int tank, int x, int y, int width, int height) {
-        int fill = this.menu.tankFill(tank);
-        int capacity = this.menu.tankCapacity(tank);
-        int bar = (int) Math.min(width, capacity <= 0 ? 0 : (long) fill * width / capacity);
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId(tank));
-        graphics.fill(this.leftPos + x, this.topPos + y, this.leftPos + x + bar, this.topPos + y + height, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawHorizontalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId(tank)), this.menu.tankFill(tank),
+                this.menu.tankCapacity(tank), this.leftPos + x, this.topPos + y, width, height);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -80,9 +77,9 @@ public class CyclotronScreen extends AbstractContainerScreen<CyclotronMenu> {
         if (this.isHovering(POWER_X, POWER_Y, 16, POWER_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(this.font, Component.literal(this.menu.power() + "/" + this.menu.maxPower() + " HE"), mouseX, mouseY);
         } else {
-            this.tankTooltip(graphics, 0, 11, 88, 34, 7, mouseX, mouseY);
-            this.tankTooltip(graphics, 1, 11, 97, 34, 7, mouseX, mouseY);
-            this.tankTooltip(graphics, 2, 107, 97, 34, 16, mouseX, mouseY);
+            this.tankTooltip(graphics, 0, 11, 81, 34, 7, mouseX, mouseY);
+            this.tankTooltip(graphics, 1, 11, 90, 34, 7, mouseX, mouseY);
+            this.tankTooltip(graphics, 2, 107, 81, 34, 16, mouseX, mouseY);
         }
         this.renderTooltip(graphics, mouseX, mouseY);
     }

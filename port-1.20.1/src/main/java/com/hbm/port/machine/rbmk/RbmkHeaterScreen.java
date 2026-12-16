@@ -2,6 +2,7 @@ package com.hbm.port.machine.rbmk;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -40,11 +41,8 @@ public class RbmkHeaterScreen extends AbstractContainerScreen<RbmkHeaterMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int x, int fill, int max, int typeId) {
-        int height = (int) Mth.clamp((long) fill * TANK_HEIGHT / Math.max(1, max), 0, TANK_HEIGHT);
-        if (height <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + TANK_BOTTOM - height,
-                this.leftPos + x + 16, this.topPos + TANK_BOTTOM, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, max,
+                this.leftPos + x, this.topPos + TANK_BOTTOM - TANK_HEIGHT, 14, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

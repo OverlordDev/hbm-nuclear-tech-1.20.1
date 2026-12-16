@@ -1,6 +1,7 @@
 package com.hbm.port.machine.storage;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -13,8 +14,8 @@ import net.minecraft.world.entity.player.Inventory;
  * level gauge at (71, 17) and the single 18 x 18 mode button at (151, 34), whose sprite is
  * selected from the texture's x = 176 column by the current mode.
  *
- * <p>The original draws the fluid texture atlas and the hazard label of the fluid; the port uses
- * a flat tint fill and puts the fluid name under the gauge and in the hover tooltip. All values
+ * <p>The original draws the fluid texture atlas and the hazard label of the fluid; the port draws
+ * the atlas tiles, puts the fluid name under the gauge and in the hover tooltip. All values
  * come from the split {@code ContainerData} words, so the 256,000 mB range is exact.</p>
  */
 public class MachineFluidTankScreen extends AbstractContainerScreen<MachineFluidTankMenu> {
@@ -45,12 +46,8 @@ public class MachineFluidTankScreen extends AbstractContainerScreen<MachineFluid
         int mode = Math.max(0, Math.min(MachineFluidTankEntity.MODES - 1, this.menu.mode()));
         graphics.blit(TEXTURE, this.leftPos + 151, this.topPos + 34, 176, mode * 18, 18, 18);
 
-        int capacity = Math.max(1, this.menu.capacity());
-        int height = Math.round(Math.max(0, Math.min(capacity, this.menu.fill())) * (float) GAUGE_HEIGHT / capacity);
-        if (height > 0) {
-            int top = this.topPos + GAUGE_Y + GAUGE_HEIGHT - height;
-            graphics.fill(this.leftPos + GAUGE_X, top, this.leftPos + GAUGE_X + GAUGE_WIDTH, this.topPos + GAUGE_Y + GAUGE_HEIGHT, 0xFF000000 | this.menu.color());
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.fluidId()), this.menu.fill(),
+                this.menu.capacity(), this.leftPos + GAUGE_X, this.topPos + GAUGE_Y, GAUGE_WIDTH, GAUGE_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

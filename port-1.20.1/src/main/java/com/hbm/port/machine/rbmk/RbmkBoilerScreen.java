@@ -13,7 +13,8 @@ import net.minecraft.world.entity.player.Inventory;
 /**
  * Port of {@code GUIRBMKBoiler}: 176 x 186, feed gauge at (126, 24, 14, 58), steam gauge at
  * (91, 43, 4, 22), steam-type marker at (36, 24, 14, 58) and the compressor button at
- * (33, 21, 20, 64). Tanks are colour fills instead of the 1.7.10 fluid atlas.
+ * (33, 21, 20, 64). The feed/steam gauges are the original gui_rbmk_boiler texture strips,
+ * exactly as in GUIRBMKBoiler (no fluid atlas there either).
  */
 public class RbmkBoilerScreen extends AbstractContainerScreen<RbmkBoilerMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/reactors/gui_rbmk_boiler.png");
@@ -39,15 +40,15 @@ public class RbmkBoilerScreen extends AbstractContainerScreen<RbmkBoilerMenu> {
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
 
-        HbmFluid feed = HbmFluids.WATER;
         int feedHeight = (int) Mth.clamp((long) this.menu.feedFill() * FEED_HEIGHT / Math.max(1, this.menu.feedMax()), 0, FEED_HEIGHT);
-        if (feedHeight > 0) graphics.fill(this.leftPos + FEED_X, this.topPos + FEED_BOTTOM - feedHeight,
-                this.leftPos + FEED_X + 14, this.topPos + FEED_BOTTOM, 0xFF000000 | feed.getColor());
+        if (feedHeight > 0) graphics.blit(TEXTURE, this.leftPos + FEED_X, this.topPos + FEED_BOTTOM - feedHeight,
+                176, FEED_HEIGHT - feedHeight, 14, feedHeight);
 
         int steamHeight = Math.round(this.menu.steamScaled() * (float) STEAM_HEIGHT / 1_000F);
-        HbmFluid steam = HbmFluids.fromId(this.menu.steamType());
-        if (steamHeight > 0) graphics.fill(this.leftPos + STEAM_X, this.topPos + STEAM_BOTTOM - steamHeight,
-                this.leftPos + STEAM_X + 4, this.topPos + STEAM_BOTTOM, 0xFF000000 | steam.getColor());
+        if (steamHeight > 0) steamHeight++;
+        if (steamHeight > STEAM_HEIGHT) steamHeight++;
+        if (steamHeight > 0) graphics.blit(TEXTURE, this.leftPos + STEAM_X, this.topPos + STEAM_BOTTOM - steamHeight,
+                190, 24 - steamHeight, 4, steamHeight);
 
         int type = this.menu.steamType();
         int offset = type == HbmFluids.STEAM.getId() ? 0 : type == HbmFluids.HOTSTEAM.getId() ? 1

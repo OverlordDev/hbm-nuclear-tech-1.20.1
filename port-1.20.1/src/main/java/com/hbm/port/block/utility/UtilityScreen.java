@@ -2,6 +2,7 @@ package com.hbm.port.block.utility;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.api.fluid.trait.FT_Flammable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -68,7 +69,7 @@ public final class UtilityScreen extends AbstractContainerScreen<UtilityMenu> {
         }
     }
     private void gauge(GuiGraphics g, int x, int bottom, int fill, int max, HbmFluid type) {
-        if (fill > 0) g.fill(x, bottom - 52 * fill / max, x + 16, bottom, 0xff000000 | type.getColor());
+        FluidGuiRenderer.drawVerticalTank(g, type, fill, max, x, bottom - 52, 16, 52);
     }
     @Override public void render(GuiGraphics g, int x, int y, float tick) {
         renderBackground(g);

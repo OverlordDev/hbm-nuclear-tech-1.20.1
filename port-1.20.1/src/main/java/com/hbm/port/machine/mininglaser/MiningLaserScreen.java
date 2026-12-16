@@ -2,6 +2,7 @@ package com.hbm.port.machine.mininglaser;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -18,7 +19,7 @@ import net.minecraft.world.entity.player.Inventory;
  * (35, 72) and the scan width number at (43, 26).
  *
  * <p>The original drew the fluid atlas inside the gauge and an upgrade info panel at (87, 31);
- * the port fills the gauge with the tank colour, like the other ported screens, and omits the
+ * the port draws the atlas tiles and omits the
  * info panel because the upgrade info provider is not ported.</p>
  */
 public class MiningLaserScreen extends AbstractContainerScreen<MiningLaserMenu> {
@@ -72,13 +73,8 @@ public class MiningLaserScreen extends AbstractContainerScreen<MiningLaserMenu> 
             graphics.blit(TEXTURE, this.leftPos + BUTTON_X, this.topPos + BUTTON_Y, 200, 0, BUTTON_SIZE, BUTTON_SIZE);
         }
 
-        int fill = this.menu.tankCapacity() <= 0 ? 0
-                : (int) Math.min(TANK_HEIGHT, (long) this.menu.tankFill() * TANK_HEIGHT / this.menu.tankCapacity());
-        if (fill > 0) {
-            HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId());
-            graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y + TANK_HEIGHT - fill,
-                    this.leftPos + TANK_X + TANK_WIDTH, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

@@ -36,11 +36,8 @@ public class RbmkOutgasserScreen extends AbstractContainerScreen<RbmkOutgasserMe
         if (progress > 0) graphics.blit(TEXTURE, this.leftPos + 82, this.topPos + 50, 176, 0, progress, 6);
 
         int gasHeight = (int) Mth.clamp((long) this.menu.gasScaled() * 42 / 1_000, 0, 42);
-        if (gasHeight > 0) {
-            HbmFluid gas = HbmFluids.fromId(this.menu.gasType());
-            graphics.fill(this.leftPos + 115, this.topPos + 66 - gasHeight,
-                    this.leftPos + 125, this.topPos + 66, 0xFF000000 | gas.getColor());
-        }
+        if (gasHeight > 0) graphics.blit(TEXTURE, this.leftPos + 115, this.topPos + 66 - gasHeight,
+                188, 42 - gasHeight, 10, gasHeight);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

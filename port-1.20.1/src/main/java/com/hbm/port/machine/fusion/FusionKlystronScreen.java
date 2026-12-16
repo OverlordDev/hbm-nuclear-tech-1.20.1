@@ -1,7 +1,5 @@
 package com.hbm.port.machine.fusion;
 
-import com.hbm.port.api.fluid.HbmFluid;
-import com.hbm.port.api.fluid.HbmFluids;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
@@ -68,21 +66,33 @@ public class FusionKlystronScreen extends AbstractContainerScreen<FusionKlystron
         graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
 
         int energy = (int) Mth.clamp(this.menu.power() * 52L / Math.max(1L, this.menu.maxPower()), 0L, 52L);
-        if (energy > 0) graphics.fill(this.leftPos + 8, this.topPos + 70 - energy, this.leftPos + 24, this.topPos + 70, 0xFFA00000);
+        if (energy > 0) graphics.blit(TEXTURE, this.leftPos + 8, this.topPos + 70 - energy, 194, 52 - energy, 16, energy);
 
-        int air = (int) Mth.clamp((long) this.menu.airFill() * 52 / Math.max(1, this.menu.airCapacity()), 0, 52);
-        if (air > 0) {
-            HbmFluid fluid = HbmFluids.fromId(this.menu.airType());
-            graphics.fill(this.leftPos + 76, this.topPos + 71 + 52 - air, this.leftPos + 94, this.topPos + 71 + 52, 0xFF000000 | fluid.getColor());
-        }
+        double outputGauge = this.menu.outputTarget() <= 0 ? 0D : (double) this.menu.output() / (double) this.menu.outputTarget();
+        double airGauge = (double) this.menu.airFill() / Math.max(1, this.menu.airCapacity());
+        double powerGauge = FusionTorusEntity.getSpeedScaled(this.menu.maxPower(), this.menu.power());
+        drawNeedle(graphics, 52, 80, outputGauge);
+        drawNeedle(graphics, 88, 80, airGauge);
+        drawNeedle(graphics, 124, 80, powerGauge);
 
-        int output = this.menu.outputTarget() <= 0 ? 0
-                : (int) Mth.clamp(this.menu.output() * 52D / (double) this.menu.outputTarget(), 0D, 52D);
-        if (output > 0) graphics.fill(this.leftPos + 52, this.topPos + 80, this.leftPos + 52 + output, this.topPos + 88, 0xFFA00000);
+        led(graphics, 160, powerGauge >= 0.5D && this.menu.output() > 0, powerGauge > 0);
+        led(graphics, 170, airGauge >= 0.5D && this.menu.output() > 0, airGauge > 0);
+        led(graphics, 180, this.menu.output() >= this.menu.outputTarget() && this.menu.output() > 0, this.menu.output() > 0);
+    }
 
-        if (this.menu.output() > 0) {
-            graphics.fill(this.leftPos + 160, this.topPos + 71, this.leftPos + 168, this.topPos + 79, 0xFF00FF00);
-            graphics.fill(this.leftPos + 180, this.topPos + 71, this.leftPos + 188, this.topPos + 79, 0xFF00FF00);
+    private void led(GuiGraphics graphics, int x, boolean lit, boolean on) {
+        if (lit) graphics.blit(TEXTURE, this.leftPos + x, this.topPos + 71, 210, 8, 8, 8);
+        else if (on) graphics.blit(TEXTURE, this.leftPos + x, this.topPos + 71, 210, 0, 8, 8);
+    }
+
+    /** The original {@code GUIElements.drawSmoothGauge} needle (tip 5, back 2, side 1, colour 0xA00000). */
+    private void drawNeedle(GuiGraphics graphics, int centerX, int centerY, double progress) {
+        double clamped = Math.max(0D, Math.min(1D, progress));
+        double angle = Math.toRadians(-clamped * 270D - 45D);
+        for (int step = 1; step <= 5; step++) {
+            int x = centerX + (int) Math.round(Math.sin(angle) * step);
+            int y = centerY + (int) Math.round(Math.cos(angle) * step);
+            graphics.fill(this.leftPos + x, this.topPos + y, this.leftPos + x + 1, this.topPos + y + 1, 0xFFA00000);
         }
     }
 
@@ -94,12 +104,15 @@ public class FusionKlystronScreen extends AbstractContainerScreen<FusionKlystron
             graphics.renderComponentTooltip(this.font, List.of(Component.literal(
                     String.format(Locale.US, "%,d", this.menu.power()) + " / "
                             + String.format(Locale.US, "%,d", this.menu.maxPower()) + " HE")), mouseX, mouseY);
-        } else if (this.isHovering(76, 71, 18, 52, mouseX, mouseY)) {
+        } else if (this.isHovering(76, 71, 18, 18, mouseX, mouseY)) {
             graphics.renderComponentTooltip(this.font, List.of(Component.literal(
                     this.menu.airFill() + " / " + this.menu.airCapacity() + " mB")), mouseX, mouseY);
         } else if (this.isHovering(43, 71, 18, 18, mouseX, mouseY)) {
             graphics.renderComponentTooltip(this.font, List.of(Component.literal(
                     this.menu.output() + " / " + this.menu.outputTarget() + " KyU")), mouseX, mouseY);
+        } else if (this.isHovering(115, 71, 18, 18, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, List.of(Component.literal(
+                    this.menu.output() + "HE / " + this.menu.outputTarget() + "HE")), mouseX, mouseY);
         }
         this.renderTooltip(graphics, mouseX, mouseY);
     }

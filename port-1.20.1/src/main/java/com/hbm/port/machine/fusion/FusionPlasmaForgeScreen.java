@@ -2,6 +2,7 @@ package com.hbm.port.machine.fusion;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
@@ -51,11 +52,8 @@ public class FusionPlasmaForgeScreen extends AbstractContainerScreen<FusionPlasm
         int energy = (int) Mth.clamp(this.menu.power() * 62L / Math.max(1L, this.menu.maxPower()), 0L, 62L);
         if (energy > 0) graphics.fill(this.leftPos + 152, this.topPos + 80 - energy, this.leftPos + 168, this.topPos + 80, 0xFFA00000);
 
-        int fill = (int) Mth.clamp((long) this.menu.tankFill() * 52L / Math.max(1, FusionPlasmaForgeEntity.TANK_CAPACITY), 0L, 52L);
-        if (fill > 0) {
-            HbmFluid fluid = HbmFluids.fromId(this.menu.tankType());
-            graphics.fill(this.leftPos + 80, this.topPos + 18 + 52 - fill, this.leftPos + 96, this.topPos + 70, 0xFF000000 | fluid.getColor());
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankType()), this.menu.tankFill(),
+                FusionPlasmaForgeEntity.TANK_CAPACITY, this.leftPos + 80, this.topPos + 18, 16, 52);
 
         int progress = (int) Mth.clamp(this.menu.progress() * 42D, 0D, 42D);
         if (progress > 0) graphics.fill(this.leftPos + 62, this.topPos + 82, this.leftPos + 62 + progress, this.topPos + 96, 0xFFA00000);

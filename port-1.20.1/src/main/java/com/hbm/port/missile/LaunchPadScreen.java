@@ -1,6 +1,8 @@
 package com.hbm.port.missile;
 
 import net.minecraft.client.gui.GuiGraphics;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.api.fluid.HbmFluids;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -92,8 +94,8 @@ public class LaunchPadScreen extends AbstractContainerScreen<LaunchPadMenu> {
         }
 
         this.drawBar(graphics, 107, 36, 16, 52, this.menu.power(), this.menu.maxPower(), 0xFFB0B0B0);
-        this.drawBar(graphics, 125, 36, 16, 52, this.menu.fuelFill(), this.menu.fuelCapacity(), this.menu.fuelColor());
-        this.drawBar(graphics, 143, 36, 16, 52, this.menu.oxidizerFill(), this.menu.oxidizerCapacity(), this.menu.oxidizerColor());
+        this.drawTankBar(graphics, 125, 36, this.menu.fuelFill(), this.menu.fuelCapacity(), this.menu.fuelTypeId());
+        this.drawTankBar(graphics, 143, 36, this.menu.oxidizerFill(), this.menu.oxidizerCapacity(), this.menu.oxidizerTypeId());
 
         int fuel = this.menu.fuelState();
         int oxidizer = this.menu.oxidizerState();
@@ -101,6 +103,11 @@ public class LaunchPadScreen extends AbstractContainerScreen<LaunchPadMenu> {
                 fuel > 0 ? 0xFF00C000 : 0xFFFF4040);
         if (oxidizer != 0) graphics.fill(this.leftPos + 148, this.topPos + 23, this.leftPos + 154, this.topPos + 31,
                 oxidizer > 0 ? 0xFF00C000 : 0xFFFF4040);
+    }
+
+    private void drawTankBar(GuiGraphics graphics, int x, int y, int fill, int capacity, int typeId) {
+        graphics.fill(this.leftPos + x, this.topPos + y, this.leftPos + x + 16, this.topPos + y + 52, 0xFF202020);
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity, this.leftPos + x, this.topPos + y, 16, 52);
     }
 
     private void drawBar(GuiGraphics graphics, int x, int y, int width, int height, long fill, long capacity, int color) {

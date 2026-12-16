@@ -1,6 +1,7 @@
 package com.hbm.port.machine.powergen;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
@@ -59,12 +60,8 @@ public class TurbofanScreen extends AbstractContainerScreen<TurbofanMenu> {
 
         if (this.menu.showBlood()) this.gauge(graphics, this.leftPos + 97, this.topPos + 16, this.menu.bloodFill(), this.menu.bloodCapacity());
 
-        int fill = (int) Math.min(GAUGE_HEIGHT, Math.max(0L, (long) this.menu.tankFill() * GAUGE_HEIGHT / this.menu.tankCapacity()));
-        if (fill > 0) {
-            int color = HbmFluids.fromId(this.menu.tankTypeId()).getColor();
-            graphics.fill(this.leftPos + GAUGE_X, this.topPos + GAUGE_Y + GAUGE_HEIGHT - fill,
-                    this.leftPos + GAUGE_X + GAUGE_WIDTH, this.topPos + GAUGE_Y + GAUGE_HEIGHT, 0xFF000000 | color);
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + GAUGE_X, this.topPos + GAUGE_Y, GAUGE_WIDTH, GAUGE_HEIGHT);
     }
 
     /** {@code GUIElements.renderGauge(Gauge.ROUND_SMALL, ...)}: one 18 x 18 frame of the strip. */

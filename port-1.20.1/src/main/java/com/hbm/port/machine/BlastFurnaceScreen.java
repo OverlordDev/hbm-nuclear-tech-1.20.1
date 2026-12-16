@@ -18,11 +18,20 @@ public class BlastFurnaceScreen extends AbstractContainerScreen<BlastFurnaceMenu
         if (progress > 0) graphics.blit(TEXTURE, leftPos + 62, topPos + 106 - progress - fuel, 176, 102 - progress - fuel, 56, progress);
         if (fuel > 0) graphics.blit(TEXTURE, leftPos + 62, topPos + 106 - fuel, 176, 128 - fuel, 56, fuel);
         if (menu.speed() > 0) graphics.blit(TEXTURE, leftPos + 81, topPos + 64, 176, 0, 14, 14);
-        int air = Math.max(0, Math.min(10, menu.air() * 10 / BlastFurnaceProcess.MAX_AIR));
-        int flue = Math.max(0, Math.min(10, menu.flue() * 10 / BlastFurnaceProcess.MAX_FLUE));
-        if (air > 0) graphics.fill(leftPos + 32, topPos + 85 - air, leftPos + 37, topPos + 85, 0xffaa5555);
-        if (flue > 0) graphics.fill(leftPos + 32, topPos + 31 - flue, leftPos + 37, topPos + 31, 0xff555555);
+        drawNeedle(graphics, 34, 80, (double) menu.air() / BlastFurnaceProcess.MAX_AIR);
+        drawNeedle(graphics, 34, 26, (double) menu.flue() / BlastFurnaceProcess.MAX_FLUE);
     }
+    /** The original {@code GUIElements.drawSmoothGauge} needle (tip 5, back 2, side 1). */
+    private void drawNeedle(GuiGraphics graphics, int centerX, int centerY, double progress) {
+        double clamped = Math.max(0D, Math.min(1D, progress));
+        double angle = Math.toRadians(-clamped * 270D - 45D);
+        for (int step = 1; step <= 5; step++) {
+            int x = centerX + (int) Math.round(Math.sin(angle) * step);
+            int y = centerY + (int) Math.round(Math.cos(angle) * step);
+            graphics.fill(leftPos + x, topPos + y, leftPos + x + 1, topPos + y + 1, 0xFF800000);
+        }
+    }
+
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics); super.render(graphics, mouseX, mouseY, partialTick); renderTooltip(graphics, mouseX, mouseY);
     }

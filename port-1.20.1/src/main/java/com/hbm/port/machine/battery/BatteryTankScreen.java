@@ -1,6 +1,7 @@
 package com.hbm.port.machine.battery;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -32,12 +33,8 @@ public class BatteryTankScreen extends AbstractContainerScreen<BatteryTankMenu> 
         int mode = Math.max(0, Math.min(BatteryTankEntity.MODES - 1, this.menu.mode()));
         graphics.blit(TEXTURE, this.leftPos + 151, this.topPos + 34, 176, mode * 18, 18, 18);
 
-        int capacity = Math.max(1, this.menu.capacity());
-        int height = Math.round(Math.max(0, Math.min(capacity, this.menu.fill())) * 52F / capacity);
-        if (height > 0) {
-            graphics.fill(this.leftPos + 71, this.topPos + 69 - height, this.leftPos + 105, this.topPos + 69,
-                    0xFF000000 | this.menu.color());
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.fluidId()), this.menu.fill(),
+                this.menu.capacity(), this.leftPos + 71, this.topPos + 17, 34, 52);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
