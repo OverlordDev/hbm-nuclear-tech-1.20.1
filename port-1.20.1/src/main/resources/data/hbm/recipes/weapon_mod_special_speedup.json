@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PIP",
+    "WWW",
+    "PIP"
+  ],
+  "key": {
+    "P": {
+      "item": "hbm:plate_weaponsteel"
+    },
+    "I": {
+      "item": "hbm:ingot_gunmetal"
+    },
+    "W": {
+      "item": "hbm:wire_dense_gold"
+    }
+  },
+  "result": {
+    "item": "hbm:weapon_mod_special_speedup",
+    "count": 1
+  }
+}

@@ -18,7 +18,8 @@ import net.minecraft.world.item.ItemStack;
 public class MagazineBelt implements IMagazine {
     public static final String KEY_MAG_TYPE = "magtype";
 
-    public final List<BulletConfig> acceptedBullets = new ArrayList<>();
+    /* mutable like the original MagazineBelt.acceptedBullets, assigned by WeaponModCaliber */
+    public List<BulletConfig> acceptedBullets = new ArrayList<>();
 
     public MagazineBelt addConfigs(BulletConfig... configs) {
         for (BulletConfig config : configs) acceptedBullets.add(config);

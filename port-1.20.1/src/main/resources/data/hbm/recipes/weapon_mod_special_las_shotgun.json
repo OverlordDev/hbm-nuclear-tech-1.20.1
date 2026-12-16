@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "RCR",
+    "PPP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:ingots/hardplastic"
+    },
+    "R": {
+      "item": "hbm:crystal_redstone"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "result": {
+    "item": "hbm:weapon_mod_special_las_shotgun",
+    "count": 1
+  }
+}

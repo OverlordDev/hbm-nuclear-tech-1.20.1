@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DSD",
+    "PPP",
+    "DSD"
+  ],
+  "key": {
+    "D": {
+      "tag": "forge:ingots/plastic"
+    },
+    "P": {
+      "item": "hbm:wire_dense_gold"
+    },
+    "S": {
+      "item": "hbm:battery_pack_capacitor_gold"
+    }
+  },
+  "result": {
+    "item": "hbm:weapon_mod_special_engine_electric",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:plate_weaponsteel"
+    },
+    {
+      "tag": "forge:plates/cast_resistantalloy"
+    },
+    {
+      "item": "hbm:ducttape"
+    }
+  ],
+  "result": {
+    "item": "hbm:weapon_mod_generic_tcalloy_dura",
+    "count": 1
+  }
+}

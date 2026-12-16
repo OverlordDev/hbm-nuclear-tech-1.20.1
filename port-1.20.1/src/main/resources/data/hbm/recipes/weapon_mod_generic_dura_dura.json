@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:plate_gunmetal"
+    },
+    {
+      "item": "hbm:plate_cast_dura_steel"
+    },
+    {
+      "item": "hbm:ducttape"
+    }
+  ],
+  "result": {
+    "item": "hbm:weapon_mod_generic_dura_dura",
+    "count": 1
+  }
+}

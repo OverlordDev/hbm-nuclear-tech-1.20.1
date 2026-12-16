@@ -3,17 +3,46 @@ package com.hbm.port.weapon;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import com.hbm.port.weapon.ItemGunBase.LambdaContext;
+import com.hbm.port.weapon.mods.WeaponModManager;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Port of {@code com.hbm.items.weapon.sedna.Receiver}: the moving parts of a gun. The original had
- * one receiver per barrel/chamber; the B92 has a single receiver fed by its built-in energy store.
- *
- * <p>Damage stays in {@code baseDamage} and is multiplied by the ammo's {@code damageMult} and its
- * {@code dmgMin..dmgMax} roll, exactly like the Sedna fire path multiplied the receiver damage by
- * the bullet config's multiplier.</p>
+ * Port of {@code com.hbm.items.weapon.sedna.Receiver}: the moving parts of a gun. Every getter
+ * evaluates installed weapon mods with the original key names, so damage, delays, spreads,
+ * fire modes, magazines, sounds, fire hooks and recoil parameters change exactly as they did in
+ * 1.7.10.
  */
 public class Receiver {
+    public static final String F_BASEDAMAGE = "F_BASEDAMAGE";
+    public static final String I_DELAYAFTERFIRE = "I_DELAYAFTERFIRE";
+    public static final String I_DELAYAFTERDRYFIRE = "I_DELAYAFTERDRYFIRE";
+    public static final String I_ROUNDSPERCYCLE = "I_ROUNDSPERCYCLE";
+    public static final String F_SPLITPROJECTILES = "F_SPLITPROJECTILES";
+    public static final String F_SPREADINNATE = "F_SPREADINNATE";
+    public static final String F_SPREADAMMO = "F_SPREADAMMO";
+    public static final String F_SPREADHIPFIRE = "F_SPREADHIPFIRE";
+    public static final String F_SPREADDURABILITY = "F_SPREADDURABILITY";
+    public static final String B_REFIREONHOLD = "B_REFIREONHOLD";
+    public static final String B_REFIREAFTERDRY = "B_REFIREAFTERDRY";
+    public static final String B_DOESDRYFIRE = "B_DOESDRYFIRE";
+    public static final String B_DOESDRYFIREAFTERAUTO = "B_DOESDRYFIREAFTERAUTO";
+    public static final String B_RELOADONEMPTY = "B_RELOADONEMPTY";
+    public static final String I_RELOADBEGINDURATION = "I_RELOADBEGINDURATION";
+    public static final String I_RELOADCYCLEDURATION = "I_RELOADCYCLEDURATION";
+    public static final String I_RELOADENDDURATION = "I_RELOADENDDURATION";
+    public static final String I_RELOADCOCKONEMPTYPRE = "I_RELOADCOCKONEMPTYPRE";
+    public static final String I_RELOADCOCKONEMPTYPOST = "I_RELOADCOCKONEMPTYPOST";
+    public static final String I_JAMDURATION = "I_JAMDURATION";
+    public static final String S_FIRESOUND = "S_FIRESOUND";
+    public static final String F_FIREVOLUME = "F_FIREVOLUME";
+    public static final String F_FIREPITCH = "F_FIREPITCH";
+    public static final String O_MAGAZINE = "O_MAGAZINE";
+    public static final String O_PROJECTILEOFFSET = "O_PROJECTILEOFFSET";
+    public static final String O_PROJECTILEOFFSETSCOPED = "O_PROJECTILEOFFSETSCOPED";
+    public static final String FUN_CANFIRE = "FUN_CANFIRE";
+    public static final String CON_ONFIRE = "CON_ONFIRE";
+    public static final String CON_ONRECOIL = "CON_ONRECOIL";
+
     protected int index;
     protected GunConfig parent;
     protected float baseDamage = 1F;
@@ -130,11 +159,7 @@ public class Receiver {
         return this;
     }
 
-    /**
-     * Original {@code setupLockonFire()}: the receiver can only fire while the gun is locked on.
-     * The original got the lock-on target from the unported aim/secondary keybind; the port acquires
-     * it on the trigger pull, see {@code ItemGunBase.use}.
-     */
+    /** Original {@code setupLockonFire()}: the receiver can only fire while the gun is locked on. */
     public Receiver lockon(double range, double angle) {
         this.lockon = true;
         this.lockonRequired = true;
@@ -152,47 +177,53 @@ public class Receiver {
         return this;
     }
 
+    private int cfg() { return parent == null ? 0 : parent.index; }
+
     public int getIndex() { return index; }
     public GunConfig getParent() { return parent; }
-    public float getBaseDamage(ItemStack stack) { return baseDamage; }
-    public int getDelayAfterFire(ItemStack stack) { return delayAfterFire; }
-    public int getDelayAfterDryFire(ItemStack stack) { return delayAfterDryFire; }
-    public int getRoundsPerCycle(ItemStack stack) { return roundsPerCycle; }
-    public float getSplitProjectiles(ItemStack stack) { return splitProjectiles; }
-    public float getInnateSpread(ItemStack stack) { return spreadInnate; }
-    public float getAmmoSpread(ItemStack stack) { return spreadMultAmmo; }
-    public float getHipfireSpread(ItemStack stack) { return spreadPenaltyHipfire; }
-    public float getDurabilitySpread(ItemStack stack) { return spreadDurability; }
-    public boolean getRefireOnHold(ItemStack stack) { return refireOnHold; }
-    public boolean getRefireAfterDry(ItemStack stack) { return refireAfterDry; }
-    public boolean getDoesDryFire(ItemStack stack) { return doesDryFire; }
-    public boolean getDoesDryFireAfterAuto(ItemStack stack) { return doesDryFireAfterAuto; }
+    public float getBaseDamage(ItemStack stack) { return WeaponModManager.eval(baseDamage, stack, F_BASEDAMAGE, this, cfg()); }
+    public int getDelayAfterFire(ItemStack stack) { return WeaponModManager.eval(delayAfterFire, stack, I_DELAYAFTERFIRE, this, cfg()); }
+    public int getDelayAfterDryFire(ItemStack stack) { return WeaponModManager.eval(delayAfterDryFire, stack, I_DELAYAFTERDRYFIRE, this, cfg()); }
+    public int getRoundsPerCycle(ItemStack stack) { return WeaponModManager.eval(roundsPerCycle, stack, I_ROUNDSPERCYCLE, this, cfg()); }
+    public float getSplitProjectiles(ItemStack stack) { return WeaponModManager.eval(splitProjectiles, stack, F_SPLITPROJECTILES, this, cfg()); }
+    public float getInnateSpread(ItemStack stack) { return WeaponModManager.eval(spreadInnate, stack, F_SPREADINNATE, this, cfg()); }
+    public float getAmmoSpread(ItemStack stack) { return WeaponModManager.eval(spreadMultAmmo, stack, F_SPREADAMMO, this, cfg()); }
+    public float getHipfireSpread(ItemStack stack) { return WeaponModManager.eval(spreadPenaltyHipfire, stack, F_SPREADHIPFIRE, this, cfg()); }
+    public float getDurabilitySpread(ItemStack stack) { return WeaponModManager.eval(spreadDurability, stack, F_SPREADDURABILITY, this, cfg()); }
+    public boolean getRefireOnHold(ItemStack stack) { return WeaponModManager.eval(refireOnHold, stack, B_REFIREONHOLD, this, cfg()); }
+    public boolean getRefireAfterDry(ItemStack stack) { return WeaponModManager.eval(refireAfterDry, stack, B_REFIREAFTERDRY, this, cfg()); }
+    public boolean getDoesDryFire(ItemStack stack) { return WeaponModManager.eval(doesDryFire, stack, B_DOESDRYFIRE, this, cfg()); }
+    public boolean getDoesDryFireAfterAuto(ItemStack stack) { return WeaponModManager.eval(doesDryFireAfterAuto, stack, B_DOESDRYFIREAFTERAUTO, this, cfg()); }
     public boolean getIgnoresWear(ItemStack stack) { return fireIgnoresWear; }
-    public boolean getReloadOnEmpty(ItemStack stack) { return reloadOnEmpty; }
-    public int getReloadPreDuration(ItemStack stack) { return reloadPreDuration; }
-    public int getReloadBeginDuration(ItemStack stack) { return reloadBeginDuration; }
-    public int getReloadCycleDuration(ItemStack stack) { return reloadCycleDuration; }
-    public int getReloadEndDuration(ItemStack stack) { return reloadEndDuration; }
-    public int getReloadPostDuration(ItemStack stack) { return reloadPostDuration; }
-    public int getJamDuration(ItemStack stack) { return jamDuration; }
-    public float getRecoilPitchMean(ItemStack stack) { return recoilPitchMean; }
-    public float getRecoilPitchDeviation(ItemStack stack) { return recoilPitchDeviation; }
-    public float getRecoilYawMean(ItemStack stack) { return recoilYawMean; }
-    public float getRecoilYawDeviation(ItemStack stack) { return recoilYawDeviation; }
-    public double getOffsetForward(ItemStack stack) { return offsetForward; }
-    public double getOffsetHeight(ItemStack stack) { return offsetHeight; }
-    public double getOffsetSide(ItemStack stack) { return offsetSide; }
-    public double getScopedOffsetForward(ItemStack stack) { return scopedOffsetForward; }
-    public double getScopedOffsetHeight(ItemStack stack) { return scopedOffsetHeight; }
-    public double getScopedOffsetSide(ItemStack stack) { return scopedOffsetSide; }
-    public String getFireSound(ItemStack stack) { return fireSound; }
-    public float getFireVolume(ItemStack stack) { return fireVolume; }
-    public float getFirePitch(ItemStack stack) { return firePitch; }
+    public boolean getReloadOnEmpty(ItemStack stack) { return WeaponModManager.eval(reloadOnEmpty, stack, B_RELOADONEMPTY, this, cfg()); }
+    public int getReloadPreDuration(ItemStack stack) { return WeaponModManager.eval(reloadPreDuration, stack, I_RELOADCOCKONEMPTYPRE, this, cfg()); }
+    public int getReloadBeginDuration(ItemStack stack) { return WeaponModManager.eval(reloadBeginDuration, stack, I_RELOADBEGINDURATION, this, cfg()); }
+    public int getReloadCycleDuration(ItemStack stack) { return WeaponModManager.eval(reloadCycleDuration, stack, I_RELOADCYCLEDURATION, this, cfg()); }
+    public int getReloadEndDuration(ItemStack stack) { return WeaponModManager.eval(reloadEndDuration, stack, I_RELOADENDDURATION, this, cfg()); }
+    public int getReloadPostDuration(ItemStack stack) { return WeaponModManager.eval(reloadPostDuration, stack, I_RELOADCOCKONEMPTYPOST, this, cfg()); }
+    public int getJamDuration(ItemStack stack) { return WeaponModManager.eval(jamDuration, stack, I_JAMDURATION, this, cfg()); }
+    public WeaponModManager.Recoil getRecoil(ItemStack stack) {
+        return WeaponModManager.eval(new WeaponModManager.Recoil(recoilPitchMean, recoilPitchDeviation,
+                recoilYawMean, recoilYawDeviation), stack, CON_ONRECOIL, this, cfg());
+    }
+    public float getRecoilPitchMean(ItemStack stack) { return getRecoil(stack).pitchMean(); }
+    public float getRecoilPitchDeviation(ItemStack stack) { return getRecoil(stack).pitchDeviation(); }
+    public float getRecoilYawMean(ItemStack stack) { return getRecoil(stack).yawMean(); }
+    public float getRecoilYawDeviation(ItemStack stack) { return getRecoil(stack).yawDeviation(); }
+    public double getOffsetForward(ItemStack stack) { return WeaponModManager.eval(offsetForward, stack, O_PROJECTILEOFFSET, this, cfg()); }
+    public double getOffsetHeight(ItemStack stack) { return WeaponModManager.eval(offsetHeight, stack, O_PROJECTILEOFFSET, this, cfg()); }
+    public double getOffsetSide(ItemStack stack) { return WeaponModManager.eval(offsetSide, stack, O_PROJECTILEOFFSET, this, cfg()); }
+    public double getScopedOffsetForward(ItemStack stack) { return WeaponModManager.eval(scopedOffsetForward, stack, O_PROJECTILEOFFSETSCOPED, this, cfg()); }
+    public double getScopedOffsetHeight(ItemStack stack) { return WeaponModManager.eval(scopedOffsetHeight, stack, O_PROJECTILEOFFSETSCOPED, this, cfg()); }
+    public double getScopedOffsetSide(ItemStack stack) { return WeaponModManager.eval(scopedOffsetSide, stack, O_PROJECTILEOFFSETSCOPED, this, cfg()); }
+    public String getFireSound(ItemStack stack) { return WeaponModManager.eval(fireSound, stack, S_FIRESOUND, this, cfg()); }
+    public float getFireVolume(ItemStack stack) { return WeaponModManager.eval(fireVolume, stack, F_FIREVOLUME, this, cfg()); }
+    public float getFirePitch(ItemStack stack) { return WeaponModManager.eval(firePitch, stack, F_FIREPITCH, this, cfg()); }
     public boolean getLockon(ItemStack stack) { return lockon; }
     public boolean getLockonRequired(ItemStack stack) { return lockonRequired; }
     public double getLockonRange(ItemStack stack) { return lockonRange; }
     public double getLockonAngle(ItemStack stack) { return lockonAngle; }
-    public IMagazine getMagazine(ItemStack stack) { return magazine; }
-    public BiFunction<ItemStack, LambdaContext, Boolean> getCanFire(ItemStack stack) { return canFire; }
-    public BiConsumer<ItemStack, LambdaContext> getOnFire(ItemStack stack) { return onFire; }
+    public IMagazine getMagazine(ItemStack stack) { return WeaponModManager.eval(magazine, stack, O_MAGAZINE, this, cfg()); }
+    public BiFunction<ItemStack, LambdaContext, Boolean> getCanFire(ItemStack stack) { return WeaponModManager.eval(canFire, stack, FUN_CANFIRE, this, cfg()); }
+    public BiConsumer<ItemStack, LambdaContext> getOnFire(ItemStack stack) { return WeaponModManager.eval(onFire, stack, CON_ONFIRE, this, cfg()); }
 }
