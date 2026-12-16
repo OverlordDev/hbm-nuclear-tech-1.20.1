@@ -405,7 +405,9 @@ public final class Jungle2GameTests {
         var level = h.getLevel();
         var jungleDungeon = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
                 .getOptional(Jungle2Registration.id("jungle_dungeon"));
-        h.assertTrue(jungleDungeon.isEmpty(), "cellular jungle dungeon still blocked");
+        h.assertTrue(jungleDungeon.isPresent()
+                        && jungleDungeon.get().feature() == com.hbm.port.world.world2.World2Registration.JUNGLE_DUNGEON_FEATURE,
+                "cellular jungle dungeon ported by the world2 slice");
         long corrupted = BulletConfig.CONFIGS.stream().filter(config -> config.corrupted).count();
         h.assertTrue(corrupted == 3, "only the laser, hell pellet and rebar configs are corrupted: " + corrupted);
         Item aberratorGun = item("gun_aberrator");

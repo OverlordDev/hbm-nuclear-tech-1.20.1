@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hbm:has_nightshade",
+  "features": [
+    "hbm:legacy_nightshade"
+  ],
+  "step": "vegetal_decoration"
+}

@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hbm:has_reeds_beach",
+  "features": [
+    "hbm:legacy_reeds_beach"
+  ],
+  "step": "vegetal_decoration"
+}

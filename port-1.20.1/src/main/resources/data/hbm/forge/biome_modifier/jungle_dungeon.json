@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hbm:has_jungle_dungeon",
+  "features": [
+    "hbm:jungle_dungeon"
+  ],
+  "step": "surface_structures"
+}

@@ -1,0 +1,6 @@
+{
+  "type": "hbm:legacy_flowers",
+  "config": {
+    "state": "hbm:plant_flower_tobacco"
+  }
+}

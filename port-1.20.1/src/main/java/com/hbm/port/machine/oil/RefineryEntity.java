@@ -67,7 +67,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * The overpressure system that calls {@code explode()} in the original is not ported, so the
  * trigger itself stays blocked.</p>
  */
-public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT {
+public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT, com.hbm.port.api.tile.IOverpressurable {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 1_000L;
     /** {@code maxSulfur}. */
@@ -207,6 +207,12 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         if (this.level != null && !this.level.isClientSide) {
             this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
         }
+    }
+
+    /** {@code TileEntityMachineRefinery.explode(World, int, int, int)}: the IOverpressurable entry. */
+    @Override
+    public void explode(Level world, BlockPos pos) {
+        this.explode();
     }
 
     /** {@code TileEntityMachineRefinery.isDamaged}: the exploded state. */

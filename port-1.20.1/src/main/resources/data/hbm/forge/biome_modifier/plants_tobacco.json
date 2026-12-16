@@ -1,0 +1,8 @@
+{
+  "type": "forge:add_features",
+  "biomes": "#hbm:has_tobacco",
+  "features": [
+    "hbm:legacy_tobacco"
+  ],
+  "step": "vegetal_decoration"
+}

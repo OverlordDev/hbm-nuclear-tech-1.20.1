@@ -64,6 +64,9 @@ public final class HbmConfig {
     public static final ForgeConfigSpec.BooleanValue SCALE_RTG_POWER;
     public static final ForgeConfigSpec.BooleanValue DO_RTGS_DECAY;
 
+    // 04_dungeons (WorldConfig, jungle dungeon entry)
+    public static final ForgeConfigSpec.ConfigValue<Integer> JUNGLE_DUNGEON_SPAWN;
+
     // 12_mobs (MobConfig, glyphid half)
     public static final ForgeConfigSpec.BooleanValue ENABLE_HIVES;
     public static final ForgeConfigSpec.ConfigValue<Integer> HIVE_SPAWN;
@@ -236,6 +239,12 @@ public final class HbmConfig {
         SCALE_RTG_POWER = b.define("9.00_scaleRTGPower", false);
         b.comment("Should RTG/Betavoltaic fuel decay at all?").translation("config.hbm.do_rtgs_decay");
         DO_RTGS_DECAY = b.define("9.01_doRTGsDecay", true);
+        b.pop();
+
+        b.push("04_dungeons");
+        b.comment("Spawn jungle dungeon on every nTH chunk")
+                .translation("config.hbm.jungle_dungeon_spawn");
+        JUNGLE_DUNGEON_SPAWN = b.define("4.23_jungleDungeonSpawn", 2000);
         b.pop();
 
         b.push("12_mobs");
@@ -544,6 +553,16 @@ public final class HbmConfig {
     }
 
     // Mobs / glyphids, with the rampant load-time forcing applied at read time.
+
+    /**
+     * {@code WorldConfig.jungleStructure} ({@code 4.23_jungleDungeonSpawn}, default 2000).
+     * Negative values fall back to the original {@code CommonConfig.setDefZero(value, 1000)}
+     * default 1000; zero keeps the original "disabled" meaning.
+     */
+    public static int jungleDungeonSpawn() {
+        int value = intVal(JUNGLE_DUNGEON_SPAWN, 2000);
+        return value < 0 ? 1000 : value;
+    }
 
     public static boolean enableHives() { return bool(ENABLE_HIVES, true); }
 

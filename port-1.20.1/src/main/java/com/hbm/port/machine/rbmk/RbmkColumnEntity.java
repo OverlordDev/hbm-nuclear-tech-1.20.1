@@ -212,17 +212,19 @@ public abstract class RbmkColumnEntity extends BlockEntity {
 
     /**
      * {@code TileEntityRBMKBase.meltdown}: flood-fill the connected columns, melt each with its
-     * distance to the reactor border plus one, then convert the shells around melted DRX columns
-     * to digamma at the original one-in-three chance.
+     * distance to the reactor border plus one, convert the shells around melted DRX columns to
+     * digamma at the original one-in-three chance, then run the fluid-pipe overpressure event
+     * through {@link RbmkOverpressure} (boiler nets are collected during {@code onMelt}).
      *
-     * <p>The 1.7.10 corium corner conversion, the fluid-pipe overpressure event, the custom
-     * mushroom particle, the reactor boom achievement and the digamma spear are not ported: the
-     * corium block, RBMK pipes, particle type, achievement and spear entity do not exist in this
-     * stage. The shell and debris sequence is unchanged.</p>
+     * <p>The 1.7.10 corium corner conversion, the custom mushroom particle, the reactor boom
+     * achievement and the digamma spear are still not ported: the corium block, particle type,
+     * achievement and spear entity do not exist in this stage. The shell, debris and overpressure
+     * sequence is unchanged.</p>
      */
     public void meltdown() {
         if (!(this.level instanceof ServerLevel level) || this.melting) return;
         this.melting = true;
+        RbmkOverpressure.clear();
 
         Set<RbmkColumnEntity> columns = new LinkedHashSet<>();
         gatherColumns(level, this, columns);
@@ -254,6 +256,10 @@ public abstract class RbmkColumnEntity extends BlockEntity {
                 this.spreadDigamma(level, rod.worldPosition);
             }
         }
+
+        /* Handle overpressure event, as in TileEntityRBMKBase.meltdown. */
+        RbmkOverpressure.apply(level);
+        RbmkOverpressure.clear();
 
         int smallDim = Math.min(maxX - minX, maxZ - minZ);
         int avgX = minX + (maxX - minX) / 2;

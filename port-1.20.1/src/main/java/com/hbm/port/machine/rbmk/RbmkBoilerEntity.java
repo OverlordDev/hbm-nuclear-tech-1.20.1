@@ -143,6 +143,21 @@ public class RbmkBoilerEntity extends RbmkColumnEntity implements IFluidStandard
         this.setChanged();
     }
 
+    /**
+     * {@code TileEntityRBMKBoiler.onMelt}: with the overpressure dial on, collect the valid fluid
+     * nets of the outgoing steam ports into the static pipes set before the melt sequence runs.
+     * The port boiler's steam tank sends on every side, so its subscribed provider nets of the
+     * steam tank's fluid type are the equivalent of the original outgoing port connections.
+     */
+    @Override
+    public void onMelt(int reduce) {
+        if (this.level instanceof ServerLevel level && RBMKDials.getOverpressure(level)) {
+            RbmkOverpressure.addPipes(com.hbm.port.fluid.FluidNodespace.providerNets(level, this,
+                    this.steam.getTankType()));
+        }
+        super.onMelt(reduce);
+    }
+
     @Override
     public RbmkColumnType getConsoleType() {
         return RbmkColumnType.BOILER;

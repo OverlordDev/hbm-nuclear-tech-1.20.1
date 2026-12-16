@@ -41,7 +41,8 @@ import net.minecraft.world.phys.AABB;
  * chains. The error marker packet is not ported; a failed scan simply leaves {@code assembled}
  * false.</p>
  */
-public class IcfControllerEntity extends BlockEntity implements IEnergyReceiver, MenuProvider {
+public class IcfControllerEntity extends BlockEntity implements IEnergyReceiver, MenuProvider,
+        com.hbm.port.config.IConfigurableMachine {
     /** Synced controller values for {@link IcfControllerMenu} (15-bit halves for the longs). */
     public static final int DATA_COUNT = 11;
     public static final int DATA_ASSEMBLED = 0;
@@ -86,10 +87,40 @@ public class IcfControllerEntity extends BlockEntity implements IEnergyReceiver,
     @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
         return new IcfControllerMenu(id, inventory, this.data, this.worldPosition);
     }
-    /** {@code TileEntityICFController.capacitorPower}. */
+    /** {@code TileEntityICFController.capacitorPower}; default 2,500,000, configurable. */
     public static final long CAPACITOR_POWER = 2_500_000L;
-    /** {@code TileEntityICFController.turboPower}. */
+    /** {@code TileEntityICFController.turboPower}; default 5,000,000, configurable. */
     public static final long TURBO_POWER = 5_000_000L;
+    /** Mutable {@code TileEntityICFController.capacitorPower} fed by {@code hbmMachines.json}. */
+    public static int capacitorPower = 2_500_000;
+    /** Mutable {@code TileEntityICFController.turboPower} fed by {@code hbmMachines.json}. */
+    public static int turboPower = 5_000_000;
+
+    /** {@code TileEntityICFController.getConfigName}. */
+    public String getConfigName() {
+        return "icfLaser";
+    }
+
+    /** {@code TileEntityICFController.readIfPresent}. */
+    public void readIfPresent(com.google.gson.JsonObject obj) {
+        readMachineConfig(obj);
+    }
+
+    /** {@code TileEntityICFController.writeConfig}. */
+    public void writeConfig(com.google.gson.stream.JsonWriter writer) throws java.io.IOException {
+        writeMachineConfig(writer);
+    }
+
+    /** Static entry used by {@link com.hbm.port.config.MachineDynConfig}: original keys and defaults. */
+    public static void readMachineConfig(com.google.gson.JsonObject obj) {
+        capacitorPower = com.hbm.port.config.IConfigurableMachine.grab(obj, "I:capacitorPower", capacitorPower);
+        turboPower = com.hbm.port.config.IConfigurableMachine.grab(obj, "I:turboPower", turboPower);
+    }
+
+    public static void writeMachineConfig(com.google.gson.stream.JsonWriter writer) throws java.io.IOException {
+        writer.name("I:capacitorPower").value(capacitorPower);
+        writer.name("I:turboPower").value(turboPower);
+    }
     /** {@code MachineICFController.maxSize}. */
     public static final int MAX_SIZE = 1024;
     /** {@code for(int i = 1; i < 50; i++)}. */
@@ -119,8 +150,8 @@ public class IcfControllerEntity extends BlockEntity implements IEnergyReceiver,
     public long getMaxPower() {
         int capacitors = Math.max(0, this.capacitorCount);
         int turbochargers = Math.max(0, this.turbochargerCount);
-        return (long) (Math.sqrt(capacitors) * CAPACITOR_POWER
-                + Math.sqrt(Math.min(turbochargers, capacitors)) * TURBO_POWER);
+        return (long) (Math.sqrt(capacitors) * capacitorPower
+                + Math.sqrt(Math.min(turbochargers, capacitors)) * turboPower);
     }
 
     @Override

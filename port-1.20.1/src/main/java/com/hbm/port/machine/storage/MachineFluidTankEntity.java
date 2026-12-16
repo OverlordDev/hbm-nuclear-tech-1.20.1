@@ -49,7 +49,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The {@code ContainerData} only carries shorts on 1.20.1, so the 256,000 mB values are split
  * into low/high 16-bit words instead of being truncated.</p>
  */
-public class MachineFluidTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT {
+public class MachineFluidTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT, com.hbm.port.api.tile.IOverpressurable {
     /** {@code new TileEntityMachineFluidTank()}: super(256_000). */
     public static final int CAPACITY = 256_000;
     public static final short MODE_RECEIVE = 0;
@@ -75,6 +75,8 @@ public class MachineFluidTankEntity extends BlockEntity implements WorldlyContai
     private final NonNullList<ItemStack> items = NonNullList.withSize(6, ItemStack.EMPTY);
     private short mode = MODE_RECEIVE;
     private boolean hasExploded;
+    /** {@code TileEntityMachineFluidTank.onFire}: set when a flammable tank explodes. */
+    private boolean onFire;
     private boolean loaded = true;
     private byte lastRedstone;
     private int lastFill = -1;
@@ -154,6 +156,25 @@ public class MachineFluidTankEntity extends BlockEntity implements WorldlyContai
     public void setExploded(boolean exploded) {
         this.hasExploded = exploded;
         this.setChanged();
+    }
+
+    public boolean onFire() { return this.onFire; }
+
+    /** {@code TileEntityMachineFluidTank.explode()}: flag the tank and remember flammable contents. */
+    public void explode() {
+        if (this.hasExploded) return;
+        this.onFire = this.tank.getTankType().hasTrait(com.hbm.port.api.fluid.trait.FT_Flammable.class);
+        this.hasExploded = true;
+        this.setChanged();
+        if (this.level != null && !this.level.isClientSide) {
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
+    }
+
+    /** {@code TileEntityMachineFluidTank.explode(World, int, int, int)}: the IOverpressurable entry. */
+    @Override
+    public void explode(Level world, BlockPos pos) {
+        this.explode();
     }
 
     /** {@code TileEntityMachineFluidTank.getComparatorPower}. */
@@ -251,8 +272,9 @@ public class MachineFluidTankEntity extends BlockEntity implements WorldlyContai
 
     /**
      * {@code TileEntityMachineFluidTank.writeNBT}: tank, mode, hasExploded and onFire;
-     * nothing is carried while the tank is empty and unexploded. The port's explosion/fire
-     * system is not ported for this machine, so {@code onFire} is always written false.
+     * nothing is carried while the tank is empty and unexploded. The overpressure callback sets
+     * {@code hasExploded} and {@code onFire} (flammable tank contents) exactly like the original;
+     * the leak/fire tick and extinguishing rules remain unported.
      */
     @Override public void writePersistentNBT(CompoundTag nbt) {
         if (this.tank.getFill() == 0 && !this.hasExploded) return;
@@ -260,7 +282,7 @@ public class MachineFluidTankEntity extends BlockEntity implements WorldlyContai
         this.tank.writeToNBT(data, "tank");
         data.putShort("mode", this.mode);
         data.putBoolean("hasExploded", this.hasExploded);
-        data.putBoolean("onFire", false);
+        data.putBoolean("onFire", this.onFire);
         nbt.put(NBT_PERSISTENT_KEY, data);
     }
 
@@ -270,6 +292,7 @@ public class MachineFluidTankEntity extends BlockEntity implements WorldlyContai
         this.tank.readFromNBT(data, "tank");
         this.setMode(data.getShort("mode"));
         this.hasExploded = data.getBoolean("hasExploded");
+        this.onFire = data.getBoolean("onFire");
         if (this.level != null) this.setChanged();
     }
 
