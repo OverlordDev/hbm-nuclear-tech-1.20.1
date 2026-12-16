@@ -1,0 +1,53 @@
+World2 slice verification (clean world: run/world deleted before each run)
+Command: .\gradlew.bat build runGameTestServer --console=plain   (in wt-world2/port-1.20.1)
+
+Run history in this worktree (base commit 0e2b1dc3d + world2 slice):
+- Run 1: 2681 tests, 11 failed (6 world2 test bugs + jungle2 absence pin + 4 pre-existing).
+- Run 2: 2681 tests, 6 failed (2 remaining world2 test bugs + 4 pre-existing).
+- Run 3: 2681 tests, 5 failed (1 remaining world2 test bug + 4 pre-existing).
+- Run 4: 2675/2681 passed; all 12 world2 tests passed. Extra failures:
+  enable528gatesprecassandpile + landminetriggersonlywhenprimed (both absent in runs 1-3).
+- Run 5 (final, this file): 2681 tests, 4 failed — exactly the 4 pre-existing base failures.
+  enable528gatesprecassandpile and landminetriggersonlywhenprimed passed on re-run (flakes).
+
+Final run (run 5) relevant log lines:
+[17:06:54] [Server thread/INFO] [minecraft/GameTestServer]: 2681 tests are now running!
+[17:06:54] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'world2:1' (12 tests)...
+[17:06:55] [Server thread/INFO] [minecraft/MinecraftServer]: Reloaded hbmMachines.json
+[17:07:09] [Server thread/ERROR] [minecraft/LogTestReporter]: texturespinnedtooriginalbytes failed! GUI texture is not byte-identical to the original: textures/gui/processing/gui_assembly_machine.png
+[17:07:14] [Server thread/ERROR] [minecraft/LogTestReporter]: clientrenderersandsoundpins failed! Client pin check failed: net.minecraft.gametest.framework.GameTestAssertException: Mob2Registration lacks self-registration
+[17:07:30] [Server thread/ERROR] [minecraft/LogTestReporter]: assemblyturretrecipesandnewcounts failed! Plate-pool available assembly recipes are 556 instead of 556
+[17:07:46] [Server thread/ERROR] [minecraft/LogTestReporter]: cookingrecipescratelootandassembly failed! ass_chopper missing or wrong; assembly size 559
+[17:15:53] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2681 GAME TESTS COMPLETE ======================
+[17:15:53] [Server thread/INFO] [minecraft/GameTestServer]: 4 required tests failed :(
+[17:15:53] [Server thread/INFO] [minecraft/GameTestServer]:    - texturespinnedtooriginalbytes
+[17:15:53] [Server thread/INFO] [minecraft/GameTestServer]:    - clientrenderersandsoundpins
+[17:15:53] [Server thread/INFO] [minecraft/GameTestServer]:    - assemblyturretrecipesandnewcounts
+[17:15:53] [Server thread/INFO] [minecraft/GameTestServer]:    - cookingrecipescratelootandassembly
+FAILURE: Build failed with an exception.
+Execution failed for task ':runGameTestServer'.
+BUILD FAILED in 10m 26s
+
+Result: 2677/2681 required tests passed. All 12 world2 tests passed:
+registrationAssetsAndTenLocaleFragments, junglePalettesRoomsAndDeterministicComposition,
+timedGeneratorFifoNestedAndClear, jungleDungeonFeatureBuildsThreeFloorsCircleAndMarker,
+jungleDungeonRoomsPlaceExactTrapPatterns, hiveNestPoolAndDeterministicLootBranches,
+plantWorldgenBiomesAndLegacyFlowerPlacement, plantsRecipesBobmazonOffersAndWiajScenes,
+leavesLayerShapesSupportDropsAndWasteLeavesFall, icfConfigDefaultsRoundTripReloadAndHydrotreaterAbsence,
+rbmkMeltdownOverpressureExplodesRefineryAndRemovesPipes, world2CountsAndTagsStayAtTheOriginalValues.
+The updated jungle2 stillBlockedAbsences also passed.
+
+The 4 remaining failures are pre-existing at base commit 0e2b1dc3d and untouched by this slice
+(no file/resource in this slice overlaps them):
+- texturespinnedtooriginalbytes: port gui_assembly_machine.png differs from the 1.7.10 original.
+- clientrenderersandsoundpins: Mob2Registration has no FMLConstructModEvent self-registration.
+- assemblyturretrecipesandnewcounts: test expects plate-pool available 555 (message says 556);
+  base data measures 556. At merge onto current main this needs the combined 561/558/copper-480 values.
+- cookingrecipescratelootandassembly: ass_chopper recipe output wrong/missing; assembly size 559 at base
+  (561 on current main after parallel slices).
+
+Generated artifacts verified in the run directory after run 5:
+- run/world/serverconfig/hbm.toml contains "4.23_jungleDungeonSpawn = 2000".
+- run/config/hbmConfig/hbmMachines.json contains the info comment, "crucible" at its original
+  defaults and "icfLaser" { "I:capacitorPower": 2500000, "I:turboPower": 5000000 }.
+No client was launched; WIAJ panel/tile rendering and leaves_layer appearance are client-unverified.

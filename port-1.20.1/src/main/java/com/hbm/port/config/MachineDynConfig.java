@@ -5,6 +5,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.stream.JsonWriter;
 import com.hbm.port.machine.foundry.CrucibleEntity;
+import com.hbm.port.machine.icf.IcfControllerEntity;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -67,11 +68,23 @@ public final class MachineDynConfig {
         return List.copyOf(ENTRIES);
     }
 
-    /** Registers every ported machine that has static configurable fields (the crucible). */
+    /**
+     * Registers the ported machines with static configurable fields: the crucible ({@code crucible})
+     * and the ICF laser controller ({@code icfLaser}, original keys {@code I:capacitorPower} and
+     * {@code I:turboPower}). The original {@code TileEntityMachineHydrotreater} does not implement
+     * {@code IConfigurableMachine} and has no dynamic config entry.
+     */
     public static void registerDefaults() {
         if (defaultsRegistered) return;
         defaultsRegistered = true;
         register("crucible", CrucibleEntity::readMachineConfig, CrucibleEntity::writeMachineConfig);
+        register("icfLaser", IcfControllerEntity::readMachineConfig, IcfControllerEntity::writeMachineConfig);
+    }
+
+    /** Re-reads and rewrites the default {@code hbmConfig/hbmMachines.json} (runtime reload command). */
+    public static Path reload() {
+        initialize();
+        return FMLPaths.CONFIGDIR.get().resolve("hbmConfig").resolve("hbmMachines.json");
     }
 
     /** The original startup call: {@code <config>/hbmConfig/hbmMachines.json} under FMLPaths. */

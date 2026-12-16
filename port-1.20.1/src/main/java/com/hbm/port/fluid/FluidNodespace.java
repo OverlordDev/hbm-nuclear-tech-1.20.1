@@ -297,6 +297,36 @@ public final class FluidNodespace {
         return world == null ? 0 : world.size();
     }
 
+    /** The conductor nodes of a net (original {@code NodeNet.links}); empty for an unknown net. */
+    public static Set<FluidNode> netLinks(FluidNet net) {
+        NetRecord record = NETS.get(net);
+        return record == null ? Collections.emptySet() : new LinkedHashSet<>(record.links);
+    }
+
+    /** The subscribed receivers of a net (original {@code NodeNet.receiverEntries}). */
+    public static Set<IFluidReceiver> netReceivers(FluidNet net) {
+        NetRecord record = NETS.get(net);
+        return record == null ? Collections.emptySet() : new LinkedHashSet<>(record.receivers);
+    }
+
+    /**
+     * Every active net of the level's dimension that carries the given fluid and currently has
+     * the provider subscribed. Used by the RBMK boiler meltdown to gather the original
+     * {@code pipes} set from its outgoing steam connections.
+     */
+    public static Set<FluidNet> providerNets(ServerLevel level, IFluidProvider provider, HbmFluid fluid) {
+        Set<FluidNet> result = new LinkedHashSet<>();
+        for (Map.Entry<FluidNet, NetRecord> entry : NETS.entrySet()) {
+            NetRecord record = entry.getValue();
+            if (!record.dimension.equals(level.dimension())) continue;
+            if (entry.getKey().getType() != fluid) continue;
+            if (record.providers.contains(provider) || entry.getKey().getProviderEntries().contains(provider)) {
+                result.add(entry.getKey());
+            }
+        }
+        return result;
+    }
+
     /// HANDLER SUBSCRIPTION ///
 
     /**
