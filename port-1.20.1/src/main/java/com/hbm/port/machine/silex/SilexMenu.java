@@ -78,6 +78,13 @@ public class SilexMenu extends AbstractContainerMenu {
     public int currentCapacity() { return SilexEntity.MAX_FILL; }
     public int tankCapacity() { return SilexEntity.TANK_CAPACITY; }
     public int modeOrdinal() { return data.get(SilexEntity.DATA_MODE); }
+    /** Synced GUISILEX frame choice: row 118 when the tank fluid is PEROXIDE or has a SILEX conversion. */
+    public boolean frameAccepted() { return data.get(SilexEntity.DATA_FRAME_ACCEPTED) != 0; }
+    /** Frame sprite row at (7, 41), or -1 when the tank is empty (no frame in the original). */
+    public int frameRow() {
+        if (this.tankFill() <= 0) return -1;
+        return this.frameAccepted() ? SilexDisplay.FRAME_V_ACCEPTED : SilexDisplay.FRAME_V_PLAIN;
+    }
 
     /** The original {@code current.toStack().getDisplayName()} through the synced key id. */
     @Nullable public Component currentName() {

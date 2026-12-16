@@ -83,7 +83,9 @@ public class SilexEntity extends BlockEntity implements WorldlyContainer, MenuPr
     public static final int DATA_CURRENT_KIND = 4;
     public static final int DATA_CURRENT_ID = 5;
     public static final int DATA_MODE = 6;
-    public static final int DATA_COUNT = 7;
+    /** 1 when the tank fluid uses the accepted 54 x 9 frame row (118), else 0 (row 109). */
+    public static final int DATA_FRAME_ACCEPTED = 7;
+    public static final int DATA_COUNT = 8;
 
     public FelWavelength mode = FelWavelength.NULL;
     public final HbmFluidTank tank = new HbmFluidTank(HbmFluids.PEROXIDE, TANK_CAPACITY);
@@ -110,6 +112,7 @@ public class SilexEntity extends BlockEntity implements WorldlyContainer, MenuPr
                 case DATA_CURRENT_KIND -> current == null ? 0 : (current.isFluid() ? 2 : 1);
                 case DATA_CURRENT_ID -> currentId();
                 case DATA_MODE -> mode.ordinal();
+                case DATA_FRAME_ACCEPTED -> SilexDisplay.usesAcceptedFrame(tank.getTankType()) ? 1 : 0;
                 default -> 0;
             };
         }

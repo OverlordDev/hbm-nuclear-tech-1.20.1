@@ -91,7 +91,8 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
     public static final int DATA_OUT_FILL_HIGH = 8;
     public static final int DATA_OUT_TYPE = 9;
     public static final int DATA_VENTING = 10;
-    public static final int DATA_COUNT = 11;
+    public static final int DATA_UPGRADE_BASE = 11;
+    public static final int DATA_COUNT = DATA_UPGRADE_BASE + UpgradeType.values().length;
 
     /** {@code tanks[0]} receives the fluid input, {@code tanks[1]} sends the fluid output. */
     public final HbmFluidTank[] tanks = {
@@ -126,7 +127,8 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
                 case DATA_OUT_FILL_HIGH -> ShortSync.high(tanks[1].getFill());
                 case DATA_OUT_TYPE -> tanks[1].getTankType().getId();
                 case DATA_VENTING -> isVenting ? 1 : 0;
-                default -> 0;
+                default -> index >= DATA_UPGRADE_BASE && index < DATA_COUNT
+                        ? IUpgradeInfoProvider.infoLevels(PyroOvenEntity.this)[index - DATA_UPGRADE_BASE] : 0;
             };
         }
         @Override public void set(int index, int value) { }

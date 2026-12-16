@@ -2,6 +2,7 @@ package com.hbm.port.machine.orbusprecass;
 
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.machine.chemfactory.GhostItems;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -11,6 +12,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
@@ -72,10 +75,30 @@ public class PrecAssScreen extends AbstractContainerScreen<PrecAssMenu> {
         this.drawLeds(graphics, progress > 0);
 
         PrecAssRecipe selected = this.selectedRecipe();
-        if (selected != null) graphics.renderItem(selected.icon(), this.leftPos + 8, this.topPos + 126);
+        graphics.renderItem(selected != null ? selected.icon() : GhostItems.templateFolder(),
+                this.leftPos + 8, this.topPos + 126);
+        this.drawGhostItems(graphics, selected);
 
         this.drawTank(graphics, INPUT_TANK_X, this.menu.inputFill(), this.menu.inputTypeId());
         this.drawTank(graphics, OUTPUT_TANK_X, this.menu.outputFill(), this.menu.outputTypeId());
+    }
+
+    /** Original {@code GUIMachinePrecAss} cycling ghost inputs into empty module input slots. */
+    private void drawGhostItems(GuiGraphics graphics, PrecAssRecipe recipe) {
+        if (recipe == null) return;
+        for (int i = 0; i < recipe.itemInputCount() && i < PrecAssEntity.INPUT_COUNT; i++) {
+            Slot slot = this.menu.getSlot(PrecAssEntity.SLOT_ITEM_INPUT + i);
+            if (slot.hasItem()) continue;
+            PrecAssRecipe.ItemInput input = recipe.itemInput(i);
+            ItemStack ghost = input.brokenTarget() != null
+                    ? BrokenItem.make(input.brokenTarget())
+                    : GhostItems.cyclingStack(input.accepted(), input.count());
+            if (ghost.isEmpty()) continue;
+            if (input.brokenTarget() != null) ghost.setCount(Math.max(1, input.count()));
+            graphics.renderItem(ghost, this.leftPos + slot.x, this.topPos + slot.y);
+            graphics.fill(this.leftPos + slot.x, this.topPos + slot.y, this.leftPos + slot.x + 16,
+                    this.topPos + slot.y + 16, 0x7FB0B0B0);
+        }
     }
 
     /** The original {@code renderStandardLEDs}: left active, right has power for the recipe. */

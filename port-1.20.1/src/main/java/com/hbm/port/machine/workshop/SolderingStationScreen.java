@@ -3,6 +3,9 @@ package com.hbm.port.machine.workshop;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
+import java.util.ArrayList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -76,13 +79,20 @@ public class SolderingStationScreen extends AbstractContainerScreen<SolderingSta
         if (this.menu.collisionPrevention()) {
             graphics.blit(TEXTURE, this.leftPos + COLLISION_X, this.topPos + COLLISION_Y, 192, 14, COLLISION_SIZE, COLLISION_SIZE);
         }
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.SOLDERING_STATION;
+        GuiInfoPanels.draw(graphics, this.leftPos + panel.iconX(), this.topPos + panel.iconY(), panel.type());
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        if (this.isHovering(TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.SOLDERING_STATION;
+        if (this.isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            java.util.List<Component> lines = new ArrayList<>();
+            for (String line : this.menu.upgradeInfoLines()) lines.add(Component.literal(line));
+            graphics.renderComponentTooltip(this.font, lines, this.leftPos + panel.anchorX(), this.topPos + panel.anchorY());
+        } else if (this.isHovering(TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {
             HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId());
             graphics.renderComponentTooltip(this.font, java.util.List.of(
                     Component.literal(fluid.getName()),

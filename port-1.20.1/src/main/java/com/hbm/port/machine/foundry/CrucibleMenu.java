@@ -1,5 +1,8 @@
 package com.hbm.port.machine.foundry;
 
+import com.hbm.port.machine.ShortSync;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -16,13 +19,13 @@ public class CrucibleMenu extends AbstractContainerMenu {
     private final ContainerData data;
 
     public CrucibleMenu(int id, Inventory inventory) {
-        this(id, inventory, new SimpleContainer(10), new SimpleContainerData(7));
+        this(id, inventory, new SimpleContainer(10), new SimpleContainerData(CrucibleEntity.DATA_COUNT));
     }
 
     public CrucibleMenu(int id, Inventory inventory, Container container, ContainerData data) {
         super(FoundryRegistration.CRUCIBLE_MENU, id);
         checkContainerSize(container, 10);
-        checkContainerDataCount(data, 7);
+        checkContainerDataCount(data, CrucibleEntity.DATA_COUNT);
         this.container = container;
         this.data = data;
 
@@ -49,6 +52,30 @@ public class CrucibleMenu extends AbstractContainerMenu {
     public int wasteTotal() { return data.get(4); }
     public int recipeMaterialId() { return data.get(5); }
     public int wasteMaterialId() { return data.get(6); }
+
+    /** Full synced {@code recipeStack}, in the original list order. */
+    public List<MoltenStack> recipeStacks() {
+        return decodeStacks(CrucibleEntity.DATA_RECIPE_STACKS);
+    }
+
+    /** Full synced {@code wasteStack}, in the original list order. */
+    public List<MoltenStack> wasteStacks() {
+        return decodeStacks(CrucibleEntity.DATA_WASTE_STACKS);
+    }
+
+    private List<MoltenStack> decodeStacks(int base) {
+        List<MoltenStack> stacks = new ArrayList<>();
+        for (int i = 0; i < CrucibleEntity.MAX_SYNCED_STACKS; i++) {
+            int offset = base + i * CrucibleEntity.DATA_STACK_STRIDE;
+            int raw = data.get(offset);
+            if (raw <= 0) break;
+            MoltenMaterial material = MoltenMaterials.byId(raw - 1);
+            if (material == null) continue;
+            int amount = ShortSync.join(data.get(offset + 1), data.get(offset + 2));
+            stacks.add(new MoltenStack(material, amount));
+        }
+        return stacks;
+    }
 
     public CrucibleRecipe recipe() { return CrucibleRecipes.byIndex(recipeIndex()); }
 

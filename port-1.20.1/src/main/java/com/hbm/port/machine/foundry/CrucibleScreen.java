@@ -1,13 +1,26 @@
 package com.hbm.port.machine.foundry;
 
+import com.hbm.port.client.gui.MoltenColumnRenderer;
+import com.hbm.port.client.gui.MoltenColumnSpec;
+import com.hbm.port.machine.chemfactory.GhostItems;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.item.ItemStack;
 
-/** Port of {@code GUICrucible}; the original 176 x 214 texture and gauge positions are kept. */
+/**
+ * Port of {@code GUICrucible}: the original 176 x 214 texture, gauge positions and the exact
+ * {@code drawStack} additive blended tinted strips from {@code gui_crucible.png} (normal column
+ * u=176, additive column u=210, 34 x 79 px at waste x=17 / recipe x=62, bottom y=97). Tooltips are
+ * the original {@code drawStackInfo} lists (red Empty, yellow material name + formatted amount,
+ * shift shows mB), progress/heat TU lines and recipe.print().
+ */
 public class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_crucible.png");
 
@@ -42,15 +55,21 @@ public class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> {
 
         CrucibleRecipe recipe = menu.recipe();
         if (recipe != null) graphics.renderItem(recipe.icon, leftPos + 107, topPos + 81);
+        else graphics.renderItem(GhostItems.templateFolder(), leftPos + 107, topPos + 81);
 
-        drawTank(graphics, 62, menu.recipeTotal(), CrucibleEntity.recipeZCapacity, menu.materialColor(menu.recipeMaterialId()));
-        drawTank(graphics, 17, menu.wasteTotal(), CrucibleEntity.wasteZCapacity, menu.materialColor(menu.wasteMaterialId()));
+        MoltenColumnRenderer.draw(graphics, TEXTURE, leftPos, topPos,
+                MoltenColumnSpec.crucible(layers(menu.recipeStacks()), CrucibleEntity.recipeZCapacity, 62));
+        MoltenColumnRenderer.draw(graphics, TEXTURE, leftPos, topPos,
+                MoltenColumnSpec.crucible(layers(menu.wasteStacks()), CrucibleEntity.wasteZCapacity, 17));
     }
 
-    private void drawTank(GuiGraphics graphics, int x, int amount, int capacity, int color) {
-        if (amount <= 0) return;
-        int height = Math.min(79, amount * 79 / Math.max(1, capacity));
-        graphics.fill(leftPos + x, topPos + 97 - height, leftPos + x + 34, topPos + 97, 0xFF000000 | color);
+    private static List<MoltenColumnSpec.Stack> layers(List<MoltenStack> stacks) {
+        List<MoltenColumnSpec.Stack> layers = new ArrayList<>(stacks.size());
+        for (MoltenStack stack : stacks) {
+            boolean additive = stack.material.behavior() == MoltenMaterial.SmeltingBehavior.ADDITIVE;
+            layers.add(new MoltenColumnSpec.Stack(stack.amount, additive, stack.material.moltenColor()));
+        }
+        return layers;
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -60,22 +79,34 @@ public class CrucibleScreen extends AbstractContainerScreen<CrucibleMenu> {
 
         if (inRect(mouseX, mouseY, 106, 80, 18, 18)) {
             CrucibleRecipe recipe = menu.recipe();
-            Component line = recipe == null ? Component.translatable("gui.recipe.setRecipe")
-                    : Component.literal(recipe.name);
-            graphics.renderTooltip(this.font, line, mouseX, mouseY);
-        } else if (inRect(mouseX, mouseY, 62, 17, 34, 81)) {
-            graphics.renderTooltip(this.font, Component.literal(MatsFormat.amount(menu.recipeTotal())), mouseX, mouseY);
-        } else if (inRect(mouseX, mouseY, 17, 17, 34, 81)) {
-            graphics.renderTooltip(this.font, Component.literal(MatsFormat.amount(menu.wasteTotal())), mouseX, mouseY);
+            if (recipe != null) graphics.renderComponentTooltip(this.font, recipe.print(), mouseX, mouseY);
+            else graphics.renderTooltip(this.font, Component.translatable("gui.recipe.setRecipe").withStyle(ChatFormatting.YELLOW), mouseX, mouseY);
+        } else if (inRect(mouseX, mouseY, 16, 17, 36, 81)) {
+            graphics.renderComponentTooltip(this.font, stackInfo(menu.wasteStacks()), mouseX, mouseY);
+        } else if (inRect(mouseX, mouseY, 61, 17, 36, 81)) {
+            graphics.renderComponentTooltip(this.font, stackInfo(menu.recipeStacks()), mouseX, mouseY);
+        } else if (inRect(mouseX, mouseY, 125, 81, 34, 7)) {
+            graphics.renderTooltip(this.font, Component.literal(String.format(Locale.US, "%,d", menu.progress()) + " / "
+                    + String.format(Locale.US, "%,d", CrucibleEntity.processTime) + "TU"), mouseX, mouseY);
+        } else if (inRect(mouseX, mouseY, 125, 90, 34, 7)) {
+            graphics.renderTooltip(this.font, Component.literal(String.format(Locale.US, "%,d", menu.heat()) + " / "
+                    + String.format(Locale.US, "%,d", CrucibleEntity.maxHeat) + "TU"), mouseX, mouseY);
         }
+    }
+
+    private static List<Component> stackInfo(List<MoltenStack> stacks) {
+        List<Component> lines = new ArrayList<>();
+        if (stacks.isEmpty()) lines.add(Component.literal(ChatFormatting.RED + "Empty"));
+        boolean shift = Screen.hasShiftDown();
+        for (MoltenStack stack : stacks) {
+            lines.add(Component.literal(ChatFormatting.YELLOW + Component.translatable(stack.material.unlocalizedName()).getString()
+                    + ": " + MatsFormat.amount(stack.amount, shift)));
+        }
+        return lines;
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(this.font, this.title, this.imageWidth / 2 - this.font.width(this.title) / 2, 6, 0xFFFFFF, false);
         graphics.drawString(this.font, this.playerInventoryTitle, 8, this.inventoryLabelY, 4210752, false);
-        if (menu.recipe() != null) {
-            ItemStack icon = menu.recipe().icon;
-            if (!icon.isEmpty()) graphics.drawString(this.font, icon.getHoverName(), 107, 66, 0xFFFFFF, false);
-        }
     }
 }

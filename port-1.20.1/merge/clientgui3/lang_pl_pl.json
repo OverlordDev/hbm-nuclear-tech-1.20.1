@@ -1,0 +1,8 @@
+{
+  "desc.gui.upgrade": "§lDozwolone ulepszenia:§r",
+  "desc.gui.upgrade.afterburner": " * §dDopalacz§r: Kumuluje się do poziomu 3",
+  "desc.gui.upgrade.effectiveness": " * §aWydajność§r: Kumuluje się do poziomu 3",
+  "desc.gui.upgrade.overdrive": " * §7Nadbieg§r: Kumuluje się do poziomu 3",
+  "desc.gui.upgrade.power": " * §1Oszczędzanie energii§r: kumuluje się do poziomu 3",
+  "desc.gui.upgrade.speed": " * §4Szybkość§r: kumuluje się do poziomu 3"
+}

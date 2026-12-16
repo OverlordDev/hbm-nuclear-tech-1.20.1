@@ -1,0 +1,8 @@
+{
+  "desc.gui.upgrade": "§l可接受的升级：§r",
+  "desc.gui.upgrade.afterburner": "*§d加力燃烧§r：堆叠至3级",
+  "desc.gui.upgrade.effectiveness": "*§a效率§r：堆叠至3级",
+  "desc.gui.upgrade.overdrive": "*§7超速§r：堆叠至3级",
+  "desc.gui.upgrade.power": "*§1节能§r：堆叠至3级",
+  "desc.gui.upgrade.speed": "*§4速度§r：堆叠至3级"
+}

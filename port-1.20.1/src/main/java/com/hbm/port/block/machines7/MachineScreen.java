@@ -2,12 +2,15 @@ package com.hbm.port.block.machines7;
 
 import com.hbm.port.block.machines7.Machines7Registration.Kind;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.machine.chemfactory.GhostItems;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -62,6 +65,22 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                     g.blit(texture, l + 51 + i * 5, t + 76, m.processing ? 195 : 192, 0, 3, 6);
             }
             if (m.recipe != null) g.renderItem(m.recipe.output().stack(1), l + 8, t + 81);
+            else g.renderItem(GhostItems.templateFolder(), l + 8, t + 81);
+            this.drawGhostItems(g, m.recipe);
+        }
+    }
+
+    /** Original {@code GUIMachineSuperComputer} ghost inputs over the three empty input slots. */
+    private void drawGhostItems(GuiGraphics g, Computation recipe) {
+        if (recipe == null) return;
+        for (int i = 0; i < recipe.inputs().size() && i < 3; i++) {
+            Slot slot = menu.getSlot(2 + i);
+            if (slot.hasItem()) continue;
+            ItemStack ghost = recipe.inputs().get(i).stack(1);
+            if (ghost.isEmpty()) continue;
+            ghost.setCount(Math.max(1, recipe.count()));
+            g.renderItem(ghost, leftPos + slot.x, topPos + slot.y);
+            g.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, 0x7FB0B0B0);
         }
     }
     @Override public boolean mouseClicked(double x, double y, int button) {

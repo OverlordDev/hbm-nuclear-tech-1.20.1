@@ -1,6 +1,11 @@
 package com.hbm.port.machine.chemfactory;
 
+import java.util.List;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 
 /**
@@ -28,5 +33,28 @@ public final class GhostItems {
 
     public static ItemStack cyclingStack(Ingredient ingredient, int count) {
         return cyclingStack(ingredient, count, System.currentTimeMillis());
+    }
+
+    /**
+     * Original {@code extractForCyclingDisplay(20)} for a concrete {@code extractForNEI()} list
+     * (ore-dictionary style inputs of rock mill, precise assembler and plasma forge).
+     */
+    public static ItemStack cyclingStack(List<ItemStack> stacks, int count, long millis) {
+        if (stacks == null || stacks.isEmpty()) return ItemStack.EMPTY;
+        long cycleMillis = CYCLE * 50L;
+        int index = (int) (millis % (cycleMillis * stacks.size()) / cycleMillis);
+        ItemStack stack = stacks.get(index).copy();
+        stack.setCount(Math.max(1, count));
+        return stack;
+    }
+
+    public static ItemStack cyclingStack(List<ItemStack> stacks, int count) {
+        return cyclingStack(stacks, count, System.currentTimeMillis());
+    }
+
+    /** Original {@code GuiInfoContainer.TEMPLATE_FOLDER}: the recipe box fallback icon. */
+    public static ItemStack templateFolder() {
+        Item item = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "template_folder"));
+        return item == Items.AIR ? ItemStack.EMPTY : new ItemStack(item);
     }
 }

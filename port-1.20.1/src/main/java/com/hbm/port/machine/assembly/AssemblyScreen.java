@@ -2,6 +2,7 @@ package com.hbm.port.machine.assembly;
 
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.machine.chemfactory.GhostItems;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -11,6 +12,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
@@ -51,10 +54,25 @@ public class AssemblyScreen extends AbstractContainerScreen<AssemblyMenu> {
         }
 
         AssemblyRecipe selected = selectedRecipe();
-        if (selected != null) graphics.renderItem(selected.output(), leftPos + 8, topPos + 126);
+        graphics.renderItem(selected != null ? selected.output() : GhostItems.templateFolder(),
+                leftPos + 8, topPos + 126);
+        drawGhostItems(graphics, selected);
 
         drawTank(graphics, 8, menu.inputTankFill(), menu.inputTankTypeId());
         drawTank(graphics, 80, menu.outputTankFill(), menu.outputTankTypeId());
+    }
+
+    /** Original {@code GuiInfoContainerProcessor.renderRecipeIcons} ghost slots for the assembler. */
+    private void drawGhostItems(GuiGraphics graphics, AssemblyRecipe recipe) {
+        if (recipe == null) return;
+        for (int i = 0; i < recipe.inputCount() && i < AssemblyEntity.INPUT_COUNT; i++) {
+            Slot slot = menu.getSlot(AssemblyEntity.SLOT_INPUT + i);
+            if (slot.hasItem()) continue;
+            ItemStack ghost = GhostItems.cyclingStack(recipe.input(i), recipe.count(i));
+            if (ghost.isEmpty()) continue;
+            graphics.renderItem(ghost, leftPos + slot.x, topPos + slot.y);
+            graphics.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, 0x7FB0B0B0);
+        }
     }
 
     /** Horizontal gauge (original orientation 1) over the 52 x 16 window at top 99. */

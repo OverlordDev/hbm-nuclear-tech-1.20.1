@@ -1,8 +1,12 @@
 package com.hbm.port.machine.pyrocoker;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import java.util.ArrayList;
+import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -99,6 +103,13 @@ public class PyroOvenMenu extends AbstractContainerMenu {
 
     public int tankTypeId(int tank) {
         return data.get(tank == 0 ? PyroOvenEntity.DATA_IN_TYPE : PyroOvenEntity.DATA_OUT_TYPE);
+    }
+    /** Synced {@code GuiInfoContainer.getUpgradeInfo} lines for the (108, 76) info panel. */
+    public List<String> upgradeInfoLines() {
+        UpgradeType[] types = UpgradeType.values();
+        int[] levels = new int[types.length];
+        for (int i = 0; i < types.length; i++) levels[i] = this.data.get(PyroOvenEntity.DATA_UPGRADE_BASE + i);
+        return IUpgradeInfoProvider.getUpgradeInfo(levels);
     }
 
     @Override public boolean stillValid(Player player) {

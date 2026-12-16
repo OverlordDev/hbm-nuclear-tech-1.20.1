@@ -3,6 +3,7 @@ package com.hbm.port.machine.turbinereformer;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -57,8 +58,7 @@ public class LargeTurbineScreen extends AbstractContainerScreen<LargeTurbineMenu
         this.drawTank(graphics, OUTPUT_X, TANK_Y, this.menu.tankFill(1), this.menu.tankCapacity(1), this.menu.tankTypeId(1));
 
         if (this.menu.tankTypeId(1) == HbmFluids.NONE.getId()) {
-            graphics.fill(this.leftPos - 16, this.topPos + 68, this.leftPos, this.topPos + 84, 0x80FF0000);
-            graphics.fill(this.leftPos - 15, this.topPos + 69, this.leftPos - 1, this.topPos + 83, 0xFF202020);
+            GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 68, 6);
         }
     }
 

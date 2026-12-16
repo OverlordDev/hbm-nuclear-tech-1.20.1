@@ -742,7 +742,8 @@ public final class SilexRecipes {
     public static SilexRecipe getOutputFluid(HbmFluid fluid) {
         build();
         Item translated = FLUID_TRANSLATION.get(fluid);
-        return translated == null ? null : getOutput(new ItemStack(translated));
+        if (translated != null) return getOutput(new ItemStack(translated));
+        return find(SilexKey.fluid(fluid));
     }
 
     /** Whether the fluid can be loaded into the internal buffer, original {@code fluidConversion} included. */

@@ -1,8 +1,14 @@
 package com.hbm.port.machine.oreproc;
 
+import com.hbm.port.client.gui.MoltenColumnRenderer;
+import com.hbm.port.client.gui.MoltenColumnSpec;
+import com.hbm.port.machine.foundry.MatsFormat;
 import com.hbm.port.machine.foundry.MoltenStack;
+import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
@@ -58,21 +64,16 @@ public class ArcFurnaceScreen extends AbstractContainerScreen<ArcFurnaceMenu> {
         drawLiquids(graphics);
     }
 
+    /** Original {@code drawStack(arc.liquids, arc.maxLiquid, 152, 106)}: additive strips from gui_arc_furnace.png u=208. */
     private void drawLiquids(GuiGraphics graphics) {
         List<MoltenStack> liquids = this.menu.liquids();
         if (liquids.isEmpty()) return;
-        int lastHeight = 0;
-        int lastAmount = 0;
+        List<MoltenColumnSpec.Stack> layers = new ArrayList<>(liquids.size());
         for (MoltenStack stack : liquids) {
-            int targetHeight = (lastAmount + stack.amount) * BAR_HEIGHT / this.menu.maxLiquid();
-            if (targetHeight > lastHeight) {
-                graphics.fill(this.leftPos + LIQUID_X, this.topPos + BAR_Y + BAR_HEIGHT - targetHeight,
-                        this.leftPos + LIQUID_X + 16, this.topPos + BAR_Y + BAR_HEIGHT - lastHeight,
-                        0xFF000000 | stack.material.moltenColor());
-            }
-            lastAmount += stack.amount;
-            lastHeight = targetHeight;
+            layers.add(new MoltenColumnSpec.Stack(stack.amount, false, stack.material.moltenColor()));
         }
+        MoltenColumnRenderer.draw(graphics, TEXTURE, this.leftPos, this.topPos,
+                MoltenColumnSpec.arc(layers, this.menu.maxLiquid()));
     }
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
@@ -98,10 +99,14 @@ public class ArcFurnaceScreen extends AbstractContainerScreen<ArcFurnaceMenu> {
                     Component.literal(this.menu.progress() + "/1000")), mouseX, mouseY);
         }
         if (this.isHovering(LIQUID_X, BAR_Y, 16, BAR_HEIGHT, mouseX, mouseY)) {
-            List<Component> lines = new java.util.ArrayList<>();
-            if (this.menu.liquids().isEmpty()) lines.add(Component.literal("Empty"));
-            for (MoltenStack stack : this.menu.liquids()) {
-                lines.add(Component.literal(stack.material.name() + ": " + stack.amount));
+            List<Component> lines = new ArrayList<>();
+            List<MoltenStack> liquids = this.menu.liquids();
+            if (liquids.isEmpty()) lines.add(Component.literal(ChatFormatting.RED + "Empty"));
+            boolean shift = Screen.hasShiftDown();
+            for (MoltenStack stack : liquids) {
+                lines.add(Component.literal(ChatFormatting.YELLOW
+                        + Component.translatable(stack.material.unlocalizedName()).getString()
+                        + ": " + MatsFormat.amount(stack.amount, shift)));
             }
             graphics.renderComponentTooltip(this.font, lines, mouseX, mouseY);
         }

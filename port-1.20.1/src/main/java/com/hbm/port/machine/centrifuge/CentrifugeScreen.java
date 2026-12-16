@@ -1,5 +1,7 @@
 package com.hbm.port.machine.centrifuge;
 
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -40,6 +42,8 @@ public class CentrifugeScreen extends AbstractContainerScreen<CentrifugeMenu> {
                 if (p <= 0) break;
             }
         }
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.CENTRIFUGE;
+        GuiInfoPanels.draw(graphics, leftPos + panel.iconX(), topPos + panel.iconY(), panel.type());
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -47,7 +51,10 @@ public class CentrifugeScreen extends AbstractContainerScreen<CentrifugeMenu> {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
-        if (isHovering(8, 18, 16, 37, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.CENTRIFUGE;
+        if (isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            graphics.renderComponentTooltip(font, panel.lines(), mouseX, mouseY);
+        } else if (isHovering(8, 18, 16, 37, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.literal(shortNumber(menu.power()) + "/" + shortNumber(menu.maxPower()) + "HE"), mouseX, mouseY);
         }
     }

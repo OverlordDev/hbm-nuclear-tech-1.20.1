@@ -3,6 +3,9 @@ package com.hbm.port.machine.welder;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
+import java.util.ArrayList;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -68,13 +71,20 @@ public class ArcWelderScreen extends AbstractContainerScreen<ArcWelderMenu> {
 
         FluidGuiRenderer.drawHorizontalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
                 ArcWelderEntity.TANK_CAPACITY, this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.ARC_WELDER;
+        GuiInfoPanels.draw(graphics, this.leftPos + panel.iconX(), this.topPos + panel.iconY(), panel.type());
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        if (this.isHovering(TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.ARC_WELDER;
+        if (this.isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            java.util.List<Component> lines = new ArrayList<>();
+            for (String line : this.menu.upgradeInfoLines()) lines.add(Component.literal(line));
+            graphics.renderComponentTooltip(this.font, lines, this.leftPos + panel.anchorX(), this.topPos + panel.anchorY());
+        } else if (this.isHovering(TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {
             HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId());
             graphics.renderComponentTooltip(this.font, java.util.List.of(
                     Component.literal(fluid.getName()),

@@ -1,0 +1,8 @@
+{
+  "desc.gui.upgrade": "§lMelhorias Aceitáveis:§r",
+  "desc.gui.upgrade.afterburner": "* §dPós-Combustor§r: Acumula até o nível 3",
+  "desc.gui.upgrade.effectiveness": "* §aEficiência§r: Acumula até o nível 3",
+  "desc.gui.upgrade.overdrive": "* §7Sobrecarga§r: Acumula até o nível 3",
+  "desc.gui.upgrade.power": "* §1Economia de Energia§r: Acumula até o nível 3",
+  "desc.gui.upgrade.speed": "* §4Velocidade§r: Acumula até o nível 3"
+}

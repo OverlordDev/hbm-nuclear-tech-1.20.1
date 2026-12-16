@@ -5,6 +5,7 @@ import com.google.gson.stream.JsonWriter;
 import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.api.tile.IHeatSource;
 import com.hbm.port.config.IConfigurableMachine;
+import com.hbm.port.machine.ShortSync;
 import com.hbm.port.pollution.PollutionHandler;
 import com.hbm.port.pollution.PollutionSources;
 import java.io.IOException;
@@ -81,24 +82,48 @@ public class CrucibleEntity extends BlockEntity implements WorldlyContainer, Men
     public final List<MoltenStack> recipeStack = new ArrayList<>();
     public final List<MoltenStack> wasteStack = new ArrayList<>();
 
+    /** Data slots 0..6 are the original gauges; 7.. carry both full molten stacks. */
+    public static final int DATA_RECIPE_STACKS = 7;
+    public static final int MAX_SYNCED_STACKS = 64;
+    public static final int DATA_STACK_STRIDE = 3;
+    public static final int DATA_STACK_BLOCK = MAX_SYNCED_STACKS * DATA_STACK_STRIDE;
+    public static final int DATA_WASTE_STACKS = DATA_RECIPE_STACKS + DATA_STACK_BLOCK;
+    public static final int DATA_COUNT = DATA_WASTE_STACKS + DATA_STACK_BLOCK;
+
     private final NonNullList<ItemStack> items = NonNullList.withSize(10, ItemStack.EMPTY);
     private LazyOptional<IItemHandlerModifiable>[] itemHandlers = SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);
 
+    private static int stackSlot(List<MoltenStack> stacks, int local) {
+        int entry = local / DATA_STACK_STRIDE;
+        if (entry >= stacks.size()) return 0;
+        MoltenStack stack = stacks.get(entry);
+        return switch (local % DATA_STACK_STRIDE) {
+            case 0 -> stack.material.id() + 1;
+            case 1 -> ShortSync.low(stack.amount);
+            default -> ShortSync.high(stack.amount);
+        };
+    }
+
     private final ContainerData data = new ContainerData() {
         @Override public int get(int index) {
-            return switch (index) {
-                case 0 -> progress;
-                case 1 -> heat;
-                case 2 -> CrucibleRecipes.indexOf(getLoadedRecipe());
-                case 3 -> total(recipeStack);
-                case 4 -> total(wasteStack);
-                case 5 -> firstId(recipeStack);
-                case 6 -> firstId(wasteStack);
-                default -> 0;
-            };
+            if (index < DATA_RECIPE_STACKS) {
+                return switch (index) {
+                    case 0 -> progress;
+                    case 1 -> heat;
+                    case 2 -> CrucibleRecipes.indexOf(getLoadedRecipe());
+                    case 3 -> total(recipeStack);
+                    case 4 -> total(wasteStack);
+                    case 5 -> firstId(recipeStack);
+                    case 6 -> firstId(wasteStack);
+                    default -> 0;
+                };
+            }
+            if (index < DATA_WASTE_STACKS) return stackSlot(recipeStack, index - DATA_RECIPE_STACKS);
+            if (index < DATA_COUNT) return stackSlot(wasteStack, index - DATA_WASTE_STACKS);
+            return 0;
         }
         @Override public void set(int index, int value) { }
-        @Override public int getCount() { return 7; }
+        @Override public int getCount() { return DATA_COUNT; }
     };
 
     public CrucibleEntity(BlockPos pos, BlockState state) {

@@ -3,6 +3,8 @@ package com.hbm.port.block.utility;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
 import com.hbm.port.api.fluid.trait.FT_Flammable;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -56,6 +58,8 @@ public final class UtilityScreen extends AbstractContainerScreen<UtilityMenu> {
             g.blit(texture, l + 48, t + 44, 200, 0, 18, 34);
             gauge(g, l + 76, t + 74, menu.read(1), 64000, HbmFluids.OIL);
             gauge(g, l + 112, t + 74, menu.read(2), 64000, HbmFluids.GAS);
+            UpgradePanelSpec.Panel panel = UpgradePanelSpec.OIL_WELL;
+            GuiInfoPanels.draw(g, l + panel.iconX(), t + panel.iconY(), panel.type());
         } else if (menu.tile instanceof HeaterEntity.Burner) {
             int mult = Math.max(1, menu.read(4)), h = Math.min(52, menu.read(0) * 52 / (500000 * mult));
             HbmFluid type = HbmFluids.fromId(menu.read(2));
@@ -75,14 +79,17 @@ public final class UtilityScreen extends AbstractContainerScreen<UtilityMenu> {
         renderBackground(g);
         super.render(g, x, y, tick);
         String tip = null;
+        boolean derrickPanel = false;
         if (menu.tile.capacity > 0) {
             if (isHovering(96, 16, 18, 90, x, y)) tip = menu.read(0) + " / " + menu.tile.capacity;
             if (isHovering(62, 72, 14, 14, x, y)) tip = "Click: Provide one, Shift-click: Provide stack";
             if (isHovering(80, 72, 14, 14, x, y)) tip = "Toggle output";
         } else if (menu.tile instanceof DerrickEntity) {
-            if (isHovering(8, 22, 16, 34, x, y)) tip = menu.read(0) + " / 100000 HE";
-            if (isHovering(76, 22, 16, 52, x, y)) tip = "OIL " + menu.read(1) + " / 64000 mB";
-            if (isHovering(112, 22, 16, 52, x, y)) tip = "GAS " + menu.read(2) + " / 64000 mB";
+            UpgradePanelSpec.Panel panel = UpgradePanelSpec.OIL_WELL;
+            if (isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), x, y)) derrickPanel = true;
+            else if (isHovering(8, 22, 16, 34, x, y)) tip = menu.read(0) + " / 100000 HE";
+            else if (isHovering(76, 22, 16, 52, x, y)) tip = "OIL " + menu.read(1) + " / 64000 mB";
+            else if (isHovering(112, 22, 16, 52, x, y)) tip = "GAS " + menu.read(2) + " / 64000 mB";
         } else if (menu.tile instanceof HeaterEntity.Burner) {
             HbmFluid type = HbmFluids.fromId(menu.read(2));
             if (isHovering(116, 17, 16, 52, x, y)) tip = menu.read(0) + " / " + 500000 * menu.read(4) + " TU";
@@ -93,7 +100,8 @@ public final class UtilityScreen extends AbstractContainerScreen<UtilityMenu> {
             }
             if (draggingRate || isHovering(70, 23, 36, 8, x, y)) tip = menu.read(3) + " mB/t";
         }
-        if (tip != null) g.renderTooltip(font, Component.literal(tip), x, y);
+        if (derrickPanel) g.renderComponentTooltip(font, UpgradePanelSpec.OIL_WELL.lines(), x, y);
+        else if (tip != null) g.renderTooltip(font, Component.literal(tip), x, y);
         renderTooltip(g, x, y);
     }
     private boolean send(int button) {

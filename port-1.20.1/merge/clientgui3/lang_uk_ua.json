@@ -1,0 +1,8 @@
+{
+  "desc.gui.upgrade": "§lДопустимі покращення:§r",
+  "desc.gui.upgrade.afterburner": " * §dФорсаж§r: Складається до 3 рівнів",
+  "desc.gui.upgrade.effectiveness": " * §aЕфективність§r: Складається до 3 рівнів",
+  "desc.gui.upgrade.overdrive": " * §7Перевантаження§r: Складається до 3 рівнів",
+  "desc.gui.upgrade.power": " * §1Енергозбереження§r: Складається до 3 рівнів",
+  "desc.gui.upgrade.speed": " * §4Швидкість§r: Складається до 3 рівнів"
+}
