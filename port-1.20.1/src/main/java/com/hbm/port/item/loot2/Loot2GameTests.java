@@ -671,7 +671,7 @@ public class Loot2GameTests {
                 new ItemStack(item("stamp_9"))).is(item("casing_small"))
                 || !PressRecipes.getOutput(new ItemStack(item("plate_gunmetal")),
                 new ItemStack(item("stamp_44"))).isEmpty()
-                || PressRecipes.recipeCount() != 36 || PressRecipes.recipeCount(StampType.FLAT) != 7
+                || PressRecipes.recipeCount() != 40 || PressRecipes.recipeCount(StampType.FLAT) != 11
                 || PressRecipes.recipeCount(StampType.PLATE) != 13 || PressRecipes.recipeCount(StampType.WIRE) != 11
                 || PressRecipes.recipeCount(StampType.CIRCUIT) != 1
                 || PressRecipes.recipeCount(StampType.C9) != 2 || PressRecipes.recipeCount(StampType.C50) != 2) {

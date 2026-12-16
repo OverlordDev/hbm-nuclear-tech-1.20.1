@@ -152,6 +152,18 @@ public final class AnvilRecipes {
             SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_OSMIRIDIUM.get()),
                     new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/osmiridium", 10)));
         }
+        // Miscitems1: the three meteorite hot-smithing rows (original AnvilSmithingHotRecipe, tier 3).
+        Item meteorite = com.hbm.port.item.miscitems.MiscItemsRegistration.item("ingot_meteorite");
+        Item forged = com.hbm.port.item.miscitems.MiscItemsRegistration.item("ingot_meteorite_forged");
+        Item blade = com.hbm.port.item.miscitems.MiscItemsRegistration.item("blade_meteorite");
+        Item seared = com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_seared");
+        Item reforged = com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_reforged");
+        SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(forged),
+                new AnvilIngredient(new ItemStack(meteorite)), new AnvilIngredient(new ItemStack(meteorite))));
+        SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(blade),
+                new AnvilIngredient(new ItemStack(forged)), new AnvilIngredient(new ItemStack(forged))));
+        SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(reforged),
+                new AnvilIngredient(new ItemStack(seared)), new AnvilIngredient(new ItemStack(forged))));
     }
 
     private static void registerConstruction() {
@@ -217,6 +229,29 @@ public final class AnvilRecipes {
         registerPartsShellConstruction();
         registerRecipes2Construction();
         registerRecipeUnblockConstruction();
+        registerMiscItemsConstruction();
+    }
+
+    /** Miscitems1 anvil rows appended last so existing packet indices stay stable. */
+    private static void registerMiscItemsConstruction() {
+        Item wings = com.hbm.port.item.miscitems.MiscItemsRegistration.item("wings_limp");
+        Item core = com.hbm.port.item.miscitems.MiscItemsRegistration.item("demon_core_open");
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.BONE), 16),
+                new AnvilIngredient(new ItemStack(Items.LEATHER), 4),
+                new AnvilIngredient(new ItemStack(Items.FEATHER), 24)
+        }, new AnvilOutput(new ItemStack(wings))).setTier(2));
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(itemById("man_core")), 1),
+                AnvilIngredient.tag("forge:ingots/beryllium", 4),
+                new AnvilIngredient(new ItemStack(itemById("screwdriver")), 1)
+        }, new AnvilOutput(new ItemStack(core))).setTier(3));
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(
+                        com.hbm.port.item.miscitems.MiscItemsRegistration.item("ingot_meteorite_forged")), 4),
+                AnvilIngredient.tag("forge:ingots/desh", 1),
+                new AnvilIngredient(new ItemStack(itemById("billet_yharonite")), 1)
+        }, new AnvilOutput(new ItemStack(itemById("plate_armor_fau")))).setTier(6));
     }
 
     /**

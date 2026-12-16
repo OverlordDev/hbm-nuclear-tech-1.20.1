@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LCR"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:carrot"
+    },
+    "C": {
+      "item": "hbm:rag"
+    },
+    "R": {
+      "item": "hbm:circuit_vacuum_tube"
+    }
+  },
+  "result": {
+    "item": "hbm:plushie_yomi",
+    "count": 1
+  }
+}

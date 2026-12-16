@@ -261,8 +261,8 @@ public class Recipes2bGameTests {
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        pass &= check(helper, AssemblyRecipes.all(helper.getLevel()).size() == 557 && available.size() == 554
-                && copper == 477, "assembly counts/index are not 557/554/477");
+        pass &= check(helper, AssemblyRecipes.all(helper.getLevel()).size() == 558 && available.size() == 555
+                && copper == 477, "assembly counts/index are not 558/555/477");
         if (pass) helper.succeed();
     }
 
@@ -355,10 +355,10 @@ public class Recipes2bGameTests {
                 && quartz.duration() == 20 && quartz.itemAmount() == 1
                 && Float.compare(quartz.productivity(), 0F) == 0, "crystallizer quartz_sand values are wrong");
         pass &= check(helper, helper.getLevel().getRecipeManager()
-                        .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() == 286,
-                "crystallizer count is not 286 (base + quartz_sand + oreproc2 + bedrock roasts + oreworld1)");
-        boolean passCombination = ok(helper, CombinationRecipes.count() == 50,
-                "combination count is not 50 (base + 3 tar + sodalite + bedrock roasts)");
+                        .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() == 329,
+                "crystallizer count is not 329 (base + quartz_sand + oreproc2 + bedrock roasts + oreworld1 + miscitems1)");
+        boolean passCombination = ok(helper, CombinationRecipes.count() == 53,
+                "combination count is not 53 (base + 3 tar + sodalite + bedrock roasts + 3 briquettes)");
         var sodalite = CombinationRecipes.find(stack("gem_sodalite"));
         passCombination &= ok(helper, sodalite != null && sodalite.output().is(item("powder_sodium"))
                 && sodalite.fluid() == HbmFluids.CHLORINE && sodalite.fluidAmount() == 100,
@@ -407,8 +407,8 @@ public class Recipes2bGameTests {
                 && deshPlate.input.size() == 3
                 && deshPlate.input.get(1).matches(stack("powder_polymer", 2))
                 && deshPlate.input.get(1).matches(stack("powder_bakelite", 2)), "desh plate recipe is wrong");
-        pass &= check(helper, com.hbm.port.machine.anvil.AnvilRecipes.getConstruction().size() == 158,
-                "anvil construction count is not 158");
+        pass &= check(helper, com.hbm.port.machine.anvil.AnvilRecipes.getConstruction().size() == 161,
+                "anvil construction count is not 161");
         if (pass) helper.succeed();
     }
 

@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_perception"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_bridge_north",
+      "count": 1
+    }
+  ]
+}

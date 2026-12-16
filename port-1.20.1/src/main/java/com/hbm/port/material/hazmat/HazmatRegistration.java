@@ -153,6 +153,13 @@ public final class HazmatRegistration {
     public static double getRadiationResistance(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 0D;
         if (stack.getItem() instanceof HazmatProtection protection) return protection.getRadiationResistance();
+        if (com.hbm.port.armor.ArmorModHandler.hasMods(stack)) {
+            net.minecraft.world.item.ItemStack cladding =
+                    com.hbm.port.armor.ArmorModHandler.pryMod(stack, com.hbm.port.armor.ArmorModHandler.cladding);
+            if (cladding != null && cladding.getItem() instanceof com.hbm.port.item.miscitems.RadCladdingItem rad) {
+                return rad.rad;
+            }
+        }
         return 0D;
     }
 

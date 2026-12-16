@@ -284,10 +284,7 @@ public class ArmorSetGameTests {
 
         for (String skipped : new String[]{
                 "security_helmet", "security_plate", "security_legs", "security_boots",
-                "bismuth_helmet", "bismuth_plate", "bismuth_legs",
-                "liquidator_helmet", "liquidator_plate", "liquidator_legs", "liquidator_boots",
-                "alloy_helmet", "alloy_plate", "alloy_legs", "alloy_boots",
-                "robes_helmet", "robes_plate", "robes_legs", "robes_boots"}) {
+                "alloy_helmet", "alloy_plate", "alloy_legs", "alloy_boots"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", skipped)).isPresent()) {
                 helper.fail("Skipped recipe " + skipped + " was added");
                 return;

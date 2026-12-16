@@ -62,9 +62,12 @@ public class MaskGameTests {
         checkPlain(helper, "mask_piss", 1650, 1, 0);
         checkPlain(helper, "asbestos_helmet", 220, 1, 5);
         Item repair = MaskRegistration.material("asbestos").getRepairIngredient().getItems()[0].getItem();
+        net.minecraft.world.item.ItemStack[] ragItems =
+                MaskRegistration.material("rags").getRepairIngredient().getItems();
+        Item ragRepair = ragItems.length == 0 ? Items.AIR : ragItems[0].getItem();
         if (repair != MissingItems2Registration.item("asbestos_cloth")
-                || !MaskRegistration.material("rags").getRepairIngredient().isEmpty()) {
-            helper.fail("Asbestos/rags repair ingredients are wrong (rags repair 'rag' is not ported)");
+                || ragRepair != com.hbm.port.item.miscitems.MiscItemsRegistration.item("rag")) {
+            helper.fail("Asbestos/rags repair ingredients are wrong");
             return;
         }
         for (String name : FILTERS) {

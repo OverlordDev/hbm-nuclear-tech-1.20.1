@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_nos"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_board_transistor",
+      "count": 1
+    }
+  ]
+}

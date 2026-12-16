@@ -31,7 +31,13 @@ public class ArmorModItem extends Item {
     public final boolean boots;
 
     public ArmorModItem(int type, boolean helmet, boolean chestplate, boolean leggings, boolean boots) {
-        super(new Item.Properties().stacksTo(1));
+        this(type, helmet, chestplate, leggings, boots, new Item.Properties().stacksTo(1));
+    }
+
+    /** Properties overload for armor mods with durability (the insert items). */
+    public ArmorModItem(int type, boolean helmet, boolean chestplate, boolean leggings, boolean boots,
+            Item.Properties properties) {
+        super(properties);
         this.type = type;
         this.helmet = helmet;
         this.chestplate = chestplate;

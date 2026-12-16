@@ -36,6 +36,8 @@ public class DynamiteStickEntity extends Entity {
 
     /** {@code EntityGrenadeBouncyBase.timer}. */
     public int timer;
+    /** True for {@code stick_dynamite_fishing}: same fuse/bounce, fishing explosion. */
+    private boolean fishing;
     @Nullable private LivingEntity thrower;
     @Nullable private UUID throwerUUID;
 
@@ -68,6 +70,9 @@ public class DynamiteStickEntity extends Entity {
         this.yRotO = this.getYRot();
         this.xRotO = this.getXRot();
     }
+
+    public void setFishing(boolean fishing) { this.fishing = fishing; }
+    public boolean isFishing() { return this.fishing; }
 
     @Nullable
     public LivingEntity getThrower() {
@@ -134,6 +139,10 @@ public class DynamiteStickEntity extends Entity {
     public void explode() {
         if (this.isRemoved()) return;
         this.discard();
+        if (this.fishing) {
+            com.hbm.port.item.miscitems.FishingDynamite.explode(this.level(), this.getX(), this.getY(), this.getZ());
+            return;
+        }
         ((StickDynamiteItem) DetonRegistration.STICK_DYNAMITE.get()).explode(this, this.getThrower(), this.level(),
                 this.getX(), this.getY(), this.getZ());
     }
@@ -144,12 +153,14 @@ public class DynamiteStickEntity extends Entity {
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("timer", this.timer);
+        tag.putBoolean("fishing", this.fishing);
         if (this.throwerUUID != null) tag.putUUID("thrower", this.throwerUUID);
     }
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         this.timer = tag.getInt("timer");
+        this.fishing = tag.getBoolean("fishing");
         if (tag.hasUUID("thrower")) this.throwerUUID = tag.getUUID("thrower");
     }
 

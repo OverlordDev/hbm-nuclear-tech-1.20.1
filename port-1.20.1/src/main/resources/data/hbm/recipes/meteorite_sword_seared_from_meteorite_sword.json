@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:meteorite_sword"
+  },
+  "result": {
+    "item": "hbm:meteorite_sword_seared",
+    "nbt": {
+      "heat": 200
+    }
+  },
+  "experience": 0.0,
+  "cookingtime": 200
+}

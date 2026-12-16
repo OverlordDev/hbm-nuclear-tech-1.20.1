@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "W I",
+    "WCI",
+    "PPP"
+  ],
+  "key": {
+    "W": {
+      "item": "hbm:wire_fine_gold"
+    },
+    "I": {
+      "item": "hbm:ingot_copper"
+    },
+    "C": {
+      "item": "hbm:circuit_analog"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "result": {
+    "item": "hbm:oil_detector",
+    "count": 1
+  }
+}

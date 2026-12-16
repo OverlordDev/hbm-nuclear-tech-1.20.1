@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "hbm:rag"
+    }
+  },
+  "result": {
+    "item": "hbm:robes_plate",
+    "count": 1
+  }
+}

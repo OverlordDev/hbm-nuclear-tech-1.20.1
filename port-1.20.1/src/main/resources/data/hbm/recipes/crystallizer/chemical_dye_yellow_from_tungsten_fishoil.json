@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "tag": "forge:dusts/tungsten"
+  },
+  "fluid": {
+    "fluid": "FISHOIL",
+    "amount": 100
+  },
+  "output": {
+    "item": "hbm:chemical_dye_yellow",
+    "count": 4
+  },
+  "duration": 20,
+  "item_amount": 1,
+  "productivity": 0.15
+}

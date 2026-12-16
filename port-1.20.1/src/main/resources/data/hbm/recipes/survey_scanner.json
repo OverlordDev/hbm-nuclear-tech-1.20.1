@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SWS",
+    " G ",
+    "PCP"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "W": {
+      "item": "hbm:wire_fine_gold"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "P": {
+      "tag": "hbm:any_plastic_ingot"
+    },
+    "C": {
+      "item": "hbm:circuit_advanced"
+    }
+  },
+  "result": {
+    "item": "hbm:survey_scanner",
+    "count": 1
+  }
+}

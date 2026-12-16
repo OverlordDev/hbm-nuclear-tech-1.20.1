@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_charisma"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_bridge_io",
+      "count": 1
+    }
+  ]
+}

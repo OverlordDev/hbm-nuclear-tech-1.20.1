@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:scrap_plastic_board_converter"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:circuit_star_piece_board_converter",
+    "count": 1
+  },
+  "duration": 600,
+  "item_amount": 1
+}

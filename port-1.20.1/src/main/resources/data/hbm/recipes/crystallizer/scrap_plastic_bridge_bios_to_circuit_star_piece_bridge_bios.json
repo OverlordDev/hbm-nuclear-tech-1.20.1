@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:scrap_plastic_bridge_bios"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:circuit_star_piece_bridge_bios",
+    "count": 1
+  },
+  "duration": 600,
+  "item_amount": 1
+}

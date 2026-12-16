@@ -191,8 +191,8 @@ public class OreProc2GameTests {
         }
         int total = helper.getLevel().getRecipeManager()
                 .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size();
-        if (total != 286) {
-            helper.fail("Crystallizer total is " + total + " instead of 286 (227 + 56 oreproc2 + 3 oreworld1)");
+        if (total != 329) {
+            helper.fail("Crystallizer total is " + total + " instead of 329 (227 + 56 oreproc2 + 3 oreworld1 + 43 miscitems1)");
             return;
         }
         helper.succeed();
@@ -399,8 +399,8 @@ public class OreProc2GameTests {
             helper.fail("Anvil chunk_rare recycling does not keep the original values");
             return;
         }
-        if (AnvilRecipes.getConstruction().size() != 158) {
-            helper.fail("Anvil construction total is not 158");
+        if (AnvilRecipes.getConstruction().size() != 161) {
+            helper.fail("Anvil construction total is not 161");
             return;
         }
         helper.succeed();
@@ -441,13 +441,14 @@ public class OreProc2GameTests {
                 return;
             }
         }
-        // Crystallizer families whose items stay unported (scrap plastic, chemical dye,
-        // meteorite swords): no rows loaded for them.
-        for (String absentRecipe : new String[]{"crystallizer/meteorite_sword_treated_to_etched",
-                "crystallizer/scrap_plastic_to_circuit_star_piece"}) {
+        // Miscitems1 loaded the scrap plastic, chemical dye and meteorite sword families.
+        for (String presentRecipe : new String[]{
+                "crystallizer/meteorite_sword_treated_to_meteorite_sword_etched",
+                "crystallizer/scrap_plastic_board_blank_to_circuit_star_piece_board_blank",
+                "crystallizer/chemical_dye_black_from_coal_woodoil"}) {
             if (helper.getLevel().getRecipeManager()
-                    .byKey(new ResourceLocation(HbmPort.MOD_ID, absentRecipe)).isPresent()) {
-                helper.fail("Skipped crystallizer recipe is loaded: " + absentRecipe);
+                    .byKey(new ResourceLocation(HbmPort.MOD_ID, presentRecipe)).isEmpty()) {
+                helper.fail("Miscitems1 crystallizer recipe is missing: " + presentRecipe);
                 return;
             }
         }

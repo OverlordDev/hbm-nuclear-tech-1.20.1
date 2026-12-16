@@ -52,7 +52,8 @@ public final class MaskRegistration {
     public static final HbmArmorMaterial ASBESTOS = material("asbestos", 20, 5, defense(1, 4, 3, 1),
             () -> MissingItems2Registration.item("asbestos_cloth"));
     /** {@code ModItemsArmor}'s {@code HBM_RAGS}; its {@code rag} repair item is not ported yet. */
-    public static final HbmArmorMaterial RAGS = material("rags", 150, 0, defense(1, 1, 1, 1), null);
+    public static final HbmArmorMaterial RAGS = material("rags", 150, 0, defense(1, 1, 1, 1),
+            () -> com.hbm.port.item.miscitems.MiscItemsRegistration.item("rag"));
 
     private static final Set<HazardClass> BLISTERING_BLACKLIST = Set.of(HazardClass.GAS_BLISTERING);
 

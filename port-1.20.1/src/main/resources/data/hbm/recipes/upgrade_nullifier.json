@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SPS",
+    "PUP",
+    "SPS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "P": {
+      "item": "hbm:powder_fire"
+    },
+    "U": {
+      "item": "hbm:upgrade_template"
+    }
+  },
+  "result": {
+    "item": "hbm:upgrade_nullifier",
+    "count": 1
+  }
+}

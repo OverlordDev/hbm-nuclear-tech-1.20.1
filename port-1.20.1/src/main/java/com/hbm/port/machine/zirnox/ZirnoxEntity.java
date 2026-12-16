@@ -179,6 +179,11 @@ public class ZirnoxEntity extends BlockEntity implements WorldlyContainer, MenuP
                 if (!stack.isEmpty() && stack.getItem() instanceof ZirnoxRodItem) {
                     this.decay(i);
                     changed = true;
+                } else if (!stack.isEmpty() && stack.is(
+                        com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_bred"))) {
+                    this.items.set(i, new ItemStack(
+                            com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_irradiated")));
+                    changed = true;
                 }
             }
         }

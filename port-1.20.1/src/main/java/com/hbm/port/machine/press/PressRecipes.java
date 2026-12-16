@@ -82,6 +82,11 @@ public final class PressRecipes {
         recipes.add(wire("ingots/zirconium", "wire_fine_zirconium"));
         recipes.add(wireItem("ingot_magnetized_tungsten", "wire_fine_magnetized_tungsten"));
         recipes.add(new PressRecipe(StampType.CIRCUIT, null, id("billet_silicon"), id("circuit_silicon"), 1));
+        // Miscitems1: meteorite sword FLAT step and the three briquette FLAT rows.
+        recipes.add(flatItem(id("meteorite_sword_reforged"), id("meteorite_sword_hardened")));
+        recipes.add(flatTag(forgeTag("dusts/coal"), id("briquette_coal")));
+        recipes.add(flatTag(forgeTag("dusts/lignite"), id("briquette_lignite")));
+        recipes.add(flatItem(id("powder_sawdust"), id("briquette_wood")));
         return List.copyOf(recipes);
     }
 

@@ -244,8 +244,8 @@ public class Audio1GameTests {
 
     @GameTest(template = "empty", batch = "audio1")
     public static void stillMissingAbsenceAndAlreadyPresent(GameTestHelper helper) {
-        check(helper, ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "upgrade_screm")) == Items.AIR,
-                "upgrade_screm item is still absent, so the mining-laser screm branch stays inert");
+        check(helper, ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "upgrade_screm")) != Items.AIR,
+                "upgrade_screm item is registered by miscitems1, so the mining-laser screm branch is reachable");
         check(helper, ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "flame_pony")) != Items.AIR,
                 "flame_pony item is registered, so the turbofan afterburner=100 branch is reachable");
         var laser = MiningLaserEntity.class;

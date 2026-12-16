@@ -515,8 +515,10 @@ public class UpgradeManagerGameTests {
         speed.appendHoverText(stack(speed), null, tooltip, TooltipFlag.NORMAL);
         if (!tooltip.isEmpty()) { helper.fail("A plain speed upgrade must have no hardcoded tooltip lines on the server"); return; }
 
-        if (BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "upgrade_smelter")) != Items.AIR) {
-            helper.fail("upgrade_smelter is still blocked and must stay unregistered in this slice"); return;
+        if (!(BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "upgrade_smelter"))
+                instanceof MachineUpgradeItem smelter) || smelter.type() != MachineUpgradeItem.UpgradeType.SPECIAL
+                || smelter.tier() != 0) {
+            helper.fail("upgrade_smelter should be registered as a plain SPECIAL tier-0 upgrade by miscitems1"); return;
         }
         for (Item item : BuiltInRegistries.ITEM) {
             if (item instanceof MachineUpgradeItem upgrade && upgrade.type().mutex()) {

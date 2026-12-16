@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_drillgon"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_cpu_logic",
+      "count": 1
+    }
+  ]
+}

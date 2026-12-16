@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/asbestos"
+    },
+    {
+      "tag": "forge:oil_tar"
+    },
+    {
+      "tag": "forge:nuggets/polonium"
+    },
+    {
+      "item": "hbm:plant_item"
+    }
+  ],
+  "result": {
+    "item": "hbm:cigarette",
+    "count": 16
+  }
+}

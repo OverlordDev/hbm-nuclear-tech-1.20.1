@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WRW",
+    " I ",
+    " B "
+  ],
+  "key": {
+    "W": {
+      "item": "hbm:wire_fine_red_copper"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "B": {
+      "item": "hbm:battery_pack_battery_lead"
+    }
+  },
+  "result": {
+    "item": "hbm:power_net_tool",
+    "count": 1
+  }
+}

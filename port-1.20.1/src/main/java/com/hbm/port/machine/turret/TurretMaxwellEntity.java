@@ -124,6 +124,8 @@ public class TurretMaxwellEntity extends TurretEntity implements IUpgradeInfoPro
             if (item == AssemblyRegistration.UPGRADE_OVERDRIVE_1.get()) this.blackLevel += 1;
             if (item == AssemblyRegistration.UPGRADE_OVERDRIVE_2.get()) this.blackLevel += 2;
             if (item == AssemblyRegistration.UPGRADE_OVERDRIVE_3.get()) this.blackLevel += 3;
+            if (item == com.hbm.port.item.miscitems.MiscItemsRegistration.item("upgrade_5g")) this.fiveG = true;
+            if (item == com.hbm.port.item.miscitems.MiscItemsRegistration.item("upgrade_screm")) this.screm = true;
         }
     }
 

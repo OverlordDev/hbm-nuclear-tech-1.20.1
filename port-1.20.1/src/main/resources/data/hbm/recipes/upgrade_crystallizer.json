@@ -1,0 +1,36 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PHP",
+    "CUC",
+    "DTD"
+  ],
+  "key": {
+    "P": {
+      "type": "forge:partial_nbt",
+      "item": "hbm:fluid_barrel_full",
+      "nbt": {
+        "Fluid": 24
+      }
+    },
+    "H": {
+      "item": "hbm:circuit_advanced"
+    },
+    "C": {
+      "item": "hbm:barrel_steel"
+    },
+    "U": {
+      "item": "hbm:upgrade_centrifuge"
+    },
+    "D": {
+      "item": "hbm:motor"
+    },
+    "T": {
+      "item": "hbm:machine_transformer"
+    }
+  },
+  "result": {
+    "item": "hbm:upgrade_crystallizer",
+    "count": 1
+  }
+}

@@ -832,9 +832,9 @@ public class OreWorldGameTests {
     public static void centrifugeCrystallizerShredderRowsAndCounts(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         if (level.getRecipeManager().getAllRecipesFor(CentrifugeRegistration.CENTRIFUGE_TYPE.get()).size() != 152
-                || level.getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 286
-                || level.getRecipeManager().getAllRecipesFor(ShredderRegistration.SHREDDER_TYPE.get()).size() != 139) {
-            helper.fail("Machine recipe totals are not centrifuge=152 crystallizer=286 shredder=139: "
+                || level.getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 329
+                || level.getRecipeManager().getAllRecipesFor(ShredderRegistration.SHREDDER_TYPE.get()).size() != 165) {
+            helper.fail("Machine recipe totals are not centrifuge=152 crystallizer=329 shredder=165: "
                     + level.getRecipeManager().getAllRecipesFor(CentrifugeRegistration.CENTRIFUGE_TYPE.get()).size()
                     + "/" + level.getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size()
                     + "/" + level.getRecipeManager().getAllRecipesFor(ShredderRegistration.SHREDDER_TYPE.get()).size());
@@ -896,10 +896,11 @@ public class OreWorldGameTests {
                         List.of("purex.watznaqadah", "purex.watznaqadria"))) {
             helper.fail("PUREX external naquadria rows changed"); return;
         }
-        for (String absent : new String[]{"crystallizer/meteorite_sword_treated_to_etched",
-                "crystallizer/scrap_plastic_to_circuit_star_piece"}) {
-            if (level.getRecipeManager().byKey(id(absent)).isPresent()) {
-                helper.fail("Unported-family crystallizer row loaded: " + absent); return;
+        for (String present : new String[]{"crystallizer/meteorite_sword_treated_to_meteorite_sword_etched",
+                "crystallizer/scrap_plastic_board_blank_to_circuit_star_piece_board_blank",
+                "crystallizer/chemical_dye_black_from_coal_woodoil"}) {
+            if (level.getRecipeManager().byKey(id(present)).isEmpty()) {
+                helper.fail("Miscitems1 crystallizer row missing: " + present); return;
             }
         }
         for (String legacy : new String[]{"ore_coal_oil", "ore_coal_oil_burning", "ore_daffergon", "ore_reiium",

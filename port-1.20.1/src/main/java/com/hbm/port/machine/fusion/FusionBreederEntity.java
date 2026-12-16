@@ -135,6 +135,9 @@ public class FusionBreederEntity extends BlockEntity implements WorldlyContainer
 
     public boolean canProcessSolid() {
         if (this.items.get(SLOT_INPUT).isEmpty()) return false;
+        if (this.items.get(SLOT_INPUT).is(
+                com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_irradiated"))
+                && this.items.get(SLOT_OUTPUT).isEmpty()) return true;
         RbmkOutgasserRecipes.Recipe output = RbmkOutgasserRecipes.getOutput(this.items.get(SLOT_INPUT));
         if (output == null) return false;
 
@@ -163,6 +166,14 @@ public class FusionBreederEntity extends BlockEntity implements WorldlyContainer
     }
 
     private void processSolid() {
+        if (this.items.get(SLOT_INPUT).is(
+                com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_irradiated"))) {
+            this.removeItem(SLOT_INPUT, 1);
+            this.items.set(SLOT_OUTPUT, new ItemStack(
+                    com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_fused")));
+            this.progress = 0D;
+            return;
+        }
         RbmkOutgasserRecipes.Recipe output = RbmkOutgasserRecipes.getOutput(this.items.get(SLOT_INPUT));
         this.removeItem(SLOT_INPUT, 1);
         this.progress = 0D;

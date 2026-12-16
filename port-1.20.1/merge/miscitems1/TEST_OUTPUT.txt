@@ -1,0 +1,36 @@
+miscitems1 - verification
+
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Tail:
+
+[14:52:49] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'mininglaser:1' (11 tests)...
+[14:52:51] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'conveyor1:1' (9 tests)...
+[14:52:54] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'stones1:1' (11 tests)...
+[14:53:01] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'orbusprecass:1' (12 tests)...
+[14:53:03] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'clienttesr1:1' (8 tests)...
+[14:53:04] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'final1:1' (13 tests)...
+[14:53:05] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'overlay1:1' (14 tests)...
+[14:53:06] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'annihilator:1' (12 tests)...
+[14:53:07] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'parts1:1' (7 tests)...
+[14:53:09] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'soyuz1:1' (10 tests)...
+[14:53:10] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2611 GAME TESTS COMPLETE ======================
+[14:53:10] [Server thread/INFO] [minecraft/GameTestServer]: All 2611 required tests passed :)
+[14:53:10] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[14:53:10] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[14:53:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[14:53:10] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[14:53:26] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:53:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:53:43] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:53:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:53:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:53:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:53:43] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[14:53:45] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+[Incubating] Problems report is available at: file:///C:/Users/negrozoido/AppData/Local/Temp/opencode/wt-miscitems1/port-1.20.1/build/reports/problems/problems-report.html
+BUILD SUCCESSFUL in 18m 49s
+6 actionable tasks: 3 executed, 3 up-to-date
+Configuration cache entry reused.

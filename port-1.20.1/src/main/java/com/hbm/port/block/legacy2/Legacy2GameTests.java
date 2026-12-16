@@ -392,7 +392,7 @@ public class Legacy2GameTests {
 
     @GameTest(template = "empty", batch = "legacy2")
     public static void difurnaceRecipeTable(GameTestHelper h) {
-        if (LegacyBlastRecipes.recipeCount() != 10) { h.fail("expected 10 ported legacy blast recipes, got " + LegacyBlastRecipes.recipeCount()); return; }
+        if (LegacyBlastRecipes.recipeCount() != 13) { h.fail("expected 13 ported legacy blast recipes, got " + LegacyBlastRecipes.recipeCount()); return; }
         List<Object[]> cases = new ArrayList<>();
         cases.add(new Object[]{new ItemStack(Items.IRON_INGOT), new ItemStack(Items.COAL), "ingot_steel", 1});
         cases.add(new Object[]{stack("plate_iron"), stack("coke_coal"), "ingot_steel", 1});

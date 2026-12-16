@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DPD",
+    "PRP",
+    "DPD"
+  ],
+  "key": {
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "P": {
+      "item": "hbm:plate_desh"
+    },
+    "R": {
+      "item": "hbm:cladding_lead"
+    }
+  },
+  "result": {
+    "item": "hbm:cladding_desh",
+    "count": 1
+  }
+}
