@@ -78,8 +78,9 @@ public class PumpjackBlock extends BaseEntityBlock implements IPersistentInfoPro
     }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        // No client-side pump animation is ported; only the drill logic runs, on the server.
-        return level.isClientSide ? null : createTickerHelper(type, OilRegistration.MACHINE_PUMPJACK_ENTITY.get(), PumpjackEntity::serverTick);
+        return level.isClientSide
+                ? createTickerHelper(type, OilRegistration.MACHINE_PUMPJACK_ENTITY.get(), PumpjackEntity::clientTick)
+                : createTickerHelper(type, OilRegistration.MACHINE_PUMPJACK_ENTITY.get(), PumpjackEntity::serverTick);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {

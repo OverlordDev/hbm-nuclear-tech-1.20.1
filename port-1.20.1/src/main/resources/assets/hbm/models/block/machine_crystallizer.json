@@ -1,9 +1,5 @@
 {
-  "loader": "forge:obj",
-  "model": "hbm:models/machines/acidizer.obj",
-  "flip_v": true,
-  "automatic_culling": false,
-  "emissive_ambient": false,
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "hbm:block/machine_crystallizer"
   }

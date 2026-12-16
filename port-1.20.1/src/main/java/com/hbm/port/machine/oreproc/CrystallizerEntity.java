@@ -98,6 +98,11 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
     public short progress;
     public short duration = BASE_DURATION;
     public boolean isOn;
+    /** Original client animation angle and its previous tick value. */
+    public float angle;
+    public float prevAngle;
+    /** Synced original {@code getCycleCount()} (1 + overdrive * 2, capped at 7). */
+    public int cycleCount = 1;
     /** Server loop state for the original {@code CHEMPLANT_LOOP} client loop. */
     public final LoopAudio loopAudio = new LoopAudio();
     public final HbmFluidTank tank = new HbmFluidTank(HbmFluids.PEROXIDE, TANK_CAPACITY);
@@ -134,6 +139,22 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
         crystallizer.tick();
     }
 
+    public static void clientTick(Level level, BlockPos pos, BlockState state, CrystallizerEntity crystallizer) {
+        crystallizer.tickClientAnimation();
+    }
+
+    /** Original client branch of {@code updateEntity}: {@code angle += 5F * getCycleCount()} while on. */
+    public void tickClientAnimation() {
+        this.prevAngle = this.angle;
+        if (this.isOn) {
+            this.angle += 5F * this.cycleCount;
+            if (this.angle >= 360F) {
+                this.angle -= 360F;
+                this.prevAngle -= 360F;
+            }
+        }
+    }
+
     /** {@code TileEntityMachineCrystallizer.updateEntity}, server side. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
@@ -150,6 +171,7 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
         int effect = this.upgradeLevel(UpgradeType.EFFECT);
         int overdrive = this.upgradeLevel(UpgradeType.OVERDRIVE);
         this.duration = this.getDuration(speed);
+        this.cycleCount = getCycleCount(overdrive);
 
         this.isOn = false;
         for (int cycle = 0; cycle < getCycleCount(overdrive); cycle++) {
@@ -339,6 +361,7 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
         tag.putBoolean("on", this.isOn);
         tag.putInt("tankFill", this.tank.getFill());
         tag.putInt("tankType", this.tank.getTankType().getId());
+        tag.putInt("cycles", this.cycleCount);
         return tag;
     }
 
@@ -349,6 +372,7 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
         this.isOn = tag.getBoolean("on");
         this.tank.setTankType(HbmFluids.fromId(tag.getInt("tankType")));
         this.tank.setFill(tag.getInt("tankFill"));
+        this.cycleCount = Math.max(1, tag.getInt("cycles"));
     }
 
     @Override public Packet<ClientGamePacketListener> getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }

@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/fusion_torus"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

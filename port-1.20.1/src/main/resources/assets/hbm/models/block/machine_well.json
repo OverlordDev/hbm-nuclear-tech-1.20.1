@@ -1,9 +1,5 @@
 {
-  "loader": "forge:obj",
-  "model": "hbm:models/utility/machine_well.obj",
-  "mtl_override": "hbm:models/utility/machine_well.mtl",
-  "automatic_culling": false,
-  "flip_v": true,
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "hbm:block/utility/derrick"
   }

@@ -116,7 +116,11 @@ public class FusionMachineBlock extends BaseEntityBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide) return null;
+        if (level.isClientSide) {
+            return this.machine == Machine.MHDT
+                    ? createTickerHelper(type, FusionStage2Registration.FUSION_MHDT_ENTITY.get(), FusionMhdtEntity::clientTick)
+                    : null;
+        }
         return switch (this.machine) {
             case BREEDER -> createTickerHelper(type, FusionStage2Registration.FUSION_BREEDER_ENTITY.get(), FusionBreederEntity::serverTick);
             case COLLECTOR -> createTickerHelper(type, FusionStage2Registration.FUSION_COLLECTOR_ENTITY.get(), FusionCollectorEntity::serverTick);

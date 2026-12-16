@@ -46,6 +46,13 @@ public class FusionKlystronEntity extends BlockEntity implements WorldlyContaine
     public long output;
     public long power;
     public long maxPower;
+    /** Original client fan animation: {@code fan/prevFan/fanSpeed}. */
+    public float fan;
+    public float prevFan;
+    public float fanSpeed;
+    public static final float FAN_ACCELERATION = 0.125F;
+    private int syncTimer;
+    private boolean syncedActive;
 
     public final HbmFluidTank compair = new HbmFluidTank(HbmFluids.AIR, AIR_TANK);
 
@@ -81,6 +88,24 @@ public class FusionKlystronEntity extends BlockEntity implements WorldlyContaine
         klystron.tick();
     }
 
+    public static void clientTick(Level level, BlockPos pos, BlockState state, FusionKlystronEntity klystron) {
+        klystron.tickClientAnimation();
+    }
+
+    /** Original client branch of {@code updateEntity}: the fan driven by synced output/target. */
+    public void tickClientAnimation() {
+        double mult = FusionTorusEntity.getSpeedScaled(this.outputTarget, this.output);
+        if (this.output > 0) this.fanSpeed += FAN_ACCELERATION * mult;
+        else this.fanSpeed -= FAN_ACCELERATION;
+        this.fanSpeed = Math.max(0F, Math.min(5F * (float) mult, this.fanSpeed));
+        this.prevFan = this.fan;
+        this.fan += this.fanSpeed;
+        if (this.fan >= 360F) {
+            this.fan -= 360F;
+            this.prevFan -= 360F;
+        }
+    }
+
     public ContainerData data() { return this.data; }
 
     /** {@code TileEntityFusionKlystron.updateEntity}, server side. */
@@ -114,6 +139,12 @@ public class FusionKlystronEntity extends BlockEntity implements WorldlyContaine
         FusionNodes.getOrCreate(server, FusionNodes.Kind.KLYSTRON, node);
         FusionNodes.addProvider(server, FusionNodes.Kind.KLYSTRON, node, this);
         provideKyU(server, node, this.output);
+        boolean active = this.output > 0;
+        if (++this.syncTimer >= 100 || active != this.syncedActive) {
+            this.syncTimer = 0;
+            this.syncedActive = active;
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
         if (this.output > 0) this.setChanged();
     }
 
@@ -230,13 +261,27 @@ public class FusionKlystronEntity extends BlockEntity implements WorldlyContaine
 
     @Override
     public CompoundTag getUpdateTag() {
-        return this.saveWithoutMetadata();
+        CompoundTag tag = this.saveWithoutMetadata();
+        tag.putLong("syncOutput", this.output);
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        this.load(tag);
+        this.output = tag.getLong("syncOutput");
     }
 
     @Nullable
     @Override
     public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net,
+            net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
 
     private static boolean inRange(int value, int start, int length) {

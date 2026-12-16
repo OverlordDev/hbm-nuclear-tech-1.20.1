@@ -43,6 +43,13 @@ public class FusionMhdtEntity extends BlockEntity implements IEnergyProvider, IF
     public long plasmaEnergy;
     public long plasmaEnergySync;
     public long power;
+    /** Original client rotor animation: {@code rotor/prevRotor/rotorSpeed}. */
+    public float rotor;
+    public float prevRotor;
+    public float rotorSpeed;
+    public static final float ROTOR_ACCELERATION = 0.125F;
+    private int syncTimer;
+    private long lastSyncedPlasma = -1L;
 
     private boolean loaded = true;
 
@@ -52,6 +59,23 @@ public class FusionMhdtEntity extends BlockEntity implements IEnergyProvider, IF
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FusionMhdtEntity mhdt) {
         mhdt.tick();
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, FusionMhdtEntity mhdt) {
+        mhdt.tickClientAnimation();
+    }
+
+    /** Original client branch of {@code updateEntity}: rotor driven by synced plasma and coolant. */
+    public void tickClientAnimation() {
+        if (this.plasmaEnergy > 0 && isCool()) this.rotorSpeed += ROTOR_ACCELERATION;
+        else this.rotorSpeed -= ROTOR_ACCELERATION;
+        this.rotorSpeed = Math.max(0F, Math.min(this.hasMinimumPlasma() ? 15F : 10F, this.rotorSpeed));
+        this.prevRotor = this.rotor;
+        this.rotor += this.rotorSpeed;
+        if (this.rotor >= 360F) {
+            this.rotor -= 360F;
+            this.prevRotor -= 360F;
+        }
     }
 
     public boolean hasMinimumPlasma() {
@@ -79,6 +103,11 @@ public class FusionMhdtEntity extends BlockEntity implements IEnergyProvider, IF
 
         this.plasmaEnergy = 0L;
         this.setChanged();
+        if (++this.syncTimer >= 150 || this.lastSyncedPlasma != this.plasmaEnergySync) {
+            this.syncTimer = 0;
+            this.lastSyncedPlasma = this.plasmaEnergySync;
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
     }
 
     public boolean isCool() {
@@ -135,7 +164,22 @@ public class FusionMhdtEntity extends BlockEntity implements IEnergyProvider, IF
 
     @Override
     public CompoundTag getUpdateTag() {
-        return this.saveWithoutMetadata();
+        CompoundTag tag = this.saveWithoutMetadata();
+        tag.putLong("syncPlasma", this.plasmaEnergySync);
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        this.load(tag);
+        this.plasmaEnergySync = tag.getLong("syncPlasma");
+        this.plasmaEnergy = this.plasmaEnergySync;
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net,
+            net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
 
     @Nullable

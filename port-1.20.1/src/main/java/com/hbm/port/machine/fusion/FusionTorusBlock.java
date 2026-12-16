@@ -84,7 +84,9 @@ public class FusionTorusBlock extends BaseEntityBlock implements IMultiblock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, FusionRegistration.FUSION_TORUS_ENTITY.get(), FusionTorusEntity::serverTick);
+        return level.isClientSide
+                ? createTickerHelper(type, FusionRegistration.FUSION_TORUS_ENTITY.get(), FusionTorusEntity::clientTick)
+                : createTickerHelper(type, FusionRegistration.FUSION_TORUS_ENTITY.get(), FusionTorusEntity::serverTick);
     }
 
     @Override

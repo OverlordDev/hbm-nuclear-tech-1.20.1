@@ -61,7 +61,9 @@ public class RotaryFurnaceBlock extends BaseEntityBlock {
     }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, WorkshopRegistration.ROTARY_FURNACE_ENTITY.get(), RotaryFurnaceEntity::serverTick);
+        return level.isClientSide
+                ? createTickerHelper(type, WorkshopRegistration.ROTARY_FURNACE_ENTITY.get(), RotaryFurnaceEntity::clientTick)
+                : createTickerHelper(type, WorkshopRegistration.ROTARY_FURNACE_ENTITY.get(), RotaryFurnaceEntity::serverTick);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {

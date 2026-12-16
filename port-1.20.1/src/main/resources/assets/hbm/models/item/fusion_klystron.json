@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/fusion_klystron"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

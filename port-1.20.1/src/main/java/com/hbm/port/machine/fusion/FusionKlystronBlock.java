@@ -80,7 +80,11 @@ public class FusionKlystronBlock extends BaseEntityBlock {
     @Override
     @Nullable
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide) return null;
+        if (level.isClientSide) {
+            return this.creative
+                    ? createTickerHelper(type, FusionRegistration.FUSION_KLYSTRON_CREATIVE_ENTITY.get(), FusionKlystronCreativeEntity::clientTick)
+                    : createTickerHelper(type, FusionRegistration.FUSION_KLYSTRON_ENTITY.get(), FusionKlystronEntity::clientTick);
+        }
         if (this.creative) {
             return createTickerHelper(type, FusionRegistration.FUSION_KLYSTRON_CREATIVE_ENTITY.get(), FusionKlystronCreativeEntity::serverTick);
         }
