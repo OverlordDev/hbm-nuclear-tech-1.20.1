@@ -2,6 +2,7 @@ package com.hbm.port.radiation.source;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.block.radiation.SellafiteBlock;
+import com.hbm.port.item.rbmkpellet.RbmkPelletItem;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
@@ -72,6 +73,23 @@ public final class HazardRegistry {
     public static final float CO60 = 30.0F;
     public static final float SR90 = 15.0F;
     public static final float AC227 = 30.0F;
+    /** {@code HazardRegistry.uzh}: uranium zirconium hydride fuel material. */
+    public static final float UZH = 0.125F;
+    /** {@code HazardRegistry.amf}: americium fuel material. */
+    public static final float AMF = 4.75F;
+    /** {@code HazardRegistry.saf}: schrabidium fuel material. */
+    public static final float SAF = 5.85F;
+    /** {@code HazardRegistry.bf}: balefire material. */
+    public static final float BF = 300_000.0F;
+    public static final float AU198 = 500.0F;
+    public static final float PB209 = 10_000.0F;
+    /** {@code HazardRegistry.xe135}: extra inventory radiation per full xenon nugget. */
+    public static final float XE135 = 1_250.0F;
+    /** {@code HazardRegistry.radsource_mult}: neutron-source multiplier. */
+    public static final float RADSOURCE_MULT = 3.0F;
+    public static final float PO210BE = PO210 * RADSOURCE_MULT;
+    public static final float RA226BE = RA226 * RADSOURCE_MULT;
+    public static final float PU238BE = PU238 * RADSOURCE_MULT;
 
     /** HOT hazard added to every hot PWR fuel rod in {@code registerPWRFuel}. */
     public static final float PWR_HOT = 5.0F;
@@ -130,6 +148,7 @@ public final class HazardRegistry {
             if (blockItem.getBlock() instanceof SellafiteBlock) return SELLAFITE[SellafiteBlock.stage(stack)];
             return getBlockRadiation(blockItem.getBlock());
         }
+        if (stack.getItem() instanceof RbmkPelletItem pellet) return pellet.radiation(stack);
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         return getItemRadiation(key.getPath());

@@ -3,6 +3,9 @@ package com.hbm.port.machine.silex;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.item.rbmkpellet.RbmkPelletItem;
+import com.hbm.port.item.rbmkpellet.RbmkPelletRegistration;
+import com.hbm.port.item.rbmkpellet.RbmkPelletType;
 import com.hbm.port.machine.fel.FelWavelength;
 import com.hbm.port.material.waste.WasteLongClass;
 import com.hbm.port.material.waste.WasteRegistration;
@@ -30,27 +33,31 @@ import net.minecraft.world.item.Items;
  *
  * <p>Ported and active: the uranium ingot recipe (also reached by uranium dust through
  * {@code forge:dusts/uranium -> forge:ingots/uranium}), plutonium mix, americium mix, plutonium
- * ingot (also through plutonium dust), lapis lazuli, and the four long-lived waste recipes whose
- * outputs exist (U-235, U-233, thorium and neptunium). The four tiny waste families translate to
- * their normal counterparts with the original {@code fluidProduced / 900 * 100} rule, so those
- * four recipes also accept the tiny items.</p>
+ * ingot (also through plutonium dust), lapis lazuli, the four long-lived waste recipes whose
+ * outputs exist (U-235, U-233, thorium and neptunium), the schraranium/australium/trixite rows,
+ * the DEATH/VITRIOL/REDMUD/FULLERENE fluid recipes, the gravel and fallout rows and all 255
+ * RBMK pellet recipes (51 entries x 5 damage states, with the original xenon states, weights and
+ * laser strengths). The four tiny waste families translate to their normal counterparts with the
+ * original {@code fluidProduced / 900 * 100} rule, so those four recipes also accept the tiny
+ * items. The only skipped original recipe is the {@code ore_tikite} block row: the block is kept
+ * out by the ore slices. The four registered pellets {@code lea}, {@code mea}, {@code hea241}
+ * and {@code hea242} had no SILEX recipe in the original table. Pellet keys normalize the stack
+ * damage-state tag when looking up a recipe.</p>
  *
  * <p>The two fluid translations of the original {@code itemTranslation} are kept natively:
- * {@code UF6} behaves as the uranium ingot recipe and {@code PUF6} as the plutonium ingot recipe.
- * {@code DEATH}, {@code VITRIOL} and {@code REDMUD} are registered fluid types since the
- * fluid-table slice, so their three recipes are active; the {@code FULLERENE} recipe is
- * active since the oreproc2 slice registered {@code ash_fullerene} (the port's flattened
- * id for the original {@code powder_ash} FULLERENE variant). All 255
- * {@code rbmk_pellet_*} recipes are skipped because the port has no RBMK pellets yet; they are
- * accounted for by {@link #SKIPPED_RBMK_RECIPES}.</p>
+ * {@code UF6} behaves as the uranium ingot recipe and {@code PUF6} as the plutonium ingot recipe.</p>
  */
 public final class SilexRecipes {
     /** Recipes in the original {@code register()} body: 13 base + 24 waste + 3 extra. */
     public static final int ENUMERATED_RECIPES = 40;
-    /** The five iterations of the original RBMK loop, 51 entries each. */
-    public static final int SKIPPED_RBMK_RECIPES = 255;
-    /** {@link #ENUMERATED_RECIPES} + {@link #SKIPPED_RBMK_RECIPES}. */
-    public static final int ORIGINAL_RECIPES = ENUMERATED_RECIPES + SKIPPED_RBMK_RECIPES;
+    /** The 51 RBMK pellet entries registered per damage state iteration. */
+    public static final int RBMK_ENTRIES = 51;
+    /** The five damage state iterations of the original RBMK loop. */
+    public static final int RBMK_DAMAGE_STATES = 5;
+    /** The five iterations of the original RBMK loop, 51 entries each: 51 x 5 = 255. */
+    public static final int RBMK_RECIPES = RBMK_ENTRIES * RBMK_DAMAGE_STATES;
+    /** {@link #ENUMERATED_RECIPES} + {@link #RBMK_RECIPES}. */
+    public static final int ORIGINAL_RECIPES = ENUMERATED_RECIPES + RBMK_RECIPES;
     /** {@code TileEntitySILEX.processTime}. */
     public static final int PROCESS_TIME = 100;
     /** The original {@code recipeIndex += PRIME} selector step. */
@@ -173,7 +180,7 @@ public final class SilexRecipes {
                 new Out("nugget_australium_lesser", 5), new Out("nugget_australium_greater", 1));
         add("crystal_schraranium", 900, 100, FelWavelength.UV, "schraranium/australium/tikite/trixite items",
                 new Out("nugget_schrabidium", 5), new Out("nugget_uranium", 2), new Out("nugget_neptunium", 2));
-        add("ore_tikite", 900, 100, FelWavelength.UV, "schraranium/australium/tikite/trixite items",
+        add("ore_tikite", 900, 100, FelWavelength.UV, "missing ore_tikite block",
                 new Out("powder_plutonium", 2), new Out("powder_cobalt", 3), new Out("powder_niobium", 3),
                 new Out("powder_nitan_mix", 2));
         add("crystal_trixite", 1200, 100, FelWavelength.UV, "schraranium/australium/tikite/trixite items",
@@ -190,6 +197,330 @@ public final class SilexRecipes {
                 new Out("powder_aluminium", 10), new Out("powder_neodymium_tiny", 3, 5),
                 new Out("powder_boron_tiny", 3, 5), new Out("nugget_zirconium", 5), new Out("powder_iron", 20),
                 new Out("powder_titanium", 15), new Out("powder_sodium", 10));
+
+        /// RBMK PELLET TABLE, original lines 120..475: 51 entries x 5 damage states = 255. ///
+
+        for (int i = 0; i < 5; i++) {
+            // UEU //
+            addPellet(RbmkPelletType.UEU, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_uranium", 86 - i * 11),
+                    new Out(i < 2 ? "nugget_pu239" : "nugget_pu_mix", 10 + i * 3),
+                    new Out("nuclear_waste_long_tiny_uranium235", 2 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 2 + 5 * i));
+            addPellet(RbmkPelletType.UEU, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_uranium", 86 - i * 11),
+                    new Out(i < 2 ? "nugget_pu239" : "nugget_pu_mix", 10 + i * 3),
+                    new Out("nuclear_waste_long_tiny_uranium235", 2 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 1 + 5 * i));
+
+            // MEU //
+            addPellet(RbmkPelletType.MEU, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_uranium_fuel", 84 - i * 16),
+                    new Out(i < 1 ? "nugget_pu239" : "nugget_pu_mix", 6 + i * 4),
+                    new Out("nuclear_waste_long_tiny_uranium235", 4 + 5 * i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 6 + 7 * i));
+            addPellet(RbmkPelletType.MEU, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_uranium_fuel", 83 - i * 16),
+                    new Out(i < 1 ? "nugget_pu239" : "nugget_pu_mix", 6 + i * 4),
+                    new Out("nuclear_waste_long_tiny_uranium235", 4 + 5 * i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 6 + 7 * i));
+
+            // HEU233 //
+            addPellet(RbmkPelletType.HEU233, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_u233", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_uranium233", 4 + 8 * i),
+                    new Out("nuclear_waste_short_tiny_uranium233", 6 + 12 * i));
+            addPellet(RbmkPelletType.HEU233, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_u233", 89 - i * 20),
+                    new Out("nuclear_waste_long_tiny_uranium233", 4 + 8 * i),
+                    new Out("nuclear_waste_short_tiny_uranium233", 6 + 12 * i));
+
+            // HEU235 //
+            addPellet(RbmkPelletType.HEU235, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_u235", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_uranium235", 4 + 8 * i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 6 + 12 * i));
+            addPellet(RbmkPelletType.HEU235, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_u235", 89 - i * 20),
+                    new Out("nuclear_waste_long_tiny_uranium235", 4 + 8 * i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 6 + 12 * i));
+
+            // UZH //
+            addPellet(RbmkPelletType.UZH, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_zirconium", 75),
+                    new Out("nugget_uranium_fuel", 20 - i * 4),
+                    new Out("nugget_pu_mix", 3 + i * 3),
+                    new Out("nuclear_waste_long_tiny_uranium235", 1 + i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 1 + i));
+            addPellet(RbmkPelletType.UZH, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_zirconium", 75),
+                    new Out("nugget_uranium_fuel", 19 - i * 4),
+                    new Out("nugget_pu_mix", 3 + i * 3),
+                    new Out("nuclear_waste_long_tiny_uranium235", 1 + i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 1 + i));
+
+            // THMEU //
+            addPellet(RbmkPelletType.THMEU, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_thorium_fuel", 84 - i * 20),
+                    new Out("nugget_u233", 6 + i * 4),
+                    new Out("nuclear_waste_long_tiny_thorium", 10 + 16 * i));
+            addPellet(RbmkPelletType.THMEU, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_thorium_fuel", 83 - i * 20),
+                    new Out("nugget_u233", 6 + i * 4),
+                    new Out("nuclear_waste_long_tiny_thorium", 10 + 16 * i));
+
+            // LEP //
+            addPellet(RbmkPelletType.LEP, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_plutonium_fuel", 84 - i * 14),
+                    new Out(i < 1 ? "nugget_pu239" : "nugget_pu_mix", 6 + i * 2),
+                    new Out("nuclear_waste_short_tiny_plutonium239", 7 + 8 * i),
+                    new Out("nuclear_waste_short_tiny_plutonium240", 3 + 4 * i));
+            addPellet(RbmkPelletType.LEP, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_plutonium_fuel", 83 - i * 14),
+                    new Out(i < 1 ? "nugget_pu239" : "nugget_pu_mix", 6 + i * 2),
+                    new Out("nuclear_waste_short_tiny_plutonium239", 7 + 8 * i),
+                    new Out("nuclear_waste_short_tiny_plutonium240", 3 + 4 * i));
+
+            // MEP //
+            addPellet(RbmkPelletType.MEP, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_pu_mix", 85 - i * 20),
+                    new Out("nuclear_waste_short_tiny_plutonium239", 10 + 10 * i),
+                    new Out("nuclear_waste_short_tiny_plutonium240", 5 + 5 * i));
+            addPellet(RbmkPelletType.MEP, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_pu_mix", 84 - i * 20),
+                    new Out("nuclear_waste_short_tiny_plutonium239", 10 + 10 * i),
+                    new Out("nuclear_waste_short_tiny_plutonium240", 5 + 5 * i));
+
+            // HEP239 //
+            addPellet(RbmkPelletType.HEP239, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_pu239", 85 - i * 20),
+                    new Out("nuclear_waste_short_tiny_plutonium239", 15 + 20 * i));
+            addPellet(RbmkPelletType.HEP239, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_pu239", 84 - i * 20),
+                    new Out("nuclear_waste_short_tiny_plutonium239", 15 + 20 * i));
+
+            // HEP241 //
+            addPellet(RbmkPelletType.HEP241, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_pu241", 85 - i * 20),
+                    new Out("nuclear_waste_short_tiny_plutonium241", 15 + 20 * i));
+            addPellet(RbmkPelletType.HEP241, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_pu241", 84 - i * 20),
+                    new Out("nuclear_waste_short_tiny_plutonium241", 15 + 20 * i));
+
+            // MEN //
+            addPellet(RbmkPelletType.MEN, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_neptunium_fuel", 84 - i * 14),
+                    new Out(i < 1 ? "nugget_pu239" : "nugget_pu_mix", 6 + i * 2),
+                    new Out("nuclear_waste_long_tiny_neptunium", 4 + 5 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 6 + 7 * i));
+            addPellet(RbmkPelletType.MEN, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_neptunium_fuel", 83 - i * 14),
+                    new Out(i < 1 ? "nugget_pu239" : "nugget_pu_mix", 6 + i * 2),
+                    new Out("nuclear_waste_long_tiny_neptunium", 4 + 5 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 6 + 7 * i));
+
+            // HEN //
+            addPellet(RbmkPelletType.HEN, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_neptunium", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_neptunium", 4 + 8 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 6 + 12 * i));
+            addPellet(RbmkPelletType.HEN, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_neptunium", 89 - i * 20),
+                    new Out("nuclear_waste_long_tiny_neptunium", 4 + 8 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 6 + 12 * i));
+
+            // MOX //
+            addPellet(RbmkPelletType.MOX, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_mox_fuel", 84 - i * 20),
+                    new Out("nugget_pu_mix", 6 + i * 4),
+                    new Out("nuclear_waste_long_tiny_uranium235", 2 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 3 + 5 * i),
+                    new Out("nuclear_waste_short_tiny_plutonium239", 5 + 8 * i));
+            addPellet(RbmkPelletType.MOX, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_mox_fuel", 83 - i * 20),
+                    new Out("nugget_pu_mix", 6 + i * 4),
+                    new Out("nuclear_waste_long_tiny_uranium235", 2 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_uranium235", 3 + 5 * i),
+                    new Out("nuclear_waste_short_tiny_plutonium239", 5 + 8 * i));
+
+            // LEAUS //
+            addPellet(RbmkPelletType.LEAUS, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_australium_lesser", 90 - i * 20),
+                    new Out("nugget_lead", 6 + 12 * i),
+                    new Out("nugget_pb209", 4 + 8 * i));
+            addPellet(RbmkPelletType.LEAUS, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_australium_lesser", 89 - i * 20),
+                    new Out("nugget_lead", 6 + 12 * i),
+                    new Out("nugget_pb209", 4 + 8 * i));
+
+            // HEAUS //
+            addPellet(RbmkPelletType.HEAUS, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_australium_greater", 90 - i * 20),
+                    new Out("nugget_au198", 5 + 10 * i),
+                    new Out("minecraft:gold_nugget", 3 + 6 * i),
+                    new Out("nugget_pb209", 2 + 4 * i));
+            addPellet(RbmkPelletType.HEAUS, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_australium_greater", 89 - i * 20),
+                    new Out("nugget_au198", 5 + 10 * i),
+                    new Out("minecraft:gold_nugget", 3 + 6 * i),
+                    new Out("nugget_pb209", 2 + 4 * i));
+
+            // LES //
+            addPellet(RbmkPelletType.LES, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_les", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_neptunium", 2 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 2 + 5 * i),
+                    new Out("nuclear_waste_long_tiny_schrabidium", 1 + 2 * i),
+                    new Out("nuclear_waste_short_tiny_schrabidium", 1 + 2 * i),
+                    new Out("powder_coal_tiny", 4 + 8 * i));
+            addPellet(RbmkPelletType.LES, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_les", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_neptunium", 2 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 2 + 5 * i),
+                    new Out("nuclear_waste_long_tiny_schrabidium", 1 + 2 * i),
+                    new Out("nuclear_waste_short_tiny_schrabidium", 1 + 2 * i),
+                    new Out("powder_coal_tiny", 4 + 8 * i));
+
+            // MES //
+            addPellet(RbmkPelletType.MES, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_schrabidium_fuel", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_neptunium", 1 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 2 + 4 * i),
+                    new Out("nuclear_waste_long_tiny_schrabidium", 1 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_schrabidium", 2 + 4 * i),
+                    new Out("powder_coal_tiny", 4 + 6 * i));
+            addPellet(RbmkPelletType.MES, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_schrabidium_fuel", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_neptunium", 1 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 2 + 4 * i),
+                    new Out("nuclear_waste_long_tiny_schrabidium", 1 + 3 * i),
+                    new Out("nuclear_waste_short_tiny_schrabidium", 2 + 4 * i),
+                    new Out("powder_coal_tiny", 4 + 6 * i));
+
+            // HES //
+            addPellet(RbmkPelletType.HES, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_hes", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_neptunium", 1 + 2 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 1 + 3 * i),
+                    new Out("nuclear_waste_long_tiny_schrabidium", 2 + 5 * i),
+                    new Out("nuclear_waste_short_tiny_schrabidium", 4 + 6 * i),
+                    new Out("powder_coal_tiny", 2 + 4 * i));
+            addPellet(RbmkPelletType.HES, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_hes", 90 - i * 20),
+                    new Out("nuclear_waste_long_tiny_neptunium", 1 + 2 * i),
+                    new Out("nuclear_waste_short_tiny_neptunium", 1 + 3 * i),
+                    new Out("nuclear_waste_long_tiny_schrabidium", 2 + 5 * i),
+                    new Out("nuclear_waste_short_tiny_schrabidium", 4 + 6 * i),
+                    new Out("powder_coal_tiny", 2 + 4 * i));
+
+            // BALEFIRE //
+            addPellet(RbmkPelletType.BALEFIRE, i, 400, 100, FelWavelength.UV,
+                    new Out("powder_balefire", 90 - i * 20),
+                    new Out("nuclear_waste_tiny", 10 + 20 * i));
+
+            // FLASHGOLD //
+            addPellet(RbmkPelletType.BALEFIRE_GOLD, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_au198", 90 - 20 * i),
+                    new Out("powder_balefire", 10 + 20 * i));
+
+            // FLASHLEAD //
+            addPellet(RbmkPelletType.FLASHLEAD, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_au198", 44 - 10 * i),
+                    new Out("nugget_pb209", 44 - 10 * i),
+                    new Out("nugget_bismuth", 1 + 6 * i),
+                    new Out("nugget_mercury", 1 + 6 * i),
+                    new Out("nugget_gh336", 10 + 8 * i));
+
+            // POBE //
+            addPellet(RbmkPelletType.PO210BE, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_polonium", 45 - 10 * i),
+                    new Out("nugget_beryllium", 45 - 10 * i),
+                    new Out("nugget_lead", 5 + 10 * i),
+                    new Out("powder_coal_tiny", 5 + 10 * i));
+
+            // PUBE //
+            addPellet(RbmkPelletType.PU238BE, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_pu238", 45 - 10 * i),
+                    new Out("nugget_beryllium", 45 - 10 * i),
+                    new Out("nugget_lead", 3 + 5 * i),
+                    new Out("nuclear_waste_tiny", 2 + 5 * i),
+                    new Out("powder_coal_tiny", 5 + 10 * i));
+            addPellet(RbmkPelletType.PU238BE, i + 5, 600, 100, FelWavelength.IR,
+                    new Out("powder_xe135_tiny", 1),
+                    new Out("nugget_pu238", 44 - 10 * i),
+                    new Out("nugget_beryllium", 45 - 10 * i),
+                    new Out("nugget_lead", 3 + 5 * i),
+                    new Out("nuclear_waste_tiny", 2 + 5 * i),
+                    new Out("powder_coal_tiny", 5 + 10 * i));
+
+            // RABE //
+            addPellet(RbmkPelletType.RA226BE, i, 600, 100, FelWavelength.IR,
+                    new Out("nugget_ra226", 45 - 10 * i),
+                    new Out("nugget_beryllium", 45 - 10 * i),
+                    new Out("nugget_lead", 3 + 5 * i),
+                    new Out("nugget_polonium", 2 + 5 * i),
+                    new Out("powder_coal_tiny", 5 + 10 * i));
+
+            // DRX //
+            addPellet(RbmkPelletType.DRX, i, 600, 100, FelWavelength.GAMMA,
+                    new Out("undefined", 1), new Out("undefined", 1), new Out("undefined", 1),
+                    new Out("undefined", 1), new Out("undefined", 1), new Out("undefined", 1));
+            addPellet(RbmkPelletType.DRX, i + 5, 600, 100, FelWavelength.GAMMA,
+                    new Out("undefined", 1), new Out("undefined", 1), new Out("undefined", 1),
+                    new Out("undefined", 1), new Out("undefined", 1), new Out("undefined", 1));
+
+            // ZFB BI //
+            addPellet(RbmkPelletType.ZFB_BISMUTH, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_uranium", 50 - i * 10),
+                    new Out("nugget_pu241", 50 - i * 10),
+                    new Out("nugget_bismuth", 50 + i * 20),
+                    new Out("nugget_zirconium", 150));
+            addPellet(RbmkPelletType.ZFB_BISMUTH, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("powder_xe135_tiny", 3),
+                    new Out("nugget_uranium", 50 - i * 10),
+                    new Out("nugget_pu241", 50 - i * 10),
+                    new Out("nugget_bismuth", 50 + i * 20),
+                    new Out("nugget_zirconium", 147));
+
+            // ZFB PU-241 //
+            addPellet(RbmkPelletType.ZFB_PU241, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_u235", 50 - i * 10),
+                    new Out("nugget_pu240", 50 - i * 10),
+                    new Out("nugget_pu241", 50 + i * 20),
+                    new Out("nugget_zirconium", 150));
+            addPellet(RbmkPelletType.ZFB_PU241, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("powder_xe135_tiny", 3),
+                    new Out("nugget_u235", 50 - i * 10),
+                    new Out("nugget_pu240", 50 - i * 10),
+                    new Out("nugget_pu241", 50 + i * 20),
+                    new Out("nugget_zirconium", 147));
+
+            // ZFB RG-AM //
+            addPellet(RbmkPelletType.ZFB_AM_MIX, i, 600, 100, FelWavelength.VISIBLE,
+                    new Out("nugget_pu241", 100 - i * 20),
+                    new Out("nugget_am_mix", 50 + i * 20),
+                    new Out("nugget_zirconium", 150));
+            addPellet(RbmkPelletType.ZFB_AM_MIX, i + 5, 600, 100, FelWavelength.VISIBLE,
+                    new Out("powder_xe135_tiny", 3),
+                    new Out("nugget_pu241", 100 - i * 20),
+                    new Out("nugget_am_mix", 50 + i * 20),
+                    new Out("nugget_zirconium", 147));
+        }
 
         /// WASTE TABLE, original lines 477..649. ///
 
@@ -265,8 +596,6 @@ public final class SilexRecipes {
                 new Out("powder_cs137_tiny", 3), new Out("nugget_au198", 1));
         addFluid("FULLERENE", 1000, 1000, FelWavelength.VISIBLE, "unported fluids (DEATH/VITRIOL/REDMUD/FULLERENE)",
                 new Out("ash_fullerene", 1));
-
-        // The 255 RBMK pellet recipes (51 entries x 5 damage states) are skipped: no rbmk_pellet_* item exists.
     }
 
     private static Item itemOrNull(String id) {
@@ -302,6 +631,18 @@ public final class SilexRecipes {
             return;
         }
         add(SilexKey.fluid(fluid), fluidName, produced, consumed, mode, reason, outputs);
+    }
+
+    /** One RBMK pellet row: input is the pellet item with the given original damage state. */
+    private static void addPellet(RbmkPelletType type, int damage, int produced, int consumed,
+            FelWavelength mode, Out... outputs) {
+        Item input = RbmkPelletRegistration.item(type);
+        if (input == null) {
+            skip("missing " + type.id);
+            return;
+        }
+        add(SilexKey.item(RbmkPelletItem.make(type, damage)), type.id + "@" + damage, produced, consumed, mode,
+                "missing " + type.id, outputs);
     }
 
     private static void addWasteLong(WasteLongClass type, int produced, int consumed, FelWavelength mode, Out... outputs) {
@@ -373,6 +714,11 @@ public final class SilexRecipes {
         build();
         if (stack == null || stack.isEmpty()) return null;
 
+        if (stack.getItem() instanceof RbmkPelletItem pellet) {
+            SilexRecipe normalized = find(SilexKey.item(
+                    RbmkPelletItem.make(pellet.type(), RbmkPelletItem.state(stack))));
+            if (normalized != null) return normalized;
+        }
         SilexRecipe direct = find(SilexKey.item(stack));
         if (direct != null) return direct;
 
@@ -424,7 +770,7 @@ public final class SilexRecipes {
 
     public static int skippedCount() {
         build();
-        return skippedCount + SKIPPED_RBMK_RECIPES;
+        return skippedCount;
     }
 
     public static int examinedCount() {
@@ -432,12 +778,10 @@ public final class SilexRecipes {
         return RECIPES.size() + skippedCount;
     }
 
-    /** Skip reasons with their counts, sorted; the RBMK category is added from its constant. */
+    /** Skip reasons with their counts, sorted; only the ore_tikite row remains skipped. */
     public static Map<String, Integer> skippedReasons() {
         build();
-        Map<String, Integer> all = new TreeMap<>(SKIPPED);
-        all.merge("no rbmk_pellet_* items (255 original RBMK recipes)", SKIPPED_RBMK_RECIPES, Integer::sum);
-        return all;
+        return new TreeMap<>(SKIPPED);
     }
 
     public static Map<HbmFluid, Item> fluidTranslations() {

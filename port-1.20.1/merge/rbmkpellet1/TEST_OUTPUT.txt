@@ -1,0 +1,4 @@
+[10:04:48] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'rbmkpellet1:1' (9 tests)...
+[10:17:07] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2519 GAME TESTS COMPLETE ======================
+[10:17:07] [Server thread/INFO] [minecraft/GameTestServer]: All 2519 required tests passed :)
+BUILD SUCCESSFUL in 14m 3s
