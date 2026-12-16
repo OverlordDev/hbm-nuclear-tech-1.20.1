@@ -183,7 +183,8 @@ public final class JungleGameTests {
         level.setBlockAndUpdate(pos, state.setValue(RedBrick.META, 15));
         RedBrick.corruptedImpact(level, hit(pos, Direction.NORTH));
         var wall = state.setValue(RedBrick.META, 6);
-        h.assertTrue(level.isEmptyBlock(pos) && level.isEmptyBlock(base.above()), "shaft opening");
+        var pedestalBlock = ForgeRegistries.BLOCKS.getValue(JungleRegistration.id("pedestal"));
+        h.assertTrue(level.isEmptyBlock(pos) && level.getBlockState(base.above()).is(pedestalBlock), "shaft opening");
         h.assertTrue(level.getBlockState(base) == wall && level.getBlockState(base.above(14)) == wall
                 && level.getBlockState(base.west(4).above(7)) == wall, "9x9x15 shell");
         for (var p : BlockPos.betweenClosed(base.offset(-4, 0, -4), base.offset(4, 14, 4))) {

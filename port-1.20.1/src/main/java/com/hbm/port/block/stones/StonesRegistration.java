@@ -1,6 +1,7 @@
 package com.hbm.port.block.stones;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.block.jungle.ClayTabletItem;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.BlockPos;
@@ -43,7 +44,7 @@ public final class StonesRegistration {
         for (String id : List.of("chunk_malachite", "item_secret_selenium_steel", "item_secret_controller", "item_secret_canister")) {
             ITEMS.register(id, () -> new Item(new Item.Properties()));
         }
-        ITEMS.register("clay_tablet", () -> new Item(new Item.Properties().stacksTo(1)));
+        ITEMS.register("clay_tablet", ClayTabletItem::new);
         ITEMS.register("blueprint_folder_secret", () -> new Item(new Item.Properties().stacksTo(1)));
     }
 

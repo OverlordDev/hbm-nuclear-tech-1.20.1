@@ -2,8 +2,12 @@ package com.hbm.port.block.jungle;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -11,6 +15,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.registries.ForgeRegistries;
 
 public final class RedBrick extends Block {
     static final IntegerProperty META = IntegerProperty.create("meta", 0, 15);
@@ -52,5 +57,42 @@ public final class RedBrick extends Block {
         }
         level.destroyBlock(pos.below(), false);
         level.destroyBlock(pos, false);
+        Block pedestalBlock = ForgeRegistries.BLOCKS.getValue(JungleRegistration.id("pedestal"));
+        if (pedestalBlock == null) return;
+        BlockPos pedestalPos = base.above();
+        level.setBlockAndUpdate(pedestalPos, pedestalBlock.defaultBlockState());
+        var pedestal = level.getBlockEntity(pedestalPos);
+        if (pedestal != null) {
+            var tag = pedestal.saveWithoutMetadata();
+            tag.put("item", shaftReward(level.random).save(new CompoundTag()));
+            pedestal.load(tag);
+            pedestal.setChanged();
+            level.sendBlockUpdated(pedestalPos, level.getBlockState(pedestalPos), level.getBlockState(pedestalPos), Block.UPDATE_CLIENTS);
+        }
+    }
+
+    /**
+     * The shaft pedestal roll of {@code TEMPORARY_GLUNCH_BEYOND_BLACK_ROOM_ITEM_POOL}:
+     * aberrator part x2 (weight 10), folly part x2 (10) and the secret blueprint folder
+     * x1 (10), over whichever of those items the port has registered.
+     */
+    public static ItemStack shaftReward(RandomSource random) {
+        record Entry(String id, int count, int weight) { }
+        var entries = new java.util.ArrayList<Entry>();
+        for (var entry : new Entry[]{new Entry("item_secret_aberrator", 2, 10), new Entry("item_secret_folly", 2, 10),
+                new Entry("blueprint_folder_secret", 1, 10)}) {
+            Item item = ForgeRegistries.ITEMS.getValue(JungleRegistration.id(entry.id));
+            if (item != null && item != net.minecraft.world.item.Items.AIR) entries.add(entry);
+        }
+        int total = entries.stream().mapToInt(Entry::weight).sum();
+        if (total <= 0) return ItemStack.EMPTY;
+        int roll = random.nextInt(total);
+        for (var entry : entries) {
+            if (roll < entry.weight()) {
+                return new ItemStack(ForgeRegistries.ITEMS.getValue(JungleRegistration.id(entry.id)), entry.count());
+            }
+            roll -= entry.weight();
+        }
+        return ItemStack.EMPTY;
     }
 }

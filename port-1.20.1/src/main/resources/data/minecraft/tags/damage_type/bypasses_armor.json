@@ -12,6 +12,7 @@
     "hbm:asbestos",
     "hbm:blacklung",
     "hbm:broadcast",
-    "hbm:enervation"
+    "hbm:enervation",
+    "hbm:spikes"
   ]
 }

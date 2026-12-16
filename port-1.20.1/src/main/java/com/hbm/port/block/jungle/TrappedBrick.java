@@ -1,6 +1,8 @@
 package com.hbm.port.block.jungle;
 
 import com.hbm.port.block.deco.DecoRegistration;
+import com.hbm.port.entity.mob.EntityRubble;
+import com.hbm.port.entity.mob.MobRegistration;
 import com.hbm.port.sound.HbmSounds;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -71,7 +73,7 @@ final class TrappedBrick extends VariantBrick implements EntityBlock {
             case SPIKES -> {
                 var spikes = ForgeRegistries.BLOCKS.getValue(JungleRegistration.id("spikes"));
                 if (spikes != null && spikes != Blocks.AIR) place(level, above, spikes);
-                for (Entity target : level.getEntities((Entity) null, new AABB(above))) target.hurt(level.damageSources().generic(), 10);
+                for (Entity target : level.getEntities((Entity) null, new AABB(above))) target.hurt(SpikesDamageType.of(level), 10);
                 HbmSounds.play(level, center.x, center.y, center.z, "entity.slicer", 1, 1);
             }
             case MINE -> level.explode(null, center.x, center.y, center.z, 1, Level.ExplosionInteraction.NONE);
@@ -122,8 +124,24 @@ final class TrapDetector extends BlockEntity {
             bounds = bounds.move(pos);
         }
         if (level.getEntitiesOfClass(Player.class, bounds, player -> true).isEmpty()) return;
+        trigger(level, pos, trap);
+    }
+
+    /** {@code TileEntityTrappedBrick.trigger}: fire the trap payload and reset to jungle brick. */
+    void trigger(Level level, BlockPos pos, TrappedBrick.Trap trap) {
         Vec3 center = pos.getCenter();
         switch (trap) {
+            case FALLING_ROCKS -> {
+                var reinforced = ForgeRegistries.BLOCKS.getValue(JungleRegistration.id("reinforced_stone"));
+                if (reinforced != null) {
+                    for (int x = 0; x < 3; x++) for (int z = 0; z < 3; z++) {
+                        EntityRubble rubble = new EntityRubble(MobRegistration.RUBBLE.get(), level,
+                                pos.getX() - 0.5 + x, pos.getY() - 0.5, pos.getZ() - 0.5 + z);
+                        rubble.setBlock(reinforced, 0);
+                        level.addFreshEntity(rubble);
+                    }
+                }
+            }
             case ARROW, FLAMING_ARROW -> {
                 Arrow arrow = new Arrow(EntityType.ARROW, level);
                 arrow.setPos(center.add(direction));
@@ -150,7 +168,7 @@ final class TrapDetector extends BlockEntity {
                     level.addFreshEntity(spider);
                 }
             }
-            // POISON_DART was empty upstream. EntityRubble is absent from the port.
+            // POISON_DART was empty upstream (marked TBI there).
             default -> { }
         }
         TrappedBrick.reset(level, pos);
