@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PIP",
+    "GCG",
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "I": {
+      "tag": "forge:ingots/durasteel"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "C": {
+      "item": "hbm:circuit_vacuum_tube"
+    },
+    "M": {
+      "item": "hbm:motor"
+    }
+  },
+  "result": {
+    "item": "hbm:machine_mixer",
+    "count": 1
+  }
+}

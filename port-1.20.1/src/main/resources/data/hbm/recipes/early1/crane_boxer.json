@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WWW",
+    "WPW",
+    "CCC"
+  ],
+  "key": {
+    "W": {
+      "tag": "minecraft:planks"
+    },
+    "P": {
+      "item": "hbm:part_generic_piston_pneumatic"
+    },
+    "C": {
+      "item": "hbm:conveyor"
+    }
+  },
+  "result": {
+    "item": "hbm:crane_boxer",
+    "count": 1
+  }
+}

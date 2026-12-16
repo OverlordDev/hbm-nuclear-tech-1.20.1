@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DPC"
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:conveyor"
+    },
+    "D": {
+      "item": "hbm:conveyor_double"
+    },
+    "P": {
+      "tag": "forge:plates/steel"
+    }
+  },
+  "result": {
+    "item": "hbm:conveyor_triple",
+    "count": 1
+  }
+}

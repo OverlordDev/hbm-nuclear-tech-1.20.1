@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "ICI",
+    " L "
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:hazmat_cloth_red"
+    },
+    "P": {
+      "tag": "forge:plates/iron"
+    },
+    "L": {
+      "tag": "forge:plates/lead"
+    },
+    "I": {
+      "tag": "hbm:any_rubber_ingot"
+    }
+  },
+  "result": {
+    "item": "hbm:hazmat_cloth_grey",
+    "count": 1
+  }
+}

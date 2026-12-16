@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LPL",
+    "LPL",
+    "LPL"
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:dyes"
+    },
+    "P": {
+      "item": "minecraft:paper"
+    }
+  },
+  "result": {
+    "item": "hbm:template_folder",
+    "count": 1
+  }
+}

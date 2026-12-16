@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I",
+    "F"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:plates/iron"
+    },
+    "F": {
+      "item": "hbm:filter_coal"
+    }
+  },
+  "result": {
+    "item": "hbm:gas_mask_filter",
+    "count": 1
+  }
+}

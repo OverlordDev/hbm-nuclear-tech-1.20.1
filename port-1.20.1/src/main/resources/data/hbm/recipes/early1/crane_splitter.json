@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "PCP",
+    "III"
+  ],
+  "key": {
+    "P": {
+      "item": "hbm:part_generic_piston_pneumatic"
+    },
+    "I": {
+      "tag": "forge:ingots/steel"
+    },
+    "C": {
+      "item": "hbm:circuit_vacuum_tube"
+    }
+  },
+  "result": {
+    "item": "hbm:crane_splitter",
+    "count": 1
+  }
+}

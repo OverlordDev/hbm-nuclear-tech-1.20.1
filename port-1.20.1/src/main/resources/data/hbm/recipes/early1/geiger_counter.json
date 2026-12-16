@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GPP",
+    "WCS",
+    "WBB"
+  ],
+  "key": {
+    "W": {
+      "tag": "forge:wires/fine/gold"
+    },
+    "P": {
+      "tag": "hbm:any_rubber_ingot"
+    },
+    "C": {
+      "item": "hbm:circuit_basic"
+    },
+    "G": {
+      "tag": "forge:ingots/gold"
+    },
+    "S": {
+      "tag": "forge:plates/steel"
+    },
+    "B": {
+      "tag": "forge:ingots/beryllium"
+    }
+  },
+  "result": {
+    "item": "hbm:geiger_counter",
+    "count": 1
+  }
+}

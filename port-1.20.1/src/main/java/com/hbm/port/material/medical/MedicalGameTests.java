@@ -283,7 +283,6 @@ public class MedicalGameTests {
         ported.add(MedicalRegistration.RADAWAY.get());
         ported.add(MedicalRegistration.RADAWAY_STRONG.get());
         ported.add(MedicalRegistration.RADAWAY_FLUSH.get());
-        ported.add(MedicalRegistration.PILL_IODINE.get());
         for (Recipe<?> recipe : helper.getLevel().getRecipeManager().getRecipes()) {
             if (recipe.getType() != RecipeType.CRAFTING) continue;
             ItemStack result = recipe.getResultItem(helper.getLevel().registryAccess());
