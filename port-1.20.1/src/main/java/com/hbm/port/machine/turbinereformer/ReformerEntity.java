@@ -1,6 +1,7 @@
 package com.hbm.port.machine.turbinereformer;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -123,8 +124,12 @@ public class ReformerEntity extends BlockEntity implements WorldlyContainer, Men
         this.loaded = true;
         this.active = false;
 
+        // Library.chargeTEFromItems(slots, 0, power, maxPower), after the port pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
         this.applyIdentifierSlot();
-        boolean changed = FluidContainerSlots.drainInto(this.tanks[0], this.items, SLOT_INPUT_CAN_IN, SLOT_INPUT_CAN_OUT);
+        boolean changed = this.power != powerBeforeBattery;
+        changed |= FluidContainerSlots.drainInto(this.tanks[0], this.items, SLOT_INPUT_CAN_IN, SLOT_INPUT_CAN_OUT);
         changed |= this.reform();
 
         changed |= FluidContainerSlots.fillFrom(this.tanks[1], this.items, SLOT_REFORMATE_IN, SLOT_REFORMATE_OUT);

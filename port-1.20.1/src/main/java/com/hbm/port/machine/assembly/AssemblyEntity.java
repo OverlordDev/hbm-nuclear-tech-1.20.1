@@ -8,6 +8,7 @@ import com.hbm.port.api.upgrade.UpgradeManagerNT;
 import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -143,6 +144,11 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
         }
         if (selected != null) maxPower = selected.power() * 100L;
         maxPower = Math.max(Math.max(power, maxPower), BASE_MAX_POWER);
+
+        // Library.chargeTEFromItems(slots, 0, power, maxPower), after the maxPower recompute.
+        long powerBeforeBattery = power;
+        power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, power, maxPower);
+        if (power != powerBeforeBattery) this.setChanged();
 
         int speedLevel = upgradeLevel(MachineUpgradeItem.UpgradeType.SPEED);
         int powerLevel = upgradeLevel(MachineUpgradeItem.UpgradeType.POWER);

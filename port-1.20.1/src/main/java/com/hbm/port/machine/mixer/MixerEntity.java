@@ -6,6 +6,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -132,6 +133,9 @@ public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuPr
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
+
+        // Library.chargeTEFromItems(slots, 0, power, maxPower), after the port pass.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
 
         this.applyFluidIdentifier();
 
@@ -292,7 +296,7 @@ public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuPr
 
     /** {@code isItemValidForSlot}. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
-        if (slot == SLOT_BATTERY) return true;
+        if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         if (slot == SLOT_FLUID_ID) return stack.getItem() instanceof ItemFluidIdentifier;
 
         if (slot == SLOT_ITEM_INPUT) {

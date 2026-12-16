@@ -1,5 +1,6 @@
 package com.hbm.port.machine.centrifuge;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import net.minecraft.world.Container;
@@ -34,7 +35,7 @@ public class CentrifugeMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(CentrifugeEntity.SLOT_INPUT, stack); }
         });
         addSlot(new Slot(container, CentrifugeEntity.SLOT_BATTERY, 8, 57) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         for (int i = 0; i < 4; i++) {
             addSlot(new Slot(container, CentrifugeEntity.SLOT_OUTPUT + i, 70 + i * 20, 57) {

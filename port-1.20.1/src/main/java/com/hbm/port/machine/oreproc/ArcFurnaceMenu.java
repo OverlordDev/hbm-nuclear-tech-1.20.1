@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oreproc;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.foundry.MoltenMaterial;
@@ -45,7 +46,7 @@ public class ArcFurnaceMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return ArcFurnaceEntity.isElectrode(stack); }
         });
         addSlot(new Slot(container, ArcFurnaceEntity.SLOT_BATTERY, 8, 108) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         addSlot(new Slot(container, ArcFurnaceEntity.SLOT_UPGRADE, 152, 108) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof MachineUpgradeItem; }

@@ -11,6 +11,7 @@ import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.tileport.PortDefs;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -161,6 +162,11 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
             this.ports.setupAllPorts(getTilePorts());
             this.ports.updatePortPIFIFO(serverLevel);
         }
+
+        // Library.chargeTEFromItems(slots, 0, power, maxPower), after the port pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        if (this.power != powerBeforeBattery) this.setChanged();
 
         this.applyIdentifierSlot();
 

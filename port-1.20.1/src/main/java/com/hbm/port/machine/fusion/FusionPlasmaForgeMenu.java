@@ -1,4 +1,5 @@
 package com.hbm.port.machine.fusion;
+import com.hbm.port.api.energy.BatterySlots;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -36,7 +37,7 @@ public class FusionPlasmaForgeMenu extends AbstractContainerMenu {
         checkContainerDataCount(data, Fusion2Data.FORGE_COUNT);
 
         this.addSlot(new Slot(container, FusionPlasmaForgeEntity.SLOT_BATTERY, 152, 82) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         this.addSlot(new Slot(container, FusionPlasmaForgeEntity.SLOT_BLUEPRINT, 35, 81) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }

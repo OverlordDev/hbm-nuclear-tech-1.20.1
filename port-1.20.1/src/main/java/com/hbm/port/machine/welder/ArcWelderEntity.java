@@ -6,6 +6,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -124,7 +125,11 @@ public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, Me
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
 
-        boolean changed = this.applyIdentifierSlot();
+        // Library.chargeTEFromItems(slots, 4, this.getPower(), this.getMaxPower()), before the recipe pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.getPower(), this.getMaxPower());
+        boolean changed = this.power != powerBeforeBattery;
+        changed |= this.applyIdentifierSlot();
         ArcWelderRecipe recipe = ArcWelderRecipes.find(this.level, this.items.get(SLOT_INPUT_1),
                 this.items.get(SLOT_INPUT_2), this.items.get(SLOT_INPUT_3));
 

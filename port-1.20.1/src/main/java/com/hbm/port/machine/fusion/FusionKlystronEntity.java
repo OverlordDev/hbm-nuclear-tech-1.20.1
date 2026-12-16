@@ -1,5 +1,6 @@
 package com.hbm.port.machine.fusion;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardReceiver;
@@ -88,6 +89,10 @@ public class FusionKlystronEntity extends BlockEntity implements WorldlyContaine
         ServerLevel server = (ServerLevel) this.level;
 
         this.maxPower = Math.max(1_000_000L, this.outputTarget * 100L);
+        // Library.chargeTEFromItems(slots, 0, power, maxPower); slot 0 is the only inventory slot.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, 0, this.power, this.maxPower);
+        if (this.power != powerBeforeBattery) this.setChanged();
         this.output = 0L;
 
         double powerFactor = FusionTorusEntity.getSpeedScaled(this.maxPower, this.power);
@@ -187,7 +192,7 @@ public class FusionKlystronEntity extends BlockEntity implements WorldlyContaine
     @Override public int[] getSlotsForFace(Direction side) { return new int[]{0}; }
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return false; }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return false; }
-    @Override public boolean canPlaceItem(int slot, ItemStack stack) { return false; }
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) { return slot == 0; }
 
     @Override public long getPower() { return this.power; }
     @Override public void setPower(long power) { this.power = power; }

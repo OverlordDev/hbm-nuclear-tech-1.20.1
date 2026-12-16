@@ -1,6 +1,7 @@
 package com.hbm.port.machine.diesel;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -144,6 +145,10 @@ public class DieselEntity extends TileEntityMachinePolluting implements WorldlyC
         this.wasOn = false;
         boolean changed = this.applyIdentifierSlot();
         changed |= FluidContainerSlots.drainInto(this.tank, this.items, SLOT_FUEL_IN, SLOT_FUEL_OUT);
+        // Library.chargeItemsFromTE(slots, 2, power, powerCap), before generate().
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeItemsFromTE(this.items, SLOT_BATTERY, this.power, this.powerCap);
+        changed |= this.power != powerBeforeBattery;
         if (this.isOn) generate();
 
         if (changed) this.setChanged();
@@ -277,7 +282,7 @@ public class DieselEntity extends TileEntityMachinePolluting implements WorldlyC
     /** {@code isItemValidForSlot}: slot 0 accepts a container of the current fuel type. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot == SLOT_FUEL_IN) return FluidContainerRegistry.getFluidContent(stack, this.tank.getTankType()) > 0;
-        // The original also accepted IBatteryItem in slot 2; the port has no battery API yet.
+        if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         return false;
     }
 

@@ -1,6 +1,7 @@
 package com.hbm.port.missile;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -144,6 +145,9 @@ public class LaunchPadLargeEntity extends BlockEntity implements IEnergyReceiver
         this.setFuelFromMissile();
         FluidContainerSlots.drainInto(this.tanks[0], this.items, SLOT_FUEL_IN, SLOT_FUEL_OUT);
         FluidContainerSlots.drainInto(this.tanks[1], this.items, SLOT_OXIDIZER_IN, SLOT_OXIDIZER_OUT);
+
+        // Library.chargeTEFromItems(slots, 2, power, maxPower) from TileEntityLaunchPadBase.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
 
         int signal = this.redstoneSignal();
         if (signal > 0 && this.prevRedstonePower <= 0) this.launchFromTarget();
@@ -370,6 +374,7 @@ public class LaunchPadLargeEntity extends BlockEntity implements IEnergyReceiver
         return switch (slot) {
             case SLOT_MISSILE -> this.isMissileValid(stack);
             case SLOT_DESIGNATOR -> stack.getItem() instanceof Designator;
+            case SLOT_BATTERY -> BatterySlots.isBatteryItem(stack);
             case SLOT_FUEL_IN, SLOT_OXIDIZER_IN -> FluidContainerRegistry.getAmount(stack) > 0;
             default -> false;
         };

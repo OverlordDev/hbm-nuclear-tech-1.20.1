@@ -6,6 +6,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -154,7 +155,8 @@ public abstract class CompressorEntity extends BlockEntity implements WorldlyCon
         }
         this.loaded = true;
 
-        // Library.chargeTEFromItems(slots, 1, power, maxPower): the battery slot is inert.
+        // Library.chargeTEFromItems(slots, 1, power, maxPower).
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
         this.applyFluidIdentifier();
         this.setupTanks();
 

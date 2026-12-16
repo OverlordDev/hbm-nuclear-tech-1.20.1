@@ -1,5 +1,6 @@
 package com.hbm.port.machine.fusion;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -143,6 +144,11 @@ public class FusionTorusEntity extends BlockEntity implements WorldlyContainer, 
         ServerLevel server = (ServerLevel) this.level;
 
         this.tickTemperature();
+
+        // Library.chargeTEFromItems(slots, 0, power, getMaxPower()).
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        if (this.power != powerBeforeBattery) this.setChanged();
 
         int receiverCount = 0;
         int collectors = 0;
@@ -400,7 +406,7 @@ public class FusionTorusEntity extends BlockEntity implements WorldlyContainer, 
     @Override public int[] getSlotsForFace(Direction side) { return new int[]{SLOT_OUTPUT}; }
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) { return false; }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == SLOT_OUTPUT; }
-    @Override public boolean canPlaceItem(int slot, ItemStack stack) { return false; }
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) { return slot == SLOT_BATTERY; }
 
     @Override public long getPower() { return this.power; }
     @Override public void setPower(long power) { this.power = power; }

@@ -1,4 +1,5 @@
 package com.hbm.port.machine.turret;
+import com.hbm.port.api.energy.BatterySlots;
 
 import com.hbm.port.machine.turret.Turret2Ammo.Pod;
 import com.hbm.port.sound.HbmSounds;
@@ -155,6 +156,9 @@ public class TurretHimarsEntity extends TurretArtilleryEntity {
         }
 
         if (this.aligned && this.crane <= 0F) this.updateFiringTick();
+
+        // Library.chargeTEFromItems(slots, 10, power, maxPower), after the firing pass.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
 
         this.setChanged();
     }

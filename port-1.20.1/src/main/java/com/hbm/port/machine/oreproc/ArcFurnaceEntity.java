@@ -5,6 +5,7 @@ import com.hbm.port.api.upgrade.UpgradeManagerNT;
 import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
@@ -162,7 +163,10 @@ public class ArcFurnaceEntity extends BlockEntity implements WorldlyContainer, M
 
         this.upgrade = this.upgradeLevel(UpgradeType.SPEED);
         this.isProgressing = false;
-        boolean changed = false;
+        // Library.chargeTEFromItems(slots, 3, power, maxPower), after the port pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        boolean changed = this.power != powerBeforeBattery;
 
         if (this.lid > 0F) changed |= this.loadIngredients();
 

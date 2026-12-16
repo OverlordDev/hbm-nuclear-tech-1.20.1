@@ -1,5 +1,6 @@
 package com.hbm.port.machine.electricfurnace;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import net.minecraft.world.Container;
@@ -33,7 +34,7 @@ public class ElectricFurnaceMenu extends AbstractContainerMenu {
         this.data = data;
 
         addSlot(new Slot(container, ElectricFurnaceEntity.SLOT_BATTERY, 152, 54) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         addSlot(new Slot(container, ElectricFurnaceEntity.SLOT_INPUT, 20, 35));
         addSlot(new FurnaceResultSlot(inventory.player, container, ElectricFurnaceEntity.SLOT_OUTPUT, 80, 35));

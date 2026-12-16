@@ -1,5 +1,6 @@
 package com.hbm.port.missile;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.machine.ShortSync;
 import net.minecraft.world.Container;
@@ -45,7 +46,7 @@ public class LaunchPadMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof Designator; }
         });
         addSlot(new Slot(container, LaunchPadEntity.SLOT_BATTERY, 107, 90) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         addSlot(new Slot(container, LaunchPadEntity.SLOT_FUEL_IN, 125, 90) {
             @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(LaunchPadEntity.SLOT_FUEL_IN, stack); }

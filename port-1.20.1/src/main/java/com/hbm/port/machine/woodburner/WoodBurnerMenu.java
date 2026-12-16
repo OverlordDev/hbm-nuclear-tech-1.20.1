@@ -1,5 +1,6 @@
 package com.hbm.port.machine.woodburner;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -35,7 +36,9 @@ public class WoodBurnerMenu extends AbstractContainerMenu {
         addSlot(inert(container, WoodBurnerEntity.SLOT_FLUID_ID, 98, 54));
         addSlot(inert(container, WoodBurnerEntity.SLOT_FLUID_CONTAINER, 98, 18));
         addSlot(takeOnly(container, WoodBurnerEntity.SLOT_FLUID_OUTPUT, 98, 36));
-        addSlot(inert(container, WoodBurnerEntity.SLOT_BATTERY, 143, 54));
+        addSlot(new Slot(container, WoodBurnerEntity.SLOT_BATTERY, 143, 54) {
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
+        });
 
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 104 + row * 18));
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 8 + col * 18, 162));
@@ -82,6 +85,8 @@ public class WoodBurnerMenu extends AbstractContainerMenu {
         ItemStack original = stack.copy();
         if (index < WoodBurnerEntity.SLOT_COUNT) {
             if (!moveItemStackTo(stack, WoodBurnerEntity.SLOT_COUNT, slots.size(), true)) return ItemStack.EMPTY;
+        } else if (BatterySlots.isBatteryItem(stack)) {
+            if (!moveItemStackTo(stack, WoodBurnerEntity.SLOT_BATTERY, WoodBurnerEntity.SLOT_BATTERY + 1, false)) return ItemStack.EMPTY;
         } else if (WoodBurnerEntity.BURN_MODULE.getBurnTime(stack) > 0) {
             if (!moveItemStackTo(stack, WoodBurnerEntity.SLOT_FUEL, WoodBurnerEntity.SLOT_FUEL + 1, false)) return ItemStack.EMPTY;
         } else {

@@ -1,5 +1,6 @@
 package com.hbm.port.machine.battery;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.api.energy.IEnergyProvider;
@@ -8,7 +9,6 @@ import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.tileport.TilePortShapes;
-import com.hbm.port.item.battery.ItemBatteryCreative;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -150,35 +150,12 @@ public class BatteryEntity extends BlockEntity implements IEnergyProvider, IEner
 
     /** {@code Library.chargeItemsFromTE}: drains the battery into the stack in {@code index}. */
     public static long chargeItemsFromTE(NonNullList<ItemStack> slots, int index, long power, long maxPower) {
-        if (power < 0) return 0;
-        if (power > maxPower) return maxPower;
-        ItemStack stack = slots.get(index);
-        if (stack.isEmpty()) return power;
-        if (stack.getItem() instanceof ItemBatteryCreative) return 0;
-        if (stack.getItem() instanceof IBatteryItem battery) {
-            long batMax = battery.getMaxCharge(stack);
-            long batCharge = battery.getCharge(stack);
-            long batRate = battery.getChargeRate(stack);
-            long toCharge = Math.min(Math.min(power, batRate), batMax - batCharge);
-            power -= toCharge;
-            battery.chargeBattery(stack, toCharge);
-        }
-        return power;
+        return BatterySlots.chargeItemsFromTE(slots, index, power, maxPower);
     }
 
     /** {@code Library.chargeTEFromItems}: fills the buffer from the stack in {@code index}. */
     public static long chargeTEFromItems(NonNullList<ItemStack> slots, int index, long power, long maxPower) {
-        ItemStack stack = slots.get(index);
-        if (stack.isEmpty()) return power;
-        if (stack.getItem() instanceof ItemBatteryCreative) return maxPower;
-        if (stack.getItem() instanceof IBatteryItem battery) {
-            long batCharge = battery.getCharge(stack);
-            long batRate = battery.getDischargeRate(stack);
-            long toDischarge = Math.min(Math.min(maxPower - power, batRate), batCharge);
-            battery.dischargeBattery(stack, toDischarge);
-            power += toDischarge;
-        }
-        return power;
+        return BatterySlots.chargeTEFromItems(slots, index, power, maxPower);
     }
 
     /** {@code TileEntityMachineBattery.getPowerRemainingScaled}. */

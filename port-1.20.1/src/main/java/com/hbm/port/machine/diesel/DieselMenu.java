@@ -1,5 +1,6 @@
 package com.hbm.port.machine.diesel;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -49,7 +50,7 @@ public class DieselMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
         });
         addSlot(new Slot(container, DieselEntity.SLOT_BATTERY, 141, 71) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         addSlot(new Slot(container, DieselEntity.SLOT_FLUID_ID, 35, 71) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof ItemFluidIdentifier; }

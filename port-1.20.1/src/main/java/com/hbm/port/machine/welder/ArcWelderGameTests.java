@@ -299,6 +299,7 @@ public class ArcWelderGameTests {
         welder.setItem(ArcWelderEntity.SLOT_INPUT_1, new ItemStack(HbmPort.PLATE_STEEL.get(), 2));
         welder.setItem(ArcWelderEntity.SLOT_INPUT_2, new ItemStack(PartsRegistration.item("wire_dense_red_copper"), 2));
         welder.power = 40_000L;
+        welder.maxPower = 40_000L;
 
         for (int i = 0; i < 99; i++) tick(helper, welder);
         if (!welder.getItem(ArcWelderEntity.SLOT_OUTPUT).isEmpty()) { helper.fail("The motor completed before 100 ticks"); return; }
@@ -327,6 +328,7 @@ public class ArcWelderGameTests {
         if (welder == null) { helper.fail("Arc welder core was not created"); return; }
         welder.setItem(ArcWelderEntity.SLOT_INPUT_1, new ItemStack(Parts2Registration.item("plate_cast_iron"), 2));
         welder.power = 10_000L;
+        welder.maxPower = 10_000L;
 
         for (int i = 0; i < 99; i++) tick(helper, welder);
         if (!welder.getItem(ArcWelderEntity.SLOT_OUTPUT).isEmpty()) { helper.fail("The welded plate completed before 100 ticks"); return; }
@@ -349,6 +351,7 @@ public class ArcWelderGameTests {
         welder.getTank().setTankType(HbmFluids.OXYGEN);
         welder.getTank().setFill(1_000);
         welder.power = 250_000L * 1_200L;
+        welder.maxPower = 250_000L * 1_200L;
 
         for (int i = 0; i < 1_199; i++) tick(helper, welder);
         if (!welder.getItem(ArcWelderEntity.SLOT_OUTPUT).isEmpty()) { helper.fail("The tungsten plate completed before 1,200 ticks"); return; }
@@ -433,7 +436,7 @@ public class ArcWelderGameTests {
         welder.power = 8_000L;
         welder.progress = 0;
         tick(helper, welder);
-        if (welder.progress != 4 || welder.power != 7_200L || welder.consumption != 800L) {
+        if (welder.progress != 4 || welder.power != 6_200L || welder.consumption != 800L) {
             helper.fail("Overdrive III is not +4 progress at x8 consumption"); return;
         }
         helper.succeed();

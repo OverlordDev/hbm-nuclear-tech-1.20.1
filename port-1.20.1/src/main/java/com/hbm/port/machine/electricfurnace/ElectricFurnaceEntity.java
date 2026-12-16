@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
@@ -119,7 +120,10 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
 
         if (cooldown > 0) cooldown--;
 
-        // Library.chargeTEFromItems(slots, 0, power, maxPower) is omitted: IBatteryItem is not ported.
+        // Library.chargeTEFromItems(slots, 0, power, maxPower).
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        boolean batteryChanged = this.power != powerBeforeBattery;
 
         this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE);
         int speedLevel = this.upgradeManager.getLevel(UpgradeType.SPEED);
@@ -149,7 +153,7 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
         boolean working = isLit();
         this.lit = working;
         if (working != wasLit) level.setBlock(pos, state.setValue(ElectricFurnaceBlock.LIT, working), 3);
-        if (working || wasLit) setChanged();
+        if (working || wasLit || batteryChanged) setChanged();
     }
 
     /** Original canProcess including the cooldown gate and the output stack rules. */
@@ -223,6 +227,7 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
 
     /** Original isItemValidForSlot: slot 0 required IBatteryItem (not ported), slot 1 must smelt, slot 3 accepts upgrades. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         if (slot == SLOT_UPGRADE) return stack.getItem() instanceof com.hbm.port.machine.assembly.MachineUpgradeItem;
         return slot == SLOT_INPUT && smeltingResult(stack) != null;
     }

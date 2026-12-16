@@ -11,6 +11,7 @@ import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.tileport.PortDefs;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardSender;
@@ -142,6 +143,11 @@ public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, 
             this.ports.setupAllPorts(getTilePorts());
             this.ports.updatePortPIFIFO(serverLevel);
         }
+        // Library.chargeTEFromItems(slots, 1, power, maxPower), after the port pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        if (this.power != powerBeforeBattery) this.setChanged();
+
         this.applyUpgrades();
 
         if (this.canProcess()) this.process();
@@ -235,6 +241,7 @@ public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, 
 
     /** {@code isItemValidForSlot}: 0 accepts a liquefiable item, 2/3 accept upgrades. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         if (slot == SLOT_INPUT) return LiquefactionRecipes.find(this.level, stack) != null;
         if (slot == SLOT_UPGRADE_SPEED_POWER_A || slot == SLOT_UPGRADE_SPEED_POWER_B) return stack.getItem() instanceof MachineUpgradeItem;
         return false;

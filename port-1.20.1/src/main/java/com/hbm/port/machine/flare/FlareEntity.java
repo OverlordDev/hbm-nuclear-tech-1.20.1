@@ -8,6 +8,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -186,6 +187,11 @@ public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuPr
                 changed = true;
             }
         }
+
+        // Library.chargeItemsFromTE(slots, 0, power, maxPower), after the burn pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeItemsFromTE(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        changed |= this.power != powerBeforeBattery;
 
         if (changed) this.setChanged();
     }

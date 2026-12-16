@@ -1,5 +1,6 @@
 package com.hbm.port.machine.fluidutil;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
@@ -43,7 +44,7 @@ public class CompressorMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof ItemFluidIdentifier; }
         });
         addSlot(new Slot(container, CompressorEntity.SLOT_BATTERY, 152, 72) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         addSlot(new Slot(container, CompressorEntity.SLOT_UPGRADE_A, 52, 72) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof MachineUpgradeItem; }

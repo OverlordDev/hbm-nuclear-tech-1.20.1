@@ -6,6 +6,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -149,7 +150,11 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
 
-        boolean changed = this.applyIdentifierSlot();
+        // Library.chargeTEFromItems(slots, 0, power, maxPower).
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        boolean changed = this.power != powerBeforeBattery;
+        changed |= this.applyIdentifierSlot();
         changed |= FluidContainerSlots.drainInto(this.tanks[0], this.items, SLOT_WATER_IN, SLOT_WATER_OUT);
         changed |= FluidContainerSlots.fillFrom(this.tanks[1], this.items, SLOT_HYDROGEN_IN, SLOT_HYDROGEN_OUT);
         changed |= FluidContainerSlots.fillFrom(this.tanks[2], this.items, SLOT_OXYGEN_IN, SLOT_OXYGEN_OUT);

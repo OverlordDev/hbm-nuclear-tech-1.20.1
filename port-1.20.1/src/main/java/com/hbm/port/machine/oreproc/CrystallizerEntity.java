@@ -6,6 +6,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -138,7 +139,11 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
 
-        boolean changed = this.applyIdentifier();
+        // Library.chargeTEFromItems(slots, 1, power, maxPower), after the port pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        boolean changed = this.power != powerBeforeBattery;
+        changed |= this.applyIdentifier();
         changed |= FluidContainerSlots.drainInto(this.tank, this.items, SLOT_FLUID_IN, SLOT_FLUID_OUT);
 
         int speed = this.upgradeLevel(UpgradeType.SPEED);
@@ -303,6 +308,7 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
 
     /** {@code isItemValidForSlot}: slot 0 needs a crystallizer recipe, slot 1 a battery (inert). */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         return slot == SLOT_INPUT && CrystallizerRecipes.getOutput(this.level, stack, this.tank.getTankType()) != null;
     }
 

@@ -1,5 +1,6 @@
 package com.hbm.port.missile;
 
+import com.hbm.port.machine.battery.BatteryRegistration;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.fluid.container.ContainerRegistration;
@@ -126,7 +127,10 @@ public class MissileGameTests {
         }
         if (pad.canPlaceItem(LaunchPadEntity.SLOT_DESIGNATOR, new ItemStack(Items.DIRT))
                 || pad.canPlaceItem(LaunchPadEntity.SLOT_BATTERY, new ItemStack(Items.REDSTONE))) {
-            helper.fail("The inert designator/battery slots accept items"); return;
+            helper.fail("The designator/battery slots accept non-battery items"); return;
+        }
+        if (!pad.canPlaceItem(LaunchPadEntity.SLOT_BATTERY, new ItemStack(BatteryRegistration.BATTERY_POTATO.get()))) {
+            helper.fail("The battery slot rejects a battery item"); return;
         }
         pad.setItem(LaunchPadEntity.SLOT_MISSILE, generic);
         pad.tick();

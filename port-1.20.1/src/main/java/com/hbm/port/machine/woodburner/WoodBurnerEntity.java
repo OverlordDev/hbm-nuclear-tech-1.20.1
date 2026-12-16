@@ -1,6 +1,7 @@
 package com.hbm.port.machine.woodburner;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.machine.ShortSync;
@@ -92,6 +93,11 @@ public class WoodBurnerEntity extends BlockEntity implements WorldlyContainer, M
     /** TileEntityMachineWoodBurner.updateEntity, solid fuel branch, in the original order. */
     public void tick() {
         this.powerGen = 0;
+
+        // Library.chargeItemsFromTE(slots, 5, power, maxPower), before the burn pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeItemsFromTE(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        if (this.power != powerBeforeBattery) this.setChanged();
 
         if (this.burnTime <= 0) {
             ItemStack fuel = items.get(SLOT_FUEL);

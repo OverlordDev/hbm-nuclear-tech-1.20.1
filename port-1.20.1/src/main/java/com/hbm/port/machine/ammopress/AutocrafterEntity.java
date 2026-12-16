@@ -1,5 +1,6 @@
 package com.hbm.port.machine.ammopress;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import java.util.ArrayList;
@@ -38,8 +39,8 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * with a right click on the preview, and crafts the selected one from the 3 x 3 recipe grid for
  * {@code consumption = 100} HE. Storage is {@code maxPower = consumption * 100 = 10,000} HE.</p>
  *
- * <p>{@code Library.chargeTEFromItems(slots, 20, ...)} is omitted because the port has no
- * {@code IBatteryItem}; the battery slot is inert exactly like the other ported machines. The
+ * <p>{@code Library.chargeTEFromItems(slots, 20, ...)} runs through {@link BatterySlots} at the
+ * head of the tick, before the recipe/power gate, exactly like the original. The
  * {@code ModulePatternMatcher} port is {@link AutocrafterPattern}. The power port subscription of
  * the original is replaced by {@link IEnergyReceiver}, as in the rest of the port.</p>
  */
@@ -86,7 +87,12 @@ public class AutocrafterEntity extends BlockEntity implements IEnergyReceiver, W
     }
 
     public void serverTick() {
-        if (level == null || recipes.isEmpty() || power < CONSUMPTION) return;
+        if (level == null) return;
+        // Library.chargeTEFromItems(slots, 20, power, maxPower): before the recipe gate, like the original.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, BATTERY_SLOT, this.power, MAX_POWER);
+        if (this.power != powerBeforeBattery) this.setChanged();
+        if (recipes.isEmpty() || power < CONSUMPTION) return;
         int index = Math.min(recipeIndex, recipes.size() - 1);
         CraftingRecipe recipe = recipes.get(index);
         TransientCraftingContainer grid = recipeGrid();

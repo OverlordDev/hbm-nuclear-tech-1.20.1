@@ -1,5 +1,6 @@
 package com.hbm.port.missile.assembly;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -132,6 +133,9 @@ public class CompactLauncherEntity extends BlockEntity
         this.updateTypes();
         this.loadTank(SLOT_FUEL_IN, SLOT_FUEL_OUT, this.tanks[0]);
         this.loadTank(SLOT_OXIDIZER_IN, SLOT_OXIDIZER_OUT, this.tanks[1]);
+
+        // Library.chargeTEFromItems(slots, 5, power, maxPower).
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
 
         if (this.items.get(SLOT_SOLID).is(CompactLauncherRegistration.rocketFuel())
                 && this.solid + SOLID_PER_ROCKET_FUEL <= MAX_SOLID) {

@@ -1,4 +1,5 @@
 package com.hbm.port.machine.fusion;
+import com.hbm.port.api.energy.BatterySlots;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -39,7 +40,7 @@ public class FusionTorusMenu extends AbstractContainerMenu {
         checkContainerDataCount(data, FusionData.TORUS_COUNT);
 
         this.addSlot(new Slot(container, FusionTorusEntity.SLOT_BATTERY, 8, 82) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         this.addSlot(new Slot(container, FusionTorusEntity.SLOT_BLUEPRINT, 71, 81) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }
