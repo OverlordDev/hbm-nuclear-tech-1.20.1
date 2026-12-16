@@ -38,6 +38,7 @@ public class RbmkRodBlock extends RbmkColumnBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
+        com.hbm.port.entity.mob2.Mob2Hooks.markFBI(player);
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (!(level.getBlockEntity(pos) instanceof RbmkRodEntity rod)) return InteractionResult.PASS;
 

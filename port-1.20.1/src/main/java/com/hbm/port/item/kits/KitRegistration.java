@@ -33,7 +33,8 @@ import net.minecraftforge.registries.RegistryObject;
 /**
  * Registration of the kits slice: the twenty {@code ItemStarterKit} kits, {@code kit_custom},
  * the jetpack family and nine flattened parts, {@code wings_limp}/{@code wings_murk}, the two
- * launcher structure cores, the inert {@code spawn_chopper}/{@code spawn_ufo} items,
+ * launcher structure cores, the {@code spawn_chopper}/{@code spawn_ufo} spawn items (wired to the
+ * real mobs2 entities by {@code ItemSpawnMob}),
  * {@code book_of_}, {@code mese_pickaxe}, {@code ntm_dirt}, {@code survey_scanner},
  * {@code inf_water(_mk2)}, {@code watch}, {@code weapon_pipe_lead}, {@code crucible}, the
  * euphemium armor set, the five inert micro missiles used by the missile kit, and the hidden
@@ -115,8 +116,10 @@ public final class KitRegistration {
                 "missile_emp")) {
             CREATIVE_COMBAT.add(register(id, () -> new MissileItem(MissileTier.TIER0)));
         }
-        CREATIVE_TOOLS.add(register("spawn_chopper", () -> new Item(new Item.Properties().stacksTo(1))));
-        CREATIVE_TOOLS.add(register("spawn_ufo", () -> new Item(new Item.Properties().stacksTo(1))));
+        CREATIVE_TOOLS.add(register("spawn_chopper", () -> new com.hbm.port.entity.mob2.ItemSpawnMob(
+                com.hbm.port.entity.mob2.ItemSpawnMob.Kind.CHOPPER)));
+        CREATIVE_TOOLS.add(register("spawn_ufo", () -> new com.hbm.port.entity.mob2.ItemSpawnMob(
+                com.hbm.port.entity.mob2.ItemSpawnMob.Kind.UFO)));
     }
 
     private static boolean registered;

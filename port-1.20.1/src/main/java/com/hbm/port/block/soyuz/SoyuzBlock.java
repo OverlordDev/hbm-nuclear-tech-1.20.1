@@ -100,6 +100,7 @@ class SoyuzBlock extends BaseEntityBlock {
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos p, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.isShiftKeyDown() || layout == Layout.CORE) return InteractionResult.PASS;
+        if (!level.isClientSide) com.hbm.port.entity.mob2.Mob2Hooks.markFBI(player);
         if (player instanceof ServerPlayer sp) {
             BlockEntity be = level.getBlockEntity(p);
             if (be instanceof PadPart part) be = part.owner();

@@ -77,6 +77,9 @@ public class LegacyReactorBlock extends BaseEntityBlock {
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player,
             InteractionHand hand, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!level.isClientSide && this.kind == Kind.RESEARCH) {
+            com.hbm.port.entity.mob2.Mob2Hooks.markFBI(player);
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof MenuProvider provider) {
             player.openMenu(provider);
         }

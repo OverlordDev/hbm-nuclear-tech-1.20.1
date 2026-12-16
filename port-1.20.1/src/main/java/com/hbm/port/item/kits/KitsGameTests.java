@@ -888,15 +888,19 @@ public class KitsGameTests {
 
     @GameTest(template = TEMPLATE, batch = "kits1")
     public static void launcherSpawnNtmDirtAndStatueBehaviours(GameTestHelper helper) {
-        // Spawn items are inert because both original entities are unported.
+        // mobs2 wired the chopper/UFO spawn items to real entities; a plain right click with no
+        // liquid target still leaves the stack size and stack limit untouched.
         for (String spawn : new String[]{"spawn_chopper", "spawn_ufo"}) {
             ItemStack s = new ItemStack(item(spawn));
+            if (!(s.getItem() instanceof com.hbm.port.entity.mob2.ItemSpawnMob)) {
+                helper.fail(spawn + " is not wired to a mob spawn item"); return;
+            }
             Player p = helper.makeMockSurvivalPlayer();
             p.setPos(8.5D, 64.0D, 8.5D);
             p.setItemInHand(InteractionHand.MAIN_HAND, s);
             var result = s.getItem().use(helper.getLevel(), p, InteractionHand.MAIN_HAND);
             if (result.getResult().consumesAction() || s.getCount() != 1 || s.getMaxStackSize() != 1) {
-                helper.fail(spawn + " should be an inert stack-1 item"); return;
+                helper.fail(spawn + " should keep stack 1 and consume nothing with no liquid target"); return;
             }
             p.discard();
         }
@@ -1330,12 +1334,14 @@ public class KitsGameTests {
                 || r.output().equals("hbm:diamond_gavel") || r.output().equals("hbm:mese_gavel"))) {
             helper.fail("A blocked MagicRecipe was invented"); return;
         }
-        if (BuiltInRegistries.ENTITY_TYPE.getOptional(id("entity_mob_hunter_chopper")).isPresent()
-                || BuiltInRegistries.ENTITY_TYPE.getOptional(id("entity_ntm_ufo")).isPresent()) {
-            helper.fail("Chopper/UFO entities were invented"); return;
+        if (BuiltInRegistries.ENTITY_TYPE.getOptional(id("entity_mob_hunter_chopper")).isEmpty()
+                || BuiltInRegistries.ENTITY_TYPE.getOptional(id("entity_ntm_ufo")).isEmpty()) {
+            helper.fail("mobs2 chopper/UFO entities are missing"); return;
         }
-        if (item("spawn_chopper") == Items.AIR || item("spawn_ufo") == Items.AIR) {
-            helper.fail("spawn_chopper/spawn_ufo items missing"); return;
+        if (item("spawn_chopper") == Items.AIR || item("spawn_ufo") == Items.AIR
+                || !(item("spawn_chopper") instanceof com.hbm.port.entity.mob2.ItemSpawnMob)
+                || !(item("spawn_ufo") instanceof com.hbm.port.entity.mob2.ItemSpawnMob)) {
+            helper.fail("spawn_chopper/spawn_ufo items missing or not wired"); return;
         }
         helper.succeed();
     }

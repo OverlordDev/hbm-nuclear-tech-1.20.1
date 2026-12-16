@@ -93,6 +93,7 @@ public class ZirnoxBlock extends BaseEntityBlock {
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!level.isClientSide) com.hbm.port.entity.mob2.Mob2Hooks.markFBI(player);
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof ZirnoxEntity zirnox) player.openMenu(zirnox);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

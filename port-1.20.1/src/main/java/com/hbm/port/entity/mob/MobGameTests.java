@@ -528,12 +528,12 @@ public class MobGameTests {
 
     @GameTest(template = "empty", batch = "mobs1")
     public static void hunterChopperRemainsUnported(GameTestHelper helper) {
-        if (BuiltInRegistries.ENTITY_TYPE.getOptional(id("entity_mob_hunter_chopper")).isPresent()) {
-            helper.fail("The hunter chopper unexpectedly exists; update the mobs1 scope notes"); return;
+        if (BuiltInRegistries.ENTITY_TYPE.getOptional(id("entity_mob_hunter_chopper")).isEmpty()) {
+            helper.fail("mobs2 registers the hunter chopper; expected entity_mob_hunter_chopper"); return;
         }
         if (BuiltInRegistries.ITEM.getOptional(id("spawn_chopper")).isEmpty()
                 || BuiltInRegistries.ITEM.getOptional(id("spawn_ufo")).isEmpty()) {
-            helper.fail("The inert spawn_chopper/spawn_ufo items are not registered by kits1"); return;
+            helper.fail("spawn_chopper/spawn_ufo items are not registered"); return;
         }
         helper.succeed();
     }

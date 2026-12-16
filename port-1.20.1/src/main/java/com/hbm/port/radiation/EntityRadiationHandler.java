@@ -1,11 +1,15 @@
 package com.hbm.port.radiation;
 
 import com.hbm.port.config.HbmConfig;
+import com.hbm.port.entity.mob2.EntityDuck;
+import com.hbm.port.entity.mob2.EntityQuackos;
+import com.hbm.port.entity.mob2.Mob2Registration;
 
 import com.hbm.port.radiation.RadiationContamination.ContaminationType;
 import com.hbm.port.radiation.contamination.Contamination;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -37,12 +41,20 @@ public final class EntityRadiationHandler {
         handleRadiationFX(entity);
     }
 
-    /** {@code EntityEffectHandler.handleRadiationEffect} without the entity transformations. */
+    /** {@code EntityEffectHandler.handleRadiationEffect} with the duck transformation. */
     private static void handleRadiationEffect(LivingEntity entity) {
         if (entity.isDeadOrDying()) return;
         if (entity instanceof Player player && player.isCreative()) return;
 
         float entityRad = EntityRadiation.getRadiation(entity);
+        if (entityRad >= 200F && entity.level() instanceof ServerLevel server
+                && entity.getClass() == EntityDuck.class) {
+            EntityQuackos quackos = new EntityQuackos(Mob2Registration.QUACKOS.get(), server);
+            quackos.moveTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
+            server.addFreshEntity(quackos);
+            entity.discard();
+            return;
+        }
         if (entityRad < 200F || RadiationContamination.isRadImmune(entity)) return;
         if (entityRad > EntityRadiation.MAX_RADIATION) EntityRadiation.setRadiation(entity, EntityRadiation.MAX_RADIATION);
 

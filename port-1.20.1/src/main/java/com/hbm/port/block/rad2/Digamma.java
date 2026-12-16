@@ -2,6 +2,7 @@ package com.hbm.port.block.rad2;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.armor.ArmorUtil;
+import com.hbm.port.entity.mob2.EntityDuck;
 import java.util.UUID;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -62,6 +63,8 @@ final class Digamma {
     /** {@code HbmLivingProps.setDigamma}. */
     static void set(LivingEntity entity, float digamma) {
         if (entity.level().isClientSide) return;
+        // Original HbmLivingProps.setDigamma: ducks always clamp their dose to zero.
+        if (entity instanceof EntityDuck) digamma = 0.0F;
         CompoundTag data = entity.getPersistentData();
         data.putFloat(NBT_KEY, digamma);
         AttributeInstance health = entity.getAttribute(Attributes.MAX_HEALTH);
@@ -86,6 +89,7 @@ final class Digamma {
 
     /** {@code HbmLivingProps.incrementDigamma}. */
     static void increment(LivingEntity entity, float amount) {
+        if (entity instanceof EntityDuck) amount = 0.0F;
         float dose = get(entity) + amount;
         if (dose > MAX) dose = MAX;
         if (dose < 0F) dose = 0F;
