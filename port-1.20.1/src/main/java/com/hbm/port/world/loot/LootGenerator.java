@@ -23,9 +23,9 @@ import net.minecraftforge.registries.ForgeRegistries;
  * including the {@code addItemWithDeviation} gaussian scatter (sigma 0.02 on x/z).
  * {@link #applyLoot} dispatches on the name and falls back to bones for unknown names,
  * like the original switch. {@code LOOT_METEOR} needs the MKU crafting handler and stays a
- * documented no-op. The flare-gun layout resolves its gun and G26 flare ammunition by port
- * id / {@code EnumAmmo}; those belong to the unported XFactory40mm flare gun and
- * {@code EnumAmmoSecret}/G26 family, so it still adds nothing while consuming its rolls.</p>
+ * documented no-op. The flare-gun layout resolves its ported {@code gun_flaregun} and the
+ * G26 flare rounds ({@code g26_flare}/{@code g26_flare_supply}/{@code g26_flare_weapon})
+ * and consumes the original rolls.</p>
  */
 public final class LootGenerator {
     public static final String LOOT_BOOKLET = "LOOT_BOOKLET";
@@ -242,7 +242,7 @@ public final class LootGenerator {
         }
     }
 
-    /** {@code lootFlareGun}: flare gun + G26 rounds; neither port item exists yet. */
+    /** {@code lootFlareGun}: flare gun + G26 rounds, now both resolved by port id / {@code EnumAmmo}. */
     public static void lootFlareGun(LevelAccessor level, BlockPos pos, RandomSource rand) {
         LootPile loot = emptyPile(level, pos);
         if (loot == null) return;

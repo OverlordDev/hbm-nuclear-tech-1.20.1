@@ -104,10 +104,51 @@ public enum EnumAmmo {
     NUKE_BALEFIRE("nuke_balefire"),
     /*
      * 40mm grenades (XFactory40mm); appended for the same ordinal-stability reason. Only the
-     * high-explosive round is used by the pile supply pool, the ammo crate and the hive loot;
-     * the other 40mm rounds and the guns that fire them are not ported.
+     * high-explosive round was used by the earlier slices; the rest of the family and the flare
+     * rounds now back gun_congolake, gun_mk108 and gun_flaregun.
      */
-    G40_HE("g40_he");
+    G40_HE("g40_he"),
+    /* Tenth weapon slice (sedna2): the remaining original XFactory22lr, XFactory50, XFactory40mm,
+     * XFactory10ga, XFactory45 and XFactoryTool entries; appended so earlier ordinals stay stable. */
+    P22_SP("p22_sp"),
+    P22_FMJ("p22_fmj"),
+    P22_JHP("p22_jhp"),
+    P22_AP("p22_ap"),
+    BMG50_SP("bmg50_sp"),
+    BMG50_FMJ("bmg50_fmj"),
+    BMG50_JHP("bmg50_jhp"),
+    BMG50_AP("bmg50_ap"),
+    BMG50_DU("bmg50_du"),
+    BMG50_HE("bmg50_he"),
+    BMG50_SM("bmg50_sm"),
+    G26_FLARE("g26_flare"),
+    G26_FLARE_SUPPLY("g26_flare_supply"),
+    G26_FLARE_WEAPON("g26_flare_weapon"),
+    G40_HEAT("g40_heat"),
+    G40_DEMO("g40_demo"),
+    G40_INC("g40_inc"),
+    G40_PHOSPHORUS("g40_phosphorus"),
+    G10("g10"),
+    G10_SHRAPNEL("g10_shrapnel"),
+    G10_DU("g10_du"),
+    G10_SLUG("g10_slug"),
+    G10_EXPLOSIVE("g10_explosive"),
+    P45_SP("p45_sp"),
+    P45_FMJ("p45_fmj"),
+    P45_JHP("p45_jhp"),
+    P45_AP("p45_ap"),
+    P45_DU("p45_du"),
+    CT_HOOK("ct_hook"),
+    CT_MORTAR("ct_mortar"),
+    CT_MORTAR_CHARGE("ct_mortar_charge"),
+    /* Original EnumAmmoSecret entries appended after the standard family (same ammo_secret lang
+     * keys and textures as FOLLY_SM/FOLLY_NUKE above). */
+    M44_EQUESTRIAN("m44_equestrian", "item.ammo_secret.m44_equestrian.name", "ammo_secret.m44_equestrian", 64),
+    G12_EQUESTRIAN("g12_equestrian", "item.ammo_secret.g12_equestrian.name", "ammo_secret.g12_equestrian", 64),
+    BMG50_EQUESTRIAN("bmg50_equestrian", "item.ammo_secret.bmg50_equestrian.name", "ammo_secret.bmg50_equestrian", 64),
+    P35_800("p35_800", "item.ammo_secret.p35_800.name", "ammo_secret.p35_800", 64),
+    BMG50_BLACK("bmg50_black", "item.ammo_secret.bmg50_black.name", "ammo_secret.bmg50_black", 64),
+    P35_800_BL("p35_800_bl", "item.ammo_secret.p35_800_bl.name", "ammo_secret.p35_800_bl", 64);
 
     public final String id;
     private final String langKey;

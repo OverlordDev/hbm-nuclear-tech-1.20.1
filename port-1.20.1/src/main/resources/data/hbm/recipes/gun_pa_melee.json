@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "MWM"
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:circuit_basic"
+    },
+    "M": {
+      "item": "hbm:motor"
+    },
+    "W": {
+      "item": "hbm:wire_dense_gold"
+    }
+  },
+  "result": {
+    "item": "hbm:gun_pa_melee",
+    "count": 1
+  }
+}

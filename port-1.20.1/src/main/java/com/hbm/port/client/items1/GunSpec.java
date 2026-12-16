@@ -14,12 +14,15 @@ import javax.annotation.Nullable;
  * dedicated server can load it for the registration-mapping tests.
  */
 public final class GunSpec {
-    public enum Kind { STANDARD, FATMAN, PA_MELEE }
+    public enum Kind { STANDARD, FATMAN, PA_MELEE, FIREEXT }
 
     public final String id;
     public final String model;
     public final String texture;
     @Nullable public final String textureLeft;
+    /** Fire extinguisher foam/sand alternate textures selected by the loaded tank round. */
+    @Nullable public final String altTexture1;
+    @Nullable public final String altTexture2;
     public final Kind kind;
     public final float fpZ;
     public final float aimSx, aimSy, aimSz, aimAx, aimAy, aimAz;
@@ -50,6 +53,8 @@ public final class GunSpec {
         this.model = b.model;
         this.texture = b.texture;
         this.textureLeft = b.textureLeft;
+        this.altTexture1 = b.altTexture1;
+        this.altTexture2 = b.altTexture2;
         this.kind = b.kind;
         this.fpZ = b.fpZ;
         this.aimSx = b.aim[0]; this.aimSy = b.aim[1]; this.aimSz = b.aim[2];
@@ -94,6 +99,8 @@ public final class GunSpec {
         private final String model;
         private final String texture;
         private String textureLeft;
+        private String altTexture1;
+        private String altTexture2;
         private Kind kind = Kind.STANDARD;
         private float fpZ = 0.875F;
         private float[] aim = new float[6];
@@ -126,6 +133,11 @@ public final class GunSpec {
         }
 
         public Builder texLeft(String tex) { this.textureLeft = tex; return this; }
+        public Builder altTextures(String alt1, String alt2) {
+            this.altTexture1 = alt1;
+            this.altTexture2 = alt2;
+            return this;
+        }
         public Builder kind(Kind kind) { this.kind = kind; return this; }
         public Builder fpZ(float z) { this.fpZ = z; return this; }
         public Builder aim(float sx, float sy, float sz, float ax, float ay, float az) {

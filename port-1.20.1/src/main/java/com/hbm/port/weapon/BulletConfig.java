@@ -2,8 +2,10 @@ package com.hbm.port.weapon;
 
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.Item;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Port of {@code com.hbm.items.weapon.sedna.BulletConfig}. Only the data needed by the projectile
@@ -24,6 +26,8 @@ public class BulletConfig {
     public final int id;
     /** Item consumed from the inventory by a magazine, or null for built-in energy. */
     public Item ammoItem;
+    /** Port-only lazy item id used when the item is registered by another slice or not yet in hand. */
+    public String ammoId;
     /** Port-only: the ammo constant whose registry item feeds this config. */
     public EnumAmmo ammoType;
     public float velocity = 10F;
@@ -77,6 +81,10 @@ public class BulletConfig {
     public FlamerType flamer = FlamerType.NONE;
     /** Original {@code BulletConfig.casing}: the spent casing ejected per shot, null when none. */
     public SpentCasing casing;
+    /** Original flare-round {@code onUpdate} airdrop ({@code XFactory40mm.spawnPlane}); EntityC130 is unported. */
+    public Airdrop airdrop = Airdrop.NONE;
+    /** {@code XFactory12ga.makeShredderConfig}: the submunition spawned on beam impact (null otherwise). */
+    public BulletConfig shredderSubmunition;
 
     public BulletConfig() {
         this.id = CONFIGS.size();
@@ -84,11 +92,18 @@ public class BulletConfig {
     }
 
     public BulletConfig setItem(Item ammo) { this.ammoItem = ammo; return this; }
+    /** Lazy registry lookup under {@code hbm:<id>}; resolved by {@link #getAmmoItem()}. */
+    public BulletConfig setAmmoId(String id) { this.ammoId = id; return this; }
     public BulletConfig setAmmo(EnumAmmo ammo) { this.ammoType = ammo; return this; }
     /** The ammo item, resolved lazily because items only exist during the registry event. */
     public Item getAmmoItem() {
         if (this.ammoItem != null) return this.ammoItem;
-        return this.ammoType == null ? null : this.ammoType.item();
+        if (this.ammoType != null) return this.ammoType.item();
+        if (this.ammoId != null) {
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", this.ammoId));
+            return item == null || item == net.minecraft.world.item.Items.AIR ? null : item;
+        }
+        return null;
     }
     public BulletConfig setVel(float velocity) { this.velocity = velocity; return this; }
     public BulletConfig setSpread(float spread) { this.spread = spread; return this; }
@@ -136,6 +151,16 @@ public class BulletConfig {
     /** Original {@code BulletConfig.setCasing(SpentCasing)}. */
     public BulletConfig setCasing(SpentCasing casing) {
         this.casing = casing;
+        return this;
+    }
+    /** Original flare round airdrop hook, kept as data while EntityC130 is unported. */
+    public BulletConfig setAirdrop(Airdrop airdrop) {
+        this.airdrop = airdrop;
+        return this;
+    }
+    /** {@code XFactory12ga.makeShredderConfig}: stores the original submunition config. */
+    public BulletConfig setShredder(BulletConfig submunition) {
+        this.shredderSubmunition = submunition;
         return this;
     }
 
@@ -190,7 +215,48 @@ public class BulletConfig {
         /** {@code XFactoryCatapult.LAMBDA_SUBMUNITION}: the 7.5 block cluster submunition blast. */
         SUBMUNITION,
         /** {@code XFactoryFolly.LAMBDA_NUKE_IMPACT}: the 100 radius Folly nuclear round. */
-        FOLLY_NUKE
+        FOLLY_NUKE,
+        /** {@code XFactory50.LAMBDA_STANDARD_EXPLODE}: 2 block tiny-explosion for the .50 BMG HE round. */
+        BMG50_HE,
+        /** {@code XFactory40mm.LAMBDA_STANDARD_EXPLODE}: 5 block standard explosion. */
+        G40_HE,
+        /** {@code XFactory40mm.LAMBDA_STANDARD_EXPLODE_HEAT}: 3.5 block blast plus 3x direct damage. */
+        G40_HEAT,
+        /** {@code XFactory40mm.LAMBDA_STANDARD_EXPLODE_DEMO}: 5 block standard explosive blast. */
+        G40_DEMO,
+        /** {@code XFactory40mm.LAMBDA_STANDARD_EXPLODE_INC}: 3 block blast and 5x2x200 diesel fire. */
+        G40_INC,
+        /** {@code XFactory40mm.LAMBDA_STANDARD_EXPLODE_PHOSPHORUS}: 3 block blast and 5x2x400 WP fire. */
+        G40_PHOSPHORUS,
+        /** {@code XFactory40mm.LAMBDA_STANDARD_IGNITE}: sets the hit living entity on fire for 200 ticks. */
+        IGNITE,
+        /** {@code XFactoryTool.LAMBDA_HOOK}: sticks the charge-thrower hook into the hit block. */
+        CT_HOOK,
+        /** {@code XFactoryTool.LAMBDA_MORTAR}: 5 block charge-thrower mortar blast. */
+        CT_MORTAR,
+        /** {@code XFactoryTool.LAMBDA_MORTAR_CHARGE}: 15 block heavy demolition charge blast. */
+        CT_MORTAR_CHARGE,
+        /** {@code XFactoryTool.LAMBDA_WATER_HIT}: extinguishes fire/foam and the hit block entity. */
+        FIREEXT_WATER,
+        /** {@code XFactoryTool.LAMBDA_FOAM_HIT}: extinguishes fire; foam layer placement is unported. */
+        FIREEXT_FOAM,
+        /** {@code XFactoryTool.LAMBDA_SAND_HIT}: extinguishes fire; sand layer placement is unported. */
+        FIREEXT_SAND,
+        /** {@code XFactory44.LAMBDA_BOXCAR}: EntityBoxcar spawn is unported; the round is inert. */
+        EQUESTRIAN_BOXCAR,
+        /** {@code XFactory44.LAMBDA_TORPEDO}: EntityTorpedo spawn is unported; the round is inert. */
+        EQUESTRIAN_TORPEDO,
+        /** {@code XFactory12ga.LAMBDA_BOAT}: EntityDuchessGambit spawn is unported; the round is inert. */
+        EQUESTRIAN_BOAT,
+        /** {@code XFactory50.LAMBDA_BUILDING}: EntityBuilding spawn is unported; the round is inert. */
+        EQUESTRIAN_BUILDING
+    }
+
+    /** {@code XFactory40mm.spawnPlane} payload of the two supply/weapon flare rounds (EntityC130 is unported). */
+    public enum Airdrop {
+        NONE,
+        SUPPLIES,
+        WEAPONS
     }
 
     /**
@@ -219,14 +285,18 @@ public class BulletConfig {
         AIM
     }
 
-    /** The six Sedna damage classes; only stored, since the 1.7.10 armor handler is not ported. */
+    /** The nine Sedna damage classes; only stored, since the 1.7.10 armor handler is not ported. */
     public enum DamageClass {
         PHYSICAL,
         FIRE,
         EXPLOSIVE,
         ELECTRIC,
         LASER,
-        SUBATOMIC
+        SUBATOMIC,
+        /** Original values appended to keep the earlier ordinals stable. */
+        PLASMA,
+        MICROWAVE,
+        OTHER
     }
 
     /**
@@ -248,7 +318,13 @@ public class BulletConfig {
          * 3x3x3 tunnel along the first 50 ticks and contaminated the shooter. No beam impact is run
          * for this config; {@code BeamBulletEntity} performs the tunnel scan once on spawn.
          */
-        FOLLY
+        FOLLY,
+        /**
+         * {@code XFactory35800.LAMBDA_BLACK_IMPACT}: the .35-800 black-lightning round applies the
+         * standard hit and leaves a black-fire lingering (the original {@code blackFire} living NBT
+         * is unported, so the lingering fire uses the port's {@code TYPE_BLACK} marker).
+         */
+        BLACK
     }
 
     /** Damage roll for one projectile, using the world's random like the original bullet did. */
@@ -265,6 +341,7 @@ public class BulletConfig {
     public BulletConfig clone() {
         BulletConfig clone = new BulletConfig();
         clone.ammoItem = this.ammoItem;
+        clone.ammoId = this.ammoId;
         clone.ammoType = this.ammoType;
         clone.velocity = this.velocity;
         clone.spread = this.spread;
@@ -300,6 +377,8 @@ public class BulletConfig {
         clone.breakThreshold = this.breakThreshold;
         clone.flamer = this.flamer;
         clone.casing = this.casing;
+        clone.airdrop = this.airdrop;
+        clone.shredderSubmunition = this.shredderSubmunition;
         return clone;
     }
 }

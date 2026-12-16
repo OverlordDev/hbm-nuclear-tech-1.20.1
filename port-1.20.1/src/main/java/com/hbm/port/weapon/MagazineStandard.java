@@ -44,6 +44,11 @@ public class MagazineStandard implements IMagazine {
         return this;
     }
 
+    /** The accepted configs in original addConfigs order (read by exact-config tests). */
+    public List<BulletConfig> acceptedConfigs() {
+        return List.copyOf(acceptedBullets);
+    }
+
     @Override
     public int getCapacity(ItemStack stack) { return capacity; }
 

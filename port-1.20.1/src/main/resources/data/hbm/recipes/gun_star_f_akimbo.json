@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "UMU"
+  ],
+  "key": {
+    "U": {
+      "item": "hbm:gun_star_f"
+    },
+    "M": {
+      "item": "hbm:saturnite_mechanism"
+    }
+  },
+  "result": {
+    "item": "hbm:gun_star_f_akimbo",
+    "count": 1
+  }
+}

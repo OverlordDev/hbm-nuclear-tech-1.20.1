@@ -207,7 +207,7 @@ public class Loot2GameTests {
         }
         if (item("ammo_g40_he") instanceof ItemAmmo ammo && ammo.getAmmoType() == EnumAmmo.G40_HE
                 && new ItemStack(ammo).getMaxStackSize() == 64
-                && EnumAmmo.values().length == 73 && EnumAmmo.G40_HE.itemId().equals("ammo_g40_he")) {
+                && EnumAmmo.values().length == 110 && EnumAmmo.G40_HE.itemId().equals("ammo_g40_he")) {
             // correct
         } else {
             helper.fail("ammo_g40_he is not the appended EnumAmmo.G40_HE / stack-64 item"); return;
@@ -774,12 +774,16 @@ public class Loot2GameTests {
                 helper.fail("Loot layout " + layout + " produced an empty or unresolved stack"); return;
             }
         }
-        // Flare gun, meteor and booklet layouts stay documented no-ops for their blocked dependencies.
+        // Flare gun, meteor and booklet layouts: only meteor stays a documented no-op (MKU book).
         level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         LootGenerator.setBlock(level, pos);
         LootGenerator.applyLoot(level, pos, LootGenerator.LOOT_FLAREGUN, RandomSource.create(1));
-        if (!(level.getBlockEntity(pos) instanceof com.hbm.port.block.ladders.LootPile flare) || !flare.items().isEmpty()) {
-            helper.fail("Flare gun layout resolved an unported flare gun/ammo"); return;
+        if (!(level.getBlockEntity(pos) instanceof com.hbm.port.block.ladders.LootPile flare)
+                || flare.items().isEmpty()
+                || flare.items().stream().anyMatch(entry -> entry.stack().isEmpty())
+                || flare.items().stream().noneMatch(entry -> entry.stack().is(item("gun_flaregun")))
+                || flare.items().size() < 4 || flare.items().size() > 7) {
+            helper.fail("Flare gun layout did not resolve the ported flare gun and G26 rounds"); return;
         }
         helper.succeed();
     }
@@ -917,16 +921,16 @@ public class Loot2GameTests {
         Map<String, Integer> lead = poolCounts(CrateLoot.LEAD.pool());
         if (!supply.containsKey("ammo_container") || supply.get("ammo_container") != 2
                 || !metal.containsKey("machine_reactor") || metal.get("machine_reactor") != 6
-                || red.size() != 10
+                || red.size() != 14
                 || !red.containsKey("mysteryshovel") || !red.containsKey("bottle_sparkle") || !red.containsKey("bottle_rad")
-                || !red.containsKey("ntm_dirt")
-                || red.containsKey("gun_autoshotgun_sexy") || red.containsKey("ammo_m44_equestrian")
-                || red.containsKey("ammo_g12_equestrian") || red.containsKey("ammo_bmg50_equestrian")
+                || !red.containsKey("ntm_dirt") || !red.containsKey("gun_autoshotgun_sexy")
+                || !red.containsKey("ammo_m44_equestrian") || !red.containsKey("ammo_g12_equestrian")
+                || !red.containsKey("ammo_bmg50_equestrian")
                 || can.size() != 36 || can.values().stream().anyMatch(weight -> weight != 1)
                 || !weapon.containsKey("gun_light_revolver") || !weapon.containsKey("gun_maresleg")
                 || !weapon.containsKey("gun_heavy_revolver") || !weapon.containsKey("gun_greasegun")
                 || !weapon.containsKey("gun_panzerschreck") || !weapon.containsKey("gun_fliegerfaust")
-                || weapon.containsKey("gun_liberator") || weapon.containsKey("gun_flaregun")
+                || !weapon.containsKey("gun_liberator") || !weapon.containsKey("gun_flaregun")
                 || lead.size() != 23) {
             helper.fail("Crate pools changed: supply=" + supply.size() + " metal=" + metal.size()
                     + " red=" + red.size() + " can=" + can.size() + " weapon=" + weapon.size() + " lead=" + lead.size());
@@ -942,8 +946,8 @@ public class Loot2GameTests {
             for (CrateLoot loot : new CrateLoot[]{CrateLoot.SUPPLY, CrateLoot.LEAD, CrateLoot.METAL,
                     CrateLoot.RED, CrateLoot.CAN, CrateLoot.WEAPON}) {
                 List<ItemStack> rolled = loot.contents(random);
-                int min = loot == CrateLoot.CAN ? 5 : loot == CrateLoot.WEAPON ? 1 : loot == CrateLoot.RED ? 10 : 3;
-                int max = loot == CrateLoot.CAN ? 8 : loot == CrateLoot.WEAPON ? 25 : loot == CrateLoot.RED ? 10 : 5;
+                int min = loot == CrateLoot.CAN ? 5 : loot == CrateLoot.WEAPON ? 1 : loot == CrateLoot.RED ? 14 : 3;
+                int max = loot == CrateLoot.CAN ? 8 : loot == CrateLoot.WEAPON ? 25 : loot == CrateLoot.RED ? 14 : 5;
                 if (rolled.size() < min || rolled.size() > max || rolled.stream().anyMatch(ItemStack::isEmpty)) {
                     helper.fail("Crate " + loot + " rolled " + rolled.size() + " stacks"); return;
                 }
@@ -1113,18 +1117,16 @@ public class Loot2GameTests {
 
     @GameTest(template = "empty", batch = "loot2")
     public static void stillBlockedItemsAndReasonsStayDocumented(GameTestHelper helper) {
-        for (String id : new String[]{"gun_liberator", "gun_flaregun", "gun_autoshotgun_sexy",
-                "gun_m2", "gun_autoshotgun", "gun_minigun_lacunae",
-                "ammo_m44_equestrian", "ammo_g12_equestrian", "ammo_bmg50_equestrian",
+        for (String id : new String[]{
                 "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
                 "ingot_meteorite_forged", "cell_anti_schrabidium", "casing_bag", "stamp_book",
                 "missile_emp_strong", "missile_anti_ballistic", "diamond_gavel", "lead_gavel",
                 "balefire_and_steel", "page_of_1", "canned_conserve", "pipe_lead"}) {
             if (item(id) != Items.AIR) { helper.fail("Blocked item hbm:" + id + " unexpectedly registered"); return; }
         }
-        if (EnumAmmo.byId("g26_flare") != null || EnumAmmo.byId("g26_flare_supply") != null
-                || EnumAmmo.byId("g26_flare_weapon") != null) {
-            helper.fail("G26 flare ammo was invented without the flare gun"); return;
+        if (EnumAmmo.byId("g26_flare") == null || EnumAmmo.byId("g26_flare_supply") == null
+                || EnumAmmo.byId("g26_flare_weapon") == null) {
+            helper.fail("G26 flare ammo must be present after the tenth weapon slice"); return;
         }
         Set<String> skippedIds = new HashSet<>();
         for (BobmazonOffers.Skipped skipped : BobmazonOffers.skipped(BobmazonOffers.CatalogKind.STANDARD)) {
@@ -1148,9 +1150,9 @@ public class Loot2GameTests {
                 helper.fail("Missing book recipe output " + recipeOut); return;
             }
         }
-        // Crate weapon pool keeps relative weights of its six ported guns (30 total).
+        // Crate weapon pool keeps relative weights of its eight ported guns (40 total).
         int weaponWeight = CrateLoot.WEAPON.pool().size();
-        if (weaponWeight != 30) { helper.fail("Weapon crate resolved weight is " + weaponWeight + " instead of 30"); return; }
+        if (weaponWeight != 40) { helper.fail("Weapon crate resolved weight is " + weaponWeight + " instead of 40"); return; }
         // Blocked recipes stay absent rather than being invented.
         for (String absent : new String[]{"can_creature", "gun_kit_1", "gun_kit_2", "mese_pickaxe",
                 "jetpack_tank", "book_of_", "crucible", "wings_limp", "inf_water"}) {

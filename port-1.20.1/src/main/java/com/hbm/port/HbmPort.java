@@ -135,6 +135,7 @@ import com.hbm.port.weapon.Guns7Registration;
 import com.hbm.port.weapon.Guns8Registration;
 import com.hbm.port.weapon.RocketsRegistration;
 import com.hbm.port.weapon.grenade.GrenadeRegistration;
+import com.hbm.port.weapon.sedna2.Weapons1Registration;
 import com.hbm.port.material.zirc.ZirconiumRegistration;
 import com.hbm.port.material.tool.ToolRegistration;
 import com.hbm.port.material.tool.advanced.AdvancedToolRegistration;
@@ -408,6 +409,7 @@ public class HbmPort {
         BreedRodRegistration.register(modBus);
         OreWorldRegistration.register(modBus);
         KitRegistration.register(modBus);
+        Weapons1Registration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);

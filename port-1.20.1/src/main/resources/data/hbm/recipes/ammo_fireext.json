@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "BDB",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "hbm:plate_steel"
+    },
+    "B": {
+      "item": "hbm:bolt_steel"
+    },
+    "D": {
+      "type": "forge:partial_nbt",
+      "item": "hbm:fluid_tank_full",
+      "nbt": {
+        "Fluid": 3
+      }
+    }
+  },
+  "result": {
+    "item": "hbm:ammo_fireext",
+    "count": 1
+  }
+}

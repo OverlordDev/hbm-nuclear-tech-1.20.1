@@ -8,6 +8,8 @@ import com.hbm.port.material.armor.FueledArmorItem;
 import com.hbm.port.material.armor.powered.DeshArmorItem;
 import com.hbm.port.material.tool.special.BlowtorchItem;
 import com.hbm.port.material.tool.special.ChainsawItem;
+import com.hbm.port.weapon.sedna2.ItemGunChemthrower;
+import com.hbm.port.weapon.sedna2.ItemGunDrill;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -70,6 +72,8 @@ final class RefuelerEntity extends BlockEntity implements IFluidStandardReceiver
         if (amount <= 0 || stack.isEmpty()) return;
         if (stack.getItem() instanceof BlowtorchItem torch) tank.setFill(torch.tryFill(type, amount, stack));
         else if (stack.getItem() instanceof ChainsawItem saw) tank.setFill(saw.tryFill(type, amount, stack));
+        else if (stack.getItem() instanceof ItemGunChemthrower chem) tank.setFill(chem.tryFill(type, amount, stack));
+        else if (stack.getItem() instanceof ItemGunDrill drill) tank.setFill(drill.tryFill(type, amount, stack));
         else if (stack.getItem() instanceof FueledArmorItem armor) {
             boolean accepts = armor instanceof DeshArmorItem ? type == HbmFluids.STEAM : type == HbmFluids.DIESEL || type == HbmFluids.DIESEL_CRACK;
             if (accepts) tank.setFill(armor.tryFill(stack, amount));

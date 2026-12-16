@@ -15,8 +15,13 @@ public class GunConfig {
     protected float durability;
     protected int drawDuration;
     protected int inspectDuration;
+    protected boolean inspectCancel = true;
+    protected String crosshair;
     protected boolean hideCrosshair = true;
+    protected boolean thermalSights;
     protected boolean reloadChangesType;
+    protected boolean reloadSequential;
+    protected String scopeTexture;
 
     protected BiConsumer<ItemStack, LambdaContext> onPressPrimary;
     protected BiConsumer<ItemStack, LambdaContext> onPressSecondary;
@@ -35,8 +40,13 @@ public class GunConfig {
     public GunConfig dura(float durability) { this.durability = durability; return this; }
     public GunConfig draw(int draw) { this.drawDuration = draw; return this; }
     public GunConfig inspect(int inspect) { this.inspectDuration = inspect; return this; }
+    public GunConfig inspectCancel(boolean cancel) { this.inspectCancel = cancel; return this; }
+    public GunConfig crosshair(String crosshair) { this.crosshair = crosshair; return this; }
     public GunConfig hideCrosshair(boolean hide) { this.hideCrosshair = hide; return this; }
+    public GunConfig thermalSights(boolean thermal) { this.thermalSights = thermal; return this; }
     public GunConfig reloadChangeType(boolean flag) { this.reloadChangesType = flag; return this; }
+    public GunConfig reloadSequential(boolean flag) { this.reloadSequential = flag; return this; }
+    public GunConfig scopeTexture(String texture) { this.scopeTexture = texture; return this; }
 
     public GunConfig pp(BiConsumer<ItemStack, LambdaContext> lambda) { this.onPressPrimary = lambda; return this; }
     public GunConfig ps(BiConsumer<ItemStack, LambdaContext> lambda) { this.onPressSecondary = lambda; return this; }
@@ -50,8 +60,13 @@ public class GunConfig {
     public float getDurability(ItemStack stack) { return durability; }
     public int getDrawDuration(ItemStack stack) { return drawDuration; }
     public int getInspectDuration(ItemStack stack) { return inspectDuration; }
+    public boolean getInspectCancel(ItemStack stack) { return inspectCancel; }
+    public String getCrosshair(ItemStack stack) { return crosshair; }
     public boolean getHideCrosshair(ItemStack stack) { return hideCrosshair; }
+    public boolean getThermalSights(ItemStack stack) { return thermalSights; }
     public boolean getReloadChangesType(ItemStack stack) { return reloadChangesType; }
+    public boolean getReloadSequential(ItemStack stack) { return reloadSequential; }
+    public String getScopeTexture(ItemStack stack) { return scopeTexture; }
     public BiConsumer<ItemStack, LambdaContext> getPressPrimary(ItemStack stack) { return onPressPrimary; }
     public BiConsumer<ItemStack, LambdaContext> getPressSecondary(ItemStack stack) { return onPressSecondary; }
     public BiConsumer<ItemStack, LambdaContext> getPressReload(ItemStack stack) { return onPressReload; }
