@@ -110,6 +110,7 @@ import com.hbm.port.item.exp.ExpRegistration;
 import com.hbm.port.armor.CombatRegistration;
 import com.hbm.port.item.oreproc2.OreProc2Registration;
 import com.hbm.port.item.rtty.RttyRegistration;
+import com.hbm.port.item.loot2.Loot2Registration;
 import com.hbm.port.item.recipes2.Recipes2Registration;
 import com.hbm.port.item.exotic.ExoticRegistration;
 import com.hbm.port.item.partsauto.PartsAutoRegistration;
@@ -398,6 +399,7 @@ public class HbmPort {
         OreProc2Registration.register(modBus);
         TrainRegistration.register(modBus);
         RttyRegistration.register(modBus);
+        Loot2Registration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);
