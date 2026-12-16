@@ -4,7 +4,7 @@ import com.hbm.port.HbmPort;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
+import com.hbm.port.client.tesr.Render3BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -43,7 +43,7 @@ public final class GasCentRegistration {
                     .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_GAS_CENT_ITEM = ITEMS.register("machine_gascent",
-            () -> new BlockItem(MACHINE_GAS_CENT.get(), new Item.Properties()));
+            () -> new Render3BlockItem(MACHINE_GAS_CENT.get(), new Item.Properties()));
     /** {@code ModItems.upgrade_gc_speed}: {@code ItemMachineUpgrade}, stack size 1, SPECIAL type. */
     public static final RegistryObject<Item> UPGRADE_GC_SPEED = ITEMS.register("upgrade_gc_speed",
             () -> new com.hbm.port.machine.assembly.MachineUpgradeItem(new Item.Properties().stacksTo(1),

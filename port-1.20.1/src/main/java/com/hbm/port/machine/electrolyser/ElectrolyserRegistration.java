@@ -3,7 +3,7 @@ package com.hbm.port.machine.electrolyser;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
+import com.hbm.port.client.tesr.Render3BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -42,7 +42,7 @@ public final class ElectrolyserRegistration {
                     .strength(10.0F, 20.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_ELECTROLYSER_ITEM = ITEMS.register("machine_electrolyser",
-            () -> new BlockItem(MACHINE_ELECTROLYSER.get(), new Item.Properties()));
+            () -> new Render3BlockItem(MACHINE_ELECTROLYSER.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<ElectrolyserEntity>> MACHINE_ELECTROLYSER_ENTITY = BLOCK_ENTITIES.register("machine_electrolyser",
             () -> BlockEntityType.Builder.of(ElectrolyserEntity::new, MACHINE_ELECTROLYSER.get()).build(null));

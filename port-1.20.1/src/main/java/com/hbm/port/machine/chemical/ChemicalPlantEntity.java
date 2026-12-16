@@ -23,7 +23,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -108,6 +110,18 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
     public long maxPower = BASE_MAX_POWER;
     public double progress;
     public boolean didProcess;
+    /** Client-side render animation (original {@code anim}/{@code prevAnim}/{@code frame}). */
+    public int anim;
+    public int prevAnim;
+    public boolean frame;
+    /** Recipe fluid display colour averaged on the server and synced in the update tag. */
+    public int renderColorR;
+    public int renderColorG;
+    public int renderColorB;
+    public int renderColors;
+    private boolean renderSyncInit;
+    private boolean syncedDidProcess;
+    private int syncedColor;
     /** Server loop state for the original {@code CHEMPLANT_LOOP} client loop. */
     public final LoopAudio loopAudio = new LoopAudio();
     public boolean restrictedMode;
@@ -149,6 +163,85 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
         chemicalPlant.tick();
     }
 
+    public static void clientTick(Level level, BlockPos pos, BlockState state, ChemicalPlantEntity chemicalPlant) {
+        chemicalPlant.clientTick();
+    }
+
+    /** Original client {@code updateEntity} branch: anim++, frame refreshed every 20 ticks. */
+    public void clientTick() {
+        this.prevAnim = this.anim;
+        if (this.didProcess) this.anim++;
+        if (this.level != null && this.level.getGameTime() % 20L == 0L) {
+            this.frame = !this.level.getBlockState(this.worldPosition.above(3)).isAir();
+        }
+    }
+
+    /** Computes the original renderer's averaged fluid colour from the selected recipe. */
+    private void computeRenderColor() {
+        int r = 0, g = 0, b = 0, colors = 0;
+        ChemicalPlantRecipe selected = getRecipe();
+        if (selected != null) {
+            for (int i = 0; i < selected.fluidOutputCount(); i++) {
+                int c = selected.fluidOutput(i).fluid().getColor();
+                r += (c >> 16) & 0xFF;
+                g += (c >> 8) & 0xFF;
+                b += c & 0xFF;
+                colors++;
+            }
+            if (colors == 0) {
+                for (int i = 0; i < selected.fluidInputCount(); i++) {
+                    int c = selected.fluidInput(i).fluid().getColor();
+                    r += (c >> 16) & 0xFF;
+                    g += (c >> 8) & 0xFF;
+                    b += c & 0xFF;
+                    colors++;
+                }
+            }
+        }
+        this.renderColorR = colors > 0 ? r / colors : 0;
+        this.renderColorG = colors > 0 ? g / colors : 0;
+        this.renderColorB = colors > 0 ? b / colors : 0;
+        this.renderColors = colors;
+    }
+
+    private void syncRenderState() {
+        this.computeRenderColor();
+        int color = (this.renderColors << 24) | (this.renderColorR << 16) | (this.renderColorG << 8) | this.renderColorB;
+        boolean changed = !this.renderSyncInit || this.syncedDidProcess != this.didProcess || this.syncedColor != color;
+        this.renderSyncInit = true;
+        this.syncedDidProcess = this.didProcess;
+        this.syncedColor = color;
+        if (changed && this.level != null) {
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
+    }
+
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("r3didProcess", this.didProcess);
+        tag.putInt("r3colorR", this.renderColorR);
+        tag.putInt("r3colorG", this.renderColorG);
+        tag.putInt("r3colorB", this.renderColorB);
+        tag.putInt("r3colors", this.renderColors);
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag) {
+        this.didProcess = tag.getBoolean("r3didProcess");
+        this.renderColorR = tag.getInt("r3colorR");
+        this.renderColorG = tag.getInt("r3colorG");
+        this.renderColorB = tag.getInt("r3colorB");
+        this.renderColors = tag.getInt("r3colors");
+    }
+
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
+    }
+
     /** {@code TileEntityMachineChemicalPlant.updateEntity}, server side, minus battery/ports/packets. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
@@ -180,6 +273,7 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
 
         changed |= update(speed, pow);
         if (changed) setChanged();
+        this.syncRenderState();
         this.loopAudio.tick(this.level, this.worldPosition, this.didProcess, LoopAudio.CHEMPLANT);
     }
 
@@ -493,6 +587,13 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
         this.progress = tag.getDouble("progress0");
         this.recipe = tag.getString("recipe0");
         this.restrictedMode = tag.getBoolean("restrictedMode");
+        if (tag.contains("r3didProcess")) {
+            this.didProcess = tag.getBoolean("r3didProcess");
+            this.renderColorR = tag.getInt("r3colorR");
+            this.renderColorG = tag.getInt("r3colorG");
+            this.renderColorB = tag.getInt("r3colorB");
+            this.renderColors = tag.getInt("r3colors");
+        }
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {

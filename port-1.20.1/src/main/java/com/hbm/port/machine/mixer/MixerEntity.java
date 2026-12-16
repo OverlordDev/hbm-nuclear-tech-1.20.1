@@ -21,7 +21,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -98,6 +100,13 @@ public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuPr
     public int processTime;
     public int recipeIndex;
     public boolean wasOn;
+    /** Client-side render rotation (original {@code rotation}/{@code prevRotation}). */
+    public float rotation;
+    public float prevRotation;
+    private boolean renderSyncInit;
+    private boolean syncedWasOn;
+    private final int[] syncedTankType = new int[3];
+    private final int[] syncedTankFill = new int[3];
 
     private int consumption = 50;
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
@@ -127,6 +136,58 @@ public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuPr
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, MixerEntity mixer) {
         mixer.tick();
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, MixerEntity mixer) {
+        mixer.clientTick();
+    }
+
+    /** Original client {@code updateEntity} branch: +20 degrees per tick while active, wrapped. */
+    public void clientTick() {
+        this.prevRotation = this.rotation;
+        if (this.wasOn) this.rotation += 20F;
+        if (this.rotation >= 360F) {
+            this.rotation -= 360F;
+            this.prevRotation -= 360F;
+        }
+    }
+
+    /** Pushes the render-sync fields ({@code wasOn} and the three tanks) when they changed. */
+    private void syncRenderState() {
+        boolean changed = !this.renderSyncInit || this.syncedWasOn != this.wasOn;
+        for (int i = 0; i < 3; i++) {
+            int type = this.tanks[i].getTankType().getId();
+            int fill = this.tanks[i].getFill();
+            changed |= this.syncedTankType[i] != type || this.syncedTankFill[i] != fill;
+            this.syncedTankType[i] = type;
+            this.syncedTankFill[i] = fill;
+        }
+        this.syncedWasOn = this.wasOn;
+        this.renderSyncInit = true;
+        if (changed && this.level != null) {
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
+    }
+
+    /** Compact render update: {@code wasOn} plus the three tanks under their original NBT keys. */
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("r3wasOn", this.wasOn);
+        for (int i = 0; i < this.tanks.length; i++) this.tanks[i].writeToNBT(tag, Integer.toString(i));
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag) {
+        this.wasOn = tag.getBoolean("r3wasOn");
+        for (int i = 0; i < this.tanks.length; i++) this.tanks[i].readFromNBT(tag, Integer.toString(i));
+    }
+
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
 
     /** {@code TileEntityMachineMixer.updateEntity}, server side, minus battery/ports/packets. */
@@ -168,6 +229,7 @@ public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuPr
         }
 
         this.setChanged();
+        this.syncRenderState();
     }
 
     /** {@code tanks[2].setType(2, slots)}: the fluid ID slot retypes the output tank. */
@@ -352,6 +414,7 @@ public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuPr
         this.processTime = tag.getInt("processTime");
         this.recipeIndex = tag.getInt("recipe");
         for (int i = 0; i < this.tanks.length; i++) this.tanks[i].readFromNBT(tag, Integer.toString(i));
+        if (tag.contains("r3wasOn")) this.wasOn = tag.getBoolean("r3wasOn");
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {

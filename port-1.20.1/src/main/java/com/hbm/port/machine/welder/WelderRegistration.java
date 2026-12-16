@@ -4,7 +4,7 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.material.welded.WeldedPlateRegistration;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
+import com.hbm.port.client.tesr.Render3BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -43,7 +43,7 @@ public final class WelderRegistration {
                     .strength(5.0F, 30.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_ARC_WELDER_ITEM = ITEMS.register("machine_arc_welder",
-            () -> new BlockItem(MACHINE_ARC_WELDER.get(), new Item.Properties()));
+            () -> new Render3BlockItem(MACHINE_ARC_WELDER.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<ArcWelderEntity>> MACHINE_ARC_WELDER_ENTITY = BLOCK_ENTITIES.register("machine_arc_welder",
             () -> BlockEntityType.Builder.of(ArcWelderEntity::new, MACHINE_ARC_WELDER.get()).build(null));

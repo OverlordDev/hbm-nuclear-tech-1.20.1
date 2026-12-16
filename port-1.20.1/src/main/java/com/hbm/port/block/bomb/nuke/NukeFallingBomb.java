@@ -5,6 +5,9 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -22,6 +25,8 @@ import net.minecraft.world.level.Level;
  * {@code merge/bombs2/NOTES.md}.</p>
  */
 public class NukeFallingBomb extends Entity {
+    private static final EntityDataAccessor<Integer> DATA_FACING =
+            SynchedEntityData.defineId(NukeFallingBomb.class, EntityDataSerializers.INT);
     private float tnt;
     private float nuke;
     private float hydro;
@@ -40,6 +45,11 @@ public class NukeFallingBomb extends Entity {
     public NukeFallingBomb(Level level, NukeCustomNuke.Levels levels) {
         this(NukeBomb2Registration.FALLING_BOMB.get(), level);
         this.apply(levels);
+        // EntityFallingNuke(World, floats): rotationYaw = rotationPitch = 90 (client + server).
+        this.setYRot(90F);
+        this.setXRot(90F);
+        this.yRotO = 90F;
+        this.xRotO = 90F;
     }
 
     public void apply(NukeCustomNuke.Levels levels) {
@@ -57,8 +67,19 @@ public class NukeFallingBomb extends Entity {
                 this.schrab, this.euph);
     }
 
-    public void setFacing(int facing) { this.facing = facing; }
-    public int getFacing() { return this.facing; }
+    public void setFacing(int facing) {
+        this.facing = facing;
+        this.entityData.set(DATA_FACING, facing);
+    }
+
+    /** Original data watcher 20: synced to the client for {@code RenderFallingNuke}. */
+    public int getFacing() { return this.entityData.get(DATA_FACING); }
+
+    /** {@code EntityFallingNuke.rotation()}: pitch drops 2 degrees per tick to -75. */
+    public void rotation() {
+        this.xRotO = this.getXRot();
+        if (this.getXRot() > -75F) this.setXRot(this.getXRot() - 2F);
+    }
 
     @Override
     public void tick() {
@@ -72,6 +93,8 @@ public class NukeFallingBomb extends Entity {
                 Math.max(this.getDeltaMovement().y - 0.05D, -1D),
                 this.getDeltaMovement().z * 0.99D);
 
+        this.rotation();
+
         if (!this.level().isClientSide) {
             BlockPos pos = BlockPos.containing(this.getX(), this.getY(), this.getZ());
             if (!this.level().getBlockState(pos).isAir()) {
@@ -83,7 +106,9 @@ public class NukeFallingBomb extends Entity {
     }
 
     @Override
-    protected void defineSynchedData() { }
+    protected void defineSynchedData() {
+        this.entityData.define(DATA_FACING, 0);
+    }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
@@ -106,7 +131,7 @@ public class NukeFallingBomb extends Entity {
         this.dirty = tag.getFloat("dirty");
         this.schrab = tag.getFloat("schrab");
         this.euph = tag.getFloat("euph");
-        this.facing = tag.getInt("facing");
+        this.setFacing(tag.getInt("facing"));
     }
 
     @Override

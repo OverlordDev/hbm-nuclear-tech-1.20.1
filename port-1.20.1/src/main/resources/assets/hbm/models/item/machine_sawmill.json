@@ -1,36 +1,6 @@
 {
-  "parent": "hbm:block/machine_sawmill",
-  "display": {
-    "gui": {
-      "rotation": [
-        20,
-        45,
-        0
-      ],
-      "translation": [
-        0,
-        -8,
-        0
-      ],
-      "scale": [
-        0.18,
-        0.18,
-        0.18
-      ]
-    },
-    "ground": {
-      "scale": [
-        0.12,
-        0.12,
-        0.12
-      ]
-    },
-    "fixed": {
-      "scale": [
-        0.12,
-        0.12,
-        0.12
-      ]
-    }
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
   }
 }

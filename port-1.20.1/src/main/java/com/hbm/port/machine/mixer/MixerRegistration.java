@@ -3,7 +3,7 @@ package com.hbm.port.machine.mixer;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
+import com.hbm.port.client.tesr.Render3BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -44,7 +44,7 @@ public final class MixerRegistration {
                     .strength(5.0F, 30.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_MIXER_ITEM = ITEMS.register("machine_mixer",
-            () -> new BlockItem(MACHINE_MIXER.get(), new Item.Properties()));
+            () -> new Render3BlockItem(MACHINE_MIXER.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<MixerEntity>> MACHINE_MIXER_ENTITY = BLOCK_ENTITIES.register("machine_mixer",
             () -> BlockEntityType.Builder.of(MixerEntity::new, MACHINE_MIXER.get()).build(null));

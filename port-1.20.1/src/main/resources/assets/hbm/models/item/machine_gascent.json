@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/machine_gascent"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

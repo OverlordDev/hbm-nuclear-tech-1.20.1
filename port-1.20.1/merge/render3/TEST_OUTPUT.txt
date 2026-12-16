@@ -1,0 +1,16 @@
+Command (in port-1.20.1, after deleting run/world): .\gradlew.bat build runGameTestServer --console=plain
+Excerpt of the final run:
+> Task :compileJava
+> Task :runGameTestServer
+[08:33:26] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'render3:1' (12 tests)...
+[08:42:46] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2512 GAME TESTS COMPLETE ======================
+[08:42:46] [Server thread/INFO] [minecraft/GameTestServer]: All 2512 required tests passed :)
+
+BUILD SUCCESSFUL in 11m 14s
+
+History in this worktree (three sequential runs, run/world deleted before each):
+  run 1: 2512 tests, 6 failures - specspotvalues (own test expected 13 common steps, actual 12; fixed),
+         dronerequestemptyprogramdropsitem, droneflightreachestarget (timing), tritiumpowerdelay,
+         spotlightinvertedpower (lighting timing), parasitemaggotisarthropodandhunts (known flake).
+  run 2: 2512 tests, 1 failure - landminetriggersonlywhenprimed (listed known landmine flake).
+  run 3 (saved): 2512/2512 passed, 0 failures, including all 12 render3 tests.

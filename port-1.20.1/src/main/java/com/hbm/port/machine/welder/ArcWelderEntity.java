@@ -22,7 +22,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -88,6 +90,9 @@ public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, Me
     public long consumption;
     public int progress;
     public int processTime = 1;
+    /** Recipe output shown on the welder (original client-only {@code display} packet field). */
+    public ItemStack renderDisplay = ItemStack.EMPTY;
+    private int renderSyncTimer;
     public final HbmFluidTank tank = new HbmFluidTank(HbmFluids.NONE, TANK_CAPACITY);
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
@@ -132,6 +137,9 @@ public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, Me
         changed |= this.applyIdentifierSlot();
         ArcWelderRecipe recipe = ArcWelderRecipes.find(this.level, this.items.get(SLOT_INPUT_1),
                 this.items.get(SLOT_INPUT_2), this.items.get(SLOT_INPUT_3));
+        ItemStack display = recipe != null ? recipe.output() : ItemStack.EMPTY;
+        boolean displayChanged = !ItemStack.matches(display, this.renderDisplay);
+        this.renderDisplay = display;
 
         int speedLevel = this.upgradeLevel(UpgradeType.SPEED);
         int powerLevel = this.upgradeLevel(UpgradeType.POWER);
@@ -180,6 +188,10 @@ public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, Me
         changed |= newMaxPower != this.maxPower;
         this.maxPower = newMaxPower;
         if (changed) this.setChanged();
+        if (displayChanged || ++this.renderSyncTimer >= 25) {
+            this.renderSyncTimer = 0;
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
     }
 
     /** {@code tank.setType(5, slots)}: a fluid identifier in slot 5 retypes the tank in place. */
@@ -326,6 +338,25 @@ public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, Me
         this.progress = tag.getInt("progress");
         this.processTime = tag.getInt("processTime");
         this.tank.readFromNBT(tag, "t");
+        if (tag.contains("r3display")) this.renderDisplay = ItemStack.of(tag.getCompound("r3display"));
+    }
+
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.put("r3display", this.renderDisplay.save(new CompoundTag()));
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag) {
+        this.renderDisplay = tag.contains("r3display") ? ItemStack.of(tag.getCompound("r3display")) : ItemStack.EMPTY;
+    }
+
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {
