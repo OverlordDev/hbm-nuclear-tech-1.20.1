@@ -4741,5 +4741,11 @@
   "item.hbm.ammo_debug": "Munição (DEBUG)",
   "item.hbm.ammo_fireext": "Tanque de Água para Extintor de Incêndio",
   "item.hbm.ammo_fireext_foam": "Tanque de Espuma para Extintor de Incêndio",
-  "item.hbm.ammo_fireext_sand": "Tanque de Areia e Boro para Extintor de Incêndio"
+  "item.hbm.ammo_fireext_sand": "Tanque de Areia e Boro para Extintor de Incêndio",
+  "desc.gui.upgrade": "§lMelhorias Aceitáveis:§r",
+  "desc.gui.upgrade.afterburner": "* §dPós-Combustor§r: Acumula até o nível 3",
+  "desc.gui.upgrade.effectiveness": "* §aEficiência§r: Acumula até o nível 3",
+  "desc.gui.upgrade.overdrive": "* §7Sobrecarga§r: Acumula até o nível 3",
+  "desc.gui.upgrade.power": "* §1Economia de Energia§r: Acumula até o nível 3",
+  "desc.gui.upgrade.speed": "* §4Velocidade§r: Acumula até o nível 3"
 }

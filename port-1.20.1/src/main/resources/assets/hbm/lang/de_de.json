@@ -4633,5 +4633,11 @@
   "item.hbm.ammo_debug": "Debug Ammo",
   "item.hbm.ammo_fireext": "Feuerlöscher-Wassertank",
   "item.hbm.ammo_fireext_foam": "Feuerlöscher-Schaumtank",
-  "item.hbm.ammo_fireext_sand": "Feuerlöscher-Sandtank"
+  "item.hbm.ammo_fireext_sand": "Feuerlöscher-Sandtank",
+  "desc.gui.upgrade": "§lAcceptable Upgrades:§r",
+  "desc.gui.upgrade.afterburner": " * §dAfterburner§r: Stacks to level 3",
+  "desc.gui.upgrade.effectiveness": " * §aEffectiveness§r: Stacks to level 3",
+  "desc.gui.upgrade.overdrive": " * §7Overdrive§r: Stacks to level 3",
+  "desc.gui.upgrade.power": " * §1Power-Saving§r: Stacks to level 3",
+  "desc.gui.upgrade.speed": " * §4Speed§r: Stacks to level 3"
 }

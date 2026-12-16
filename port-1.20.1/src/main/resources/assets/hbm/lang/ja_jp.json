@@ -4734,5 +4734,11 @@
   "item.hbm.ammo_debug": "Debug Ammo",
   "item.hbm.ammo_fireext": "消火器用水タンク",
   "item.hbm.ammo_fireext_foam": "消火器用発泡体タンク",
-  "item.hbm.ammo_fireext_sand": "消火器用砂タンク"
+  "item.hbm.ammo_fireext_sand": "消火器用砂タンク",
+  "desc.gui.upgrade": "§l搭載可能アップグレード：§r",
+  "desc.gui.upgrade.afterburner": " * §dアフターバーナー§r：積み重ね最大レベル 3",
+  "desc.gui.upgrade.effectiveness": " * §a効率s§r：積み重ね最大レベル 3",
+  "desc.gui.upgrade.overdrive": " * §7オーバードライブ§r：積み重ね最大レベル 3",
+  "desc.gui.upgrade.power": " * §1消費電力削減§r：積み重ね最大レベル 3",
+  "desc.gui.upgrade.speed": " * §4速度向上§r：積み重ね最大レベル 3"
 }

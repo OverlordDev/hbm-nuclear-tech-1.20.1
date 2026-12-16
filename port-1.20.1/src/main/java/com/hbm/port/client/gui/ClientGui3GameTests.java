@@ -440,7 +440,7 @@ public class ClientGui3GameTests {
                 || SilexRecipes.getOutputFluid(HbmFluids.WATER) != null) {
             helper.fail("SILEX fluid conversion lookup is wrong"); return;
         }
-        if (SilexRecipes.portedCount() != 294 || SilexRecipes.skippedCount() != 1) {
+        if (SilexRecipes.portedCount() != 295 || SilexRecipes.skippedCount() != 0) {
             helper.fail("SILEX recipe counts changed: " + SilexRecipes.portedCount() + "/" + SilexRecipes.skippedCount()); return;
         }
 
@@ -652,8 +652,8 @@ public class ClientGui3GameTests {
         if (ChemicalPlantRecipes.all(level).size() != 82) {
             helper.fail("Chemical plant recipe count changed from 82"); return;
         }
-        if (AssemblyRecipes.all(level).size() != 557) {
-            helper.fail("Assembly recipe count changed from 557"); return;
+        if (AssemblyRecipes.all(level).size() != 558) {
+            helper.fail("Assembly recipe count changed from 558"); return;
         }
         if (AssemblyFactoryRecipes.all(level).size() != 35) {
             helper.fail("Assembly factory recipe count changed from 35"); return;
@@ -670,8 +670,8 @@ public class ClientGui3GameTests {
         if (PrecAssRecipes.all().isEmpty() || PrecAssRecipes.SKIPPED.size() != 0) {
             helper.fail("Precise assembler recipe table changed"); return;
         }
-        if (SilexRecipes.entries().size() != 294 || SilexRecipes.skippedCount() != 1) {
-            helper.fail("SILEX counts changed from 294/1"); return;
+        if (SilexRecipes.entries().size() != 295 || SilexRecipes.skippedCount() != 0) {
+            helper.fail("SILEX counts changed from 295/0"); return;
         }
         helper.succeed();
     }

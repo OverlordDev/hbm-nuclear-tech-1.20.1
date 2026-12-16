@@ -4721,5 +4721,11 @@
   "item.hbm.ammo_debug": "Debug Ammo",
   "item.hbm.ammo_fireext": "Fire Extinguisher Water Tank",
   "item.hbm.ammo_fireext_foam": "Fire Extinguisher Foam Tank",
-  "item.hbm.ammo_fireext_sand": "Fire Extinguisher Sand Tank"
+  "item.hbm.ammo_fireext_sand": "Fire Extinguisher Sand Tank",
+  "desc.gui.upgrade": "§lDozwolone ulepszenia:§r",
+  "desc.gui.upgrade.afterburner": " * §dDopalacz§r: Kumuluje się do poziomu 3",
+  "desc.gui.upgrade.effectiveness": " * §aWydajność§r: Kumuluje się do poziomu 3",
+  "desc.gui.upgrade.overdrive": " * §7Nadbieg§r: Kumuluje się do poziomu 3",
+  "desc.gui.upgrade.power": " * §1Oszczędzanie energii§r: kumuluje się do poziomu 3",
+  "desc.gui.upgrade.speed": " * §4Szybkość§r: kumuluje się do poziomu 3"
 }
