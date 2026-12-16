@@ -12,10 +12,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -30,13 +26,9 @@ import net.minecraftforge.registries.RegistryObject;
  * control tab has no 1.20.1 counterpart; like the existing RBMK fuel-rod items this slice uses
  * the ingredients tab.
  *
- * <p>{@code HbmPort} is merge-owned and is not edited in this worktree:
- * {@link #onConstruct(FMLConstructModEvent)} self-registers the slice on the mod bus, and the
- * {@code registered} guard makes an explicit merge-time
- * {@code RbmkPelletRegistration.register(modBus);} call harmless. No ore-dictionary tags existed
- * for the pellets in the original.</p>
+ * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus. No ore-dictionary tags
+ * existed for the pellets in the original.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class RbmkPelletRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS =
@@ -55,12 +47,6 @@ public final class RbmkPelletRegistration {
     private static boolean registered;
 
     private RbmkPelletRegistration() { }
-
-    /** Self-registration for this isolated worktree; the merge call is covered by the guard. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     public static void register(IEventBus modBus) {
         if (registered) return;
