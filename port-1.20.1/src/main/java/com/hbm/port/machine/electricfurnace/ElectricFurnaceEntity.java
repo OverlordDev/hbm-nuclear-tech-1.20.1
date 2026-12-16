@@ -1,5 +1,13 @@
 package com.hbm.port.machine.electricfurnace;
 
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
@@ -40,7 +48,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * (Nodespace/PowerNetMK2 in-world cables) is not part of this port; the block entity is a plain
  * {@link IEnergyReceiver} that an external {@code PowerNet} can drive.
  */
-public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider, IPortManaged {
+public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider, IPortManaged, IUpgradeInfoProvider {
     public static final int SLOT_BATTERY = 0;
     public static final int SLOT_INPUT = 1;
     public static final int SLOT_OUTPUT = 2;
@@ -52,10 +60,14 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
     private static final int[] SLOTS_IO = {SLOT_BATTERY, SLOT_INPUT, SLOT_OUTPUT};
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private long power;
     private int progress;
     /** Original runtime-only cooldown; writeToNBT did not store it, so neither do we. */
     private int cooldown;
+    /** Effective maxProgress/consumption of the last tick, after upgrades (original fields). */
+    public int maxProgressEff = MAX_PROGRESS;
+    public int consumptionEff = CONSUMPTION;
     /** Cached working state, mirroring the block's LIT property for menu sync. */
     private boolean lit;
     private boolean loaded = true;
@@ -68,8 +80,8 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
                 case 0 -> ShortSync.low(p);
                 case 1 -> ShortSync.high(p);
                 case 2 -> progress;
-                case 3 -> MAX_PROGRESS;
-                case 4 -> CONSUMPTION;
+                case 3 -> maxProgressEff;
+                case 4 -> consumptionEff;
                 case 5 -> lit ? 1 : 0;
                 default -> 0;
             };
@@ -94,7 +106,7 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
         return this.cachedPorts;
     }
 
-    /** Original updateEntity body; battery charging and the upgrade manager are not ported. */
+    /** Original updateEntity body; battery charging is not ported, upgrades are (slot 3). */
     public void tick(Level level, BlockPos pos, BlockState state) {
         if (level.isClientSide) return;
 
@@ -109,16 +121,24 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
 
         // Library.chargeTEFromItems(slots, 0, power, maxPower) is omitted: IBatteryItem is not ported.
 
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE);
+        int speedLevel = this.upgradeManager.getLevel(UpgradeType.SPEED);
+        int powerLevel = this.upgradeManager.getLevel(UpgradeType.POWER);
+        int maxProgress = MAX_PROGRESS - speedLevel * 25 + powerLevel * 10;
+        int consumption = CONSUMPTION + speedLevel * 50 - powerLevel * 15;
+        this.maxProgressEff = maxProgress;
+        this.consumptionEff = consumption;
+
         if (!hasPower()) cooldown = 20;
 
         if (hasPower() && canProcess()) {
             progress++;
-            power -= CONSUMPTION;
+            power -= consumption;
             if (level.getGameTime() % 20 == 0) {
                 PollutionHandler.pollute(level, pos, PollutionType.SOOT, PollutionSources.ELECTRIC_FURNACE_SOOT);
             }
 
-            if (progress >= MAX_PROGRESS) {
+            if (progress >= maxProgress) {
                 progress = 0;
                 processItem();
             }
@@ -170,15 +190,15 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
 
     public int getProgressScaled(int scale) { return progress * scale / MAX_PROGRESS; }
     public long getPowerScaled(long scale) { return power * scale / MAX_POWER; }
-    public boolean hasPower() { return power >= CONSUMPTION; }
+    public boolean hasPower() { return power >= consumptionEff; }
     public boolean isProcessing() { return progress > 0; }
     private boolean isLit() { return progress > 0 || (hasPower() && canProcess()); }
 
     public ContainerData data() { return data; }
     public int progress() { return progress; }
     public int cooldown() { return cooldown; }
-    public int maxProgress() { return MAX_PROGRESS; }
-    public int consumption() { return CONSUMPTION; }
+    public int maxProgress() { return maxProgressEff; }
+    public int consumption() { return consumptionEff; }
 
     @Override public long getPower() { return power; }
     @Override public void setPower(long power) { this.power = power; }
@@ -201,8 +221,9 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
     @Override public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }
     @Override public void clearContent() { items.clear(); setChanged(); }
 
-    /** Original isItemValidForSlot: slot 0 required IBatteryItem (not ported), slot 1 must smelt. */
+    /** Original isItemValidForSlot: slot 0 required IBatteryItem (not ported), slot 1 must smelt, slot 3 accepts upgrades. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot == SLOT_UPGRADE) return stack.getItem() instanceof com.hbm.port.machine.assembly.MachineUpgradeItem;
         return slot == SLOT_INPUT && smeltingResult(stack) != null;
     }
 
@@ -232,4 +253,33 @@ public class ElectricFurnaceEntity extends BlockEntity implements IEnergyReceive
 
     @Override public void reviveCaps() { super.reviveCaps(); loaded = true; handlers = SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH); }
     @Override public void invalidateCaps() { super.invalidateCaps(); for (LazyOptional<IItemHandlerModifiable> handler : handlers) handler.invalidate(); }
+    /** UpgradeManagerNT.getLevel over slots SLOT_UPGRADE..SLOT_UPGRADE. */
+    public int upgradeLevel(UpgradeType type) {
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE);
+        return this.upgradeManager.getLevel(type);
+    }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_electric_furnace"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 30) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "+" + (level * 10) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        return upgrades;
+    }
+
 }

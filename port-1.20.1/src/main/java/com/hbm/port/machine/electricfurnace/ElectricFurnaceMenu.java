@@ -1,6 +1,7 @@
 package com.hbm.port.machine.electricfurnace;
 
 import com.hbm.port.machine.ShortSync;
+import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -37,7 +38,7 @@ public class ElectricFurnaceMenu extends AbstractContainerMenu {
         addSlot(new Slot(container, ElectricFurnaceEntity.SLOT_INPUT, 20, 35));
         addSlot(new FurnaceResultSlot(inventory.player, container, ElectricFurnaceEntity.SLOT_OUTPUT, 80, 35));
         addSlot(new Slot(container, ElectricFurnaceEntity.SLOT_UPGRADE, 111, 34) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof MachineUpgradeItem; }
         });
 
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 104 + row * 18));
@@ -65,6 +66,8 @@ public class ElectricFurnaceMenu extends AbstractContainerMenu {
         if (index < 4) {
             if (!moveItemStackTo(stack, 4, slots.size(), true)) return ItemStack.EMPTY;
             slot.onQuickCraft(stack, original);
+        } else if (stack.getItem() instanceof MachineUpgradeItem) {
+            if (!moveItemStackTo(stack, ElectricFurnaceEntity.SLOT_UPGRADE, ElectricFurnaceEntity.SLOT_UPGRADE + 1, false)) return ItemStack.EMPTY;
         } else if (!moveItemStackTo(stack, ElectricFurnaceEntity.SLOT_INPUT, ElectricFurnaceEntity.SLOT_INPUT + 1, false)) {
             return ItemStack.EMPTY;
         }

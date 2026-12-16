@@ -46,7 +46,8 @@ public final class GasCentRegistration {
             () -> new BlockItem(MACHINE_GAS_CENT.get(), new Item.Properties()));
     /** {@code ModItems.upgrade_gc_speed}: {@code ItemMachineUpgrade}, stack size 1, SPECIAL type. */
     public static final RegistryObject<Item> UPGRADE_GC_SPEED = ITEMS.register("upgrade_gc_speed",
-            () -> new Item(new Item.Properties().stacksTo(1)));
+            () -> new com.hbm.port.machine.assembly.MachineUpgradeItem(new Item.Properties().stacksTo(1),
+                    com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType.SPECIAL, 0));
 
     public static final RegistryObject<BlockEntityType<GasCentEntity>> MACHINE_GAS_CENT_ENTITY = BLOCK_ENTITIES.register("machine_gascent",
             () -> BlockEntityType.Builder.of(GasCentEntity::new, MACHINE_GAS_CENT.get()).build(null));

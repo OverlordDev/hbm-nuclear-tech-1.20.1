@@ -1,5 +1,12 @@
 package com.hbm.port.machine.assembly;
 
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -51,7 +58,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * original selector position; the first recipe of a freshly inserted blueprint pool is selected
  * automatically so a blueprint alone is enough to start.</p>
  */
-public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, WorldlyContainer, MenuProvider {
+public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, WorldlyContainer, MenuProvider, IUpgradeInfoProvider {
     public static final int SLOT_BATTERY = 0;
     public static final int SLOT_BLUEPRINT = 1;
     public static final int SLOT_UPGRADE = 2;
@@ -78,6 +85,7 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
     private final HbmFluidTank[] outputTanks = {outputTank};
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private long power;
     private long maxPower = BASE_MAX_POWER;
     private double progress;
@@ -274,12 +282,8 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
     }
 
     private int upgradeLevel(MachineUpgradeItem.UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE; slot < SLOT_UPGRADE + 2; slot++) {
-            ItemStack stack = items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return Math.min(level, 3);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE + 1);
+        return this.upgradeManager.getLevel(type);
     }
 
     @Nullable
@@ -479,4 +483,31 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
 
     @Override public void reviveCaps() { super.reviveCaps(); loaded = true; handlers = SidedInvWrapper.create(this, Direction.values()); }
     @Override public void invalidateCaps() { super.invalidateCaps(); for (LazyOptional<IItemHandlerModifiable> handler : handlers) handler.invalidate(); }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_assembly_machine"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_SPEED, "+" + (level * 100 / 3) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 50) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

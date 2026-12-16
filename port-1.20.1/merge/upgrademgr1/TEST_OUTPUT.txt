@@ -1,0 +1,24 @@
+upgrademgr1 verification run
+Command (in port-1.20.1, after deleting run/world):
+  .\gradlew.bat build runGameTestServer --console=plain
+
+Result: BUILD SUCCESSFUL in 6m 56s
+
+Relevant GameTest server lines (verbatim):
+  [01:33:59] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'upgrademgr1:1' (10 tests)...
+  [01:39:37] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2311 GAME TESTS COMPLETE ======================
+  [01:39:37] [Server thread/INFO] [minecraft/GameTestServer]: All 2311 required tests passed :)
+  BUILD SUCCESSFUL in 6m 56s
+
+Notes on the path to green (each intermediate run already contained the full suite):
+- Run 1 failed only my 3 new tests (mutex item construction after registry freeze,
+  cache copy-equality assumption, gc_speed tooltip) plus 2 pre-existing stale bedrock1
+  count asserts (see NOTES.md); fixed without weakening any assertion.
+- Run 2: cache test demonstrated Forge 1.20.1 ItemStack.equals(copy) == false; test now
+  asserts the identical-reference cache hit plus the distinct-copy rescan.
+- Runs 3-8 iterated the mutex test's constructor-free instances (Forge ItemStack.getItem()
+  returns delegate.get(); the holder/instance fields are populated to match) and the
+  recipe-count asserts were corrected 226->227 / 46->47 (stale at base).
+- Known flakes observed on intermediate runs and passing on the final run:
+  dronerequesterdispatchendtoend (run 3), parasitemaggotisarthropodandhunts (run 5,
+  listed known flake). Final run: no failures at all, 2311/2311 required tests passed.

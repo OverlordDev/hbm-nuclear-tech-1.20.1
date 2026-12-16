@@ -1,5 +1,11 @@
 package com.hbm.port.machine.workshop;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -54,7 +60,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * the TESR and the upgrade info provider.</p>
  */
 public class SolderingStationEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable{
+        IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
     /** {@code new FluidTank(Fluids.NONE, 8_000)}. */
     public static final int TANK_CAPACITY = 8_000;
     /** {@code maxPower = 2_000} before the first tick. */
@@ -96,6 +102,7 @@ public class SolderingStationEntity extends BlockEntity implements WorldlyContai
     public final HbmFluidTank tank = new HbmFluidTank(HbmFluids.NONE, TANK_CAPACITY);
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
     private LazyOptional<IItemHandlerModifiable>[] handlers = SidedInvWrapper.create(this, Direction.values());
 
@@ -224,12 +231,8 @@ public class SolderingStationEntity extends BlockEntity implements WorldlyContai
 
     /** {@code UpgradeManagerNT.checkSlots}: levels are summed per type and capped at three. */
     public int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_SPEED; slot <= SLOT_UPGRADE_POWER; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return Math.min(level, 3);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_SPEED, SLOT_UPGRADE_POWER);
+        return this.upgradeManager.getLevel(type);
     }
 
     public ContainerData data() { return this.data; }
@@ -353,4 +356,32 @@ public class SolderingStationEntity extends BlockEntity implements WorldlyContai
         super.invalidateCaps();
         for (LazyOptional<IItemHandlerModifiable> handler : this.handlers) handler.invalidate();
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_soldering_station"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 100 / 6) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 100 / 6) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "+" + (level * 100 / 3) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

@@ -1,5 +1,13 @@
 package com.hbm.port.machine.centrifuge;
 
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import javax.annotation.Nullable;
@@ -33,11 +41,11 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
 /**
  * Port of {@code TileEntityMachineCentrifuge}. Slots: 0 input, 1 battery (inert until
- * IBatteryItem exists), 2-5 outputs, 6-7 upgrades (inert until the upgrade system exists).
+ * IBatteryItem exists), 2-5 outputs, 6-7 upgrades (UpgradeManagerNT, slots 6-7).
  * The processing values, the canProcess output-fit rule, the power consumption order and the
  * sided automation rules are unchanged from the original.
  */
-public class CentrifugeEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider {
+public class CentrifugeEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider, IUpgradeInfoProvider {
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_BATTERY = 1;
     public static final int SLOT_OUTPUT = 2;
@@ -52,11 +60,15 @@ public class CentrifugeEntity extends BlockEntity implements IEnergyReceiver, Wo
     public static final int DATA_COUNT = 4;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(8, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     public long power;
     public int progress;
     public boolean isProgressing;
     /** Client-only spin-up counter of the original; audio is driven from it. */
     public int audioDuration;
+    /** Effective progress speed / power consumption of the last tick, after upgrades. */
+    public int speedEff = 1;
+    public int consumptionEff = BASE_CONSUMPTION;
     private boolean loaded = true;
     private int syncTimer;
     private ItemStack lastInput = ItemStack.EMPTY;
@@ -93,15 +105,27 @@ public class CentrifugeEntity extends BlockEntity implements IEnergyReceiver, Wo
 
         this.detectRecipeChange();
 
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE + 1);
+        int speedLevel = this.upgradeManager.getLevel(UpgradeType.SPEED);
+        int powerLevel = this.upgradeManager.getLevel(UpgradeType.POWER);
+        int overLevel = this.upgradeManager.getLevel(UpgradeType.OVERDRIVE);
+        int consumption = BASE_CONSUMPTION + speedLevel * BASE_CONSUMPTION;
+        int speed = 1 + speedLevel;
+        speed *= (1 + overLevel * 5);
+        consumption += overLevel * BASE_CONSUMPTION * 50;
+        consumption /= (1 + powerLevel);
+        this.speedEff = speed;
+        this.consumptionEff = consumption;
+
         if (hasPower() && isProcessing()) {
-            this.power -= BASE_CONSUMPTION;
+            this.power -= consumption;
             if (this.power < 0) this.power = 0;
         }
 
         this.isProgressing = hasPower() && canProcess();
 
         if (isProgressing) {
-            progress += 1;
+            progress += speed;
             if (progress >= PROCESS_TIME) {
                 progress = 0;
                 processItem();
@@ -201,9 +225,14 @@ public class CentrifugeEntity extends BlockEntity implements IEnergyReceiver, Wo
     @Override public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }
     @Override public void clearContent() { items.clear(); setChanged(); }
 
-    /** Original isItemValidForSlot: slot 0 needs a centrifuge recipe; slot 1 needs IBatteryItem (not ported). */
+    public int currentSpeed() { return this.speedEff; }
+    public int currentConsumption() { return this.consumptionEff; }
+
+    /** Original isItemValidForSlot: slot 0 needs a centrifuge recipe; slot 1 needs IBatteryItem (not ported); slots 6-7 accept upgrades. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
-        return slot == SLOT_INPUT && CentrifugeRecipes.find(level, stack) != null;
+        if (slot == SLOT_INPUT) return CentrifugeRecipes.find(level, stack) != null;
+        if (slot == SLOT_UPGRADE || slot == SLOT_UPGRADE + 1) return stack.getItem() instanceof com.hbm.port.machine.assembly.MachineUpgradeItem;
+        return false;
     }
 
     @Override public int[] getSlotsForFace(Direction side) { return SLOTS_IO; }
@@ -259,4 +288,36 @@ public class CentrifugeEntity extends BlockEntity implements IEnergyReceiver, Wo
 
     @Override public void reviveCaps() { super.reviveCaps(); loaded = true; handlers = SidedInvWrapper.create(this, Direction.values()); }
     @Override public void invalidateCaps() { super.invalidateCaps(); for (LazyOptional<IItemHandlerModifiable> handler : handlers) handler.invalidate(); }
+    /** UpgradeManagerNT.getLevel over slots SLOT_UPGRADE..SLOT_UPGRADE + 1. */
+    public int upgradeLevel(UpgradeType type) {
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE + 1);
+        return this.upgradeManager.getLevel(type);
+    }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_centrifuge"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (100 - 100 / (level + 1)) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

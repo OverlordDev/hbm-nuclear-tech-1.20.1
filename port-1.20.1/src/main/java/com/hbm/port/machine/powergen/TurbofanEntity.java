@@ -1,5 +1,10 @@
 package com.hbm.port.machine.powergen;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -71,7 +76,7 @@ import net.minecraft.world.phys.Vec3;
  * type is not ported.</p>
  */
 public class TurbofanEntity extends TileEntityMachinePolluting
-        implements Container, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
+        implements Container, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable, IUpgradeInfoProvider {
     /** {@code TileEntityMachineTurbofan.maxPower}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.KEROSENE, 24000)}. */
@@ -126,6 +131,7 @@ public class TurbofanEntity extends TileEntityMachinePolluting
     public int consumption;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
 
     private final ContainerData data = new ContainerData() {
@@ -221,9 +227,8 @@ public class TurbofanEntity extends TileEntityMachinePolluting
 
     /** {@code UpgradeManagerNT.getLevel(AFTERBURN)}, capped at the machine's valid maximum of 3. */
     public int upgradeLevel() {
-        ItemStack stack = this.items.get(SLOT_UPGRADE);
-        if (!(stack.getItem() instanceof MachineUpgradeItem upgrade) || upgrade.type() != UpgradeType.AFTERBURN) return 0;
-        return Math.min(upgrade.tier(), MAX_AFTERBURNER);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE);
+        return this.upgradeManager.getLevel(UpgradeType.AFTERBURN);
     }
 
     /** {@code getConPos()}: the four port cells carry the redstone gate. */
@@ -360,4 +365,23 @@ public class TurbofanEntity extends TileEntityMachinePolluting
         this.blood.writeToNBT(tag, "blood");
         tag.putBoolean("showBlood", this.showBlood);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.AFTERBURN;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_turbofan"));
+        if (type == UpgradeType.AFTERBURN) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_EFFICIENCY, "+" + (int) (level * 100 * (1 + Math.min(level / 3D, 4D))) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.AFTERBURN, 3);
+        return upgrades;
+    }
+
 }

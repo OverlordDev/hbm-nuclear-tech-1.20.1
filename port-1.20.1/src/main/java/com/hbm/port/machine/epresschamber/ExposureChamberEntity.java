@@ -1,5 +1,11 @@
 package com.hbm.port.machine.epresschamber;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.item.battery.ItemBatteryCreative;
@@ -54,7 +60,7 @@ import net.minecraft.world.phys.AABB;
  * keeps that: no chunk radiation, no entity radiation. The rotating magnet animation, the beam
  * particles and the TESR are cosmetic and not ported.</p>
  */
-public class ExposureChamberEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver {
+public class ExposureChamberEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver, IUpgradeInfoProvider {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code processTimeBase}. */
@@ -94,6 +100,7 @@ public class ExposureChamberEntity extends BlockEntity implements WorldlyContain
     private ItemStack particleType = ItemStack.EMPTY;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private CompoundTag lastSync;
     private int syncTimer;
 
@@ -224,12 +231,8 @@ public class ExposureChamberEntity extends BlockEntity implements WorldlyContain
 
     /** {@code UpgradeManagerNT.checkSlots(this, slots, 6, 7)} + {@code getLevel}: capped at 3. */
     public int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_A; slot <= SLOT_UPGRADE_B; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return Math.min(level, 3);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_A, SLOT_UPGRADE_B);
+        return this.upgradeManager.getLevel(type);
     }
 
     /** {@code Library.chargeTEFromItems(slots, 5, power, maxPower)}. */
@@ -390,4 +393,32 @@ public class ExposureChamberEntity extends BlockEntity implements WorldlyContain
         return new AABB(this.worldPosition.getX() - 8, this.worldPosition.getY(), this.worldPosition.getZ() - 8,
                 this.worldPosition.getX() + 9, this.worldPosition.getY() + 5, this.worldPosition.getZ() + 9);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_exposure_chamber"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 50) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "+" + (level * 50) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

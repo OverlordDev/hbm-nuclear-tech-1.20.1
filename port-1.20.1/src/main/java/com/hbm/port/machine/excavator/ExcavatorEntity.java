@@ -1,5 +1,10 @@
 package com.hbm.port.machine.excavator;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
@@ -70,7 +75,7 @@ import net.minecraft.world.phys.Vec3;
  * with exactly the drill's fortune level, and silk touch uses {@code Block#getCloneItemStack},
  * the 1.20 equivalent of {@code createStackedBlock}.</p>
  */
-public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable{
+public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
     /** {@code maxPower = 1_000_000}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code baseConsumption = 10_000L}. */
@@ -144,6 +149,7 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
     public long consumption = BASE_CONSUMPTION;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private final Set<BlockPos> recursionBrake = new HashSet<>();
     private int minX = 0, minY = 0, minZ = 0, maxX = 0, maxY = 0, maxZ = 0;
     private ItemStack miningTool = ItemStack.EMPTY;
@@ -678,17 +684,8 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
 
     /** {@code UpgradeManagerNT.checkSlots(this, slots, 2, 3)}: slots 2, 3 and 4, capped. */
     protected int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_A; slot <= SLOT_DRILL; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return Math.min(level, switch (type) {
-            case SPEED -> MAX_SPEED_LEVEL;
-            case POWER -> MAX_POWER_LEVEL;
-            case EFFECT -> MAX_EFFECT_LEVEL;
-            case OVERDRIVE, AFTERBURN, FORTUNE, SPECIAL -> 0;
-        });
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_A, SLOT_UPGRADE_B);
+        return this.upgradeManager.getLevel(type);
     }
 
     public int flags() {
@@ -856,4 +853,28 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
     @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
         if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_excavator"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (100 - 200 / (level + 2)) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.EFFECT, 3);
+        return upgrades;
+    }
+
 }

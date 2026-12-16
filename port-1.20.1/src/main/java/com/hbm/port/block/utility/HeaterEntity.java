@@ -11,7 +11,11 @@ import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.api.tile.IHeatSource;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
+import java.util.HashMap;
+import java.util.List;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import com.hbm.port.pollution.PollutionHandler;
 import net.minecraft.core.BlockPos;
@@ -83,7 +87,9 @@ abstract class HeaterEntity extends UtilityEntity implements IHeatSource {
         }
     }
 
-    static final class Burner extends HeaterEntity implements IFluidStandardTransceiver, IFluidCopiable {
+    static final class Burner extends HeaterEntity implements IFluidStandardTransceiver, IFluidCopiable, IUpgradeInfoProvider {
+        /** {@code TileEntityHeaterOilburner.upgradeManager} over slot 3. */
+        public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
         final HbmFluidTank tank = new HbmFluidTank(HbmFluids.HEATINGOIL, 16000);
         private final HbmFluidTank[] tanks = {tank};
         private final HbmFluidTank[] smoke = {new HbmFluidTank(HbmFluids.SMOKE, 100),
@@ -106,9 +112,24 @@ abstract class HeaterEntity extends UtilityEntity implements IHeatSource {
                         SoundSource.BLOCKS, 0.1F, 1.5F);
             });
         }
+        /** {@code upgradeManager.getLevel(OVERDRIVE) + 1} (maxBurnRate/maxHeatEnergy scale). */
         int multiplier() {
-            return getItem(3).getItem() instanceof MachineUpgradeItem u && u.type() == MachineUpgradeItem.UpgradeType.OVERDRIVE
-                    ? 1 + Math.min(u.tier(), 3) : 1;
+            this.upgradeManager.checkSlots(this.items, 3, 3);
+            return this.upgradeManager.getLevel(MachineUpgradeItem.UpgradeType.OVERDRIVE) + 1;
+        }
+        @Override public boolean canProvideInfo(MachineUpgradeItem.UpgradeType type, int level, boolean extendedInfo) {
+            return type == MachineUpgradeItem.UpgradeType.OVERDRIVE;
+        }
+        @Override public void provideInfo(MachineUpgradeItem.UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+            info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.heater_oilburner"));
+            if (type == MachineUpgradeItem.UpgradeType.OVERDRIVE) {
+                info.add(IUpgradeInfoProvider.blinkYes());
+            }
+        }
+        @Override public HashMap<MachineUpgradeItem.UpgradeType, Integer> getValidUpgrades() {
+            HashMap<MachineUpgradeItem.UpgradeType, Integer> upgrades = new HashMap<>(1);
+            upgrades.put(MachineUpgradeItem.UpgradeType.OVERDRIVE, 3);
+            return upgrades;
         }
         @Override void tick() {
             boolean changed = FluidContainerSlots.drainInto(tank, items, 0, 1);

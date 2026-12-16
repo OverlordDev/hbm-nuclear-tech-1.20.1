@@ -1,5 +1,10 @@
 package com.hbm.port.machine.chemfactory;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -64,7 +69,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code networkPackNT} is replaced by {@link ContainerData}; the audio loop, the TESR, the client
  * animation, the upgrade info provider and the redstone-over-radio interface are not ported.</p>
  */
-public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged, IConditionalItemAccess {
+public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged, IConditionalItemAccess, IUpgradeInfoProvider {
     /** {@code maxPower = 1_000_000} and {@code BobMathUtil.max(power, maxPower, 1_000_000)}. */
     public static final long BASE_MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.NONE, 24_000)}. */
@@ -134,6 +139,7 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
 
     private final String[] recipe = {"null", "null", "null", "null"};
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
     private boolean operationCompleted;
 
@@ -396,12 +402,8 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
     }
 
     private int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_SPEED; slot <= SLOT_UPGRADE_OVERDRIVE; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return level;
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_SPEED, SLOT_UPGRADE_OVERDRIVE);
+        return this.upgradeManager.getLevel(type);
     }
 
     /** {@code ModuleMachineBase.isItemValid}, ignoring the stack size like the original. */
@@ -788,4 +790,31 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
         }
         tag.putBoolean("restrictedMode", this.restrictedMode);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_chemical_factory"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_SPEED, "+" + (level * 100 / 3) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 50) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

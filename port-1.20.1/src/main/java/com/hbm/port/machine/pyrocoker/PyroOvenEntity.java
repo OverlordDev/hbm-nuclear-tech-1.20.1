@@ -1,5 +1,10 @@
 package com.hbm.port.machine.pyrocoker;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.tileport.MachinePorts;
@@ -52,7 +57,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the vent tower effect and {@code IFluidCopiable} are not ported.</p>
  */
 public class PyroOvenEntity extends TileEntityMachinePolluting
-        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
+        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IUpgradeInfoProvider {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 10_000_000L;
     /** {@code consumption}: HE per tick at speed level 0 and power-saving level 0. */
@@ -97,6 +102,7 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
     public float progress;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
     @Nullable private PyroOvenRecipe lastValidRecipe;
 
@@ -199,12 +205,8 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
 
     /** {@code UpgradeManagerNT.checkSlots} + {@code getLevel}: one level per matching upgrade item. */
     public int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_A; slot <= SLOT_UPGRADE_B; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level++;
-        }
-        return Math.min(level, MAX_UPGRADE_LEVEL);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_A, SLOT_UPGRADE_B);
+        return this.upgradeManager.getLevel(type);
     }
 
     @Nullable public PyroOvenRecipe getMatchingRecipe() {
@@ -376,4 +378,31 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
         tag.putFloat("prog", this.progress);
         tag.putLong("power", this.power);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_pyrooven"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (Math.pow(level + 1, 2) * 100 - 100) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

@@ -1,5 +1,10 @@
 package com.hbm.port.machine.assemblyfactory;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -48,7 +53,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * buttons cycle the ported recipes instead); {@code UpgradeManagerNT.checkSlots} has no equivalent
  * and the upgrade slots are simply read.</p>
  */
-public class AssemblyFactoryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver {
+public class AssemblyFactoryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IUpgradeInfoProvider {
     /** {@code new FluidTank(Fluids.NONE, 4_000)}. */
     public static final int TANK_CAPACITY = 4_000;
     /** {@code maxPower} floor: {@code BobMathUtil.max(power, maxPower, 1_000_000)}. */
@@ -103,6 +108,7 @@ public class AssemblyFactoryEntity extends BlockEntity implements WorldlyContain
 
     private final Module[] modules = new Module[MODULE_COUNT];
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
 
     private final ContainerData data = new ContainerData() {
@@ -194,12 +200,8 @@ public class AssemblyFactoryEntity extends BlockEntity implements WorldlyContain
     }
 
     private int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE; slot < SLOT_UPGRADE + UPGRADE_SLOTS; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return level;
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE + UPGRADE_SLOTS - 1);
+        return this.upgradeManager.getLevel(type);
     }
 
     /// MODULES ///
@@ -594,4 +596,31 @@ public class AssemblyFactoryEntity extends BlockEntity implements WorldlyContain
         if (index < MODULE_COUNT * 2) return this.outputTanks[index - MODULE_COUNT];
         return index == MODULE_COUNT * 2 ? this.water : this.steam;
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_assembly_factory"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_SPEED, "+" + (level * 100 / 3) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 50) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

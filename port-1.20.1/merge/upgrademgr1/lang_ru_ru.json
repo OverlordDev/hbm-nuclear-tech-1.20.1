@@ -1,0 +1,19 @@
+{
+  "upgrade.acid": "Требуется кислота %s",
+  "upgrade.burn": "Сжигает %smB/t за %sHE",
+  "upgrade.consumption": "Потребление %s",
+  "upgrade.coolantConsumption": "Потребление охладителя %s",
+  "upgrade.delay": "Время %s",
+  "upgrade.efficiency": "Эффективность %s",
+  "upgrade.fortune": "Удача %s",
+  "upgrade.overheatChance": "Шанс перегрева %s",
+  "upgrade.productivity": "Продуктивность %s",
+  "upgrade.range": "Радиус %s",
+  "upgrade.speed": "Скорость процесса %s",
+  "upgrade.gui.title": "§lПринимаемые улучшения:§r",
+  "upgrade.gui.afterburner": " * §dФорсаж§r: Стакается до %s уровней",
+  "upgrade.gui.effectiveness": " * §aЭффективность§r: Стакается до %s уровней",
+  "upgrade.gui.overdrive": " * §7Перегруз§r: Стакается до %s уровней",
+  "upgrade.gui.power": " * §9Энергосбережение§r: Стакается до %s уровней",
+  "upgrade.gui.speed": " * §4Скорость§r: Стакается до %s уровней"
+}

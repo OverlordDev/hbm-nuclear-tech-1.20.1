@@ -1,5 +1,10 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.tileport.MachinePorts;
@@ -48,7 +53,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * the {@code block_steel_machine} cube; and the upgrade info panel/energy-control hooks are not
  * ported.</p>
  */
-public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardSender, IEnergyReceiver, IFluidCopiable, IPortManaged {
+public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardSender, IEnergyReceiver, IFluidCopiable, IPortManaged, IUpgradeInfoProvider {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code usageBase}. */
@@ -87,6 +92,7 @@ public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, 
     public int processTime;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
 
     private final ContainerData data = new ContainerData() {
@@ -151,12 +157,8 @@ public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, 
     }
 
     private int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_SPEED_POWER_A; slot <= SLOT_UPGRADE_SPEED_POWER_B; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return Math.min(level, MAX_UPGRADE_LEVEL);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_SPEED_POWER_A, SLOT_UPGRADE_SPEED_POWER_B);
+        return this.upgradeManager.getLevel(type);
     }
 
     /** {@code canProcess()}. */
@@ -289,4 +291,27 @@ public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, 
         tag.putLong("power", this.power);
         tag.putInt("progress", this.progress);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_liquefactor"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        return upgrades;
+    }
+
 }

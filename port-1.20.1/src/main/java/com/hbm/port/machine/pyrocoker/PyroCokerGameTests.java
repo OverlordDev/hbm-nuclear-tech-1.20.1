@@ -411,7 +411,8 @@ public class PyroCokerGameTests {
         oven.setItem(PyroOvenEntity.SLOT_UPGRADE_A, new ItemStack(AssemblyRegistration.UPGRADE_SPEED_1.get()));
         if (oven.upgradeLevel(UpgradeType.SPEED) != 1) { helper.fail("One speed upgrade did not give level 1"); return; }
         oven.setItem(PyroOvenEntity.SLOT_UPGRADE_B, new ItemStack(AssemblyRegistration.UPGRADE_SPEED_3.get()));
-        if (oven.upgradeLevel(UpgradeType.SPEED) != 2) { helper.fail("A second speed upgrade did not give level 2"); return; }
+        // UpgradeManagerNT sums item tiers (1 + 3) and caps at the valid maximum 3, it does not count items.
+        if (oven.upgradeLevel(UpgradeType.SPEED) != 3) { helper.fail("Speed tiers 1 + 3 did not give the capped level 3"); return; }
         oven.setItem(PyroOvenEntity.SLOT_UPGRADE_A, new ItemStack(AssemblyRegistration.UPGRADE_OVERDRIVE_1.get()));
         oven.setItem(PyroOvenEntity.SLOT_UPGRADE_B, new ItemStack(AssemblyRegistration.UPGRADE_POWER_1.get()));
         if (oven.upgradeLevel(UpgradeType.SPEED) != 0 || oven.upgradeLevel(UpgradeType.OVERDRIVE) != 1

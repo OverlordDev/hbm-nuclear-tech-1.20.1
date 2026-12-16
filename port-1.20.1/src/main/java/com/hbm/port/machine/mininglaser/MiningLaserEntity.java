@@ -1,5 +1,10 @@
 package com.hbm.port.machine.mininglaser;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -75,7 +80,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * upgrade are not registered in the port; their branches are still implemented by looking the
  * original item ids up in the registry, so they start working if a later slice ports the items.</p>
  */
-public class MiningLaserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardSender, IEnergyReceiver {
+public class MiningLaserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardSender, IEnergyReceiver, IUpgradeInfoProvider {
     /** {@code TileEntityMachineMiningLaser.maxPower}. */
     public static final long MAX_POWER = 100_000_000L;
     /** {@code TileEntityMachineMiningLaser.consumption}. */
@@ -125,6 +130,7 @@ public class MiningLaserEntity extends BlockEntity implements WorldlyContainer, 
     public final HbmFluidTank tank = new HbmFluidTank(HbmFluids.OIL, TANK_CAPACITY);
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
     private LazyOptional<IItemHandlerModifiable>[] handlers = SidedInvWrapper.create(this, Direction.values());
 
@@ -491,34 +497,13 @@ public class MiningLaserEntity extends BlockEntity implements WorldlyContainer, 
      * {@code getValidUpgrades} maximum. Only the four types registered in the port can occur.
      */
     public int upgradeLevel(UpgradeType type) {
-        int max = switch (type) {
-            case SPEED, POWER, EFFECT -> 12;
-            case OVERDRIVE -> 9;
-            default -> 0;
-        };
-        int level = 0;
-        for (int slot = SLOT_UPGRADE; slot <= SLOT_UPGRADE_END; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return Math.min(level, max);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE_END);
+        return this.upgradeManager.getLevel(type);
     }
 
-    /**
-     * {@code upgradeManager.getLevel(FORTUNE)}. The port's {@code MachineUpgradeItem} has no
-     * FORTUNE type because the fortune items are not registered yet, so the three original item
-     * ids are looked up directly; the original cap is 3.
-     */
+    /** {@code upgradeManager.getLevel(FORTUNE)}: valid maximum 3 (the fortune items are registered). */
     public int fortuneLevel() {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE; slot <= SLOT_UPGRADE_END; slot++) {
-            ItemStack stack = this.items.get(slot);
-            for (int tier = 1; tier <= 3; tier++) {
-                Item item = BuiltInRegistries.ITEM.get(new ResourceLocation("hbm", "upgrade_fortune_" + tier));
-                if (item != Items.AIR && stack.is(item)) level += tier;
-            }
-        }
-        return Math.min(level, 3);
+        return this.upgradeLevel(UpgradeType.FORTUNE);
     }
 
     /** {@code getRange}: the GUI width helper that sums the effect item tiers, capped at 25. */
@@ -673,4 +658,39 @@ public class MiningLaserEntity extends BlockEntity implements WorldlyContainer, 
         tag.putLong("power", this.power);
         tag.putBoolean("isOn", this.isOn);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE || type == UpgradeType.EFFECT || type == UpgradeType.FORTUNE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_mining_laser"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (100 - 100 / (level + 1)) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (100 * level / 16) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (100 * level / 16) + "%"));
+        }
+        if (type == UpgradeType.EFFECT) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_RANGE, "+" + (2 * level) + "m"));
+        }
+        if (type == UpgradeType.FORTUNE) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_FORTUNE, "+" + level));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 12);
+        upgrades.put(UpgradeType.POWER, 12);
+        upgrades.put(UpgradeType.EFFECT, 12);
+        upgrades.put(UpgradeType.FORTUNE, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 9);
+        return upgrades;
+    }
+
 }

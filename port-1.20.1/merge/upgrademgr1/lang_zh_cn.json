@@ -1,0 +1,19 @@
+{
+  "upgrade.acid": "流体需求量 %s",
+  "upgrade.burn": "燃烧内部天然气 %smB/t，产能 %sHE/t",
+  "upgrade.consumption": "消耗 %s",
+  "upgrade.coolantConsumption": "冷却剂消耗 %s",
+  "upgrade.delay": "工作时间 %s",
+  "upgrade.efficiency": "效率 %s",
+  "upgrade.fortune": "时运 %s",
+  "upgrade.overheatChance": "过热几率 %s",
+  "upgrade.productivity": "生产率 %s",
+  "upgrade.range": "范围 %s",
+  "upgrade.speed": "工作速度 %s",
+  "upgrade.gui.title": "§l接受的升级：§r",
+  "upgrade.gui.afterburner": "* §d加力燃烧§r：叠加至%s级",
+  "upgrade.gui.effectiveness": "* §a效率§r：叠加至%s级",
+  "upgrade.gui.overdrive": "* §7超速传动§r：叠加至%s级",
+  "upgrade.gui.power": "* §9节能§r：叠加至%s级",
+  "upgrade.gui.speed": "* §4速度§r：叠加至%s级"
+}

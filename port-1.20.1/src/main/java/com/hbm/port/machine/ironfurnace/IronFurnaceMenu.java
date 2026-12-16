@@ -1,5 +1,6 @@
 package com.hbm.port.machine.ironfurnace;
 
+import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
@@ -35,10 +36,9 @@ public class IronFurnaceMenu extends AbstractContainerMenu {
                 super.onTake(player, stack);
             }
         });
-        // SlotUpgrade of the original only accepts ItemMachineUpgrade; the upgrade system is not
-        // ported, so every item is rejected for now.
+        // SlotUpgrade of the original only accepts ItemMachineUpgrade.
         addSlot(new Slot(container, IronFurnaceEntity.SLOT_UPGRADE, 17, 35) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof MachineUpgradeItem; }
         });
 
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));

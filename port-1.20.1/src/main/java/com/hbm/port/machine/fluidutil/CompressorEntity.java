@@ -1,5 +1,10 @@
 package com.hbm.port.machine.fluidutil;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -57,7 +62,7 @@ import net.minecraft.world.phys.AABB;
  * provider, {@code IFluidCopiable} and the TESRs are not ported.</p>
  */
 public abstract class CompressorEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
+        IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
     /** {@code maxPower = 100_000}. */
     public static final long MAX_POWER = 100_000L;
     /** Both {@code new FluidTank(Fluids.NONE, 16_000)} tanks. */
@@ -105,6 +110,7 @@ public abstract class CompressorEntity extends BlockEntity implements WorldlyCon
     public boolean isOn;
 
     protected final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     protected boolean loaded = true;
     private int syncTimer;
 
@@ -263,12 +269,8 @@ public abstract class CompressorEntity extends BlockEntity implements WorldlyCon
 
     /** {@code UpgradeManagerNT.checkSlots(slots, 1, 3)}: sums the two upgrade slots, capped. */
     protected int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_A; slot <= SLOT_UPGRADE_B; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return level;
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_A, SLOT_UPGRADE_B);
+        return this.upgradeManager.getLevel(type);
     }
 
     /// PORTS ///
@@ -432,4 +434,31 @@ public abstract class CompressorEntity extends BlockEntity implements WorldlyCon
         return new AABB(this.worldPosition.getX() - 2, this.worldPosition.getY(), this.worldPosition.getZ() - 2,
                 this.worldPosition.getX() + 3, this.worldPosition.getY() + 9, this.worldPosition.getZ() + 3);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_compressor"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + "Generic compression: " + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level == 3 ? 90 : level == 2 ? 80 : level == 1 ? 40 : 0) + "%"));
+            info.add(ChatFormatting.GREEN + "Recipe: " + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (100 - 100 / (level + 1)) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 9);
+        return upgrades;
+    }
+
 }

@@ -1,5 +1,10 @@
 package com.hbm.port.machine.cyclotron;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.tile.IConditionalItemAccess;
@@ -58,7 +63,7 @@ import net.minecraft.world.phys.AABB;
  * {@code networkPackNT} is replaced by {@link ContainerData}; the TESR, the redstone-over-radio and
  * the upgrade-info provider are not ported.</p>
  */
-public class CyclotronEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IConditionalItemAccess {
+public class CyclotronEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IConditionalItemAccess, IUpgradeInfoProvider {
     /** {@code TileEntityMachineCyclotron.maxPower}. */
     public static final long MAX_POWER = 100_000_000L;
     /** {@code TileEntityMachineCyclotron.consumption}. */
@@ -108,6 +113,7 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
     private byte plugs;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
 
     private final ContainerData data = new ContainerData() {
@@ -220,13 +226,8 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
 
     /** {@code UpgradeManagerNT}: tiers of the matching type, capped at the original maximum of 3. */
     public int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE; slot <= SLOT_UPGRADE_END; slot++) {
-            ItemStack stack = items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        int supported = type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.EFFECT ? 3 : 0;
-        return Math.min(level, supported);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE_END);
+        return this.upgradeManager.getLevel(type);
     }
 
     public long getPowerScaled(long scale) { return this.power * scale / MAX_POWER; }
@@ -412,4 +413,31 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
         return new AABB(this.worldPosition.getX() - 2, this.worldPosition.getY(), this.worldPosition.getZ() - 2,
                 this.worldPosition.getX() + 3, this.worldPosition.getY() + 4, this.worldPosition.getZ() + 3);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.EFFECT;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_cyclotron"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (100 - 100 / (level + 1)) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_COOLANT_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 10) + "%"));
+        }
+        if (type == UpgradeType.EFFECT) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_COOLANT_CONSUMPTION, "-" + (100 - 100 / (level + 1)) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.EFFECT, 3);
+        return upgrades;
+    }
+
 }

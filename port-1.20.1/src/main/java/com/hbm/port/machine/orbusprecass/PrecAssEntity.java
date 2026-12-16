@@ -1,5 +1,10 @@
 package com.hbm.port.machine.orbusprecass;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.tileport.MachinePorts;
@@ -50,7 +55,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * <p>The client-side ring/arm/striker animation and the TESR/sounds are not ported; only
  * {@code didProcess} is kept, because the GUI LEDs use it.</p>
  */
-public class PrecAssEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged {
+public class PrecAssEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged, IUpgradeInfoProvider {
     public static final long BASE_MAX_POWER = 100_000L;
     public static final int TANK_CAPACITY = 4_000;
     public static final int SLOT_BATTERY = 0;
@@ -84,6 +89,7 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
     private final HbmFluidTank[] inputTanks = {this.inputTank};
     private final HbmFluidTank[] outputTanks = {this.outputTank};
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     public long power;
     public long maxPower = BASE_MAX_POWER;
     public double progress;
@@ -283,12 +289,8 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
     }
 
     private int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_SPEED; slot <= SLOT_UPGRADE_POWER; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return level;
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_SPEED, SLOT_UPGRADE_POWER);
+        return this.upgradeManager.getLevel(type);
     }
 
     /** {@code ModuleMachineBase.isItemValid}, ignoring the stack size like the original. */
@@ -450,4 +452,31 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
         tag.putString("recipe0", this.recipe);
         tag.putBoolean("restrictedMode", this.restrictedMode);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_precass"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_SPEED, "+" + (level * 100 / 3) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 50) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }
