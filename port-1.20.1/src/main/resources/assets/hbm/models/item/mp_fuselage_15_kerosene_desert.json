@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:builtin/entity",
   "textures": {
-    "layer0": "hbm:item/mp_fuselage"
+    "particle": "hbm:item/mp_fuselage"
   }
 }

@@ -6,7 +6,9 @@ import com.hbm.port.material.tool.ability.AbilityItems;
 import com.hbm.port.material.tool.ability.AvailableAbilities;
 import com.hbm.port.material.tool.ability.IAbilityTool;
 import com.hbm.port.material.tool.ability.IBaseAbility;
+import com.hbm.port.client.items1.ClientItems1;
 import java.util.List;
+import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -21,6 +23,9 @@ import net.minecraft.world.item.PickaxeItem;
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -50,6 +55,11 @@ public class HbmPickaxeItem extends PickaxeItem implements IAbilityTool {
         super(tier, (int) attackDamageModifier, attackSpeedModifier, properties);
         this.attackDamageModifier = attackDamageModifier;
         this.attackSpeedModifier = attackSpeedModifier;
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        if (FMLEnvironment.dist == Dist.CLIENT) ClientItems1.attach(this, consumer);
     }
 
     @Override public AvailableAbilities abilities() { return abilities; }

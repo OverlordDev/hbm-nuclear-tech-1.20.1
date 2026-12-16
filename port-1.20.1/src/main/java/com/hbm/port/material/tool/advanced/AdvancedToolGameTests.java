@@ -404,7 +404,10 @@ public class AdvancedToolGameTests {
                     return;
                 }
                 String model = readResource("/assets/hbm/models/item/" + name + ".json");
-                if (model == null || !model.contains("\"layer0\": \"hbm:item/" + name + "\"")) {
+                // clientitems1: transformer-mapped tools use builtin/entity models (BEWLR)
+                // and keep the item texture as the particle texture.
+                if (model == null || !(model.contains("\"layer0\": \"hbm:item/" + name + "\"")
+                        || model.contains("\"particle\": \"hbm:item/" + name + "\""))) {
                     helper.fail("Missing or wrong item model for " + name);
                     return;
                 }

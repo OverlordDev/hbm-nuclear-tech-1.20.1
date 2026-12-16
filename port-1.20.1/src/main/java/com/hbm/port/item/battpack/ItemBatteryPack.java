@@ -2,7 +2,9 @@ package com.hbm.port.item.battpack;
 
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.machine.battery.BatteryFormat;
+import com.hbm.port.client.items1.ClientItems1;
 import java.util.List;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
@@ -11,6 +13,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 /**
  * Port of {@code com.hbm.items.machine.ItemBatteryPack}: the twelve-variant rechargeable
@@ -37,6 +42,11 @@ public class ItemBatteryPack extends Item implements IBatteryItem {
 
     public Variant variant() {
         return this.variant;
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        if (FMLEnvironment.dist == Dist.CLIENT) ClientItems1.attach(this, consumer);
     }
 
     @Override public void chargeBattery(ItemStack stack, long amount) {

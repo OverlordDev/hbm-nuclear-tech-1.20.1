@@ -1,0 +1,270 @@
+package com.hbm.port.client.items1;
+
+import com.hbm.port.HbmPort;
+import com.hbm.port.weapon.Guns8Registration;
+import com.hbm.port.weapon.ItemGunBase;
+import com.hbm.port.weapon.MagazineStandard;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.item.ItemStack;
+
+/**
+ * Base {@link BlockEntityWithoutLevelRenderer} for the ported 1.7.10
+ * {@code IItemRenderer} family: draws the byte-identical original OBJ models through
+ * {@link ClientItemObjMesh}. GL-only effects of the originals (custom first-person
+ * projection/FOV, viewbob sway, smoke nodes, muzzle/laser flashes and gun-part animations)
+ * have no 1.20.1 equivalent here and are dropped, as documented in
+ * {@code merge/clientitems1/NOTES.md}; every static transform is applied literally.
+ *
+ * <p>When the OBJ resource is missing the mesh loads empty and the renderer falls back to
+ * the item sprite quad ({@link #drawSprite}), so a missing asset degrades to the flat item
+ * picture instead of crashing the client.</p>
+ */
+public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
+    protected ItemObjRenderer() {
+        super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
+    }
+
+    protected static ResourceLocation tex(String path) {
+        return ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, path);
+    }
+
+    protected static VertexConsumer buffer(MultiBufferSource buffers, ResourceLocation texture) {
+        return buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
+    }
+
+    /** Generated-model style sprite quad (front and back faces) used as the no-mesh fallback. */
+    protected static void drawSprite(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture,
+            int light, int overlay) {
+        var out = buffer(buffers, texture);
+        var p = pose.last();
+        // Front face (z = 15/16) and back face (z = 1/16), UVs covering the whole sprite.
+        quad(p, out, light, overlay, 0F, 0F, 15F / 16F, 0F, 1F, 15F / 16F, 1F, 1F, 15F / 16F, 1F, 0F, 15F / 16F);
+        quad(p, out, light, overlay, 1F, 0F, 1F / 16F, 0F, 0F, 1F / 16F, 0F, 1F, 1F / 16F, 1F, 1F, 1F / 16F);
+    }
+
+    private static void quad(PoseStack.Pose pose, VertexConsumer out, int light, int overlay,
+            float x0, float y0, float z0, float x1, float y1, float z1,
+            float x2, float y2, float z2, float x3, float y3, float z3) {
+        vertex(pose, out, light, overlay, x0, y0, z0, 0F, 1F);
+        vertex(pose, out, light, overlay, x1, y1, z1, 1F, 1F);
+        vertex(pose, out, light, overlay, x2, y2, z2, 1F, 0F);
+        vertex(pose, out, light, overlay, x3, y3, z3, 0F, 0F);
+    }
+
+    private static void vertex(PoseStack.Pose pose, VertexConsumer out, int light, int overlay,
+            float x, float y, float z, float u, float v) {
+        out.vertex(pose.pose(), x, y, z).color(255, 255, 255, 255).uv(u, v)
+                .overlayCoords(overlay).uv2(light).normal(pose.normal(), 0F, 0F, 1F).endVertex();
+    }
+
+    /** The port equivalent of the original {@code ItemRenderWeaponBase} gun renderer. */
+    public static final class Gun extends ItemObjRenderer {
+        private final GunSpec spec;
+        private boolean paInventory;
+
+        public Gun(GunSpec spec) {
+            this.spec = spec;
+        }
+
+        private ClientItemObjMesh mesh() {
+            return ClientItemObjMesh.load(this.spec.model);
+        }
+
+        private ResourceLocation texture(boolean left) {
+            return tex(left && this.spec.textureLeft != null ? this.spec.textureLeft : this.spec.texture);
+        }
+
+        private boolean loaded(ItemStack stack) {
+            return this.spec.loadedPart != null && MagazineStandard.getMagCount(stack, 0) > 0;
+        }
+
+        private void drawParts(PoseStack pose, MultiBufferSource buffers, ItemStack stack,
+                int light, int overlay, boolean left) {
+            var mesh = this.mesh();
+            if (mesh.isEmpty()) {
+                drawSprite(pose, buffers, tex("textures/item/" + this.spec.id + ".png"), light, overlay);
+                return;
+            }
+            boolean loaded = loaded(stack);
+            ResourceLocation texture = this.spec.kind == GunSpec.Kind.FATMAN && loaded
+                    && fatmanBalefire(stack)
+                    ? tex("textures/models/weapons/fatman_balefire.png")
+                    : this.texture(left);
+            var out = buffer(buffers, texture);
+            if (this.spec.parts == null) {
+                mesh.drawAll(pose.last(), out, light, overlay, -1);
+                return;
+            }
+            if (this.spec.kind == GunSpec.Kind.PA_MELEE && this.spec.parts.length == 2) {
+                mesh.draw(this.spec.parts[0], pose.last(), out, light, overlay, -1);
+                pose.pushPose();
+                if (this.paInventory) {
+                    pose.translate(7D, 1D, -1D);
+                } else {
+                    pose.translate(4D, 0D, 0D);
+                }
+                mesh.draw(this.spec.parts[1], pose.last(), out, light, overlay, -1);
+                pose.popPose();
+                return;
+            }
+            for (String part : this.spec.parts) {
+                String name = part;
+                if (left && this.spec.mirrorBase != null && part.equals(this.spec.mirrorBase)) {
+                    name = this.spec.mirrorPart;
+                }
+                if (this.spec.kind == GunSpec.Kind.FATMAN && part.equals("Piston") && !loaded) {
+                    pose.pushPose();
+                    pose.translate(0D, 0D, 3D);
+                    mesh.draw(name, pose.last(), out, light, overlay, -1);
+                    pose.popPose();
+                } else {
+                    mesh.draw(name, pose.last(), out, light, overlay, -1);
+                }
+            }
+            if (loaded) {
+                String extra = this.spec.loadedPart;
+                if (this.spec.kind == GunSpec.Kind.FATMAN) {
+                    var nukeOut = buffer(buffers, fatmanBalefire(stack)
+                            ? tex("textures/models/weapons/fatman_balefire.png")
+                            : tex("textures/models/weapons/fatman_mininuke.png"));
+                    mesh.draw(extra, pose.last(), nukeOut, light, overlay, -1);
+                } else {
+                    mesh.draw(extra, pose.last(), out, light, overlay, -1);
+                }
+            }
+        }
+
+        private static boolean fatmanBalefire(ItemStack stack) {
+            if (!(stack.getItem() instanceof ItemGunBase gun)) return false;
+            var magazine = gun.getConfig(stack, 0).getReceivers(stack)[0].getMagazine(stack);
+            return magazine != null && magazine.getType(stack, null) == Guns8Registration.NUKE_BALEFIRE;
+        }
+
+        @Override
+        public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose,
+                MultiBufferSource buffers, int light, int overlay) {
+            var spec = this.spec;
+            boolean left = context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND
+                    || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND;
+            this.paInventory = context == ItemDisplayContext.GUI;
+            pose.pushPose();
+            switch (context) {
+                case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> firstPerson(stack, pose, left);
+                case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> thirdPerson(pose, left);
+                case GUI -> gui(pose);
+                case GROUND, FIXED -> {
+                    pose.scale(0.125F, 0.125F, 0.125F);
+                    pose.mulPose(Axis.YP.rotationDegrees(-90F));
+                    if (spec.otherRotY != 0F) pose.mulPose(Axis.YP.rotationDegrees(spec.otherRotY));
+                    if (spec.kind == GunSpec.Kind.PA_MELEE) paPose(pose, false);
+                }
+                default -> { }
+            }
+            drawParts(pose, buffers, stack, light, overlay, left);
+            pose.popPose();
+        }
+
+        private void firstPerson(ItemStack stack, PoseStack pose, boolean left) {
+            var spec = this.spec;
+            if (spec.kind == GunSpec.Kind.PA_MELEE) {
+                paPose(pose, false);
+                return;
+            }
+            // Original setupTransformsAndRender yaw (its projection/viewbob/sway are dropped).
+            pose.mulPose(Axis.YP.rotationDegrees(180F));
+            pose.translate(0D, 0D, spec.fpZ);
+            boolean aiming = ItemGunBase.getIsAiming(stack);
+            if (aiming) {
+                pose.translate(spec.aimAx, spec.aimAy, spec.aimAz);
+            } else {
+                pose.translate(spec.aimSx, spec.aimSy, spec.aimSz);
+            }
+            if (aiming && spec.aimRotX != 0F) pose.mulPose(Axis.XP.rotationDegrees(spec.aimRotX));
+            if (aiming && spec.aimRotZ != 0F) pose.mulPose(Axis.ZP.rotationDegrees(spec.aimRotZ));
+            pose.scale(spec.fpScale, spec.fpScale, spec.fpScale);
+            if (spec.fpRotY != 0F) pose.mulPose(Axis.YP.rotationDegrees(spec.fpRotY));
+        }
+
+        private void thirdPerson(PoseStack pose, boolean left) {
+            var spec = this.spec;
+            if (spec.kind == GunSpec.Kind.PA_MELEE) {
+                paPose(pose, false);
+                return;
+            }
+            boolean akimboLeft = left && spec.akimbo;
+            pose.scale(0.125F, 0.125F, 0.125F);
+            pose.mulPose(Axis.ZP.rotationDegrees(15F));
+            pose.mulPose(Axis.YP.rotationDegrees(12.5F));
+            pose.mulPose(Axis.XP.rotationDegrees(akimboLeft && !spec.tpAkimboNormalBase ? 10F : 15F));
+            pose.translate(akimboLeft && !spec.tpAkimboNormalBase ? 5D : 3.5D, 0D, 0D);
+            float[] t = akimboLeft && spec.tpAkimboTrans != null ? spec.tpAkimboTrans
+                    : new float[] {spec.tpx, spec.tpy, spec.tpz};
+            if (spec.tpTranslateFirst) {
+                pose.translate(t[0], t[1], t[2]);
+                pose.scale(spec.tpScale, spec.tpScale, spec.tpScale);
+            } else {
+                pose.scale(spec.tpScale, spec.tpScale, spec.tpScale);
+                pose.translate(t[0], t[1], t[2]);
+            }
+            if (spec.tpRotY180) pose.mulPose(Axis.YP.rotationDegrees(180F));
+            if (spec.otherRotY != 0F) pose.mulPose(Axis.YP.rotationDegrees(spec.otherRotY));
+        }
+
+        private void gui(PoseStack pose) {
+            var spec = this.spec;
+            // Original inventory setups ran in 16px GUI units; BEWLR GUI space is block units.
+            pose.translate(0.5D, 0.5D, 0.5D);
+            pose.scale(1F, 1F, -1F);
+            if (spec.kind == GunSpec.Kind.PA_MELEE) {
+                pose.translate(0.5D, 0.5D, 0D);
+                pose.scale(2.5F, 2.5F, 2.5F);
+                pose.scale(0.3125F, 0.3125F, 0.3125F);
+                pose.mulPose(Axis.ZP.rotationDegrees(135F));
+                pose.mulPose(Axis.YP.rotationDegrees(135F));
+                pose.translate(0D, -5.5D, 0D);
+                pose.translate(-3.5D, 0D, 0D);
+                pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
+                return;
+            }
+            if (spec.invCustom) {
+                pose.translate(0.5D, spec.invTy / 16D, 0D);
+                pose.scale(spec.invScale, spec.invScale, spec.invScale);
+                pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
+                return;
+            }
+            pose.translate(0.5D, 0.5D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees(225F));
+            pose.mulPose(Axis.YP.rotationDegrees(90F));
+            pose.scale(spec.invScale, spec.invScale, spec.invScale);
+            pose.mulPose(Axis.XP.rotationDegrees(25F));
+            pose.mulPose(Axis.YP.rotationDegrees(spec.invRotY));
+            pose.translate(spec.invx, spec.invy, spec.invz);
+            pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
+            if (spec.otherRotY != 0F) pose.mulPose(Axis.YP.rotationDegrees(spec.otherRotY));
+        }
+
+        /** The PA-melee arms pose from {@code ItemRenderPAMelee.renderOther}. */
+        private void paPose(PoseStack pose, boolean inventory) {
+            var mesh = this.mesh();
+            pose.scale(0.3125F, 0.3125F, 0.3125F);
+            if (inventory) {
+                pose.mulPose(Axis.ZP.rotationDegrees(135F));
+                pose.mulPose(Axis.YP.rotationDegrees(135F));
+                pose.translate(0D, -5.5D, 0D);
+                pose.translate(-3.5D, 0D, 0D);
+            } else {
+                pose.mulPose(Axis.XP.rotationDegrees(90F));
+                pose.translate(0D, -5.5D, 0D);
+                pose.translate(-2D, 0D, 0D);
+            }
+        }
+    }
+}

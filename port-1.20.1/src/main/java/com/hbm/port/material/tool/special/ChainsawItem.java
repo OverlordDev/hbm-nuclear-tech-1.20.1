@@ -10,9 +10,11 @@ import com.hbm.port.material.tool.ability.IAbilityTool;
 import com.hbm.port.material.tool.ability.IBaseAbility;
 import com.hbm.port.material.tool.ability.IToolAreaAbility;
 import com.hbm.port.material.tool.ability.IToolHarvestAbility;
+import com.hbm.port.client.items1.ClientItems1;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
+import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -30,6 +32,9 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -93,6 +98,11 @@ public class ChainsawItem extends AxeItem implements IAbilityTool {
         this.addAbility(IToolAreaAbility.RECURSION, 2);
         this.addAbility(ChainsawWeaponAbility.CHAINSAW, 1);
         this.addAbility(com.hbm.port.material.tool.ability.IWeaponAbility.BEHEADER, 0);
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        if (FMLEnvironment.dist == Dist.CLIENT) ClientItems1.attach(this, consumer);
     }
 
     @Override public AvailableAbilities abilities() { return this.abilities; }
