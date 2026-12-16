@@ -56,6 +56,8 @@ public class BulletConfig {
     public boolean damageFalloffByPen = true;
     /** Original black-powder flag: only drives the muzzle smoke effect. */
     public boolean blackPowder = false;
+    /** Original {@code corrupted}: block hits on a meta-15 red brick build its shaft (see the red-brick slice). */
+    public boolean corrupted = false;
     /** Original {@code pType == ProjectileType.BEAM}: spawn the hitscan beam entity instead of a bullet. */
     public boolean beam = false;
     /** Original Sedna damage class; the port has no DR handler, so this is carried as data. */
@@ -108,6 +110,7 @@ public class BulletConfig {
     public BulletConfig setRicochetCount(int maxRicochetCount) { this.maxRicochetCount = maxRicochetCount; return this; }
     public BulletConfig setDamageFalloffByPen(boolean damageFalloffByPen) { this.damageFalloffByPen = damageFalloffByPen; return this; }
     public BulletConfig setBlackPowder(boolean blackPowder) { this.blackPowder = blackPowder; return this; }
+    public BulletConfig setCorrupted(boolean corrupted) { this.corrupted = corrupted; return this; }
     public BulletConfig setBeam() { this.beam = true; return this; }
     public BulletConfig setupDamageClass(DamageClass damageClass) { this.damageClass = damageClass; return this; }
     public BulletConfig setBeamImpact(BeamImpact beamImpact) { this.beamImpact = beamImpact; return this; }
@@ -279,6 +282,7 @@ public class BulletConfig {
         clone.maxRicochetCount = this.maxRicochetCount;
         clone.damageFalloffByPen = this.damageFalloffByPen;
         clone.blackPowder = this.blackPowder;
+        clone.corrupted = this.corrupted;
         clone.beam = this.beam;
         clone.damageClass = this.damageClass;
         clone.beamImpact = this.beamImpact;

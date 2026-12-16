@@ -237,6 +237,10 @@ public class BeamBulletEntity extends Projectile {
     }
 
     private void applyBlockImpact(BlockHitResult hit, BulletConfig config) {
+        /* EntityBulletBeamBase.onImpact: a corrupted beam hitting a meta-15 red brick builds its shaft first. */
+        if (config.corrupted && this.level() instanceof net.minecraft.server.level.ServerLevel server) {
+            com.hbm.port.block.jungle.RedBrick.corruptedImpact(server, hit);
+        }
         switch (config.beamImpact) {
             case LIGHTNING, LIGHTNING_SPLIT -> {
                 Vec3 point = hit.getLocation();

@@ -36,7 +36,8 @@ import net.minecraftforge.registries.RegistryObject;
  *
  * <p>Not ported: 3D models/animation buses, recoil, crosshairs, scopes, weapon mods, the keybind
  * layer (the fliegerfaust's "salvo all nine" secondary action and the aim-based lock-on keybinds),
- * the laser's red-brick "corrupted" shaft and the 60 tick Stinger lock progress. Lock-on is
+ * the 60 tick Stinger lock progress (the laser's red-brick "corrupted" shaft is wired by the
+ * jungle2 slice through {@code BulletConfig.corrupted}). Lock-on is
  * acquired on the trigger pull instead, see {@link RocketGuidance}. The six guns therefore use the
  * original fallback sprite {@code gun_darter}.</p>
  *
@@ -108,7 +109,8 @@ public final class RocketsRegistration {
             .setSpread(0F)
             .setLife(5)
             .setDoesPenetrate(true)
-            .setBeamImpact(BeamImpact.ROCKET_LASER);
+            .setBeamImpact(BeamImpact.ROCKET_LASER)
+            .setCorrupted(true);
 
     private static BulletConfig[] cloneAll(BulletConfig[] source, int life, float maxAccel, Guidance guidance) {
         BulletConfig[] clones = new BulletConfig[source.length];

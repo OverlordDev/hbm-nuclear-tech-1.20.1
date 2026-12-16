@@ -1,5 +1,6 @@
 package com.hbm.port.world.loot;
 
+import com.hbm.port.block.jungle.BookLoreItem;
 import com.hbm.port.block.ladders.LaddersRegistration;
 import com.hbm.port.block.ladders.LootPile;
 import com.hbm.port.weapon.EnumAmmo;
@@ -21,9 +22,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * <p>Every layout consumes the RNG in the original order and writes the original offsets,
  * including the {@code addItemWithDeviation} gaussian scatter (sigma 0.02 on x/z).
  * {@link #applyLoot} dispatches on the name and falls back to bones for unknown names,
- * like the original switch. Two layouts cannot produce items in the port and are kept as
- * documented no-ops: {@code LOOT_BOOKLET} needs the lore-book item
- * ({@code ItemBookLore.createBook}), which has no port equivalent, and {@code LOOT_METEOR}
+ * like the original switch. One layout cannot produce items in the port and is kept as
+ * a documented no-op: {@code LOOT_METEOR}
  * needs the MKU crafting handler, also unported. The flare-gun layout resolves its gun and
  * G26 flare ammunition by port id / {@code EnumAmmo}; neither exists yet, so it adds
  * nothing while still consuming its count rolls.</p>
@@ -108,12 +108,13 @@ public final class LootGenerator {
         if (item != null) addItemWithDeviation(loot, rand, new ItemStack(item, count), x, y, z);
     }
 
-    /** {@code lootBooklet}: lore book "beacon" — no port item exists, so the pile stays empty. */
+    /** {@code lootBooklet}: the 12-page lore book "beacon", cover 0x404040, title 0xD637B3. */
     public static void lootBooklet(LevelAccessor level, BlockPos pos, RandomSource rand) {
         LootPile loot = emptyPile(level, pos);
         if (loot == null) return;
-        Item book = item("hbm:book_lore");
-        if (book != null) loot.addItem(new ItemStack(book), 0, 0, 0);
+        if (item("hbm:book_lore") != null) {
+            loot.addItem(BookLoreItem.createBook("beacon", 12, 0x404040, 0xD637B3), 0, 0, 0);
+        }
     }
 
     /** {@code lootCapNuke}: one nuke/rocket round, 4+6 cap pairs and 2 stimpaks. */

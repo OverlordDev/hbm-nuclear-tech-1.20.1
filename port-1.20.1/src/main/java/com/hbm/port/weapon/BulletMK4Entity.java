@@ -341,6 +341,10 @@ public class BulletMK4Entity extends Projectile {
 
     /** Stops, ricochets or explodes the projectile on this block hit. */
     private void hitBlock(BlockHitResult hit, BulletConfig config) {
+        /* EntityBulletBaseMK4.onImpact: a corrupted round hitting a meta-15 red brick builds its shaft first. */
+        if (config.corrupted && this.level() instanceof net.minecraft.server.level.ServerLevel server) {
+            com.hbm.port.block.jungle.RedBrick.corruptedImpact(server, hit);
+        }
         switch (config.impactEffect) {
             case EXPLODE, TINY_EXPLODE -> {
                 this.setPos(hit.getLocation());
