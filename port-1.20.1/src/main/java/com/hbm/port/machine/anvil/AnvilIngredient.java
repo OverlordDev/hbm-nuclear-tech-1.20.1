@@ -59,6 +59,14 @@ public class AnvilIngredient {
     }
 
     /** Single stack used for display and for the recipe browser's inventory count. */
+    /** Every stack that satisfies this ingredient, at the required count. For recipe viewers. */
+    public java.util.List<ItemStack> displayStacks() {
+        if (this.stack != null) return java.util.List.of(this.stack.copyWithCount(this.stacksize));
+        if (this.tag == null) return java.util.List.of();
+        return ForgeRegistries.ITEMS.tags().getTag(this.tag).stream()
+                .map(item -> new ItemStack(item, this.stacksize)).toList();
+    }
+
     public ItemStack displayStack() {
         if (this.stack != null) return this.stack.copy();
         return this.tag == null ? new ItemStack(Items.BARRIER)

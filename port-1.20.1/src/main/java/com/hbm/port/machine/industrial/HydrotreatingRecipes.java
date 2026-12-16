@@ -16,9 +16,9 @@ import javax.annotation.Nullable;
  * the recipe for a 100 mB operation, exactly as {@code TileEntityMachineHydrotreater.reform}
  * consumes it.</p>
  */
-final class HydrotreatingRecipes {
+public final class HydrotreatingRecipes {
     /** One recipe: hydrogen in, two fluid outputs; amounts are per 100 mB of input. */
-    record Recipe(HbmFluid hydrogen, int hydrogenAmount, int hydrogenPressure,
+    public record Recipe(HbmFluid hydrogen, int hydrogenAmount, int hydrogenPressure,
                   HbmFluid output1, int output1Amount, HbmFluid output2, int output2Amount) { }
 
     private static final Map<HbmFluid, Recipe> RECIPES = new HashMap<>();
@@ -44,7 +44,7 @@ final class HydrotreatingRecipes {
     }
 
     /** {@code getOutput(FluidType)}; the hydrogen pressure is the original {@code 1}. */
-    @Nullable static Recipe getOutput(HbmFluid type) {
+    @Nullable public static Recipe getOutput(HbmFluid type) {
         return type == null ? null : RECIPES.get(type);
     }
 
@@ -54,7 +54,7 @@ final class HydrotreatingRecipes {
     static boolean has(HbmFluid type) { return RECIPES.containsKey(type); }
 
     /** All eight original input fluids, in declaration order. */
-    static HbmFluid[] inputs() {
+    public static HbmFluid[] inputs() {
         return new HbmFluid[]{HbmFluids.OIL, HbmFluids.CRACKOIL, HbmFluids.GAS, HbmFluids.DIESEL_CRACK,
                 HbmFluids.DIESEL_CRACK_REFORM, HbmFluids.COALOIL, HbmFluids.FLUE, HbmFluids.CARBONDIOXIDE};
     }

@@ -1,0 +1,22 @@
+{
+  "hbm_jei.anvil.construction": "Наковальня: сборка",
+  "hbm_jei.anvil.smithing": "Наковальня: ковка",
+  "hbm_jei.electrolyser.fluid": "Электролиз: жидкости",
+  "hbm_jei.electrolyser.metal": "Электролиз: металлы",
+  "hbm_jei.time": "Время: %s с",
+  "hbm_jei.power": "%s HE/такт",
+  "hbm_jei.tier": "Наковальня ур. %s+",
+  "hbm_jei.tier_range": "Наковальня ур. %s-%s",
+  "hbm_jei.chance": "Шанс: %s%%",
+  "hbm_jei.blueprint": "Нужен чертёж",
+  "hbm_jei.productivity": "Продуктивность: %s%%",
+  "hbm_jei.antimatter": "Антиматерия: %s mB",
+  "hbm_jei.laser": "Лазер: %s",
+  "hbm_jei.centrifuges": "Центрифуг подряд: %s",
+  "hbm_jei.high_speed": "Нужно скоростное улучшение",
+  "hbm_jei.flux": "Поток: %s",
+  "hbm_jei.ignition": "Зажигание: %s",
+  "hbm_jei.fluid.amount": "%s mB",
+  "hbm_jei.fluid.pressure": "Давление: %s PU",
+  "hbm_jei.molten": "Выходит расплавом: %s"
+}

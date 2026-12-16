@@ -66,14 +66,14 @@ repositories {
     maven fg.forgeMaven
     maven fg.minecraftLibsMaven
     // Needed for JEI
-    // maven { url = 'https://maven.blamejared.com/' }
+    maven { url = 'https://maven.blamejared.com/' }
 }
 
 dependencies {
     // Minecraft/Forge itself
     implementation minecraft.dependency("net.minecraftforge:forge:$minecraft_version-$forge_version")
     // A 3rd party mod, which needs to be deobfuscated from SRG names to the mappings we're using
-    // implementation renamer.dependency('mezz.jei:jei-1.20.1-forge:15.20.0.129')
+    implementation renamer.dependency('mezz.jei:jei-1.20.1-forge:15.20.0.129')
     // annotationProcessor 'org.spongepowered:mixin:0.8.7:processor'
 }
 

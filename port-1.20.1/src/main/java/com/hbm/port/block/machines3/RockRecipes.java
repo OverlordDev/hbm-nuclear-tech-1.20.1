@@ -8,9 +8,9 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.Tags;
 
-record RockRecipes(String id, String input, int count, int duration, int fluid, HbmFluid result, int yield, List<Drop> drops) {
-    record Drop(String item, int weight) { }
-    static final List<RockRecipes> ALL = List.of(
+public record RockRecipes(String id, String input, int count, int duration, int fluid, HbmFluid result, int yield, List<Drop> drops) {
+    public record Drop(String item, int weight) { }
+    public static final List<RockRecipes> ALL = List.of(
             crush("cobble", "minecraft:cobblestone", 100, false, new Drop("minecraft:gravel", 95), new Drop("powder_quartz", 5)),
             crush("gravel", "minecraft:gravel", 100, false, new Drop("minecraft:sand", 75), new Drop("minecraft:flint", 20), new Drop("powder_boron", 5)),
             crush("sand", "minecraft:sand", 100, false, new Drop("dust", 90), new Drop("powder_calcium", 5), new Drop("fluorite", 5)),

@@ -1,0 +1,22 @@
+{
+  "hbm_jei.anvil.construction": "Anvil: construction",
+  "hbm_jei.anvil.smithing": "Anvil: smithing",
+  "hbm_jei.electrolyser.fluid": "Electrolyser: fluids",
+  "hbm_jei.electrolyser.metal": "Electrolyser: metals",
+  "hbm_jei.time": "Time: %s s",
+  "hbm_jei.power": "%s HE/t",
+  "hbm_jei.tier": "Anvil tier %s+",
+  "hbm_jei.tier_range": "Anvil tier %s-%s",
+  "hbm_jei.chance": "Chance: %s%%",
+  "hbm_jei.blueprint": "Requires a blueprint",
+  "hbm_jei.productivity": "Productivity: %s%%",
+  "hbm_jei.antimatter": "Antimatter: %s mB",
+  "hbm_jei.laser": "Laser: %s",
+  "hbm_jei.centrifuges": "Centrifuges in series: %s",
+  "hbm_jei.high_speed": "Needs the high speed upgrade",
+  "hbm_jei.flux": "Flux: %s",
+  "hbm_jei.ignition": "Ignition: %s",
+  "hbm_jei.fluid.amount": "%s mB",
+  "hbm_jei.fluid.pressure": "Pressure: %s PU",
+  "hbm_jei.molten": "Comes out molten: %s"
+}

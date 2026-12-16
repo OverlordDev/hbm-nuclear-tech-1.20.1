@@ -128,6 +128,27 @@ public final class PressRecipes {
     private static ResourceLocation id(String path) { return new ResourceLocation("hbm", path); }
 
     /** Mirrors the original key lookup: stamp type first, then the input stack. Returns EMPTY for no match. */
+    /** Read-only view of the table for recipe viewers. */
+    public record Display(StampType type, net.minecraft.world.item.crafting.Ingredient input, ItemStack output) { }
+
+    public static List<Display> displayRecipes() {
+        List<Display> out = new ArrayList<>();
+        for (PressRecipe recipe : RECIPES) {
+            Item output = ForgeRegistries.ITEMS.getValue(recipe.output());
+            if (output == null || output == net.minecraft.world.item.Items.AIR) continue;
+            net.minecraft.world.item.crafting.Ingredient input;
+            if (recipe.inputTag() != null) {
+                input = net.minecraft.world.item.crafting.Ingredient.of(recipe.inputTag());
+            } else {
+                Item item = ForgeRegistries.ITEMS.getValue(recipe.inputItem());
+                if (item == null || item == net.minecraft.world.item.Items.AIR) continue;
+                input = net.minecraft.world.item.crafting.Ingredient.of(item);
+            }
+            out.add(new Display(recipe.type(), input, new ItemStack(output, recipe.count())));
+        }
+        return out;
+    }
+
     public static ItemStack getOutput(ItemStack ingredient, ItemStack stamp) {
         if (ingredient.isEmpty() || stamp.isEmpty() || !(stamp.getItem() instanceof ItemStamp itemStamp)) return ItemStack.EMPTY;
         for (PressRecipe recipe : RECIPES) {
