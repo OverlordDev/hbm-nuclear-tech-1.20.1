@@ -51,9 +51,10 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * math, output blocking, blueprint-pool gating and the sided automation rules are taken from the
  * original, including its 4,000 mB input/output tanks ({@code ModuleMachineAssembler.setupTanks}
  * conformance and the {@code max(fill, 2 x recipe amount, 4_000)} resize; fluids are consumed
- * and produced once per completed operation). The original multiblock's ports and the wall
- * charger item are not part of this port (the machine is a single block and the battery slot
- * is inert); fluid ducts reach the single block's tanks directly.
+ * and produced once per completed operation). The 3 x 3 x 3 dummyable body and its eight
+ * inventory/power/fluid port cells are migrated in {@code dummyable3} (see
+ * {@link AssemblyBlock}); the wall charger item is not part of this port (the battery slot
+ * is inert).
  *
  * <p>The original recipe is selected manually in {@code GUIScreenRecipeSelector}. This port keeps
  * the stored recipe and the blueprint pool rule, and provides a deterministic cycle button at the

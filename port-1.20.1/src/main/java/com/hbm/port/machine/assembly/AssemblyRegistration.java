@@ -37,8 +37,17 @@ public final class AssemblyRegistration {
                     .requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> ASSEMBLY_MACHINE_ITEM = ITEMS.register("machine_assembly_machine",
             () -> new BlockItem(ASSEMBLY_MACHINE.get(), new Item.Properties()));
+    /** Invisible dummy cell of the 3 x 3 x 3 assembly machine body; no item, no loot. */
+    public static final RegistryObject<Block> ASSEMBLY_MACHINE_PART = BLOCKS.register("machine_assembly_machine_part",
+            () -> new AssemblyPartBlock(BlockBehaviour.Properties.of()
+                    .strength(5.0F, 30.0F)
+                    .sound(SoundType.METAL)
+                    .noOcclusion()
+                    .noLootTable()));
     public static final RegistryObject<BlockEntityType<AssemblyEntity>> ASSEMBLY_ENTITY = BLOCK_ENTITIES.register("machine_assembly_machine",
             () -> BlockEntityType.Builder.of(AssemblyEntity::new, ASSEMBLY_MACHINE.get()).build(null));
+    public static final RegistryObject<BlockEntityType<AssemblyPartEntity>> ASSEMBLY_PART_ENTITY = BLOCK_ENTITIES.register("machine_assembly_machine_part",
+            () -> BlockEntityType.Builder.of(AssemblyPartEntity::new, ASSEMBLY_MACHINE_PART.get()).build(null));
     public static final RegistryObject<MenuType<AssemblyMenu>> ASSEMBLY_MENU = MENUS.register("assembly_machine",
             () -> new MenuType<>(AssemblyMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final RegistryObject<RecipeSerializer<AssemblyRecipe>> ASSEMBLY_SERIALIZER = RECIPE_SERIALIZERS.register("assembly",

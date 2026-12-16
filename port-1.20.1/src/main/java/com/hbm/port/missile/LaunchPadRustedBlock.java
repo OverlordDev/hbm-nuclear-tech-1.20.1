@@ -1,5 +1,7 @@
 package com.hbm.port.missile;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -34,10 +36,21 @@ import net.minecraft.world.phys.BlockHitResult;
  * <p>The original {@code getItemDropped} returned {@code null}, i.e. breaking it yields nothing;
  * the port therefore gives the block no loot table and no {@code BlockItem} drop of its own, but
  * it still drops the four slots' contents like the other pads.</p>
+ *
+ * <p>Migrated to the shared dummyable layer in {@code dummyable3}: exact shape/offset on
+ * {@link IMultiblock} and up-front placement refusal; the cells stay entity-less like the
+ * original.</p>
  */
-public class LaunchPadRustedBlock extends BaseEntityBlock implements MissilePad {
+public class LaunchPadRustedBlock extends BaseEntityBlock implements MissilePad, IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {0, 0, 1, 1, 1, 1}} with {@code getOffset() 1}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{0, 0, 1, 1, 1, 1}, 1);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return Missile3Registration.LAUNCH_PAD_RUSTED_PART.get(); }
+
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
+    private static final ThreadLocal<Set<BlockPos>> PLACING = ThreadLocal.withInitial(HashSet::new);
 
     public LaunchPadRustedBlock(Properties properties) {
         super(properties);
@@ -45,7 +58,12 @@ public class LaunchPadRustedBlock extends BaseEntityBlock implements MissilePad 
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING); }
-    @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()); }
+    @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        BlockPos anchor = context.getClickedPos();
+        if (!SHAPE.canPlace(context.getLevel(), SHAPE.coreFromAnchor(anchor, facing), anchor, facing)) return null;
+        return defaultBlockState().setValue(FACING, facing);
+    }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override @Nullable public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new LaunchPadRustedEntity(pos, state); }
 
@@ -55,15 +73,21 @@ public class LaunchPadRustedBlock extends BaseEntityBlock implements MissilePad 
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos core, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+    public void setPlacedBy(Level level, BlockPos anchor, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         if (level.isClientSide) return;
-        for (int i = 0; i < PadPartBlock.count(false); i++) {
-            BlockPos part = core.offset(PadPartBlock.offsetX(false, i), 0, PadPartBlock.offsetZ(false, i));
-            if (!level.getBlockState(part).canBeReplaced()) {
-                level.removeBlock(core, false);
-                Block.popResource(level, core, new ItemStack(Missile3Registration.LAUNCH_PAD_RUSTED_ITEM.get()));
-                return;
+        Direction facing = state.getValue(FACING);
+        BlockPos core = SHAPE.coreFromAnchor(anchor, facing);
+        if (!core.equals(anchor)) {
+            Set<BlockPos> placing = PLACING.get();
+            BlockPos key = anchor.immutable();
+            placing.add(key);
+            try {
+                level.removeBlock(anchor, false);
+            } finally {
+                placing.remove(key);
+                if (placing.isEmpty()) PLACING.remove();
             }
+            level.setBlock(core, state, 3);
         }
         createParts(level, core);
     }
@@ -87,6 +111,10 @@ public class LaunchPadRustedBlock extends BaseEntityBlock implements MissilePad 
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock())) {
+            if (PLACING.get().contains(pos)) {
+                super.onRemove(state, level, pos, next, moving);
+                return;
+            }
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof LaunchPadRustedEntity pad) Containers.dropContents(level, pos, pad);
             if (!level.isClientSide) dismantle(level, pos, false);
             super.onRemove(state, level, pos, next, moving);

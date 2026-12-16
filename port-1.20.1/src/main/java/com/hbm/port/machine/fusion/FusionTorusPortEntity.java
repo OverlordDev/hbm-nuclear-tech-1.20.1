@@ -2,11 +2,11 @@ package com.hbm.port.machine.fusion;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.block.multiblock.DummyProxyEntity;
 import com.hbm.port.fluid.HbmFluidTank;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -14,22 +14,22 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code TileEntityProxyCombo().inventory().power().fluid()} dummy at metadata 6 and above.
  *
  * <p>The original {@code getPorts()} list marks 26 cells (the controller itself included); this
- * entity exists on the other 25 and forwards the energy and fluid contracts to the controller,
- * so cables and pipes can attach to the outside of the vessel while the controller sits in the
- * centre of the ring.</p>
+ * entity exists on the other 25. Migrated to the shared {@link DummyProxyEntity} layer in
+ * {@code dummyable3} (inventory/power/fluid flags gate Forge capability delegation, and the
+ * {@code getTE} metadata walk resolves the controller), while keeping the slice's
+ * {@link IEnergyReceiver}/{@link IFluidStandardTransceiver} surface that the fusion networks
+ * already talk to, so cables and pipes can attach to the outside of the vessel while the
+ * controller sits in the centre of the ring.</p>
  */
-public class FusionTorusPortEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver {
+public class FusionTorusPortEntity extends DummyProxyEntity implements IEnergyReceiver, IFluidStandardTransceiver {
     public FusionTorusPortEntity(BlockPos pos, BlockState state) {
         super(FusionRegistration.FUSION_TORUS_PORT_ENTITY.get(), pos, state);
+        this.inventory().power().fluid();
     }
 
     @Nullable
     public FusionTorusEntity core() {
-        BlockState state = this.getBlockState();
-        if (!state.is(FusionRegistration.FUSION_TORUS_PART.get())) return null;
-        BlockPos core = FusionTorusPartBlock.core(this.worldPosition, state);
-        if (this.level == null || !this.level.hasChunkAt(core)) return null;
-        return this.level.getBlockEntity(core) instanceof FusionTorusEntity torus ? torus : null;
+        return this.getTE() instanceof FusionTorusEntity torus ? torus : null;
     }
 
     @Override public long getPower() { FusionTorusEntity core = core(); return core == null ? 0L : core.getPower(); }

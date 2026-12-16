@@ -500,18 +500,27 @@ public class DummyableGameTests {
     /* ----------------------------------------------------- crane splitter (legacy) */
 
     @GameTest(batch = "dummyable1", template = "empty")
-    public static void craneSplitterLegacyFallbackKeepsSingleCell(GameTestHelper helper) {
-        // Unmigrated on purpose (see merge/dummyable1/NOTES.md): the port slices items into a
-        // virtual right half on the counter-clockwise neighbour instead of a physical dummy cell.
+    public static void craneSplitterHasPhysicalDummyCell(GameTestHelper helper) {
+        // Migrated in dummyable3 (was the documented legacy fallback in dummyable1/2): the
+        // counter-clockwise neighbour is a physical dummy cell with its own splitter entity.
         Block block = CraneRegistration.CRANE_SPLITTER.get();
         BlockPos pos = helper.absolutePos(new BlockPos(3, 2, 3));
         BlockState state = block.defaultBlockState().setValue(CraneBlock.FACING, Direction.NORTH);
-        helper.getLevel().setBlockAndUpdate(pos, state);
         Level level = helper.getLevel();
+        level.setBlockAndUpdate(pos, state);
+        ((CraneSplitterBlock) block).setPlacedBy(level, pos, state, null, net.minecraft.world.item.ItemStack.EMPTY);
         if (!(level.getBlockEntity(pos) instanceof CraneSplitterEntity)) { helper.fail("Splitter entity missing"); return; }
         Direction travel = ((CraneSplitterBlock) block).getTravelDirection(level, pos, Vec3.ZERO);
         if (travel != Direction.EAST) { helper.fail("Splitter travel direction wrong for NORTH facing: " + travel); return; }
-        if (!level.getBlockState(pos.west(1)).isAir()) { helper.fail("Splitter unexpectedly occupies a physical dummy cell"); return; }
+        BlockPos dummy = pos.west(1);
+        if (!level.getBlockState(dummy).is(CraneRegistration.CRANE_SPLITTER_PART.get())) { helper.fail("Physical dummy cell missing west of the core"); return; }
+        if (!(level.getBlockEntity(dummy) instanceof CraneSplitterEntity)) { helper.fail("Dummy cell carries no splitter entity"); return; }
+        if (!com.hbm.port.block.multiblock.MultiblockHelper.findCore(level, dummy).equals(pos)) { helper.fail("Dummy cell does not resolve to the core"); return; }
+        Direction dummyTravel = ((com.hbm.port.block.crane.CraneSplitterPartBlock) CraneRegistration.CRANE_SPLITTER_PART.get())
+                .getTravelDirection(level, dummy, Vec3.ZERO);
+        if (dummyTravel != Direction.NORTH) { helper.fail("Dummy travel direction wrong: " + dummyTravel); return; }
+        level.destroyBlock(dummy, false);
+        if (!level.getBlockState(pos).isAir() || !level.getBlockState(dummy).isAir()) { helper.fail("Breaking the dummy did not dismantle the splitter"); return; }
         helper.succeed();
     }
 

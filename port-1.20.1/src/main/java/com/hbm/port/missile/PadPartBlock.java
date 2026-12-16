@@ -1,7 +1,10 @@
 package com.hbm.port.missile;
 
+import com.hbm.port.api.multiblock.IDummyPart;
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.InteractionResult;
@@ -30,9 +33,11 @@ import net.minecraft.world.phys.BlockHitResult;
  * <p>Every non-core cell of the large pad carries a {@link PadPartEntity} that forwards
  * energy/fluid/item capabilities and the nodespace proxies to the core, the counterpart of the
  * original {@code TileEntityProxyCombo} cells; the rusted pad's cells had no proxy in the original
- * and get none here.</p>
+ * and get none here. Migrated to the shared dummyable layer in {@code dummyable3}
+ * ({@code IDummyPart} + orphan removal + redstone forwarding; the eight large-pad port cells
+ * are the original {@code makeExtra} offsets).</p>
  */
-public class PadPartBlock extends BaseEntityBlock {
+public class PadPartBlock extends BaseEntityBlock implements IDummyPart {
     public static final IntegerProperty PART = IntegerProperty.create("part", 0, 79);
 
     /** {@code LaunchPadLarge.getDimensions()} radius: 4, so 9 x 9 cells. */
@@ -99,6 +104,39 @@ public class PadPartBlock extends BaseEntityBlock {
         if (!(state.getBlock() instanceof PadPartBlock part)) return pos;
         int index = state.getValue(PART);
         return pos.offset(-offsetX(part.large, index), 0, -offsetZ(part.large, index));
+    }
+
+    /** The eight original {@code makeExtra} offsets of the large pad: (±4,±2) and (±2,±4). */
+    public static boolean isPortOffset(int dx, int dz) {
+        return (Math.abs(dx) == 4 && Math.abs(dz) == 2) || (Math.abs(dx) == 2 && Math.abs(dz) == 4);
+    }
+
+    public static boolean isPort(BlockState state) {
+        if (!(state.getBlock() instanceof PadPartBlock part) || !part.large) return false;
+        int index = state.getValue(PART);
+        return isPortOffset(offsetX(true, index), offsetZ(true, index));
+    }
+
+    @Override public BlockPos coreOf(BlockPos pos, BlockState state) { return core(pos, state); }
+
+    @Override public Block coreBlock() {
+        return this.large ? Missile3Registration.LAUNCH_PAD_LARGE.get() : Missile3Registration.LAUNCH_PAD_RUSTED.get();
+    }
+
+    @Override public boolean isExtra(BlockState state) { return isPort(state); }
+
+    /** {@code BlockDummyable.onNeighborBlockChange}: an orphan shell removes itself. */
+    @Override public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
+        MultiblockHelper.destroyIfOrphan(level, pos, this);
+    }
+
+    @Override public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, false) : 0;
+    }
+
+    @Override public int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, true) : 0;
     }
 
     @Override

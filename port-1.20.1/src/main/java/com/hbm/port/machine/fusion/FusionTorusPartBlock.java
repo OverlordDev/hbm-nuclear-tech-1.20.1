@@ -1,7 +1,10 @@
 package com.hbm.port.machine.fusion;
 
+import com.hbm.port.api.multiblock.IDummyPart;
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -27,8 +30,14 @@ import net.minecraft.world.phys.BlockHitResult;
  * <p>Only the 25 non-core port cells carry a {@link FusionTorusPortEntity}; the other cells have
  * no block entity and cannot be used as a connection, exactly like the original dummy blocks
  * below metadata 6.</p>
+ *
+ * <p>Migrated to the shared dummyable layer in {@code dummyable3} while staying visible: the
+ * block implements {@code IDummyPart} (core from the stored layout offset, {@code PORT} cells
+ * are the original {@code makeExtra} cells) and gained the original orphan removal and
+ * redstone forwarding; dismantling stays with {@link FusionTorusBlock} because the footprint
+ * is the sparse {@link FusionLayout}, not the full bounding box.</p>
  */
-public class FusionTorusPartBlock extends BaseEntityBlock {
+public class FusionTorusPartBlock extends BaseEntityBlock implements IDummyPart {
     public static final IntegerProperty DX = IntegerProperty.create("dx", 0, FusionLayout.SIZE - 1);
     public static final IntegerProperty DY = IntegerProperty.create("dy", 0, FusionLayout.HEIGHT - 1);
     public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, FusionLayout.SIZE - 1);
@@ -64,6 +73,26 @@ public class FusionTorusPartBlock extends BaseEntityBlock {
     public static BlockPos core(BlockPos pos, BlockState state) {
         return pos.offset(FusionLayout.RADIUS - state.getValue(DX), -state.getValue(DY),
                 FusionLayout.RADIUS - state.getValue(DZ));
+    }
+
+    @Override public BlockPos coreOf(BlockPos pos, BlockState state) { return core(pos, state); }
+
+    @Override public Block coreBlock() { return FusionRegistration.FUSION_TORUS.get(); }
+
+    @Override public boolean isExtra(BlockState state) { return state.getValue(PORT); }
+
+    /** {@code BlockDummyable.onNeighborBlockChange}: an orphan vessel cell removes itself. */
+    @Override public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
+        MultiblockHelper.destroyIfOrphan(level, pos, this);
+    }
+
+    @Override public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, false) : 0;
+    }
+
+    @Override public int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, true) : 0;
     }
 
     @Override

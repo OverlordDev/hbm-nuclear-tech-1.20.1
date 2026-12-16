@@ -1,5 +1,7 @@
 package com.hbm.port.machine.satellite;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -48,8 +50,14 @@ import net.minecraftforge.network.NetworkHooks;
  * <p>Hardness 5, resistance 10 and material iron are the {@code ModBlocks} values; the textures are
  * the original block_steel / sat_dock / block_steel. The core keeps its own state so it can open
  * its GUI; every other cell is an invisible {@link SatellitePartBlock}.</p>
+ *
+ * <p>Migrated to the shared dummyable layer in {@code dummyable3}: each shape carries its exact
+ * original {@link MultiblockShape} (the screen's side cell now follows the rotated
+ * {@code getDimensions()} - clockwise of the facing - instead of the previous counter-clockwise
+ * shortcut), shells resolve their core from block state, and proxy entities exist only where
+ * the originals created them.</p>
  */
-public class SatelliteMultiblockBlock extends BaseEntityBlock {
+public class SatelliteMultiblockBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
     /** Set while {@link #createParts} replaces cells, so the replaced core does not dismantle them. */
@@ -57,22 +65,25 @@ public class SatelliteMultiblockBlock extends BaseEntityBlock {
 
     public enum Shape {
         /** {@code MachineRadarLarge}: {4,0,1,1,1,1}, offset 1. */
-        RADAR_LARGE(1, 4, 1, 1),
+        RADAR_LARGE(1, 4, 1, 1, new MultiblockShape(new int[]{4, 0, 1, 1, 1, 1}, 1)),
         /** {@code MachineRadarScreen}: {1,0,0,0,1,0}, offset 0. */
-        SCREEN(0, 1, 0, 0),
+        SCREEN(0, 1, 0, 0, new MultiblockShape(new int[]{1, 0, 0, 0, 1, 0}, 0)),
         /** {@code MachineSatDock}: {0,0,1,1,1,1}, offset 1. */
-        DOCK(1, 0, 1, 1);
+        DOCK(1, 0, 1, 1, new MultiblockShape(new int[]{0, 0, 1, 1, 1, 1}, 1));
 
         public final int radiusX;
         public final int height;
         public final int radiusZ;
         public final int offset;
+        /** The exact original dummyable geometry of this shape. */
+        public final MultiblockShape multiblock;
 
-        Shape(int radiusX, int height, int radiusZ, int offset) {
+        Shape(int radiusX, int height, int radiusZ, int offset, MultiblockShape multiblock) {
             this.radiusX = radiusX;
             this.height = height;
             this.radiusZ = radiusZ;
             this.offset = offset;
+            this.multiblock = multiblock;
         }
 
         public BlockEntity create(BlockPos pos, BlockState state) {
@@ -92,7 +103,11 @@ public class SatelliteMultiblockBlock extends BaseEntityBlock {
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
-    public Shape shape() { return this.shape; }
+    /** The slice shape kind; {@link #shape()} is the {@link IMultiblock} geometry. */
+    public Shape kind() { return this.shape; }
+
+    @Override public MultiblockShape shape() { return this.shape.multiblock; }
+    @Override public Block dummyBlock() { return SatelliteRegistration.SATELLITE_PART.get(); }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(FACING);
@@ -118,23 +133,9 @@ public class SatelliteMultiblockBlock extends BaseEntityBlock {
         return shape.offset == 0 ? anchor : anchor.relative(facing.getOpposite());
     }
 
-    /** Every cell of the footprint, core included, in the original unrotated orientation. */
+    /** Every cell of the footprint, core included, following the rotated original dimensions. */
     public static List<BlockPos> occupiedPositions(BlockPos core, Direction facing, Shape shape) {
-        List<BlockPos> positions = new ArrayList<>();
-        if (shape == Shape.SCREEN) {
-            Direction side = facing.getCounterClockWise();
-            positions.add(core);
-            positions.add(core.above());
-            positions.add(core.relative(side));
-            positions.add(core.relative(side).above());
-            return List.copyOf(positions);
-        }
-        for (int y = 0; y <= shape.height; y++) {
-            for (int x = -shape.radiusX; x <= shape.radiusX; x++) {
-                for (int z = -shape.radiusZ; z <= shape.radiusZ; z++) positions.add(core.offset(x, y, z));
-            }
-        }
-        return List.copyOf(positions);
+        return shape.multiblock.occupiedPositions(core, facing);
     }
 
     /** {@code getAllPorts}: the large radar's four horizontal neighbours; the other shapes have none. */
@@ -150,7 +151,7 @@ public class SatelliteMultiblockBlock extends BaseEntityBlock {
         BlockPos core = coreFromAnchor(anchor, facing, this.shape);
         Level level = context.getLevel();
         for (BlockPos pos : occupiedPositions(core, facing, this.shape)) {
-            if (pos.equals(core)) continue;
+            if (pos.equals(anchor)) continue;
             if (!level.getBlockState(pos).canBeReplaced()) return null;
         }
         return this.defaultBlockState().setValue(FACING, facing);
@@ -171,10 +172,12 @@ public class SatelliteMultiblockBlock extends BaseEntityBlock {
         try {
             for (BlockPos pos : occupiedPositions(core, facing, shape)) {
                 if (pos.equals(core)) continue;
-                level.setBlock(pos, SatelliteRegistration.SATELLITE_PART.get().defaultBlockState(), 3);
-                if (level.getBlockEntity(pos) instanceof SatellitePartEntity part) {
-                    part.setCore(core, isPort(core, pos, shape), shape.ordinal());
-                }
+                BlockPos offset = pos.subtract(core);
+                level.setBlock(pos, SatelliteRegistration.SATELLITE_PART.get().defaultBlockState()
+                        .setValue(SatellitePartBlock.DX, offset.getX() + 2)
+                        .setValue(SatellitePartBlock.DY, offset.getY())
+                        .setValue(SatellitePartBlock.DZ, offset.getZ() + 2)
+                        .setValue(SatellitePartBlock.SHAPE, shape.ordinal()), 3);
             }
         } finally {
             BUILDING.set(Boolean.FALSE);

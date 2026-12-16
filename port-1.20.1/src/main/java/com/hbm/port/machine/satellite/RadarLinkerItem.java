@@ -41,8 +41,8 @@ public class RadarLinkerItem extends Item {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
-        BlockPos target = level.getBlockEntity(pos) instanceof SatellitePartEntity part && part.corePos() != null
-                ? part.corePos() : pos;
+        BlockPos target = level.getBlockState(pos).getBlock() instanceof SatellitePartBlock
+                ? SatellitePartBlock.core(pos, level.getBlockState(pos)) : pos;
         if (!(level.getBlockEntity(target) instanceof RadarScreenEntity)) return InteractionResult.PASS;
 
         if (!level.isClientSide) {

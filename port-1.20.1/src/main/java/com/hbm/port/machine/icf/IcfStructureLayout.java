@@ -173,7 +173,8 @@ public final class IcfStructureLayout {
                     .setValue(IcfPartBlock.DX, cell.dx() + HALF_WIDTH)
                     .setValue(IcfPartBlock.DY, cell.y())
                     .setValue(IcfPartBlock.DZ, cell.dz() + 2)
-                    .setValue(IcfPartBlock.PORT, cell.port()), 3);
+                    .setValue(IcfPartBlock.PORT, cell.port())
+                    .setValue(IcfPartBlock.FACING, facing), 3);
         }
     }
 
@@ -182,6 +183,16 @@ public final class IcfStructureLayout {
      * destruction from recursing through the part removal.
      */
     public static void dismantle(Level level, BlockPos core, boolean destroyCore) {
+        Direction facing = Direction.NORTH;
+        if (level.hasChunkAt(core)) {
+            BlockState coreState = level.getBlockState(core);
+            if (coreState.is(IcfRegistration.ICF.get())) facing = coreState.getValue(IcfReactorBlock.FACING);
+        }
+        dismantle(level, core, destroyCore, facing);
+    }
+
+    /** Facing-aware dismantle: the scan follows the placement frame (dummyable3 fix). */
+    public static void dismantle(Level level, BlockPos core, boolean destroyCore, Direction facing) {
         if (!level.hasChunkAt(core)) return;
         Set<BlockPos> active = DISMANTLING.get();
         BlockPos key = core.immutable();
@@ -190,17 +201,11 @@ public final class IcfStructureLayout {
             if (destroyCore && level.getBlockState(core).is(IcfRegistration.ICF.get())) {
                 level.destroyBlock(core, true);
             }
-            for (int dx = -HALF_WIDTH; dx <= HALF_WIDTH; dx++) {
-                for (int dy = 0; dy <= HEIGHT; dy++) {
-                    for (int dz = -2; dz <= 2; dz++) {
-                        if (!isBodyCell(dx, dy, dz)) continue;
-                        BlockPos pos = core.offset(dx, dy, dz);
-                        if (pos.equals(core) || !level.hasChunkAt(pos)) continue;
-                        BlockState state = level.getBlockState(pos);
-                        if (state.is(IcfRegistration.ICF_PART.get()) && IcfPartBlock.core(pos, state).equals(core)) {
-                            level.removeBlock(pos, false);
-                        }
-                    }
+            for (BlockPos pos : positions(core, facing)) {
+                if (pos.equals(core) || !level.hasChunkAt(pos)) continue;
+                BlockState state = level.getBlockState(pos);
+                if (state.is(IcfRegistration.ICF_PART.get()) && IcfPartBlock.core(pos, state).equals(core)) {
+                    level.removeBlock(pos, false);
                 }
             }
         } finally {

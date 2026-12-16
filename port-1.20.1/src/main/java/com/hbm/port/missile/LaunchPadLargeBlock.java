@@ -1,5 +1,7 @@
 package com.hbm.port.missile;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -35,10 +37,22 @@ import net.minecraft.world.phys.BlockHitResult;
  * and breaking any cell dismantles the whole pad. The original rendered the {@code launch_pad_large}
  * OBJ model with the erector animation; the port ships a static 9 x 9 platform instead of a 3D
  * renderer, as allowed by the stage contract.</p>
+ *
+ * <p>Migrated to the shared dummyable layer in {@code dummyable3}: exact shape/offset on
+ * {@link IMultiblock}, up-front placement refusal, and per-cell proxy flags (the eight
+ * {@code makeExtra} cells are inventory/power/fluid, the other 72 inventory-only, like the
+ * original).</p>
  */
-public class LaunchPadLargeBlock extends BaseEntityBlock implements MissilePad {
+public class LaunchPadLargeBlock extends BaseEntityBlock implements MissilePad, IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {0, 0, 4, 4, 4, 4}} with {@code getOffset() 4}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{0, 0, 4, 4, 4, 4}, 4);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return Missile3Registration.LAUNCH_PAD_LARGE_PART.get(); }
+
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
+    private static final ThreadLocal<Set<BlockPos>> PLACING = ThreadLocal.withInitial(HashSet::new);
 
     public LaunchPadLargeBlock(Properties properties) {
         super(properties);
@@ -46,7 +60,12 @@ public class LaunchPadLargeBlock extends BaseEntityBlock implements MissilePad {
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) { builder.add(FACING); }
-    @Override public BlockState getStateForPlacement(BlockPlaceContext context) { return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite()); }
+    @Override public BlockState getStateForPlacement(BlockPlaceContext context) {
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        BlockPos anchor = context.getClickedPos();
+        if (!SHAPE.canPlace(context.getLevel(), SHAPE.coreFromAnchor(anchor, facing), anchor, facing)) return null;
+        return defaultBlockState().setValue(FACING, facing);
+    }
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
     @Override @Nullable public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new LaunchPadLargeEntity(pos, state); }
 
@@ -56,16 +75,21 @@ public class LaunchPadLargeBlock extends BaseEntityBlock implements MissilePad {
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos core, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+    public void setPlacedBy(Level level, BlockPos anchor, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         if (level.isClientSide) return;
-        for (int i = 0; i < PadPartBlock.count(true); i++) {
-            BlockPos part = core.offset(PadPartBlock.offsetX(true, i), 0, PadPartBlock.offsetZ(true, i));
-            if (!level.getBlockState(part).canBeReplaced()) {
-                /* The original dummy block failed placement when a cell was obstructed. */
-                level.removeBlock(core, false);
-                Block.popResource(level, core, new ItemStack(Missile3Registration.LAUNCH_PAD_LARGE_ITEM.get()));
-                return;
+        Direction facing = state.getValue(FACING);
+        BlockPos core = SHAPE.coreFromAnchor(anchor, facing);
+        if (!core.equals(anchor)) {
+            Set<BlockPos> placing = PLACING.get();
+            BlockPos key = anchor.immutable();
+            placing.add(key);
+            try {
+                level.removeBlock(anchor, false);
+            } finally {
+                placing.remove(key);
+                if (placing.isEmpty()) PLACING.remove();
             }
+            level.setBlock(core, state, 3);
         }
         createParts(level, core);
     }
@@ -88,6 +112,10 @@ public class LaunchPadLargeBlock extends BaseEntityBlock implements MissilePad {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock())) {
+            if (PLACING.get().contains(pos)) {
+                super.onRemove(state, level, pos, next, moving);
+                return;
+            }
             if (!level.isClientSide && level.getBlockEntity(pos) instanceof LaunchPadLargeEntity pad) Containers.dropContents(level, pos, pad);
             if (!level.isClientSide) dismantle(level, pos, false);
             super.onRemove(state, level, pos, next, moving);

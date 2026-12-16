@@ -56,6 +56,9 @@ public final class CraneRegistration {
             () -> new CraneSplitterBlock(craneProperties()));
     public static final RegistryObject<Block> CRANE_PARTITIONER = BLOCKS.register("crane_partitioner",
             () -> new CranePartitionerBlock(craneProperties()));
+    /** Physical dummy cell of the splitter's two-cell dummyable footprint; no item, no loot. */
+    public static final RegistryObject<Block> CRANE_SPLITTER_PART = BLOCKS.register("crane_splitter_part",
+            () -> new CraneSplitterPartBlock(craneProperties().noLootTable()));
 
     public static final RegistryObject<Item> CRANE_EXTRACTOR_ITEM = ITEMS.register("crane_extractor",
             () -> new CraneBlockItem(CRANE_EXTRACTOR.get(), new Item.Properties(), "block.hbm.crane_extractor.desc"));
@@ -100,7 +103,7 @@ public final class CraneRegistration {
     public static final RegistryObject<BlockEntityType<CraneUnboxerEntity>> CRANE_UNBOXER_ENTITY =
             BLOCK_ENTITIES.register("crane_unboxer", () -> BlockEntityType.Builder.of(CraneUnboxerEntity::new, CRANE_UNBOXER.get()).build(null));
     public static final RegistryObject<BlockEntityType<CraneSplitterEntity>> CRANE_SPLITTER_ENTITY =
-            BLOCK_ENTITIES.register("crane_splitter", () -> BlockEntityType.Builder.of(CraneSplitterEntity::new, CRANE_SPLITTER.get()).build(null));
+            BLOCK_ENTITIES.register("crane_splitter", () -> BlockEntityType.Builder.of(CraneSplitterEntity::new, CRANE_SPLITTER.get(), CRANE_SPLITTER_PART.get()).build(null));
     public static final RegistryObject<BlockEntityType<CranePartitionerEntity>> CRANE_PARTITIONER_ENTITY =
             BLOCK_ENTITIES.register("crane_partitioner", () -> BlockEntityType.Builder.of(CranePartitionerEntity::new, CRANE_PARTITIONER.get()).build(null));
 
