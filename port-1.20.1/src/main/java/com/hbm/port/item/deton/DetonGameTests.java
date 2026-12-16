@@ -378,7 +378,7 @@ public class DetonGameTests {
                 || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 558) {
             helper.fail("Assembly counts are " + AssemblyRecipes.all(level).size() + "/"
                     + AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size()
-                    + " instead of 560/557"); return;
+                    + " instead of 561/558"); return;
         }
         helper.succeed();
     }

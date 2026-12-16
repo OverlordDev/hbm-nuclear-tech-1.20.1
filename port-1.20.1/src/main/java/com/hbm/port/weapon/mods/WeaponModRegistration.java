@@ -10,10 +10,6 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -26,11 +22,8 @@ import net.minecraftforge.registries.RegistryObject;
  *
  * <p>{@code weapon_mod_test} had no creative tab in the original; generic, special and caliber
  * lived in the original weapon tab, mapped here to {@code CreativeModeTabs.COMBAT}.
- * {@code HbmPort} is merge-owned and not edited: {@link #onConstruct(FMLConstructModEvent)}
- * self-registers this slice through {@code @Mod.EventBusSubscriber}; a later explicit
- * {@code WeaponModRegistration.register(modBus)} call is harmless thanks to the guard.</p>
+ * {@link HbmPort} calls the guarded {@link #register(IEventBus)} on the mod bus.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class WeaponModRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
@@ -55,11 +48,6 @@ public final class WeaponModRegistration {
     }
 
     /** Self-registration for this isolated worktree; the merge call is covered by the guard. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
-
     public static void register(IEventBus modBus) {
         if (registered) return;
         registered = true;

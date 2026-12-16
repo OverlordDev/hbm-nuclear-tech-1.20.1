@@ -138,6 +138,7 @@ import com.hbm.port.weapon.Guns7Registration;
 import com.hbm.port.weapon.Guns8Registration;
 import com.hbm.port.weapon.RocketsRegistration;
 import com.hbm.port.weapon.grenade.GrenadeRegistration;
+import com.hbm.port.weapon.mods.WeaponModRegistration;
 import com.hbm.port.weapon.sedna2.Weapons1Registration;
 import com.hbm.port.material.zirc.ZirconiumRegistration;
 import com.hbm.port.material.tool.ToolRegistration;
@@ -416,6 +417,7 @@ public class HbmPort {
         Mob2Registration.register(modBus);
         FxEntityRegistration.register(modBus);
         Weapons1Registration.register(modBus);
+        WeaponModRegistration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);
