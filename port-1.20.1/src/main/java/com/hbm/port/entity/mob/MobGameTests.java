@@ -531,8 +531,9 @@ public class MobGameTests {
         if (BuiltInRegistries.ENTITY_TYPE.getOptional(id("entity_mob_hunter_chopper")).isPresent()) {
             helper.fail("The hunter chopper unexpectedly exists; update the mobs1 scope notes"); return;
         }
-        if (BuiltInRegistries.ITEM.getOptional(id("spawn_chopper")).isPresent()) {
-            helper.fail("The spawn_chopper item unexpectedly exists; update the mobs1 scope notes"); return;
+        if (BuiltInRegistries.ITEM.getOptional(id("spawn_chopper")).isEmpty()
+                || BuiltInRegistries.ITEM.getOptional(id("spawn_ufo")).isEmpty()) {
+            helper.fail("The inert spawn_chopper/spawn_ufo items are not registered by kits1"); return;
         }
         helper.succeed();
     }

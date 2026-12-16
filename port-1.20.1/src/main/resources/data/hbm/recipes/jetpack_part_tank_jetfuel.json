@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "GTG"
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:pipes_dura_steel"
+    },
+    "G": {
+      "item": "hbm:plate_saturnite"
+    },
+    "T": {
+      "item": "hbm:gas_empty"
+    }
+  },
+  "result": {
+    "item": "hbm:jetpack_part_tank_jetfuel",
+    "count": 1
+  }
+}

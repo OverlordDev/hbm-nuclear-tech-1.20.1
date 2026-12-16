@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "GTG"
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:pipes_copper"
+    },
+    "G": {
+      "item": "hbm:plate_gunmetal"
+    },
+    "T": {
+      "item": "hbm:gas_empty"
+    }
+  },
+  "result": {
+    "item": "hbm:jetpack_part_tank_coalgas",
+    "count": 1
+  }
+}

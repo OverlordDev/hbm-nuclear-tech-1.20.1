@@ -261,8 +261,8 @@ public class Recipes2bGameTests {
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        pass &= check(helper, AssemblyRecipes.all(helper.getLevel()).size() == 557 && available.size() == 554
-                && copper == 477, "assembly counts/index are not 557/554/477");
+        pass &= check(helper, AssemblyRecipes.all(helper.getLevel()).size() == 558 && available.size() == 555
+                && copper == 478, "assembly counts/index are not 558/555/478");
         if (pass) helper.succeed();
     }
 
@@ -407,8 +407,8 @@ public class Recipes2bGameTests {
                 && deshPlate.input.size() == 3
                 && deshPlate.input.get(1).matches(stack("powder_polymer", 2))
                 && deshPlate.input.get(1).matches(stack("powder_bakelite", 2)), "desh plate recipe is wrong");
-        pass &= check(helper, com.hbm.port.machine.anvil.AnvilRecipes.getConstruction().size() == 158,
-                "anvil construction count is not 158");
+        pass &= check(helper, com.hbm.port.machine.anvil.AnvilRecipes.getConstruction().size() == 159,
+                "anvil construction count is not 159");
         if (pass) helper.succeed();
     }
 
@@ -511,9 +511,9 @@ public class Recipes2bGameTests {
     @GameTest(template = "empty", batch = "recipes2b")
     public static void bobmazonRecipes2bOffersMatchOriginal(GameTestHelper helper) {
         boolean pass = true;
-        pass &= check(helper, BobmazonOffers.STANDARD.size() == 33 && BobmazonOffers.SPECIAL.size() == 34
-                && BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) == 10
-                && BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) == 11,
+        pass &= check(helper, BobmazonOffers.STANDARD.size() == 34 && BobmazonOffers.SPECIAL.size() == 53
+                && BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) == 11
+                && BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) == 17,
                 "Bobmazon counts/pages are wrong");
         int standardCaps = 0;
         int specialCaps = 0;
@@ -525,8 +525,8 @@ public class Recipes2bGameTests {
             specialCaps += offer.cost();
             pass &= check(helper, offer.item() != Items.AIR, "unresolved special offer item " + offer.itemId());
         }
-        pass &= check(helper, standardCaps == 1432 && specialCaps == 212,
-                "Bobmazon cap totals are not 1432/212: " + standardCaps + "/" + specialCaps);
+        pass &= check(helper, standardCaps == 1496 && specialCaps == 527,
+                "Bobmazon cap totals are not 1496/527: " + standardCaps + "/" + specialCaps);
         pass &= check(helper, offer(BobmazonOffers.STANDARD, "hbm:plant_flower_cd0").cost() == 64
                 && offer(BobmazonOffers.STANDARD, "hbm:plant_flower_cd0").requirement() == BobmazonOffers.Requirement.NUCLEAR
                 && offer(BobmazonOffers.STANDARD, "hbm:plant_flower_cd0").rating() == 8
@@ -537,11 +537,15 @@ public class Recipes2bGameTests {
                 && offer(BobmazonOffers.SPECIAL, "hbm:struct_launcher").count() == 40
                 && offer(BobmazonOffers.SPECIAL, "hbm:crate_ammo").cost() == 2,
                 "recipes2b Bobmazon offer values are wrong");
-        pass &= check(helper, BobmazonOffers.STANDARD_SKIPPED.size() == 1
+        pass &= check(helper, BobmazonOffers.STANDARD_SKIPPED.isEmpty()
                 && !BobmazonOffers.STANDARD_SKIPPED.stream().anyMatch(s -> s.item().equals("gun_kit_1"))
                 && !BobmazonOffers.STANDARD_SKIPPED.stream().anyMatch(s -> s.item().equals("matchstick"))
-                && BobmazonOffers.STANDARD_SKIPPED.stream().anyMatch(s -> s.item().equals("vending_machine:1"))
-                && BobmazonOffers.SPECIAL_SKIPPED.size() == 21,
+                && !BobmazonOffers.STANDARD_SKIPPED.stream().anyMatch(s -> s.item().equals("vending_machine:1"))
+                && BobmazonOffers.SPECIAL_SKIPPED.size() == 2
+                && BobmazonOffers.SPECIAL_SKIPPED.stream().anyMatch(s -> s.sourceIndex() == 52
+                        && s.reason().contains("gun_m2") && s.reason().contains("gun_autoshotgun"))
+                && BobmazonOffers.SPECIAL_SKIPPED.stream().anyMatch(s -> s.sourceIndex() == 54
+                        && s.reason().contains("gun_minigun_lacunae")),
                 "Bobmazon skip lists are wrong");
         if (pass) helper.succeed();
     }

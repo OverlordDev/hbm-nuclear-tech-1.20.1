@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "G G",
+    "MEM",
+    "P P"
+  ],
+  "key": {
+    "G": {
+      "item": "hbm:plate_gunmetal"
+    },
+    "M": {
+      "item": "hbm:motor"
+    },
+    "E": {
+      "item": "hbm:gunmetal_mechanism"
+    },
+    "P": {
+      "item": "hbm:pipes_steel"
+    }
+  },
+  "result": {
+    "item": "hbm:jetpack_part_stabilizer",
+    "count": 1
+  }
+}

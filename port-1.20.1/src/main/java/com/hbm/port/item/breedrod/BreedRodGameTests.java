@@ -6,6 +6,7 @@ import com.hbm.port.HbmPort;
 import com.mojang.authlib.GameProfile;
 import com.hbm.port.block.bomb.nuke.NukeBomb2Registration;
 import com.hbm.port.item.bobmazon.BobmazonOffers;
+import com.hbm.port.item.kits.MagicBookRecipes;
 import com.hbm.port.machine.reactorlegacy.BreederRecipes;
 import com.hbm.port.machine.reactorlegacy.BreedingReactorEntity;
 import com.hbm.port.machine.reactorlegacy.BreedingRodItem;
@@ -636,8 +637,10 @@ public class BreedRodGameTests {
                     && crafting.getResultItem(h.getLevel().registryAccess()).is(item)) anyRecipe = true;
         }
         check(h, !anyRecipe, "rod_of_discord must have no crafting-table recipe (original used MagicRecipes)");
-        check(h, BuiltInRegistries.ITEM.getOptional(id("book_of_")).isEmpty(),
-                "book_of_ unexpectedly exists; MagicRecipes boundary changed");
+        check(h, BuiltInRegistries.ITEM.getOptional(id("book_of_")).isPresent(),
+                "book_of_ is ported by kits1; MagicRecipes are now reachable through BookMenu");
+        check(h, MagicBookRecipes.all().stream().anyMatch(r -> r.output().equals("hbm:rod_of_discord")),
+                "rod_of_discord MagicRecipe missing");
         check(h, h.getLevel().getRecipeManager().byKey(id("rod_of_discord")).isEmpty(),
                 "rod_of_discord recipe JSON must not be invented");
 
@@ -703,13 +706,16 @@ public class BreedRodGameTests {
         for (BobmazonOffers.Skipped skipped : BobmazonOffers.SPECIAL_SKIPPED) {
             if (skipped.sourceIndex() == 53) nutBucket = skipped;
         }
-        check(h, nutBucket != null, "Bobmazon special source index 53 disappeared");
-        check(h, nutBucket.reason().contains("canned_conserve") && nutBucket.reason().contains("pipe_lead")
-                && !nutBucket.reason().contains("rod_of_discord"),
-                "Bobmazon 53 skip reason not updated: " + nutBucket.reason());
+        check(h, nutBucket == null, "Bobmazon special source index 53 is now restored by kits1");
+        check(h, BobmazonOffers.SPECIAL_SKIPPED.size() == 2
+                        && BobmazonOffers.SPECIAL.stream().anyMatch(o -> o.sourceIndex() == 53
+                        && o.itemId().equals("hbm:kit_custom") && o.variant().equals("nut_bucket")),
+                "Bobmazon 53 Nut Bucket offer is not the restored kit_custom offer");
         check(h, BuiltInRegistries.ITEM.getOptional(id("canned_conserve")).isEmpty()
-                && BuiltInRegistries.ITEM.getOptional(id("pipe_lead")).isEmpty(),
-                "Bobmazon 53 blockers unexpectedly changed");
+                        && BuiltInRegistries.ITEM.getOptional(id("pipe_lead")).isEmpty()
+                        && BuiltInRegistries.ITEM.getOptional(id("canned_slime")).isPresent()
+                        && BuiltInRegistries.ITEM.getOptional(id("weapon_pipe_lead")).isPresent(),
+                "Bobmazon 53 flattened ingredients changed");
 
         String notes = Files.readString(ROOT.resolve("merge/breedrod1/NOTES.md"), StandardCharsets.UTF_8);
         for (String needle : List.of("71", "72", "105", "rod_of_discord", "billet_nuclear_waste_from_rod_single_waste",

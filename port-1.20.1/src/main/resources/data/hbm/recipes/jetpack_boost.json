@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "DJD",
+    "PAP"
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:circuit_advanced"
+    },
+    "P": {
+      "item": "hbm:plate_saturnite"
+    },
+    "D": {
+      "item": "hbm:ingot_desh"
+    },
+    "J": {
+      "item": "hbm:jetpack_vector"
+    },
+    "A": {
+      "item": "hbm:plate_cast_copper"
+    }
+  },
+  "result": {
+    "item": "hbm:jetpack_boost",
+    "count": 1
+  }
+}

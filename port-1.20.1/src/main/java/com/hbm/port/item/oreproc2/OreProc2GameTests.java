@@ -399,8 +399,8 @@ public class OreProc2GameTests {
             helper.fail("Anvil chunk_rare recycling does not keep the original values");
             return;
         }
-        if (AnvilRecipes.getConstruction().size() != 158) {
-            helper.fail("Anvil construction total is not 158");
+        if (AnvilRecipes.getConstruction().size() != 159) {
+            helper.fail("Anvil construction total is not 159");
             return;
         }
         helper.succeed();

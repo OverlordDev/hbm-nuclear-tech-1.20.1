@@ -111,6 +111,7 @@ import com.hbm.port.armor.CombatRegistration;
 import com.hbm.port.item.oreproc2.OreProc2Registration;
 import com.hbm.port.item.rtty.RttyRegistration;
 import com.hbm.port.item.loot2.Loot2Registration;
+import com.hbm.port.item.kits.KitRegistration;
 import com.hbm.port.item.rbmkpellet.RbmkPelletRegistration;
 import com.hbm.port.item.breedrod.BreedRodRegistration;
 import com.hbm.port.item.recipes2.Recipes2Registration;
@@ -406,6 +407,7 @@ public class HbmPort {
         RbmkPelletRegistration.register(modBus);
         BreedRodRegistration.register(modBus);
         OreWorldRegistration.register(modBus);
+        KitRegistration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);

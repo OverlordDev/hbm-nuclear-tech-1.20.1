@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BPB",
+    "PTP",
+    "BPB"
+  ],
+  "key": {
+    "B": {
+      "item": "hbm:inf_water"
+    },
+    "P": {
+      "tag": "forge:pipes/steel"
+    },
+    "T": {
+      "item": "hbm:shell_steel"
+    }
+  },
+  "result": {
+    "item": "hbm:inf_water_mk2",
+    "count": 1
+  }
+}

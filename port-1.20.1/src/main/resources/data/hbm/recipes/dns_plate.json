@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "PBP",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_dnt"
+    },
+    "C": {
+      "item": "hbm:singularity_spark"
+    },
+    "B": {
+      "item": "hbm:bj_plate_jetpack"
+    },
+    "S": {
+      "item": "hbm:ingot_chainsteel"
+    }
+  },
+  "result": {
+    "item": "hbm:dns_plate",
+    "count": 1
+  }
+}

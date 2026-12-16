@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "PBP",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_dnt"
+    },
+    "C": {
+      "item": "hbm:circuit_quantum"
+    },
+    "B": {
+      "item": "hbm:bj_helmet"
+    },
+    "S": {
+      "item": "hbm:ingot_chainsteel"
+    }
+  },
+  "result": {
+    "item": "hbm:dns_helmet",
+    "count": 1
+  }
+}

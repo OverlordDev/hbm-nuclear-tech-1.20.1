@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PCP",
+    "PBP",
+    "PSP"
+  ],
+  "key": {
+    "P": {
+      "item": "hbm:plate_armor_dnt"
+    },
+    "C": {
+      "item": "hbm:coin_worm"
+    },
+    "B": {
+      "item": "hbm:bj_legs"
+    },
+    "S": {
+      "item": "hbm:ingot_chainsteel"
+    }
+  },
+  "result": {
+    "item": "hbm:dns_legs",
+    "count": 1
+  }
+}
