@@ -355,8 +355,8 @@ public class Recipes2bGameTests {
                 && quartz.duration() == 20 && quartz.itemAmount() == 1
                 && Float.compare(quartz.productivity(), 0F) == 0, "crystallizer quartz_sand values are wrong");
         pass &= check(helper, helper.getLevel().getRecipeManager()
-                        .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() == 283,
-                "crystallizer count is not 283 (base + quartz_sand + oreproc2 + bedrock roasts)");
+                        .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() == 286,
+                "crystallizer count is not 286 (base + quartz_sand + oreproc2 + bedrock roasts + oreworld1)");
         boolean passCombination = ok(helper, CombinationRecipes.count() == 50,
                 "combination count is not 50 (base + 3 tar + sodalite + bedrock roasts)");
         var sodalite = CombinationRecipes.find(stack("gem_sodalite"));

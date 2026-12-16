@@ -4605,5 +4605,15 @@
   "item.hbm.rbmk_pellet_zfb_am_mix": "Fuel Grade Americium ZFB Pellet",
   "item.hbm.rbmk_pellet_drx": "§cDigamma Fuel Pellet§r",
   "item.hbm.rod_of_discord": "Rod of Discord",
-  "item.hbm.turret_chip": "Turret AI-Chip"
+  "item.hbm.turret_chip": "Turret AI-Chip",
+  "block.hbm.ore_rare": "Rare Earth Ore",
+  "block.hbm.ore_gneiss_rare": "Schist Rare Earth Ore",
+  "block.hbm.ore_nether_coal": "Burning Nether Coal Ore",
+  "block.hbm.ore_nether_smoldering": "Smoldering Netherrack",
+  "block.hbm.ore_nether_fire": "Nether Phosphorus Ore",
+  "block.hbm.ore_alexandrite": "Alexandrite Ore",
+  "block.hbm.ore_depth_zirconium": "Depth Zirconium Ore",
+  "block.hbm.ore_bedrock_oil": "Bedrock Oil Deposit",
+  "block.hbm.ore_volcano": "Geothermal Vent",
+  "block.hbm.ore_tikite": "Trixite"
 }

@@ -733,10 +733,16 @@ public final class RecipeUnblock1GameTests {
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilStillBlockedRowsStayAbsent(GameTestHelper helper) {
         for (String absent : new String[]{"hbm:yellow_barrel", "hbm:demon_core_open", "hbm:wings_limp",
-                "hbm:ingot_meteorite_forged", "hbm:fusion_core", "hbm:stamp_9", "hbm:stamp_50",
-                "hbm:stamp_desh_9", "hbm:stamp_desh_50"}) {
+                "hbm:ingot_meteorite_forged", "hbm:fusion_core"}) {
             if (!missingItem(absent)) {
                 helper.fail("Still-blocked anvil item unexpectedly exists: " + absent);
+                return;
+            }
+        }
+        // The ammo stamps (stamp_9/50, stamp_desh_9/50) are registered by the loot2 slice.
+        for (String stamp : new String[]{"hbm:stamp_9", "hbm:stamp_50", "hbm:stamp_desh_9", "hbm:stamp_desh_50"}) {
+            if (missingItem(stamp)) {
+                helper.fail("loot2 stamp is not registered: " + stamp);
                 return;
             }
         }

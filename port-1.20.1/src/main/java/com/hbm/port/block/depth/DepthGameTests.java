@@ -102,7 +102,7 @@ public class DepthGameTests {
         if (BuiltInRegistries.FEATURE.get(DepthRegistration.FEATURE_ID) != DepthRegistration.FEATURE) {
             helper.fail("hbm:depth_deposit is not the ported DepthDeposit feature"); return;
         }
-        if (DepthRegistration.DEPOSITS.size() != 4) {
+        if (DepthRegistration.DEPOSITS.size() != 5) {
             helper.fail("The depth deposit table has " + DepthRegistration.DEPOSITS.size() + " entries"); return;
         }
         var configured = helper.getLevel().registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
@@ -156,7 +156,8 @@ public class DepthGameTests {
         var wastes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).getOrThrow(Biomes.NETHER_WASTES);
         int underground = GenerationStep.Decoration.UNDERGROUND_ORES.ordinal();
         String[][] expected = {{"ore_depth_cinnebar", "depth_ores_overworld"}, {"ore_depth_borax", "depth_ores_overworld"},
-                {"ore_depth_nether_neodymium", "depth_ores_nether"}, {"ore_depth_nether_neodymium_high", "depth_ores_nether"}};
+                {"ore_depth_zirconium", "depth_ores_overworld"}, {"ore_depth_nether_neodymium", "depth_ores_nether"},
+                {"ore_depth_nether_neodymium_high", "depth_ores_nether"}};
         for (String[] entry : expected) {
             PlacedFeature placed = helper.getLevel().registryAccess().registryOrThrow(Registries.PLACED_FEATURE).get(id(entry[0]));
             var biome = entry[1].endsWith("nether") ? wastes : plains;

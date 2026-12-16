@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "tag": "forge:ores/rare_earth"
+  },
+  "fluid": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:crystal_rare"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.05
+}

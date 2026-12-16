@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:ore_nether_fire"
+  },
+  "outputs": [
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 2
+    },
+    {
+      "item": "hbm:powder_fire",
+      "count": 2
+    },
+    {
+      "item": "hbm:ingot_phosphorus",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherrack",
+      "count": 1
+    }
+  ]
+}

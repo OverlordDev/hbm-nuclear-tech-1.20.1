@@ -260,8 +260,8 @@ public class Bedrock1GameTests {
 
     @GameTest(template = "empty", batch = "bedrock1")
     public static void centrifugeBedrockRecipesAreExact(GameTestHelper helper) {
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(CentrifugeRegistration.CENTRIFUGE_TYPE.get()).size() != 149) {
-            helper.fail("The centrifuge does not have 149 loaded entries (9 + 44 oreproc2 + 96 bedrock)"); return;
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(CentrifugeRegistration.CENTRIFUGE_TYPE.get()).size() != 152) {
+            helper.fail("The centrifuge does not have 152 loaded entries (9 + 44 oreproc2 + 96 bedrock + 3 oreworld1)"); return;
         }
         if (!centrifugeOutputs(helper, BedrockOreGrade.BASE_WASHED, BedrockOreType.RARE_EARTH,
                 new Object[]{BedrockOreType.RARE_EARTH, BedrockOreGrade.PRIMARY, 1, BedrockOreType.RARE_EARTH, BedrockOreGrade.PRIMARY, 1, Items.GRAVEL, 1})) return;
@@ -276,8 +276,8 @@ public class Bedrock1GameTests {
 
     @GameTest(template = "empty", batch = "bedrock1")
     public static void crystallizerBedrockRecipesAreExact(GameTestHelper helper) {
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 283) {
-            helper.fail("The crystallizer does not have 283 loaded entries (5 + 56 oreproc2 + 222 bedrock)"); return;
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 286) {
+            helper.fail("The crystallizer does not have 286 loaded entries (5 + 56 oreproc2 + 222 bedrock + 3 oreworld1)"); return;
         }
         var washed = CrystallizerRecipes.getOutput(helper.getLevel(),
                 BedrockOreItem.make(BedrockOreGrade.BASE, BedrockOreType.LIGHT_METAL), HbmFluids.WATER);
@@ -388,8 +388,8 @@ public class Bedrock1GameTests {
 
     @GameTest(template = "empty", batch = "bedrock1")
     public static void shredderWildcardAndCentrifugeOperation(GameTestHelper helper) {
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(ShredderRegistration.SHREDDER_TYPE.get()).size() != 135) {
-            helper.fail("The shredder does not have 135 loaded entries (132 + 2 oreproc2 + bedrock wildcard)"); return;
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(ShredderRegistration.SHREDDER_TYPE.get()).size() != 139) {
+            helper.fail("The shredder does not have 139 loaded entries (132 + 2 oreproc2 + 1 bedrock wildcard + 4 oreworld1)"); return;
         }
         for (BedrockOreGrade grade : BedrockOreGrade.values()) {
             ItemStack[] outputs = ShredderRecipes.getOutputs(helper.getLevel(),

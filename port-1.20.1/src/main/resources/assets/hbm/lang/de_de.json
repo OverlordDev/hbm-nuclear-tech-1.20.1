@@ -4497,5 +4497,15 @@
   "item.hbm.rbmk_pellet_zfb_am_mix": "Reaktorfähiges Americium ZFB-Pellet",
   "item.hbm.rbmk_pellet_drx": "§cDigamma-Kernbrennstoffpellet§r",
   "item.hbm.rod_of_discord": "Rute der Zwietracht",
-  "item.hbm.turret_chip": "Geschütz-KI-Chip"
+  "item.hbm.turret_chip": "Geschütz-KI-Chip",
+  "block.hbm.ore_rare": "Seltenerden-Erz",
+  "block.hbm.ore_gneiss_rare": "Schiefer-Seltenerden-Erz",
+  "block.hbm.ore_nether_coal": "Brennendes Nether-Kohleerz",
+  "block.hbm.ore_nether_smoldering": "Glühender Netherrack",
+  "block.hbm.ore_nether_fire": "Nether-Phosphorerz",
+  "block.hbm.ore_alexandrite": "Alexandriterz",
+  "block.hbm.ore_depth_zirconium": "Tiefen-Zirkonerz",
+  "block.hbm.ore_bedrock_oil": "Bedrock-Ölvorkommen",
+  "block.hbm.ore_volcano": "Thermale Fissur",
+  "block.hbm.ore_tikite": "Trixit"
 }

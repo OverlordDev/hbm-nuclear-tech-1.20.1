@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:crystal_trixite"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_plutonium",
+      "count": 6
+    }
+  ]
+}

@@ -121,7 +121,7 @@ public class ZirconiumGameTests {
 
     @GameTest(template = "empty")
     public static void zirconiumHasNoOreOrPlate(GameTestHelper helper) {
-        String[] absent = {"ore_zirconium", "ore_depth_zirconium", "plate_zirconium"};
+        String[] absent = {"ore_zirconium", "plate_zirconium"};
         for (String name : absent) {
             if (BuiltInRegistries.ITEM.get(id(name)) != Items.AIR || BuiltInRegistries.BLOCK.get(id(name)) != Blocks.AIR
                     || ZirconiumRegistration.item(name) != null || ZirconiumRegistration.block(name) != null) {
@@ -129,12 +129,17 @@ public class ZirconiumGameTests {
                 return;
             }
         }
-        // Cast/welded zirconium plates are ported since exotic1; the single plate_zirconium
-        // and every ore form above stay absent, so only ore recipes are rejected here.
+        // ore_depth_zirconium is registered by the ore-world slice, not by the zirconium
+        // material slice, and is dropped by its own loot table.
+        if (BuiltInRegistries.BLOCK.get(id("ore_depth_zirconium")) == Blocks.AIR
+                || BuiltInRegistries.ITEM.get(id("ore_depth_zirconium")) == Items.AIR) {
+            helper.fail("ore_depth_zirconium is not registered"); return;
+        }
+        // The ordinary ore_zirconium stays absent, so no recipe may reference it.
         for (Recipe<?> recipe : helper.getLevel().getRecipeManager().getRecipes()) {
             String path = recipe.getId().getPath();
-            if (path.contains("zirconium") && path.contains("ore_")) {
-                helper.fail("Documented absent zirconium form has a recipe: " + path);
+            if (path.contains("ore_zirconium")) {
+                helper.fail("Documented absent zirconium ore has a recipe: " + path);
                 return;
             }
         }

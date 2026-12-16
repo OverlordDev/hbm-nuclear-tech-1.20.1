@@ -135,8 +135,8 @@ public class OreProc2GameTests {
         }
         int total = helper.getLevel().getRecipeManager()
                 .getAllRecipesFor(CentrifugeRegistration.CENTRIFUGE_TYPE.get()).size();
-        if (total != 149) {
-            helper.fail("Centrifuge total is " + total + " instead of 149 (105 + 44 oreproc2)");
+        if (total != 152) {
+            helper.fail("Centrifuge total is " + total + " instead of 152 (105 + 44 oreproc2 + 3 oreworld1)");
             return;
         }
         helper.succeed();
@@ -191,8 +191,8 @@ public class OreProc2GameTests {
         }
         int total = helper.getLevel().getRecipeManager()
                 .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size();
-        if (total != 283) {
-            helper.fail("Crystallizer total is " + total + " instead of 283 (227 + 56 oreproc2)");
+        if (total != 286) {
+            helper.fail("Crystallizer total is " + total + " instead of 286 (227 + 56 oreproc2 + 3 oreworld1)");
             return;
         }
         helper.succeed();
@@ -425,17 +425,19 @@ public class OreProc2GameTests {
             helper.fail("PUREX naquadria rows are not the two remaining skips");
             return;
         }
-        // Ore blocks the ore slices keep out: no centrifuge/crystallizer rows for them.
-        for (String absentBlock : new String[]{"ore_tikite", "ore_nether_fire", "ore_rare", "ore_gneiss_rare"}) {
-            if (registryItem(absentBlock) != Items.AIR) {
-                helper.fail("Out-of-scope ore block is registered: " + absentBlock);
+        // The four ore blocks the ore slices previously kept out are now registered by the
+        // oreworld1 slice and their centrifuge rows are loaded, so the skip list has no ore rows.
+        for (String block : new String[]{"ore_tikite", "ore_nether_fire", "ore_rare", "ore_gneiss_rare"}) {
+            if (registryItem(block) == Items.AIR) {
+                helper.fail("Ore-world ore block is not registered: " + block);
                 return;
             }
         }
-        for (String absentRecipe : new String[]{"centrifuge_ore_tikite", "centrifuge_rareearth_ore"}) {
+        for (String recipe : new String[]{"centrifuge_ore_tikite", "centrifuge_rareearth_ore",
+                "centrifuge_ore_nether_fire"}) {
             if (helper.getLevel().getRecipeManager()
-                    .byKey(new ResourceLocation(HbmPort.MOD_ID, absentRecipe)).isPresent()) {
-                helper.fail("Skipped centrifuge recipe is loaded: " + absentRecipe);
+                    .byKey(new ResourceLocation(HbmPort.MOD_ID, recipe)).isEmpty()) {
+                helper.fail("New ore centrifuge recipe is missing: " + recipe);
                 return;
             }
         }

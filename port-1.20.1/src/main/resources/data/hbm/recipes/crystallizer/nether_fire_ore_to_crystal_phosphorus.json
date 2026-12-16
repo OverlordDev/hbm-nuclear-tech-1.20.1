@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:ore_nether_fire"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:crystal_phosphorus"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.05
+}

@@ -4605,5 +4605,15 @@
   "item.hbm.rbmk_pellet_zfb_am_mix": "Pastilha ZFB de Amerício de Grau Combustível",
   "item.hbm.rbmk_pellet_drx": "§cPastilha de Combustível de Digamma§r",
   "item.hbm.rod_of_discord": "Vara da Discórdia",
-  "item.hbm.turret_chip": "Chip de IA da Torreta"
+  "item.hbm.turret_chip": "Chip de IA da Torreta",
+  "block.hbm.ore_rare": "Minério de Terras Raras",
+  "block.hbm.ore_gneiss_rare": "Minério de Terras Raras em Xisto",
+  "block.hbm.ore_nether_coal": "Minério de Carvão do Nether em Chamas",
+  "block.hbm.ore_nether_smoldering": "Pedra do Nether Fumegante",
+  "block.hbm.ore_nether_fire": "Minério de Fósforo do Nether",
+  "block.hbm.ore_alexandrite": "Minério de Alexandrita",
+  "block.hbm.ore_depth_zirconium": "Minério Profundo de Zircônio",
+  "block.hbm.ore_bedrock_oil": "Depósito de Petróleo da Rocha-Matriz",
+  "block.hbm.ore_volcano": "Fonte Geotérmica",
+  "block.hbm.ore_tikite": "Trixita"
 }
