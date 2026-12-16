@@ -4494,5 +4494,7 @@
   "item.hbm.jackt": "エグいかっけえバリスティックジャケット",
   "item.hbm.jackt2": "エグいかっけえバリスティックジャケット2：東京ドリフト",
   "block.hbm.ore_bedrock": "岩盤鉱石",
-  "tile.ore_bedrock.name": "岩盤鉱石"
+  "tile.ore_bedrock.name": "岩盤鉱石",
+  "block.hbm.machine_assembly_machine_part": "組立装置",
+  "block.hbm.crane_splitter_part": "コンベア分割器"
 }

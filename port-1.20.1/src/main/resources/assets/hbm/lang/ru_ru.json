@@ -4500,5 +4500,7 @@
   "item.hbm.jackt": "Чертовски стильная баллистическая куртка",
   "item.hbm.jackt2": "Чертовски стильная баллистическая куртка 2: Токийский Дрифт",
   "block.hbm.ore_bedrock": "Бедроковая руда",
-  "tile.ore_bedrock.name": "Бедроковая руда"
+  "tile.ore_bedrock.name": "Бедроковая руда",
+  "block.hbm.machine_assembly_machine_part": "Сборочная машина",
+  "block.hbm.crane_splitter_part": "Конвейерный разделитель"
 }

@@ -4492,5 +4492,7 @@
   "item.hbm.jackt": "Damn Stylish Ballistic Jacket",
   "item.hbm.jackt2": "Damn Stylish Ballistic Jacket 2: Tokyo Drift",
   "block.hbm.ore_bedrock": "Bedrock Ore",
-  "tile.ore_bedrock.name": "Bedrock Ore"
+  "tile.ore_bedrock.name": "Bedrock Ore",
+  "block.hbm.machine_assembly_machine_part": "Assembly Machine",
+  "block.hbm.crane_splitter_part": "Conveyor Splitter"
 }

@@ -4500,5 +4500,7 @@
   "item.hbm.jackt": "时尚防弹夹克",
   "item.hbm.jackt2": "时尚防弹夹克2：东京漂移",
   "block.hbm.ore_bedrock": "基岩矿石",
-  "tile.ore_bedrock.name": "基岩矿石"
+  "tile.ore_bedrock.name": "基岩矿石",
+  "block.hbm.machine_assembly_machine_part": "装配机",
+  "block.hbm.crane_splitter_part": "输送带分离器"
 }

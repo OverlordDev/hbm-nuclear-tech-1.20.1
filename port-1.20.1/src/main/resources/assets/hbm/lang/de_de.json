@@ -4393,5 +4393,7 @@
   "item.hbm.jackt": "Verdammt stylische Kugeljacke",
   "item.hbm.jackt2": "Verdammt stylische Kugeljacke 2: Tokyo Drift",
   "block.hbm.ore_bedrock": "Bedrock-Erz",
-  "tile.ore_bedrock.name": "Bedrock-Erz"
+  "tile.ore_bedrock.name": "Bedrock-Erz",
+  "block.hbm.machine_assembly_machine_part": "Montagemaschine",
+  "block.hbm.crane_splitter_part": "Förderband-Teiler"
 }
