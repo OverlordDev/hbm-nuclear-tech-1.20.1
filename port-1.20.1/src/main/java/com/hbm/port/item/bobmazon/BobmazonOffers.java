@@ -179,7 +179,7 @@ public final class BobmazonOffers {
             new Skipped(50, "euphemium_kit", 1, "ItemStarterKit kit item not ported"),
             new Skipped(51, "Fusion Man kit", 1, "ItemKitCustom with unported fusion, battery and red-power items"),
             new Skipped(52, "Maid's Cleaning Utensils kit", 1, "ItemKitCustom with unported gun_m2 and ammo_standard"),
-            new Skipped(53, "The Nut Bucket kit", 1, "ItemKitNBT with unported rod_of_discord, canned_conserve and pipe_lead"),
+            new Skipped(53, "The Nut Bucket kit", 1, "ItemKitNBT with unported canned_conserve and pipe_lead"),
             new Skipped(54, "Frenchie's Reward kit", 1, "ItemKitNBT with unported RPA armour and gun_minigun_lacunae"));
 
     private BobmazonOffers() { }

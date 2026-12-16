@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:rod_dual_waste"
+    }
+  ],
+  "result": {
+    "item": "hbm:billet_nuclear_waste",
+    "count": 2
+  }
+}

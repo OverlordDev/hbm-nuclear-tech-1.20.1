@@ -42,6 +42,14 @@ public final class HazardRegistry {
     public static final float POWDER = 3.0F;
     /** {@code HazardRegistry.ore}. */
     public static final float ORE = 1.0F;
+    /** {@code HazardRegistry.rod}, the 0.5 factor of the dual/quad multipliers. */
+    public static final float ROD = 0.5F;
+    /** {@code HazardRegistry.rod_dual = rod * 2}. */
+    public static final float ROD_DUAL = ROD * 2;
+    /** {@code HazardRegistry.rod_quad = rod * 4}. */
+    public static final float ROD_QUAD = ROD * 4;
+    /** {@code HazardRegistry.rod_rbmk = rod * 8}. */
+    public static final float ROD_RBMK = ROD * 8;
     /** {@code HazardRegistry.block}; kept for reference, see the class note. */
     public static final float BLOCK = 10.0F;
 
@@ -201,12 +209,40 @@ public final class HazardRegistry {
         if (path.startsWith("nugget_")) return getMaterialRadiation(path.substring(7)) * NUGGET;
         if (path.startsWith("billet_")) return getMaterialRadiation(path.substring(7)) * BILLET;
         if (path.startsWith("powder_")) return getMaterialRadiation(path.substring(7)) * POWDER;
+        if (path.startsWith("rod_quad_")) return getBreedingRodRadiation(path.substring(9)) * ROD_QUAD;
+        if (path.startsWith("rod_dual_")) return getBreedingRodRadiation(path.substring(9)) * ROD_DUAL;
+        if (path.startsWith("rod_")) return getBreedingRodRadiation(path.substring(4));
         if (path.equals("nuclear_waste")) return WASTE * INGOT;
         if (path.equals("nuclear_waste_tiny")) return WASTE * NUGGET;
         if (path.startsWith("nuclear_waste_long")) return getLongWasteRadiation(path);
         if (path.startsWith("nuclear_waste_short")) return getShortWasteRadiation(path);
         if (path.startsWith("waste_")) return getDepletedFuelRadiation(path);
         return 0F;
+    }
+
+    /**
+     * Original {@code HazardRegistry.registerBreedingRodRadiation}: the base RADIATION value of
+     * the 14 listed {@code BreedingRodType}s. {@code LITHIUM}, {@code CO} and {@code LEAD} were
+     * not registered in the original and therefore return zero.
+     */
+    private static float getBreedingRodRadiation(String type) {
+        return switch (type) {
+            case "tritium" -> 0.001F;
+            case "co60" -> CO60;
+            case "ra226" -> RA226;
+            case "ac227" -> AC227;
+            case "th232" -> TH232;
+            case "thf" -> THF;
+            case "u235" -> U235;
+            case "np237" -> NP237;
+            case "u238" -> U238;
+            case "pu238" -> PU238;
+            case "pu239" -> PU239;
+            case "rgp" -> PURG;
+            case "waste" -> WASTE;
+            case "uranium" -> U;
+            default -> 0F;
+        };
     }
 
     /**
