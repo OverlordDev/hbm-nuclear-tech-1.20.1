@@ -1,5 +1,7 @@
 package com.hbm.port.machine.slopperradiolysis;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -37,8 +39,13 @@ import net.minecraftforge.network.NetworkHooks;
  * <p>The original per-block bounding boxes, the TESR and the moving-bucket animation are not
  * ported; the core renders the steel texture as a normal cube, like the other machine slices.</p>
  */
-public class OreSlopperBlock extends BaseEntityBlock {
+public class OreSlopperBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {3, 0, 3, 3, 1, 1}} with {@code getOffset() 3}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{3, 0, 3, 3, 1, 1}, 3);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return SlopperRadiolysisRegistration.ORE_SLOPPER_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public OreSlopperBlock(Properties properties) {

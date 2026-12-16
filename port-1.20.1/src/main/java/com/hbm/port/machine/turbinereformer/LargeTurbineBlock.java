@@ -1,5 +1,7 @@
 package com.hbm.port.machine.turbinereformer;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -40,8 +42,13 @@ import net.minecraftforge.network.NetworkHooks;
  * ({@link LargeTurbineLayout#blockConnectors}); only the three cells of the tile port list carry a
  * block entity, see {@link LargeTurbineLayout}.</p>
  */
-public class LargeTurbineBlock extends BaseEntityBlock {
+public class LargeTurbineBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {1, 0, 3, 1, 1, 1}} with {@code getOffset() 1}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{1, 0, 3, 1, 1, 1}, 1);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return TurbineReformerRegistration.MACHINE_LARGE_TURBINE_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public LargeTurbineBlock(Properties properties) {
@@ -89,7 +96,7 @@ public class LargeTurbineBlock extends BaseEntityBlock {
         for (BlockPos pos : occupied) {
             if (pos.equals(core)) continue;
             BlockState part = TurbineReformerRegistration.MACHINE_LARGE_TURBINE_PART.get().defaultBlockState()
-                    .setValue(LargeTurbinePartBlock.DX, pos.getX() - core.getX() + LargeTurbineLayout.LATERAL_RADIUS)
+                    .setValue(LargeTurbinePartBlock.DX, pos.getX() - core.getX() + LargeTurbineLayout.DEPTH_BACK)
                     .setValue(LargeTurbinePartBlock.DY, pos.getY() - core.getY())
                     .setValue(LargeTurbinePartBlock.DZ, pos.getZ() - core.getZ() + LargeTurbineLayout.DEPTH_BACK)
                     .setValue(LargeTurbinePartBlock.PORT, LargeTurbineLayout.isPort(core, facing, pos));

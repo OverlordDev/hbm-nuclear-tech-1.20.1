@@ -1,5 +1,7 @@
 package com.hbm.port.machine.cyclotron;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -33,8 +35,13 @@ import net.minecraftforge.network.NetworkHooks;
  * {@code block_steel} texture. {@code onBlockActivated} is the original
  * {@code standardOpenBehavior}: open the GUI unless the player is sneaking.
  */
-public class PurexBlock extends BaseEntityBlock {
+public class PurexBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {4, 0, 2, 2, 2, 2}} with {@code getOffset() 2}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{4, 0, 2, 2, 2, 2}, 2);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return CyclotronRegistration.MACHINE_PUREX_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public PurexBlock(Properties properties) {

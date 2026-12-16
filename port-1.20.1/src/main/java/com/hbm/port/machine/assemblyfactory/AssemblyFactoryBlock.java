@@ -1,5 +1,7 @@
 package com.hbm.port.machine.assemblyfactory;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -38,8 +40,13 @@ import net.minecraftforge.network.NetworkHooks;
  * renders the steel texture. The original TESR, the arm animation and the sound loop are not ported;
  * see {@code merge/assemblyfactory/NOTES.md}.</p>
  */
-public class AssemblyFactoryBlock extends BaseEntityBlock {
+public class AssemblyFactoryBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {2, 0, 2, 2, 2, 2}} with {@code getOffset() 2}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 2, 2, 2, 2}, 2);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return AssemblyFactoryRegistration.MACHINE_ASSEMBLY_FACTORY_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public AssemblyFactoryBlock(Properties properties) {

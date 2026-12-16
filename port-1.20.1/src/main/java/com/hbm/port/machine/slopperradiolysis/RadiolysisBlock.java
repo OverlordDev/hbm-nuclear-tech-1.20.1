@@ -1,5 +1,7 @@
 package com.hbm.port.machine.slopperradiolysis;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -36,8 +38,13 @@ import net.minecraftforge.network.NetworkHooks;
  * <p>The original {@code BossSpawnHandler.markFBI(player)} call is not ported because neither the
  * boss spawn handler nor the FBI marker exists in this port.</p>
  */
-public class RadiolysisBlock extends BaseEntityBlock {
+public class RadiolysisBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {2, 0, 1, 1, 1, 1}} with {@code getOffset() 0}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 1, 1, 1, 1}, 0);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return SlopperRadiolysisRegistration.RADIOLYSIS_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public RadiolysisBlock(Properties properties) {

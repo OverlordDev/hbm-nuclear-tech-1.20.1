@@ -1,5 +1,7 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -35,8 +37,13 @@ import net.minecraftforge.network.NetworkHooks;
  * ({@code getRenderType() == -1}); the core renders the steel-machine texture. The originally
  * {@code makeExtra} port cells carry a proxy block entity; all other shells have none.</p>
  */
-abstract class OilMachineBlock extends BaseEntityBlock {
+abstract class OilMachineBlock extends BaseEntityBlock implements IMultiblock {
     static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {3, 0, 1, 1, 1, 1}} with {@code getOffset() 1}. */
+    static final MultiblockShape SHAPE = new MultiblockShape(new int[]{3, 0, 1, 1, 1, 1}, 1);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return partBlock(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     protected OilMachineBlock(Properties properties) {

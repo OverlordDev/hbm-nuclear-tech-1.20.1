@@ -1,5 +1,7 @@
 package com.hbm.port.machine.chemical;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -38,8 +40,13 @@ import net.minecraftforge.network.NetworkHooks;
  * renders the steel texture. The original TESR and the client animation are not ported; see
  * {@code merge/chemplant/NOTES.md}.</p>
  */
-public class ChemicalPlantBlock extends BaseEntityBlock {
+public class ChemicalPlantBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {2, 0, 1, 1, 1, 1}} with {@code getOffset() 1}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 1, 1, 1, 1}, 1);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return ChemicalPlantRegistration.MACHINE_CHEMICAL_PLANT_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public ChemicalPlantBlock(Properties properties) {
@@ -125,7 +132,9 @@ public class ChemicalPlantBlock extends BaseEntityBlock {
         try {
             BlockState coreState = knownCoreState != null ? knownCoreState : level.getBlockState(core);
 
-            if (coreState.is(ChemicalPlantRegistration.MACHINE_CHEMICAL_PLANT.get())) {
+            // Shell-initiated dismantles pass no known core state; after an explosion the
+            // core cell may already be gone while its shells remain (dummyable2).
+            if (knownCoreState == null || coreState.is(ChemicalPlantRegistration.MACHINE_CHEMICAL_PLANT.get())) {
                 for (BlockPos pos : ChemicalPlantLayout.occupiedPositions(core)) {
                     if (pos.equals(core) || !level.hasChunkAt(pos)) continue;
                     BlockState partState = level.getBlockState(pos);

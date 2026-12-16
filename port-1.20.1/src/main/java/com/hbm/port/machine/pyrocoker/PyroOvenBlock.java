@@ -1,5 +1,7 @@
 package com.hbm.port.machine.pyrocoker;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -37,8 +39,13 @@ import net.minecraftforge.network.NetworkHooks;
  * textures, TESR, audio loop and jet particles of the original are not ported; see
  * {@code merge/pyrocoker/NOTES.md}.</p>
  */
-public class PyroOvenBlock extends BaseEntityBlock {
+public class PyroOvenBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {2, 0, 3, 3, 2, 2}} with {@code getOffset() 3}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 3, 3, 2, 2}, 3);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return PyroCokerRegistration.MACHINE_PYROOVEN_PART.get(); }
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public PyroOvenBlock(Properties properties) {
@@ -53,7 +60,7 @@ public class PyroOvenBlock extends BaseEntityBlock {
     @Override @Nullable public BlockState getStateForPlacement(BlockPlaceContext context) {
         Direction facing = context.getHorizontalDirection().getOpposite();
         BlockPos core = PyroOvenLayout.coreFromAnchor(context.getClickedPos(), facing);
-        if (!PyroOvenLayout.canPlace(context.getLevel(), core, context.getClickedPos())) return null;
+        if (!PyroOvenLayout.canPlace(context.getLevel(), core, context.getClickedPos(), facing)) return null;
         return defaultBlockState().setValue(FACING, facing);
     }
 
@@ -77,9 +84,9 @@ public class PyroOvenBlock extends BaseEntityBlock {
 
     /** Fills the rest of the original {@code fillSpace} footprint around the core. */
     static void createParts(Level level, BlockPos core, Direction facing) {
-        for (BlockPos pos : PyroOvenLayout.occupiedPositions(core)) {
+        for (BlockPos pos : PyroOvenLayout.occupiedPositions(core, facing)) {
             if (pos.equals(core)) continue;
-            int dx = pos.getX() - core.getX() + PyroOvenLayout.RADIUS_X;
+            int dx = pos.getX() - core.getX() + PyroOvenLayout.RADIUS_Z;
             int dy = pos.getY() - core.getY();
             int dz = pos.getZ() - core.getZ() + PyroOvenLayout.RADIUS_Z;
             BlockState part = PyroCokerRegistration.MACHINE_PYROOVEN_PART.get().defaultBlockState()
@@ -127,13 +134,21 @@ public class PyroOvenBlock extends BaseEntityBlock {
         try {
             BlockState coreState = knownCoreState != null ? knownCoreState : level.getBlockState(core);
 
-            if (coreState.is(PyroCokerRegistration.MACHINE_PYROOVEN.get())) {
-                for (BlockPos pos : PyroOvenLayout.occupiedPositions(core)) {
-                    if (pos.equals(core) || !level.hasChunkAt(pos)) continue;
-                    BlockState partState = level.getBlockState(pos);
-                    if (partState.is(PyroCokerRegistration.MACHINE_PYROOVEN_PART.get())
-                            && PyroOvenPartBlock.core(pos, partState).equals(core)) {
-                        level.removeBlock(pos, false);
+            // Shell-initiated dismantles pass no known core state; the core cell may already
+            // be gone (explosion), but the shells still belong to this core - scan the max
+            // bounding box instead of a facing-rotated footprint (dummyable2).
+            if (knownCoreState == null || coreState.is(PyroCokerRegistration.MACHINE_PYROOVEN.get())) {
+                for (int y = 0; y <= PyroOvenLayout.HEIGHT; y++) {
+                    for (int x = -PyroOvenLayout.RADIUS_Z; x <= PyroOvenLayout.RADIUS_Z; x++) {
+                        for (int z = -PyroOvenLayout.RADIUS_Z; z <= PyroOvenLayout.RADIUS_Z; z++) {
+                            BlockPos pos = core.offset(x, y, z);
+                            if (pos.equals(core) || !level.hasChunkAt(pos)) continue;
+                            BlockState partState = level.getBlockState(pos);
+                            if (partState.is(PyroCokerRegistration.MACHINE_PYROOVEN_PART.get())
+                                    && PyroOvenPartBlock.core(pos, partState).equals(core)) {
+                                level.removeBlock(pos, false);
+                            }
+                        }
                     }
                 }
             }

@@ -1,7 +1,10 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.api.multiblock.IDummyPart;
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -23,7 +26,7 @@ import net.minecraft.world.phys.BlockHitResult;
  * therefore a block entity, like the original {@code makeExtra} upgraded them to
  * {@code TileEntityProxyCombo}; the core block itself is the sixth port.
  */
-abstract class OilMachinePartBlock extends BaseEntityBlock {
+abstract class OilMachinePartBlock extends BaseEntityBlock implements IDummyPart {
     static final IntegerProperty DX = IntegerProperty.create("dx", 0, OilMachineLayout.RADIUS * 2);
     static final IntegerProperty DY = IntegerProperty.create("dy", 0, OilMachineLayout.HEIGHT);
     static final IntegerProperty DZ = IntegerProperty.create("dz", 0, OilMachineLayout.RADIUS * 2);
@@ -35,7 +38,8 @@ abstract class OilMachinePartBlock extends BaseEntityBlock {
                 .setValue(DZ, OilMachineLayout.RADIUS).setValue(PORT, false));
     }
 
-    protected abstract Block coreBlock();
+    /** {@code IDummyPart}: the liquefactor or solidifier core this shell family belongs to. */
+    public abstract Block coreBlock();
 
     protected abstract Block partBlock();
 
@@ -54,6 +58,24 @@ abstract class OilMachinePartBlock extends BaseEntityBlock {
     static BlockPos core(BlockPos pos, BlockState state) {
         return pos.offset(OilMachineLayout.RADIUS - state.getValue(DX), -state.getValue(DY),
                 OilMachineLayout.RADIUS - state.getValue(DZ));
+    }
+
+    @Override public BlockPos coreOf(BlockPos pos, BlockState state) { return core(pos, state); }
+
+    @Override public boolean isExtra(BlockState state) { return state.getValue(PORT); }
+
+    /** {@code BlockDummyable.onNeighborBlockChange}: an orphan shell removes itself. */
+    @Override public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
+        MultiblockHelper.destroyIfOrphan(level, pos, this);
+    }
+
+    @Override public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, false) : 0;
+    }
+
+    @Override public int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, true) : 0;
     }
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
