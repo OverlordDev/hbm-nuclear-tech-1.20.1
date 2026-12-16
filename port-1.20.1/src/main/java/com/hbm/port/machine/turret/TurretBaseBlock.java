@@ -1,12 +1,17 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -28,16 +33,22 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 /**
  * Shared block class of the ported turrets, replacing {@code com.hbm.blocks.turret.TurretBaseNT}.
  *
- * <p>The original was a {@code BlockDummyable} with dimensions {@code {0, 0, 1, 0, 1, 0}}: a 2x2
- * base at one block height whose core carried the block entity and whose three proxies were
- * invisible, half-height collision boxes. This port uses a single block per turret instead (no
- * proxies, no {@code getHorizontalOffset} corner offsets); the placement rotation, the hardness,
- * the resistance, the half-height collision box, the pickaxe requirement and the NBT-backed
- * inventory drop are kept. The simplification is documented in {@code merge/turrets/NOTES.md}.</p>
+ * <p>The originals were {@code BlockDummyable}s: {@code TurretBaseNT} with dimensions
+ * {@code {0, 0, 1, 0, 1, 0}} and offset 0 (a 2x2 base whose core carried the block entity), and
+ * {@code TurretArty}/{@code TurretHIMARS} with {@code {1, 0, 2, 1, 2, 1}} and offset 1. Migrated
+ * to the shared dummyable layer ({@code dummyable1}): placement fills the invisible
+ * {@link TurretPartBlock} shells, breaking any cell dismantles the turret with a single core drop,
+ * and shell interaction resolves to the core. The sentry pair stays single-block, exactly like the
+ * original {@code BlockContainer} classes. The half-height collision box, hardness, resistance and
+ * pickaxe requirement are kept.</p>
  */
-public class TurretBaseBlock extends BaseEntityBlock {
+public class TurretBaseBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final VoxelShape COLLISION = Shapes.box(0D, 0D, 0D, 1D, 0.5D, 1D);
+    /** {@code TurretBaseNT.getDimensions() {0, 0, 1, 0, 1, 0}}, {@code getOffset() 0}. */
+    public static final MultiblockShape LIGHT_SHAPE = new MultiblockShape(new int[]{0, 0, 1, 0, 1, 0}, 0);
+    /** {@code TurretArty}/{@code TurretHIMARS.getDimensions() {1, 0, 2, 1, 2, 1}}, {@code getOffset() 1}. */
+    public static final MultiblockShape ARTILLERY_SHAPE = new MultiblockShape(new int[]{1, 0, 2, 1, 2, 1}, 1);
 
     /** Creates the matching block entity; every turret registers its own type. */
     public interface EntityFactory {
@@ -47,6 +58,13 @@ public class TurretBaseBlock extends BaseEntityBlock {
     private final EntityFactory factory;
     private final boolean hasGui;
     private final boolean dropsContents;
+    @Nullable
+    private final MultiblockShape shape;
+
+    @Override @Nullable public MultiblockShape shape() { return this.shape; }
+    @Override @Nullable public Block dummyBlock() {
+        return this.shape == null ? null : TurretRegistration.TURRET_PART.get();
+    }
 
     public TurretBaseBlock(Properties properties, EntityFactory factory, boolean hasGui) {
         this(properties, factory, hasGui, true);
@@ -58,10 +76,17 @@ public class TurretBaseBlock extends BaseEntityBlock {
      */
     public TurretBaseBlock(Properties properties, EntityFactory factory, boolean hasGui,
             boolean dropsContents) {
+        this(properties, factory, hasGui, dropsContents, LIGHT_SHAPE);
+    }
+
+    /** @param shape the original dummyable footprint, or {@code null} for the single-block sentries. */
+    public TurretBaseBlock(Properties properties, EntityFactory factory, boolean hasGui,
+            boolean dropsContents, @Nullable MultiblockShape shape) {
         super(properties);
         this.factory = factory;
         this.hasGui = hasGui;
         this.dropsContents = dropsContents;
+        this.shape = shape;
         registerDefaultState(this.stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -69,9 +94,38 @@ public class TurretBaseBlock extends BaseEntityBlock {
         builder.add(FACING);
     }
 
-    /** Original {@code BlockDummyable.onBlockPlacedBy}: the core faces the placing player. */
+    /** Original {@code BlockDummyable.onBlockPlacedBy} + {@code checkRequirement}: the core faces the placing player and the footprint must be clear. */
     @Override @Nullable public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        if (this.shape != null) {
+            BlockPos anchor = context.getClickedPos().relative(context.getClickedFace());
+            BlockPos core = this.shape.coreFromAnchor(anchor, facing);
+            if (!this.shape.canPlace(context.getLevel(), core, anchor, facing)) return null;
+        }
+        return defaultBlockState().setValue(FACING, facing);
+    }
+
+    /** Original {@code fillSpace}: shells around the core; the anchor cell becomes a shell when the core is offset. */
+    @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        if (level.isClientSide || this.shape == null) return;
+        Direction facing = state.getValue(FACING);
+        BlockPos core = this.shape.coreFromAnchor(pos, facing);
+        if (!core.equals(pos)) level.setBlock(core, state, 3);
+        createParts(level, core, facing);
+    }
+
+    /** Fills every non-core footprint cell with the shared turret shell. */
+    public void createParts(Level level, BlockPos core, Direction facing) {
+        if (this.shape == null) return;
+        for (MultiblockShape.Cell cell : this.shape.cells(facing)) {
+            if (cell.core()) continue;
+            BlockPos rel = cell.relative();
+            BlockState part = TurretRegistration.TURRET_PART.get().defaultBlockState()
+                    .setValue(TurretPartBlock.DX, rel.getX() + 2)
+                    .setValue(TurretPartBlock.DY, rel.getY())
+                    .setValue(TurretPartBlock.DZ, rel.getZ() + 2);
+            level.setBlock(core.offset(rel), part, 3);
+        }
     }
 
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
@@ -106,12 +160,20 @@ public class TurretBaseBlock extends BaseEntityBlock {
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    /** Original {@code BlockDummyable.breakBlock}: every slot is dropped. */
+    /**
+     * Original {@code BlockDummyable.breakBlock}: every slot is dropped once, and a broken core
+     * removes its shells (a broken shell destroys the core through the helper, which spills the
+     * contents before the core's own {@code onRemove} runs under the safe-removal guard).
+     */
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock())) {
-            if (!level.isClientSide && this.dropsContents
-                    && level.getBlockEntity(pos) instanceof TurretEntity turret) {
-                Containers.dropContents(level, pos, turret);
+            if (!level.isClientSide && !MultiblockHelper.isSafeRemove()) {
+                if (this.dropsContents && level.getBlockEntity(pos) instanceof TurretEntity turret) {
+                    Containers.dropContents(level, pos, turret);
+                }
+                if (this.shape != null) {
+                    MultiblockHelper.dismantle(level, pos, this, TurretRegistration.TURRET_PART.get(), false, state);
+                }
             }
             super.onRemove(state, level, pos, next, moving);
         }

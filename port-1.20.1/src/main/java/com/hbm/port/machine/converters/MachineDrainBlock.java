@@ -1,6 +1,10 @@
 package com.hbm.port.machine.converters;
 
 import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
+import com.hbm.port.block.multiblock.DummyBlock;
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -9,6 +13,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -31,13 +36,19 @@ import net.minecraft.world.phys.BlockHitResult;
  *
  * <p>The original is a {@code BlockDummyable} whose {@code getDimensions()} is
  * {@code {0, 0, 2, 0, 0, 0}} and whose {@code getOffset()} is 0, i.e. a one-block core with two
- * invisible dummy cells behind it. Those dummy cells are purely visual and carry no ports, so the
- * port keeps the core as a single block with the same four horizontal facings and the same pipe
- * direction; the two dummy cells are a documented deviation. Right-clicking with a fluid identifier
- * sets the tank type without sneaking, exactly like the original {@code onBlockActivated}.</p>
+ * invisible dummy cells behind it. Migrated to the shared dummyable layer ({@code dummyable1}):
+ * placement fills the two {@link MachineDrainPartBlock} shells, breaking any cell dismantles the
+ * machine with a single core drop, and interaction on a shell resolves to the core. Right-clicking
+ * with a fluid identifier sets the tank type without sneaking, exactly like the original
+ * {@code onBlockActivated}.</p>
  */
-public class MachineDrainBlock extends BaseEntityBlock {
+public class MachineDrainBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {0, 0, 2, 0, 0, 0}} with {@code getOffset() 0}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{0, 0, 2, 0, 0, 0}, 0);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return ConverterRegistration.MACHINE_DRAIN_PART.get(); }
 
     public MachineDrainBlock(Properties properties) {
         super(properties);
@@ -48,8 +59,39 @@ public class MachineDrainBlock extends BaseEntityBlock {
         builder.add(FACING);
     }
 
+    /** Original {@code checkRequirement}: refused when a dummy cell is obstructed. */
     @Override @Nullable public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        BlockPos anchor = context.getClickedPos().relative(context.getClickedFace());
+        BlockPos core = SHAPE.coreFromAnchor(anchor, facing);
+        if (!SHAPE.canPlace(context.getLevel(), core, anchor, facing)) return null;
+        return this.defaultBlockState().setValue(FACING, facing);
+    }
+
+    /** Original {@code fillSpace}: the two dummy cells behind the core. */
+    @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        if (level.isClientSide) return;
+        Direction facing = state.getValue(FACING);
+        BlockPos core = SHAPE.coreFromAnchor(pos, facing);
+        for (MultiblockShape.Cell cell : SHAPE.cells(facing)) {
+            if (cell.core()) continue;
+            BlockPos at = core.offset(cell.relative());
+            int step = Math.max(Math.abs(cell.relative().getX()), Math.abs(cell.relative().getZ()));
+            BlockState part = ConverterRegistration.MACHINE_DRAIN_PART.get().defaultBlockState()
+                    .setValue(MachineDrainPartBlock.FACING, facing)
+                    .setValue(MachineDrainPartBlock.STEP, Math.min(2, Math.max(1, step)));
+            level.setBlock(at, part, 3);
+        }
+        if (level instanceof net.minecraft.server.level.ServerLevel server) {
+            MultiblockHelper.schedulePlacementChecks(server, pos);
+        }
+    }
+
+    @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        if (!state.is(next.getBlock()) && !moving && !level.isClientSide && !MultiblockHelper.isSafeRemove()) {
+            MultiblockHelper.dismantle(level, pos, this, ConverterRegistration.MACHINE_DRAIN_PART.get(), false, state);
+        }
+        super.onRemove(state, level, pos, next, moving);
     }
 
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }

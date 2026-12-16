@@ -48,6 +48,10 @@ public final class ConverterRegistration {
     /** {@code ModBlocks.machine_drain}: Material.iron, hardness 5, resistance 10, concrete texture. */
     public static final RegistryObject<Block> MACHINE_DRAIN = BLOCKS.register("machine_drain",
             () -> new MachineDrainBlock(machine(5.0F, 10.0F)));
+    /** The two invisible {@code BlockDummyable} shells behind the drain core; no item, no loot. */
+    public static final RegistryObject<Block> MACHINE_DRAIN_PART = BLOCKS.register("machine_drain_part",
+            () -> new MachineDrainPartBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F)
+                    .sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
     /** {@code ModBlocks.machine_funnel}: Material.iron, hardness 10, resistance 20. */
     public static final RegistryObject<Block> MACHINE_FUNNEL = BLOCKS.register("machine_funnel",
             () -> new MachineFunnelBlock(machine(10.0F, 20.0F)));

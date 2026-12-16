@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
  * the facing only permutes which direction each lateral port faces; the tile's own
  * {@code getPorts()} list uses the unrotated world directions).</p>
  */
-final class IndustrialBoilerLayout {
+public final class IndustrialBoilerLayout {
     /** {@code MachineHeatBoilerIndustrial.getDimensions()}: up, down, north, south, west, east. */
     static final int[] DIMENSIONS = {4, 0, 1, 1, 1, 1};
     /** {@code getOffset()}. */
@@ -32,13 +32,13 @@ final class IndustrialBoilerLayout {
     private IndustrialBoilerLayout() { }
 
     /** {@code BlockDummyable.onBlockPlacedBy}: the core sits one block behind the clicked block. */
-    static BlockPos coreFromAnchor(BlockPos anchor, Direction facing) {
+    public static BlockPos coreFromAnchor(BlockPos anchor, Direction facing) {
         if (!facing.getAxis().isHorizontal()) throw new IllegalArgumentException("Facing must be horizontal");
         return anchor.relative(facing.getOpposite());
     }
 
     /** Every cell of the 3 x 5 x 3 volume around the core, core first. */
-    static List<BlockPos> occupiedPositions(BlockPos core) {
+    public static List<BlockPos> occupiedPositions(BlockPos core) {
         List<BlockPos> result = new ArrayList<>(VOLUME);
         result.add(core);
         for (int y = 0; y <= HEIGHT; y++) {
@@ -70,7 +70,7 @@ final class IndustrialBoilerLayout {
     }
 
     /** Port test on the part-state offsets, without allocating the position list. */
-    static boolean isPortOffset(int dx, int dy, int dz) {
+    public static boolean isPortOffset(int dx, int dy, int dz) {
         if (dy == HEIGHT) return dx == RADIUS && dz == RADIUS;
         return dy == 0 && (Math.abs(dx - RADIUS) == 1) != (Math.abs(dz - RADIUS) == 1);
     }

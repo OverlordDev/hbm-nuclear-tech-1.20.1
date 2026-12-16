@@ -56,6 +56,11 @@ public final class TurretRegistration {
     public static final RegistryObject<Block> TURRET_MAXWELL = turret("turret_maxwell", 60F,
             TurretMaxwellEntity::new, true);
 
+    /** Invisible {@code BlockDummyable} shell shared by the dummyable turrets; no item, no loot. */
+    public static final RegistryObject<Block> TURRET_PART = BLOCKS.register("turret_part",
+            () -> new TurretPartBlock(BlockBehaviour.Properties.of().strength(5F, 10F).sound(SoundType.METAL)
+                    .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
+
     /* ------------------------------------------------------------------ block entities */
 
     public static final RegistryObject<BlockEntityType<TurretChekhovEntity>> TURRET_CHEKHOV_ENTITY =

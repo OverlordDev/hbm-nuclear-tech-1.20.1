@@ -1,7 +1,9 @@
 package com.hbm.port.machine.utilmachines;
 
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -40,10 +42,34 @@ public abstract class UtilMachinePartBlock extends BaseEntityBlock implements Ut
     /** Whether right-clicking a shell opens the core menu. */
     protected boolean hasMenu() { return true; }
 
+    /**
+     * Whether every shell carries a proxy entity, like originals whose
+     * {@code createNewTileEntity} returns a combo proxy for all dummy metadata (combination oven).
+     * Default keeps the {@code makeExtra}-only port cells.
+     */
+    protected boolean proxyOnAllDummies() { return false; }
+
+    @Override public boolean isExtra(BlockState state) { return this.isPort(state); }
+
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.INVISIBLE; }
 
+    /** {@code BlockDummyable.onNeighborBlockChange}: an orphan shell removes itself. */
+    @Override public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
+        MultiblockHelper.destroyIfOrphan(level, pos, this);
+    }
+
+    /** Redstone queries on a shell answer with the core block's output. */
+    @Override public int getSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, false) : 0;
+    }
+
+    @Override public int getDirectSignal(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, true) : 0;
+    }
+
     @Override @Nullable public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return this.isPort(state) ? this.createPortEntity(pos, state) : null;
+        return this.isPort(state) || this.proxyOnAllDummies() ? this.createPortEntity(pos, state) : null;
     }
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {

@@ -49,17 +49,18 @@ public final class Turret2Registration {
     /* ------------------------------------------------------------------ blocks */
 
     public static final RegistryObject<Block> TURRET_ARTY = turret("turret_arty", 600F,
-            TurretArtyEntity::new, true, true);
+            TurretArtyEntity::new, true, true, TurretBaseBlock.ARTILLERY_SHAPE);
     public static final RegistryObject<Block> TURRET_HIMARS = turret("turret_himars", 600F,
-            TurretHimarsEntity::new, true, true);
+            TurretHimarsEntity::new, true, true, TurretBaseBlock.ARTILLERY_SHAPE);
     public static final RegistryObject<Block> TURRET_TAUON = turret("turret_tauon", 60F,
-            TurretTauonEntity::new, true, true);
+            TurretTauonEntity::new, true, true, TurretBaseBlock.LIGHT_SHAPE);
     public static final RegistryObject<Block> TURRET_FRITZ = turret("turret_fritz", 10F,
-            TurretFritzEntity::new, true, true);
+            TurretFritzEntity::new, true, true, TurretBaseBlock.LIGHT_SHAPE);
+    /* The sentries were plain BlockContainers in the original: no dummyable footprint (null shape). */
     public static final RegistryObject<Block> TURRET_SENTRY = turret("turret_sentry", 5F,
-            TurretSentryEntity::new, true, true);
+            TurretSentryEntity::new, true, true, null);
     public static final RegistryObject<Block> TURRET_SENTRY_DAMAGED = turret("turret_sentry_damaged",
-            5F, TurretSentryDamagedEntity::new, false, false);
+            5F, TurretSentryDamagedEntity::new, false, false, null);
 
     /* ------------------------------------------------------------------ block entities */
 
@@ -110,11 +111,12 @@ public final class Turret2Registration {
     /* ------------------------------------------------------------------ helpers */
 
     private static RegistryObject<Block> turret(String name, float resistance,
-            TurretBaseBlock.EntityFactory factory, boolean hasGui, boolean dropsContents) {
+            TurretBaseBlock.EntityFactory factory, boolean hasGui, boolean dropsContents,
+            com.hbm.port.api.multiblock.MultiblockShape shape) {
         RegistryObject<Block> block = BLOCKS.register(name, () -> new TurretBaseBlock(
                 BlockBehaviour.Properties.of().strength(5F, resistance).sound(SoundType.METAL)
                         .noOcclusion().requiresCorrectToolForDrops(),
-                factory, hasGui, dropsContents));
+                factory, hasGui, dropsContents, shape));
         CREATIVE_ITEMS.add(ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
         return block;
     }

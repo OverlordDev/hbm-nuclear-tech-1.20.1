@@ -9,8 +9,10 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 
 /**
- * Invisible shell of the combination oven; sixteen of the seventeen carry the port block entity of
- * {@code TileEntityProxyCombo().inventory().fluid()}, the top centre shell does not.
+ * Invisible shell of the combination oven. The original {@code FurnaceCombination.createNewTileEntity}
+ * returns {@code TileEntityProxyCombo().inventory().fluid()} for every dummy metadata below the
+ * core range, so all seventeen shells carry the proxy (migrated in {@code dummyable1}); the
+ * {@code PORT} flag still marks the sixteen {@code makeExtra} rim cells for the fluid port table.
  */
 public class CombinationOvenPartBlock extends UtilMachinePartBlock {
     public static final IntegerProperty DX = IntegerProperty.create("dx", 0, CombinationOvenLayout.RADIUS * 2);
@@ -31,6 +33,7 @@ public class CombinationOvenPartBlock extends UtilMachinePartBlock {
     @Override public UtilMachineShape shape() { return CombinationOvenLayout.SHAPE; }
     @Override public Block coreBlock() { return UtilMachinesRegistration.FURNACE_COMBINATION.get(); }
     @Override protected boolean isPort(BlockState state) { return state.getValue(PORT); }
+    @Override protected boolean proxyOnAllDummies() { return true; }
 
     @Override protected BlockEntity createPortEntity(BlockPos pos, BlockState state) {
         return new CombinationOvenPartEntity(pos, state);
