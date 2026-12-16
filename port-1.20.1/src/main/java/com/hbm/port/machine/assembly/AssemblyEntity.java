@@ -166,8 +166,14 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
         long oldPower = power;
         double oldProgress = progress;
         boolean oldDidProcess = didProcess;
+        boolean changedBattery = false;
         didProcess = update(speed, pow);
-        if (oldPower != power || oldProgress != progress || oldDidProcess != didProcess) setChanged();
+        if (items.get(SLOT_BATTERY).is(com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_alloyed"))) {
+            items.set(SLOT_BATTERY, new ItemStack(
+                    com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_machined")));
+            changedBattery = true;
+        }
+        if (oldPower != power || oldProgress != progress || oldDidProcess != didProcess || changedBattery) setChanged();
         this.loopAudio.tick(this.level, this.worldPosition, this.didProcess, LoopAudio.MOTOR);
     }
 

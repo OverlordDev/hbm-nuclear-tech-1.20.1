@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "I I",
+    "GPG"
+  ],
+  "key": {
+    "I": {
+      "item": "hbm:ingot_rubber"
+    },
+    "G": {
+      "item": "hbm:glass_ash"
+    },
+    "P": {
+      "tag": "hbm:any_plastic_ingot"
+    }
+  },
+  "result": {
+    "item": "hbm:ashglasses",
+    "count": 1
+  }
+}

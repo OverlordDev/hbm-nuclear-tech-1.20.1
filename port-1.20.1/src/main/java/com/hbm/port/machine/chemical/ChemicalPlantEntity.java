@@ -272,6 +272,12 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
         pow += Math.min(upgradeLevel(UpgradeType.OVERDRIVE), 3) * 10D / 3D;
 
         changed |= update(speed, pow);
+        if (didProcess && items.get(SLOT_BATTERY).is(
+                com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_machined"))) {
+            items.set(SLOT_BATTERY, new ItemStack(
+                    com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_treated")));
+            changed = true;
+        }
         if (changed) setChanged();
         this.syncRenderState();
         this.loopAudio.tick(this.level, this.worldPosition, this.didProcess, LoopAudio.CHEMPLANT);

@@ -73,8 +73,8 @@ public class MedGameTests {
                 helper.fail("Reused earlier-slice item hbm:" + reused + " is missing"); return;
             }
         }
-        if (BuiltInRegistries.ITEM.get(id("syringe_mkunicorn")) != Items.AIR) {
-            helper.fail("syringe_mkunicorn needs the unported contagion system and must stay absent"); return;
+        if (BuiltInRegistries.ITEM.get(id("syringe_mkunicorn")) == Items.AIR) {
+            helper.fail("syringe_mkunicorn registered by miscitems1 is missing"); return;
         }
         // Effects: estradiol beneficial 0xEB2C2C, taint harmful 0x800080, potionsickness beneficial 0xFF8080.
         Object[][] effectTable = {

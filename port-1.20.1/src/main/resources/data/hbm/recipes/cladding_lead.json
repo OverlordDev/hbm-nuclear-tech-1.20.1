@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DPD",
+    "PRP",
+    "DPD"
+  ],
+  "key": {
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "P": {
+      "tag": "forge:plates/lead"
+    },
+    "R": {
+      "item": "hbm:cladding_rubber"
+    }
+  },
+  "result": {
+    "item": "hbm:cladding_lead",
+    "count": 1
+  }
+}

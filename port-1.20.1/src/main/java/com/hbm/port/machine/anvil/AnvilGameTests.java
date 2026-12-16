@@ -115,8 +115,8 @@ public class AnvilGameTests {
     @GameTest(template = "empty")
     public static void anvilSmithingMatchesAndConsumes(GameTestHelper helper) {
         List<AnvilSmithingRecipe> smithing = AnvilRecipes.getSmithing();
-        if (smithing.size() != 19) {
-            helper.fail("Expected exactly the 18 iron and lead anvil upgrade recipes plus wings_murk");
+        if (smithing.size() != 22) {
+            helper.fail("Expected the 18 anvil upgrades plus wings_murk and 3 meteorite hot-smithing rows");
             return;
         }
 

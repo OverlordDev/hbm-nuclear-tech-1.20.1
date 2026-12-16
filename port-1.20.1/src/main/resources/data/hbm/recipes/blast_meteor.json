@@ -1,0 +1,22 @@
+{
+  "type": "hbm:blast_furnace",
+  "ingredients": [
+    {
+      "ingredient": {
+        "tag": "forge:ingots/cobalt"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_meteorite"
+      },
+      "count": 1
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_meteorite",
+    "count": 1
+  },
+  "duration": 600
+}

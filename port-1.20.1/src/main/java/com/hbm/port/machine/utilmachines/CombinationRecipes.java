@@ -77,6 +77,12 @@ public final class CombinationRecipes {
         recipes.add(exact(registered("oil_tar_wood"), new ItemStack(PyroCokerRegistration.COKE_COAL.get()), null, 0));
         recipes.add(exact(Items.SUGAR_CANE, new ItemStack(Items.SUGAR, 2), HbmFluids.ETHANOL, 50));
         recipes.add(exact(Blocks.CLAY.asItem(), new ItemStack(Blocks.BRICKS), null, 0));
+        // Briquette entries (EnumBriquetteType): coke/charcoal plus the original creosote/wood oil.
+        recipes.add(exact(registeredOrNull("briquette_coal"), new ItemStack(PyroCokerRegistration.COKE_COAL.get()),
+                HbmFluids.COALCREOSOTE, 150));
+        recipes.add(exact(registeredOrNull("briquette_lignite"), new ItemStack(PyroCokerRegistration.COKE_LIGNITE.get()),
+                HbmFluids.COALCREOSOTE, 100));
+        recipes.add(exact(registeredOrNull("briquette_wood"), new ItemStack(Items.CHARCOAL), HbmFluids.WOODOIL, 500));
 
         // Bedrock-ore roasts (CombinationRecipes bedrock loop): roasted grade + 50 mB VITRIOL.
         for (BedrockOreType type : BedrockOreType.values()) {
@@ -99,7 +105,7 @@ public final class CombinationRecipes {
     }
 
     private static CombinationRecipe exact(Item item, ItemStack output, @Nullable HbmFluid fluid, int amount) {
-        return new CombinationRecipe(Ingredient.of(item), true, output, fluid, amount);
+        return new CombinationRecipe(item == null ? Ingredient.EMPTY : Ingredient.of(item), true, output, fluid, amount);
     }
 
     private static CombinationRecipe bedrockRoast(BedrockOreGrade in, BedrockOreGrade out, BedrockOreType type) {
@@ -123,6 +129,10 @@ public final class CombinationRecipes {
         Item item = MissingItemsRegistration.item(name);
         if (item == null) throw new IllegalStateException("Combination recipe needs the missing item " + name);
         return item;
+    }
+
+    private static Item registeredOrNull(String id) {
+        return net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, id));
     }
 
     private static Item registered(String id) {

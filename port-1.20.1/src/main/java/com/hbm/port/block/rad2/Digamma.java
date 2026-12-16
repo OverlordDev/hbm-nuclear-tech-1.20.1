@@ -41,7 +41,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * condition of {@code checkForDigamma2} is delegated to the ported {@link ArmorUtil}, including
  * its armor-mod cladding test.</p>
  */
-final class Digamma {
+public final class Digamma {
     static final UUID MODIFIER_ID = UUID.fromString("2a3d8aec-5ab9-4218-9b8b-ca812bdf378b");
     static final String NBT_KEY = "hfr_digamma";
     static final ResourceKey<DamageType> DAMAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE,
@@ -50,7 +50,7 @@ final class Digamma {
 
     private Digamma() { }
 
-    static float get(LivingEntity entity) {
+    public static float get(LivingEntity entity) {
         return entity.getPersistentData().getFloat(NBT_KEY);
     }
 
@@ -60,7 +60,7 @@ final class Digamma {
     }
 
     /** {@code HbmLivingProps.setDigamma}. */
-    static void set(LivingEntity entity, float digamma) {
+    public static void set(LivingEntity entity, float digamma) {
         if (entity.level().isClientSide) return;
         CompoundTag data = entity.getPersistentData();
         data.putFloat(NBT_KEY, digamma);
@@ -85,11 +85,27 @@ final class Digamma {
     }
 
     /** {@code HbmLivingProps.incrementDigamma}. */
-    static void increment(LivingEntity entity, float amount) {
+    public static void increment(LivingEntity entity, float amount) {
         float dose = get(entity) + amount;
         if (dose > MAX) dose = MAX;
         if (dose < 0F) dose = 0F;
         set(entity, dose);
+    }
+
+    /**
+     * {@code ContaminationUtil.applyDigammaData}: the original per-tick digamma accumulation of
+     * the digamma particle. Creative players, players in their 200-tick join grace and wearers
+     * of a full digamma suit, the stability effect or the robes-plus-iron-cladding check are
+     * immune; see {@link #contaminate(LivingEntity, float)}.
+     */
+    public static void applyData(LivingEntity entity, float amount) {
+        if (entity == null) return;
+        if (entity instanceof Player player) {
+            if (player.isCreative()) return;
+            if (player.tickCount < 200) return;
+            if (checkForDigamma(player)) return;
+        }
+        increment(entity, amount);
     }
 
     /** {@code ArmorUtil.checkForDigamma}: full fau or dns suit, or the stability effect. */

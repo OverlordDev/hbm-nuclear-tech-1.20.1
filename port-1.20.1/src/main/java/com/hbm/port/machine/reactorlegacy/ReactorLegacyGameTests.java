@@ -124,7 +124,7 @@ public class ReactorLegacyGameTests {
     @GameTest(template = "empty")
     public static void breederRecipeTableIsExact(GameTestHelper helper) {
         Map<Item, BreederRecipes.Recipe> recipes = BreederRecipes.all();
-        if (recipes.size() != 30) { helper.fail("Expected thirty breeder recipes, found " + recipes.size()); return; }
+        if (recipes.size() != 31) { helper.fail("Expected thirty-one breeder recipes, found " + recipes.size()); return; }
 
         String[][] rows = {
                 {"lithium", "tritium", "200"}, {"co", "co60", "100"}, {"ra226", "ac227", "300"},

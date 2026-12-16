@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_mellow"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_card_processor",
+      "count": 1
+    }
+  ]
+}

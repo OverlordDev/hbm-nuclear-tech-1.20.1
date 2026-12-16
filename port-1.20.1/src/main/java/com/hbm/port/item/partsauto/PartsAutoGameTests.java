@@ -166,12 +166,12 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void assemblyRecipesUnblocked(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 558) {
-            helper.fail("Expected 558 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 559) {
+            helper.fail("Expected 559 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 555) {
-            helper.fail("Expected 555 plate-pool available recipes, got "
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 556) {
+            helper.fail("Expected 556 plate-pool available recipes, got "
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size());
             return;
         }
@@ -265,8 +265,8 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void anvilShellLoopUnblocked(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 159) {
-            helper.fail("Expected 159 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 161) {
+            helper.fail("Expected 161 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!checkShellLoop(helper, AdditionalShellMaterial.WEAPONSTEEL, "plate_weaponsteel")) return;
@@ -279,7 +279,7 @@ public class PartsAutoGameTests {
     public static void stillBlockedRecipesStayAbsent(GameTestHelper helper) {
         // ass.turret_chekhov and the other turret-family assemblies are ported by turrets2.
         for (String name : new String[]{"machine_fel", "satellite_precision_laser", "satellite_death_ray",
-                "satellite_detector", "satellite_xenium_resonator", "satellite_miner_astro", "satellite_miner_lunar",
+                "satellite_detector", "satellite_miner_astro", "satellite_miner_lunar",
                 "satellite_science_assembler", "machine_tracking_radar"}) {
             if (helper.getLevel().getRecipeManager().byKey(id("assembly/" + name)).isPresent()) {
                 helper.fail("Still-blocked assembly recipe was added: " + name);

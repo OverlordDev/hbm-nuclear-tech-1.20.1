@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_microwave"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_board_converter",
+      "count": 1
+    }
+  ]
+}

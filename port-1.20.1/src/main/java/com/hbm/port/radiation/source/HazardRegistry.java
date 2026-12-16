@@ -202,6 +202,9 @@ public final class HazardRegistry {
 
     private static float getItemRadiation(String path) {
         if (path.equals("trinitite")) return TRINITITE * INGOT;
+        if (path.equals("insert_polonium")) return 100.0F;
+        if (path.equals("demon_core_open")) return 5.0F;
+        if (path.equals("demon_core_closed")) return 100_000.0F;
         if (path.startsWith("pwr_fuel_hot_")) return getPwrFuelRadiation(path.substring(13)) * 10F;
         if (path.startsWith("pwr_fuel_depleted_")) return getPwrFuelRadiation(path.substring(18)) * 10F;
         if (path.startsWith("pwr_fuel_")) return getPwrFuelRadiation(path.substring(9));

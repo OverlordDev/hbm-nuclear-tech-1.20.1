@@ -246,8 +246,8 @@ public class AssemblyFluidGameTests {
 
     @GameTest(template = "empty", batch = "asmfluid1")
     public static void saveLoadKeepsTanksAndCountsStayExact(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 558
-                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 555) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 559
+                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 556) {
             helper.fail("Assembly counts are " + AssemblyRecipes.all(helper.getLevel()).size() + "/"
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size()
                     + " instead of 558/555");

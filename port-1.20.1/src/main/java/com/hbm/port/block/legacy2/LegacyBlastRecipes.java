@@ -105,9 +105,11 @@ public final class LegacyBlastRecipes {
         add(list, tungsten, item("nugget_schrabidium"), "ingot_magnetized_tungsten", 1);
         add(list, steel, item("nugget_technetium"), "ingot_tcalloy", 1);
         add(list, tag("plates/gold"), item("plate_mixed"), "plate_paa", 2);
-        // BIGMT + ingot_meteorite -> ingot_starmetal x2 is omitted: ingot_meteorite is not registered in the port.
-        // CO + powder_meteorite -> ingot_meteorite and the meteorite sword recipes are omitted for the same reason.
-        if (findItem("ingot_meteorite") != null) add(list, saturnite, item("ingot_meteorite"), "ingot_starmetal", 2);
+        // Meteorite rows became available when the miscitems slice registered the meteorite items.
+        if (findItem("ingot_meteorite") != null) {
+            add(list, cobalt, item("powder_meteorite"), "ingot_meteorite", 1);
+            add(list, saturnite, item("ingot_meteorite"), "ingot_starmetal", 2);
+        }
         if (findItem("meteorite_sword_alloyed") != null) add(list, item("meteorite_sword_hardened"), cobalt, "meteorite_sword_alloyed", 1);
         return list;
     }

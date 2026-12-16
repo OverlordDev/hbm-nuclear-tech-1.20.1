@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:briquette_coal"
+  },
+  "result": "hbm:coke_coal",
+  "experience": 1.0,
+  "cookingtime": 200
+}

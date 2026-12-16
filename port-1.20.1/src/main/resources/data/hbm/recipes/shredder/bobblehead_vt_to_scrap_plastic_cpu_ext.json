@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_vt"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_cpu_ext",
+      "count": 1
+    }
+  ]
+}

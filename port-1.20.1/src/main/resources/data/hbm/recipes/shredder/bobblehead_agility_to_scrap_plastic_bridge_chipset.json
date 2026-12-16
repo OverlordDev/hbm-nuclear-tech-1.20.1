@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_agility"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_bridge_chipset",
+      "count": 1
+    }
+  ]
+}

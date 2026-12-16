@@ -450,7 +450,7 @@ public class BreedRodGameTests {
     @GameTest(template = TEMPLATE, batch = "breedrod1")
     public static void breederRecipeTableAndOmittedSwordRow(GameTestHelper h) throws Exception {
         Map<Item, BreederRecipes.Recipe> recipes = BreederRecipes.all();
-        check(h, recipes.size() == 30, "Breeder recipe count " + recipes.size());
+        check(h, recipes.size() == 31, "Breeder recipe count " + recipes.size());
         Object[][] rows = {
                 {BreedingRodItem.Type.LITHIUM, BreedingRodItem.Type.TRITIUM, 200},
                 {BreedingRodItem.Type.CO, BreedingRodItem.Type.CO60, 100},
@@ -496,9 +496,13 @@ public class BreedRodGameTests {
                 BreedingRodItem.Type.TRITIUM, BreedingRodItem.Size.SINGLE))) == null, "tritium is output-only");
         check(h, BreederRecipes.getOutput(new ItemStack(BreedRodRegistration.ROD_OF_DISCORD.get())) == null,
                 "rod_of_discord must not have a breeder recipe");
-        check(h, BuiltInRegistries.ITEM.getOptional(id("meteorite_sword_etched")).isEmpty()
-                && BuiltInRegistries.ITEM.getOptional(id("meteorite_sword_bred")).isEmpty(),
-                "The omitted 11th breeder row items unexpectedly exist");
+        Item etched = BuiltInRegistries.ITEM.get(id("meteorite_sword_etched"));
+        Item bred = BuiltInRegistries.ITEM.get(id("meteorite_sword_bred"));
+        check(h, etched != Items.AIR && bred != Items.AIR
+                && BreederRecipes.getOutput(new ItemStack(etched)) != null
+                && BreederRecipes.getOutput(new ItemStack(etched)).output() == bred
+                && BreederRecipes.getOutput(new ItemStack(etched)).flux() == 1000,
+                "The 11th breeder row items/recipe are missing");
         String original = Files.readString(
                 ROOT.resolve("../src/main/java/com/hbm/inventory/recipes/BreederRecipes.java"), StandardCharsets.UTF_8);
         check(h, original.contains("meteorite_sword_etched") && original.contains("meteorite_sword_bred"),

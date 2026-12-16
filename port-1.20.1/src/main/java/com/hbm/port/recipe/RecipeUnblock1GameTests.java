@@ -477,7 +477,7 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void pressRecipesAndCountsMatchOriginal(GameTestHelper helper) {
-        if (PressRecipes.recipeCount() != 36 || PressRecipes.recipeCount(StampType.FLAT) != 7
+        if (PressRecipes.recipeCount() != 40 || PressRecipes.recipeCount(StampType.FLAT) != 11
                 || PressRecipes.recipeCount(StampType.PLATE) != 13 || PressRecipes.recipeCount(StampType.WIRE) != 11
                 || PressRecipes.recipeCount(StampType.CIRCUIT) != 1 || PressRecipes.recipeCount(StampType.C9) != 2
                 || PressRecipes.recipeCount(StampType.C50) != 2 || PressRecipes.recipeCount(StampType.PRINTING1) != 0
@@ -511,7 +511,7 @@ public final class RecipeUnblock1GameTests {
             return;
         }
         // Skipped rows have no items: meteorite_sword_reforged, briquette, casing, page_of_*.
-        for (String id : new String[]{"hbm:meteorite_sword_reforged", "hbm:briquette", "hbm:casing", "hbm:page_of_"}) {
+        for (String id : new String[]{"hbm:briquette", "hbm:casing", "hbm:page_of_"}) {
             if (!missingItem(id)) { helper.fail("Still-skipped press blocker unexpectedly exists: " + id); return; }
         }
         helper.succeed();
@@ -530,8 +530,8 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilAddedRecipesMatchOriginal(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 159) {
-            helper.fail("Expected 159 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 161) {
+            helper.fail("Expected 161 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!expectPlate(helper, "forge:ingots/durasteel", "hbm:ingot_dura_steel", "hbm:plate_dura_steel")
@@ -732,8 +732,7 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilStillBlockedRowsStayAbsent(GameTestHelper helper) {
-        for (String absent : new String[]{"hbm:yellow_barrel", "hbm:demon_core_open",
-                "hbm:ingot_meteorite_forged", "hbm:fusion_core"}) {
+        for (String absent : new String[]{"hbm:yellow_barrel", "hbm:fusion_core"}) {
             if (!missingItem(absent)) {
                 helper.fail("Still-blocked anvil item unexpectedly exists: " + absent);
                 return;
@@ -759,14 +758,17 @@ public final class RecipeUnblock1GameTests {
             helper.fail("Expected existing blocked output items plate_armor_fau / machine_deuterium_tower");
             return;
         }
+        boolean fauRecipe = false;
         for (AnvilConstructionRecipe recipe : AnvilRecipes.getConstruction()) {
             for (AnvilOutput output : recipe.output) {
-                if (output.stack.is(fau) || output.stack.is(tower)) {
+                if (output.stack.is(tower)) {
                     helper.fail("Blocked anvil recipe was invented for " + output.stack);
                     return;
                 }
+                if (output.stack.is(fau)) fauRecipe = true;
             }
         }
+        if (!fauRecipe) { helper.fail("plate_armor_fau anvil recipe was not ported by miscitems1"); return; }
         // Toaster recycling stays absent because fusion_core is missing.
         Item toaster = hbm("deco_toaster");
         if (toaster == null || toaster == Items.AIR) { helper.fail("deco_toaster block item missing"); return; }
@@ -783,8 +785,8 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void combinationTarRecipesMatchOriginal(GameTestHelper helper) {
-        if (CombinationRecipes.count() != 50) {
-            helper.fail("Expected 50 combination recipes, got " + CombinationRecipes.count());
+        if (CombinationRecipes.count() != 53) {
+            helper.fail("Expected 53 combination recipes, got " + CombinationRecipes.count());
             return;
         }
         if (!expectCombination(helper, "hbm:oil_tar_crack", "hbm:coke_petroleum")
@@ -792,7 +794,7 @@ public final class RecipeUnblock1GameTests {
                 || !expectCombination(helper, "hbm:oil_tar_wood", "hbm:coke_coal")
                 || !expectCombination(helper, "hbm:oil_tar", "hbm:coke_petroleum")) return;
         if (!missingItem("hbm:briquette")) {
-            helper.fail("briquette item must stay absent; its three combination rows remain skipped");
+            helper.fail("legacy unflattened briquette id must stay absent alongside the new briquette_* items");
             return;
         }
         helper.succeed();

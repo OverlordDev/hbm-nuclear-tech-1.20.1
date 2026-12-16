@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:powder_iron"
+  },
+  "fluid": {
+    "fluid": "LIGHTOIL",
+    "amount": 100
+  },
+  "output": {
+    "item": "hbm:chemical_dye_red",
+    "count": 4
+  },
+  "duration": 20,
+  "item_amount": 1,
+  "productivity": 0.15
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:scrap_plastic_mem_16k_b"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:circuit_star_piece_mem_16k_b",
+    "count": 1
+  },
+  "duration": 600,
+  "item_amount": 1
+}

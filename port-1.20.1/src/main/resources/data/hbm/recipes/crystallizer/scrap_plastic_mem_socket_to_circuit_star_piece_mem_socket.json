@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:scrap_plastic_mem_socket"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:circuit_star_piece_mem_socket",
+    "count": 1
+  },
+  "duration": 600,
+  "item_amount": 1
+}

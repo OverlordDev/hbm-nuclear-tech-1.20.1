@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "LCR",
+    " C "
+  ],
+  "key": {
+    "L": {
+      "item": "hbm:cigarette"
+    },
+    "C": {
+      "item": "hbm:rag"
+    },
+    "R": {
+      "item": "minecraft:coal"
+    }
+  },
+  "result": {
+    "item": "hbm:plushie_numbernine",
+    "count": 1
+  }
+}

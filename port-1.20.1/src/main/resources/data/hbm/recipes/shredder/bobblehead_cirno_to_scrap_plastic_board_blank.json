@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:bobblehead_cirno"
+  },
+  "outputs": [
+    {
+      "item": "hbm:scrap_plastic_board_blank",
+      "count": 1
+    }
+  ]
+}

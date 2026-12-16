@@ -7,7 +7,7 @@
   ],
   "key": {
     "S": {
-      "item": "hbm:plate_steel"
+      "tag": "forge:plates/steel"
     },
     "W": {
       "item": "hbm:wire_fine_gold"

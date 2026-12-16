@@ -45,6 +45,9 @@ public final class BreederRecipes {
                 put(map, base, BreedingRodItem.Size.DUAL, 2);
                 put(map, base, BreedingRodItem.Size.QUAD, 3);
             }
+            Item etched = com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_etched");
+            Item bred = com.hbm.port.item.miscitems.MiscItemsRegistration.item("meteorite_sword_bred");
+            if (etched != null && bred != null) map.put(etched, new Recipe(bred, 1000));
             recipes = map;
         }
         return recipes;

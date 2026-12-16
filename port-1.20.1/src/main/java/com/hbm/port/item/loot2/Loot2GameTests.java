@@ -674,7 +674,7 @@ public class Loot2GameTests {
                 new ItemStack(item("stamp_9"))).is(item("casing_small"))
                 || !PressRecipes.getOutput(new ItemStack(item("plate_gunmetal")),
                 new ItemStack(item("stamp_44"))).isEmpty()
-                || PressRecipes.recipeCount() != 36 || PressRecipes.recipeCount(StampType.FLAT) != 7
+                || PressRecipes.recipeCount() != 40 || PressRecipes.recipeCount(StampType.FLAT) != 11
                 || PressRecipes.recipeCount(StampType.PLATE) != 13 || PressRecipes.recipeCount(StampType.WIRE) != 11
                 || PressRecipes.recipeCount(StampType.CIRCUIT) != 1
                 || PressRecipes.recipeCount(StampType.C9) != 2 || PressRecipes.recipeCount(StampType.C50) != 2) {
@@ -1121,7 +1121,7 @@ public class Loot2GameTests {
     public static void stillBlockedItemsAndReasonsStayDocumented(GameTestHelper helper) {
         for (String id : new String[]{
                 "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
-                "ingot_meteorite_forged", "cell_anti_schrabidium", "casing_bag", "stamp_book",
+                "cell_anti_schrabidium", "casing_bag", "stamp_book",
                 "missile_emp_strong", "missile_anti_ballistic", "diamond_gavel", "lead_gavel",
                 "balefire_and_steel", "page_of_1", "canned_conserve", "pipe_lead"}) {
             if (item(id) != Items.AIR) { helper.fail("Blocked item hbm:" + id + " unexpectedly registered"); return; }

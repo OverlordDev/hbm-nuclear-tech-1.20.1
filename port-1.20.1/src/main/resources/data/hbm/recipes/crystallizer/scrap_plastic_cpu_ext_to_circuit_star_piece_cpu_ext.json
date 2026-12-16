@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:scrap_plastic_cpu_ext"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:circuit_star_piece_cpu_ext",
+    "count": 1
+  },
+  "duration": 600,
+  "item_amount": 1
+}

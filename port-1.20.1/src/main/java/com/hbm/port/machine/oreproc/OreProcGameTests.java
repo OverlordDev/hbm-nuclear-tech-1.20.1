@@ -177,7 +177,7 @@ public class OreProcGameTests {
     public static void crystallizerRecipeCoverageIsExact(GameTestHelper helper) {
         List<CrystallizerRecipe> recipes = helper.getLevel().getRecipeManager()
                 .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get());
-        if (recipes.size() != 286) { helper.fail("Expected 286 ported crystallizer recipes (5 + 56 oreproc2 + 222 bedrock + 3 oreworld1), got " + recipes.size()); return; }
+        if (recipes.size() != 329) { helper.fail("Expected 329 ported crystallizer recipes (5 + 56 oreproc2 + 222 bedrock + 3 oreworld1 + 43 miscitems1), got " + recipes.size()); return; }
 
         CrystallizerRecipe mustardwillow = crystallizerRecipe(helper, "mustardwillow_to_cadmium");
         if (mustardwillow == null || !mustardwillow.input().test(new ItemStack(

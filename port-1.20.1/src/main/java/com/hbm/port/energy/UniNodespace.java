@@ -277,6 +277,20 @@ public final class UniNodespace {
         return net != null && NETS.containsKey(net);
     }
 
+    /** The number of cable nodes currently linked into this network. */
+    public static int linkCount(PowerNet net) {
+        NetRecord record = net == null ? null : NETS.get(net);
+        return record == null ? 0 : record.links.size();
+    }
+
+    /** The linked cable node positions of this network, for diagnostic display. */
+    public static java.util.List<BlockPos> linkPositions(PowerNet net) {
+        java.util.List<BlockPos> positions = new java.util.ArrayList<>();
+        NetRecord record = net == null ? null : NETS.get(net);
+        if (record != null) for (PowerNode node : record.links) positions.add(node.pos);
+        return positions;
+    }
+
     private static Set<PowerNode> links(PowerNet net) {
         NetRecord record = NETS.get(net);
         return record == null ? Collections.emptySet() : record.links;

@@ -525,14 +525,14 @@ public class Tesr4GameTests {
             if (!text.startsWith("{") || !text.endsWith("}")) { helper.fail("Lang fragment " + file + " is not a JSON object"); return; }
             JsonParser.parseString(text);
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 558
-                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 555) {
-            helper.fail("Assembly counts changed from 558/555"); return;
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 559
+                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 556) {
+            helper.fail("Assembly counts changed from 559/556"); return;
         }
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 286) {
-            helper.fail("Crystallizer recipe count changed from 286"); return;
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 329) {
+            helper.fail("Crystallizer recipe count changed from 329"); return;
         }
-        if (PressRecipes.recipeCount() != 36) { helper.fail("Press count changed from 36"); return; }
+        if (PressRecipes.recipeCount() != 40) { helper.fail("Press count changed from 40"); return; }
         if (CompressorRecipes.RECIPES.size() != 5) { helper.fail("Compressor recipe count changed from 5"); return; }
         helper.succeed();
     }
