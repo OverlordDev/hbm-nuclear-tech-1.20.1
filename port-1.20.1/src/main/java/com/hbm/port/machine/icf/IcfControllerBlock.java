@@ -20,7 +20,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.network.NetworkHooks;
 
 /**
  * Port of {@code MachineICFController} ({@code ModBlocks.icf_controller}). Material.iron, hardness
@@ -78,7 +80,15 @@ public class IcfControllerBlock extends BaseEntityBlock {
 
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
-        if (player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (player.isShiftKeyDown()) {
+            // The original controller has no GUI; the port opens its read-only status panel on
+            // sneak-click only, so the original assembling click below is unchanged.
+            if (!level.isClientSide && player instanceof ServerPlayer serverPlayer
+                    && level.getBlockEntity(pos) instanceof IcfControllerEntity controller) {
+                NetworkHooks.openScreen(serverPlayer, controller, pos);
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof IcfControllerEntity controller && !controller.assembled) {
             controller.assemble(level, pos, player);
         }

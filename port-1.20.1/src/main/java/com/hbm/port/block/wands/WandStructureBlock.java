@@ -13,6 +13,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 
 /** Port of {@code com.hbm.blocks.generic.BlockWandStructure} (metadata 0 save, 1 load). */
 public class WandStructureBlock extends Block implements EntityBlock {
@@ -48,7 +50,9 @@ public class WandStructureBlock extends Block implements EntityBlock {
                 level.sendBlockUpdated(pos, state, state, 3);
             }
         }
-        // Original opened GuiStructureSave / GuiStructureLoad on the client when no block was held; body stays consumed.
+        if (level.isClientSide && WandUtil.blockFromStack(player.getItemInHand(hand)) == null) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> WandStructureScreen.open(level, pos));
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

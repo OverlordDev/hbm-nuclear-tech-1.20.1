@@ -1,6 +1,7 @@
 package com.hbm.port.machine.orbusprecass;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -19,8 +20,8 @@ import net.minecraft.world.level.Level;
  * at (8, 126).
  *
  * <p>The original renders the fluid texture atlas and the full {@code GUIScreenRecipeSelector}; the
- * port fills the gauges with the tank colour and cycles the ported recipe list with a button at the
- * original selector position, like the other ported recipe machines.</p>
+ * port draws the atlas tiles (horizontal, orientation 1) and cycles the ported recipe list with a
+ * button at the original selector position, like the other ported recipe machines.</p>
  */
 public class PrecAssScreen extends AbstractContainerScreen<PrecAssMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_precass.png");
@@ -92,14 +93,10 @@ public class PrecAssScreen extends AbstractContainerScreen<PrecAssMenu> {
         }
     }
 
-    /** Horizontal gauge: a colour fill over the original 52 x 16 window. */
+    /** Horizontal gauge (original orientation 1) over the port's 52 x 16 window. */
     private void drawTank(GuiGraphics graphics, int x, int fill, int typeId) {
-        int capacity = PrecAssEntity.TANK_CAPACITY;
-        int width = Math.round(Math.max(0, Math.min(capacity, fill)) * (float) TANK_WIDTH / capacity);
-        if (width > 0) {
-            int color = 0xFF000000 | HbmFluids.fromId(typeId).getColor();
-            graphics.fill(this.leftPos + x, this.topPos + TANK_Y, this.leftPos + x + width, this.topPos + TANK_Y + TANK_HEIGHT, color);
-        }
+        FluidGuiRenderer.drawHorizontalTank(graphics, HbmFluids.fromId(typeId), fill, PrecAssEntity.TANK_CAPACITY,
+                this.leftPos + x, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

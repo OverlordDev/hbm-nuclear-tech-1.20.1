@@ -1,6 +1,7 @@
 package com.hbm.port.machine.slopperradiolysis;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.tile.IInfoProviderEC;
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.tileport.MachinePorts;
@@ -52,7 +53,9 @@ import net.minecraft.world.level.block.state.BlockState;
  * battery items from the internal buffer exactly like {@code Library.chargeItemsFromTE}.</p>
  */
 public class RadiolysisEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable, IPortManaged {
+        IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable, IPortManaged, IInfoProviderEC {
+    /** {@code CompatEnergyControl.D_OUTPUT_HE}. */
+    public static final String INFO_OUTPUT_HE = "output";
     /** {@code maxPower = 1_000_000}. */
     public static final int MAX_POWER = 1_000_000;
     /** {@code power += heat * 10}. */
@@ -295,6 +298,29 @@ public class RadiolysisEntity extends BlockEntity implements WorldlyContainer, M
     /** {@code getPorts()}: the four {@code TilePortShapes.flare} definitions. */
     public List<RadiolysisLayout.Port> getPorts() {
         return RadiolysisLayout.ports(this.worldPosition);
+    }
+
+    /// INFO (GUI PANELS + ENERGY CONTROL) ///
+
+    /** Original {@code provideExtraInfo}: {@code data.setDouble(D_OUTPUT_HE, heat * 10)}. */
+    @Override
+    public void provideExtraInfo(CompoundTag data) {
+        data.putDouble(INFO_OUTPUT_HE, this.heat * POWER_PER_HEAT);
+    }
+
+    /**
+     * The GUIRadiolysis pellet list: the {@code desc.gui.rtg.pellets} header followed by one
+     * {@code desc.gui.rtg.pelletPower} line per pellet in {@code ItemRTGPellet.pelletList} order,
+     * with {@code heat * 10} (the radiolysis chamber's own multiplier).
+     */
+    public static List<Component> pelletInfoLines() {
+        List<Component> lines = new java.util.ArrayList<>();
+        lines.add(Component.translatable("desc.gui.rtg.pellets"));
+        for (RtgPellets.Pellet pellet : RtgPellets.Pellet.values()) {
+            ItemStack stack = new ItemStack(SlopperRadiolysisRegistration.pellet(pellet));
+            lines.add(Component.translatable("desc.gui.rtg.pelletPower", stack.getHoverName(), pellet.heat * POWER_PER_HEAT));
+        }
+        return lines;
     }
 
     /// MENU AND INVENTORY ///

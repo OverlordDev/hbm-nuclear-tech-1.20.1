@@ -22,6 +22,8 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.DistExecutor;
 
 /** Port of {@code com.hbm.blocks.generic.BlockWandTandem}. */
 public class WandTandemBlock extends Block implements EntityBlock {
@@ -96,7 +98,9 @@ public class WandTandemBlock extends Block implements EntityBlock {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
         if (!held.isEmpty() && held.getItem() == WandsRegistration.WAND_S_ITEM.get()) return InteractionResult.PASS;
-        // Original opened GuiWandTandem on the client.
+        if (level.isClientSide) {
+            DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> () -> WandTandemScreen.open(level, pos));
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 }

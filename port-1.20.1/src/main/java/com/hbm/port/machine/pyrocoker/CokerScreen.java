@@ -1,7 +1,7 @@
 package com.hbm.port.machine.pyrocoker;
 
-import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
@@ -16,8 +16,7 @@ import net.minecraft.world.entity.player.Inventory;
  * 8,000 mB byproduct gauge at (125, 18) 16 x 52, the 53 x 5 progress bar at (61, 46) and the 52 x 5
  * heat bar at (61, 55). The title is centred like the original and uses its 0xC7C1A3 colour.
  *
- * <p>The original renders the fluid atlas inside the gauges; the port fills them with the tank's
- * fluid colour, like the other ported machine screens.</p>
+ * <p>The original renders the fluid atlas inside the gauges; the port draws the atlas tiles.</p>
  */
 public class CokerScreen extends AbstractContainerScreen<CokerMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_coker.png");
@@ -58,11 +57,8 @@ public class CokerScreen extends AbstractContainerScreen<CokerMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int x, int fill, int typeId, int capacity) {
-        int bar = Math.min(TANK_HEIGHT, Math.max(0, fill * TANK_HEIGHT / Math.max(1, capacity)));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + TANK_Y + TANK_HEIGHT - bar, this.leftPos + x + 16,
-                this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + TANK_Y, 16, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

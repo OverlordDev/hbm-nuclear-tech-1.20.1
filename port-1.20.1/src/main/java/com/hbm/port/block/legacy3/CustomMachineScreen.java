@@ -4,6 +4,7 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.block.legacy3.Legacy3CustomMachines.MachineConfiguration;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -77,11 +78,8 @@ public class CustomMachineScreen extends AbstractContainerScreen<CustomMachineMe
         if (fill <= 0 || cap <= 0) return;
         HbmFluid fluid = HbmFluids.fromId(this.menu.tankType(input, i));
         if (fluid == null || fluid.isNone()) return;
-        int height = (int) ((long) fill * 34L / cap);
-        if (height <= 0) return;
         int x = this.leftPos + (input ? 8 : 78) + 18 * i;
-        int bottom = this.topPos + 52;
-        graphics.fill(x, bottom - height, x + 16, bottom, 0xFF000000 | (fluid.getColor() & 0xFFFFFF));
+        FluidGuiRenderer.drawVerticalTank(graphics, fluid, fill, cap, x, this.topPos + 18, 16, 34);
     }
 
     /** Stand-in for {@code GUIElements.drawSmoothGauge}: needle from the gauge centre. */

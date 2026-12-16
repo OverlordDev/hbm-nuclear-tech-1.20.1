@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -101,6 +102,9 @@ public final class IcfRegistration {
 
     public static final RegistryObject<MenuType<IcfMenu>> ICF_MENU = MENUS.register("icf",
             () -> new MenuType<>(IcfMenu::new, FeatureFlags.DEFAULT_FLAGS));
+    /** Read-only controller status menu (the original controller had no GUI; sneak-click opens it). */
+    public static final RegistryObject<MenuType<IcfControllerMenu>> ICF_CONTROLLER_MENU = MENUS.register("icf_controller",
+            () -> IForgeMenuType.create((id, inventory, buffer) -> new IcfControllerMenu(id, inventory, buffer)));
 
     /** {@code Fluids.SODIUM.addTraits(new FT_Heatable().setEff(ICF, 3).addStep(400, 1, SODIUM_HOT, 1))}. */
     static {

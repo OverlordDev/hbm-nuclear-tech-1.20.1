@@ -1,6 +1,7 @@
 package com.hbm.port.block.crate;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -13,7 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
 /**
  * Port of {@code GUIDroneCrate}: 176 x 185 original texture, type button at (151, 16) from texture
  * (194, 0/18), mode button at (151, 52) from (176, 0/18), and the 16 x 34 tank gauge above y = 51.
- * The tank is drawn as a colour fill because the port has no 1.7.10 fluid texture atlas.
+ * The tank is drawn with the original fluid atlas tile ({@code FluidTank.renderTank}).
  */
 public final class DroneCrateScreen extends AbstractContainerScreen<DroneCrateMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_crate_drone.png");
@@ -36,9 +37,8 @@ public final class DroneCrateScreen extends AbstractContainerScreen<DroneCrateMe
         graphics.blit(TEXTURE, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         graphics.blit(TEXTURE, leftPos + 151, topPos + 16, 194, menu.itemType() != 0 ? 0 : 18, 18, 18);
         graphics.blit(TEXTURE, leftPos + 151, topPos + 52, 176, menu.sendingMode() != 0 ? 18 : 0, 18, 18);
-        int capacity = Math.max(1, menu.capacity());
-        int height = Math.round(Math.max(0, Math.min(capacity, menu.fill())) * 34F / capacity);
-        if (height > 0) graphics.fill(leftPos + 125, topPos + 51 - height, leftPos + 141, topPos + 51, 0xFF000000 | menu.color());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(menu.fluidId()), menu.fill(), menu.capacity(),
+                leftPos + 125, topPos + 17, 16, 34);
     }
 
     @Override

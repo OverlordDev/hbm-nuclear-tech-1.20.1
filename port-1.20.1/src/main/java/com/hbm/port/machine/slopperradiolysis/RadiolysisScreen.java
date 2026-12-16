@@ -1,7 +1,8 @@
 package com.hbm.port.machine.slopperradiolysis;
 
-import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -12,9 +13,9 @@ import net.minecraft.world.entity.player.Inventory;
 /**
  * Port of {@code com.hbm.inventory.gui.GUIRadiolysis}: 230 x 166, the energy bar at (8, 17)
  * 16 x 34, the 8 x 52 input gauge at (61, 17) and the two 12 x 16 output gauges at (87, 17) and
- * (87, 53). The original info panels on the left (description, heat, pellet list) are replaced by
- * the heat tooltip over the energy bar; the fluid atlas inside the gauges is replaced by a flat fill
- * with the tank's fluid colour.
+ * (87, 53). The original three info panels on the left (description type 10, heat type 2, pellet
+ * list type 3, all at {@code guiLeft - 16}) are drawn from {@code gui_utility.png} with the
+ * original {@code desc.gui.*} tooltip lines; the gauges use the fluid atlas tiles.
  */
 public class RadiolysisScreen extends AbstractContainerScreen<RadiolysisMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/gui_radiolysis.png");
@@ -56,14 +57,16 @@ public class RadiolysisScreen extends AbstractContainerScreen<RadiolysisMenu> {
         for (int tank = 0; tank < 2; tank++) {
             this.drawTank(graphics, tank + 1, OUTPUT_TANK_X, OUTPUT_TANK_Y[tank], OUTPUT_TANK_WIDTH, OUTPUT_TANK_HEIGHT);
         }
+
+        GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 16, 10);
+        GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 16 + 18, 2);
+        GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 16 + 36, 3);
     }
 
     private void drawTank(GuiGraphics graphics, int tank, int x, int y, int width, int height) {
-        int bar = (int) Math.min(height, Math.max(0L, (long) this.menu.tankFill(tank) * height / RadiolysisEntity.TANK_CAPACITY));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId(tank));
-        graphics.fill(this.leftPos + x, this.topPos + y + height - bar,
-                this.leftPos + x + width, this.topPos + y + height, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId(tank)),
+                this.menu.tankFill(tank), RadiolysisEntity.TANK_CAPACITY,
+                this.leftPos + x, this.topPos + y, width, height);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -85,6 +88,13 @@ public class RadiolysisScreen extends AbstractContainerScreen<RadiolysisMenu> {
             graphics.renderComponentTooltip(this.font, List.of(
                     Component.literal(this.menu.power() + "/" + this.menu.maxPower() + " HE"),
                     Component.translatable("desc.gui.rtg.heat", this.menu.heat())), mouseX, mouseY);
+        }
+        if (this.isHovering(-16, 16, 16, 16, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, List.of(Component.translatable("desc.gui.radiolysis.desc")), mouseX, mouseY);
+        } else if (this.isHovering(-16, 16 + 18, 16, 16, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, List.of(Component.translatable("desc.gui.rtg.heat", this.menu.heat())), mouseX, mouseY);
+        } else if (this.isHovering(-16, 16 + 36, 16, 16, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, RadiolysisEntity.pelletInfoLines(), mouseX, mouseY);
         }
         this.renderTooltip(graphics, mouseX, mouseY);
     }

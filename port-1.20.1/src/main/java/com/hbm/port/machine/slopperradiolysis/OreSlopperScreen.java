@@ -1,7 +1,7 @@
 package com.hbm.port.machine.slopperradiolysis;
 
-import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -12,8 +12,8 @@ import net.minecraft.world.entity.player.Inventory;
 /**
  * Port of {@code com.hbm.inventory.gui.GUIOreSlopper}: 176 x 204, the water gauge at (26, 18)
  * 16 x 52, the slop gauge at (116, 18) 16 x 52, the energy bar at (8, 18) 16 x 52, the 34 x 35
- * progress bar rising from (62, 17) and the small "has power" LED at (12, 4). Tank gauges are filled
- * with the fluid colour because the port does not render the fluid atlas inside the GUI.
+ * progress bar rising from (62, 17) and the small "has power" LED at (12, 4). Tank gauges use the
+ * fluid atlas tiles.
  */
 public class OreSlopperScreen extends AbstractContainerScreen<OreSlopperMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_ore_slopper.png");
@@ -63,11 +63,9 @@ public class OreSlopperScreen extends AbstractContainerScreen<OreSlopperMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int tank, int x) {
-        int bar = (int) Math.min(TANK_HEIGHT, Math.max(0L, (long) this.menu.tankFill(tank) * TANK_HEIGHT / OreSlopperEntity.TANK_CAPACITY));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId(tank));
-        graphics.fill(this.leftPos + x, this.topPos + TANK_Y + TANK_HEIGHT - bar,
-                this.leftPos + x + 16, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId(tank)),
+                this.menu.tankFill(tank), OreSlopperEntity.TANK_CAPACITY,
+                this.leftPos + x, this.topPos + TANK_Y, 16, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

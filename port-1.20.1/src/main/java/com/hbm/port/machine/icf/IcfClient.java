@@ -14,6 +14,9 @@ public final class IcfClient {
 
     @SubscribeEvent
     public static void clientSetup(FMLClientSetupEvent event) {
-        event.enqueueWork(() -> MenuScreens.register(IcfRegistration.ICF_MENU.get(), IcfScreen::new));
+        event.enqueueWork(() -> {
+            MenuScreens.register(IcfRegistration.ICF_MENU.get(), IcfScreen::new);
+            MenuScreens.register(IcfRegistration.ICF_CONTROLLER_MENU.get(), IcfControllerScreen::new);
+        });
     }
 }
