@@ -48,6 +48,13 @@ import net.minecraft.world.phys.Vec3;
  * allocator).</p>
  */
 public class BatterySocketEntity extends BlockEntity implements IEnergyProvider, IEnergyReceiver, WorldlyContainer, MenuProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 2, worldPosition.getZ() + 2);
+    }
+
     public static final int MODE_INPUT = 0;
     public static final int MODE_BUFFER = 1;
     public static final int MODE_OUTPUT = 2;

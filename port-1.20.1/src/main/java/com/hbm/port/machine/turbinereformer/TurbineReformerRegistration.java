@@ -5,7 +5,6 @@ import com.hbm.port.material.missing2.MissingItems2Registration;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -58,9 +57,9 @@ public final class TurbineReformerRegistration {
             () -> new ReformerPartBlock(part()));
 
     public static final RegistryObject<Item> MACHINE_LARGE_TURBINE_ITEM = ITEMS.register("machine_large_turbine",
-            () -> new BlockItem(MACHINE_LARGE_TURBINE.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_LARGE_TURBINE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_CATALYTIC_REFORMER_ITEM = ITEMS.register("machine_catalytic_reformer",
-            () -> new BlockItem(MACHINE_CATALYTIC_REFORMER.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_CATALYTIC_REFORMER.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<LargeTurbineEntity>> MACHINE_LARGE_TURBINE_ENTITY = BLOCK_ENTITIES.register("machine_large_turbine",
             () -> BlockEntityType.Builder.of(LargeTurbineEntity::new, MACHINE_LARGE_TURBINE.get()).build(null));

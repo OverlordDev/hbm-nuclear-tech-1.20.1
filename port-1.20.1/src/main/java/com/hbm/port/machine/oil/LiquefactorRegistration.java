@@ -3,7 +3,6 @@ package com.hbm.port.machine.oil;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -51,9 +50,9 @@ public final class LiquefactorRegistration {
                     .strength(10.0F, 20.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_LIQUEFACTOR_ITEM = ITEMS.register("machine_liquefactor",
-            () -> new BlockItem(MACHINE_LIQUEFACTOR.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_LIQUEFACTOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_SOLIDIFIER_ITEM = ITEMS.register("machine_solidifier",
-            () -> new BlockItem(MACHINE_SOLIDIFIER.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_SOLIDIFIER.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<LiquefactorEntity>> MACHINE_LIQUEFACTOR_ENTITY = BLOCK_ENTITIES.register("machine_liquefactor",
             () -> BlockEntityType.Builder.of(LiquefactorEntity::new, MACHINE_LIQUEFACTOR.get()).build(null));

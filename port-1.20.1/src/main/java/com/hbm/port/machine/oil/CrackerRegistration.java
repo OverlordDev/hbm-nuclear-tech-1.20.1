@@ -1,7 +1,6 @@
 package com.hbm.port.machine.oil;
 
 import com.hbm.port.HbmPort;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -42,7 +41,7 @@ public final class CrackerRegistration {
                     .strength(5.0F, 10.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_CRACKER_ITEM = ITEMS.register("machine_catalytic_cracker",
-            () -> new BlockItem(MACHINE_CRACKER.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_CRACKER.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<CrackerEntity>> MACHINE_CRACKER_ENTITY = BLOCK_ENTITIES.register("machine_catalytic_cracker",
             () -> BlockEntityType.Builder.of(CrackerEntity::new, MACHINE_CRACKER.get()).build(null));

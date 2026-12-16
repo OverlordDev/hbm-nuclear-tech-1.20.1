@@ -26,6 +26,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * ported, so the constant keeps the original default.</p>
  */
 public class FusionMhdtEntity extends BlockEntity implements IEnergyProvider, IFluidStandardTransceiver, IFusionPowerReceiver {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 7, worldPosition.getY(), worldPosition.getZ() - 7,
+                worldPosition.getX() + 8, worldPosition.getY() + 4, worldPosition.getZ() + 8);
+    }
+
     /** {@code new FluidTank(Fluids.PERFLUOROMETHYL_COLD, 4_000)}. */
     public static final int COOLANT_CAPACITY = 4_000;
     /** {@code TileEntityFusionMHDT.PLASMA_EFFICIENCY}. */

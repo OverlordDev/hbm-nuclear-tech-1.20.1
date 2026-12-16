@@ -51,6 +51,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * are not ported; the GUI sync uses {@link ContainerData}.</p>
  */
 public class CokerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable, IPortManaged {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 2, worldPosition.getY(), worldPosition.getZ() - 2,
+                worldPosition.getX() + 3, worldPosition.getY() + 23, worldPosition.getZ() + 3);
+    }
+
     /** {@code processTime}: TU needed for one operation. */
     public static final int PROCESS_TIME = 20_000;
     /** {@code maxHeat}. */

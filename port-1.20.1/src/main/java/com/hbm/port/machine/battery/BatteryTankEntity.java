@@ -46,6 +46,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * port has no antimatter fluid or fluid traits yet, so that check is not ported (documented).</p>
  */
 public class BatteryTankEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IPersistentNBT {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 2, worldPosition.getY(), worldPosition.getZ() - 2,
+                worldPosition.getX() + 3, worldPosition.getY() + 5, worldPosition.getZ() + 3);
+    }
+
     /** {@code new TileEntityMachineBAT9000()}: super(2_048_000). */
     public static final int CAPACITY = 2_048_000;
     public static final short MODE_RECEIVE = 0;

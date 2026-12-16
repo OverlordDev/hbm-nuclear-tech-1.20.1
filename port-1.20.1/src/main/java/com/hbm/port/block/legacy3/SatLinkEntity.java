@@ -23,6 +23,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * ported because the ray-scan satellite map is outside this port.
  */
 public class SatLinkEntity extends BlockEntity implements RadioEndpoint.Provider, RadioEndpoint.Interactive, ComputerPeripheral {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 2, worldPosition.getY(), worldPosition.getZ() - 2,
+                worldPosition.getX() + 3, worldPosition.getY() + 10, worldPosition.getZ() + 3);
+    }
+
     public static final float SPEED = 0.25F;
     public static final float ACTIVE_ROT = -15F;
     public static final float ACTIVE_LIFT = -45F;

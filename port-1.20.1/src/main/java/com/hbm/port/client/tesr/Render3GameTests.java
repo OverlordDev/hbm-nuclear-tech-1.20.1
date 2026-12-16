@@ -130,11 +130,25 @@ public class Render3GameTests {
 
     private static final List<String> ITEM_FORM_IDS = List.of(
             "machine_centrifuge", "machine_gascent", "machine_electrolyser", "machine_mixer",
-            "machine_arc_welder", "machine_chemical_plant", "machine_arc_furnace", "machine_sawmill");
+            "machine_arc_welder", "machine_chemical_plant", "machine_arc_furnace", "machine_sawmill",
+            "machine_assembly_machine", "machine_annihilator", "machine_assembly_factory",
+            "machine_catalytic_cracker", "machine_catalytic_reformer", "machine_diesel", "machine_fel",
+            "machine_flare", "machine_fracking_tower", "machine_fraction_tower", "machine_large_turbine",
+            "machine_liquefactor", "machine_lpw2", "machine_pumpjack", "machine_radar_large", "machine_refinery",
+            "machine_rtg", "machine_silex", "machine_soldering_station", "machine_solidifier", "machine_zirnox");
 
-    private static final List<String> CUBE_FALLBACK_IDS = List.of(
-            "machine_silex", "machine_liquefactor", "machine_solidifier", "machine_refinery",
-            "machine_catalytic_cracker", "machine_fraction_tower");
+    private static boolean objHasGroup(String mesh, String group) {
+        try (InputStream stream = Render3GameTests.class.getResourceAsStream("/assets/hbm/" + mesh)) {
+            if (stream == null) return false;
+            for (String line : new String(stream.readAllBytes(), StandardCharsets.UTF_8).split("\n")) {
+                String[] fields = line.trim().split("\\s+");
+                if (fields.length > 1 && (fields[0].equals("o") || fields[0].equals("g")) && fields[1].equals(group)) return true;
+            }
+            return false;
+        } catch (IOException e) {
+            return false;
+        }
+    }
 
     @GameTest(template = "empty", batch = "render3")
     public static void rendererClassBytesPresent(GameTestHelper helper) throws IOException {
@@ -205,7 +219,7 @@ public class Render3GameTests {
             var type = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, entry.entityId()));
             helper.assertTrue(type != null, "No entity type hbm:" + entry.entityId() + " for " + entry.portRenderer());
         }
-        helper.assertTrue(Render3ItemSpecs.SPECS.size() == 9, "Expected 9 item specs, got " + Render3ItemSpecs.SPECS.size());
+        helper.assertTrue(Render3ItemSpecs.SPECS.size() == 30, "Expected 30 item specs, got " + Render3ItemSpecs.SPECS.size());
         for (var spec : Render3ItemSpecs.SPECS) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, spec.id());
             helper.assertTrue(ForgeRegistries.ITEMS.getValue(id) != null, "No item hbm:" + spec.id() + " for its spec");
@@ -239,6 +253,8 @@ public class Render3GameTests {
                             "Missing spec model " + part.mesh() + " for " + spec.id());
                     helper.assertTrue(Render3GameTests.class.getResource("/assets/hbm/" + part.tex()) != null,
                             "Missing spec texture " + part.tex() + " for " + spec.id());
+                    helper.assertTrue(part.part() == null || objHasGroup(part.mesh(), part.part()),
+                            "No group " + part.part() + " in " + part.mesh() + " for " + spec.id());
                 }
             }
         }
@@ -264,12 +280,6 @@ public class Render3GameTests {
             helper.assertTrue(spec.particle().equals(json.getAsJsonObject("textures").get("particle").getAsString()),
                     "Item model " + spec.id() + " particle differs from its spec");
         }
-        for (String id : CUBE_FALLBACK_IDS) {
-            helper.assertTrue(Render3ItemSpecs.forId(id) == null, id + " unexpectedly has an item spec");
-            var json = jsonOf("/assets/hbm/models/item/" + id + ".json");
-            helper.assertTrue("hbm:block/tesr1_steel_cube".equals(json.get("parent").getAsString()),
-                    "Item model " + id + " should keep the steel cube fallback, got " + json.get("parent").getAsString());
-        }
         helper.succeed();
     }
 
@@ -281,10 +291,6 @@ public class Render3GameTests {
         }
         helper.assertTrue(ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, "machine_sawmill")) instanceof SawmillItem,
                 "machine_sawmill is not a SawmillItem");
-        for (String id : CUBE_FALLBACK_IDS) {
-            var item = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, id));
-            helper.assertTrue(item != null && !(item instanceof Render3BlockItem), "Item hbm:" + id + " should not be a Render3BlockItem");
-        }
         // Machine cores placed server-side tick with their block entities present (no renderer).
         helper.setBlock(new BlockPos(1, 1, 1), MixerRegistration.MACHINE_MIXER.get().defaultBlockState());
         helper.setBlock(new BlockPos(3, 1, 1), com.hbm.port.machine.centrifuge.CentrifugeRegistration.CENTRIFUGE.get().defaultBlockState());
@@ -500,7 +506,6 @@ public class Render3GameTests {
         var sawmill = Render3ItemSpecs.forId("machine_sawmill");
         helper.assertTrue(sawmill != null && sawmill.inv().size() == 2 && sawmill.common().size() == 1,
                 "machine_sawmill spec shape changed");
-        helper.assertTrue(Render3ItemSpecs.forId("machine_silex") == null, "machine_silex unexpectedly has a spec");
         helper.succeed();
     }
 

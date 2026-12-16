@@ -39,6 +39,13 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * is cleared at the end of every tick, exactly like {@code updateEntity}.
  */
 public class SawmillEntity extends BlockEntity implements WorldlyContainer {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 2, worldPosition.getZ() + 2);
+    }
+
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_OUTPUT = 1;
     public static final int SLOT_SECONDARY = 2;

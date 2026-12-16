@@ -5,7 +5,6 @@ import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -73,7 +72,7 @@ public final class UtilMachinesRegistration {
     public static final RegistryObject<Item> FURNACE_COMBINATION_ITEM = ITEMS.register("furnace_combination",
             () -> new UtilMachineItem(FURNACE_COMBINATION.get(), new Item.Properties(), "block.hbm.furnace_combination.desc"));
     public static final RegistryObject<Item> MACHINE_FRACKING_TOWER_ITEM = ITEMS.register("machine_fracking_tower",
-            () -> new BlockItem(MACHINE_FRACKING_TOWER.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_FRACKING_TOWER.get(), new Item.Properties()));
     public static final RegistryObject<Item> CHIMNEY_BRICK_ITEM = ITEMS.register("chimney_brick",
             () -> new UtilMachineItem(CHIMNEY_BRICK.get(), new Item.Properties(), "block.hbm.chimney_brick.desc"));
     public static final RegistryObject<Item> CHIMNEY_INDUSTRIAL_ITEM = ITEMS.register("chimney_industrial",

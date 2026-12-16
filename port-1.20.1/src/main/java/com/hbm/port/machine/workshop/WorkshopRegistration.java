@@ -3,7 +3,6 @@ package com.hbm.port.machine.workshop;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -56,7 +55,7 @@ public final class WorkshopRegistration {
                     .strength(5.0F, 10.0F).sound(SoundType.METAL).noOcclusion().noLootTable()));
 
     public static final RegistryObject<Item> SOLDERING_STATION_ITEM = ITEMS.register("machine_soldering_station",
-            () -> new BlockItem(SOLDERING_STATION.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(SOLDERING_STATION.get(), new Item.Properties()));
     public static final RegistryObject<Item> ROTARY_FURNACE_ITEM = ITEMS.register("machine_rotary_furnace",
             () -> new com.hbm.port.client.tesr.Render4BlockItem(ROTARY_FURNACE.get(), new Item.Properties()));
 

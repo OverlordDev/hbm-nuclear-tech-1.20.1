@@ -68,6 +68,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * trigger itself stays blocked.</p>
  */
 public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT, com.hbm.port.api.tile.IOverpressurable {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code maxPower}. */
     public static final long MAX_POWER = 1_000L;
     /** {@code maxSulfur}. */

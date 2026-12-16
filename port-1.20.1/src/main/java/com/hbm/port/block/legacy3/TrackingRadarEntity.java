@@ -46,6 +46,13 @@ import net.minecraftforge.common.util.LazyOptional;
  */
 public class TrackingRadarEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, MenuProvider,
         RadioEndpoint.Provider, RadioEndpoint.Interactive {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 5, worldPosition.getY(), worldPosition.getZ() - 5,
+                worldPosition.getX() + 6, worldPosition.getY() + 16, worldPosition.getZ() + 6);
+    }
+
     public static final float SPEED = 0.25F;
     public static final float ACTIVE_ROT = -15F;
     public static final float ACTIVE_LIFT = -45F;

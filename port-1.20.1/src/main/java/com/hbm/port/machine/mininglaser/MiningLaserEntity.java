@@ -81,6 +81,12 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * original item ids up in the registry, so they start working if a later slice ports the items.</p>
  */
 public class MiningLaserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardSender, IEnergyReceiver, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityMachineMiningLaser.maxPower}. */
     public static final long MAX_POWER = 100_000_000L;
     /** {@code TileEntityMachineMiningLaser.consumption}. */

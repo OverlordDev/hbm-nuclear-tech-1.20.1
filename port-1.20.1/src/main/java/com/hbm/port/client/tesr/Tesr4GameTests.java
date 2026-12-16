@@ -131,7 +131,7 @@ public class Tesr4GameTests {
             Map.entry("machine_well", "hbm:block/utility/derrick"),
             Map.entry("geiger", "hbm:block/geiger"));
 
-    private static final List<String> CUBE_FALLBACK_IDS = List.of(
+    private static final List<String> RENDER3_ITEM_IDS = List.of(
             "machine_pumpjack", "machine_large_turbine", "machine_fel", "machine_flare");
 
     @GameTest(template = "empty", batch = "tesr4")
@@ -233,16 +233,17 @@ public class Tesr4GameTests {
                 helper.assertTrue(spec.particle().equals(item.getAsJsonObject("textures").get("particle").getAsString()),
                         "Item model " + id + " particle differs from its spec");
             } else {
-                helper.assertTrue(CUBE_FALLBACK_IDS.contains(id), id + " unexpectedly has no item spec");
-                helper.assertTrue("hbm:block/tesr1_steel_cube".equals(item.get("parent").getAsString()),
+                helper.assertTrue(RENDER3_ITEM_IDS.contains(id), id + " unexpectedly has no item spec");
+                helper.assertTrue("minecraft:builtin/entity".equals(item.get("parent").getAsString()),
                         "Item model " + id + " parent is " + item.get("parent").getAsString());
             }
         }
-        for (String id : CUBE_FALLBACK_IDS) {
+        for (String id : RENDER3_ITEM_IDS) {
             helper.assertTrue(Render4ItemSpecs.forId(id) == null, id + " unexpectedly has an item spec");
             var item = jsonOf("/assets/hbm/models/item/" + id + ".json");
-            helper.assertTrue("hbm:block/tesr1_steel_cube".equals(item.get("parent").getAsString()),
-                    "Item model " + id + " should keep the steel cube fallback");
+            helper.assertTrue(Render3ItemSpecs.forId(id) != null, id + " should have a render3 item spec");
+            helper.assertTrue("minecraft:builtin/entity".equals(item.get("parent").getAsString()),
+                    "Item model " + id + " should be drawn by its render3 spec");
         }
         helper.succeed();
     }
@@ -259,7 +260,7 @@ public class Tesr4GameTests {
             var type = ForgeRegistries.BLOCK_ENTITY_TYPES.getValue(ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, entry.blockEntityId()));
             helper.assertTrue(type != null && type.isValid(state), "Block entity type does not accept " + entry.blockEntityId());
             var item = ForgeRegistries.ITEMS.getValue(ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, entry.blockEntityId()));
-            if (CUBE_FALLBACK_IDS.contains(entry.blockEntityId())) {
+            if (RENDER3_ITEM_IDS.contains(entry.blockEntityId())) {
                 helper.assertTrue(item != null && !(item instanceof Render4BlockItem),
                         "Item " + entry.blockEntityId() + " should not be a Render4BlockItem");
             } else {

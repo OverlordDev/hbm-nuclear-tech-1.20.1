@@ -27,6 +27,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 /** Port of {@code TileEntityMachineOilWell} (the {@code machine_well} utility block) on the {@code TileEntityOilDrillBase} upgrade rules, slots 5-7. */
 final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 10, worldPosition.getZ() + 2);
+    }
+
     /** {@code TileEntityOilDrillBase.upgradeManager} over slots 5-7. */
     public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     final HbmFluidTank oil = new HbmFluidTank(HbmFluids.OIL, 64000);

@@ -68,6 +68,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * the original {@code powerTime}, {@code gas}, {@code isOn} and {@code doesBurn} keys.</p>
  */
 public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyProvider, IFluidCopiable, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityMachineGasFlare.maxPower}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code new FluidTank(Fluids.GAS, 64000)}. */

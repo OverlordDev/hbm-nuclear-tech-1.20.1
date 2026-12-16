@@ -48,6 +48,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * code is not ported, which makes the empty override a no-op in both directions.</p>
  */
 public class OrbusEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IPortManaged, IPersistentNBT {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 2, worldPosition.getY(), worldPosition.getZ() - 2,
+                worldPosition.getX() + 3, worldPosition.getY() + 5, worldPosition.getZ() + 3);
+    }
+
     /** {@code new TileEntityMachineOrbus() -> super(512000)}. */
     public static final int CAPACITY = 512_000;
     public static final int SLOT_IDENTIFIER = 0;

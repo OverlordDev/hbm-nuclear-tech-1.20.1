@@ -41,6 +41,7 @@ public final class OtherRenderers {
             boolean gui = context == ItemDisplayContext.GUI;
             pose.pushPose();
             if (first) {
+                legacyFirstPersonSpace(pose);
                 pose.scale(0.125F, 0.125F, 0.125F);
                 pose.translate(3D, 1D, -3D);
                 pose.mulPose(Axis.YP.rotationDegrees(180F));
@@ -61,6 +62,8 @@ public final class OtherRenderers {
                 pose.scale(0.125F, 0.125F, 0.125F);
                 if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
                         || context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND) {
+                    pose.translate(-3D, -1D, 0.5D);
+                    legacyThirdPersonSpace(pose, context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
                     pose.translate(3D, 1D, -0.5D);
                 }
                 switch (shell) {
@@ -196,10 +199,12 @@ public final class OtherRenderers {
             pose.pushPose();
             switch (context) {
                 case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
+                    legacyThirdPersonSpace(pose, context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
                     pose.translate(0.5D, -0.25D, 0D);
                     pose.scale(0.15F * spec.scale(), 0.15F * spec.scale(), 0.15F * spec.scale());
                 }
                 case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> {
+                    legacyFirstPersonSpace(pose);
                     pose.translate(0.5D, 0.25D, 0D);
                     pose.scale(0.1F * spec.scale(), 0.1F * spec.scale(), 0.1F * spec.scale());
                 }
@@ -270,12 +275,14 @@ public final class OtherRenderers {
             pose.pushPose();
             switch (context) {
                 case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> {
+                    legacyFirstPersonSpace(pose);
                     pose.translate(0.5D, 0.35D, -0.25D);
                     pose.mulPose(Axis.ZP.rotationDegrees(15F));
                     pose.mulPose(Axis.YP.rotationDegrees(80F));
                     pose.scale(0.15F, 0.15F, 0.15F);
                 }
                 case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
+                    legacyThirdPersonSpace(pose, context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
                     pose.scale(0.25F, 0.25F, 0.25F);
                     pose.mulPose(Axis.YP.rotationDegrees(10F));
                     pose.mulPose(Axis.ZP.rotationDegrees(10F));
@@ -312,12 +319,14 @@ public final class OtherRenderers {
             pose.pushPose();
             switch (context) {
                 case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> {
+                    legacyFirstPersonSpace(pose);
                     pose.translate(0.5D, 0.25D, -0.25D);
                     pose.mulPose(Axis.ZP.rotationDegrees(45F));
                     pose.mulPose(Axis.YP.rotationDegrees(80F));
                     pose.scale(0.35F, 0.35F, 0.35F);
                 }
                 case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
+                    legacyThirdPersonSpace(pose, context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
                     pose.scale(-0.375F, -0.375F, -0.375F);
                     pose.mulPose(Axis.YP.rotationDegrees(85F));
                     pose.mulPose(Axis.XP.rotationDegrees(135F));

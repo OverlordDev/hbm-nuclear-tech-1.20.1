@@ -30,6 +30,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * sound is not part of the port's sound assets yet, so it is omitted like the stage 1 audio loops.</p>
  */
 public class FusionBoilerEntity extends BlockEntity implements IFluidStandardTransceiver, IFusionPowerReceiver {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 4, worldPosition.getY(), worldPosition.getZ() - 4,
+                worldPosition.getX() + 5, worldPosition.getY() + 4, worldPosition.getZ() + 5);
+    }
+
     /** {@code new FluidTank(Fluids.WATER, 32_000)}. */
     public static final int WATER_CAPACITY = 32_000;
     /** {@code new FluidTank(Fluids.SUPERHOTSTEAM, 32_000)}. */

@@ -63,7 +63,7 @@ public final class Legacy3Registration {
                     .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_LPW2_ITEM = ITEMS.register("machine_lpw2",
-            () -> new BlockItem(MACHINE_LPW2.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_LPW2.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_CHUNGUS_ITEM = ITEMS.register("machine_chungus",
             () -> new DescBlockItem(MACHINE_CHUNGUS.get(), new Item.Properties(), "block.hbm.machine_chungus.desc"));
     public static final RegistryObject<Item> MACHINE_SATLINK_ITEM = ITEMS.register("machine_satlink",

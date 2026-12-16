@@ -58,6 +58,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * are not ported because those systems or items do not exist in this slice.</p>
  */
 public class MixerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(),
+                worldPosition.getX() + 1, worldPosition.getY() + 3, worldPosition.getZ() + 1);
+    }
+
     /** {@code maxPower = 10_000}. */
     public static final long MAX_POWER = 10_000L;
     /** {@code new FluidTank(Fluids.NONE, 16_000)} twice and {@code 24_000} for the output. */

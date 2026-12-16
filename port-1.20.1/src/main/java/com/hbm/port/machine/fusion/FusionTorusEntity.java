@@ -45,6 +45,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * both original gravity config options default to false outside 528 mode.</p>
  */
 public class FusionTorusEntity extends BlockEntity implements WorldlyContainer, IEnergyReceiver, IFluidStandardTransceiver, net.minecraft.world.MenuProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 8, worldPosition.getY(), worldPosition.getZ() - 8,
+                worldPosition.getX() + 9, worldPosition.getY() + 5, worldPosition.getZ() + 9);
+    }
+
     public static final long MAX_POWER = 10_000_000L;
     public static final int TANK_CAPACITY = 4_000;
     public static final int COOLANT_CAPACITY = 4_000;

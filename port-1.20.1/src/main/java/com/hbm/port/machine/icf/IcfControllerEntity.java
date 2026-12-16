@@ -43,6 +43,13 @@ import net.minecraft.world.phys.AABB;
  */
 public class IcfControllerEntity extends BlockEntity implements IEnergyReceiver, MenuProvider,
         com.hbm.port.config.IConfigurableMachine {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 49.5, worldPosition.getY(), worldPosition.getZ() - 49.5,
+                worldPosition.getX() + 50.5, worldPosition.getY() + 1, worldPosition.getZ() + 50.5);
+    }
+
     /** Synced controller values for {@link IcfControllerMenu} (15-bit halves for the longs). */
     public static final int DATA_COUNT = 11;
     public static final int DATA_ASSEMBLED = 0;

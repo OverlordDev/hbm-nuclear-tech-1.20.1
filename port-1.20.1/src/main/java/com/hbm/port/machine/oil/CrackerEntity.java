@@ -35,6 +35,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code IFluidCopiable} are not ported; the port has no look-overlay or fluid-copy system.</p>
  */
 public class CrackerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable, IPortManaged {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 3, worldPosition.getY(), worldPosition.getZ() - 3,
+                worldPosition.getX() + 4, worldPosition.getY() + 16, worldPosition.getZ() + 4);
+    }
+
     /** {@code new FluidTank(Fluids.BITUMEN, 4000)}. */
     public static final int BITUMEN_CAPACITY = 4_000;
     /** {@code new FluidTank(Fluids.STEAM, 8000)}. */

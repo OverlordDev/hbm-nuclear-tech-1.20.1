@@ -200,10 +200,8 @@ public class Render2GameTests {
         helper.assertTrue(Render2ItemSpecs.forId("machine_rtg") == null, "machine_rtg unexpectedly has a spec");
         helper.assertTrue(Render2ItemSpecs.forId("machine_lpw2") == null, "machine_lpw2 unexpectedly has a spec");
         helper.assertTrue(Render2ItemSpecs.forId("icf_controller") == null, "icf_controller unexpectedly has a spec");
-        helper.assertTrue("hbm:block/tesr1_steel_cube".equals(jsonOf("/assets/hbm/models/item/machine_rtg.json").get("parent").getAsString()),
-                "machine_rtg item should keep the steel cube fallback");
-        helper.assertTrue("hbm:block/tesr1_steel_cube".equals(jsonOf("/assets/hbm/models/item/machine_lpw2.json").get("parent").getAsString()),
-                "machine_lpw2 item should keep the steel cube fallback");
+        helper.assertTrue(Render3ItemSpecs.forId("machine_rtg") != null, "machine_rtg should have a render3 item spec");
+        helper.assertTrue(Render3ItemSpecs.forId("machine_lpw2") != null, "machine_lpw2 should have a render3 item spec");
         helper.assertTrue("hbm:block/turret_rust_cube".equals(jsonOf("/assets/hbm/models/item/turret_sentry_damaged.json").get("parent").getAsString()),
                 "turret_sentry_damaged item should keep the rust cube model");
         // BER block models are the empty TESR model.

@@ -58,7 +58,7 @@ public final class KeyForgeMiscRegistration {
     public static final RegistryObject<Item> MACHINE_MICROWAVE_ITEM = ITEMS.register("machine_microwave",
             () -> new Render2BlockItem(MACHINE_MICROWAVE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_RTG_ITEM = ITEMS.register("machine_rtg",
-            () -> new BlockItem(MACHINE_RTG.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_RTG.get(), new Item.Properties()));
 
     /** {@code ModItems.key}: stack size 1, the original pin-carrying key. */
     public static final RegistryObject<Item> KEY = ITEMS.register("key",

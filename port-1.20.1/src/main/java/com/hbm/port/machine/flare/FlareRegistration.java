@@ -4,7 +4,6 @@ import com.hbm.port.HbmPort;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -39,7 +38,7 @@ public final class FlareRegistration {
             () -> new FlarePartBlock(BlockBehaviour.Properties.of().strength(5.0F, 100.0F)
                     .sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> MACHINE_FLARE_ITEM = ITEMS.register("machine_flare",
-            () -> new BlockItem(MACHINE_FLARE.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_FLARE.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<FlareEntity>> MACHINE_FLARE_ENTITY = BLOCK_ENTITIES.register("machine_flare",
             () -> BlockEntityType.Builder.of(FlareEntity::new, MACHINE_FLARE.get()).build(null));

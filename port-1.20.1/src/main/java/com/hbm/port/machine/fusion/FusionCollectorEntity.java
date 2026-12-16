@@ -16,6 +16,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code IFusionPowerReceiver} either, which is why the collector is not one.</p>
  */
 public class FusionCollectorEntity extends BlockEntity implements FusionTorusEntity.IFusionCollectorBonus {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 2, worldPosition.getY(), worldPosition.getZ() - 2,
+                worldPosition.getX() + 3, worldPosition.getY() + 4, worldPosition.getZ() + 3);
+    }
+
     public FusionCollectorEntity(BlockPos pos, BlockState state) {
         super(FusionStage2Registration.FUSION_COLLECTOR_ENTITY.get(), pos, state);
     }

@@ -57,6 +57,15 @@ public final class ClientItems1 {
         consumer.accept(new IClientItemExtensions() {
             private BlockEntityWithoutLevelRenderer renderer;
 
+            /** The original set {@code aimedBow} on the player model for every held gun. */
+            @Override
+            public net.minecraft.client.model.HumanoidModel.ArmPose getArmPose(
+                    net.minecraft.world.entity.LivingEntity entity, net.minecraft.world.InteractionHand hand,
+                    net.minecraft.world.item.ItemStack stack) {
+                return item instanceof com.hbm.port.weapon.ItemGunBase
+                        ? net.minecraft.client.model.HumanoidModel.ArmPose.BOW_AND_ARROW : null;
+            }
+
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 if (this.renderer == null) {

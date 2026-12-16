@@ -171,9 +171,8 @@ public class ClientTesr1GameTests {
                     "Block model " + blockId + " still uses placeholder parent " + blockParent);
             String itemParent = parentOf("/assets/hbm/models/item/" + itemId + ".json");
             // Render2 replaced the cube fallback with the original BEWLR item form for every
-            // covered machine; machine_rtg and machine_lpw2 had no original item renderer.
-            String expectedItemParent = (blockId.equals("machine_rtg") || blockId.equals("machine_lpw2"))
-                    ? "hbm:block/tesr1_steel_cube" : "minecraft:builtin/entity";
+            // covered machine; machine_rtg and machine_lpw2 get theirs from the render3 specs.
+            String expectedItemParent = "minecraft:builtin/entity";
             helper.assertTrue(expectedItemParent.equals(itemParent),
                     "Item model " + itemId + " parent is " + itemParent + ", expected " + expectedItemParent);
         }

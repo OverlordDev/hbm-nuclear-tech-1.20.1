@@ -54,6 +54,13 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class RadiolysisEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
         IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable, IPortManaged, IInfoProviderEC {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 3, worldPosition.getZ() + 2);
+    }
+
     /** {@code CompatEnergyControl.D_OUTPUT_HE}. */
     public static final String INFO_OUTPUT_HE = "output";
     /** {@code maxPower = 1_000_000}. */

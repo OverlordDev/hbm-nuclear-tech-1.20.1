@@ -61,6 +61,13 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class CombustionEngineEntity extends TileEntityMachinePolluting
         implements Container, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 3, worldPosition.getY(), worldPosition.getZ() - 3,
+                worldPosition.getX() + 4, worldPosition.getY() + 2, worldPosition.getZ() + 4);
+    }
+
     /** {@code TileEntityMachineCombustionEngine.maxPower}. */
     public static final long MAX_POWER = 2_500_000L;
     /** {@code new FluidTank(Fluids.DIESEL, 24_000)}. */

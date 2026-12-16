@@ -21,6 +21,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code isConnected} sync follow the original client branch.</p>
  */
 public class FusionKlystronCreativeEntity extends BlockEntity {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 4, worldPosition.getY(), worldPosition.getZ() - 4,
+                worldPosition.getX() + 5, worldPosition.getY() + 5, worldPosition.getZ() + 5);
+    }
+
     public boolean isConnected;
     /** Original client fan animation: {@code fan/prevFan/fanSpeed}. */
     public float fan;

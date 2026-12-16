@@ -44,6 +44,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code spin}.</p>
  */
 public class IndustrialTurbineEntity extends BlockEntity implements IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 3, worldPosition.getY(), worldPosition.getZ() - 3,
+                worldPosition.getX() + 4, worldPosition.getY() + 3, worldPosition.getZ() + 4);
+    }
+
     /** {@code TileEntityMachineIndustrialTurbine.inputTankSize}. */
     public static final int INPUT_CAPACITY = 750_000;
     /** {@code TileEntityMachineIndustrialTurbine.outputTankSize}. */

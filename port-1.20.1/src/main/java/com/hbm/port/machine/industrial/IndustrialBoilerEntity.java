@@ -41,6 +41,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * add the usual {@code _max}, {@code _type} and {@code _p} sub-keys).</p>
  */
 public class IndustrialBoilerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable, IPortManaged {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 5, worldPosition.getZ() + 2);
+    }
+
     /** {@code TileEntityHeatBoilerIndustrial.maxHeat}. */
     public static final int MAX_HEAT = 12_800_000;
     /** {@code TileEntityHeatBoilerIndustrial.diffusion}. */

@@ -64,6 +64,13 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  */
 public class CombinationOvenEntity extends TileEntityMachinePolluting
         implements WorldlyContainer, MenuProvider, IFluidStandardSender, IFluidCopiable, IPortManaged {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 2.125, worldPosition.getZ() + 2);
+    }
+
     /** {@code TileEntityFurnaceCombination.processTime}. */
     public static final int PROCESS_TIME = 20_000;
     /** {@code maxHeat}. */

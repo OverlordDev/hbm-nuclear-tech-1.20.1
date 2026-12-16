@@ -9,7 +9,6 @@ import com.hbm.port.fluid.container.FluidContainerRegistry;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -47,7 +46,7 @@ public final class DieselRegistration {
             () -> new DieselBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F)
                     .sound(SoundType.METAL).requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> MACHINE_DIESEL_ITEM = ITEMS.register("machine_diesel",
-            () -> new BlockItem(MACHINE_DIESEL.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_DIESEL.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<DieselEntity>> MACHINE_DIESEL_ENTITY = BLOCK_ENTITIES.register("machine_diesel",
             () -> BlockEntityType.Builder.of(DieselEntity::new, MACHINE_DIESEL.get()).build(null));
     public static final RegistryObject<MenuType<DieselMenu>> MACHINE_DIESEL_MENU = MENUS.register("machine_diesel",

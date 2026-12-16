@@ -3,7 +3,6 @@ package com.hbm.port.machine.assemblyfactory;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -46,7 +45,7 @@ public final class AssemblyFactoryRegistration {
                     .strength(5.0F, 30.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_ASSEMBLY_FACTORY_ITEM = ITEMS.register("machine_assembly_factory",
-            () -> new BlockItem(MACHINE_ASSEMBLY_FACTORY.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_ASSEMBLY_FACTORY.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<AssemblyFactoryEntity>> MACHINE_ASSEMBLY_FACTORY_ENTITY = BLOCK_ENTITIES.register("machine_assembly_factory",
             () -> BlockEntityType.Builder.of(AssemblyFactoryEntity::new, MACHINE_ASSEMBLY_FACTORY.get()).build(null));

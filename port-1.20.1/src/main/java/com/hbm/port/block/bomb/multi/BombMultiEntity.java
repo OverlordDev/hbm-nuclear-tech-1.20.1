@@ -32,6 +32,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * custom name are unchanged.</p>
  */
 public class BombMultiEntity extends BlockEntity implements Container, MenuProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     private final NonNullList<ItemStack> items = NonNullList.withSize(BombMultiLogic.SLOTS, ItemStack.EMPTY);
     @Nullable
     private String customName;

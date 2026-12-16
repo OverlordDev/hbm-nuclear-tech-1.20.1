@@ -12,6 +12,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * invisible parts are filled.
  */
 public class IcfStructEntity extends BlockEntity {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public IcfStructEntity(BlockPos pos, BlockState state) {
         super(IcfRegistration.ICF_STRUCT_ENTITY.get(), pos, state);
     }

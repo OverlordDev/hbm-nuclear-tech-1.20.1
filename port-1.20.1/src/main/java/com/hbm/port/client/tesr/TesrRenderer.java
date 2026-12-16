@@ -24,6 +24,12 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 abstract class TesrRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
     protected static final int FULL = 15728640;
 
+    /** Multiblock models stay visible when the chunk section holding the core is off screen. */
+    @Override
+    public boolean shouldRenderOffScreen(T entity) {
+        return true;
+    }
+
     @Override
     public int getViewDistance() {
         return 256;

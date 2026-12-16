@@ -54,6 +54,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * casting target is full), the configurable burn module and the client particles/animation.</p>
  */
 public class RotaryFurnaceEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 2, worldPosition.getY(), worldPosition.getZ() - 2,
+                worldPosition.getX() + 3, worldPosition.getY() + 5, worldPosition.getZ() + 3);
+    }
+
     /** {@code super(5, 50)}. */
     public static final int INVENTORY_SIZE = 5;
     /** {@code new FluidTank(Fluids.NONE, 16_000)}, {@code STEAM 12_000}, {@code SPENTSTEAM 120}. */

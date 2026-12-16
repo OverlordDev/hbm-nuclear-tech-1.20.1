@@ -37,6 +37,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * block, which accepts cables and pipes on every face.</p>
  */
 public class FusionKlystronEntity extends BlockEntity implements WorldlyContainer, IEnergyReceiver, IFluidStandardReceiver, net.minecraft.world.MenuProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 4, worldPosition.getY(), worldPosition.getZ() - 4,
+                worldPosition.getX() + 5, worldPosition.getY() + 5, worldPosition.getZ() + 5);
+    }
+
     public static final long MAX_OUTPUT = 1_000_000L;
     public static final int AIR_CONSUMPTION = 2_500;
     public static final int AIR_TANK = AIR_CONSUMPTION * 60;

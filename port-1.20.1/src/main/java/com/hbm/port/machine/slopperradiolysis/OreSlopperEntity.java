@@ -63,6 +63,13 @@ import net.minecraft.world.phys.AABB;
  */
 public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
         IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 3, worldPosition.getY(), worldPosition.getZ() - 3,
+                worldPosition.getX() + 4, worldPosition.getY() + 7, worldPosition.getZ() + 4);
+    }
+
     /** {@code maxPower = 100_000}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code waterUsedBase = 1_000}. */

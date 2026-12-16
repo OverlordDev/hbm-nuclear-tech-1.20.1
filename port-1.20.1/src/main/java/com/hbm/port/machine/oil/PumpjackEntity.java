@@ -68,6 +68,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * battery slot has no item API to charge from yet.</p>
  */
 public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 7, worldPosition.getY(), worldPosition.getZ() - 7,
+                worldPosition.getX() + 8, worldPosition.getY() + 6, worldPosition.getZ() + 8);
+    }
+
     public static final long MAX_POWER = 250_000L;
     public static final int POWER_CONSUMPTION = 200;
     public static final int DELAY = 25;

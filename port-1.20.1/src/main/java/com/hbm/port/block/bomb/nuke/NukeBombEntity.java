@@ -28,6 +28,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * the custom name are unchanged. No ticker exists in the original and none is added.</p>
  */
 public class NukeBombEntity extends BlockEntity implements Container, MenuProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     private final NonNullList<ItemStack> items;
     private final NukeBombKind kind;
     private String customName;

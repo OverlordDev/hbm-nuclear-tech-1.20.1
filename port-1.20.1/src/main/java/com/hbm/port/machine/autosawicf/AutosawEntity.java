@@ -57,6 +57,13 @@ import net.minecraftforge.common.IPlantable;
  * no blade wear to transfer; the fuel is the only consumable.</p>
  */
 public class AutosawEntity extends BlockEntity implements IFluidStandardReceiver, IFluidCopiable, IPortManaged {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 12, worldPosition.getY(), worldPosition.getZ() - 12,
+                worldPosition.getX() + 13, worldPosition.getY() + 10, worldPosition.getZ() + 13);
+    }
+
     public static final int MIN_DIST = 2;
     public static final int MAX_DIST = 9;
     public static final int FELL_HORIZONTAL_RANGE = 10;

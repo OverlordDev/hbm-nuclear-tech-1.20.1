@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/machine_fracking_tower"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

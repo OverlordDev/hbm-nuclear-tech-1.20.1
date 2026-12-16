@@ -217,10 +217,9 @@ public final class Legacy3GameTests {
             // clienttesr1: the four machine blocks are drawn by block entity renderers over an
             // empty block model. Render2 gave chungus/satlink/tracking-radar their original
             // BEWLR item forms (builtin/entity); machine_lpw2 had no original item renderer
-            // and keeps the shared steel cube fallback.
+            // and gets one fitted from its model.
             String expectedItemParent = switch (id) {
-                case "machine_lpw2" -> "hbm:block/tesr1_steel_cube";
-                case "machine_chungus", "machine_satlink", "machine_tracking_radar" -> "minecraft:builtin/entity";
+                case "machine_lpw2", "machine_chungus", "machine_satlink", "machine_tracking_radar" -> "minecraft:builtin/entity";
                 default -> "hbm:block/" + id;
             };
             h.assertTrue(itemModel.get("parent").getAsString().equals(expectedItemParent), id + " item model");

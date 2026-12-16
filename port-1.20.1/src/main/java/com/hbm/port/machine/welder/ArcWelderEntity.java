@@ -57,6 +57,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code IFluidCopiable}.</p>
  */
 public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 3, worldPosition.getZ() + 2);
+    }
+
     /** {@code new FluidTank(Fluids.NONE, 24_000)}. */
     public static final int TANK_CAPACITY = 24_000;
     /** {@code maxPower = 2_000} before the first tick. */

@@ -10,7 +10,6 @@ import com.hbm.port.machine.fel.FelWavelength;
 import com.hbm.port.machine.fel.ItemFelCrystal;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -58,9 +57,9 @@ public final class SilexRegistration {
                     .noOcclusion().noLootTable()));
 
     public static final RegistryObject<Item> MACHINE_FEL_ITEM = ITEMS.register("machine_fel",
-            () -> new BlockItem(MACHINE_FEL.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_FEL.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_SILEX_ITEM = ITEMS.register("machine_silex",
-            () -> new BlockItem(MACHINE_SILEX.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_SILEX.get(), new Item.Properties()));
 
     /** {@code ModItems.laser_crystal_co2} .. {@code laser_crystal_digamma}, stack size 1. */
     public static final RegistryObject<Item> LASER_CRYSTAL_CO2 = crystal("laser_crystal_co2", FelWavelength.IR);

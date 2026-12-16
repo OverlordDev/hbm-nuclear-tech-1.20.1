@@ -80,6 +80,12 @@ import net.minecraft.world.phys.Vec3;
  */
 public class TurbofanEntity extends TileEntityMachinePolluting
         implements Container, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityMachineTurbofan.maxPower}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.KEROSENE, 24000)}. */

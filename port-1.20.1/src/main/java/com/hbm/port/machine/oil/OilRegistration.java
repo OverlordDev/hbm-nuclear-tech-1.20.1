@@ -63,7 +63,7 @@ public final class OilRegistration {
     public static final RegistryObject<Item> ORE_OIL_SAND_ITEM = ITEMS.register("ore_oil_sand",
             () -> new BlockItem(ORE_OIL_SAND.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_PUMPJACK_ITEM = ITEMS.register("machine_pumpjack",
-            () -> new BlockItem(MACHINE_PUMPJACK.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_PUMPJACK.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<PumpjackEntity>> MACHINE_PUMPJACK_ENTITY = BLOCK_ENTITIES.register("machine_pumpjack",
             () -> BlockEntityType.Builder.of(PumpjackEntity::new, MACHINE_PUMPJACK.get()).build(null));

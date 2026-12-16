@@ -54,6 +54,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * which saves only {@code heat}, the three tanks and the items.</p>
  */
 public class IcfReactorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 7.5, worldPosition.getY(), worldPosition.getZ() - 7.5,
+                worldPosition.getX() + 9.5, worldPosition.getY() + 5.5, worldPosition.getZ() + 9.5);
+    }
+
     /** {@code TileEntityICF.maxHeat}. */
     public static final long MAX_HEAT = 1_000_000_000_000L;
     public static final int SODIUM_CAPACITY = 512_000;

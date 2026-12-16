@@ -53,7 +53,7 @@ public final class AnnihilatorRegistration {
                     .strength(5.0F, 100.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_ANNIHILATOR_ITEM = ITEMS.register("machine_annihilator",
-            () -> new BlockItem(MACHINE_ANNIHILATOR.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_ANNIHILATOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_FORCEFIELD_ITEM = ITEMS.register("machine_forcefield",
             () -> new BlockItem(MACHINE_FORCEFIELD.get(), new Item.Properties()));
 

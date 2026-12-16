@@ -61,6 +61,13 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class PyroOvenEntity extends TileEntityMachinePolluting
         implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 3, worldPosition.getY(), worldPosition.getZ() - 3,
+                worldPosition.getX() + 4, worldPosition.getY() + 3.5, worldPosition.getZ() + 4);
+    }
+
     /** {@code maxPower}. */
     public static final long MAX_POWER = 10_000_000L;
     /** {@code consumption}: HE per tick at speed level 0 and power-saving level 0. */

@@ -61,6 +61,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * slots are simply read.</p>
  */
 public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 3, worldPosition.getZ() + 2);
+    }
+
     /** {@code maxPower = 100_000} and {@code BobMathUtil.max(power, maxPower, 100_000)}. */
     public static final long BASE_MAX_POWER = 100_000L;
     /** {@code new FluidTank(Fluids.NONE, 24_000)}. */

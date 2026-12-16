@@ -36,6 +36,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code merge/bombs2/NOTES.md}.</p>
  */
 public class NukeBomb2Entity extends BlockEntity implements Container, MenuProvider, ContainerData {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     private static final int DATA_SIZE = 10;
     private final NonNullList<ItemStack> items;
     private final NukeBomb2Kind kind;

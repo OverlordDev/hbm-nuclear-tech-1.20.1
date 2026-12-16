@@ -1,7 +1,6 @@
 package com.hbm.port.machine.oil;
 
 import com.hbm.port.HbmPort;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -42,7 +41,7 @@ public final class FractionRegistration {
                     .strength(5.0F, 10.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_FRACTION_TOWER_ITEM = ITEMS.register("machine_fraction_tower",
-            () -> new BlockItem(MACHINE_FRACTION_TOWER.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_FRACTION_TOWER.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<FractionTowerEntity>> MACHINE_FRACTION_TOWER_ENTITY = BLOCK_ENTITIES.register("machine_fraction_tower",
             () -> BlockEntityType.Builder.of(FractionTowerEntity::new, MACHINE_FRACTION_TOWER.get()).build(null));

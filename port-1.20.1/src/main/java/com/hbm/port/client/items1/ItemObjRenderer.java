@@ -46,6 +46,48 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
         pose.scale(1F / 16F, -1F / 16F, 1F / 16F);
     }
 
+    /**
+     * Moves the pose from the 1.20.1 third-person hand into the space a 1.7.10
+     * {@code IItemRenderer} got for {@code EQUIPPED}: the player renderer's flat-item transform
+     * followed by Forge's {@code renderEquippedItem}.
+     */
+    protected static void legacyThirdPersonSpace(PoseStack pose, boolean left) {
+        float side = left ? -1F : 1F;
+        pose.translate(0.5D, 0.5D, 0.5D);
+        pose.translate(-side / 16D, -0.125D, 0.625D);
+        pose.mulPose(Axis.YP.rotationDegrees(-180F));
+        pose.mulPose(Axis.XP.rotationDegrees(90F));
+        pose.translate(-side / 16D, 0.4375D, 0.0625D);
+        pose.translate(0.25D, 0.1875D, -0.1875D);
+        pose.scale(0.375F, 0.375F, 0.375F);
+        pose.mulPose(Axis.ZP.rotationDegrees(60F));
+        pose.mulPose(Axis.XP.rotationDegrees(-90F));
+        pose.mulPose(Axis.ZP.rotationDegrees(20F));
+        legacyEquippedItem(pose);
+    }
+
+    /** The same for {@code EQUIPPED_FIRST_PERSON}. */
+    protected static void legacyFirstPersonSpace(PoseStack pose) {
+        pose.translate(0.5D, 0.5D, 0.5D);
+        pose.mulPose(Axis.YP.rotationDegrees(45F));
+        pose.scale(0.4F, 0.4F, 0.4F);
+        legacyEquippedItem(pose);
+    }
+
+    private static void legacyEquippedItem(PoseStack pose) {
+        pose.translate(0D, -0.3D, 0D);
+        pose.scale(1.5F, 1.5F, 1.5F);
+        pose.mulPose(Axis.YP.rotationDegrees(50F));
+        pose.mulPose(Axis.ZP.rotationDegrees(335F));
+        pose.translate(-0.9375D, -0.0625D, 0D);
+    }
+
+    /** Undoes the resting hand offset: the original guns were placed in camera space. */
+    protected static void cameraSpace(PoseStack pose, boolean left) {
+        pose.translate(0.5D, 0.5D, 0.5D);
+        pose.translate(left ? 0.56D : -0.56D, 0.52D, 0.72D);
+    }
+
     /** Generated-model style sprite quad (front and back faces) used as the no-mesh fallback. */
     protected static void drawSprite(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture,
             int light, int overlay) {
@@ -202,6 +244,7 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 return;
             }
             // Original setupTransformsAndRender yaw (its projection/viewbob/sway are dropped).
+            cameraSpace(pose, left);
             pose.mulPose(Axis.YP.rotationDegrees(180F));
             pose.translate(0D, 0D, spec.fpZ);
             boolean aiming = ItemGunBase.getIsAiming(stack);
@@ -223,6 +266,7 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 return;
             }
             boolean akimboLeft = left && spec.akimbo;
+            legacyThirdPersonSpace(pose, left);
             pose.scale(0.125F, 0.125F, 0.125F);
             pose.mulPose(Axis.ZP.rotationDegrees(15F));
             pose.mulPose(Axis.YP.rotationDegrees(12.5F));
@@ -275,12 +319,14 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
         private void fireExt(ItemDisplayContext context, PoseStack pose) {
             switch (context) {
                 case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND -> {
+                    legacyFirstPersonSpace(pose);
                     pose.mulPose(Axis.ZP.rotationDegrees(25F));
                     pose.translate(0.5D, -0.5D, -0.5D);
                     pose.mulPose(Axis.YP.rotationDegrees(80F));
                     pose.scale(0.35F, 0.35F, 0.35F);
                 }
                 case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
+                    legacyThirdPersonSpace(pose, context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
                     pose.scale(0.5F, 0.5F, 0.5F);
                     pose.mulPose(Axis.ZP.rotationDegrees(20F));
                     pose.mulPose(new org.joml.Quaternionf().rotationAxis(

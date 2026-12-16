@@ -3,7 +3,6 @@ package com.hbm.port.machine.zirnox;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -40,7 +39,7 @@ public final class ZirnoxRegistration {
                     .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_ZIRNOX_ITEM = ITEMS.register("machine_zirnox",
-            () -> new BlockItem(MACHINE_ZIRNOX.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_ZIRNOX.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<ZirnoxEntity>> MACHINE_ZIRNOX_ENTITY = BLOCK_ENTITIES.register("machine_zirnox",
             () -> BlockEntityType.Builder.of(ZirnoxEntity::new, MACHINE_ZIRNOX.get()).build(null));

@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/machine_assembly_factory"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

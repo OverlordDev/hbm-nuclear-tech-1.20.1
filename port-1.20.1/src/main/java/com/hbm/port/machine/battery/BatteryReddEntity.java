@@ -40,6 +40,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * NBT as the original {@code power} byte array.</p>
  */
 public class BatteryReddEntity extends BlockEntity implements IEnergyProvider, IEnergyReceiver, WorldlyContainer, MenuProvider, IPersistentNBT {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 4, worldPosition.getY(), worldPosition.getZ() - 4,
+                worldPosition.getX() + 5, worldPosition.getY() + 10, worldPosition.getZ() + 5);
+    }
+
     public static final int MODE_INPUT = 0;
     public static final int MODE_BUFFER = 1;
     public static final int MODE_OUTPUT = 2;

@@ -28,6 +28,12 @@ import net.minecraftforge.common.util.LazyOptional;
  * complete.
  */
 public class ChungusEntity extends BlockEntity implements IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityChungus.inputTankSize}. */
     public static final int INPUT_TANK_SIZE = 1_000_000_000;
     /** {@code TileEntityChungus.outputTankSize}. */

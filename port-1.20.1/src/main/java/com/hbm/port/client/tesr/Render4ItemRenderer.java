@@ -41,11 +41,13 @@ final class Render4ItemRenderer extends ItemObjRenderer {
                 for (Object step : this.spec.inv()) applyOp(pose, (Render4ItemSpecs.Op) step, true);
             }
             case FIRST_PERSON_RIGHT_HAND, FIRST_PERSON_LEFT_HAND, HEAD -> {
+                if (context != ItemDisplayContext.HEAD) legacyFirstPersonSpace(pose);
                 pose.translate(0.5, 0.25, 0);
                 pose.scale(0.25F, 0.25F, 0.25F);
                 pose.mulPose(Axis.YP.rotationDegrees(90F));
             }
             case THIRD_PERSON_RIGHT_HAND, THIRD_PERSON_LEFT_HAND -> {
+                legacyThirdPersonSpace(pose, context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND);
                 pose.translate(0.5, 0.25, 0);
                 pose.scale(0.25F, 0.25F, 0.25F);
             }

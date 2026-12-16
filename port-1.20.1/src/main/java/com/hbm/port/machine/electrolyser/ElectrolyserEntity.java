@@ -69,6 +69,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * GUI screen; the metal buffers are synced through {@code ContainerData} instead.</p>
  */
 public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 5, worldPosition.getY(), worldPosition.getZ() - 5,
+                worldPosition.getX() + 6, worldPosition.getY() + 4, worldPosition.getZ() + 6);
+    }
+
     /** {@code maxPower}. */
     public static final long MAX_POWER = 20_000_000L;
     /** {@code usageOreBase} and {@code usageFluidBase}. */

@@ -22,6 +22,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code centerY + 6}.</p>
  */
 public class RbmkCraneConsoleEntity extends RbmkPanelEntity {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public static final double SPEED = 0.05D;
 
     public int centerX;

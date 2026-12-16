@@ -57,6 +57,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * cube; and the upgrade info panel/energy-control hooks are not ported.</p>
  */
 public class SolidifierEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 4, worldPosition.getZ() + 2);
+    }
+
     /** {@code maxPower}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code usageBase}. */

@@ -74,6 +74,12 @@ import net.minecraftforge.common.util.FakePlayer;
  * {@code merge/turrets2/NOTES.md}.</p>
  */
 public abstract class TurretEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, RadioEndpoint.Interactive, ComputerPeripheral {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public static final int SLOT_CHIP = 0;
     public static final int SLOT_AMMO_FIRST = 1;
     public static final int SLOT_AMMO_LAST = 9;

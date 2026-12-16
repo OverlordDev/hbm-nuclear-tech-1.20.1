@@ -3,7 +3,6 @@ package com.hbm.port.machine.oil;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -43,7 +42,7 @@ public final class RefineryRegistration {
                     .strength(5.0F, 20.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_REFINERY_ITEM = ITEMS.register("machine_refinery",
-            () -> new BlockItem(MACHINE_REFINERY.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_REFINERY.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<RefineryEntity>> MACHINE_REFINERY_ENTITY = BLOCK_ENTITIES.register("machine_refinery",
             () -> BlockEntityType.Builder.of(RefineryEntity::new, MACHINE_REFINERY.get()).build(null));

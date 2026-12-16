@@ -54,6 +54,12 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * buttons through {@link #handleButtonPacket}.</p>
  */
 public class MicrowaveEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver, ComputerPeripheral {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public static final long MAX_POWER = 50_000L;
     public static final int CONSUMPTION = 50;
     public static final int MAX_TIME = 300;

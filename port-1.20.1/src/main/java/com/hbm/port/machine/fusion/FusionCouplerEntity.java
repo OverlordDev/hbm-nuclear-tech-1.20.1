@@ -21,6 +21,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * offsets; see {@link FusionMachineBlock#lateralNode}.</p>
  */
 public class FusionCouplerEntity extends BlockEntity implements IFusionPowerReceiver {
+    /** The model reaches outside the core cell; box as in the 1.7.10 tile entity. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.getX() - 1, worldPosition.getY(), worldPosition.getZ() - 1,
+                worldPosition.getX() + 2, worldPosition.getY() + 4, worldPosition.getZ() + 2);
+    }
+
     public FusionCouplerEntity(BlockPos pos, BlockState state) {
         super(FusionStage2Registration.FUSION_COUPLER_ENTITY.get(), pos, state);
     }
