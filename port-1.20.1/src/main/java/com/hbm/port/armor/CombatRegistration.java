@@ -17,9 +17,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Item.Properties;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -31,12 +28,10 @@ import net.minecraftforge.registries.RegistryObject;
  * {@code asbestos_1}/{@code asbestos_2}), and the three armor mods the original mask/cladding
  * hooks use ({@code attachment_mask}, {@code attachment_mask_mono}, {@code cladding_iron}).
  *
- * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus; {@link #onConstruct} also
- * self-registers from {@code FMLConstructModEvent} and the guard makes the second call a no-op.
- * The combat2 slice adds the {@code jackt}/{@code jackt2} chestplates ({@code ModArmor} on the
- * steel material, slot 1) and registers the explosion packet channel.</p>
+ * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus. The combat2 slice adds
+ * the {@code jackt}/{@code jackt2} chestplates ({@code ModArmor} on the steel material, slot 1)
+ * and registers the explosion packet channel.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class CombatRegistration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final DeferredRegister<MobEffect> EFFECTS =
@@ -96,12 +91,6 @@ public final class CombatRegistration {
         EFFECTS.register(modBus);
         modBus.addListener(CombatRegistration::addCreativeItems);
         CombatNetwork.register();
-    }
-
-    /** Self-registration for isolated worktrees; the HbmPort merge call stays a guarded no-op. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     public static Item item(String name) {

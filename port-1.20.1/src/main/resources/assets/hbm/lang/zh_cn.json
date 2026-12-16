@@ -4487,5 +4487,16 @@
   "gui.hbm.icf_controller.laser_length": "Laser length: %s",
   "gui.hbm.icf_controller.not_assembled": "Not assembled",
   "gui.hbm.icf_controller.ports": "Ports: %s",
-  "gui.hbm.icf_controller.power": "Power: %s / %s HE"
+  "gui.hbm.icf_controller.power": "Power: %s / %s HE",
+  "armorMod.all": "所有",
+  "armorMod.applicableTo": "适用于：",
+  "armorMod.boots": "靴子",
+  "armorMod.chestplates": "胸甲",
+  "armorMod.helmets": "头盔",
+  "armorMod.leggings": "护腿",
+  "death.attack.microwave": "%1s 因微波辐射爆炸",
+  "death.attack.plasma": "%1$s 被 %2$s 烧死",
+  "death.attack.subatomic": "%1$s 的原子已被 %2$s 销毁.",
+  "item.hbm.jackt": "时尚防弹夹克",
+  "item.hbm.jackt2": "时尚防弹夹克2：东京漂移"
 }

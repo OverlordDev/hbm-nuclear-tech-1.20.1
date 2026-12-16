@@ -4488,5 +4488,16 @@
   "gui.hbm.icf_controller.laser_length": "Laser length: %s",
   "gui.hbm.icf_controller.not_assembled": "Not assembled",
   "gui.hbm.icf_controller.ports": "Ports: %s",
-  "gui.hbm.icf_controller.power": "Power: %s / %s HE"
+  "gui.hbm.icf_controller.power": "Power: %s / %s HE",
+  "armorMod.all": "All",
+  "armorMod.applicableTo": "Applicable To:",
+  "armorMod.boots": "Boots",
+  "armorMod.chestplates": "Chestplates",
+  "armorMod.helmets": "Helmets",
+  "armorMod.leggings": "Leggings",
+  "death.attack.microwave": "%1$s was exploded by microwave radiation.",
+  "death.attack.plasma": "%1$s was immolated by %2$s.",
+  "death.attack.subatomic": "%1$s's atoms have been destroyed by %2$s.",
+  "item.hbm.jackt": "Damn Stylish Ballistic Jacket",
+  "item.hbm.jackt2": "Damn Stylish Ballistic Jacket 2: Tokyo Drift"
 }

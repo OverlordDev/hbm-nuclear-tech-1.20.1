@@ -4380,5 +4380,16 @@
   "gui.hbm.icf_controller.laser_length": "Laser length: %s",
   "gui.hbm.icf_controller.not_assembled": "Not assembled",
   "gui.hbm.icf_controller.ports": "Ports: %s",
-  "gui.hbm.icf_controller.power": "Power: %s / %s HE"
+  "gui.hbm.icf_controller.power": "Power: %s / %s HE",
+  "armorMod.all": "Alle",
+  "armorMod.applicableTo": "Anwendbar an:",
+  "armorMod.boots": "Stiefel",
+  "armorMod.chestplates": "Brustplatten",
+  "armorMod.helmets": "Helme",
+  "armorMod.leggings": "Beinschienen",
+  "death.attack.microwave": "%1$s explodierte wegen Mikrowellenstrahlung.",
+  "death.attack.plasma": "%1$s wurde von %2$s eingeäschert.",
+  "death.attack.subatomic": "%1$s's Atome wurden von %2$s vernichtet.",
+  "item.hbm.jackt": "Verdammt stylische Kugeljacke",
+  "item.hbm.jackt2": "Verdammt stylische Kugeljacke 2: Tokyo Drift"
 }
