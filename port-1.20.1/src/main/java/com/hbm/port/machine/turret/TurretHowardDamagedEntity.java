@@ -1,5 +1,7 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.config.HbmConfig;
+
 import com.hbm.port.weapon.Guns8Registration;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
@@ -43,7 +45,7 @@ public class TurretHowardDamagedEntity extends TurretHowardEntity {
         this.timer++;
         if (this.tPos == null || this.timer % 4 != 0) return;
 
-        if (this.level.random.nextInt(100) + 1 <= CIWS_HITRATE * 0.5 && this.target != null) {
+        if (this.level.random.nextInt(100) + 1 <= HbmConfig.ciwsAccuracy() * 0.5 && this.target != null) {
             this.attackIgnoreIFrame(this.target, this.level.damageSources().generic(),
                     this.getBaseDamage() + this.level.random.nextInt(2));
         }

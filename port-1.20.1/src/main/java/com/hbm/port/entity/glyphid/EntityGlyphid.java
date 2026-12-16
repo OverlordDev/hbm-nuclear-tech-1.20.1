@@ -54,6 +54,7 @@ import com.hbm.port.explosion.BlockAllocatorGlyphidDig;
 import com.hbm.port.explosion.BlockProcessorStandard;
 import com.hbm.port.explosion.ExplosionVNT;
 import com.hbm.port.item.food.FoodRegistration;
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.pollution.PollutionHandler;
 
 /**
@@ -408,9 +409,9 @@ public class EntityGlyphid extends Monster implements IResistanceProvider {
     }
 
     public boolean useExtendedTargeting() {
-        return GlyphidConfig.RAMPANT_EXTENDED_TARGETING
+        return HbmConfig.rampantExtendedTargeting()
                 || PollutionHandler.getPollution(this.level(), Mth.floor(getX()), Mth.floor(getY()),
-                        Mth.floor(getZ()), PollutionType.SOOT) >= GlyphidConfig.TARGETING_THRESHOLD;
+                        Mth.floor(getZ()), PollutionType.SOOT) >= HbmConfig.targetingThreshold();
     }
 
     /** {@code onBlinded}: drop the target and the path. */
@@ -420,7 +421,7 @@ public class EntityGlyphid extends Monster implements IResistanceProvider {
     }
 
     protected boolean canDig() {
-        return GlyphidConfig.RAMPANT_DIG;
+        return HbmConfig.rampantDig();
     }
 
     /** {@code dropFewItems}: half of all glyphids carry their meat, grilled when burning. */

@@ -4,7 +4,10 @@ package com.hbm.port.nuke;
  * Compile-time replacement for the nuclear part of {@code com.hbm.config.BombConfig}. As with the
  * other ported config slices the original Forge configuration values are kept as constants; only
  * the entries the MK5 explosion, the fallout rain and the tier 4 warheads read are carried over,
- * with the exact 1.7.10 defaults.
+ * with the exact 1.7.10 defaults. Since the config1 slice the runtime-evaluated reads (MK5
+ * budget, fallout range/delay, second-stage bomb radii, MK3 blast speed) go through
+ * {@code com.hbm.port.config.HbmConfig}; the enum-captured radii ({@code NukeBombKind},
+ * {@code Missile4Type}) keep these constants, matching their registration-time capture.
  *
  * <p>The radius table is the original {@code BombConfig} default column. The tier 4 warheads use
  * {@link #MISSILE_RADIUS} (100) and, for the thermonuclear missile, {@code MISSILE_RADIUS * 2}

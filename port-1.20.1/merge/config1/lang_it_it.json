@@ -1,0 +1,11 @@
+{
+    "config.hbm.enable_mycelium_spread": "Abilita la diffusione del micelio",
+    "config.hbm.enable_expensive_mode": "Abilita la modalità costosa",
+    "config.hbm.enable528_mode": "Abilita la modalità 528",
+    "config.hbm.scale_rtg_power": "Scala la potenza RTG",
+    "config.hbm.do_rtgs_decay": "Gli RTG decadono",
+    "config.hbm.enable_hives": "Abilita gli alveari glifidi",
+    "config.hbm.hive_spawn": "Spawn alveari (chunk per alveare)",
+    "config.hbm.rampant_mode": "Modalità Rampant",
+    "config.hbm.pollution_mult": "Moltiplicatore di inquinamento"
+}

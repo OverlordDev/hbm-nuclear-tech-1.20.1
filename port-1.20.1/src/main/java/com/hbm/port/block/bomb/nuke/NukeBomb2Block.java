@@ -1,6 +1,7 @@
 package com.hbm.port.block.bomb.nuke;
 
 import com.hbm.port.block.bomb.BombBlock;
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.nuke.NukeConfig;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -121,11 +122,11 @@ public class NukeBomb2Block extends BaseEntityBlock implements BombBlock {
         }
         if (this.kind == NukeBomb2Kind.TSAR) {
             if (bomb.isFilled()) {
-                this.detonate(level, pos, bomb, NukeConfig.TSAR_RADIUS);
+                this.detonate(level, pos, bomb, HbmConfig.tsarRadius());
                 return BombReturnCode.DETONATED;
             }
             if (bomb.isReady()) {
-                this.detonate(level, pos, bomb, NukeConfig.MAN_RADIUS);
+                this.detonate(level, pos, bomb, HbmConfig.manRadius());
                 return BombReturnCode.DETONATED;
             }
             return BombReturnCode.ERROR_MISSING_COMPONENT;

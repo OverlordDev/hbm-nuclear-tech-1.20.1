@@ -1,5 +1,6 @@
 package com.hbm.port.entity.glyphid;
 
+import com.hbm.port.config.HbmConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -56,7 +57,7 @@ public class EntityGlyphidScout extends EntityGlyphid {
     int scoutingRange = 45;
     int minDistanceToHive = 8;
     boolean useLargeHive;
-    float largeHiveChance = GlyphidConfig.LARGE_HIVE_CHANCE;
+    float largeHiveChance = HbmConfig.largeHiveChance();
 
     public EntityGlyphidScout(EntityType<? extends EntityGlyphidScout> type, Level level) {
         super(type, level);

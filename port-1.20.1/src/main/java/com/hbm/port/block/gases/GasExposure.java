@@ -1,5 +1,6 @@
 package com.hbm.port.block.gases;
 
+import com.hbm.port.config.HbmConfig;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -23,8 +24,9 @@ import net.minecraftforge.common.util.LazyOptional;
  * counter to 0 and deals 1000 bypassing {@code asbestos} damage; {@code maxBlacklung =
  * 2 * 60 * 60 * 20 = 144000}, reaching it resets to 0 and deals 1000 bypassing
  * {@code blacklung} damage. Both counters are unbounded below the threshold, like the original.
- * The original {@code RadiationConfig.disableAsbestos}/{@code disableCoal} switches are kept as
- * constants (both false) like the rest of the ported radiation config.</p>
+ * The original {@code RadiationConfig.disableAsbestos}/{@code disableCoal} switches are now read
+ * from {@code HbmConfig} (both default false); the {@code DISABLE_*} constants keep the original
+ * defaults for callers that reference them.</p>
  *
  * <p>1.20.1 substitutions: the capability is attached to every living entity under
  * {@code hbm:gas_exposure}; the original {@code PlayerInformPacket} gas-hazard overlay
@@ -40,6 +42,12 @@ public final class GasExposure implements ICapabilitySerializable<CompoundTag> {
     public static final boolean DISABLE_ASBESTOS = false;
     public static final boolean DISABLE_COAL = false;
 
+    /** {@code RadiationConfig.disableAsbestos} from the central config (default false). */
+    public static boolean asbestosDisabled() { return DISABLE_ASBESTOS || HbmConfig.disableAsbestos(); }
+
+    /** {@code RadiationConfig.disableCoal} from the central config (default false). */
+    public static boolean coalDisabled() { return DISABLE_COAL || HbmConfig.disableCoal(); }
+
     public static final Capability<GasExposure> CAPABILITY =
             CapabilityManager.get(new CapabilityToken<>() { });
 
@@ -54,14 +62,14 @@ public final class GasExposure implements ICapabilitySerializable<CompoundTag> {
 
     /** {@code HbmLivingProps.getAsbestos}. */
     public static int getAsbestos(LivingEntity entity) {
-        if (DISABLE_ASBESTOS) return 0;
+        if (asbestosDisabled()) return 0;
         GasExposure data = get(entity);
         return data == null ? 0 : data.asbestos;
     }
 
     /** {@code HbmLivingProps.setAsbestos}: threshold resets to 0 and deals 1000 damage. */
     public static void setAsbestos(LivingEntity entity, int amount) {
-        if (DISABLE_ASBESTOS) return;
+        if (asbestosDisabled()) return;
         GasExposure data = get(entity);
         if (data == null) return;
         data.asbestos = amount;
@@ -73,7 +81,7 @@ public final class GasExposure implements ICapabilitySerializable<CompoundTag> {
 
     /** {@code HbmLivingProps.incrementAsbestos}. */
     public static void incrementAsbestos(LivingEntity entity, int amount) {
-        if (DISABLE_ASBESTOS) return;
+        if (asbestosDisabled()) return;
         setAsbestos(entity, getAsbestos(entity) + amount);
         if (entity instanceof ServerPlayer player) {
             player.displayClientMessage(Component.translatable("info.asbestos").withStyle(ChatFormatting.RED), true);
@@ -82,14 +90,14 @@ public final class GasExposure implements ICapabilitySerializable<CompoundTag> {
 
     /** {@code HbmLivingProps.getBlackLung}. */
     public static int getBlackLung(LivingEntity entity) {
-        if (DISABLE_COAL) return 0;
+        if (coalDisabled()) return 0;
         GasExposure data = get(entity);
         return data == null ? 0 : data.blacklung;
     }
 
     /** {@code HbmLivingProps.setBlackLung}: threshold resets to 0 and deals 1000 damage. */
     public static void setBlackLung(LivingEntity entity, int amount) {
-        if (DISABLE_COAL) return;
+        if (coalDisabled()) return;
         GasExposure data = get(entity);
         if (data == null) return;
         data.blacklung = amount;
@@ -101,7 +109,7 @@ public final class GasExposure implements ICapabilitySerializable<CompoundTag> {
 
     /** {@code HbmLivingProps.incrementBlackLung}. */
     public static void incrementBlackLung(LivingEntity entity, int amount) {
-        if (DISABLE_COAL) return;
+        if (coalDisabled()) return;
         setBlackLung(entity, getBlackLung(entity) + amount);
         if (entity instanceof ServerPlayer player) {
             player.displayClientMessage(Component.translatable("info.coaldust").withStyle(ChatFormatting.RED), true);

@@ -55,7 +55,7 @@ class Channel extends Graphite implements ISpecialToolable {
         }
         @Override public boolean hasAnalogOutputSignal(BlockState s) { return kind == Kind.FUEL; }
         @Override public int getAnalogOutputSignal(BlockState s, Level l, BlockPos p) {
-            return l.getBlockEntity(p) instanceof LegacyEntity e ? net.minecraft.util.Mth.clamp(e.progress * 15 / (LegacyEntity.LIFE - 1000), 0, 15) : 0;
+            return l.getBlockEntity(p) instanceof LegacyEntity e ? net.minecraft.util.Mth.clamp(e.progress * 15 / (LegacyEntity.life() - 1000), 0, 15) : 0;
         }
     }
 
@@ -114,7 +114,7 @@ class Channel extends Graphite implements ISpecialToolable {
                 && l.getBlockEntity(p) instanceof LegacyEntity e) {
             player.sendSystemMessage(Component.literal("CP1 FUEL ASSEMBLY " + p.getX() + " " + p.getY() + " " + p.getZ()).withStyle(ChatFormatting.GOLD));
             if (kind == Kind.FUEL) info(player, "HEAT: " + e.heat + "/1000");
-            if (fuel) info(player, "DEPLETION: " + e.progress + "/" + (kind == Kind.FUEL ? LegacyEntity.LIFE : LegacyEntity.LITHIUM));
+            if (fuel) info(player, "DEPLETION: " + e.progress + "/" + (kind == Kind.FUEL ? LegacyEntity.life() : LegacyEntity.lithiumLife()));
             info(player, "FLUX: " + e.lastNeutrons + (detector ? "/" + e.maxNeutrons : ""));
             if (kind == Kind.FUEL && (m & 8) != 0) player.sendSystemMessage(Component.literal("PU-239 RICH").withStyle(ChatFormatting.DARK_GREEN));
         } else if (screw && d.ordinal() / 2 == (m & 3)) {

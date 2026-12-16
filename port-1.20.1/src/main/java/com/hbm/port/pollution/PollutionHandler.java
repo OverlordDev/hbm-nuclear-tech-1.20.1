@@ -1,6 +1,7 @@
 package com.hbm.port.pollution;
 
 import com.hbm.port.api.fluid.trait.PollutionType;
+import com.hbm.port.config.HbmConfig;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.core.BlockPos;
@@ -26,9 +27,12 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * {@code DimensionDataStorage} entry per dimension, so the public API below is per-{@link Level}
  * and the data survives saves exactly where the original file did.</p>
  *
- * <p>The original config toggle {@code RadiationConfig.enablePollution} is
- * {@link PollutionConfig#ENABLE_POLLUTION}. When it is disabled every accessor returns the
- * original zero/null and every writer is a no-op.</p>
+ * <p>The original config toggles {@code RadiationConfig.enablePollution} /
+ * {@code MobConfig.pollutionMult} are read from {@code HbmConfig} ({@code POL_00_enablePollution},
+ * default on; {@code 12.R08_pollutionMult}, runtime default 1, rampant-adjusted). When pollution
+ * is disabled every accessor returns the original zero/null and every writer is a no-op. The
+ * multiplier applies inside {@link #incrementPollution} exactly as in the original, so every
+ * emission path (machines, fluid traits, chimneys) is scaled by it, decrements included.</p>
  */
 public final class PollutionHandler {
     /** Baserate of soot generation for a furnace-equivalent machine per second. */
@@ -50,12 +54,12 @@ public final class PollutionHandler {
     /// WRITERS ///
 
     public static void incrementPollution(Level level, int x, int y, int z, PollutionType type, float amount) {
-        if (!PollutionConfig.ENABLE_POLLUTION) return;
+        if (!HbmConfig.enablePollution()) return;
         PollutionSavedData data = getSavedData(level);
         if (data == null) return;
         PollutionData cell = data.getOrCreate(x >> GRID_SHIFT, z >> GRID_SHIFT);
         cell.pollution[type.ordinal()] = Mth.clamp(
-                cell.pollution[type.ordinal()] + amount * PollutionConfig.POLLUTION_MULTIPLIER,
+                cell.pollution[type.ordinal()] + amount * (float) HbmConfig.pollutionMult(),
                 0F, PollutionConfig.MAX_POLLUTION);
         data.setDirty();
     }
@@ -65,7 +69,7 @@ public final class PollutionHandler {
     }
 
     public static void setPollution(Level level, int x, int y, int z, PollutionType type, float amount) {
-        if (!PollutionConfig.ENABLE_POLLUTION) return;
+        if (!HbmConfig.enablePollution()) return;
         PollutionSavedData data = getSavedData(level);
         if (data == null) return;
         PollutionData cell = data.getOrCreate(x >> GRID_SHIFT, z >> GRID_SHIFT);
@@ -81,7 +85,7 @@ public final class PollutionHandler {
     /// READERS ///
 
     public static float getPollution(Level level, int x, int y, int z, PollutionType type) {
-        if (!PollutionConfig.ENABLE_POLLUTION) return 0F;
+        if (!HbmConfig.enablePollution()) return 0F;
         PollutionSavedData data = getSavedData(level);
         if (data == null) return 0F;
         PollutionData cell = data.getCell(x >> GRID_SHIFT, z >> GRID_SHIFT);
@@ -90,7 +94,7 @@ public final class PollutionHandler {
     }
 
     public static PollutionData getPollutionData(Level level, int x, int y, int z) {
-        if (!PollutionConfig.ENABLE_POLLUTION) return null;
+        if (!HbmConfig.enablePollution()) return null;
         PollutionSavedData data = getSavedData(level);
         if (data == null) return null;
         return data.getCell(x >> GRID_SHIFT, z >> GRID_SHIFT);
@@ -220,7 +224,7 @@ public final class PollutionHandler {
      * applied here. The original hazmat checks use the unported armor hazard API as well.</p>
      */
     public static void applyEntityEffects(LivingEntity entity) {
-        if (!PollutionConfig.ENABLE_POLLUTION || !PollutionConfig.ENABLE_POISON) return;
+        if (!HbmConfig.enablePollution() || !HbmConfig.enablePoison()) return;
         Level level = entity.level();
         if (level.isClientSide) return;
         float poison = getPollution(level, Mth.floor(entity.getX()),

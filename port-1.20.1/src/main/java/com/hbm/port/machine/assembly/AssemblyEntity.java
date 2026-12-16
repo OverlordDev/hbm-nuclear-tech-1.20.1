@@ -179,10 +179,10 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
      */
     private void setupTanks(@Nullable AssemblyRecipe selected) {
         if (selected == null) return;
-        conform(inputTank, selected.inputFluid());
+        conform(inputTank, selected.effectiveInputFluid());
         conform(outputTank, selected.outputFluid());
-        if (selected.inputFluid() != null) {
-            inputTank.changeTankSize(Math.max(Math.max(inputTank.getFill(), selected.inputFluidAmount() * 2), TANK_CAPACITY));
+        if (selected.effectiveInputFluid() != null) {
+            inputTank.changeTankSize(Math.max(Math.max(inputTank.getFill(), selected.effectiveInputFluidAmount() * 2), TANK_CAPACITY));
         }
         if (selected.outputFluid() != null) {
             outputTank.changeTankSize(Math.max(Math.max(outputTank.getFill(), selected.outputFluidAmount() * 2), TANK_CAPACITY));
@@ -224,7 +224,7 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
         for (int i = 0; i < count; i++) {
             if (!selected.matchesInput(i, items.get(SLOT_INPUT + i), true)) return false;
         }
-        return selected.inputFluid() == null || inputTank.getFill() >= selected.inputFluidAmount();
+        return selected.effectiveInputFluid() == null || inputTank.getFill() >= selected.effectiveInputFluidAmount();
     }
 
     private boolean canFitOutput(AssemblyRecipe selected) {
@@ -258,8 +258,8 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
             stack.shrink(selected.count(i));
             if (stack.isEmpty()) items.set(SLOT_INPUT + i, ItemStack.EMPTY);
         }
-        if (selected.inputFluid() != null) {
-            inputTank.setFill(inputTank.getFill() - selected.inputFluidAmount());
+        if (selected.effectiveInputFluid() != null) {
+            inputTank.setFill(inputTank.getFill() - selected.effectiveInputFluidAmount());
         }
     }
 

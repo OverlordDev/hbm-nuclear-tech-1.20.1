@@ -1,5 +1,6 @@
 package com.hbm.port.block.bomb.nuke;
 
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.nuke.NukeEffects;
 import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.radiation.RadiationContamination;
@@ -53,7 +54,7 @@ public class NukeMK3Explosion extends Entity {
     /** {@code destructionRange}. */
     public int destructionRange;
     /** {@code speed}: columns processed per tick; {@code BombConfig.blastSpeed} on spawn. */
-    public int speed = 1024;
+    public int speed = HbmConfig.blastSpeed();
     /** {@code extType}. */
     public int extType = TYPE_FLEIJA;
     /** {@code coefficient}/{@code coefficient2}: both 1 for the warheads in this slice. */
@@ -253,7 +254,7 @@ public class NukeMK3Explosion extends Entity {
     protected void readAdditionalSaveData(CompoundTag tag) {
         this.age = tag.getInt("age");
         this.destructionRange = tag.getInt("destructionRange");
-        this.speed = tag.contains("speed") ? tag.getInt("speed") : 1024;
+        this.speed = tag.contains("speed") ? tag.getInt("speed") : HbmConfig.blastSpeed();
         this.coefficient = tag.getFloat("coefficient");
         this.coefficient2 = tag.getFloat("coefficient2");
         this.did = tag.getBoolean("did");

@@ -2,10 +2,6 @@
   "feature": "hbm:glyphid_hive",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 256
-    },
-    {
       "type": "minecraft:in_square"
     },
     {

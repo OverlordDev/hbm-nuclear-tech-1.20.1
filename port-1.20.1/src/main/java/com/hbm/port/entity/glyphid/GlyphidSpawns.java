@@ -9,6 +9,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.trait.PollutionType;
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.pollution.PollutionHandler;
 
 /**
@@ -18,8 +19,8 @@ import com.hbm.port.pollution.PollutionHandler;
  * <p>Original numbers: 1 in {@code rampantScoutSpawnChance} (1400) per spawn attempt, soot of at
  * least {@code rampantScoutSpawnThresh} (13), overworld only, sky visible, scout light rule and
  * both bodies must pass {@code getCanSpawnHere}. Everything is gated behind
- * {@code MobConfig.rampantNaturalScoutSpawn}, which defaults to false, so this handler changes
- * nothing unless the port gains that configuration.</p>
+ * {@code MobConfig.rampantNaturalScoutSpawn} (effective value from {@code HbmConfig}, so rampant
+ * mode's forced-on sub-flag applies), which defaults to false.</p>
  *
  * <p>Substitutions: the 1.20.1 event carries a mob category, so the handler only runs for
  * {@code MONSTER} attempts; the original ran on every potential-spawn pass. The
@@ -30,17 +31,17 @@ import com.hbm.port.pollution.PollutionHandler;
 public final class GlyphidSpawns {
     @SubscribeEvent
     public static void rampantScoutPopulator(LevelEvent.PotentialSpawns event) {
-        if (!GlyphidConfig.RAMPANT_NATURAL_SCOUT_SPAWN) return;
+        if (!HbmConfig.rampantNaturalScoutSpawn()) return;
         if (event.isCanceled() || event.getMobCategory() != MobCategory.MONSTER) return;
 
         ServerLevel level = event.getLevel() instanceof ServerLevel server ? server : null;
         if (level == null) return;
         if (level.dimension() != Level.OVERWORLD || !level.canSeeSky(event.getPos())) return;
-        if (level.random.nextInt(GlyphidConfig.RAMPANT_SCOUT_SPAWN_CHANCE) != 0) return;
+        if (level.random.nextInt(HbmConfig.rampantScoutSpawnChance()) != 0) return;
 
         double soot = PollutionHandler.getPollution(level, event.getPos().getX(),
                 event.getPos().getY(), event.getPos().getZ(), PollutionType.SOOT);
-        if (soot < GlyphidConfig.RAMPANT_SCOUT_SPAWN_THRESHOLD) return;
+        if (soot < HbmConfig.rampantScoutSpawnThresh()) return;
 
         EntityGlyphidScout scout = GlyphidRegistration.GLYPHID_SCOUT.get().create(level);
         EntityGlyphidDigger digger = GlyphidRegistration.GLYPHID_DIGGER.get().create(level);

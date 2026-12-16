@@ -3,12 +3,15 @@ package com.hbm.port.entity.glyphid;
 /**
  * Compile-time replacement for the glyphid half of {@code com.hbm.config.MobConfig}.
  *
- * <p>The port has no configuration file, so the values are the runtime defaults the original
- * Forge configuration applies during pre-init. Where the field initializer and the
- * {@code createConfig...} default disagree, the configuration default is used, exactly like
- * {@code PollutionConfig} documents for {@code MobConfig.pollutionMult}. That affects
- * {@code rampantScoutSpawnThresh} (field 14, config 13) and {@code targetingThreshold}
- * (field 1, config 1).</p>
+ * <p>Since the config1 slice the runtime values are read from
+ * {@code com.hbm.port.config.HbmConfig} ({@code hbm.toml}); these constants remain as the
+ * documented original defaults (and the spawner table's compiled-in copy). Where the field
+ * initializer and the {@code createConfig...} default disagree, the configuration default is
+ * used, exactly like {@code PollutionConfig} documents for {@code MobConfig.pollutionMult}.
+ * That affects {@code rampantScoutSpawnThresh} (field 14, config 13) and
+ * {@code targetingThreshold} (field 1, config 1). Note {@link #LARGE_HIVE_THRESHOLD} keeps the
+ * field initializer 30 here, while the config default (and {@code HbmConfig}) is 20; the
+ * constant is not consulted by any ported path.</p>
  */
 public final class GlyphidConfig {
     /** {@code MobConfig.waypointDebug}: draws waypoints as particle towers. Not ported. */

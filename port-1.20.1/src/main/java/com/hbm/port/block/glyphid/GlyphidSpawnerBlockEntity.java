@@ -10,6 +10,7 @@ import com.hbm.port.entity.glyphid.EntityGlyphidBrenda;
 import com.hbm.port.entity.glyphid.EntityGlyphidDigger;
 import com.hbm.port.entity.glyphid.EntityGlyphidNuclear;
 import com.hbm.port.entity.glyphid.EntityGlyphidScout;
+import com.hbm.port.config.HbmConfig;
 import com.hbm.port.entity.glyphid.Glyphid2Registration;
 import com.hbm.port.entity.glyphid.GlyphidConfig;
 import com.hbm.port.entity.glyphid.GlyphidRegistration;
@@ -74,6 +75,25 @@ public class GlyphidSpawnerBlockEntity extends BlockEntity {
             new SpawnEntry(level -> new EntityGlyphidNuclear(
                     Glyphid2Registration.GLYPHID_NUCLEAR.get(), level), GlyphidConfig.JOHNSON_CHANCE));
 
+    /**
+     * The live {@code MobConfig} chance triplet for a {@link #SPAWN_MAP} entry, in the original
+     * order (grunt, bombardier, brawler, digger, blaster, behemoth, brenda, Johnson). The map's
+     * own arrays keep the compiled-in defaults; the config values win at spawn time.
+     */
+    public static int[] chanceFor(int entryIndex) {
+        return switch (entryIndex) {
+            case 0 -> HbmConfig.glyphidChance();
+            case 1 -> HbmConfig.bombardierChance();
+            case 2 -> HbmConfig.brawlerChance();
+            case 3 -> HbmConfig.diggerChance();
+            case 4 -> HbmConfig.blasterChance();
+            case 5 -> HbmConfig.behemothChance();
+            case 6 -> HbmConfig.brendaChance();
+            case 7 -> HbmConfig.johnsonChance();
+            default -> SPAWN_MAP.get(entryIndex).chance();
+        };
+    }
+
     public boolean initialSpawn = true;
 
     public GlyphidSpawnerBlockEntity(BlockPos pos, BlockState state) {
@@ -89,7 +109,7 @@ public class GlyphidSpawnerBlockEntity extends BlockEntity {
         Level level = this.level;
         if (level == null || level.isClientSide) return;
         if (level.getDifficulty() == Difficulty.PEACEFUL) return;
-        if (!this.initialSpawn && level.getGameTime() % GlyphidConfig.SWARM_COOLDOWN != 0) return;
+        if (!this.initialSpawn && level.getGameTime() % HbmConfig.swarmCooldown() != 0) return;
 
         this.initialSpawn = false;
         if (!(level instanceof ServerLevel server)) return;
@@ -98,7 +118,7 @@ public class GlyphidSpawnerBlockEntity extends BlockEntity {
         for (Entity entity : server.getAllEntities()) {
             if (entity instanceof EntityGlyphid) {
                 count++;
-                if (count >= GlyphidConfig.SPAWN_MAX) return;
+                if (count >= HbmConfig.spawnMax()) return;
             }
         }
 
@@ -116,8 +136,8 @@ public class GlyphidSpawnerBlockEntity extends BlockEntity {
         for (EntityGlyphid glyphid : swarm) trySpawnEntity(glyphid);
         // The original clears initialSpawn before this roll, so the check is always true here.
         if (!this.initialSpawn
-                && level.random.nextInt(GlyphidConfig.SCOUT_SWARM_SPAWN_CHANCE + 1) == 0
-                && soot >= GlyphidConfig.SCOUT_THRESHOLD
+                && level.random.nextInt(HbmConfig.scoutSwarmSpawnChance() + 1) == 0
+                && soot >= HbmConfig.scoutThreshold()
                 && subtype != EntityGlyphid.TYPE_RADIOACTIVE) {
             EntityGlyphidScout scout = new EntityGlyphidScout(GlyphidRegistration.GLYPHID_SCOUT.get(), level);
             if (subtype == EntityGlyphid.TYPE_INFECTED) scout.setSubtype(EntityGlyphid.TYPE_INFECTED);
@@ -164,14 +184,15 @@ public class GlyphidSpawnerBlockEntity extends BlockEntity {
     public List<EntityGlyphid> createSwarm(float soot, int metadata, Random random) {
         List<EntityGlyphid> currentSpawns = new ArrayList<>();
         int swarmAmount = (int) Math.min(
-                GlyphidConfig.BASE_SWARM_SIZE
-                        * Math.max(GlyphidConfig.SWARM_SCALING_MULT * (soot / GlyphidConfig.SOOT_STEP), 1),
+                HbmConfig.baseSwarmSize()
+                        * Math.max(HbmConfig.swarmScalingMult() * (soot / HbmConfig.sootStep()), 1),
                 10);
         int cap = SWARM_CAP;
 
         while (currentSpawns.size() <= swarmAmount && cap >= 0) {
-            for (SpawnEntry glyphid : SPAWN_MAP) {
-                int[] chance = glyphid.chance();
+            for (int entryIndex = 0; entryIndex < SPAWN_MAP.size(); entryIndex++) {
+                SpawnEntry glyphid = SPAWN_MAP.get(entryIndex);
+                int[] chance = chanceFor(entryIndex);
                 int adjustedChance = (int) (chance[0]
                         + (chance[1] - chance[1] / Math.max((soot + 1) / 3F, 1F)));
                 if (soot >= chance[2] && random.nextInt(100) <= adjustedChance) {

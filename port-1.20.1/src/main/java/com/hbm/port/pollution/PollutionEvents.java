@@ -1,6 +1,7 @@
 package com.hbm.port.pollution;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.config.HbmConfig;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.TickEvent;
@@ -25,7 +26,7 @@ public final class PollutionEvents {
     @SubscribeEvent
     public static void onServerTick(TickEvent.ServerTickEvent event) {
         if (event.phase != TickEvent.Phase.END) return;
-        if (!PollutionConfig.ENABLE_POLLUTION) {
+        if (!HbmConfig.enablePollution()) {
             spreadTimer = 0;
             return;
         }
@@ -38,7 +39,7 @@ public final class PollutionEvents {
 
     @SubscribeEvent
     public static void onLivingTick(LivingEvent.LivingTickEvent event) {
-        if (!PollutionConfig.ENABLE_POLLUTION) return;
+        if (!HbmConfig.enablePollution()) return;
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide || entity.tickCount % 60 != 0) return;
         PollutionHandler.applyEntityEffects(entity);

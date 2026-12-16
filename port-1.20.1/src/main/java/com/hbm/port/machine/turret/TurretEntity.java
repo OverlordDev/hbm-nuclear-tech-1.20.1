@@ -67,7 +67,7 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
     public static final int SLOT_AMMO_LAST = 9;
     public static final int SLOT_BATTERY = 10;
     public static final int SLOT_COUNT = 11;
-    /** Original {@code WeaponConfig.ciwsHitrate} default, used by Howard and Methusalem. */
+    /** Original {@code WeaponConfig.ciwsHitrate} default (50); Howard and Methusalem read it from {@code HbmConfig}. */
     public static final int CIWS_HITRATE = 50;
 
     protected final NonNullList<ItemStack> items = NonNullList.withSize(SLOT_COUNT, ItemStack.EMPTY);

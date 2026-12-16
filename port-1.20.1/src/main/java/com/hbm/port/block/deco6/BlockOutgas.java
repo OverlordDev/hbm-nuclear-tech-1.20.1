@@ -40,7 +40,7 @@ public final class BlockOutgas extends Block {
 
     @SubscribeEvent public static void inventory(LivingEvent.LivingTickEvent event) {
         LivingEntity living = event.getEntity();
-        if (living.level().isClientSide || GasExposure.DISABLE_ASBESTOS) return;
+        if (living.level().isClientSide || GasExposure.asbestosDisabled()) return;
         if (living instanceof Player player) {
             for (ItemStack stack : player.getInventory().items) expose(living, stack);
             expose(living, player.getOffhandItem());
