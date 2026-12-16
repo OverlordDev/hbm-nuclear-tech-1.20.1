@@ -4277,5 +4277,8 @@
   "config.hbm.enable_hives": "Enable Glyphid Hives",
   "config.hbm.hive_spawn": "Hive Spawn (chunks per hive)",
   "config.hbm.rampant_mode": "Rampant Mode",
-  "config.hbm.pollution_mult": "Pollution Multiplier"
+  "config.hbm.pollution_mult": "Pollution Multiplier",
+  "pollution.soot": "Soot",
+  "pollution.poison": "Poison",
+  "pollution.heavymetal": "Heavy metal"
 }

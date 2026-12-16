@@ -4277,5 +4277,8 @@
   "config.hbm.enable_hives": "Увімкнути вулики гліфідів",
   "config.hbm.hive_spawn": "Поява вуликів (чанків на вулик)",
   "config.hbm.rampant_mode": "Режим Rampant",
-  "config.hbm.pollution_mult": "Множник забруднення"
+  "config.hbm.pollution_mult": "Множник забруднення",
+  "pollution.soot": "Сажа",
+  "pollution.poison": "Отрута",
+  "pollution.heavymetal": "Важкі метали"
 }

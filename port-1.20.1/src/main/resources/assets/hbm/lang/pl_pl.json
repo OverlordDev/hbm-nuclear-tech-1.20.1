@@ -4266,5 +4266,8 @@
   "config.hbm.enable_hives": "Włącz ule glifidów",
   "config.hbm.hive_spawn": "Pojawianie się uli (chunków na ul)",
   "config.hbm.rampant_mode": "Tryb Rampant",
-  "config.hbm.pollution_mult": "Mnożnik zanieczyszczenia"
+  "config.hbm.pollution_mult": "Mnożnik zanieczyszczenia",
+  "pollution.soot": "Soot",
+  "pollution.poison": "Poison",
+  "pollution.heavymetal": "Heavy metal"
 }

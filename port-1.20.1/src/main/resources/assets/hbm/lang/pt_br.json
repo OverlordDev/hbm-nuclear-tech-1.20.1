@@ -4278,5 +4278,8 @@
   "config.hbm.enable_hives": "Ativar colmeias de glifídeos",
   "config.hbm.hive_spawn": "Spawn de colmeias (chunks por colmeia)",
   "config.hbm.rampant_mode": "Modo Rampant",
-  "config.hbm.pollution_mult": "Multiplicador de poluição"
+  "config.hbm.pollution_mult": "Multiplicador de poluição",
+  "pollution.soot": "Fuligem",
+  "pollution.poison": "Veneno",
+  "pollution.heavymetal": "Metal Pesado"
 }

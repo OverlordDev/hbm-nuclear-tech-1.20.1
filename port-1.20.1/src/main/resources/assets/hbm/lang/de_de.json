@@ -4277,5 +4277,8 @@
   "config.hbm.enable_hives": "Glyphidenstöcke aktivieren",
   "config.hbm.hive_spawn": "Stock-Spawn (Chunks pro Stock)",
   "config.hbm.rampant_mode": "Rampant-Modus",
-  "config.hbm.pollution_mult": "Verschmutzungsmultiplikator"
+  "config.hbm.pollution_mult": "Verschmutzungsmultiplikator",
+  "pollution.soot": "Soot",
+  "pollution.poison": "Poison",
+  "pollution.heavymetal": "Heavy metal"
 }

@@ -4277,5 +4277,8 @@
   "config.hbm.enable_hives": "启用字形蜂巢",
   "config.hbm.hive_spawn": "蜂巢生成（每巢区块数）",
   "config.hbm.rampant_mode": "Rampant模式",
-  "config.hbm.pollution_mult": "污染倍率"
+  "config.hbm.pollution_mult": "污染倍率",
+  "pollution.soot": "烟尘",
+  "pollution.poison": "有毒物质",
+  "pollution.heavymetal": "重金属"
 }

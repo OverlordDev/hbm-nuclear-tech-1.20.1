@@ -4277,5 +4277,8 @@
   "config.hbm.enable_hives": "グリフィッドの巣を有効化",
   "config.hbm.hive_spawn": "巣の出現（巣あたりのチャンク数）",
   "config.hbm.rampant_mode": "Rampantモード",
-  "config.hbm.pollution_mult": "汚染倍率"
+  "config.hbm.pollution_mult": "汚染倍率",
+  "pollution.soot": "煤",
+  "pollution.poison": "毒",
+  "pollution.heavymetal": "重金属"
 }

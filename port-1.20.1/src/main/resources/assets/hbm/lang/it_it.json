@@ -4271,5 +4271,8 @@
   "config.hbm.enable_hives": "Abilita gli alveari glifidi",
   "config.hbm.hive_spawn": "Spawn alveari (chunk per alveare)",
   "config.hbm.rampant_mode": "Modalità Rampant",
-  "config.hbm.pollution_mult": "Moltiplicatore di inquinamento"
+  "config.hbm.pollution_mult": "Moltiplicatore di inquinamento",
+  "pollution.soot": "Soot",
+  "pollution.poison": "Poison",
+  "pollution.heavymetal": "Heavy metal"
 }

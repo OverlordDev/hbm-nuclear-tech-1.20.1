@@ -4257,5 +4257,8 @@
   "config.hbm.enable_hives": "Activer les ruches glyphides",
   "config.hbm.hive_spawn": "Apparition des ruches (chunks par ruche)",
   "config.hbm.rampant_mode": "Mode Rampant",
-  "config.hbm.pollution_mult": "Multiplicateur de pollution"
+  "config.hbm.pollution_mult": "Multiplicateur de pollution",
+  "pollution.soot": "Soot",
+  "pollution.poison": "Poison",
+  "pollution.heavymetal": "Heavy metal"
 }

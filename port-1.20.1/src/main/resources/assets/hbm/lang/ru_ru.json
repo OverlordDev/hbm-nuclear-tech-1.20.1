@@ -4277,5 +4277,8 @@
   "config.hbm.enable_hives": "Включить гнёзда глифидов",
   "config.hbm.hive_spawn": "Появление гнёзд (чанков на гнездо)",
   "config.hbm.rampant_mode": "Режим Rampant",
-  "config.hbm.pollution_mult": "Множитель загрязнения"
+  "config.hbm.pollution_mult": "Множитель загрязнения",
+  "pollution.soot": "Сажа",
+  "pollution.poison": "Яд",
+  "pollution.heavymetal": "Тяжёлые металлы"
 }

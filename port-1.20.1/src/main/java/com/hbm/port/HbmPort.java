@@ -44,6 +44,7 @@ import com.hbm.port.block.crane.CraneRegistration;
 import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.final1.Final1Registration;
 import com.hbm.port.config.ConfigRegistration;
+import com.hbm.port.overlay.OverlayRegistration;
 import com.hbm.port.block.legacy3.Legacy3Registration;
 import com.hbm.port.block.legacy2.Legacy2Registration;
 import com.hbm.port.block.rails.RailsRegistration;
@@ -351,6 +352,7 @@ public class HbmPort {
     public HbmPort() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ConfigRegistration.register(modBus);
+        OverlayRegistration.register(modBus);
         HbmFluids.register(modBus);
         FluidRegistration.register(modBus);
         ContainerRegistration.register(modBus);
