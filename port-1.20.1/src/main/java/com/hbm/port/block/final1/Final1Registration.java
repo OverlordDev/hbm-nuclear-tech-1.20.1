@@ -136,7 +136,9 @@ public final class Final1Registration {
 
     private static RegistryObject<Block> add(String name, Supplier<Block> factory) {
         RegistryObject<Block> block = BLOCKS.register(name, factory);
-        ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        ITEMS.register(name, () -> name.equals("obj_tester")
+                ? new com.hbm.port.client.items1.ObjTesterItem(block.get(), new Item.Properties())
+                : new BlockItem(block.get(), new Item.Properties()));
         return block;
     }
 }

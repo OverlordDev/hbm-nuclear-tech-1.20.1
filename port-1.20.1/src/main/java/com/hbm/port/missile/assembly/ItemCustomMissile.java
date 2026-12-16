@@ -3,7 +3,9 @@ package com.hbm.port.missile.assembly;
 import com.hbm.port.missile.assembly.ItemCustomMissilePart.FuelType;
 import com.hbm.port.missile.assembly.ItemCustomMissilePart.PartSize;
 import com.hbm.port.missile.assembly.ItemCustomMissilePart.WarheadType;
+import com.hbm.port.client.items1.ClientItems1;
 import java.util.List;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,6 +16,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 /**
  * Port of {@code com.hbm.items.weapon.ItemCustomMissile}. The NBT schema is unchanged: the part
@@ -35,6 +40,11 @@ public class ItemCustomMissile extends Item {
 
     public ItemCustomMissile(Item.Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        if (FMLEnvironment.dist == Dist.CLIENT) ClientItems1.attach(this, consumer);
     }
 
     /** Original {@code buildMissile(Item, Item, Item, Item, Item)}; a null fin item writes no key. */

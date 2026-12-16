@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:builtin/entity",
   "textures": {
-    "layer0": "hbm:item/desh_sword"
+    "particle": "hbm:item/desh_sword"
   }
 }

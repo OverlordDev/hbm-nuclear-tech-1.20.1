@@ -40,7 +40,7 @@ public final class WatzRegistration {
             () -> BlockEntityType.Builder.of(WatzStructure.Checker::new, STRUCT.get()).build(null));
     public static final RegistryObject<MenuType<WatzMenu>> MENU = MENUS.register("watz", () -> new MenuType<>(WatzMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final RegistryObject<Item> BOLT = ITEMS.register("bolt_dura_steel", () -> new Item(new Item.Properties()));
-    public static final RegistryObject<Item> TOOL = ITEMS.register("boltgun", () -> new Item(new Item.Properties().stacksTo(1)));
+    public static final RegistryObject<Item> TOOL = ITEMS.register("boltgun", () -> new com.hbm.port.client.items1.BoltgunItem(new Item.Properties().stacksTo(1)));
     public static final RegistryObject<Item> BOLTED = ITEMS.register("watz_end_bolted", StabilityBlock.RivetedItem::new);
     private static boolean registered;
 

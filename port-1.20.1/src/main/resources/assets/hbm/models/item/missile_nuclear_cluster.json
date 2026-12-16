@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:builtin/entity",
   "textures": {
-    "layer0": "hbm:item/missile_nuclear_cluster"
+    "particle": "hbm:item/missile_nuclear_cluster"
   }
 }

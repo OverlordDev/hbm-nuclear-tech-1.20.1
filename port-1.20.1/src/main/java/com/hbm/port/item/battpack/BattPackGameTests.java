@@ -437,8 +437,11 @@ public class BattPackGameTests {
     public static void assetsExistAndTexturesMatchOriginal(GameTestHelper helper) {
         for (int i = 0; i < 12; i++) {
             String modelText = readText(helper, "/assets/hbm/models/item/" + IDS[i] + ".json");
+            // clientitems1: battery packs render through a BEWLR, so their models are
+            // builtin/entity with the item texture kept as the particle texture.
             if (modelText == null || !modelText.contains("\"hbm:item/" + TEXTURES[i] + "\"")
-                    || !modelText.contains("minecraft:item/generated")) {
+                    || !(modelText.contains("minecraft:item/generated")
+                            || modelText.contains("minecraft:builtin/entity"))) {
                 helper.fail("Item model for " + IDS[i] + " is missing or does not use " + TEXTURES[i]); return;
             }
             String hash = sha256(helper, "/assets/hbm/textures/item/" + TEXTURES[i] + ".png");

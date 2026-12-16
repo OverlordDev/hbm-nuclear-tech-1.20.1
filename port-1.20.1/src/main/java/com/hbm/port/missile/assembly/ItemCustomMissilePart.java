@@ -1,6 +1,8 @@
 package com.hbm.port.missile.assembly;
 
+import com.hbm.port.client.items1.ClientItems1;
 import java.util.List;
+import java.util.function.Consumer;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
@@ -9,6 +11,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.extensions.common.IClientItemExtensions;
+import net.minecraftforge.fml.loading.FMLEnvironment;
 
 /**
  * Port of {@code com.hbm.items.weapon.ItemCustomMissilePart}. The part type, size, rarity and the
@@ -34,6 +39,11 @@ public class ItemCustomMissilePart extends Item {
 
     public ItemCustomMissilePart() {
         super(new Item.Properties().stacksTo(1));
+    }
+
+    @Override
+    public void initializeClient(Consumer<IClientItemExtensions> consumer) {
+        if (FMLEnvironment.dist == Dist.CLIENT) ClientItems1.attach(this, consumer);
     }
 
     /** Original {@code makeChip}. */
