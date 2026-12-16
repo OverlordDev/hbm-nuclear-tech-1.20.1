@@ -1,6 +1,7 @@
 package com.hbm.port.machine.fusion;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.client.tesr.Render4BlockItem;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -56,15 +57,15 @@ public final class FusionStage2Registration {
             () -> new FusionMachineBlock(FusionMachineBlock.Machine.PLASMA_FORGE, metal()));
 
     public static final RegistryObject<Item> FUSION_BREEDER_ITEM = ITEMS.register("fusion_breeder",
-            () -> new BlockItem(FUSION_BREEDER.get(), new Item.Properties()));
+            () -> new Render4BlockItem(FUSION_BREEDER.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_COLLECTOR_ITEM = ITEMS.register("fusion_collector",
-            () -> new BlockItem(FUSION_COLLECTOR.get(), new Item.Properties()));
+            () -> new Render4BlockItem(FUSION_COLLECTOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_BOILER_ITEM = ITEMS.register("fusion_boiler",
-            () -> new BlockItem(FUSION_BOILER.get(), new Item.Properties()));
+            () -> new Render4BlockItem(FUSION_BOILER.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_MHDT_ITEM = ITEMS.register("fusion_mhdt",
-            () -> new BlockItem(FUSION_MHDT.get(), new Item.Properties()));
+            () -> new Render4BlockItem(FUSION_MHDT.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_COUPLER_ITEM = ITEMS.register("fusion_coupler",
-            () -> new BlockItem(FUSION_COUPLER.get(), new Item.Properties()));
+            () -> new Render4BlockItem(FUSION_COUPLER.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_PLASMA_FORGE_ITEM = ITEMS.register("fusion_plasma_forge",
             () -> new BlockItem(FUSION_PLASMA_FORGE.get(), new Item.Properties()));
 

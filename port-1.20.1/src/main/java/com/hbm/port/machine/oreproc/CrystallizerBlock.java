@@ -60,7 +60,8 @@ public class CrystallizerBlock extends BaseEntityBlock {
     }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, OreProcRegistration.MACHINE_CRYSTALLIZER_ENTITY.get(), CrystallizerEntity::serverTick);
+        return level.isClientSide ? createTickerHelper(type, OreProcRegistration.MACHINE_CRYSTALLIZER_ENTITY.get(), CrystallizerEntity::clientTick)
+                : createTickerHelper(type, OreProcRegistration.MACHINE_CRYSTALLIZER_ENTITY.get(), CrystallizerEntity::serverTick);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {

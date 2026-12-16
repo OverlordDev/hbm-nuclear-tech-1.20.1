@@ -4,6 +4,7 @@ import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import com.hbm.port.client.tesr.Render3BlockItem;
+import com.hbm.port.client.tesr.Render4BlockItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -55,7 +56,7 @@ public final class OreProcRegistration {
                     .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_CRYSTALLIZER_ITEM = ITEMS.register("machine_crystallizer",
-            () -> new BlockItem(MACHINE_CRYSTALLIZER.get(), new Item.Properties()));
+            () -> new Render4BlockItem(MACHINE_CRYSTALLIZER.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_ARC_FURNACE_ITEM = ITEMS.register("machine_arc_furnace",
             () -> new Render3BlockItem(MACHINE_ARC_FURNACE.get(), new Item.Properties()));
 

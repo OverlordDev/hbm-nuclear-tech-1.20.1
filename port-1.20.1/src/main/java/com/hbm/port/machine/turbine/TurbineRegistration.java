@@ -1,6 +1,7 @@
 package com.hbm.port.machine.turbine;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.client.tesr.Render4BlockItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -33,7 +34,7 @@ public final class TurbineRegistration {
             () -> new IndustrialTurbinePartBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F).sound(SoundType.METAL)
                     .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> MACHINE_INDUSTRIAL_TURBINE_ITEM = ITEMS.register("machine_industrial_turbine",
-            () -> new BlockItem(MACHINE_INDUSTRIAL_TURBINE.get(), new Item.Properties()));
+            () -> new Render4BlockItem(MACHINE_INDUSTRIAL_TURBINE.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<IndustrialTurbineEntity>> MACHINE_INDUSTRIAL_TURBINE_ENTITY = BLOCK_ENTITIES.register("machine_industrial_turbine",
             () -> BlockEntityType.Builder.of(IndustrialTurbineEntity::new, MACHINE_INDUSTRIAL_TURBINE.get()).build(null));
     public static final RegistryObject<BlockEntityType<IndustrialTurbinePortEntity>> MACHINE_INDUSTRIAL_TURBINE_PORT_ENTITY = BLOCK_ENTITIES.register("machine_industrial_turbine_port",

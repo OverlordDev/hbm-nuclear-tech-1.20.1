@@ -16,7 +16,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
@@ -106,9 +110,15 @@ public class RotaryFurnaceEntity extends TileEntityMachinePolluting implements W
     public int steamUsed = 0;
     @Nullable public RotaryMaterial outputMaterial;
     public int outputAmount;
+    /** Original client animation state: {@code anim/lastAnim} and the synced burn-module step. */
+    public int anim;
+    public int lastAnim;
+    public int animSpeed = 1;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     private boolean loaded = true;
+    private int syncTimer;
+    private boolean syncedProgressing;
 
     private final ContainerData data = new ContainerData() {
         @Override public int get(int index) {
@@ -141,6 +151,16 @@ public class RotaryFurnaceEntity extends TileEntityMachinePolluting implements W
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, RotaryFurnaceEntity furnace) {
         furnace.tick();
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, RotaryFurnaceEntity furnace) {
+        furnace.tickClientAnimation();
+    }
+
+    /** Original client branch: {@code lastAnim = anim; if (isProgressing) anim += animSpeed}. */
+    public void tickClientAnimation() {
+        this.lastAnim = this.anim;
+        if (this.isProgressing) this.anim += this.animSpeed;
     }
 
     /** {@code TileEntityMachineRotaryFurnace.updateEntity}, server side, minus pouring. */
@@ -208,6 +228,12 @@ public class RotaryFurnaceEntity extends TileEntityMachinePolluting implements W
             this.progress = 0F;
         }
 
+        this.animSpeed = (int) Math.max(BURN_MODULE.getHeatMod(this.items.get(SLOT_FUEL)), 1D);
+        if (++this.syncTimer >= 50 || this.syncedProgressing != this.isProgressing) {
+            this.syncTimer = 0;
+            this.syncedProgressing = this.isProgressing;
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
         if (changed) this.setChanged();
     }
 
@@ -370,5 +396,26 @@ public class RotaryFurnaceEntity extends TileEntityMachinePolluting implements W
             tag.putInt("outType", this.outputMaterial.id());
             tag.putInt("outAmount", this.outputAmount);
         }
+    }
+
+    /** Client sync of the renderer state: {@code isProgressing} and the burn-module animation step. */
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putBoolean("progressing", this.isProgressing);
+        tag.putInt("animSpeed", this.animSpeed);
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag) {
+        this.isProgressing = tag.getBoolean("progressing");
+        this.animSpeed = Math.max(1, tag.getInt("animSpeed"));
+    }
+
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
 }

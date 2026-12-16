@@ -29,7 +29,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -95,6 +99,12 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
 
     public long power;
     public int indicator;
+    /** Original client animation state: {@code rot/prevRot} and the synced per-tick {@code speed}. */
+    public float rot;
+    public float prevRot;
+    public float speed;
+    private int syncTimer;
+    private int lastSyncedIndicator = -1;
     /** {@code TileEntityOilDrillBase} upgrade levels, refreshed every tick (overLevel is OVERDRIVE + 1). */
     public int speedLevel;
     public int energyLevel;
@@ -131,6 +141,20 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, PumpjackEntity pumpjack) {
         pumpjack.tick();
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, PumpjackEntity pumpjack) {
+        pumpjack.tickClientAnimation();
+    }
+
+    /** Original client branch: {@code prevRot = rot; if (indicator == 0) rot += speed; wrap 360}. */
+    public void tickClientAnimation() {
+        this.prevRot = this.rot;
+        if (this.indicator == 0) this.rot += this.speed;
+        if (this.rot >= 360F) {
+            this.prevRot -= 360F;
+            this.rot -= 360F;
+        }
     }
     /** {@code setupAllPorts}/{@code updatePortPIFIFO.} group. */
     public final MachinePorts ports = new MachinePorts(this);
@@ -194,6 +218,13 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
             this.indicator = 2;
         }
 
+        this.speed = this.indicator == 0
+                ? (5F + 2F * this.speedLevel) + (this.overLevel - 1F) * 10F : 0F;
+        if (++this.syncTimer >= 25 || this.lastSyncedIndicator != this.indicator) {
+            this.syncTimer = 0;
+            this.lastSyncedIndicator = this.indicator;
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
         if (changed) this.setChanged();
     }
 
@@ -428,6 +459,27 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
         tag.putLong("power", this.power);
         this.tanks[0].writeToNBT(tag, "t0");
         this.tanks[1].writeToNBT(tag, "t1");
+    }
+
+    /** Original {@code serialize}: the pumpjack's {@code indicator} and computed rotor {@code speed}. */
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        tag.putInt("indicator", this.indicator);
+        tag.putFloat("speed", this.speed);
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag) {
+        this.indicator = tag.getInt("indicator");
+        this.speed = tag.getFloat("speed");
+    }
+
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
     /** UpgradeManagerNT.getLevel over slots 5..7. */
     public int upgradeLevel(UpgradeType type) {

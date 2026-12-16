@@ -56,11 +56,11 @@ public final class FusionRegistration {
     public static final RegistryObject<Item> FUSION_COMPONENT_ITEM = ITEMS.register("fusion_component",
             () -> new FusionComponentItem(FUSION_COMPONENT.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_TORUS_ITEM = ITEMS.register("fusion_torus",
-            () -> new net.minecraft.world.item.BlockItem(FUSION_TORUS.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render4BlockItem(FUSION_TORUS.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_KLYSTRON_ITEM = ITEMS.register("fusion_klystron",
-            () -> new net.minecraft.world.item.BlockItem(FUSION_KLYSTRON.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render4BlockItem(FUSION_KLYSTRON.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_KLYSTRON_CREATIVE_ITEM = ITEMS.register("fusion_klystron_creative",
-            () -> new net.minecraft.world.item.BlockItem(FUSION_KLYSTRON_CREATIVE.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render4BlockItem(FUSION_KLYSTRON_CREATIVE.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_HATCH_ITEM = ITEMS.register("fusion_hatch",
             () -> new net.minecraft.world.item.BlockItem(FUSION_HATCH.get(), new Item.Properties()));
     public static final RegistryObject<Item> STRUCT_TORUS_CORE_ITEM = ITEMS.register("struct_torus_core",

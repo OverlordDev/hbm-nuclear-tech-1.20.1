@@ -65,7 +65,9 @@ public class IndustrialTurbineBlock extends BaseEntityBlock implements IMultiblo
     }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, TurbineRegistration.MACHINE_INDUSTRIAL_TURBINE_ENTITY.get(), IndustrialTurbineEntity::serverTick);
+        return level.isClientSide
+                ? createTickerHelper(type, TurbineRegistration.MACHINE_INDUSTRIAL_TURBINE_ENTITY.get(), IndustrialTurbineEntity::clientTick)
+                : createTickerHelper(type, TurbineRegistration.MACHINE_INDUSTRIAL_TURBINE_ENTITY.get(), IndustrialTurbineEntity::serverTick);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {

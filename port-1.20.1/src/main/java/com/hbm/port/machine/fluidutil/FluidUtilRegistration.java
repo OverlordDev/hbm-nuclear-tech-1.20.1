@@ -1,6 +1,7 @@
 package com.hbm.port.machine.fluidutil;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.client.tesr.Render4BlockItem;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -62,9 +63,9 @@ public final class FluidUtilRegistration {
     public static final RegistryObject<Item> PUMP_ELECTRIC_ITEM = ITEMS.register("pump_electric",
             () -> new BlockItem(PUMP_ELECTRIC.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_COMPRESSOR_ITEM = ITEMS.register("machine_compressor",
-            () -> new BlockItem(MACHINE_COMPRESSOR.get(), new Item.Properties()));
+            () -> new Render4BlockItem(MACHINE_COMPRESSOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_COMPRESSOR_COMPACT_ITEM = ITEMS.register("machine_compressor_compact",
-            () -> new BlockItem(MACHINE_COMPRESSOR_COMPACT.get(), new Item.Properties()));
+            () -> new Render4BlockItem(MACHINE_COMPRESSOR_COMPACT.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<SteamPumpEntity>> PUMP_STEAM_ENTITY = BLOCK_ENTITIES.register("pump_steam",
             () -> BlockEntityType.Builder.of(SteamPumpEntity::new, PUMP_STEAM.get()).build(null));

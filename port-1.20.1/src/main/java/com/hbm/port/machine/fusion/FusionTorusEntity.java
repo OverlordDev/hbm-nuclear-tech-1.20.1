@@ -80,6 +80,16 @@ public class FusionTorusEntity extends BlockEntity implements WorldlyContainer, 
     public double processSpeed = 1D;
     public double bonusSpeed;
 
+    /** Original client magnet animation and plasma time offset. */
+    public float magnet;
+    public float prevMagnet;
+    public float magnetSpeed;
+    public static final float MAGNET_ACCELERATION = 0.25F;
+    public int timeOffset = -1;
+    private int syncTimer;
+    private boolean syncedDidProcess;
+    private int syncedConnections;
+
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     private boolean loaded = true;
 
@@ -132,6 +142,25 @@ public class FusionTorusEntity extends BlockEntity implements WorldlyContainer, 
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, FusionTorusEntity torus) {
         torus.tick();
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, FusionTorusEntity torus) {
+        torus.tickClientAnimation();
+    }
+
+    /** Original client branch of {@code updateEntity}: magnet acceleration and wrap. */
+    public void tickClientAnimation() {
+        if (this.timeOffset == -1) this.timeOffset = this.level == null ? 0 : this.level.random.nextInt(30_000);
+        double powerFactor = getSpeedScaled(MAX_POWER, this.power);
+        if (this.didProcess) this.magnetSpeed += MAGNET_ACCELERATION;
+        else this.magnetSpeed -= MAGNET_ACCELERATION;
+        this.magnetSpeed = Math.max(0F, Math.min(30F * (float) powerFactor, this.magnetSpeed));
+        this.prevMagnet = this.magnet;
+        this.magnet += this.magnetSpeed;
+        if (this.magnet >= 360F) {
+            this.magnet -= 360F;
+            this.prevMagnet -= 360F;
+        }
     }
 
     public ContainerData data() { return this.data; }
@@ -213,6 +242,14 @@ public class FusionTorusEntity extends BlockEntity implements WorldlyContainer, 
         }
 
         this.klystronEnergy = 0L;
+        int connectionMask = 0;
+        for (int i = 0; i < 4; i++) if (this.connections[i]) connectionMask |= 1 << i;
+        if (++this.syncTimer >= 150 || this.syncedDidProcess != this.didProcess || this.syncedConnections != connectionMask) {
+            this.syncTimer = 0;
+            this.syncedDidProcess = this.didProcess;
+            this.syncedConnections = connectionMask;
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
         if (this.didProcess) this.setChanged();
     }
 
@@ -355,6 +392,9 @@ public class FusionTorusEntity extends BlockEntity implements WorldlyContainer, 
         this.progress = 0D;
         this.bonus = 0D;
         this.setChanged();
+        if (this.level != null && !this.level.isClientSide) {
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
     }
 
     public int[] variantCounts() {
@@ -461,13 +501,34 @@ public class FusionTorusEntity extends BlockEntity implements WorldlyContainer, 
     /** Client sync of the display state, the 1.20 counterpart of {@code networkPackNT}. */
     @Override
     public CompoundTag getUpdateTag() {
-        return this.saveWithoutMetadata();
+        CompoundTag tag = this.saveWithoutMetadata();
+        tag.putBoolean("syncDidProcess", this.didProcess);
+        int mask = 0;
+        for (int i = 0; i < 4; i++) if (this.connections[i]) mask |= 1 << i;
+        tag.putInt("syncConnections", mask);
+        tag.putLong("syncPlasma", this.plasmaEnergy);
+        return tag;
+    }
+
+    @Override
+    public void handleUpdateTag(CompoundTag tag) {
+        this.load(tag);
+        this.didProcess = tag.getBoolean("syncDidProcess");
+        int mask = tag.getInt("syncConnections");
+        for (int i = 0; i < 4; i++) this.connections[i] = (mask & (1 << i)) != 0;
+        this.plasmaEnergy = tag.getLong("syncPlasma");
     }
 
     @Nullable
     @Override
     public net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket getUpdatePacket() {
         return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override
+    public void onDataPacket(net.minecraft.network.Connection net,
+            net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
 
     private static boolean inRange(int value, int start, int length) {

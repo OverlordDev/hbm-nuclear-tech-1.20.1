@@ -12,6 +12,10 @@ import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -66,8 +70,12 @@ public class IndustrialTurbineEntity extends BlockEntity implements IFluidStanda
     public long maxPower;
     public long lastPowerTarget;
     public long flywheel_energy;
+    /** Original client animation state: {@code rotor/lastRotor}. */
+    public float rotor;
+    public float lastRotor;
 
     private boolean loaded = true;
+    private int syncTimer;
 
     public IndustrialTurbineEntity(BlockPos pos, BlockState state) {
         super(TurbineRegistration.MACHINE_INDUSTRIAL_TURBINE_ENTITY.get(), pos, state);
@@ -75,6 +83,21 @@ public class IndustrialTurbineEntity extends BlockEntity implements IFluidStanda
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, IndustrialTurbineEntity turbine) {
         turbine.tick();
+    }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, IndustrialTurbineEntity turbine) {
+        turbine.tickClientAnimation();
+    }
+
+    /** Original {@code TileEntityMachineIndustrialTurbine.onClientTick} rotor branch. */
+    public void tickClientAnimation() {
+        this.lastRotor = this.rotor;
+        float speed = this.spin >= 0.5D ? 30F : (float) (Math.pow(this.spin * 2D, 0.5D) * 30D);
+        this.rotor += speed;
+        if (this.rotor >= 360F) {
+            this.lastRotor -= 360F;
+            this.rotor -= 360F;
+        }
     }
 
     /** {@code TileEntityTurbineBase.updateEntity} plus {@code onServerTick}, server side. */
@@ -113,6 +136,10 @@ public class IndustrialTurbineEntity extends BlockEntity implements IFluidStanda
 
         if (!valid) this.tanks[1].setTankType(HbmFluids.NONE);
         this.setChanged();
+        if (++this.syncTimer >= 150) {
+            this.syncTimer = 0;
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
     }
 
     /**
@@ -230,5 +257,30 @@ public class IndustrialTurbineEntity extends BlockEntity implements IFluidStanda
         tag.putLong("flywheel_energy", this.flywheel_energy);
         tag.putLong("maxPower", this.maxPower);
         tag.putDouble("spin", this.spin);
+    }
+
+    /** Original serialize: both tanks, the power buffer and {@code spin}. */
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        this.tanks[0].writeToNBT(tag, "water");
+        this.tanks[1].writeToNBT(tag, "steam");
+        tag.putLong("power", this.powerBuffer);
+        tag.putDouble("spin", this.spin);
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag) {
+        this.tanks[0].readFromNBT(tag, "water");
+        this.tanks[1].readFromNBT(tag, "steam");
+        this.powerBuffer = tag.getLong("power");
+        this.spin = tag.getDouble("spin");
+    }
+
+    @Override public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
 }

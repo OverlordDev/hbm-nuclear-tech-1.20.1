@@ -69,6 +69,7 @@ public final class UtilityRegistration {
         ALL.put(id, block);
         ITEMS.register(id, () -> switch (id) {
             case "crate_steel" -> new SteelCrateItem(block.get());
+            case "geiger", "machine_well" -> new com.hbm.port.client.tesr.Render4BlockItem(block.get(), new Item.Properties());
             case "heater_electric", "heater_oilburner" -> new BlockItem(block.get(), new Item.Properties()) {
                 @Override public BlockPlaceContext updatePlacementContext(BlockPlaceContext context) {
                     int offset = id.equals("heater_electric") ? 2 : 1;

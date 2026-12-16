@@ -58,7 +58,7 @@ public final class WorkshopRegistration {
     public static final RegistryObject<Item> SOLDERING_STATION_ITEM = ITEMS.register("machine_soldering_station",
             () -> new BlockItem(SOLDERING_STATION.get(), new Item.Properties()));
     public static final RegistryObject<Item> ROTARY_FURNACE_ITEM = ITEMS.register("machine_rotary_furnace",
-            () -> new BlockItem(ROTARY_FURNACE.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render4BlockItem(ROTARY_FURNACE.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<SolderingStationEntity>> SOLDERING_STATION_ENTITY = BLOCK_ENTITIES.register("machine_soldering_station",
             () -> BlockEntityType.Builder.of(SolderingStationEntity::new, SOLDERING_STATION.get()).build(null));
