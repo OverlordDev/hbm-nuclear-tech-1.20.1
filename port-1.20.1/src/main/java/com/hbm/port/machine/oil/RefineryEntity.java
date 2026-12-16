@@ -6,6 +6,7 @@ import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.tileport.PortDefs;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -178,8 +179,12 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
             return;
         }
 
+        // Library.chargeTEFromItems(slots, 0, power, maxPower), inside the unexploded branch.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
         this.applyIdentifierSlot();
-        boolean changed = FluidContainerSlots.drainInto(this.tanks[0], this.items, SLOT_INPUT_CAN_IN, SLOT_INPUT_CAN_OUT);
+        boolean changed = this.power != powerBeforeBattery;
+        changed |= FluidContainerSlots.drainInto(this.tanks[0], this.items, SLOT_INPUT_CAN_IN, SLOT_INPUT_CAN_OUT);
 
         changed |= this.refine();
 

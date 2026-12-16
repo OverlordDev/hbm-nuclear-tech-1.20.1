@@ -1,4 +1,5 @@
 package com.hbm.port.machine.fusion;
+import com.hbm.port.api.energy.BatterySlots;
 
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -31,7 +32,7 @@ public class FusionKlystronMenu extends AbstractContainerMenu {
         checkContainerDataCount(data, FusionData.KLYSTRON_COUNT);
 
         this.addSlot(new Slot(container, 0, 8, 72) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
 
         for (int row = 0; row < 3; row++) {

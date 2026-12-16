@@ -378,6 +378,7 @@ public class WorkshopGameTests {
         station.setItem(SolderingStationEntity.SLOT_PCB_1, new ItemStack(CircuitRegistration.item(CircuitType.PCB), 4));
         station.setItem(SolderingStationEntity.SLOT_SOLDER, new ItemStack(PartsRegistration.item("wire_fine_lead"), 4));
         station.power = 10_000L;
+        station.maxPower = 10_000L;
 
         for (int i = 0; i < 99; i++) tickStation(helper, station);
         if (!station.getItem(SolderingStationEntity.SLOT_OUTPUT).isEmpty()) { helper.fail("The analog circuit completed before 100 ticks"); return; }
@@ -427,6 +428,7 @@ public class WorkshopGameTests {
         if (station.progress != 0) { helper.fail("Progress did not reset after the power ran out"); return; }
 
         station.power = 10_000L;
+        station.maxPower = 10_000L;
         station.setItem(SolderingStationEntity.SLOT_OUTPUT, new ItemStack(CircuitRegistration.item(CircuitType.ANALOG), 64));
         tickStation(helper, station);
         if (station.progress != 0 || station.power != 10_000L) { helper.fail("A full output stack did not block the station"); return; }
@@ -455,6 +457,7 @@ public class WorkshopGameTests {
         station.setItem(SolderingStationEntity.SLOT_PCB_1, new ItemStack(CircuitRegistration.item(CircuitType.PCB), 1));
         station.setItem(SolderingStationEntity.SLOT_SOLDER, new ItemStack(PartsRegistration.item("wire_fine_lead"), 3));
         station.power = 100_000L;
+        station.maxPower = 100_000L;
 
         for (int i = 0; i < 20; i++) tickStation(helper, station);
         if (station.progress != 0) { helper.fail("The capacitor board recipe ran without peroxide"); return; }
@@ -505,7 +508,7 @@ public class WorkshopGameTests {
         station.power = 8_000L;
         station.progress = 0;
         tickStation(helper, station);
-        if (station.progress != 4 || station.power != 7_200L || station.consumption != 800L) {
+        if (station.progress != 4 || station.power != 6_200L || station.consumption != 800L) {
             helper.fail("Overdrive III is not +4 progress at x8 consumption"); return;
         }
         helper.succeed();

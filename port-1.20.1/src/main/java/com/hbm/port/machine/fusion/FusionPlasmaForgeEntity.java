@@ -1,5 +1,6 @@
 package com.hbm.port.machine.fusion;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -152,6 +153,11 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
         FusionForgeRecipes.Recipe recipe = FusionForgeRecipes.byName(this.recipe);
         if (recipe != null) this.maxPower = recipe.power() * 100L;
         this.maxPower = Math.max(Math.max(this.power, this.maxPower), MIN_MAX_POWER);
+
+        // Library.chargeTEFromItems(slots, 0, power, maxPower), after the maxPower recompute.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.maxPower);
+        if (this.power != powerBeforeBattery) this.setChanged();
 
         double speed = this.booster > 0 ? 4D : 1D;
         boolean ignition = recipe == null || recipe.ignitionTemp() <= this.plasmaEnergySync;
@@ -361,6 +367,7 @@ public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyConta
     /** {@code isItemValidForSlot}: booster in 2, recipe inputs in 3..14, the rest inert. */
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot == SLOT_BATTERY) return true;
         if (slot == SLOT_BOOSTER) return FusionForgeRecipes.boosterFor(stack) != null;
         if (slot >= SLOT_INPUT_FIRST && slot < SLOT_INPUT_FIRST + INPUT_SLOTS) return this.acceptsInput(slot - SLOT_INPUT_FIRST, stack);
         return false;

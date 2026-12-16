@@ -1,5 +1,6 @@
 package com.hbm.port.machine.centrifuge;
 
+import com.hbm.port.machine.battery.BatteryRegistration;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.energy.PowerNet;
@@ -137,7 +138,11 @@ public class CentrifugeGameTests {
         }
         if (menu.getSlot(1).mayPlace(new ItemStack(Items.REDSTONE)) || menu.getSlot(2).mayPlace(new ItemStack(Items.REDSTONE))
                 || menu.getSlot(6).mayPlace(new ItemStack(Items.REDSTONE)) || menu.getSlot(7).mayPlace(new ItemStack(Items.REDSTONE))) {
-            helper.fail("An inert or output slot accepted an item");
+            helper.fail("A battery, output or upgrade slot accepted a non-battery item");
+            return;
+        }
+        if (!menu.getSlot(1).mayPlace(new ItemStack(BatteryRegistration.BATTERY_POTATO.get()))) {
+            helper.fail("The battery slot rejects a battery item");
             return;
         }
 

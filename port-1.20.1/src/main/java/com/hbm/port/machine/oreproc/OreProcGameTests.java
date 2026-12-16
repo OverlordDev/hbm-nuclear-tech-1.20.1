@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oreproc;
 
+import com.hbm.port.machine.battery.BatteryRegistration;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
@@ -307,6 +308,9 @@ public class OreProcGameTests {
         }
         if (menu.getSlot(CrystallizerEntity.SLOT_BATTERY).mayPlace(new ItemStack(Items.REDSTONE))) {
             helper.fail("The crystallizer battery slot accepted an item without IBatteryItem"); return;
+        }
+        if (!menu.getSlot(CrystallizerEntity.SLOT_BATTERY).mayPlace(new ItemStack(BatteryRegistration.BATTERY_POTATO.get()))) {
+            helper.fail("The crystallizer battery slot rejected a battery item"); return;
         }
         if (!menu.getSlot(CrystallizerEntity.SLOT_FLUID_ID).mayPlace(ItemFluidIdentifier.create(HbmFluids.PEROXIDE, HbmFluids.WATER))) {
             helper.fail("The crystallizer identifier slot rejected an identifier"); return;

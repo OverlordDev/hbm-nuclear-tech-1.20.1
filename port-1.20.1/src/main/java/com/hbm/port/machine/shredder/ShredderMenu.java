@@ -1,5 +1,6 @@
 package com.hbm.port.machine.shredder;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -55,7 +56,7 @@ public class ShredderMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(ShredderEntity.SLOT_BLADE_RIGHT, stack); }
         });
         this.addSlot(new Slot(container, ShredderEntity.SLOT_BATTERY, 8, 108) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
 
         for (int row = 0; row < 3; row++) {

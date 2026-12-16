@@ -1,5 +1,6 @@
 package com.hbm.port.machine.woodburner;
 
+import com.hbm.port.machine.battery.BatteryRegistration;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.energy.IEnergyReceiver;
@@ -346,6 +347,10 @@ public class WoodBurnerGameTests {
                 helper.fail("Slot " + i + " accepted an item but must be inert or take-only");
                 return;
             }
+        }
+        if (!menu.getSlot(5).mayPlace(new ItemStack(BatteryRegistration.BATTERY_POTATO.get()))) {
+            helper.fail("The battery slot rejects a battery item");
+            return;
         }
 
         burner.power = 100_000L;

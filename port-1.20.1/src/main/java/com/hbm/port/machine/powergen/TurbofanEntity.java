@@ -6,6 +6,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -208,6 +209,11 @@ public class TurbofanEntity extends TileEntityMachinePolluting
                 changed = true;
             }
         }
+
+        // Library.chargeItemsFromTE(slots, 3, power, power), after the burn pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeItemsFromTE(this.items, SLOT_BATTERY, this.power, this.power);
+        changed |= this.power != powerBeforeBattery;
 
         if (this.power > MAX_POWER) this.power = MAX_POWER;
         if (burnValue > 0 && amountToBurn > 0) this.applyExhaust();

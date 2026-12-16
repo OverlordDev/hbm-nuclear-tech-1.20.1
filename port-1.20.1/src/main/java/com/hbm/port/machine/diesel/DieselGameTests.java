@@ -1,5 +1,6 @@
 package com.hbm.port.machine.diesel;
 
+import com.hbm.port.machine.battery.BatteryRegistration;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.trait.FT_Combustible;
@@ -395,7 +396,10 @@ public class DieselGameTests {
             helper.fail("The emptied-container slot accepts items"); return;
         }
         if (menu.slots.get(2).mayPlace(new ItemStack(Items.REDSTONE))) {
-            helper.fail("The inert battery slot accepts items"); return;
+            helper.fail("The battery slot accepts a non-battery item"); return;
+        }
+        if (!menu.slots.get(2).mayPlace(new ItemStack(BatteryRegistration.BATTERY_POTATO.get()))) {
+            helper.fail("The battery slot rejects a battery item"); return;
         }
         if (!menu.slots.get(3).mayPlace(ItemFluidIdentifier.create(HbmFluids.DIESEL, HbmFluids.WATER))) {
             helper.fail("The fluid identifier slot rejects identifiers"); return;

@@ -13,6 +13,7 @@ import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.tileport.PortDefs;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -169,6 +170,11 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
             if (this.power > MAX_POWER) this.power = MAX_POWER;
             changed = true;
         }
+
+        // Library.chargeTEFromItems(slots, 0, power, getMaxPower()) from TileEntityOilDrillBase, after the afterburner burn.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, 0, this.power, this.getMaxPower());
+        if (this.power != powerBeforeBattery) changed = true;
 
         boolean canRun = this.power >= getPowerReqEff()
                 && this.tanks[0].getFill() < this.tanks[0].getMaxFill()

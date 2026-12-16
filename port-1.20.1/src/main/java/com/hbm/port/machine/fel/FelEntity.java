@@ -1,5 +1,6 @@
 package com.hbm.port.machine.fel;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.silex.SilexBlock;
@@ -128,7 +129,8 @@ public class FelEntity extends BlockEntity implements WorldlyContainer, MenuProv
         int oldDistance = this.distance;
         boolean oldMissing = this.missingValidSilex;
 
-        // power = Library.chargeTEFromItems(slots, 0, power, maxPower): the battery slot is inert.
+        // Library.chargeTEFromItems(slots, 0, power, maxPower).
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
         ItemStack crystal = this.items.get(SLOT_CRYSTAL);
         if (this.isOn && !crystal.isEmpty() && crystal.getItem() instanceof ItemFelCrystal felCrystal) {
             this.mode = felCrystal.wavelength();

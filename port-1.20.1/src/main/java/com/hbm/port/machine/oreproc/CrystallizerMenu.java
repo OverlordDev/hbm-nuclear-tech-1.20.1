@@ -1,5 +1,6 @@
 package com.hbm.port.machine.oreproc;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.machine.ShortSync;
@@ -36,7 +37,7 @@ public class CrystallizerMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(CrystallizerEntity.SLOT_INPUT, stack); }
         });
         addSlot(new Slot(container, CrystallizerEntity.SLOT_BATTERY, 152, 72) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         addSlot(new Slot(container, CrystallizerEntity.SLOT_OUTPUT, 113, 45) {
             @Override public boolean mayPlace(ItemStack stack) { return false; }

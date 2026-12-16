@@ -5,6 +5,7 @@ import com.hbm.port.api.upgrade.UpgradeManagerNT;
 import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -156,7 +157,10 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
         if (selected != null) this.maxPower = selected.power() * 100L;
         this.maxPower = Math.max(Math.max(this.power, this.maxPower), BASE_MAX_POWER);
 
-        boolean changed = false;
+        // Library.chargeTEFromItems(slots, 0, power, maxPower), after the maxPower recompute.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.maxPower);
+        boolean changed = this.power != powerBeforeBattery;
 
         for (int i = 0; i < TANK_COUNT; i++) {
             changed |= FluidContainerSlots.drainInto(inputTanks[i], items, SLOT_FLUID_INPUT + i, SLOT_FLUID_INPUT_OUT + i);

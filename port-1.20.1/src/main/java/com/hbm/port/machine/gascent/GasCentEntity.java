@@ -1,5 +1,6 @@
 package com.hbm.port.machine.gascent;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -161,7 +162,8 @@ public class GasCentEntity extends BlockEntity implements WorldlyContainer, Menu
         int oldProgress = this.progress;
         boolean oldProgressing = this.isProgressing;
 
-        // power = Library.chargeTEFromItems(slots, 4, power, maxPower): the battery slot is inert.
+        // Library.chargeTEFromItems(slots, 4, power, maxPower).
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
         this.setTankType(SLOT_FLUID);
 
         if (GasCentrifugeRecipes.fluidConversions.containsValue(this.inputTank.getTankType())) this.attemptConversion();

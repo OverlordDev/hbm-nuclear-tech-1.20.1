@@ -6,6 +6,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.tile.IConditionalItemAccess;
 import com.hbm.port.api.tile.IPortManaged;
@@ -149,6 +150,9 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
 
         long previousPower = this.power;
         int previousProgress = this.progress;
+
+        // Library.chargeTEFromItems(slots, 9, power, maxPower), after the port pass.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
 
         if (canProcess()) {
             this.progress += getSpeed();

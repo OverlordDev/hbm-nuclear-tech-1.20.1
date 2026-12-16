@@ -12,6 +12,7 @@ import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.tileport.TilePortShapes;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
@@ -196,6 +197,11 @@ public class FrackingTowerEntity extends BlockEntity
             if (this.power > MAX_POWER) this.power = MAX_POWER;
             changed = true;
         }
+
+        // Library.chargeTEFromItems(slots, 0, power, getMaxPower()) from TileEntityOilDrillBase, after the afterburner burn.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        if (this.power != powerBeforeBattery) changed = true;
 
         if (this.power >= this.getPowerReqEff()
                 && this.tanks[0].getFill() < this.tanks[0].getMaxFill()

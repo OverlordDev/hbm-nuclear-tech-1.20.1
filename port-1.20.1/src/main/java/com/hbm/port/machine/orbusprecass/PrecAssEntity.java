@@ -10,6 +10,7 @@ import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.tileport.MachinePorts;
 import com.hbm.port.tileport.TilePortShapes;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -150,6 +151,11 @@ public class PrecAssEntity extends BlockEntity implements WorldlyContainer, Menu
         PrecAssRecipe selected = this.getRecipe();
         if (selected != null) this.maxPower = selected.power() * 100L;
         this.maxPower = Math.max(Math.max(this.power, this.maxPower), BASE_MAX_POWER);
+
+        // Library.chargeTEFromItems(slots, 0, power, maxPower), after the maxPower recompute.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.maxPower);
+        if (this.power != powerBeforeBattery) this.setChanged();
 
         double speed = 1D;
         double pow = 1D;

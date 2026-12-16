@@ -1,5 +1,6 @@
 package com.hbm.port.machine.satellite;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.missile.MissileEntity;
@@ -169,6 +170,9 @@ public class RadarEntity extends BlockEntity implements IEnergyReceiver, Worldly
         }
 
         this.loaded = true;
+        // Library.chargeTEFromItems(slots, 9, power, maxPower), then (slots, 0, power, maxPower), in that order.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
+        this.power = BatterySlots.chargeTEFromItems(this.items, 0, this.power, this.getMaxPower());
         this.jammed = false;
         if (this.level.getGameTime() % 20L == 0L) {
             SatelliteDetector.reportEvent(this.level, SatelliteDetector.DURATION_MEDIUM,
@@ -429,7 +433,7 @@ public class RadarEntity extends BlockEntity implements IEnergyReceiver, Worldly
 
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot == SLOT_LINKER) return stack.getItem() instanceof RadarLinkerItem;
-        /* IBatteryItem is not ported, so the battery slot stays inert like the launch pads'. */
+        if (slot == SLOT_BATTERY || slot == 0) return BatterySlots.isBatteryItem(stack);
         return false;
     }
 

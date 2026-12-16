@@ -1,5 +1,6 @@
 package com.hbm.port.machine.satellite;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -55,7 +56,7 @@ public class RadarMenu extends AbstractContainerMenu {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof RadarLinkerItem; }
         });
         addSlot(new Slot(container, RadarEntity.SLOT_BATTERY, 152, 44) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
 
         for (int row = 0; row < 3; row++) {

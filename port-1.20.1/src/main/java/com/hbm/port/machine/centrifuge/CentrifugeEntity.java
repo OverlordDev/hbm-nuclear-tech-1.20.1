@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import javax.annotation.Nullable;
@@ -102,6 +103,9 @@ public class CentrifugeEntity extends BlockEntity implements IEnergyReceiver, Wo
         long oldPower = power;
         int oldProgress = progress;
         boolean oldProgressing = isProgressing;
+
+        // Library.chargeTEFromItems(slots, 1, power, maxPower), after the port pass.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
 
         this.detectRecipeChange();
 
@@ -230,6 +234,7 @@ public class CentrifugeEntity extends BlockEntity implements IEnergyReceiver, Wo
 
     /** Original isItemValidForSlot: slot 0 needs a centrifuge recipe; slot 1 needs IBatteryItem (not ported); slots 6-7 accept upgrades. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
+        if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         if (slot == SLOT_INPUT) return CentrifugeRecipes.find(level, stack) != null;
         if (slot == SLOT_UPGRADE || slot == SLOT_UPGRADE + 1) return stack.getItem() instanceof com.hbm.port.machine.assembly.MachineUpgradeItem;
         return false;

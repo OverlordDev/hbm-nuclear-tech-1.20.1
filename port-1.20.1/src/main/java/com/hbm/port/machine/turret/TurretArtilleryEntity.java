@@ -1,4 +1,5 @@
 package com.hbm.port.machine.turret;
+import com.hbm.port.api.energy.BatterySlots;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -108,6 +109,9 @@ public abstract class TurretArtilleryEntity extends TurretEntity {
         }
 
         if (this.aligned) this.updateFiringTick();
+
+        // Library.chargeTEFromItems(slots, 10, power, maxPower), after the firing pass.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
 
         this.setChanged();
     }

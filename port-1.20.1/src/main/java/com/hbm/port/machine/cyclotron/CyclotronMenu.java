@@ -1,5 +1,6 @@
 package com.hbm.port.machine.cyclotron;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import net.minecraft.world.Container;
@@ -59,7 +60,7 @@ public class CyclotronMenu extends AbstractContainerMenu {
             });
         }
         addSlot(new Slot(container, CyclotronEntity.SLOT_BATTERY, 168, 83) {
-            @Override public boolean mayPlace(ItemStack stack) { return container.canPlaceItem(CyclotronEntity.SLOT_BATTERY, stack); }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         for (int i = 0; i < 2; i++) {
             int slot = CyclotronEntity.SLOT_UPGRADE + i;

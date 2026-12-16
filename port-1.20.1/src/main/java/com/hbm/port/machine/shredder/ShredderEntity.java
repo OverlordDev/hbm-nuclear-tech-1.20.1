@@ -1,5 +1,6 @@
 package com.hbm.port.machine.shredder;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import javax.annotation.Nullable;
@@ -94,6 +95,9 @@ public class ShredderEntity extends BlockEntity implements IEnergyReceiver, Worl
         if (level == null || level.isClientSide) return;
         long oldPower = power;
         int oldProgress = progress;
+
+        // Library.chargeTEFromItems(slots, 29, power, maxPower), after the port pass.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
 
         // The power-port setup/receive pass of the original is handled by the port's PowerNet
         // adjacency scan; the block entity itself only implements IEnergyReceiver.
@@ -283,7 +287,7 @@ public class ShredderEntity extends BlockEntity implements IEnergyReceiver, Worl
      */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot < INPUT_SLOTS) return !(stack.getItem() instanceof ItemBlades) && ShredderRecipes.find(level, stack) != null;
-        if (slot == SLOT_BATTERY) return false;
+        if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         if (slot == SLOT_BLADE_LEFT || slot == SLOT_BLADE_RIGHT) return stack.getItem() instanceof ItemBlades;
         return false;
     }

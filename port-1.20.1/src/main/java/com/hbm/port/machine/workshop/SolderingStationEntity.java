@@ -7,6 +7,7 @@ import java.util.List;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.api.copy.IFluidCopiable;
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
@@ -140,7 +141,11 @@ public class SolderingStationEntity extends BlockEntity implements WorldlyContai
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
 
-        boolean changed = this.applyIdentifierSlot();
+        // Library.chargeTEFromItems(slots, 7, this.getPower(), this.getMaxPower()), before the recipe pass.
+        long powerBeforeBattery = this.power;
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.getPower(), this.getMaxPower());
+        boolean changed = this.power != powerBeforeBattery;
+        changed |= this.applyIdentifierSlot();
         SolderingRecipe recipe = this.getRecipe();
         int speedLevel = this.upgradeLevel(UpgradeType.SPEED);
         int powerLevel = this.upgradeLevel(UpgradeType.POWER);

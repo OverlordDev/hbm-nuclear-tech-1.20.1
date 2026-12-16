@@ -1,5 +1,6 @@
 package com.hbm.port.machine.gascent;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.gascent.GasCentrifugeRecipes.PseudoFluidType;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
@@ -50,7 +51,7 @@ public class GasCentMenu extends AbstractContainerMenu {
         }
         // Battery (inert until IBatteryItem exists), fluid identifier, upgrade.
         addSlot(new Slot(container, GasCentEntity.SLOT_BATTERY, 182, 71) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return BatterySlots.isBatteryItem(stack); }
         });
         addSlot(new Slot(container, GasCentEntity.SLOT_FLUID, 91, 15) {
             @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof ItemFluidIdentifier; }

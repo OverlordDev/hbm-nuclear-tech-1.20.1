@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.missile.MissileEntity;
@@ -142,7 +143,8 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
 
         if (this.aligned) this.updateFiringTick();
 
-        // Library.chargeTEFromItems(slots, 10, power, maxPower) is not ported: IBatteryItem is absent.
+        // Library.chargeTEFromItems(slots, 10, power, maxPower), after the firing pass.
+        this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
         this.setChanged();
     }
 

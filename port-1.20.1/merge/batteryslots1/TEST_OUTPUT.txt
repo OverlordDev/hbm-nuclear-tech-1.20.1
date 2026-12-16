@@ -1,0 +1,18 @@
+Command (from port-1.20.1, after deleting run/world):
+
+    .\gradlew.bat build runGameTestServer --console=plain
+
+Run 1 (complete): 2399 tests, 1 failure — landminetriggersonlywhenprimed
+("The mine did not arm after the mob left"), a known unrelated landmine flake
+for this task; no batteryslots1, welder or soldering test failed.
+
+Run 2 (re-run once, per flake policy, after deleting run/world): all passed.
+
+Tail:
+
+[04:08:35] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'batteryslots1:1' (12 tests)...
+...
+[04:15:54] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2399 GAME TESTS COMPLETE ======================
+[04:15:54] [Server thread/INFO] [minecraft/GameTestServer]: All 2399 required tests passed :)
+...
+BUILD SUCCESSFUL in 8m 49s
