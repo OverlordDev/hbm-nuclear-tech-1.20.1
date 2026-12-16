@@ -3,15 +3,16 @@ package com.hbm.port.machine.fusion;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.machine.chemfactory.GhostItems;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Port of {@code GUIFusionTorus}: 230 x 244 {@code textures/gui/reactors/gui_fusion_torus.png}.
@@ -21,8 +22,10 @@ import net.minecraft.world.entity.player.Inventory;
  *
  * <p>The original recipe selector (43, 80, 18 x 18) opened the blueprint selector; blueprints are
  * not ported, so the same button cycles the ten default recipes and shift-click cycles backwards.
- * The gauges are drawn as bars instead of the original smooth gauges because the gauge helper is
- * not part of the ported GUI layer.</p>
+ * The selector renders the recipe's item output at (44, 81) or the template folder when no recipe
+ * is selected; fluid-only recipes (original {@code ItemFluidIcon}) cannot be drawn as the
+ * {@code fluid_icon} item is not part of the port. The gauges are drawn as bars instead of the
+ * original smooth gauges.</p>
  */
 public class FusionTorusScreen extends AbstractContainerScreen<FusionTorusMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/reactors/gui_fusion_torus.png");
@@ -32,13 +35,6 @@ public class FusionTorusScreen extends AbstractContainerScreen<FusionTorusMenu> 
         this.imageWidth = 230;
         this.imageHeight = 244;
         this.inventoryLabelY = this.imageHeight - 93;
-    }
-
-    @Override
-    protected void init() {
-        super.init();
-        this.addRenderableWidget(Button.builder(Component.literal(">"), button -> this.cycle(true))
-                .bounds(this.leftPos + 43, this.topPos + 80, 18, 18).build());
     }
 
     private void cycle(boolean forward) {
@@ -93,6 +89,14 @@ public class FusionTorusScreen extends AbstractContainerScreen<FusionTorusMenu> 
             graphics.fill(this.leftPos + 160, this.topPos + 115, this.leftPos + 168, this.topPos + 123, 0xFF00FF00);
             graphics.fill(this.leftPos + 180, this.topPos + 115, this.leftPos + 188, this.topPos + 123, 0xFF00FF00);
         }
+
+        // Original GUIFusionTorus.renderItem(recipe != null ? recipe.getIcon() : TEMPLATE_FOLDER, 44, 81).
+        int recipeIndex = this.menu.recipeIndex();
+        FusionRecipes.FusionRecipe recipe = recipeIndex >= 0 && recipeIndex < FusionRecipes.ALL.size()
+                ? FusionRecipes.ALL.get(recipeIndex) : null;
+        ItemStack icon = recipe == null ? GhostItems.templateFolder()
+                : recipe.hasItemOutput() ? recipe.outputItem() : ItemStack.EMPTY;
+        if (!icon.isEmpty()) graphics.renderItem(icon, this.leftPos + 44, this.topPos + 81);
     }
 
     private void drawTank(GuiGraphics graphics, int x, int bottom, int fill, int capacity, int typeId, int height) {

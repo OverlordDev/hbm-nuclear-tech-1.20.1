@@ -1,5 +1,7 @@
 package com.hbm.port.machine.electricfurnace;
 
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -38,6 +40,8 @@ public class ElectricFurnaceScreen extends AbstractContainerScreen<ElectricFurna
 
         int p = menu.progress() * 28 / menu.maxProgress();
         if (p > 0) graphics.blit(TEXTURE, leftPos + 43, topPos + 36, 176, 0, p, 12);
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.ELECTRIC_FURNACE;
+        GuiInfoPanels.draw(graphics, leftPos + panel.iconX(), topPos + panel.iconY(), panel.type());
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -45,7 +49,10 @@ public class ElectricFurnaceScreen extends AbstractContainerScreen<ElectricFurna
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
-        if (isHovering(152, 18, 16, 34, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.ELECTRIC_FURNACE;
+        if (isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            graphics.renderComponentTooltip(font, panel.lines(), mouseX, mouseY);
+        } else if (isHovering(152, 18, 16, 34, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.literal(menu.power() + "/" + menu.maxPower() + " HE"), mouseX, mouseY);
         }
     }

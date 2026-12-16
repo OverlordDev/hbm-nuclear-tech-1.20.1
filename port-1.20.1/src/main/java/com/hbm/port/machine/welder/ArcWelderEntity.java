@@ -83,7 +83,8 @@ public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, Me
     public static final int DATA_PROCESS_TIME = 7;
     public static final int DATA_TANK_FILL = 8;
     public static final int DATA_TANK_TYPE = 9;
-    public static final int DATA_COUNT = 10;
+    public static final int DATA_UPGRADE_BASE = 10;
+    public static final int DATA_COUNT = DATA_UPGRADE_BASE + UpgradeType.values().length;
 
     public long power;
     public long maxPower = BASE_MAX_POWER;
@@ -111,6 +112,9 @@ public class ArcWelderEntity extends BlockEntity implements WorldlyContainer, Me
             if (index == DATA_PROCESS_TIME) return processTime;
             if (index == DATA_TANK_FILL) return tank.getFill();
             if (index == DATA_TANK_TYPE) return tank.getTankType().getId();
+            if (index >= DATA_UPGRADE_BASE && index < DATA_COUNT) {
+                return IUpgradeInfoProvider.infoLevels(ArcWelderEntity.this)[index - DATA_UPGRADE_BASE];
+            }
             return 0;
         }
         @Override public void set(int index, int value) { }

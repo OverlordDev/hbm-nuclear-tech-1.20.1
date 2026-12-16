@@ -2,6 +2,9 @@ package com.hbm.port.machine.pyrocoker;
 
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -59,6 +62,8 @@ public class PyroOvenScreen extends AbstractContainerScreen<PyroOvenMenu> {
 
         drawTank(graphics, INPUT_X, this.menu.tankFill(0), this.menu.tankTypeId(0));
         drawTank(graphics, OUTPUT_X, this.menu.tankFill(1), this.menu.tankTypeId(1));
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.PYRO_OVEN;
+        GuiInfoPanels.draw(graphics, this.leftPos + panel.iconX(), this.topPos + panel.iconY(), panel.type());
     }
 
     private void drawTank(GuiGraphics graphics, int x, int fill, int typeId) {
@@ -70,7 +75,12 @@ public class PyroOvenScreen extends AbstractContainerScreen<PyroOvenMenu> {
         this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        if (this.isHovering(INPUT_X, TANK_Y, 16, TANK_HEIGHT, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.PYRO_OVEN;
+        if (this.isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            List<Component> lines = new ArrayList<>();
+            for (String line : this.menu.upgradeInfoLines()) lines.add(Component.literal(line));
+            graphics.renderComponentTooltip(this.font, lines, this.leftPos + panel.anchorX(), this.topPos + panel.anchorY());
+        } else if (this.isHovering(INPUT_X, TANK_Y, 16, TANK_HEIGHT, mouseX, mouseY)) {
             this.tankTooltip(graphics, 0, mouseX, mouseY);
         } else if (this.isHovering(OUTPUT_X, TANK_Y, 16, TANK_HEIGHT, mouseX, mouseY)) {
             this.tankTooltip(graphics, 1, mouseX, mouseY);

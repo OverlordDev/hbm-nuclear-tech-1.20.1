@@ -73,21 +73,50 @@ public interface IUpgradeInfoProvider {
     static List<String> getUpgradeInfo(Object tile) {
         List<String> lines = new ArrayList<>();
         if (tile instanceof IUpgradeInfoProvider provider) {
+            int[] levels = infoLevels(provider);
             lines.add(resolveKey("upgrade.gui.title"));
-            for (UpgradeType type : UpgradeType.values()) {
-                if (provider.canProvideInfo(type, 0, false)) {
-                    int maxLevel = provider.getValidUpgrades().get(type);
-                    switch (type) {
-                        case SPEED -> lines.add(resolveKey("upgrade.gui.speed", maxLevel));
-                        case POWER -> lines.add(resolveKey("upgrade.gui.power", maxLevel));
-                        case EFFECT -> lines.add(resolveKey("upgrade.gui.effectiveness", maxLevel));
-                        case AFTERBURN -> lines.add(resolveKey("upgrade.gui.afterburner", maxLevel));
-                        case OVERDRIVE -> lines.add(resolveKey("upgrade.gui.overdrive", maxLevel));
-                        default -> { }
-                    }
-                }
-            }
+            appendUpgradeInfo(lines, levels);
         }
         return lines;
+    }
+
+    /**
+     * Server-side caps for the GUI info panel, indexed like {@code UpgradeType.values()}:
+     * {@code -1} when {@link #canProvideInfo} rejects the type, otherwise the provider's
+     * {@code getValidUpgrades()} level. Synced through {@code ContainerData} so the client screen
+     * can rebuild the exact {@code GuiInfoContainer.getUpgradeInfo} lines without the tile entity.
+     */
+    static int[] infoLevels(IUpgradeInfoProvider provider) {
+        UpgradeType[] types = UpgradeType.values();
+        int[] levels = new int[types.length];
+        HashMap<UpgradeType, Integer> valid = provider.getValidUpgrades();
+        for (int i = 0; i < types.length; i++) {
+            levels[i] = provider.canProvideInfo(types[i], 0, false) ? valid.getOrDefault(types[i], 0) : -1;
+        }
+        return levels;
+    }
+
+    /** Client half: {@code GuiInfoContainer.getUpgradeInfo} from the synced {@link #infoLevels} array. */
+    static List<String> getUpgradeInfo(int[] levels) {
+        List<String> lines = new ArrayList<>();
+        if (levels == null || levels.length != UpgradeType.values().length) return lines;
+        lines.add(resolveKey("upgrade.gui.title"));
+        appendUpgradeInfo(lines, levels);
+        return lines;
+    }
+
+    private static void appendUpgradeInfo(List<String> lines, int[] levels) {
+        for (UpgradeType type : UpgradeType.values()) {
+            int maxLevel = levels[type.ordinal()];
+            if (maxLevel < 0) continue;
+            switch (type) {
+                case SPEED -> lines.add(resolveKey("upgrade.gui.speed", maxLevel));
+                case POWER -> lines.add(resolveKey("upgrade.gui.power", maxLevel));
+                case EFFECT -> lines.add(resolveKey("upgrade.gui.effectiveness", maxLevel));
+                case AFTERBURN -> lines.add(resolveKey("upgrade.gui.afterburner", maxLevel));
+                case OVERDRIVE -> lines.add(resolveKey("upgrade.gui.overdrive", maxLevel));
+                default -> { }
+            }
+        }
     }
 }

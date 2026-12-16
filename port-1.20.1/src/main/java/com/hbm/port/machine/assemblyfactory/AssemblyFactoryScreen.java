@@ -4,6 +4,7 @@ import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.machine.assembly.BlueprintItem;
+import com.hbm.port.machine.chemfactory.GhostItems;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -13,6 +14,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
@@ -85,7 +88,11 @@ public class AssemblyFactoryScreen extends AbstractContainerScreen<AssemblyFacto
                 graphics.blit(TEXTURE, this.leftPos + 53 + (module % 2) * 109, this.topPos + 55 + (module / 2) * 56, v, 236, 4, 4);
             }
 
-            if (selected != null) graphics.renderItem(selected.output(), this.leftPos + 7 + (module % 2) * 109, this.topPos + 54 + (module / 2) * 56);
+            int iconX = 7 + (module % 2) * 109;
+            int iconY = 54 + (module / 2) * 56;
+            graphics.renderItem(selected != null ? selected.output() : GhostItems.templateFolder(),
+                    this.leftPos + iconX, this.topPos + iconY);
+            this.drawGhostItems(graphics, module, selected);
 
             this.drawTank(graphics, 105 + (module % 2) * 109, INPUT_Y + (module / 2) * 56, TANK_WIDTH, INPUT_HEIGHT,
                     this.menu.inputFill(module), this.menu.inputType(module));
@@ -95,6 +102,21 @@ public class AssemblyFactoryScreen extends AbstractContainerScreen<AssemblyFacto
 
         this.drawTank(graphics, WATER_X, COOLANT_Y, COOLANT_WIDTH, COOLANT_HEIGHT, this.menu.waterFill(), HbmFluids.WATER.getId());
         this.drawTank(graphics, STEAM_X, COOLANT_Y, COOLANT_WIDTH, COOLANT_HEIGHT, this.menu.steamFill(), HbmFluids.SPENTSTEAM.getId());
+    }
+
+    /** Original ghost recipe inputs: cycling stacks in empty module input slots, washed like chemfactory. */
+    private void drawGhostItems(GuiGraphics graphics, int module, AssemblyFactoryRecipe recipe) {
+        if (recipe == null) return;
+        int base = AssemblyFactoryEntity.SLOT_INPUT + module * AssemblyFactoryEntity.MODULE_SLOTS;
+        for (int i = 0; i < recipe.inputCount() && i < AssemblyFactoryEntity.INPUT_COUNT; i++) {
+            Slot slot = this.menu.getSlot(base + i);
+            if (slot.hasItem()) continue;
+            ItemStack ghost = GhostItems.cyclingStack(recipe.input(i), recipe.count(i));
+            if (ghost.isEmpty()) continue;
+            graphics.renderItem(ghost, this.leftPos + slot.x, this.topPos + slot.y);
+            graphics.fill(this.leftPos + slot.x, this.topPos + slot.y, this.leftPos + slot.x + 16,
+                    this.topPos + slot.y + 16, 0x7FB0B0B0);
+        }
     }
 
     private void drawTank(GuiGraphics graphics, int x, int y, int width, int height, int fill, int typeId) {

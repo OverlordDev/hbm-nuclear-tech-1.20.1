@@ -3,8 +3,13 @@ package com.hbm.port.machine.workshop;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.MoltenColumnRenderer;
+import com.hbm.port.client.gui.MoltenColumnSpec;
+import com.hbm.port.machine.foundry.MatsFormat;
+import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -70,12 +75,9 @@ public class RotaryFurnaceScreen extends AbstractContainerScreen<RotaryFurnaceMe
 
         RotaryMaterial material = this.menu.outputMaterial();
         if (material != null && this.menu.outputAmount() > 0) {
-            int amount = Math.min(OUTPUT_HEIGHT, this.menu.outputAmount() * OUTPUT_HEIGHT / this.menu.maxOutput());
-            if (amount > 0) {
-                graphics.fill(this.leftPos + OUTPUT_X, this.topPos + OUTPUT_Y + OUTPUT_HEIGHT - amount,
-                        this.leftPos + OUTPUT_X + OUTPUT_WIDTH, this.topPos + OUTPUT_Y + OUTPUT_HEIGHT,
-                        0xC0000000 | material.moltenColor());
-            }
+            MoltenColumnSpec.Segment segment = MoltenColumnSpec.rotary(this.menu.outputAmount(),
+                    this.menu.maxOutput(), material.moltenColor());
+            if (segment != null) MoltenColumnRenderer.draw(graphics, TEXTURE, this.leftPos, this.topPos, List.of(segment));
         }
 
         drawHorizontalTank(graphics, INPUT_X, INPUT_Y, INPUT_WIDTH, INPUT_HEIGHT, this.menu.inputFill(), this.menu.inputCapacity(), this.menu.inputTypeId());
@@ -100,14 +102,12 @@ public class RotaryFurnaceScreen extends AbstractContainerScreen<RotaryFurnaceMe
         if (this.isHovering(OUTPUT_X, OUTPUT_Y, OUTPUT_WIDTH, OUTPUT_HEIGHT, mouseX, mouseY)) {
             RotaryMaterial material = this.menu.outputMaterial();
             if (material == null) {
-                graphics.renderComponentTooltip(this.font, java.util.List.of(
-                        Component.literal("Empty").withStyle(ChatFormatting.RED)), mouseX, mouseY);
+                graphics.renderComponentTooltip(this.font, List.of(
+                        Component.literal(ChatFormatting.RED + "Empty")), mouseX, mouseY);
             } else {
-                graphics.renderComponentTooltip(this.font, java.util.List.of(
-                        Component.literal(material.displayName() + ": " + RotaryMaterial.format(this.menu.outputAmount()))
-                                .withStyle(ChatFormatting.YELLOW),
-                        Component.literal(this.menu.outputAmount() + "/" + this.menu.maxOutput() + " units")
-                                .withStyle(ChatFormatting.GRAY)), mouseX, mouseY);
+                graphics.renderComponentTooltip(this.font, List.of(
+                        Component.literal(ChatFormatting.YELLOW + material.displayName() + ": "
+                                + MatsFormat.amount(this.menu.outputAmount(), Screen.hasShiftDown()))), mouseX, mouseY);
             }
         } else if (this.isHovering(INPUT_X, INPUT_Y, INPUT_WIDTH, INPUT_HEIGHT, mouseX, mouseY)) {
             HbmFluid fluid = HbmFluids.fromId(this.menu.inputTypeId());

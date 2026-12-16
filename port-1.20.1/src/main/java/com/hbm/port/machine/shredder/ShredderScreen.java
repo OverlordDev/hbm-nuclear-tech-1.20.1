@@ -1,5 +1,7 @@
 package com.hbm.port.machine.shredder;
 
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -43,6 +45,16 @@ public class ShredderScreen extends AbstractContainerScreen<ShredderMenu> {
         if (left > 0) graphics.blit(TEXTURE, leftPos + 43, topPos + 71, 176, (left - 1) * 18, 18, 18);
         int right = menu.gearRight();
         if (right > 0) graphics.blit(TEXTURE, leftPos + 79, topPos + 71, 194, (right - 1) * 18, 18, 18);
+        boolean flag = left == 0 || left == 3 || right == 0 || right == 3;
+        if (flag) {
+            UpgradePanelSpec.Panel panel = UpgradePanelSpec.SHREDDER_WARNING;
+            GuiInfoPanels.draw(graphics, leftPos + panel.iconX(), topPos + panel.iconY(), panel.type());
+        }
+    }
+
+    private boolean bladeError() {
+        int left = menu.gearLeft(), right = menu.gearRight();
+        return left == 0 || left == 3 || right == 0 || right == 3;
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -50,7 +62,10 @@ public class ShredderScreen extends AbstractContainerScreen<ShredderMenu> {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
-        if (isHovering(8, 18, 16, 88, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.SHREDDER_WARNING;
+        if (bladeError() && isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            graphics.renderComponentTooltip(font, panel.lines(), leftPos + panel.anchorX(), topPos + panel.anchorY());
+        } else if (isHovering(8, 18, 16, 88, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.literal(shortNumber(menu.power()) + "/" + shortNumber(menu.maxPower()) + "HE"), mouseX, mouseY);
         }
     }

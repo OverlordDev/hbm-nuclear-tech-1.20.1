@@ -99,7 +99,7 @@ public class ArcFurnaceEntity extends BlockEntity implements WorldlyContainer, M
     public static final int DATA_LID = 5;
     public static final int DATA_LIQUID_COUNT = 6;
     public static final int DATA_LIQUID_START = 7;
-    public static final int MAX_SYNCED_LIQUIDS = 6;
+    public static final int MAX_SYNCED_LIQUIDS = 64;
     public static final int DATA_COUNT = DATA_LIQUID_START + MAX_SYNCED_LIQUIDS * 3;
 
     private static final int[] SLOTS_IO = createSlotsIo();

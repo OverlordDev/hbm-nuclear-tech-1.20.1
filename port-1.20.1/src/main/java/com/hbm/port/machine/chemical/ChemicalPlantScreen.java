@@ -4,6 +4,7 @@ import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.machine.assembly.BlueprintItem;
+import com.hbm.port.machine.chemfactory.GhostItems;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -13,6 +14,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
@@ -75,13 +78,29 @@ public class ChemicalPlantScreen extends AbstractContainerScreen<ChemicalPlantMe
         this.drawLeds(graphics, progress > 0);
 
         ChemicalPlantRecipe selected = selectedRecipe();
-        if (selected != null && selected.itemOutputCount() > 0) {
-            graphics.renderItem(selected.itemOutput(0).stack(), this.leftPos + 8, this.topPos + 126);
-        }
+        ItemStack icon = selected != null && selected.itemOutputCount() > 0
+                ? selected.itemOutput(0).stack() : GhostItems.templateFolder();
+        graphics.renderItem(icon, this.leftPos + 8, this.topPos + 126);
+        this.drawGhostItems(graphics, selected);
 
         for (int i = 0; i < 3; i++) {
             this.drawTank(graphics, INPUT_X[i], this.menu.tankFill(i), this.menu.tankTypeId(i));
             this.drawTank(graphics, OUTPUT_X[i], this.menu.tankFill(i + 3), this.menu.tankTypeId(i + 3));
+        }
+    }
+
+    /** Original {@code GuiInfoContainerProcessor.renderRecipeIcons} ghost slots for the chemical plant. */
+    private void drawGhostItems(GuiGraphics graphics, ChemicalPlantRecipe recipe) {
+        if (recipe == null) return;
+        for (int i = 0; i < recipe.itemInputCount() && i < 3; i++) {
+            Slot slot = this.menu.getSlot(ChemicalPlantEntity.SLOT_ITEM_INPUT + i);
+            if (slot.hasItem()) continue;
+            ChemicalPlantRecipe.ItemInput input = recipe.itemInput(i);
+            ItemStack ghost = GhostItems.cyclingStack(input.ingredient(), input.count());
+            if (ghost.isEmpty()) continue;
+            graphics.renderItem(ghost, this.leftPos + slot.x, this.topPos + slot.y);
+            graphics.fill(this.leftPos + slot.x, this.topPos + slot.y, this.leftPos + slot.x + 16,
+                    this.topPos + slot.y + 16, 0x7FB0B0B0);
         }
     }
 

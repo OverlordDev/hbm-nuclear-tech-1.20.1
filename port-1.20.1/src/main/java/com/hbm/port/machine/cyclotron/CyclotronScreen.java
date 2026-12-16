@@ -3,6 +3,8 @@ package com.hbm.port.machine.cyclotron;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -62,6 +64,8 @@ public class CyclotronScreen extends AbstractContainerScreen<CyclotronMenu> {
         this.drawTank(graphics, 0, 11, 81, 34, 7);
         this.drawTank(graphics, 1, 11, 90, 34, 7);
         this.drawTank(graphics, 2, 107, 81, 34, 16);
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.CYCLOTRON;
+        GuiInfoPanels.draw(graphics, this.leftPos + panel.iconX(), this.topPos + panel.iconY(), panel.type());
     }
 
     /** Coloured gauge fill; the original stretches the fluid atlas over the same rectangle. */
@@ -74,7 +78,10 @@ public class CyclotronScreen extends AbstractContainerScreen<CyclotronMenu> {
         this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        if (this.isHovering(POWER_X, POWER_Y, 16, POWER_HEIGHT, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.CYCLOTRON;
+        if (this.isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, panel.lines(), mouseX, mouseY);
+        } else if (this.isHovering(POWER_X, POWER_Y, 16, POWER_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(this.font, Component.literal(this.menu.power() + "/" + this.menu.maxPower() + " HE"), mouseX, mouseY);
         } else {
             this.tankTooltip(graphics, 0, 11, 81, 34, 7, mouseX, mouseY);

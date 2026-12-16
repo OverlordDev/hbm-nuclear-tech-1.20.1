@@ -2,12 +2,15 @@ package com.hbm.port.block.machines3;
 
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.machine.chemfactory.GhostItems;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -45,7 +48,10 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             if (machine.recipe != null) {
                 RockRecipes r = machine.recipe;
                 g.renderItem(new ItemStack(Machines3Registration.item(r.input().isEmpty() ? r.drops().get(0).item() : r.input())), leftPos + 8, topPos + 90);
+            } else {
+                g.renderItem(GhostItems.templateFolder(), leftPos + 8, topPos + 90);
             }
+            drawGhostItems(g, machine.recipe);
             tank(g, machine.input, 8, 63, 52, 16);
             tank(g, machine.output, 80, 63, 52, 16);
         } else {
@@ -59,6 +65,18 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             tank(g, machine.input, 82, 14, 16, 24);
             tank(g, machine.output, 82, 65, 16, 24);
         }
+    }
+
+    /** Original {@code GUIMachineRockMill} ghost input over the first empty solid-input slot. */
+    private void drawGhostItems(GuiGraphics g, RockRecipes recipe) {
+        if (recipe == null || recipe.input().isEmpty() || recipe.count() <= 0) return;
+        Slot slot = menu.getSlot(2);
+        if (slot.hasItem()) return;
+        Item item = Machines3Registration.item(recipe.input());
+        if (item == net.minecraft.world.item.Items.AIR) return;
+        ItemStack ghost = new ItemStack(item, Math.max(1, recipe.count()));
+        g.renderItem(ghost, leftPos + slot.x, topPos + slot.y);
+        g.fill(leftPos + slot.x, topPos + slot.y, leftPos + slot.x + 16, topPos + slot.y + 16, 0x7FB0B0B0);
     }
 
     private void tank(GuiGraphics g, HbmFluidTank tank, int x, int y, int w, int h) {

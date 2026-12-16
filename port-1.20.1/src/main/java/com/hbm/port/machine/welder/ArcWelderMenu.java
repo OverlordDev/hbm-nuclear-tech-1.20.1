@@ -1,8 +1,12 @@
 package com.hbm.port.machine.welder;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import java.util.ArrayList;
+import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.FriendlyByteBuf;
@@ -94,6 +98,13 @@ public class ArcWelderMenu extends AbstractContainerMenu {
     public int tankFill() { return this.data.get(ArcWelderEntity.DATA_TANK_FILL); }
     public int tankCapacity() { return ArcWelderEntity.TANK_CAPACITY; }
     public int tankTypeId() { return this.data.get(ArcWelderEntity.DATA_TANK_TYPE); }
+    /** Synced {@code GuiInfoContainer.getUpgradeInfo} lines for the (78, 67) info panel. */
+    public List<String> upgradeInfoLines() {
+        UpgradeType[] types = UpgradeType.values();
+        int[] levels = new int[types.length];
+        for (int i = 0; i < types.length; i++) levels[i] = this.data.get(ArcWelderEntity.DATA_UPGRADE_BASE + i);
+        return IUpgradeInfoProvider.getUpgradeInfo(levels);
+    }
 
     @Override public boolean stillValid(Player player) {
         return this.container instanceof ArcWelderEntity welder ? welder.stillValid(player) : this.container.stillValid(player);

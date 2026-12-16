@@ -92,7 +92,8 @@ public class SolderingStationEntity extends BlockEntity implements WorldlyContai
     public static final int DATA_TANK_FILL = 8;
     public static final int DATA_TANK_TYPE = 9;
     public static final int DATA_COLLISION = 10;
-    public static final int DATA_COUNT = 11;
+    public static final int DATA_UPGRADE_BASE = 11;
+    public static final int DATA_COUNT = DATA_UPGRADE_BASE + UpgradeType.values().length;
 
     public long power;
     public long maxPower = BASE_MAX_POWER;
@@ -121,7 +122,8 @@ public class SolderingStationEntity extends BlockEntity implements WorldlyContai
                 case DATA_TANK_FILL -> tank.getFill();
                 case DATA_TANK_TYPE -> tank.getTankType().getId();
                 case DATA_COLLISION -> collisionPrevention ? 1 : 0;
-                default -> 0;
+                default -> index >= DATA_UPGRADE_BASE && index < DATA_COUNT
+                        ? IUpgradeInfoProvider.infoLevels(SolderingStationEntity.this)[index - DATA_UPGRADE_BASE] : 0;
             };
         }
         @Override public void set(int index, int value) { }

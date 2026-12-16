@@ -82,14 +82,15 @@ public class CustomMachineScreen extends AbstractContainerScreen<CustomMachineMe
         FluidGuiRenderer.drawVerticalTank(graphics, fluid, fill, cap, x, this.topPos + 18, 16, 34);
     }
 
-    /** Stand-in for {@code GUIElements.drawSmoothGauge}: needle from the gauge centre. */
+    /** Original {@code GUIElements.drawSmoothGauge(guiLeft + 70, guiTop + 62, z, heat / maxHeat, 5, 2, 1, 0x7F0000)}. */
     private void drawHeatNeedle(GuiGraphics graphics, int cx, int cy, double progress) {
         double clamped = Math.max(0D, Math.min(1D, progress));
         double angle = Math.toRadians(-clamped * 270D - 45D);
-        int x = cx + (int) Math.round(Math.cos(angle) * 6D);
-        int y = cy + (int) Math.round(Math.sin(angle) * 6D);
-        graphics.fill(cx - 1, cy - 1, cx + 1, cy + 1, 0xFF7F0000);
-        graphics.fill(Math.min(cx, x), Math.min(cy, y), Math.max(cx, x) + 1, Math.max(cy, y) + 1, 0xFF7F0000);
+        for (int step = 1; step <= 5; step++) {
+            int x = cx + (int) Math.round(Math.sin(angle) * step);
+            int y = cy + (int) Math.round(Math.cos(angle) * step);
+            graphics.fill(this.leftPos + x, this.topPos + y, this.leftPos + x + 1, this.topPos + y + 1, 0xFF7F0000);
+        }
     }
 
     @Override

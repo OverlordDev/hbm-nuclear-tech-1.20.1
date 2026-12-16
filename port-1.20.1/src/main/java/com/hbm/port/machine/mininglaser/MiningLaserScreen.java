@@ -3,6 +3,8 @@ package com.hbm.port.machine.mininglaser;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -75,13 +77,19 @@ public class MiningLaserScreen extends AbstractContainerScreen<MiningLaserMenu> 
 
         FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
                 this.menu.tankCapacity(), this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.MINING_LASER;
+        GuiInfoPanels.draw(graphics, this.leftPos + panel.iconX(), this.topPos + panel.iconY(), panel.type());
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        if (this.isHovering(POWER_X, POWER_Y, POWER_WIDTH, POWER_HEIGHT, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.MINING_LASER;
+        if (this.isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, panel.lines(),
+                    this.leftPos + panel.anchorX(), this.topPos + panel.anchorY());
+        } else if (this.isHovering(POWER_X, POWER_Y, POWER_WIDTH, POWER_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(this.font, Component.literal(this.menu.power() + "/" + this.menu.maxPower() + " HE"), mouseX, mouseY);
         } else if (this.isHovering(TANK_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {
             graphics.renderComponentTooltip(this.font, List.of(

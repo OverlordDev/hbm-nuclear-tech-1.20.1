@@ -3,6 +3,8 @@ package com.hbm.port.machine.oil;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -57,6 +59,8 @@ public class PumpjackScreen extends AbstractContainerScreen<PumpjackMenu> {
 
         drawTank(graphics, OIL_X, this.menu.oilFill(), this.menu.oilCapacity(), HbmFluids.OIL);
         drawTank(graphics, GAS_X, this.menu.gasFill(), this.menu.gasCapacity(), HbmFluids.GAS);
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.OIL_WELL;
+        GuiInfoPanels.draw(graphics, this.leftPos + panel.iconX(), this.topPos + panel.iconY(), panel.type());
     }
 
     private void drawTank(GuiGraphics graphics, int x, int fill, int capacity, HbmFluid fluid) {
@@ -68,7 +72,10 @@ public class PumpjackScreen extends AbstractContainerScreen<PumpjackMenu> {
         this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        if (this.isHovering(8, 22, 16, 34, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.OIL_WELL;
+        if (this.isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, panel.lines(), mouseX, mouseY);
+        } else if (this.isHovering(8, 22, 16, 34, mouseX, mouseY)) {
             graphics.renderComponentTooltip(this.font, List.of(
                     Component.literal(this.menu.power() + "/" + PumpjackEntity.MAX_POWER + " HE")), mouseX, mouseY);
         } else if (this.isHovering(OIL_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, mouseX, mouseY)) {

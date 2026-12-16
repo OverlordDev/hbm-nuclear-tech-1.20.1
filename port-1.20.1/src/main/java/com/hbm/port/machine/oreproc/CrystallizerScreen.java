@@ -2,6 +2,8 @@ package com.hbm.port.machine.oreproc;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.UpgradePanelSpec;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -53,6 +55,8 @@ public class CrystallizerScreen extends AbstractContainerScreen<CrystallizerMenu
         }
 
         drawTank(graphics);
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.CRYSTALLIZER;
+        GuiInfoPanels.draw(graphics, this.leftPos + panel.iconX(), this.topPos + panel.iconY(), panel.type());
     }
 
     private void drawTank(GuiGraphics graphics) {
@@ -64,7 +68,11 @@ public class CrystallizerScreen extends AbstractContainerScreen<CrystallizerMenu
         this.renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
 
-        if (this.isHovering(TANK_X, TANK_Y - 1, 16, TANK_HEIGHT, mouseX, mouseY)) {
+        UpgradePanelSpec.Panel panel = UpgradePanelSpec.CRYSTALLIZER;
+        if (this.isHovering(panel.iconX(), panel.iconY(), panel.size(), panel.size(), mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, panel.lines(),
+                    this.leftPos + panel.anchorX(), this.topPos + panel.anchorY());
+        } else if (this.isHovering(TANK_X, TANK_Y - 1, 16, TANK_HEIGHT, mouseX, mouseY)) {
             graphics.renderComponentTooltip(this.font, List.of(
                     Component.literal(this.menu.tankType().getName()),
                     Component.literal(this.menu.tankFill() + "/" + this.menu.tankCapacity() + " mB")), mouseX, mouseY);

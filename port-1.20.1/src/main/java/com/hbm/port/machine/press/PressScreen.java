@@ -6,7 +6,12 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-/** Port of GUIMachinePress. The smooth needle gauge is approximated with a simple bar. */
+/**
+ * Port of GUIMachinePress: 176 x 214 {@code textures/gui/processing/gui_press.png}. The speed
+ * gauge at (34, 25) is the original {@code GUIElements.drawSmoothGauge} needle (tip 5, back 2,
+ * side 1, colour 0x7F0000, progress {@code speed / maxSpeed}); the burn indicator and press
+ * head sprites keep their original (26, 36)/(79, 35) positions and tooltips.
+ */
 public class PressScreen extends AbstractContainerScreen<PressMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_press.png");
 
@@ -26,8 +31,18 @@ public class PressScreen extends AbstractContainerScreen<PressMenu> {
         if (menu.burnTime() >= 20) graphics.blit(TEXTURE, leftPos + 26, topPos + 36, 0, 214, 14, 14);
         int progress = (int) (menu.renderPress() * 16.0D / PressEntity.MAX_PRESS);
         if (progress > 0) graphics.blit(TEXTURE, leftPos + 79, topPos + 35, 15, 214, 18, progress);
-        int gauge = Math.max(0, Math.min(10, menu.speed() * 10 / PressEntity.MAX_SPEED));
-        if (gauge > 0) graphics.fill(leftPos + 29, topPos + 29, leftPos + 29 + gauge, topPos + 31, 0xff7f0000);
+        this.drawNeedle(graphics, 34, 25, (double) menu.speed() / PressEntity.MAX_SPEED);
+    }
+
+    /** Original {@code GUIElements.drawSmoothGauge(guiLeft + 34, guiTop + 25, z, speed / maxSpeed, 5, 2, 1, 0x7f0000)}. */
+    private void drawNeedle(GuiGraphics graphics, int centerX, int centerY, double progress) {
+        double clamped = Math.max(0D, Math.min(1D, progress));
+        double angle = Math.toRadians(-clamped * 270D - 45D);
+        for (int step = 1; step <= 5; step++) {
+            int x = centerX + (int) Math.round(Math.sin(angle) * step);
+            int y = centerY + (int) Math.round(Math.cos(angle) * step);
+            graphics.fill(leftPos + x, topPos + y, leftPos + x + 1, topPos + y + 1, 0xFF7F0000);
+        }
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
