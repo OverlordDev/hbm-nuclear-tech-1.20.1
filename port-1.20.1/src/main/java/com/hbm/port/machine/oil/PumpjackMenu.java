@@ -24,8 +24,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
  *
  * <p>The machine inventory has eight slots like {@code super(8)} in the original; the seventh
  * upgrade slot is not part of the original container and is left unreachable, exactly as there.
- * The upgrade manager is not ported, so slots 5 and 6 accept upgrades but have no effect (see the
- * package notes).</p>
+ * Slots 5 and 6 accept upgrades and feed the UpgradeManagerNT (range 5-7, slot 7 unreachable
+ * through this GUI exactly as in the original).</p>
  *
  * <p>1.20 syncs {@link ContainerData} as shorts, so the 250,000 HE and 64,000 mB values are split
  * into low/high 16-bit words instead of being truncated.</p>

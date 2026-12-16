@@ -1,0 +1,19 @@
+{
+  "upgrade.acid": "Необхідна кислота %s",
+  "upgrade.burn": "Спалює %smb/t та дає %sHE",
+  "upgrade.consumption": "Споживання %s",
+  "upgrade.coolantConsumption": "Витрата охолоджувальної рідини %s",
+  "upgrade.delay": "Час роботи %s",
+  "upgrade.efficiency": "Ефективність %s",
+  "upgrade.fortune": "Вдача %s",
+  "upgrade.overheatChance": "Ймовірність перегріву %s",
+  "upgrade.productivity": "Продуктивність %s",
+  "upgrade.range": "Радіус %s",
+  "upgrade.speed": "Швидкість роботи %s",
+  "upgrade.gui.title": "§lДопустимі покращення:§r",
+  "upgrade.gui.afterburner": " * §dФорсаж§r: Складається до %s рівнів",
+  "upgrade.gui.effectiveness": " * §aЕфективність§r: Складається до %s рівнів",
+  "upgrade.gui.overdrive": " * §7Перевантаження§r: Складається до %s рівнів",
+  "upgrade.gui.power": " * §9Енергозбереження§r: Складається до %s рівнів",
+  "upgrade.gui.speed": " * §4Швидкість§r: Складається до %s рівнів"
+}

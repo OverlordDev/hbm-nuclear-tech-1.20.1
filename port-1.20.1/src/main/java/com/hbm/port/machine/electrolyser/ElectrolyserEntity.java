@@ -1,5 +1,10 @@
 package com.hbm.port.machine.electrolyser;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
@@ -49,7 +54,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * foundry pour particles, {@code IFluidCopiable}/{@code IMetalCopiable}, the upgrade info
  * provider and the second (metal) GUI.</p>
  */
-public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable{
+public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 20_000_000L;
     /** {@code usageOreBase} and {@code usageFluidBase}. */
@@ -111,6 +116,7 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
     public int lastSelectedGUI;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
 
     private final ContainerData data = new ContainerData() {
@@ -282,12 +288,8 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
     }
 
     private int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_SPEED; slot <= SLOT_UPGRADE_POWER; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return Math.min(level, 3);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_SPEED, SLOT_UPGRADE_POWER);
+        return this.upgradeManager.getLevel(type);
     }
 
     public ContainerData data() { return this.data; }
@@ -399,4 +401,32 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
         for (int i = 0; i < this.tanks.length; i++) this.tanks[i].writeToNBT(tag, "t" + i);
         tag.putInt("lastSelectedGUI", this.lastSelectedGUI);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_electrolyser"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "+" + (25) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

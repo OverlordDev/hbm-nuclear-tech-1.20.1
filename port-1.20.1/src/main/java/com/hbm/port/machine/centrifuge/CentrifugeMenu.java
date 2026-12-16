@@ -1,6 +1,7 @@
 package com.hbm.port.machine.centrifuge;
 
 import com.hbm.port.machine.ShortSync;
+import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -12,9 +13,9 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Port of {@code ContainerCentrifuge} with the original coordinates. The battery slot and the
- * two upgrade slots reject everything because IBatteryItem and the machine upgrade system are
- * not ported; the original battery slot itself also only accepted IBatteryItem.
+ * Port of {@code ContainerCentrifuge} with the original coordinates. The battery slot rejects
+ * everything because IBatteryItem is not ported; the two upgrade slots are the original
+ * SlotUpgrade slots and accept any machine upgrade.
  */
 public class CentrifugeMenu extends AbstractContainerMenu {
     private final Container container;
@@ -41,10 +42,10 @@ public class CentrifugeMenu extends AbstractContainerMenu {
             });
         }
         addSlot(new Slot(container, CentrifugeEntity.SLOT_UPGRADE, 156, 31) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof MachineUpgradeItem; }
         });
         addSlot(new Slot(container, CentrifugeEntity.SLOT_UPGRADE + 1, 156, 49) {
-            @Override public boolean mayPlace(ItemStack stack) { return false; }
+            @Override public boolean mayPlace(ItemStack stack) { return stack.getItem() instanceof MachineUpgradeItem; }
         });
 
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 11 + col * 18, 107 + row * 18));
@@ -69,6 +70,8 @@ public class CentrifugeMenu extends AbstractContainerMenu {
         if (index < 8) {
             if (!moveItemStackTo(stack, 8, slots.size(), true)) return ItemStack.EMPTY;
             slot.onQuickCraft(stack, original);
+        } else if (stack.getItem() instanceof MachineUpgradeItem) {
+            if (!moveItemStackTo(stack, CentrifugeEntity.SLOT_UPGRADE, CentrifugeEntity.SLOT_UPGRADE + 2, false)) return ItemStack.EMPTY;
         } else if (!moveItemStackTo(stack, CentrifugeEntity.SLOT_INPUT, CentrifugeEntity.SLOT_INPUT + 1, false)) {
             return ItemStack.EMPTY;
         }

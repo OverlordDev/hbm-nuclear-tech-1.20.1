@@ -1,5 +1,12 @@
 package com.hbm.port.machine.ironfurnace;
 
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import javax.annotation.Nullable;
 import java.util.List;
 import com.hbm.port.module.ModuleBurnTime;
@@ -36,23 +43,24 @@ import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
-public class IronFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
+public class IronFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IUpgradeInfoProvider {
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_FUEL_A = 1;
     public static final int SLOT_FUEL_B = 2;
     public static final int SLOT_OUTPUT = 3;
     public static final int SLOT_UPGRADE = 4;
-    /** TileEntityFurnaceIron.baseTime; the speed upgrade term is omitted with the upgrade system. */
+    /** TileEntityFurnaceIron.baseTime; processingTime() applies the slot-4 speed upgrade. */
     public static final int BASE_TIME = 160;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(5, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private static final ModuleBurnTime TOOLTIP_MODULE = createBurnModule();
     public final ModuleBurnTime burnModule = createBurnModule();
     private int burnTime, maxBurnTime, progress;
     private float storedExperience;
     private LazyOptional<IItemHandlerModifiable>[] handlers = SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);
     private final ContainerData data = new ContainerData() {
-        @Override public int get(int index) { return switch (index) { case 0 -> burnTime; case 1 -> maxBurnTime; case 2 -> progress; case 3 -> BASE_TIME; default -> 0; }; }
+        @Override public int get(int index) { return switch (index) { case 0 -> burnTime; case 1 -> maxBurnTime; case 2 -> progress; case 3 -> processingTime(); default -> 0; }; }
         @Override public void set(int index, int value) { }
         @Override public int getCount() { return 4; }
     };
@@ -65,8 +73,7 @@ public class IronFurnaceEntity extends BlockEntity implements WorldlyContainer, 
     public static void serverTick(Level level, BlockPos pos, BlockState state, IronFurnaceEntity furnace) { furnace.tick(level, pos, state); }
 
     public void tick(Level level, BlockPos pos, BlockState state) {
-        // Upgrade slot stays inert: the machine upgrade system is not ported, so processingTime
-        // is always baseTime (TileEntityFurnaceIron: baseTime - (baseTime / 2) * speedLevel / 3).
+        // TileEntityFurnaceIron: processingTime = baseTime - (baseTime / 2) * speedLevel / 3 (slot 4).
         boolean wasOn = false;
 
         if (burnTime <= 0) {
@@ -128,7 +135,11 @@ public class IronFurnaceEntity extends BlockEntity implements WorldlyContainer, 
     /** Burn time bonus lines shown over the empty fuel slots, from the same configuration. */
     public static List<Component> fuelBonuses() { return TOOLTIP_MODULE.getTimeDesc(); }
 
-    public int processingTime() { return BASE_TIME; }
+    public int processingTime() {
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE);
+        int speedLevel = this.upgradeManager.getLevel(UpgradeType.SPEED);
+        return BASE_TIME - (BASE_TIME / 2) * speedLevel / 3;
+    }
     /** {@code TileEntityFurnaceIron}'s {@code incrementPollution(SOOT, SOOT_PER_SECOND)} hook. */
     public void emitPollution() {
         PollutionHandler.pollute(this.level, this.worldPosition, PollutionType.SOOT, PollutionSources.IRON_FURNACE_SOOT);
@@ -180,6 +191,7 @@ public class IronFurnaceEntity extends BlockEntity implements WorldlyContainer, 
 
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot == SLOT_INPUT) return hasSmeltingRecipe(stack);
+        if (slot == SLOT_UPGRADE) return stack.getItem() instanceof com.hbm.port.machine.assembly.MachineUpgradeItem;
         if (slot < SLOT_OUTPUT) return burnModule.getBurnTime(stack) > 0;
         return false;
     }
@@ -218,4 +230,27 @@ public class IronFurnaceEntity extends BlockEntity implements WorldlyContainer, 
 
     @Override public void reviveCaps() { super.reviveCaps(); handlers = SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH); }
     @Override public void invalidateCaps() { super.invalidateCaps(); for (LazyOptional<IItemHandlerModifiable> handler : handlers) handler.invalidate(); }
+    /** UpgradeManagerNT.getLevel over slots SLOT_UPGRADE..SLOT_UPGRADE. */
+    public int upgradeLevel(UpgradeType type) {
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE);
+        return this.upgradeManager.getLevel(type);
+    }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.furnace_iron"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 50 / 3) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        return upgrades;
+    }
+
 }

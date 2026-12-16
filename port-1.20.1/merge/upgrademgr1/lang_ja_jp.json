@@ -1,0 +1,19 @@
+{
+  "upgrade.acid": "酸消費量 %s",
+  "upgrade.burn": "燃焼 %smb/t %sHE",
+  "upgrade.consumption": "消費量 %s",
+  "upgrade.coolantConsumption": "冷媒消費量 %s",
+  "upgrade.delay": "処理時間 %s",
+  "upgrade.efficiency": "効率 %s",
+  "upgrade.fortune": "幸運 %s",
+  "upgrade.overheatChance": "オーバーヒート確率 %s",
+  "upgrade.productivity": "生産 %s",
+  "upgrade.range": "範囲 %s",
+  "upgrade.speed": "処理速度 %s",
+  "upgrade.gui.title": "§l搭載可能アップグレード：§r",
+  "upgrade.gui.afterburner": " * §dアフターバーナー§r：積み重ね最大レベル %s",
+  "upgrade.gui.effectiveness": " * §a効率§r：積み重ね最大レベル %s",
+  "upgrade.gui.overdrive": " * §7オーバードライブ§r：積み重ね最大レベル %s",
+  "upgrade.gui.power": " * §9消費電力削減§r：積み重ね最大レベル %s",
+  "upgrade.gui.speed": " * §4速度向上§r：積み重ね最大レベル %s"
+}

@@ -1,5 +1,12 @@
 package com.hbm.port.machine.oil;
 
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
 import com.hbm.port.tileport.MachinePorts;
@@ -44,14 +51,15 @@ import net.minecraft.world.level.block.state.BlockState;
  * ({@code suckRec}).</p>
  *
  * <p>Deviations, all documented in {@code merge/oil/NOTES.md}: radiation/asbestos venting in
- * {@code onDrill} is omitted because neither gas block exists in the port; the upgrade manager is
- * not ported, so speed/power/overdrive/afterburn stay at their level-0 values (200 HE and 25
- * ticks) and the three upgrade slots are inert; the world-time modulo is replaced by an internal
+ * {@code onDrill} is omitted because neither gas block exists in the port; the three upgrade
+ * slots (5-7) are read through the UpgradeManagerNT exactly like
+ * {@code TileEntityOilDrillBase} (speed/power/overdrive/afterburn, 200 HE and 25 ticks at
+ * level 0); the world-time modulo is replaced by an internal
  * 25-tick counter so the interval can be driven deterministically by the game tests (same cadence,
  * same cost); the client rotor animation is omitted together with {@code RenderPumpjack}; the
  * battery slot has no item API to charge from yet.</p>
  */
-public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT {
+public class PumpjackEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT, IUpgradeInfoProvider {
     public static final long MAX_POWER = 250_000L;
     public static final int POWER_CONSUMPTION = 200;
     public static final int DELAY = 25;
@@ -83,8 +91,15 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
 
     public long power;
     public int indicator;
+    /** {@code TileEntityOilDrillBase} upgrade levels, refreshed every tick (overLevel is OVERDRIVE + 1). */
+    public int speedLevel;
+    public int energyLevel;
+    public int overLevel = 1;
+    public static final int SLOT_UPGRADE_START = 5;
+    public static final int SLOT_UPGRADE_END = 7;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private final Set<BlockPos> trace = new HashSet<>();
     private int drillTimer = DELAY;
     private boolean loaded = true;
@@ -141,15 +156,29 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
         if (FluidContainerSlots.fillFrom(this.tanks[0], this.items, 1, 2)) changed = true;
         if (FluidContainerSlots.fillFrom(this.tanks[1], this.items, 3, 4)) changed = true;
 
-        boolean canRun = this.power >= POWER_CONSUMPTION
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_START, SLOT_UPGRADE_END);
+        this.speedLevel = this.upgradeManager.getLevel(UpgradeType.SPEED);
+        this.energyLevel = this.upgradeManager.getLevel(UpgradeType.POWER);
+        this.overLevel = this.upgradeManager.getLevel(UpgradeType.OVERDRIVE) + 1;
+        int abLevel = this.upgradeManager.getLevel(UpgradeType.AFTERBURN);
+
+        int toBurn = Math.min(this.tanks[1].getFill(), abLevel * 10);
+        if (toBurn > 0) {
+            this.tanks[1].setFill(this.tanks[1].getFill() - toBurn);
+            this.power += toBurn * 5L;
+            if (this.power > MAX_POWER) this.power = MAX_POWER;
+            changed = true;
+        }
+
+        boolean canRun = this.power >= getPowerReqEff()
                 && this.tanks[0].getFill() < this.tanks[0].getMaxFill()
                 && this.tanks[1].getFill() < this.tanks[1].getMaxFill();
 
         if (canRun) {
-            this.power -= POWER_CONSUMPTION;
+            this.power -= getPowerReqEff();
             changed = true;
             if (--this.drillTimer <= 0) {
-                this.drillTimer = DELAY;
+                this.drillTimer = getDelayEff();
                 this.drill();
             }
         } else {
@@ -209,6 +238,24 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
     /** {@code canSuckBlock}: only the two oil deposit blocks are candidates. */
     private boolean canSuckBlock(BlockState state) {
         return state.is(OilRegistration.ORE_OIL.get()) || state.is(OilRegistration.ORE_OIL_EMPTY.get());
+    }
+
+    /** {@code TileEntityMachinePumpjack.getPowerReq()}. */
+    public int getPowerReq() { return POWER_CONSUMPTION; }
+
+    /** {@code TileEntityMachinePumpjack.getDelay()}. */
+    public int getDelay() { return DELAY; }
+
+    /** {@code TileEntityOilDrillBase.getPowerReqEff()}. */
+    public int getPowerReqEff() {
+        int req = getPowerReq();
+        return (req + (req / 4 * this.speedLevel) - (req / 4 * this.energyLevel)) * this.overLevel;
+    }
+
+    /** {@code TileEntityOilDrillBase.getDelayEff()}. */
+    public int getDelayEff() {
+        int delay = getDelay();
+        return Math.max((delay - (delay / 4 * this.speedLevel) + (delay / 10 * this.energyLevel)) / this.overLevel, 1);
     }
 
     /** {@code canPump()}; the pumpjack has no additional gate. */
@@ -370,4 +417,41 @@ public class PumpjackEntity extends BlockEntity implements WorldlyContainer, Men
         this.tanks[0].writeToNBT(tag, "t0");
         this.tanks[1].writeToNBT(tag, "t1");
     }
+    /** UpgradeManagerNT.getLevel over slots 5..7. */
+    public int upgradeLevel(UpgradeType type) {
+        this.upgradeManager.checkSlots(this.items, 5, 7);
+        return this.upgradeManager.getLevel(type);
+    }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE || type == UpgradeType.AFTERBURN;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_pumpjack"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 25) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "+" + (level * 10) + "%"));
+        }
+        if (type == UpgradeType.AFTERBURN) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_BURN, level * 10, level * 50));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.AFTERBURN, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }

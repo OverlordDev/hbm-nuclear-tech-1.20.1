@@ -1,5 +1,12 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.machine.assembly.AssemblyRegistration;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns8Registration;
@@ -28,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * packet and the death sound are cosmetic and not ported; microwave damage is mapped to magic
  * damage, which likewise bypasses armor.</p>
  */
-public class TurretMaxwellEntity extends TurretEntity {
+public class TurretMaxwellEntity extends TurretEntity implements IUpgradeInfoProvider {
     public static final long MAX_POWER = 10_000_000L;
 
     public int beam;
@@ -120,4 +127,38 @@ public class TurretMaxwellEntity extends TurretEntity {
 
         this.power -= demand;
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.EFFECT || type == UpgradeType.POWER || type == UpgradeType.AFTERBURN || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.turret_maxwell"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + "Damage +0." + (level * 25) + "/t");
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 3) + "%"));
+        }
+        if (type == UpgradeType.EFFECT) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_RANGE, "+" + (level * 3) + "m"));
+        }
+        if (type == UpgradeType.AFTERBURN) {
+            info.add(ChatFormatting.GREEN + "Afterburn +3s");
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 27);
+        upgrades.put(UpgradeType.POWER, 27);
+        upgrades.put(UpgradeType.EFFECT, 27);
+        upgrades.put(UpgradeType.AFTERBURN, 27);
+        upgrades.put(UpgradeType.OVERDRIVE, 27);
+        return upgrades;
+    }
+
 }

@@ -4280,5 +4280,22 @@
   "config.hbm.pollution_mult": "Verschmutzungsmultiplikator",
   "pollution.soot": "Soot",
   "pollution.poison": "Poison",
-  "pollution.heavymetal": "Heavy metal"
+  "pollution.heavymetal": "Heavy metal",
+  "upgrade.acid": "Acid required %s",
+  "upgrade.burn": "Burn %smb/t for %sHE",
+  "upgrade.consumption": "Verbrauch %s",
+  "upgrade.coolantConsumption": "Coolant Consumption %s",
+  "upgrade.delay": "Process time %s",
+  "upgrade.efficiency": "Efficiency %s",
+  "upgrade.fortune": "Fortune %s",
+  "upgrade.overheatChance": "Overheat chance %s",
+  "upgrade.productivity": "Produktivität %s",
+  "upgrade.range": "Range %s",
+  "upgrade.speed": "Verarbeitungszeit %s",
+  "upgrade.gui.title": "§lAcceptable Upgrades:§r",
+  "upgrade.gui.afterburner": " * §dAfterburner§r: Stacks to level %s",
+  "upgrade.gui.effectiveness": " * §aEffectiveness§r: Stacks to level %s",
+  "upgrade.gui.overdrive": " * §7Overdrive§r: Stacks to level %s",
+  "upgrade.gui.power": " * §9Power-Saving§r: Stacks to level %s",
+  "upgrade.gui.speed": " * §4Speed§r: Stacks to level %s"
 }

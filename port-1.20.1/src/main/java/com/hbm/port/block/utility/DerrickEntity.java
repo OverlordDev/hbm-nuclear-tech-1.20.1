@@ -7,8 +7,13 @@ import com.hbm.port.api.fluid.IFluidStandardTransceiver;
 import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import java.util.HashMap;
+import java.util.List;
+import net.minecraft.ChatFormatting;
 import com.hbm.port.machine.battery.BatteryEntity;
 import com.hbm.port.machine.oil.OilRegistration;
 import java.util.HashSet;
@@ -20,7 +25,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT {
+/** Port of {@code TileEntityMachineOilWell} (the {@code machine_well} utility block) on the {@code TileEntityOilDrillBase} upgrade rules, slots 5-7. */
+final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT, IUpgradeInfoProvider {
+    /** {@code TileEntityOilDrillBase.upgradeManager} over slots 5-7. */
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     final HbmFluidTank oil = new HbmFluidTank(HbmFluids.OIL, 64000);
     final HbmFluidTank gas = new HbmFluidTank(HbmFluids.GAS, 64000);
     private final HbmFluidTank[] tanks = {oil, gas};
@@ -30,11 +38,40 @@ final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFlu
     DerrickEntity(BlockPos pos, BlockState state) { super(pos, state); }
 
     private int tier(UpgradeType type) {
-        int value = 0;
-        for (int i = 5; i <= 7; i++) {
-            if (getItem(i).getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) value += upgrade.tier();
+        this.upgradeManager.checkSlots(this.items, 5, 7);
+        return this.upgradeManager.getLevel(type);
+    }
+
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE || type == UpgradeType.AFTERBURN;
+    }
+
+    /** {@code TileEntityMachineOilWell.provideInfo} verbatim. */
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_well"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 25) + "%"));
         }
-        return Math.min(3, value);
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "+" + (level * 10) + "%"));
+        }
+        if (type == UpgradeType.AFTERBURN) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_BURN, level * 10, level * 50));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.AFTERBURN, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
     }
 
     @Override void tick() {

@@ -1,5 +1,10 @@
 package com.hbm.port.machine.slopperradiolysis;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
@@ -57,7 +62,7 @@ import net.minecraft.world.phys.AABB;
  * like the original, whose {@code readFromNBT} only stores power, progress and both tanks.</p>
  */
 public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
-        IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
+        IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IUpgradeInfoProvider {
     /** {@code maxPower = 100_000}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code waterUsedBase = 1_000}. */
@@ -110,6 +115,7 @@ public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, M
     public boolean processing;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
 
     private final ContainerData data = new ContainerData() {
@@ -304,12 +310,8 @@ public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, M
 
     /** {@code UpgradeManagerNT.checkSlots(this, slots, 9, 10)}; each slot contributes its tier. */
     private int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_A; slot <= SLOT_UPGRADE_B; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        return level;
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_A, SLOT_UPGRADE_B);
+        return this.upgradeManager.getLevel(type);
     }
 
     /// PORTS ///
@@ -414,4 +416,28 @@ public class OreSlopperEntity extends BlockEntity implements WorldlyContainer, M
         this.tanks[0].writeToNBT(tag, "water");
         this.tanks[1].writeToNBT(tag, "slop");
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.EFFECT;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_ore_slopper"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (level * 25) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 50) + "%"));
+        }
+        if (type == UpgradeType.EFFECT) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_EFFICIENCY, "+" + (level * 10) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.EFFECT, 3);
+        return upgrades;
+    }
+
 }

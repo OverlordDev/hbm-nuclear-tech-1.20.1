@@ -1,5 +1,10 @@
 package com.hbm.port.machine.oreproc;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
@@ -61,7 +66,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * {@code TileEntityProxyCombo} port cells and the unused {@code distributeInput} /
  * {@code collectRequested} helpers.</p>
  */
-public class ArcFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver {
+public class ArcFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver, IUpgradeInfoProvider {
     public static final int SLOT_ELECTRODE_0 = 0;
     public static final int SLOT_ELECTRODE_1 = 1;
     public static final int SLOT_ELECTRODE_2 = 2;
@@ -110,6 +115,7 @@ public class ArcFurnaceEntity extends BlockEntity implements WorldlyContainer, M
     public final List<MoltenStack> liquids = new ArrayList<>();
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
     private int syncTimer;
     private LazyOptional<IItemHandlerModifiable>[] handlers = SidedInvWrapper.create(this, Direction.values());
@@ -375,9 +381,8 @@ public class ArcFurnaceEntity extends BlockEntity implements WorldlyContainer, M
     }
 
     public int upgradeLevel(UpgradeType type) {
-        ItemStack stack = this.items.get(SLOT_UPGRADE);
-        if (stack.getItem() instanceof MachineUpgradeItem upgradeItem && upgradeItem.type() == type) return Math.min(upgradeItem.tier(), 3);
-        return 0;
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE);
+        return this.upgradeManager.getLevel(type);
     }
 
     public void toggleLiquidMode() {
@@ -549,4 +554,23 @@ public class ArcFurnaceEntity extends BlockEntity implements WorldlyContainer, M
         for (int i = 0; i < 25; i++) slots[3 + i] = SLOT_INPUT_START + i;
         return slots;
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_arc_furnace"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (100 - 100 / (level * 2 + 1)) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + ((int) Math.pow(5, level) * 100 - 100) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        return upgrades;
+    }
+
 }

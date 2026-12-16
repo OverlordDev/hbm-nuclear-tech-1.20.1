@@ -562,7 +562,8 @@ public class UtilMachinesGameTests {
         tower.clearContent();
         tower.setItem(FrackingTowerEntity.SLOT_UPGRADE_A, new ItemStack(AssemblyRegistration.UPGRADE_EFFECT_1.get()));
         tower.tick();
-        if (tower.upgradeLevel(UpgradeType.EFFECT) != 1 || tower.getPowerReqEff() != 5_000 || tower.getDelayEff() != 20) {
+        // TileEntityOilDrillBase.getValidUpgrades has no EFFECT entry, so the manager ignores it (level 0).
+        if (tower.upgradeLevel(UpgradeType.EFFECT) != 0 || tower.getPowerReqEff() != 5_000 || tower.getDelayEff() != 20) {
             helper.fail("An EFFECT upgrade changed the fracking tower formula"); return;
         }
 

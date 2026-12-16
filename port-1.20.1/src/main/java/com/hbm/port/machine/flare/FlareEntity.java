@@ -1,5 +1,12 @@
 package com.hbm.port.machine.flare;
 
+import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyProvider;
 import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
@@ -50,15 +57,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * 50 mB/t and produces no power; a non-gaseous, non-flammable fluid does nothing. With ignition on
  * and a flammable fluid, at most 10 mB/t are burned for power.</p>
  *
- * <p>Deviations, all documented in {@code merge/pollution/NOTES.md}: the upgrade manager is not
- * ported, so the two upgrade slots accept upgrades but stay at level 0; the battery slot has no
+ * <p>Deviations, all documented in {@code merge/pollution/NOTES.md}: the two upgrade slots are
+ * read through the UpgradeManagerNT (SPEED raises vent/burn by 100%/level, EFFECT adds
+ * yield/3 bonus power); the battery slot has no
  * battery item API to charge from yet; the tilt check, redstone-over-radio, the OpenComputers /
  * EnergyControl info hooks, the gas-flame particles, fire damage and sounds have no equivalent in
  * this slice and are omitted. The pollution half of {@code FluidTrait.onRelease} is applied to
  * both the vent and burn paths; the trait's radiation release half is still omitted. NBT keeps
  * the original {@code powerTime}, {@code gas}, {@code isOn} and {@code doesBurn} keys.</p>
  */
-public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyProvider, IFluidCopiable{
+public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyProvider, IFluidCopiable, IUpgradeInfoProvider {
     /** {@code TileEntityMachineGasFlare.maxPower}. */
     public static final long MAX_POWER = 100_000L;
     /** {@code new FluidTank(Fluids.GAS, 64000)}. */
@@ -102,6 +110,7 @@ public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuPr
     protected int output;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
 
     private final ContainerData data = new ContainerData() {
@@ -144,9 +153,15 @@ public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuPr
         if (this.isOn && this.tank.getFill() > 0) {
             HbmFluid type = this.tank.getTankType();
 
+            this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_1, SLOT_UPGRADE_2);
+            int burnLevel = this.upgradeManager.getLevel(UpgradeType.SPEED);
+            int yieldLevel = this.upgradeManager.getLevel(UpgradeType.EFFECT);
+            int maxVent = MAX_VENT + MAX_VENT * burnLevel;
+            int maxBurn = MAX_BURN + MAX_BURN * burnLevel;
+
             if (!this.doesBurn || !isFlammable(type)) {
                 if (isGaseous(type)) {
-                    int eject = Math.min(MAX_VENT, this.tank.getFill());
+                    int eject = Math.min(maxVent, this.tank.getFill());
                     this.fluidUsed = eject;
                     this.tank.setFill(this.tank.getFill() - eject);
                     FluidTrait.onRelease(this.level, this.worldPosition, type, FluidReleaseType.SPILL,
@@ -154,7 +169,7 @@ public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuPr
                     changed = true;
                 }
             } else {
-                int eject = Math.min(MAX_BURN, this.tank.getFill());
+                int eject = Math.min(maxBurn, this.tank.getFill());
                 this.fluidUsed = eject;
                 this.tank.setFill(this.tank.getFill() - eject);
                 FluidTrait.onRelease(this.level, this.worldPosition, type, FluidReleaseType.BURN,
@@ -163,6 +178,7 @@ public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuPr
                 int penalty = isGaseous(type) ? GAS_PENALTY : LIQUID_PENALTY;
                 long powerProd = type.getTrait(FT_Flammable.class).getHeatEnergy() * eject / 1_000L;
                 powerProd /= penalty;
+                powerProd += powerProd * yieldLevel / 3;
 
                 this.output = (int) powerProd;
                 this.power += powerProd;
@@ -324,4 +340,31 @@ public class FlareEntity extends BlockEntity implements WorldlyContainer, MenuPr
         tag.putBoolean("isOn", this.isOn);
         tag.putBoolean("doesBurn", this.doesBurn);
     }
+    /** UpgradeManagerNT.getLevel over slots SLOT_UPGRADE_1..SLOT_UPGRADE_2. */
+    public int upgradeLevel(UpgradeType type) {
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_1, SLOT_UPGRADE_2);
+        return this.upgradeManager.getLevel(type);
+    }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.EFFECT;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_flare"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 100) + "%"));
+        }
+        if (type == UpgradeType.EFFECT) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_EFFICIENCY, "+" + (100 * level / 3) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.EFFECT, 3);
+        return upgrades;
+    }
+
 }

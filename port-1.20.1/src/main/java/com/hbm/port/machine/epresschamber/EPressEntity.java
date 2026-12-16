@@ -1,5 +1,11 @@
 package com.hbm.port.machine.epresschamber;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IBatteryItem;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.item.ItemStamp;
@@ -53,7 +59,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * {@code readFromNBT} quirk of reading the long {@code power} with {@code getInteger} is kept
  * verbatim (it is lossless below the 50,000 buffer).</p>
  */
-public class EPressEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver {
+public class EPressEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver, IUpgradeInfoProvider {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 50_000L;
     /** {@code maxPress}. */
@@ -86,6 +92,7 @@ public class EPressEntity extends BlockEntity implements WorldlyContainer, MenuP
     private int syncTimer;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private LazyOptional<IItemHandlerModifiable>[] handlers =
             SidedInvWrapper.create(this, Direction.UP, Direction.DOWN, Direction.NORTH);
 
@@ -202,11 +209,8 @@ public class EPressEntity extends BlockEntity implements WorldlyContainer, MenuP
 
     /** {@code UpgradeManagerNT.checkSlots(this, slots, 4, 4)} + {@code getLevel}: capped at 3. */
     public int upgradeLevel(UpgradeType type) {
-        ItemStack stack = this.items.get(SLOT_UPGRADE);
-        if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) {
-            return Math.min(upgrade.tier(), 3);
-        }
-        return 0;
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE, SLOT_UPGRADE);
+        return this.upgradeManager.getLevel(type);
     }
 
     /** {@code Library.chargeTEFromItems(slots, 0, power, maxPower)}. */
@@ -354,4 +358,22 @@ public class EPressEntity extends BlockEntity implements WorldlyContainer, MenuP
         super.invalidateCaps();
         for (LazyOptional<IItemHandlerModifiable> handler : this.handlers) handler.invalidate();
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_epress"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_DELAY, "-" + (50 * level / 3) + "%"));
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        return upgrades;
+    }
+
 }

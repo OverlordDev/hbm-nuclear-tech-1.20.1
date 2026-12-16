@@ -4281,5 +4281,22 @@
   "config.hbm.pollution_mult": "Multiplicador de poluição",
   "pollution.soot": "Fuligem",
   "pollution.poison": "Veneno",
-  "pollution.heavymetal": "Metal Pesado"
+  "pollution.heavymetal": "Metal Pesado",
+  "upgrade.acid": "Ácido necessário %s",
+  "upgrade.burn": "Queima %smb/t para %sHE",
+  "upgrade.consumption": "Consumo %s",
+  "upgrade.coolantConsumption": "Consumo de refrigerante %s",
+  "upgrade.delay": "Tempo de processamento %s",
+  "upgrade.efficiency": "Eficiência %s",
+  "upgrade.fortune": "Fortuna %s",
+  "upgrade.overheatChance": "Chance de superaquecimento %s",
+  "upgrade.productivity": "Produtividade %s",
+  "upgrade.range": "Alcance %s",
+  "upgrade.speed": "Velocidade de processamento %s",
+  "upgrade.gui.title": "§lMelhorias Aceitáveis:§r",
+  "upgrade.gui.afterburner": "* §dPós-Combustor§r: Acumula até o nível %s",
+  "upgrade.gui.effectiveness": "* §aEficiência§r: Acumula até o nível %s",
+  "upgrade.gui.overdrive": "* §7Sobrecarga§r: Acumula até o nível %s",
+  "upgrade.gui.power": "* §9Economia de Energia§r: Acumula até o nível %s",
+  "upgrade.gui.speed": "* §4Velocidade§r: Acumula até o nível %s"
 }

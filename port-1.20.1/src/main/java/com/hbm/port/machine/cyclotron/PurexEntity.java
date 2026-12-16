@@ -1,5 +1,10 @@
 package com.hbm.port.machine.cyclotron;
 
+import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
+import com.hbm.port.api.upgrade.UpgradeManagerNT;
+import java.util.HashMap;
+import net.minecraft.ChatFormatting;
+
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
@@ -53,7 +58,7 @@ import net.minecraft.world.phys.AABB;
  * {@code networkPackNT} is replaced by {@link ContainerData}; the audio loop, the client animation,
  * the upgrade info provider and the redstone-over-radio interface are not ported.</p>
  */
-public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged {
+public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IPortManaged, IUpgradeInfoProvider {
     /** {@code public long maxPower = 1_000_000}. */
     public static final long BASE_MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.NONE, 24_000)}. */
@@ -102,6 +107,7 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
 
     private String recipe = "null";
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
+    public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
 
     private final ContainerData data = new ContainerData() {
@@ -293,13 +299,8 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
     }
 
     private int upgradeLevel(UpgradeType type) {
-        int level = 0;
-        for (int slot = SLOT_UPGRADE_SPEED; slot <= SLOT_UPGRADE_POWER; slot++) {
-            ItemStack stack = this.items.get(slot);
-            if (stack.getItem() instanceof MachineUpgradeItem upgrade && upgrade.type() == type) level += upgrade.tier();
-        }
-        int supported = type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE ? 3 : 0;
-        return Math.min(level, supported);
+        this.upgradeManager.checkSlots(this.items, SLOT_UPGRADE_SPEED, SLOT_UPGRADE_POWER);
+        return this.upgradeManager.getLevel(type);
     }
 
     @Nullable public PurexRecipe getRecipe() { return PurexRecipes.byId(this.level, this.recipe); }
@@ -495,4 +496,31 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
         return new AABB(this.worldPosition.getX() - 2, this.worldPosition.getY(), this.worldPosition.getZ() - 2,
                 this.worldPosition.getX() + 3, this.worldPosition.getY() + 5, this.worldPosition.getZ() + 3);
     }
+    // IUpgradeInfoProvider (original lines verbatim)
+    @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
+        return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
+    }
+
+    @Override public void provideInfo(UpgradeType type, int level, List<String> info, boolean extendedInfo) {
+        info.add(IUpgradeInfoProvider.getStandardLabel("block.hbm.machine_purex"));
+        if (type == UpgradeType.SPEED) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_SPEED, "+" + (level * 100 / 3) + "%"));
+            info.add(ChatFormatting.RED + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "+" + (level * 50) + "%"));
+        }
+        if (type == UpgradeType.POWER) {
+            info.add(ChatFormatting.GREEN + IUpgradeInfoProvider.resolveKey(KEY_CONSUMPTION, "-" + (level * 25) + "%"));
+        }
+        if (type == UpgradeType.OVERDRIVE) {
+            info.add(IUpgradeInfoProvider.blinkYes());
+        }
+    }
+
+    @Override public HashMap<UpgradeType, Integer> getValidUpgrades() {
+        HashMap<UpgradeType, Integer> upgrades = new HashMap<>();
+        upgrades.put(UpgradeType.SPEED, 3);
+        upgrades.put(UpgradeType.POWER, 3);
+        upgrades.put(UpgradeType.OVERDRIVE, 3);
+        return upgrades;
+    }
+
 }
