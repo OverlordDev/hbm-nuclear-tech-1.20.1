@@ -18,8 +18,9 @@ import net.minecraftforge.registries.RegistryObject;
  * Port of the stamp items from ModItems; durabilities and texture names are taken from the original
  * registrations. The burner press uses the FLAT, PLATE, WIRE and CIRCUIT families; every original
  * material tier (stone, iron, steel, titanium, obsidian, desh) now has all four stamps. Desh uses
- * the original durability 0, which is unbreakable in both 1.7.10 and 1.20.1. The ammo stamps and
- * the printing stamps stay unported because their machines or outputs are missing.
+ * the original durability 0, which is unbreakable in both 1.7.10 and 1.20.1. The C357/C44/C9/C50
+ * ammo stamps are registered by the loot2 slice; the printing stamps stay unported because their
+ * machine/output is missing.
  */
 public final class HbmStamps {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);

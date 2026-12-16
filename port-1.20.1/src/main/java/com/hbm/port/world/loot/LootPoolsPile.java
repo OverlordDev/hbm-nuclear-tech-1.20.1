@@ -17,15 +17,15 @@ import java.util.Map;
  * ordinals become the per-calibre port items ({@code ammo_g12}, {@code ammo_m357_sp},
  * {@code ammo_nuke_*}), germ-warfare universal grenades become
  * {@code ItemGrenadeUniversal.make(...)} stacks, {@code wire_fine} material ids become
- * {@code wire_fine_<material>}, and {@code canned_conserve} metadata follows
- * {@code EnumFoodType} order (0 beef, 2 mystery). The garbage pool's material-encoded
+ * {@code wire_fine_<material>}, {@code canned_conserve} metadata follows
+ * {@code EnumFoodType} order (0 beef, 2 mystery), and {@code powder_ash} metadata 0 (WOOD)
+ * becomes the port's flattened {@code ash_wood}. The garbage pool's material-encoded
  * metas decode through {@code Mats} ids: pipe 2600 is iron ({@code pipes_iron}) and bolt
- * 8200 is lead ({@code bolt_lead}). Entries whose items truly do not exist in the port
+ * 8200 is lead ({@code bolt_lead}). The loot2 slice registered every missing entry item
  * ({@code bottle_nuka}/{@code bottle_quantum}, {@code siox}, {@code wrench},
- * {@code defuser}, {@code canteen_vodka}, the taurun armour set, {@code ammo_container},
- * {@code powder_ash}, the {@code casing_*} set and the {@code G40_HE} calibre, which has no
- * port {@code EnumAmmo} entry) keep their original id in the definition and resolve to
- * nothing at roll time; see {@code NOTES.md}.</p>
+ * {@code canteen_vodka}, the taurun armour set, {@code ammo_container}, the {@code casing_*}
+ * set and the appended {@code G40_HE} calibre); {@code defuser} resolves to the deton slice
+ * item, so every pile pool entry now resolves at roll time.</p>
  */
 public final class LootPoolsPile {
     public static final String POOL_PILE_HIVE = "POOL_PILE_HIVE";
@@ -110,7 +110,7 @@ public final class LootPoolsPile {
                 e("hbm:powder_cement", 1, 6, 40),
                 e("hbm:nugget_lead", 0, 3, 20),
                 e("hbm:wire_fine_lead", 1, 2, 20),
-                e("hbm:powder_ash", 0, 1, 15),
+                e("hbm:ash_wood", 0, 1, 15),
                 e("hbm:plate_lead", 0, 1, 15),
                 e("minecraft:string", 0, 1, 15),
                 e("hbm:bolt_lead", 0, 2, 15),

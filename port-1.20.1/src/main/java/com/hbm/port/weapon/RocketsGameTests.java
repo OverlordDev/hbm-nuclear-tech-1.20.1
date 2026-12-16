@@ -111,8 +111,8 @@ public class RocketsGameTests {
 
     @GameTest(template = "empty")
     public static void rocketsItemsRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 72) {
-            helper.fail("Expected 72 ammo types after the six rockets, the seventh slice and the 13 turret, catapult and Folly rounds, got " + EnumAmmo.values().length); return;
+        if (EnumAmmo.values().length != 73) {
+            helper.fail("Expected 73 ammo types after the six rockets, the seventh slice and the 13 turret, catapult and Folly rounds, got " + EnumAmmo.values().length); return;
         }
         for (AmmoExpect expect : AMMO) {
             ResourceLocation id = new ResourceLocation(HbmPort.MOD_ID, expect.ammo.itemId());

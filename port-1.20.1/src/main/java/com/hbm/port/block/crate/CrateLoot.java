@@ -24,7 +24,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.registries.ForgeRegistries;
 
-enum CrateLoot {
+/**
+ * The seven original crate loot pools. Missing entries drop out at build time (relative
+ * weights are preserved). After the loot2 slice only the unported gun implementations
+ * ({@code gun_liberator}/{@code gun_flaregun} in WEAPON, {@code gun_autoshotgun_sexy} in RED),
+ * the unported {@code EnumAmmoSecret} equestrian rounds in RED and the unported {@code ntm_dirt}
+ * block in RED stay unresolved; {@code machine_reactor_breeding} maps to the port's
+ * {@code machine_reactor} block. The CAN pool is fully resolved (36 entries).
+ */
+public enum CrateLoot {
     SUPPLY, LEAD, METAL, RED, AMMO, CAN, WEAPON;
 
     private static final String[] AMMUNITION = ("p9_sp p9_fmj m357_sp m357_fmj m44_sp m44_fmj r556_sp r556_fmj "
@@ -45,7 +53,7 @@ enum CrateLoot {
         for (String id : ids.split(" ")) weight(pool, stack(id), weights.length == 0 ? 1 : weights[i++]);
     }
 
-    List<ItemStack> pool() {
+    public List<ItemStack> pool() {
         List<ItemStack> pool = new ArrayList<>();
         switch (this) {
             case SUPPLY -> {
@@ -63,7 +71,7 @@ enum CrateLoot {
                 add(pool, "cell_deuterium cell_tritium cell_uf6 cell_puf6 pellet_rtg pellet_rtg_weak powder_yellowcake", 8, 8, 8, 8, 6, 7, 10);
             }
             case METAL -> {
-                add(pool, "machine_press machine_reactor_breeding machine_wood_burner machine_diesel machine_rtg red_pylon", 10, 6, 10, 8, 4, 9);
+                add(pool, "machine_press machine_reactor machine_wood_burner machine_diesel machine_rtg red_pylon", 10, 6, 10, 8, 4, 9);
                 add(pool, "battery_pack_battery_lead machine_electric_furnace machine_assembly_machine machine_fluidtank", 10, 8, 10, 7);
                 add(pool, "centrifuge_element motor coil_tungsten photo_panel coil_copper blade_titanium piston_selenium", 6, 8, 7, 3, 10, 3, 6);
             }
@@ -84,7 +92,7 @@ enum CrateLoot {
         return pool;
     }
 
-    List<ItemStack> contents(RandomSource random) {
+    public List<ItemStack> contents(RandomSource random) {
         List<ItemStack> result = new ArrayList<>();
         if (this == AMMO) {
             result.add(stack("cap_nuka").copyWithCount(12 + random.nextInt(21)));

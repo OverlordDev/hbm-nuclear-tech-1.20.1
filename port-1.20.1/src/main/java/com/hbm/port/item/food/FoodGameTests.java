@@ -283,9 +283,10 @@ public class FoodGameTests {
                     + stews + " bowls, " + stackOne + " stack-one, " + alwaysEdible
                     + " always edible, " + withEffects + " with effects"); return;
         }
+        // canteen_vodka, bottle_nuka, canned_bhole, canned_fist and canned_recursion are
+        // registered by the loot2 slice; this list keeps the food-slice absences only.
         for (String skipped : new String[]{"apple_lead", "apple_schrabidium", "tem_flakes", "crayon",
-                "marshmallow", "peas", "pancake", "bomb_waffle", "med_schizophrenia", "canteen_vodka",
-                "bottle_nuka", "canned_bhole", "canned_recursion", "canned_fist"}) {
+                "marshmallow", "peas", "pancake", "bomb_waffle", "med_schizophrenia"}) {
             if (BuiltInRegistries.ITEM.get(id(skipped)) != Items.AIR) {
                 helper.fail("Skipped food hbm:" + skipped + " is registered"); return;
             }

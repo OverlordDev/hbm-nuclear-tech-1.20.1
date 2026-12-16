@@ -22,11 +22,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  * <p>Every layout consumes the RNG in the original order and writes the original offsets,
  * including the {@code addItemWithDeviation} gaussian scatter (sigma 0.02 on x/z).
  * {@link #applyLoot} dispatches on the name and falls back to bones for unknown names,
- * like the original switch. One layout cannot produce items in the port and is kept as
- * a documented no-op: {@code LOOT_METEOR}
- * needs the MKU crafting handler, also unported. The flare-gun layout resolves its gun and
- * G26 flare ammunition by port id / {@code EnumAmmo}; neither exists yet, so it adds
- * nothing while still consuming its count rolls.</p>
+ * like the original switch. {@code LOOT_METEOR} needs the MKU crafting handler and stays a
+ * documented no-op. The flare-gun layout resolves its gun and G26 flare ammunition by port
+ * id / {@code EnumAmmo}; those belong to the unported XFactory40mm flare gun and
+ * {@code EnumAmmoSecret}/G26 family, so it still adds nothing while consuming its rolls.</p>
  */
 public final class LootGenerator {
     public static final String LOOT_BOOKLET = "LOOT_BOOKLET";

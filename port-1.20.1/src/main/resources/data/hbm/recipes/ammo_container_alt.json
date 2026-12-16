@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": {
+      "item": "hbm:nitra"
+    }
+  },
+  "result": {
+    "item": "hbm:ammo_container_alt",
+    "count": 1
+  }
+}
