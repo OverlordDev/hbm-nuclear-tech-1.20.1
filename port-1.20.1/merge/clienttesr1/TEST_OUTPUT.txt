@@ -1,0 +1,11 @@
+Command (in port-1.20.1, after deleting run/world): .\gradlew.bat build runGameTestServer --console=plain
+Excerpt of the final run:
+> Task :compileJava
+> Task :runGameTestServer
+> Task :runGameTestServer
+> Task :build
+> Task :runGameTestServer
+[02:43:52] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'clienttesr1:1' (8 tests)...
+[02:44:02] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2356 GAME TESTS COMPLETE ======================
+[02:44:02] [Server thread/INFO] [minecraft/GameTestServer]: All 2356 required tests passed :)
+BUILD SUCCESSFUL in 14m 31s

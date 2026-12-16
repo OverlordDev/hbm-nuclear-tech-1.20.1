@@ -1,5 +1,5 @@
 {
-  "parent": "hbm:block/machine_bat9000",
+  "parent": "hbm:block/tesr1_steel_cube",
   "display": {
     "gui": {
       "rotation": [
