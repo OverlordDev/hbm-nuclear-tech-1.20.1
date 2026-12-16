@@ -43,7 +43,7 @@ public final class PlantsClient {
             for (BlockPos p : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
                 int rgb = level instanceof LevelReader reader
                         ? reader.getBiome(p).value().getFoliageColor()
-                        : level.getBlockTint(p, (biome, x, z) -> biome.getFoliageColor());
+                        : level.getBlockTint(p, net.minecraft.client.renderer.BiomeColors.FOLIAGE_COLOR_RESOLVER);
                 r += rgb >> 16 & 255;
                 g += rgb >> 8 & 255;
                 b += rgb & 255;
