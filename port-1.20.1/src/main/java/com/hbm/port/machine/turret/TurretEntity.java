@@ -623,11 +623,13 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
                     case 8 -> ShortSync.low(max);
                     case 9 -> ShortSync.high(max);
                     case 10 -> TurretEntity.this.modeIndex();
+                    case 11 -> TurretEntity.this instanceof TurretFritzEntity fritz ? fritz.tank.getFill() : 0;
+                    case 12 -> TurretEntity.this instanceof TurretFritzEntity fritz ? fritz.tank.getTankType().getId() : 0;
                     default -> 0;
                 };
             }
             @Override public void set(int index, int value) { }
-            @Override public int getCount() { return 11; }
+            @Override public int getCount() { return 13; }
         };
     }
 

@@ -2,6 +2,7 @@ package com.hbm.port.machine.assemblyfactory;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.machine.assembly.BlueprintItem;
 import java.util.List;
 import net.minecraft.ChatFormatting;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.Level;
  * gauges at (232/241, 149) 7 x 52 and the four recipe selectors at (6/115, 53/109) 18 x 18.
  *
  * <p>The original renders the fluid texture atlas inside the gauges, draws ghost recipe inputs and
- * opens {@code GUIScreenRecipeSelector}; the port fills the gauges with the tank's fluid colour and
+ * opens {@code GUIScreenRecipeSelector}; the port draws the atlas tiles and
  * cycles the ported recipes with the four selector buttons, like the other ported machines. TESR
  * arms are not drawn.</p>
  */
@@ -38,6 +39,7 @@ public class AssemblyFactoryScreen extends AbstractContainerScreen<AssemblyFacto
     private static final int OUTPUT_Y = 54;
     private static final int OUTPUT_HEIGHT = 16;
     private static final int TANK_WIDTH = 5;
+    private static final int COOLANT_WIDTH = 7;
     private static final int WATER_X = 232;
     private static final int STEAM_X = 241;
     private static final int COOLANT_Y = 149;
@@ -85,21 +87,19 @@ public class AssemblyFactoryScreen extends AbstractContainerScreen<AssemblyFacto
 
             if (selected != null) graphics.renderItem(selected.output(), this.leftPos + 7 + (module % 2) * 109, this.topPos + 54 + (module / 2) * 56);
 
-            this.drawTank(graphics, 105 + (module % 2) * 109, INPUT_Y + (module / 2) * 56, INPUT_HEIGHT,
+            this.drawTank(graphics, 105 + (module % 2) * 109, INPUT_Y + (module / 2) * 56, TANK_WIDTH, INPUT_HEIGHT,
                     this.menu.inputFill(module), this.menu.inputType(module));
-            this.drawTank(graphics, 105 + (module % 2) * 109, OUTPUT_Y + (module / 2) * 56, OUTPUT_HEIGHT,
+            this.drawTank(graphics, 105 + (module % 2) * 109, OUTPUT_Y + (module / 2) * 56, TANK_WIDTH, OUTPUT_HEIGHT,
                     this.menu.outputFill(module), this.menu.outputType(module));
         }
 
-        this.drawTank(graphics, WATER_X, COOLANT_Y, COOLANT_HEIGHT, this.menu.waterFill(), HbmFluids.WATER.getId());
-        this.drawTank(graphics, STEAM_X, COOLANT_Y, COOLANT_HEIGHT, this.menu.steamFill(), HbmFluids.SPENTSTEAM.getId());
+        this.drawTank(graphics, WATER_X, COOLANT_Y, COOLANT_WIDTH, COOLANT_HEIGHT, this.menu.waterFill(), HbmFluids.WATER.getId());
+        this.drawTank(graphics, STEAM_X, COOLANT_Y, COOLANT_WIDTH, COOLANT_HEIGHT, this.menu.steamFill(), HbmFluids.SPENTSTEAM.getId());
     }
 
-    private void drawTank(GuiGraphics graphics, int x, int y, int height, int fill, int typeId) {
-        int bar = (int) Math.min(height, Math.max(0L, (long) fill * height / AssemblyFactoryEntity.TANK_CAPACITY));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + y + height - bar, this.leftPos + x + TANK_WIDTH, this.topPos + y + height, 0xFF000000 | fluid.getColor());
+    private void drawTank(GuiGraphics graphics, int x, int y, int width, int height, int fill, int typeId) {
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, AssemblyFactoryEntity.TANK_CAPACITY,
+                this.leftPos + x, this.topPos + y, width, height);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -129,18 +129,18 @@ public class AssemblyFactoryScreen extends AbstractContainerScreen<AssemblyFacto
 
         if (!hovered) {
             for (int module = 0; module < AssemblyFactoryEntity.MODULE_COUNT && !hovered; module++) {
-                hovered = this.tankTooltip(graphics, this.menu.inputFill(module), this.menu.inputType(module), 105 + (module % 2) * 109, INPUT_Y + (module / 2) * 56, INPUT_HEIGHT, mouseX, mouseY);
-                if (!hovered) hovered = this.tankTooltip(graphics, this.menu.outputFill(module), this.menu.outputType(module), 105 + (module % 2) * 109, OUTPUT_Y + (module / 2) * 56, OUTPUT_HEIGHT, mouseX, mouseY);
+                hovered = this.tankTooltip(graphics, this.menu.inputFill(module), this.menu.inputType(module), 105 + (module % 2) * 109, INPUT_Y + (module / 2) * 56, TANK_WIDTH, INPUT_HEIGHT, mouseX, mouseY);
+                if (!hovered) hovered = this.tankTooltip(graphics, this.menu.outputFill(module), this.menu.outputType(module), 105 + (module % 2) * 109, OUTPUT_Y + (module / 2) * 56, TANK_WIDTH, OUTPUT_HEIGHT, mouseX, mouseY);
             }
         }
-        if (!hovered) hovered = this.tankTooltip(graphics, this.menu.waterFill(), HbmFluids.WATER.getId(), WATER_X, COOLANT_Y, COOLANT_HEIGHT, mouseX, mouseY);
-        if (!hovered && this.menu.steamFill() > 0) this.tankTooltip(graphics, this.menu.steamFill(), HbmFluids.SPENTSTEAM.getId(), STEAM_X, COOLANT_Y, COOLANT_HEIGHT, mouseX, mouseY);
+        if (!hovered) hovered = this.tankTooltip(graphics, this.menu.waterFill(), HbmFluids.WATER.getId(), WATER_X, COOLANT_Y, COOLANT_WIDTH, COOLANT_HEIGHT, mouseX, mouseY);
+        if (!hovered && this.menu.steamFill() > 0) this.tankTooltip(graphics, this.menu.steamFill(), HbmFluids.SPENTSTEAM.getId(), STEAM_X, COOLANT_Y, COOLANT_WIDTH, COOLANT_HEIGHT, mouseX, mouseY);
 
         this.renderTooltip(graphics, mouseX, mouseY);
     }
 
-    private boolean tankTooltip(GuiGraphics graphics, int fill, int typeId, int x, int y, int height, int mouseX, int mouseY) {
-        if (!this.isHovering(x, y, TANK_WIDTH, height, mouseX, mouseY)) return false;
+    private boolean tankTooltip(GuiGraphics graphics, int fill, int typeId, int x, int y, int width, int height, int mouseX, int mouseY) {
+        if (!this.isHovering(x, y, width, height, mouseX, mouseY)) return false;
         graphics.renderComponentTooltip(this.font, List.of(
                 Component.literal(HbmFluids.fromId(typeId).getName()),
                 Component.literal(fill + "/" + AssemblyFactoryEntity.TANK_CAPACITY + " mB")), mouseX, mouseY);

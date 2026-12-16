@@ -2,6 +2,8 @@ package com.hbm.port.machine.gascent;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.machine.gascent.GasCentrifugeRecipes.PseudoFluidType;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,9 +22,9 @@ import net.minecraft.world.entity.player.Inventory;
  * (182, 17) and the 36 x 13 progress bar at (70, 35). The two info panels at the left edge keep
  * their original boxes and the {@code desc.gui.gasCent.*} texts split on {@code $}.
  *
- * <p>The original fills all four pseudo columns with the <em>UF6 tank's</em> fluid texture; with
- * the port's colour-based tanks the same source is used, so the columns are tinted by the real
- * tank type. The high-speed name colouring of the original tooltips is reproduced, including its
+ * <p>The original fills all four pseudo columns with the <em>UF6 tank's</em> fluid texture; the
+ * port draws the same tank fluid's atlas tiles into all four columns. The high-speed name
+ * colouring of the original tooltips is reproduced, including its
  * inverted condition: a high-speed input is dark red while the machine runs at the normal 150
  * ticks and gold once the upgrade brings it to 80.</p>
  */
@@ -62,30 +64,20 @@ public class GasCentScreen extends AbstractContainerScreen<GasCentMenu> {
         }
 
         HbmFluid tint = HbmFluids.fromId(this.menu.tankTypeId());
-        int color = 0xFF000000 | tint.getColor();
-        this.drawTank(graphics, 16, 16, this.menu.inputFill(), this.menu.inputCapacity(), color);
-        this.drawTank(graphics, 32, 16, this.menu.inputFill(), this.menu.inputCapacity(), color);
-        this.drawTank(graphics, 138, 16, this.menu.outputFill(), this.menu.outputCapacity(), color);
-        this.drawTank(graphics, 154, 16, this.menu.outputFill(), this.menu.outputCapacity(), color);
+        this.drawTank(graphics, 16, 16, this.menu.inputFill(), this.menu.inputCapacity(), tint);
+        this.drawTank(graphics, 32, 16, this.menu.inputFill(), this.menu.inputCapacity(), tint);
+        this.drawTank(graphics, 138, 16, this.menu.outputFill(), this.menu.outputCapacity(), tint);
+        this.drawTank(graphics, 154, 16, this.menu.outputFill(), this.menu.outputCapacity(), tint);
 
-        this.drawInfoIcon(graphics, 16);
-        this.drawInfoIcon(graphics, 32);
+        GuiInfoPanels.draw(graphics, this.leftPos - 12, this.topPos + 16, 3);
+        GuiInfoPanels.draw(graphics, this.leftPos - 12, this.topPos + 32, 2);
     }
 
     /** The original {@code renderTank}: bottom-up fill inside a 6 x 52 column. */
-    private void drawTank(GuiGraphics graphics, int x, int y, int fill, int capacity, int color) {
-        int height = fill * TANK_HEIGHT / Math.max(1, capacity);
-        if (height <= 0) return;
-        int top = this.topPos + y + TANK_HEIGHT - height;
-        graphics.fill(this.leftPos + x, top, this.leftPos + x + TANK_WIDTH, top + height, color);
+    private void drawTank(GuiGraphics graphics, int x, int y, int fill, int capacity, HbmFluid fluid) {
+        FluidGuiRenderer.drawVerticalTank(graphics, fluid, fill, capacity, this.leftPos + x, this.topPos + y, TANK_WIDTH, TANK_HEIGHT);
     }
 
-    private void drawInfoIcon(GuiGraphics graphics, int y) {
-        int x = this.leftPos + INFO_X;
-        int top = this.topPos + y;
-        graphics.fill(x, top, x + 16, top + 16, 0xAA000000 | 0x3AA0C8);
-        graphics.drawString(this.font, "i", x + 6, top + 4, 0xFFFFFFFF, false);
-    }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);

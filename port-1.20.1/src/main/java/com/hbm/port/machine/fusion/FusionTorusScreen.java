@@ -2,6 +2,7 @@ package com.hbm.port.machine.fusion;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
@@ -95,11 +96,8 @@ public class FusionTorusScreen extends AbstractContainerScreen<FusionTorusMenu> 
     }
 
     private void drawTank(GuiGraphics graphics, int x, int bottom, int fill, int capacity, int typeId, int height) {
-        int column = (int) Mth.clamp((long) fill * height / Math.max(1, capacity), 0, height);
-        if (column <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + bottom - column, this.leftPos + x + 16, this.topPos + bottom,
-                0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + bottom - height, 16, height);
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.hbm.port.machine.electrolyser;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -15,8 +16,8 @@ import net.minecraft.world.entity.player.Inventory;
  * the hydrogen and oxygen gauges at (96, 18) and (116, 18), the 20,000,000 HE bar at (186, 18)
  * 16 x 89 and the 41 px progress arrow at (62, 26).
  *
- * <p>Like the other ported machine screens, the tanks are filled with the fluid colour instead of
- * the original fluid atlas, and the original power/progress sprites are blitted from the right
+ * <p>Like the other ported machine screens, the tanks are drawn with the
+ * original fluid atlas tiles, and the original power/progress sprites are blitted from the right
  * edge of the same texture.</p>
  */
 public class ElectrolyserScreen extends AbstractContainerScreen<ElectrolyserMenu> {
@@ -66,11 +67,8 @@ public class ElectrolyserScreen extends AbstractContainerScreen<ElectrolyserMenu
     }
 
     private void drawTank(GuiGraphics graphics, int x, int y, int height, int fill, int typeId) {
-        int bar = (int) Math.min(height, Math.max(0L, (long) fill * height / ElectrolyserEntity.TANK_CAPACITY));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + y + height - bar, this.leftPos + x + 16, this.topPos + y + height,
-                0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, ElectrolyserEntity.TANK_CAPACITY,
+                this.leftPos + x, this.topPos + y, 16, height);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

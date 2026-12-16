@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 
 /**
  * Port of {@code GUIMachinePrecAss}: 176 x 256 {@code textures/gui/processing/gui_precass.png},
- * the two 52 x 16 tank gauges at (8, 115) and (80, 115), the 16 x 61 energy bar at (152, 18), the
+ * the two 52 x 16 tank gauges at (8, 99) and (80, 99), the 16 x 61 energy bar at (152, 18), the
  * 70 x 16 progress bar at (62, 126), the two status LEDs at (51, 121)/(56, 121) and the recipe slot
  * at (8, 126).
  *
@@ -31,7 +31,7 @@ public class PrecAssScreen extends AbstractContainerScreen<PrecAssMenu> {
     private static final int PROGRESS_X = 62;
     private static final int PROGRESS_Y = 126;
     private static final int PROGRESS_WIDTH = 70;
-    private static final int TANK_Y = 115;
+    private static final int TANK_Y = 99;
     private static final int TANK_WIDTH = 52;
     private static final int TANK_HEIGHT = 16;
     private static final int INPUT_TANK_X = 8;

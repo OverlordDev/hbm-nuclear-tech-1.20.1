@@ -1,6 +1,7 @@
 package com.hbm.port.machine.excavator;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -81,13 +82,8 @@ public class ExcavatorScreen extends AbstractContainerScreen<ExcavatorMenu> {
             else if (blinking()) graphics.blit(TEXTURE, this.leftPos + 11 + i * 24, this.topPos + 5, 219, 104, 10, 10);
         }
 
-        int fill = this.menu.tankFill();
-        int height = (int) Math.min(TANK_HEIGHT, Math.max(0L, (long) fill * TANK_HEIGHT / Math.max(1, this.menu.tankCapacity())));
-        if (height > 0) {
-            int color = 0xFF000000 | HbmFluids.fromId(this.menu.tankTypeId()).getColor();
-            graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y + TANK_HEIGHT - height,
-                    this.leftPos + TANK_X + TANK_WIDTH, this.topPos + TANK_Y + TANK_HEIGHT, color);
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     private static boolean blinking() {

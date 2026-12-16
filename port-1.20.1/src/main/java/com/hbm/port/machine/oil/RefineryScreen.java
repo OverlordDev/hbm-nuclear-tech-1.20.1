@@ -2,6 +2,7 @@ package com.hbm.port.machine.oil;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.awt.Color;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
@@ -16,8 +17,8 @@ import net.minecraft.world.entity.player.Inventory;
  * the four 24,000 mB fraction gauges at (64, 35)/(82, 35)/(100, 35)/(118, 35) 16 x 52, the energy
  * bar at (158, 18) 16 x 88 and the four pipe overlays at (30, 30)/(30, 26)/(30, 22)/(30, 18).
  *
- * <p>The original renders the fluid texture atlas inside the gauges; the port fills them with the
- * tank's fluid colour, like the other ported machine screens. The pipes are the original sprites,
+ * <p>The original renders the fluid texture atlas inside the gauges; the port draws the
+ * atlas tiles. The pipes are the original sprites,
  * tinted with the colour of the fraction that runs through them, or untinted when the input is
  * empty (the original's {@code recipe == null} branch).</p>
  */
@@ -79,11 +80,8 @@ public class RefineryScreen extends AbstractContainerScreen<RefineryMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int x, int y, int height, int fill, int capacity, int typeId) {
-        int bar = (int) Math.min(height, Math.max(0L, (long) fill * height / Math.max(1, capacity)));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + y + height - bar, this.leftPos + x + 16, this.topPos + y + height,
-                0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + y, 16, height);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

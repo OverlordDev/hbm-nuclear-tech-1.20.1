@@ -80,8 +80,10 @@ public class LaunchTableMenu extends AbstractContainerMenu {
     public int maxSolid() { return LaunchTableEntity.MAX_SOLID; }
     public int fuelFill() { return ShortSync.join(this.data.get(10), this.data.get(11)); }
     public int fuelCapacity() { return LaunchTableEntity.TANK_CAPACITY; }
+    public int fuelTypeId() { return this.data.get(12); }
     public int fuelColor() { return HbmFluids.fromId(this.data.get(12)).getColor(); }
     public int oxidizerFill() { return ShortSync.join(this.data.get(13), this.data.get(14)); }
+    public int oxidizerTypeId() { return this.data.get(15); }
     public int oxidizerColor() { return HbmFluids.fromId(this.data.get(15)).getColor(); }
 
     @Override public boolean stillValid(Player player) { return this.container.stillValid(player); }

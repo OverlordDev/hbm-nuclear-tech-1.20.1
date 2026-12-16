@@ -1,6 +1,7 @@
 package com.hbm.port.machine.diesel;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -52,12 +53,8 @@ public class DieselScreen extends AbstractContainerScreen<DieselMenu> {
         if (this.menu.isOn()) graphics.blit(TEXTURE, this.leftPos + 79, this.topPos + 61, 192, 16, 35, 14);
         if (this.menu.wasOn()) graphics.blit(TEXTURE, this.leftPos + 89, this.topPos + 42, 192, 0, 16, 16);
 
-        int fill = (int) Math.min(TANK_HEIGHT, Math.max(0L, (long) this.menu.tankFill() * TANK_HEIGHT / Math.max(1, this.menu.tankCapacity())));
-        if (fill > 0) {
-            int color = HbmFluids.fromId(this.menu.tankTypeId()).getColor();
-            graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y + TANK_HEIGHT - fill,
-                    this.leftPos + TANK_X + TANK_WIDTH, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | color);
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {

@@ -2,6 +2,7 @@ package com.hbm.port.machine.mixer;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
@@ -18,7 +19,7 @@ import net.minecraft.world.entity.player.Inventory;
  * at (126, 18) and the 12 x 12 recipe selector at (71, 17).
  *
  * <p>The original renders the fluid texture atlas inside the gauges and opens the global recipe
- * selector; the port fills the gauges with the tank's fluid colour, cycles the ported recipes with
+ * selector; the port draws the atlas tiles, cycles the ported recipes with
  * a button at the original selector position, and does not draw the upgrade info panel icon
  * because its texture coordinates are not ported.</p>
  */
@@ -75,11 +76,8 @@ public class MixerScreen extends AbstractContainerScreen<MixerMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int tank) {
-        int bar = Math.min(TANK_HEIGHT, (int) ((long) this.menu.tankFill(tank) * TANK_HEIGHT / this.menu.tankCapacity(tank)));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId(tank));
-        int x = this.leftPos + TANK_X[tank];
-        graphics.fill(x, this.topPos + TANK_BOTTOM - bar, x + TANK_WIDTH[tank], this.topPos + TANK_BOTTOM, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId(tank)), this.menu.tankFill(tank),
+                this.menu.tankCapacity(tank), this.leftPos + TANK_X[tank], this.topPos + TANK_TOP, TANK_WIDTH[tank], TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

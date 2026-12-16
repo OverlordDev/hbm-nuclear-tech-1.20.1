@@ -1,6 +1,7 @@
 package com.hbm.port.machine.storage;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -10,8 +11,8 @@ import net.minecraft.world.entity.player.Inventory;
 
 /**
  * Port of {@code GUIBarrel}: the original 176 x 166 texture with the mode button at (151, 34) and
- * the 34 x 52 tank gauge at (71, 17). The tank is drawn as a colour fill instead of the 1.7.10
- * fluid texture atlas, because the port has no fluid texture sheet yet.
+ * the 34 x 52 tank gauge at (71, 17), drawn with the original fluid atlas tiles
+ * ({@code FluidTank.renderTank(guiLeft + 71, guiTop + 69, ..., 34, 52)}).
  */
 public class BarrelScreen extends AbstractContainerScreen<BarrelMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/storage/gui_barrel.png");
@@ -33,9 +34,8 @@ public class BarrelScreen extends AbstractContainerScreen<BarrelMenu> {
         int mode = Math.max(0, Math.min(BarrelEntity.MODES - 1, this.menu.mode()));
         graphics.blit(TEXTURE, this.leftPos + 151, this.topPos + 34, 176, mode * 18, 18, 18);
 
-        int capacity = Math.max(1, this.menu.capacity());
-        int height = Math.round(Math.max(0, Math.min(capacity, this.menu.fill())) * 52F / capacity);
-        if (height > 0) graphics.fill(this.leftPos + 71, this.topPos + 69 - height, this.leftPos + 105, this.topPos + 69, 0xFF000000 | this.menu.color());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.fluidId()), this.menu.fill(),
+                this.menu.capacity(), this.leftPos + 71, this.topPos + 17, 34, 52);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

@@ -1,6 +1,8 @@
 package com.hbm.port.block.pa;
 
 import com.hbm.port.block.pa.PARegistration.Kind;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.api.fluid.HbmFluids;
 import java.util.ArrayList;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
@@ -60,8 +62,8 @@ public final class PAScreen extends AbstractContainerScreen<PAMenu> {
         g.blit(texture, leftPos + menu.energyX, topPos + 70 - energy, 184, 52 - energy, 16, energy);
         for (int i = 0; i < 2; i++) {
             int x = leftPos + menu.tankX + 18 * i;
-            int height = 52 * tile.coolantTanks[i].getFill() / 4000;
-            g.fill(x, topPos + 88 - height, x + 16, topPos + 88, i == 0 ? 0xff99dade : 0xffbdc8dc);
+            FluidGuiRenderer.drawVerticalTank(g, i == 0 ? HbmFluids.PERFLUOROMETHYL_COLD : HbmFluids.PERFLUOROMETHYL,
+                    tile.coolantTanks[i].getFill(), 4000, x, topPos + 36, 16, 52);
         }
         if (tile.kind.slots == 5) {
             boolean source = tile.kind == Kind.SOURCE;

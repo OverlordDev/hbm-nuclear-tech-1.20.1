@@ -18,7 +18,7 @@ import net.minecraft.world.item.ItemStack;
  * {@link #clickMenuButton(Player, int)} with the original button ids 0..4.
  */
 public class TurretMenu extends AbstractContainerMenu {
-    public static final int DATA_COUNT = 11;
+    public static final int DATA_COUNT = 13;
     public static final int BUTTON_POWER = 0;
     public static final int BUTTON_PLAYERS = 1;
     public static final int BUTTON_ANIMALS = 2;
@@ -80,6 +80,10 @@ public class TurretMenu extends AbstractContainerMenu {
     public int textureIndex() { return this.data.get(7); }
     /** Current artillery mode index; 0 for every turret without modes. */
     public int mode() { return this.data.get(10); }
+    /** Fritz diesel tank fill (0 for other turrets). */
+    public int tankFill() { return this.data.get(11); }
+    /** Fritz tank fluid id (0 for other turrets). */
+    public int tankTypeId() { return this.data.get(12); }
 
     /** Original {@code GUI} button packets: toggles the matching turret flag. */
     @Override public boolean clickMenuButton(Player player, int id) {

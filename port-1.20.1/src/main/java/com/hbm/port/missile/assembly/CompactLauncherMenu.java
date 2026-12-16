@@ -73,8 +73,10 @@ public class CompactLauncherMenu extends AbstractContainerMenu {
     public int maxSolid() { return CompactLauncherEntity.MAX_SOLID; }
     public int fuelFill() { return ShortSync.join(this.data.get(9), this.data.get(10)); }
     public int fuelCapacity() { return CompactLauncherEntity.TANK_CAPACITY; }
+    public int fuelTypeId() { return this.data.get(11); }
     public int fuelColor() { return HbmFluids.fromId(this.data.get(11)).getColor(); }
     public int oxidizerFill() { return ShortSync.join(this.data.get(12), this.data.get(13)); }
+    public int oxidizerTypeId() { return this.data.get(14); }
     public int oxidizerColor() { return HbmFluids.fromId(this.data.get(14)).getColor(); }
 
     @Override public boolean stillValid(Player player) { return this.container.stillValid(player); }

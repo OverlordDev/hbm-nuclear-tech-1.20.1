@@ -1,6 +1,7 @@
 package com.hbm.port.machine.reactorlegacy;
 
 import java.util.List;
+import com.hbm.port.client.gui.GuiInfoPanels;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -38,15 +39,9 @@ public class BreedingReactorScreen extends AbstractContainerScreen<BreedingReact
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
         graphics.blit(TEXTURE, this.leftPos + 53, this.topPos + 32, 176, 0, this.menu.progressScaled(70), 20);
-        this.drawInfoIcon(graphics);
+        GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 16, 3);
     }
 
-    private void drawInfoIcon(GuiGraphics graphics) {
-        int x = this.leftPos - 16;
-        int y = this.topPos + 16;
-        graphics.fill(x, y, x + 16, y + 16, 0xFF3A6E9E);
-        graphics.drawString(this.font, "i", x + 6, y + 4, 0xFFFFFFFF, false);
-    }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);

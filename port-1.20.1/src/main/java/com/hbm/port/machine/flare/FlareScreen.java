@@ -1,6 +1,7 @@
 package com.hbm.port.machine.flare;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -52,12 +53,8 @@ public class FlareScreen extends AbstractContainerScreen<FlareMenu> {
         if (this.menu.doesBurn()) graphics.blit(TEXTURE, this.leftPos + 79, this.topPos + 49, 176, 10, 35, 14);
         if (this.menu.burning()) graphics.blit(TEXTURE, this.leftPos + 88, this.topPos + 29, 176, 24, 18, 18);
 
-        int fill = (int) Math.min(GAUGE_HEIGHT, Math.max(0L, (long) this.menu.tankFill() * GAUGE_HEIGHT / this.menu.tankCapacity()));
-        if (fill > 0) {
-            int color = HbmFluids.fromId(this.menu.tankTypeId()).getColor();
-            graphics.fill(this.leftPos + GAUGE_X, this.topPos + GAUGE_Y + GAUGE_HEIGHT - fill,
-                    this.leftPos + GAUGE_X + GAUGE_WIDTH, this.topPos + GAUGE_Y + GAUGE_HEIGHT, 0xFF000000 | color);
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + GAUGE_X, this.topPos + GAUGE_Y, GAUGE_WIDTH, GAUGE_HEIGHT);
     }
 
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {

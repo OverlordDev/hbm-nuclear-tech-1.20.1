@@ -1,6 +1,7 @@
 package com.hbm.port.machine.silex;
 
 import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.machine.fel.FelWavelength;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
@@ -17,8 +18,8 @@ import net.minecraft.world.entity.player.Inventory;
  * (10, 92) keep the original coordinates.
  *
  * <p>The original animated sine wave of the current wavelength is not reproduced; the wavelength
- * name is still drawn at the original position. Tank and buffer bars are colour fills because the
- * port's tanks are colour based, like the other ported machine screens.</p>
+ * name is still drawn at the original position. Tank and buffer bars are the original
+ * gui_silex sprite strips (tank row 43 for PEROXIDE, 50 otherwise), as in GUISILEX.</p>
  */
 public class SilexScreen extends AbstractContainerScreen<SilexMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_silex.png");
@@ -60,8 +61,8 @@ public class SilexScreen extends AbstractContainerScreen<SilexMenu> {
         HbmFluid fluid = this.menu.tankType();
         int tankFill = this.menu.tankFill() * TANK_WIDTH / Math.max(this.menu.tankCapacity(), 1);
         if (tankFill > 0) {
-            graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y,
-                    this.leftPos + TANK_X + tankFill, this.topPos + TANK_Y + 7, 0xFF000000 | fluid.getColor());
+            int row = fluid == HbmFluids.PEROXIDE ? 43 : 50;
+            graphics.blit(TEXTURE, this.leftPos + TANK_X, this.topPos + TANK_Y, 176, row, tankFill, 7);
         }
 
         int progress = this.menu.progress() * PROGRESS_WIDTH / Math.max(this.menu.maxProgress(), 1);
@@ -70,13 +71,8 @@ public class SilexScreen extends AbstractContainerScreen<SilexMenu> {
         }
 
         int buffer = this.menu.currentFill() * BUFFER_HEIGHT / Math.max(this.menu.currentCapacity(), 1);
-        if (buffer > 0) {
-            int color = this.menu.currentKind() == 2
-                    ? 0xFF000000 | com.hbm.port.api.fluid.HbmFluids.fromId(this.menu.currentId()).getColor()
-                    : 0xFFB0B0B0;
-            graphics.fill(this.leftPos + BUFFER_X, this.topPos + BUFFER_BOTTOM - buffer,
-                    this.leftPos + BUFFER_X + 16, this.topPos + BUFFER_BOTTOM, color);
-        }
+        if (buffer > 0) graphics.blit(TEXTURE, this.leftPos + BUFFER_X, this.topPos + BUFFER_BOTTOM - buffer,
+                176, 109 - buffer, 16, buffer);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

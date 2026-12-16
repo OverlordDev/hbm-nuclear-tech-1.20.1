@@ -2,6 +2,7 @@ package com.hbm.port.block.dfc;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.block.dfc.DfcRegistration.Role;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
@@ -75,10 +76,8 @@ public final class DfcScreen extends AbstractContainerScreen<DfcMenu> {
             if (menu.role == Role.RECEIVER) g.drawString(font, menu.value(1) * 5000 + " HE", leftPos + 50, topPos + 50, 0xFF7F7F, false);
         }
         for (int i = 0; i < tankXs().length; i++) {
-            int x = leftPos + tankXs()[i];
-            int height = (int) menu.value(6 + i * 2) * 52 / capacity();
-            int color = HbmFluids.fromId((int) menu.value(7 + i * 2)).getColor();
-            g.fill(x, topPos + 69 - height, x + 16, topPos + 69, 0xFF000000 | color);
+            FluidGuiRenderer.drawVerticalTank(g, HbmFluids.fromId((int) menu.value(7 + i * 2)),
+                    menu.value(6 + i * 2), capacity(), leftPos + tankXs()[i], topPos + 17, 16, 52);
         }
     }
 

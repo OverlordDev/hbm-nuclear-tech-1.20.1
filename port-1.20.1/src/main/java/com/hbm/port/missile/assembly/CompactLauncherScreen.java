@@ -1,5 +1,9 @@
 package com.hbm.port.missile.assembly;
 
+import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
@@ -13,10 +17,10 @@ import net.minecraft.world.item.ItemStack;
  * at 152,36..88, the two 16 x 34 tank gauges at 116/134, 36..70, the three state markers at
  * 121/139/157 y 23 and the missile/designator markers at 25,35 and 25,71.
  *
- * <p>Omitted, all listed in {@code merge/compact/NOTES.md}: the original rotated 3D missile
- * preview (the multipart renderer is not ported; the missile item icon is drawn in the same centre
- * at 88,115) and the two static info panels at {@code guiLeft - 16} whose mouseover texts are
- * hardcoded English strings in the original.</p>
+ * <p>Omitted, as in {@code merge/compact/NOTES.md}: the original rotated 3D missile preview (the
+ * multipart renderer is not ported; the missile item icon is drawn in the same centre at 88,115).
+ * The two static info panels at {@code guiLeft - 16} (types 2 and 11) are drawn with the original
+ * hardcoded mouseover texts; the tank gauges use the fluid atlas tiles.</p>
  */
 public class CompactLauncherScreen extends AbstractContainerScreen<CompactLauncherMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/gui_launch_table_small.png");
@@ -49,8 +53,11 @@ public class CompactLauncherScreen extends AbstractContainerScreen<CompactLaunch
         drawState(graphics, 139, this.menu.oxidizerState());
         drawState(graphics, 157, this.menu.solidState());
 
-        this.drawTank(graphics, 116, this.menu.fuelFill(), this.menu.fuelColor());
-        this.drawTank(graphics, 134, this.menu.oxidizerFill(), this.menu.oxidizerColor());
+        this.drawTank(graphics, 116, this.menu.fuelFill(), this.menu.fuelTypeId());
+        this.drawTank(graphics, 134, this.menu.oxidizerFill(), this.menu.oxidizerTypeId());
+
+        GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 36, 2);
+        GuiInfoPanels.draw(graphics, this.leftPos - 16, this.topPos + 52, 11);
 
         ItemStack preview = this.menu.getSlot(CompactLauncherEntity.SLOT_MISSILE).getItem();
         if (!preview.isEmpty()) graphics.renderItem(preview, this.leftPos + 80, this.topPos + 106);
@@ -62,18 +69,23 @@ public class CompactLauncherScreen extends AbstractContainerScreen<CompactLaunch
         if (state == 0) graphics.blit(TEXTURE, this.leftPos + x, this.topPos + 23, 182, 0, 6, 8);
     }
 
-    /** The original {@code FluidTank.renderTank} gauge, drawn as the fluid colour instead. */
-    private void drawTank(GuiGraphics graphics, int x, int fill, int color) {
-        int height = 34;
-        int amount = fill * height / CompactLauncherEntity.TANK_CAPACITY;
-        if (amount <= 0) return;
-        graphics.fill(this.leftPos + x + 1, this.topPos + 70 - amount, this.leftPos + x + 15,
-                this.topPos + 70, 0xFF000000 | color);
+    /** The original {@code FluidTank.renderTank} gauge (116/134, bottom 70, 16 x 34), atlas tiles. */
+    private void drawTank(GuiGraphics graphics, int x, int fill, int typeId) {
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, CompactLauncherEntity.TANK_CAPACITY,
+                this.leftPos + x, this.topPos + 36, 16, 34);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
+        if (this.isHovering(-16, 36, 16, 16, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, List.of(
+                    Component.literal("Only accepts custom missiles"),
+                    Component.literal("of size 10 and 10/15.")), mouseX, mouseY);
+        } else if (this.isHovering(-16, 52, 16, 16, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, List.of(
+                    Component.literal("Detonator can only trigger center block.")), mouseX, mouseY);
+        }
         renderTooltip(graphics, mouseX, mouseY);
     }
 }

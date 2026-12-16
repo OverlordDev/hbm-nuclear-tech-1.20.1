@@ -2,6 +2,7 @@ package com.hbm.port.machine.pwr;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.material.pwr.PwrFuel;
 import com.hbm.port.material.pwr.PwrFuelRegistration;
 import com.hbm.port.material.pwr.PwrFuels;
@@ -98,10 +99,8 @@ public class PwrScreen extends AbstractContainerScreen<PwrMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int x, int bottom, int fill, int capacity, int typeId) {
-        int height = (int) Mth.clamp((long) fill * TANK_HEIGHT / Math.max(1, capacity), 0, TANK_HEIGHT);
-        if (height <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(x, bottom - height, x + 16, bottom, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                x, bottom - TANK_HEIGHT, 16, TANK_HEIGHT);
     }
 
     private void drawNeedle(GuiGraphics graphics, int centerX, int centerY, double progress) {

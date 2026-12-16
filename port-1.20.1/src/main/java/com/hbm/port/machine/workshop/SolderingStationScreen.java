@@ -2,6 +2,7 @@ package com.hbm.port.machine.workshop;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -14,7 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
  * {@code textures/gui/processing/gui_soldering_station.png}, the 16 x 52 energy bar at (152, 18),
  * the 33 x 14 progress bar at (72, 28), the 34 x 16 tank gauge at (35, 63) and the ready LED at
  * (156, 4). The original draws the tank from its own sprite sheet and the collision toggle at
- * (5, 66); the port uses a flat fluid-colour fill for the gauge and a small ON/OFF indicator for
+ * (5, 66); the port draws the fluid atlas tiles for the gauge and a small ON/OFF indicator for
  * the toggle, which has no control packet in this slice.
  */
 public class SolderingStationScreen extends AbstractContainerScreen<SolderingStationMenu> {
@@ -69,12 +70,8 @@ public class SolderingStationScreen extends AbstractContainerScreen<SolderingSta
             graphics.blit(TEXTURE, this.leftPos + LED_X, this.topPos + LED_Y, 176, 52, 9, 12);
         }
 
-        int fill = (int) Math.min(TANK_WIDTH, (long) TANK_WIDTH * this.menu.tankFill() / this.menu.tankCapacity());
-        if (fill > 0) {
-            HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId());
-            graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y, this.leftPos + TANK_X + fill,
-                    this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
-        }
+        FluidGuiRenderer.drawHorizontalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
 
         if (this.menu.collisionPrevention()) {
             graphics.blit(TEXTURE, this.leftPos + COLLISION_X, this.topPos + COLLISION_Y, 192, 14, COLLISION_SIZE, COLLISION_SIZE);

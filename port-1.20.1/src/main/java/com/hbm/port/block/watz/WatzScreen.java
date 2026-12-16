@@ -3,6 +3,7 @@ package com.hbm.port.block.watz;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -52,8 +53,7 @@ public final class WatzScreen extends AbstractContainerScreen<WatzMenu> {
             g.fill(px, py, px + 1, py + 1, 0xFF7F0000);
         }
         for (int i = 0; i < 3; i++) {
-            int h = (int) (43L * menu.value(i) / Math.max(1, menu.value(3)));
-            g.fill(x + 143 + 6 * i, y + 69 - h, x + 147 + 6 * i, y + 69, 0xFF000000 | FLUIDS[i].getColor());
+            FluidGuiRenderer.drawVerticalTank(g, FLUIDS[i], menu.value(i), menu.value(3), x + 143 + 6 * i, y + 26, 4, 43);
         }
     }
 

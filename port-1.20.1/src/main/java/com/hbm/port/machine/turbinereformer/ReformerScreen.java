@@ -2,6 +2,7 @@ package com.hbm.port.machine.turbinereformer;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -62,11 +63,8 @@ public class ReformerScreen extends AbstractContainerScreen<ReformerMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int x, int fill, int capacity, int typeId) {
-        int bar = (int) Math.min(GAUGE_HEIGHT, Math.max(0L, (long) fill * GAUGE_HEIGHT / Math.max(1, capacity)));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + GAUGE_Y + GAUGE_HEIGHT - bar, this.leftPos + x + 16,
-                this.topPos + GAUGE_Y + GAUGE_HEIGHT, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + GAUGE_Y, 16, GAUGE_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

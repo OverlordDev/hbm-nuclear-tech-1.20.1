@@ -1,6 +1,9 @@
 package com.hbm.port.machine.turret;
 
 import net.minecraft.client.gui.GuiGraphics;
+import java.util.List;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.api.fluid.HbmFluids;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -77,6 +80,10 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         if (power > 0) graphics.blit(texture, this.leftPos + 152, this.topPos + 97 - power, 194,
                 52 - power, 16, power);
 
+        if (this.menu.textureIndex() == 10) FluidGuiRenderer.drawVerticalTank(graphics,
+                HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(), TurretFritzEntity.TANK_CAPACITY,
+                this.leftPos + 134, this.topPos + 63, 7, 52);
+
         if (this.menu.isOn()) {
             graphics.blit(texture, this.leftPos + 115, this.topPos + 26, 176, 40, 18, 18);
         }
@@ -94,6 +101,11 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         if (isHovering(152, 45, 16, 52, mouseX, mouseY)) {
             graphics.renderTooltip(this.font, Component.literal(this.menu.power() + "/"
                     + this.menu.maxPower() + " HE"), mouseX, mouseY);
+        }
+        if (this.menu.textureIndex() == 10 && isHovering(134, 63, 7, 52, mouseX, mouseY)) {
+            graphics.renderComponentTooltip(this.font, List.of(
+                    Component.literal(HbmFluids.fromId(this.menu.tankTypeId()).getName()),
+                    Component.literal(this.menu.tankFill() + "/" + TurretFritzEntity.TANK_CAPACITY + " mB")), mouseX, mouseY);
         }
         if (isHovering(115, 26, 18, 18, mouseX, mouseY)) {
             graphics.renderTooltip(this.font, Component.translatable(this.menu.isOn()

@@ -1,6 +1,7 @@
 package com.hbm.port.machine.utilmachines;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
@@ -48,17 +49,10 @@ public class CombinationOvenScreen extends AbstractContainerScreen<CombinationOv
             graphics.blit(TEXTURE, this.leftPos + 45, this.topPos + 46, 176, 5, heat, 5);
         }
 
-        int fill = this.menu.tankFill();
-        if (fill > 0) {
-            int height = Math.min(TANK_HEIGHT, fill * TANK_HEIGHT / Math.max(1, this.menu.tankCapacity()));
-            graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y + TANK_HEIGHT - height,
-                    this.leftPos + TANK_X + TANK_WIDTH, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | tankColor());
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
-    private int tankColor() {
-        return HbmFluids.fromId(this.menu.tankTypeId()).getColor();
-    }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         this.renderBackground(graphics);

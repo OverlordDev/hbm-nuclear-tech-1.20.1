@@ -1,6 +1,8 @@
 package com.hbm.port.machine.utilmachines;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.api.fluid.HbmFluid;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -13,7 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
  * {@code gui_well.png}, the 16 x 34 energy bar at (8, 22), the status lamp at (50, 19), the oil gauge
  * at (76, 22), the gas gauge at (112, 22) and the third 6 x 32 fracking-solution gauge at (54, 45).
  *
- * <p>The original renders the fluid atlas; the port fills the gauges with the fluid colour. The
+ * <p>The original renders the fluid atlas; the port draws the atlas tiles. The
  * upgrade info panel and the third-tank cover are not needed here: the tower always has three tanks
  * and the port has no upgrade-manager panel.</p>
  */
@@ -25,7 +27,7 @@ public class FrackingTowerScreen extends AbstractContainerScreen<FrackingTowerMe
     private static final int TANK_WIDTH = 16;
     private static final int TANK_HEIGHT = 52;
     private static final int SOLUTION_X = 54;
-    private static final int SOLUTION_Y = 77;
+    private static final int SOLUTION_Y = 45;
     private static final int SOLUTION_WIDTH = 6;
     private static final int SOLUTION_HEIGHT = 32;
 
@@ -54,15 +56,14 @@ public class FrackingTowerScreen extends AbstractContainerScreen<FrackingTowerMe
             graphics.blit(TEXTURE, this.leftPos + 50, this.topPos + 19, 184 + (indicator - 1) * 14, 34, 14, 14);
         }
 
-        drawGauge(graphics, OIL_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, this.menu.oilFill(), HbmFluids.OIL.getColor());
-        drawGauge(graphics, GAS_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, this.menu.gasFill(), HbmFluids.GAS.getColor());
-        drawGauge(graphics, SOLUTION_X, SOLUTION_Y, SOLUTION_WIDTH, SOLUTION_HEIGHT, this.menu.solutionFill(), HbmFluids.FRACKSOL.getColor());
+        drawGauge(graphics, OIL_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, this.menu.oilFill(), HbmFluids.OIL);
+        drawGauge(graphics, GAS_X, TANK_Y, TANK_WIDTH, TANK_HEIGHT, this.menu.gasFill(), HbmFluids.GAS);
+        drawGauge(graphics, SOLUTION_X, SOLUTION_Y, SOLUTION_WIDTH, SOLUTION_HEIGHT, this.menu.solutionFill(), HbmFluids.FRACKSOL);
     }
 
-    private void drawGauge(GuiGraphics graphics, int x, int y, int width, int height, int fill, int color) {
-        int bar = Math.min(height, Math.max(0, fill * height / Math.max(1, this.menu.tankCapacity())));
-        if (bar <= 0) return;
-        graphics.fill(this.leftPos + x, this.topPos + y + height - bar, this.leftPos + x + width, this.topPos + y + height, 0xFF000000 | color);
+    private void drawGauge(GuiGraphics graphics, int x, int y, int width, int height, int fill, HbmFluid fluid) {
+        FluidGuiRenderer.drawVerticalTank(graphics, fluid, fill, this.menu.tankCapacity(),
+                this.leftPos + x, this.topPos + y, width, height);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

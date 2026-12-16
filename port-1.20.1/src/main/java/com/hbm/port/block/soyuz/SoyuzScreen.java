@@ -1,5 +1,8 @@
 package com.hbm.port.block.soyuz;
 
+import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -59,6 +62,12 @@ public final class SoyuzScreen extends AbstractContainerScreen<SoyuzMenu> {
         return (menu.values[3 + i*2].get() & 65535) | (menu.values[4 + i*2].get() << 16);
     }
 
+    /** Fixed tank fluids per layout, exactly as constructed in {@code PadEntity}. */
+    private HbmFluid tankFluid(int i) {
+        if (lambda) return i == 1 ? HbmFluids.GASOLINE_LEADED : HbmFluids.PEROXIDE;
+        return i == 1 ? (menu.layout == Layout.LEGACY ? HbmFluids.KEROSENE : HbmFluids.KEROSENE_REFORM) : HbmFluids.OXYGEN;
+    }
+
     @Override protected void renderBg(GuiGraphics g, float partial, int mx, int my) {
         g.blit(texture, leftPos, topPos, 0, 0, imageWidth, imageHeight);
         if (menu.layout == Layout.CAPSULE) return;
@@ -70,7 +79,7 @@ public final class SoyuzScreen extends AbstractContainerScreen<SoyuzMenu> {
             int bottom = topPos + (lambda ? 78 : 96);
             int height = amount(i) * 52 / (i == 0 ? 1_000_000 : lambda ? 64_000 : 128_000);
             if (i == 0) g.blit(texture, x, bottom - height, 194, 52 - height, 16, height);
-            else g.fill(x, bottom - height, x + 16, bottom, i == 1 ? 0xffbd8436 : 0xff92cced);
+            else FluidGuiRenderer.drawVerticalTank(g, tankFluid(i), amount(i), lambda ? 64_000 : 128_000, x, bottom - 52, 16, 52);
             g.blit(texture, x + 5, bottom - 65, menu.values[9+i].get() == 1 ? 210 : 216, 0, 6, 8);
         }
         int ticks = menu.values[0].get();

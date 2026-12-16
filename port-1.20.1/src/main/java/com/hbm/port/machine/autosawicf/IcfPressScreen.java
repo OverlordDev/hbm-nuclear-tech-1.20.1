@@ -2,6 +2,7 @@ package com.hbm.port.machine.autosawicf;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -12,7 +13,7 @@ import net.minecraft.world.entity.player.Inventory;
 /**
  * Port of {@code com.hbm.inventory.gui.GUIICFPress}: the 176 x 179 {@code gui_icf_press.png}, the
  * 4 x 52 muon gauge at (28, 18..70) and the two 16 x 52 deuterium/tritium gauges at (44, 18) and
- * (152, 18). The original renders the fluid atlas; the port fills the gauges with the fluid colour
+ * (152, 18). The original renders the fluid atlas; the port draws the atlas tiles
  * and shows the fill and type as a tooltip. The two slot hints of {@code drawScreen} are kept.
  */
 public class IcfPressScreen extends AbstractContainerScreen<IcfPressMenu> {
@@ -53,11 +54,8 @@ public class IcfPressScreen extends AbstractContainerScreen<IcfPressMenu> {
     }
 
     private void drawGauge(GuiGraphics graphics, int x, int fill, int typeId) {
-        int height = Math.min(TANK_HEIGHT, Math.max(0, fill * TANK_HEIGHT / Math.max(1, this.menu.tankCapacity())));
-        if (height <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + TANK_Y + TANK_HEIGHT - height,
-                this.leftPos + x + TANK_WIDTH, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | (fluid.getColor() & 0xFFFFFF));
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, this.menu.tankCapacity(),
+                this.leftPos + x, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

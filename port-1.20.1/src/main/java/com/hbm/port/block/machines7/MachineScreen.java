@@ -1,6 +1,7 @@
 package com.hbm.port.block.machines7;
 
 import com.hbm.port.block.machines7.Machines7Registration.Kind;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -56,7 +57,7 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             for (int i = 0; i < 2; i++) {
                 var tank = m.tanks[i];
                 int left = l + 8 + i * 72;
-                g.fill(left, t + 70 - tank.getFill() * 16 / tank.getMaxFill(), left + 52, t + 70, 0xff000000 | tank.getTankType().getColor());
+                FluidGuiRenderer.drawHorizontalTank(g, tank.getTankType(), tank.getFill(), tank.getMaxFill(), left, t + 54, 52, 16);
                 if (m.recipe != null && (i == 0 || m.processing || m.power >= m.recipe.power()))
                     g.blit(texture, l + 51 + i * 5, t + 76, m.processing ? 195 : 192, 0, 3, 6);
             }

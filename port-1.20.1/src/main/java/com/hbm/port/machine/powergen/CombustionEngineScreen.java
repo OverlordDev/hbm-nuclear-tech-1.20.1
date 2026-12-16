@@ -1,6 +1,7 @@
 package com.hbm.port.machine.powergen;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
@@ -69,12 +70,8 @@ public class CombustionEngineScreen extends AbstractContainerScreen<CombustionEn
         int energy = (int) (power * 53L / CombustionEngineEntity.MAX_POWER);
         if (energy > 0) graphics.blit(TEXTURE, this.leftPos + POWER_X, this.topPos + 69 - energy, 176, 52 - energy, 16, energy);
 
-        int fill = (int) Math.min(GAUGE_HEIGHT, Math.max(0L, (long) this.menu.tankFill() * GAUGE_HEIGHT / this.menu.tankCapacity()));
-        if (fill > 0) {
-            int color = HbmFluids.fromId(this.menu.tankTypeId()).getColor();
-            graphics.fill(this.leftPos + GAUGE_X, this.topPos + GAUGE_Y + GAUGE_HEIGHT - fill,
-                    this.leftPos + GAUGE_X + GAUGE_WIDTH, this.topPos + GAUGE_Y + GAUGE_HEIGHT, 0xFF000000 | color);
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + GAUGE_X, this.topPos + GAUGE_Y, GAUGE_WIDTH, GAUGE_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

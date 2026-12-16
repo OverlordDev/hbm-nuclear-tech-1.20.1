@@ -1,6 +1,7 @@
 package com.hbm.port.machine.oil;
 
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -14,8 +15,7 @@ import net.minecraft.world.entity.player.Inventory;
  * energy bar at (134, 18) 16 x 52, the progress arrow at (42, 17) 42 x 35 and the charge lamp at
  * (138, 4) 9 x 12.
  *
- * <p>The original renders the fluid texture atlas and the upgrade info panel; the port fills the
- * gauge with the fluid colour and omits the info panel because the upgrade manager has no GUI
+ * <p>The original renders the fluid texture atlas and the upgrade info panel; the port draws the atlas tiles and omits the info panel because the upgrade manager has no GUI
  * representation in this port.</p>
  */
 public class SolidifierScreen extends AbstractContainerScreen<SolidifierMenu> {
@@ -53,12 +53,8 @@ public class SolidifierScreen extends AbstractContainerScreen<SolidifierMenu> {
         int progress = processTime <= 0 ? 0 : Math.min(PROGRESS_WIDTH, this.menu.progress() * PROGRESS_WIDTH / processTime);
         if (progress > 0) graphics.blit(TEXTURE, this.leftPos + 42, this.topPos + 17, 192, 0, progress, PROGRESS_HEIGHT);
 
-        int fill = (int) Math.min(TANK_HEIGHT, Math.max(0L, (long) this.menu.tankFill() * TANK_HEIGHT / Math.max(1, this.menu.tankCapacity())));
-        if (fill > 0) {
-            int color = HbmFluids.fromId(this.menu.tankTypeId()).getColor();
-            graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y + TANK_HEIGHT - fill,
-                    this.leftPos + TANK_X + TANK_WIDTH, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | color);
-        }
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                this.menu.tankCapacity(), this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

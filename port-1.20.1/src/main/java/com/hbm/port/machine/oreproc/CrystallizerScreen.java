@@ -1,6 +1,7 @@
 package com.hbm.port.machine.oreproc;
 
 import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -55,11 +56,8 @@ public class CrystallizerScreen extends AbstractContainerScreen<CrystallizerMenu
     }
 
     private void drawTank(GuiGraphics graphics) {
-        int bar = (int) Math.min(TANK_HEIGHT, Math.max(0L, (long) this.menu.tankFill() * TANK_HEIGHT / this.menu.tankCapacity()));
-        if (bar <= 0) return;
-        HbmFluid fluid = this.menu.tankType();
-        graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y + TANK_HEIGHT - bar,
-                this.leftPos + TANK_X + 16, this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, this.menu.tankType(), this.menu.tankFill(), this.menu.tankCapacity(),
+                this.leftPos + TANK_X, this.topPos + TANK_Y, 16, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

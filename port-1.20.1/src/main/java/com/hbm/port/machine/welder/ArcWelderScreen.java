@@ -2,6 +2,7 @@ package com.hbm.port.machine.welder;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -13,8 +14,7 @@ import net.minecraft.world.entity.player.Inventory;
  * Port of {@code com.hbm.inventory.gui.GUIMachineArcWelder}: 176 x 204
  * {@code textures/gui/processing/gui_arc_welder.png}, the 34 x 16 horizontal tank gauge at
  * (35, 63), the 16 x 52 energy bar at (152, 18), the 33 x 14 progress bar at (72, 37) and the
- * ready LED at (156, 4). The tank is filled with the fluid's colour; the original atlas sprite is
- * replaced by the same flat fill used by the other ported machine screens. The upgrade info panel
+ * ready LED at (156, 4). The tank is drawn with the fluid atlas tiles (horizontal, orientation 1). The upgrade info panel
  * is not drawn because the port has no upgrade info provider.
  */
 public class ArcWelderScreen extends AbstractContainerScreen<ArcWelderMenu> {
@@ -66,12 +66,8 @@ public class ArcWelderScreen extends AbstractContainerScreen<ArcWelderMenu> {
             graphics.blit(TEXTURE, this.leftPos + LED_X, this.topPos + LED_Y, 176, 52, 9, 12);
         }
 
-        int fill = (int) Math.min(TANK_WIDTH, (long) TANK_WIDTH * this.menu.tankFill() / ArcWelderEntity.TANK_CAPACITY);
-        if (fill > 0) {
-            HbmFluid fluid = HbmFluids.fromId(this.menu.tankTypeId());
-            graphics.fill(this.leftPos + TANK_X, this.topPos + TANK_Y, this.leftPos + TANK_X + fill,
-                    this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
-        }
+        FluidGuiRenderer.drawHorizontalTank(graphics, HbmFluids.fromId(this.menu.tankTypeId()), this.menu.tankFill(),
+                ArcWelderEntity.TANK_CAPACITY, this.leftPos + TANK_X, this.topPos + TANK_Y, TANK_WIDTH, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

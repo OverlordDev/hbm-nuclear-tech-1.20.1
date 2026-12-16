@@ -2,6 +2,7 @@ package com.hbm.port.machine.workshop;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -83,18 +84,13 @@ public class RotaryFurnaceScreen extends AbstractContainerScreen<RotaryFurnaceMe
     }
 
     private void drawHorizontalTank(GuiGraphics graphics, int x, int y, int width, int height, int fill, int capacity, int typeId) {
-        int filled = (int) Math.min(width, (long) width * fill / capacity);
-        if (filled <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + y, this.leftPos + x + filled, this.topPos + y + height,
-                0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawHorizontalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + y, width, height);
     }
 
     private void drawVerticalTank(GuiGraphics graphics, int x, int fill, int capacity, HbmFluid fluid) {
-        int filled = (int) Math.min(52, (long) 52 * fill / capacity);
-        if (filled <= 0) return;
-        graphics.fill(this.leftPos + x, this.topPos + 18 + 52 - filled, this.leftPos + x + TANK_WIDTH,
-                this.topPos + 18 + 52, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, fluid, fill, capacity,
+                this.leftPos + x, this.topPos + 18, TANK_WIDTH, 52);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

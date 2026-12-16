@@ -2,6 +2,7 @@ package com.hbm.port.machine.turbinereformer;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -16,8 +17,7 @@ import net.minecraft.world.entity.player.Inventory;
  * (123, 35) and the four steam-type icons at (99, 18).
  *
  * <p>The original renders the fluid texture atlas inside the gauges and shows an info panel with
- * "Error: Invalid fluid!" while the output tank has no type. The port fills the gauges with the
- * tank's fluid colour, like the other ported machine screens, keeps the type icons and shows the
+ * "Error: Invalid fluid!" while the output tank has no type. The port draws the atlas tiles, keeps the type icons and shows the
  * same error text as a tooltip on the panel at (left - 16, top + 68).</p>
  */
 public class LargeTurbineScreen extends AbstractContainerScreen<LargeTurbineMenu> {
@@ -73,11 +73,8 @@ public class LargeTurbineScreen extends AbstractContainerScreen<LargeTurbineMenu
     }
 
     private void drawTank(GuiGraphics graphics, int x, int y, int fill, int capacity, int typeId) {
-        int bar = (int) Math.min(TANK_HEIGHT, Math.max(0L, (long) fill * TANK_HEIGHT / Math.max(1, capacity)));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + y + TANK_HEIGHT - bar, this.leftPos + x + 16,
-                this.topPos + y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + y, 16, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
