@@ -102,12 +102,12 @@ public class PipesGameTests {
 
     @GameTest(template = "empty", batch = "pipes1")
     public static void assemblyRecipesUnblocked(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 547) {
-            helper.fail("Expected 547 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 548) {
+            helper.fail("Expected 548 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 544) {
-            helper.fail("Expected 544 plate-pool available recipes, got "
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 545) {
+            helper.fail("Expected 545 plate-pool available recipes, got "
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size());
             return;
         }
@@ -152,8 +152,8 @@ public class PipesGameTests {
 
     @GameTest(template = "empty", batch = "pipes1")
     public static void anvilRecipesUnblocked(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 158) {
-            helper.fail("Expected 158 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 159) {
+            helper.fail("Expected 159 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!checkPipeLoop(helper, PipeMaterial.IRON, Components.PLATE_IRON.get())) return;

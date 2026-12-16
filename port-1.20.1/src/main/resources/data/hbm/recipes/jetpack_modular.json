@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SLS",
+    "SMS",
+    "SLS"
+  ],
+  "key": {
+    "S": {
+      "item": "hbm:plate_steel"
+    },
+    "L": {
+      "tag": "hbm:any_rubber_ingot"
+    },
+    "M": {
+      "item": "hbm:gunmetal_mechanism"
+    }
+  },
+  "result": {
+    "item": "hbm:jetpack_modular",
+    "count": 1
+  }
+}

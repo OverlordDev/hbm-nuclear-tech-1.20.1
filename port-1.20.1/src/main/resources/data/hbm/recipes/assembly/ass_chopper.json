@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_cast_combine_steel"
+      },
+      "count": 24
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_steel"
+      },
+      "count": 32
+    },
+    {
+      "ingredient": {
+        "item": "hbm:wire_fine_magnetized_tungsten"
+      },
+      "count": 48
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor_desh"
+      },
+      "count": 5
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_controller_advanced"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:spawn_chopper"
+  },
+  "duration": 1200,
+  "power": 100
+}

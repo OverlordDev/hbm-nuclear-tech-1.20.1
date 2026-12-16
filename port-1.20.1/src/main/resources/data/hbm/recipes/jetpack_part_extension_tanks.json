@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RRR",
+    "TTT",
+    "III"
+  ],
+  "key": {
+    "R": {
+      "item": "hbm:pipes_rubber"
+    },
+    "T": {
+      "item": "hbm:gas_empty"
+    },
+    "I": {
+      "tag": "hbm:any_resistant_alloy_ingot"
+    }
+  },
+  "result": {
+    "item": "hbm:jetpack_part_extension_tanks",
+    "count": 1
+  }
+}

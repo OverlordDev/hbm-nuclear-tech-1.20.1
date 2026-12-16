@@ -166,12 +166,12 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void assemblyRecipesUnblocked(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 547) {
-            helper.fail("Expected 547 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 548) {
+            helper.fail("Expected 548 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 544) {
-            helper.fail("Expected 544 plate-pool available recipes, got "
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 545) {
+            helper.fail("Expected 545 plate-pool available recipes, got "
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size());
             return;
         }
@@ -265,8 +265,8 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void anvilShellLoopUnblocked(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 158) {
-            helper.fail("Expected 158 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 159) {
+            helper.fail("Expected 159 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!checkShellLoop(helper, AdditionalShellMaterial.WEAPONSTEEL, "plate_weaponsteel")) return;

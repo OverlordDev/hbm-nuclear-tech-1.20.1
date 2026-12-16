@@ -530,8 +530,8 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilAddedRecipesMatchOriginal(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 158) {
-            helper.fail("Expected 158 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 159) {
+            helper.fail("Expected 159 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!expectPlate(helper, "forge:ingots/durasteel", "hbm:ingot_dura_steel", "hbm:plate_dura_steel")
@@ -732,11 +732,17 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilStillBlockedRowsStayAbsent(GameTestHelper helper) {
-        for (String absent : new String[]{"hbm:yellow_barrel", "hbm:demon_core_open", "hbm:wings_limp",
-                "hbm:ingot_meteorite_forged", "hbm:fusion_core", "hbm:stamp_9", "hbm:stamp_50",
-                "hbm:stamp_desh_9", "hbm:stamp_desh_50"}) {
+        for (String absent : new String[]{"hbm:yellow_barrel", "hbm:demon_core_open",
+                "hbm:ingot_meteorite_forged", "hbm:fusion_core"}) {
             if (!missingItem(absent)) {
                 helper.fail("Still-blocked anvil item unexpectedly exists: " + absent);
+                return;
+            }
+        }
+        // The loot2 slice restored all four ammo stamps (C9/C50 + desh), so those anvil rows are no longer blocked.
+        for (String present : new String[]{"hbm:stamp_9", "hbm:stamp_50", "hbm:stamp_desh_9", "hbm:stamp_desh_50"}) {
+            if (missingItem(present)) {
+                helper.fail("Expected loot2 ammo stamp missing: " + present);
                 return;
             }
         }

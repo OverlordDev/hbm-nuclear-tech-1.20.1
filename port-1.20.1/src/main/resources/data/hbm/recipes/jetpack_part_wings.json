@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A A",
+    "AEA",
+    "M M"
+  ],
+  "key": {
+    "A": {
+      "item": "hbm:plate_welded_aluminium"
+    },
+    "E": {
+      "item": "hbm:gunmetal_mechanism"
+    },
+    "M": {
+      "item": "hbm:motor"
+    }
+  },
+  "result": {
+    "item": "hbm:jetpack_part_wings",
+    "count": 1
+  }
+}

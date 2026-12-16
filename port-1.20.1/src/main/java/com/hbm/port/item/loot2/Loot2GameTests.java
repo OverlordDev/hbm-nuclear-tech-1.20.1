@@ -6,6 +6,9 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.armor.DamageResistanceHandler;
 import com.hbm.port.block.crate.CrateLoot;
 import com.hbm.port.item.ItemStamp;
+import com.hbm.port.item.kits.KitCustomItem;
+import com.hbm.port.item.kits.KitRegistration;
+import com.hbm.port.item.kits.MagicBookRecipes;
 import com.hbm.port.item.ItemStamp.StampType;
 import com.hbm.port.item.bobmazon.BobmazonOffers;
 import com.hbm.port.machine.press.PressRecipes;
@@ -72,6 +75,7 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.gametest.GameTestHolder;
@@ -326,8 +330,7 @@ public class Loot2GameTests {
                 }
             } catch (IOException e) { helper.fail("Texture read failed: " + extra); return; }
         }
-        // Lang fragments: all new keys in every locale, and none already in the merged files.
-        JsonObject existing = JsonParser.parseString(readResource("/assets/hbm/lang/en_us.json")).getAsJsonObject();
+        // Lang fragments: all new keys in every locale, matching the merged locale files.
         Set<String> expectedKeys = new HashSet<>();
         for (String id : Loot2Registration.ids()) expectedKeys.add("item.hbm." + id);
         expectedKeys.add("item.hbm.siox.desc");
@@ -343,14 +346,17 @@ public class Loot2GameTests {
             if (!Files.isRegularFile(fragment)) { helper.fail("Missing merge/loot2/lang_" + code + ".json"); return; }
             try {
                 JsonObject json = JsonParser.parseString(Files.readString(fragment, StandardCharsets.UTF_8)).getAsJsonObject();
+                JsonObject merged = JsonParser.parseString(readResource("/assets/hbm/lang/" + code + ".json")).getAsJsonObject();
                 for (String key : expectedKeys) {
                     if (!json.has(key) || json.get(key).getAsString().isEmpty()) {
                         helper.fail("Lang " + code + " is missing " + key); return;
                     }
+                    if (!merged.has(key) || !merged.get(key).getAsString().equals(json.get(key).getAsString())) {
+                        helper.fail("Lang " + code + " fragment differs from merged " + key); return;
+                    }
                 }
                 for (String key : json.keySet()) {
                     if (!expectedKeys.contains(key)) { helper.fail("Lang " + code + " has unexpected key " + key); return; }
-                    if (existing.has(key)) { helper.fail("Lang " + code + " repeats existing key " + key); return; }
                 }
                 if (code.equals("en_us")) {
                     String alt = json.get("item.hbm.ammo_container_alt.desc").getAsString();
@@ -668,7 +674,7 @@ public class Loot2GameTests {
                 new ItemStack(item("stamp_9"))).is(item("casing_small"))
                 || !PressRecipes.getOutput(new ItemStack(item("plate_gunmetal")),
                 new ItemStack(item("stamp_44"))).isEmpty()
-                || PressRecipes.recipeCount() != 25 || PressRecipes.recipeCount(StampType.C9) != 2
+                || PressRecipes.recipeCount() != 36 || PressRecipes.recipeCount(StampType.C9) != 2
                 || PressRecipes.recipeCount(StampType.C50) != 2) {
             helper.fail("Press casing recipe table changed"); return;
         }
@@ -778,14 +784,14 @@ public class Loot2GameTests {
 
     @GameTest(template = "empty", batch = "loot2")
     public static void bobmazonRestoredOffersAndCounts(GameTestHelper helper) {
-        if (BobmazonOffers.STANDARD.size() != 33 || BobmazonOffers.SPECIAL.size() != 34
+        if (BobmazonOffers.STANDARD.size() != 34 || BobmazonOffers.SPECIAL.size() != 53
                 || BobmazonOffers.originalCount(BobmazonOffers.CatalogKind.STANDARD) != 34
                 || BobmazonOffers.originalCount(BobmazonOffers.CatalogKind.SPECIAL) != 55
-                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) != 10
-                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 11) {
+                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) != 11
+                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 17) {
             helper.fail("Bobmazon counts/pages changed"); return;
         }
-        if (BobmazonOffers.STANDARD_SKIPPED.size() != 1 || BobmazonOffers.SPECIAL_SKIPPED.size() != 21) {
+        if (BobmazonOffers.STANDARD_SKIPPED.size() != 0 || BobmazonOffers.SPECIAL_SKIPPED.size() != 2) {
             helper.fail("Bobmazon skipped table sizes changed"); return;
         }
         Object[][] standard = {{3, "hbm:gun_kit_1", 1, BobmazonOffers.Requirement.ASSEMBLY, 16, 0, 3},
@@ -794,7 +800,8 @@ public class Loot2GameTests {
                 {6, "hbm:blueprint_folder", 1, BobmazonOffers.Requirement.ASSEMBLY, 64, 0, 6},
                 {7, "hbm:blueprint_folder_discover", 1, BobmazonOffers.Requirement.OIL, 256, 0, 7},
                 {8, "hbm:vending_machine", 1, BobmazonOffers.Requirement.CHEMICS, 64, 0, 8},
-                {9, "minecraft:jungle_sapling", 1, BobmazonOffers.Requirement.STEEL, 12, 9, 10}};
+                {9, "hbm:vending_machine", 1, BobmazonOffers.Requirement.CHEMICS, 64, 0, 9},
+                {10, "minecraft:jungle_sapling", 1, BobmazonOffers.Requirement.STEEL, 12, 9, 10}};
         for (Object[] row : standard) {
             BobmazonOffers.Offer offer = BobmazonOffers.STANDARD.get((int) row[0]);
             if (!offer.itemId().equals(row[1]) || offer.count() != (int) row[2] || offer.requirement() != row[3]
@@ -803,23 +810,46 @@ public class Loot2GameTests {
                 helper.fail("Standard offer " + row[0] + " changed: " + offer); return;
             }
         }
+        if (!"true".equals(BobmazonOffers.STANDARD.get(9).stack().getOrCreateTagElement("BlockStateTag")
+                .getString("snacks"))) {
+            helper.fail("vending_machine:1 is not the snacks BlockStateTag variant"); return;
+        }
         Object[][] special = {{17, "hbm:ammo_container", 16, BobmazonOffers.Requirement.STEEL, 5, 0, 17},
-                {18, "hbm:gun_kit_1", 1, BobmazonOffers.Requirement.STEEL, 1, 0, 26},
-                {19, "hbm:gun_kit_2", 1, BobmazonOffers.Requirement.STEEL, 3, 0, 27},
-                {20, "hbm:struct_launcher", 40, BobmazonOffers.Requirement.STEEL, 7, 0, 30},
-                {21, "hbm:struct_scaffold", 11, BobmazonOffers.Requirement.STEEL, 7, 0, 31},
-                {22, "hbm:loot_10", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 32},
-                {23, "hbm:loot_15", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 33},
-                {24, "hbm:loot_misc", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 34},
-                {25, "hbm:crate_can", 1, BobmazonOffers.Requirement.STEEL, 1, 0, 35},
-                {26, "hbm:crate_ammo", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 36},
-                {27, "hbm:spawn_worm", 1, BobmazonOffers.Requirement.STEEL, 10, 0, 39},
-                {28, "hbm:sat_laser", 1, BobmazonOffers.Requirement.HIDDEN, 8, 0, 41},
-                {29, "hbm:sat_gerald", 1, BobmazonOffers.Requirement.HIDDEN, 32, 0, 42},
-                {30, "hbm:billet_yharonite", 4, BobmazonOffers.Requirement.HIDDEN, 16, 0, 43},
-                {31, "hbm:ingot_chainsteel", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 44},
-                {32, "hbm:ingot_electronium", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 45},
-                {33, "hbm:mysteryshovel", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 48}};
+                {18, "hbm:nuke_starter_kit", 1, BobmazonOffers.Requirement.STEEL, 5, 0, 18},
+                {19, "hbm:nuke_advanced_kit", 1, BobmazonOffers.Requirement.STEEL, 5, 0, 19},
+                {20, "hbm:nuke_commercially_kit", 1, BobmazonOffers.Requirement.STEEL, 5, 0, 20},
+                {21, "hbm:boy_kit", 1, BobmazonOffers.Requirement.STEEL, 5, 0, 21},
+                {22, "hbm:prototype_kit", 1, BobmazonOffers.Requirement.STEEL, 10, 0, 22},
+                {23, "hbm:missile_kit", 1, BobmazonOffers.Requirement.STEEL, 5, 0, 23},
+                {24, "hbm:jetpack_vector", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 24},
+                {25, "hbm:jetpack_tank", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 25},
+                {26, "hbm:gun_kit_1", 1, BobmazonOffers.Requirement.STEEL, 1, 0, 26},
+                {27, "hbm:gun_kit_2", 1, BobmazonOffers.Requirement.STEEL, 3, 0, 27},
+                {28, "hbm:struct_launcher_core", 1, BobmazonOffers.Requirement.STEEL, 3, 0, 28},
+                {29, "hbm:struct_launcher_core_large", 1, BobmazonOffers.Requirement.STEEL, 3, 0, 29},
+                {30, "hbm:struct_launcher", 40, BobmazonOffers.Requirement.STEEL, 7, 0, 30},
+                {31, "hbm:struct_scaffold", 11, BobmazonOffers.Requirement.STEEL, 7, 0, 31},
+                {32, "hbm:loot_10", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 32},
+                {33, "hbm:loot_15", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 33},
+                {34, "hbm:loot_misc", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 34},
+                {35, "hbm:crate_can", 1, BobmazonOffers.Requirement.STEEL, 1, 0, 35},
+                {36, "hbm:crate_ammo", 1, BobmazonOffers.Requirement.STEEL, 2, 0, 36},
+                {37, "hbm:crucible", 1, BobmazonOffers.Requirement.STEEL, 10, 0, 37},
+                {38, "hbm:spawn_chopper", 1, BobmazonOffers.Requirement.STEEL, 10, 0, 38},
+                {39, "hbm:spawn_worm", 1, BobmazonOffers.Requirement.STEEL, 10, 0, 39},
+                {40, "hbm:spawn_ufo", 1, BobmazonOffers.Requirement.STEEL, 10, 0, 40},
+                {41, "hbm:sat_laser", 1, BobmazonOffers.Requirement.HIDDEN, 8, 0, 41},
+                {42, "hbm:sat_gerald", 1, BobmazonOffers.Requirement.HIDDEN, 32, 0, 42},
+                {43, "hbm:billet_yharonite", 4, BobmazonOffers.Requirement.HIDDEN, 16, 0, 43},
+                {44, "hbm:ingot_chainsteel", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 44},
+                {45, "hbm:ingot_electronium", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 45},
+                {46, "hbm:book_of_", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 46},
+                {47, "hbm:mese_pickaxe", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 47},
+                {48, "hbm:mysteryshovel", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 48},
+                {49, "hbm:ntm_dirt", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 49},
+                {50, "hbm:euphemium_kit", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 50},
+                {51, "hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 51},
+                {52, "hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 53}};
         for (Object[] row : special) {
             BobmazonOffers.Offer offer = BobmazonOffers.SPECIAL.get((int) row[0]);
             if (!offer.itemId().equals(row[1]) || offer.count() != (int) row[2] || offer.requirement() != row[3]
@@ -827,6 +857,20 @@ public class Loot2GameTests {
                     || offer.item() == Items.AIR) {
                 helper.fail("Special offer " + row[0] + " changed: " + offer); return;
             }
+        }
+        if (BobmazonOffers.SPECIAL.get(37).stack().getDamageValue() != 3) {
+            helper.fail("crucible:3 offer is not damage 3"); return;
+        }
+        ItemStack fusion = BobmazonOffers.SPECIAL.get(51).stack();
+        if (!fusion.is(KitRegistration.KIT_CUSTOM.get()) || KitCustomItem.readStacks(fusion).size() != 20
+                || !"§rFusion Man".equals(fusion.getHoverName().getString())
+                || KitCustomItem.getColor(fusion, 1) != 0xFF00FF || KitCustomItem.getColor(fusion, 2) != 0x800080) {
+            helper.fail("Fusion Man kit payload changed"); return;
+        }
+        ItemStack nut = BobmazonOffers.SPECIAL.get(52).stack();
+        if (!nut.is(KitRegistration.KIT_CUSTOM.get()) || KitCustomItem.readStacks(nut).size() != 4
+                || !"The Nut Bucket".equals(nut.getHoverName().getString())) {
+            helper.fail("The Nut Bucket kit payload changed"); return;
         }
         int capsS = 0;
         int capsP = 0;
@@ -844,7 +888,7 @@ public class Loot2GameTests {
             if (offer.requirement() == BobmazonOffers.Requirement.HIDDEN) hidden++;
             if (offer.count() == 1) single++;
         }
-        if (capsS != 1432 || capsP != 212 || steelS != 6 || steelP != 28 || hidden != 6 || single != 14) {
+        if (capsS != 1496 || capsP != 527 || steelS != 6 || steelP != 41 || hidden != 12 || single != 33) {
             helper.fail("Bobmazon derived table changed: " + capsS + "/" + capsP + " caps " + steelS + "/" + steelP
                     + " steel " + hidden + " hidden " + single + " single"); return;
         }
@@ -871,11 +915,11 @@ public class Loot2GameTests {
         Map<String, Integer> lead = poolCounts(CrateLoot.LEAD.pool());
         if (!supply.containsKey("ammo_container") || supply.get("ammo_container") != 2
                 || !metal.containsKey("machine_reactor") || metal.get("machine_reactor") != 6
-                || red.size() != 9
+                || red.size() != 10
                 || !red.containsKey("mysteryshovel") || !red.containsKey("bottle_sparkle") || !red.containsKey("bottle_rad")
+                || !red.containsKey("ntm_dirt")
                 || red.containsKey("gun_autoshotgun_sexy") || red.containsKey("ammo_m44_equestrian")
                 || red.containsKey("ammo_g12_equestrian") || red.containsKey("ammo_bmg50_equestrian")
-                || red.containsKey("ntm_dirt")
                 || can.size() != 36 || can.values().stream().anyMatch(weight -> weight != 1)
                 || !weapon.containsKey("gun_light_revolver") || !weapon.containsKey("gun_maresleg")
                 || !weapon.containsKey("gun_heavy_revolver") || !weapon.containsKey("gun_greasegun")
@@ -896,8 +940,8 @@ public class Loot2GameTests {
             for (CrateLoot loot : new CrateLoot[]{CrateLoot.SUPPLY, CrateLoot.LEAD, CrateLoot.METAL,
                     CrateLoot.RED, CrateLoot.CAN, CrateLoot.WEAPON}) {
                 List<ItemStack> rolled = loot.contents(random);
-                int min = loot == CrateLoot.CAN ? 5 : loot == CrateLoot.WEAPON ? 1 : loot == CrateLoot.RED ? 9 : 3;
-                int max = loot == CrateLoot.CAN ? 8 : loot == CrateLoot.WEAPON ? 25 : loot == CrateLoot.RED ? 9 : 5;
+                int min = loot == CrateLoot.CAN ? 5 : loot == CrateLoot.WEAPON ? 1 : loot == CrateLoot.RED ? 10 : 3;
+                int max = loot == CrateLoot.CAN ? 8 : loot == CrateLoot.WEAPON ? 25 : loot == CrateLoot.RED ? 10 : 5;
                 if (rolled.size() < min || rolled.size() > max || rolled.stream().anyMatch(ItemStack::isEmpty)) {
                     helper.fail("Crate " + loot + " rolled " + rolled.size() + " stacks"); return;
                 }
@@ -1068,11 +1112,12 @@ public class Loot2GameTests {
     @GameTest(template = "empty", batch = "loot2")
     public static void stillBlockedItemsAndReasonsStayDocumented(GameTestHelper helper) {
         for (String id : new String[]{"gun_liberator", "gun_flaregun", "gun_autoshotgun_sexy",
-                "ammo_m44_equestrian", "ammo_g12_equestrian", "ammo_bmg50_equestrian", "ntm_dirt", "book_of_",
-                "mese_pickaxe", "jetpack_vector", "jetpack_tank", "spawn_chopper", "spawn_ufo", "euphemium_kit",
-                "nuke_starter_kit", "nuke_advanced_kit", "nuke_commercially_kit", "boy_kit", "prototype_kit",
-                "missile_kit", "loot_20", "struct_launcher_core", "struct_launcher_core_large", "ingot_steel_dusted",
-                "casing_bag", "stamp_book"}) {
+                "gun_m2", "gun_autoshotgun", "gun_minigun_lacunae",
+                "ammo_m44_equestrian", "ammo_g12_equestrian", "ammo_bmg50_equestrian",
+                "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
+                "ingot_meteorite_forged", "cell_anti_schrabidium", "casing_bag", "stamp_book",
+                "missile_emp_strong", "missile_anti_ballistic", "diamond_gavel", "lead_gavel",
+                "balefire_and_steel", "page_of_1", "canned_conserve", "pipe_lead"}) {
             if (item(id) != Items.AIR) { helper.fail("Blocked item hbm:" + id + " unexpectedly registered"); return; }
         }
         if (EnumAmmo.byId("g26_flare") != null || EnumAmmo.byId("g26_flare_supply") != null
@@ -1088,20 +1133,25 @@ public class Loot2GameTests {
             skippedIds.add(skipped.item());
             if (skipped.reason().isEmpty()) { helper.fail("Special skipped offer lacks a reason"); return; }
         }
-        for (String expected : new String[]{"vending_machine:1", "jetpack_vector", "jetpack_tank",
-                "spawn_chopper", "spawn_ufo", "book_of_", "mese_pickaxe", "ntm_dirt", "euphemium_kit",
-                "struct_launcher_core", "struct_launcher_core_large", "crucible:3"}) {
-            if (!skippedIds.contains(expected)) { helper.fail("Documented skipped offer " + expected + " vanished"); return; }
+        if (skippedIds.size() != 2 || !skippedIds.contains("Maid's Cleaning Utensils kit")
+                || !skippedIds.contains("Frenchie's Reward kit")) {
+            helper.fail("Expected only the two gun-blocked Bobmazon kits to stay skipped, got " + skippedIds); return;
         }
-        for (String resolved : new String[]{"gun_kit_1", "matchstick", "ammo_container", "gun_kit_2", "loot_10",
-                "loot_15", "loot_misc", "ingot_chainsteel", "mysteryshovel"}) {
-            if (skippedIds.contains(resolved)) { helper.fail(resolved + " is still in a skipped offer list"); return; }
+        if (!helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "rod_of_discord")).isEmpty()) {
+            helper.fail("rod_of_discord must stay a book-GUI recipe, not a crafting-table recipe"); return;
+        }
+        // MagicRecipes open through book_of_, and the three expressible recipes resolve.
+        for (String recipeOut : new String[]{"rod_of_discord", "mysteryshovel", "ingot_electronium"}) {
+            if (MagicBookRecipes.all().stream().noneMatch(r -> r.output().equals("hbm:" + recipeOut))) {
+                helper.fail("Missing book recipe output " + recipeOut); return;
+            }
         }
         // Crate weapon pool keeps relative weights of its six ported guns (30 total).
         int weaponWeight = CrateLoot.WEAPON.pool().size();
         if (weaponWeight != 30) { helper.fail("Weapon crate resolved weight is " + weaponWeight + " instead of 30"); return; }
         // Blocked recipes stay absent rather than being invented.
-        for (String absent : new String[]{"can_creature", "gun_kit_1", "gun_kit_2"}) {
+        for (String absent : new String[]{"can_creature", "gun_kit_1", "gun_kit_2", "mese_pickaxe",
+                "jetpack_tank", "book_of_", "crucible", "wings_limp", "inf_water"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", absent)).isPresent()) {
                 helper.fail("Unexpected recipe hbm:" + absent); return;
             }
@@ -1144,12 +1194,21 @@ public class Loot2GameTests {
         if (!level.getBlockState(base2.above()).is(Blocks.FIRE) || creativeMatches.getCount() != 2) {
             helper.fail("Creative matchstick consumed a match or placed no fire"); return;
         }
-        // Mystery shovel use-on is inert without the unported ntm_dirt block, but still a stack-1 tooltip item.
+        // Mystery shovel removes the ported ntm_dirt block and drops three ingot_u238m2 stacks.
+        BlockPos dirtPos = helper.absolutePos(new BlockPos(1, 2, 1));
+        level.setBlockAndUpdate(dirtPos, KitRegistration.NTM_DIRT.get().defaultBlockState());
         UseOnContext shovelContext = new UseOnContext(level, player, InteractionHand.MAIN_HAND, stack("mysteryshovel"),
-                new BlockHitResult(Vec3.atCenterOf(base), net.minecraft.core.Direction.UP, base, false));
-        if (item("mysteryshovel").useOn(shovelContext) != net.minecraft.world.InteractionResult.PASS) {
-            helper.fail("mysteryshovel triggered without ntm_dirt"); return;
+                new BlockHitResult(Vec3.atCenterOf(dirtPos), net.minecraft.core.Direction.UP, dirtPos, false));
+        if (item("mysteryshovel").useOn(shovelContext) != net.minecraft.world.InteractionResult.CONSUME) {
+            helper.fail("mysteryshovel did not consume the ntm_dirt block"); return;
         }
+        if (!level.getBlockState(dirtPos).isAir()) { helper.fail("mysteryshovel left ntm_dirt in place"); return; }
+        List<ItemEntity> droppings = level.getEntitiesOfClass(ItemEntity.class,
+                new AABB(dirtPos).inflate(2D), entity -> entity.getItem().is(item("ingot_u238m2")));
+        if (droppings.size() != 3) {
+            helper.fail("mysteryshovel dropped " + droppings.size() + " ingot_u238m2 stacks instead of 3"); return;
+        }
+        for (ItemEntity drop : droppings) drop.discard();
         helper.succeed();
     }
 

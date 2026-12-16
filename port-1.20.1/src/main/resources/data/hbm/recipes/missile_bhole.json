@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:missile_assembly"
+    },
+    {
+      "item": "hbm:ducttape"
+    },
+    {
+      "item": "hbm:singularity_bhole"
+    },
+    {
+      "item": "hbm:circuit_controller_advanced"
+    }
+  ],
+  "result": {
+    "item": "hbm:missile_bhole",
+    "count": 1
+  }
+}

@@ -147,15 +147,15 @@ public class ExpGameTests {
             helper.fail("ass.explosivelenses1 does not carry the original values"); return;
         }
         List<AssemblyRecipe> available = AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES);
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 547 || available.size() != 544) {
-            helper.fail("Assembly counts are not 547/544"); return;
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 548 || available.size() != 545) {
+            helper.fail("Assembly counts are not 548/545"); return;
         }
         int copper = -1;
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        if (copper != 477) {
-            helper.fail("plate_copper index is " + copper + " instead of 477"); return;
+        if (copper != 478) {
+            helper.fail("plate_copper index is " + copper + " instead of 478"); return;
         }
         if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/mine_naval")).isEmpty()) {
             helper.fail("ass.minenaval is missing (ported by recipes2b)"); return;
@@ -172,10 +172,12 @@ public class ExpGameTests {
                 helper.fail("Missing crafting recipe hbm:" + id); return;
             }
         }
-        // dns_plate needs ingot_chainsteel and missile_bhole needs the missile_bhole item: both stay absent.
-        for (String id : new String[]{"dns_plate", "missile_bhole"}) {
-            if (manager.byKey(new ResourceLocation("hbm", id)).isPresent()) {
-                helper.fail("Invented crafting recipe hbm:" + id); return;
+        // kits1: ingot_chainsteel and the five inert micro missiles now exist, so the original
+        // dns armor and missile_bhole/micro/emp recipes are present.
+        for (String id : new String[]{"dns_plate", "dns_helmet", "dns_legs", "dns_boots", "missile_bhole",
+                "missile_micro", "missile_emp"}) {
+            if (manager.byKey(new ResourceLocation("hbm", id)).isEmpty()) {
+                helper.fail("Missing restored crafting recipe hbm:" + id); return;
             }
         }
         helper.succeed();

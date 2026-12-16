@@ -152,6 +152,10 @@ public final class AnvilRecipes {
             SMITHING.add(new AnvilSmithingRecipe(1, new ItemStack(AnvilRegistration.ANVIL_OSMIRIDIUM.get()),
                     new AnvilIngredient(new ItemStack(anvil)), AnvilIngredient.tag("forge:ingots/osmiridium", 10)));
         }
+        // AnvilRecipes line 95: wings_limp + particle_tachyon -> wings_murk (original tier 1916169).
+        SMITHING.add(new AnvilSmithingRecipe(1916169, new ItemStack(itemById("wings_murk")),
+                new AnvilIngredient(new ItemStack(itemById("wings_limp"))),
+                new AnvilIngredient(new ItemStack(itemById("particle_tachyon")))));
     }
 
     private static void registerConstruction() {
@@ -302,6 +306,13 @@ public final class AnvilRecipes {
                         new AnvilOutput(new ItemStack(itemById("fragment_neodymium")), 0.5F),
                         new AnvilOutput(new ItemStack(itemById("fragment_niobium")), 0.5F)
                 }).setTier(2));
+
+        // Lines 445-450: 16 bones, 4 leather, 24 feathers -> wings_limp, tier 2.
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
+                new AnvilIngredient(new ItemStack(Items.BONE), 16),
+                new AnvilIngredient(new ItemStack(Items.LEATHER), 4),
+                new AnvilIngredient(new ItemStack(Items.FEATHER), 24)
+        }, new AnvilOutput(new ItemStack(itemById("wings_limp")))).setTier(2));
     }
 
     /**
@@ -313,8 +324,9 @@ public final class AnvilRecipes {
      * missile, RBMK storage recycling and the twenty siren track cassettes. The original recipe
      * lines are 143-150, 187-189, 388-394, 481-488, 498-505, 513-518, 543-545, 553-559, 626-630,
      * 918-922 and 969-974. Rows still blocked by absent items, blocks or fluid-dictionary inputs
-     * stay out (yellow barrel, open demon core, wings_limp, fau plate, deuterium tower, toaster
-     * recycling because fusion_core is absent, ammo stamps and molds 16/17/22-28).
+     * stay out (yellow barrel, open demon core, fau plate, deuterium tower, toaster recycling
+     * because fusion_core is absent, ammo stamps and molds 16/17/22-28). The wings_limp
+     * construction (line 445-450) is appended at the end since the kits1 slice.
      */
     private static void registerRecipeUnblockConstruction() {
         // Lines 143-150: ingot -> plate loop material remainder, tier 3.
