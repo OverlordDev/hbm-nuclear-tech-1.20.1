@@ -100,6 +100,7 @@ import com.hbm.port.radiation.RadiationRegistration;
 import com.hbm.port.material.parts.PartsRegistration;
 import com.hbm.port.item.battpack.BattPackRegistration;
 import com.hbm.port.entity.mob.MobRegistration;
+import com.hbm.port.entity.train.TrainRegistration;
 import com.hbm.port.entity.drone.DroneEntityRegistration;
 import com.hbm.port.item.chemblk.ChemBlkRegistration;
 import com.hbm.port.item.copytool.CopyToolRegistration;
@@ -394,6 +395,7 @@ public class HbmPort {
         BedrockRegistration.register(modBus);
         Recipes2Registration.register(modBus);
         OreProc2Registration.register(modBus);
+        TrainRegistration.register(modBus);
         OreRegistration.register(modBus);
         DepthRegistration.register(modBus);
         UtilityRegistration.register(modBus);

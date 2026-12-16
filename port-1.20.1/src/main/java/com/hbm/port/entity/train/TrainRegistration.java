@@ -12,11 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -29,12 +25,8 @@ import net.minecraftforge.registries.RegistryObject;
  * {@code coupling_tool}. The original train items had a null creative tab and no
  * recipe; the coupling tool sat in the consumables tab (here tools-and-utilities).
  *
- * <p>{@code HbmPort} is merge-owned and is not edited: this class self-registers from
- * {@link FMLConstructModEvent} and also exposes {@link #register(IEventBus)}; the guard
- * makes a second (merge) call harmless. Merge call: {@code TrainRegistration.register(modBus);}
- * in {@code HbmPort}'s mod-bus setup.</p>
+ * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class TrainRegistration {
     private static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, HbmPort.MOD_ID);
@@ -85,11 +77,6 @@ public final class TrainRegistration {
     private static boolean registered;
 
     private TrainRegistration() { }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
-    }
 
     public static synchronized void register(IEventBus modBus) {
         if (registered) return;

@@ -4502,5 +4502,15 @@
   "block.hbm.ore_bedrock": "基岩矿石",
   "tile.ore_bedrock.name": "基岩矿石",
   "block.hbm.machine_assembly_machine_part": "装配机",
-  "block.hbm.crane_splitter_part": "输送带分离器"
+  "block.hbm.crane_splitter_part": "输送带分离器",
+  "item.hbm.train": "平板载货电车",
+  "item.hbm.train_cargo_tram_trailer": "Cargo Tram Trailer",
+  "item.hbm.coupling_tool": "Coupling Tool",
+  "entity.hbm.entity_ntm_cargo_tram": "平板载货电车",
+  "entity.hbm.entity_ntm_cargo_tram_trailer": "Cargo Tram Trailer",
+  "entity.hbm.entity_ntm_seat_dummy": "Seat Dummy",
+  "entity.hbm.entity_ntm_bounding_dummy": "Bounding Box Dummy",
+  "container.hbm.train_cargo_tram": "平板载货电车",
+  "container.hbm.train_cargo_tram_trailer": "Cargo Tram Trailer",
+  "key.hbm.trainInv": "火车物品栏"
 }

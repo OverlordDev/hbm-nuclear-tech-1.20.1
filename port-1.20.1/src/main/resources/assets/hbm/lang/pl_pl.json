@@ -4483,5 +4483,15 @@
   "block.hbm.ore_bedrock": "Bedrock Ore",
   "tile.ore_bedrock.name": "Bedrock Ore",
   "block.hbm.machine_assembly_machine_part": "Assembly Machine",
-  "block.hbm.crane_splitter_part": "Conveyor Splitter"
+  "block.hbm.crane_splitter_part": "Conveyor Splitter",
+  "item.hbm.train": "Electric Flat Bed Tram",
+  "item.hbm.train_cargo_tram_trailer": "Cargo Tram Trailer",
+  "item.hbm.coupling_tool": "Coupling Tool",
+  "entity.hbm.entity_ntm_cargo_tram": "Elektryczny tramwaj platformowy",
+  "entity.hbm.entity_ntm_cargo_tram_trailer": "Cargo Tram Trailer",
+  "entity.hbm.entity_ntm_seat_dummy": "Seat Dummy",
+  "entity.hbm.entity_ntm_bounding_dummy": "Bounding Box Dummy",
+  "container.hbm.train_cargo_tram": "Elektryczny tramwaj platformowy",
+  "container.hbm.train_cargo_tram_trailer": "Cargo Tram Trailer",
+  "key.hbm.trainInv": "Train Inventory"
 }
