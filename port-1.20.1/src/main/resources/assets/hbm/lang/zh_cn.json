@@ -4512,5 +4512,7 @@
   "entity.hbm.entity_ntm_bounding_dummy": "Bounding Box Dummy",
   "container.hbm.train_cargo_tram": "平板载货电车",
   "container.hbm.train_cargo_tram_trailer": "Cargo Tram Trailer",
-  "key.hbm.trainInv": "火车物品栏"
+  "key.hbm.trainInv": "火车物品栏",
+  "item.hbm.rtty_card": "RTTY Card (Tier 2)",
+  "item.hbm.rtty_card.desc": "Allows sending and receiving of RoR signals."
 }

@@ -3,7 +3,10 @@ package com.hbm.port.block.pneumatic;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardReceiver;
+import com.hbm.port.api.rtty.ROR;
+import com.hbm.port.api.rtty.RTTYSystem;
 import com.hbm.port.block.pneumatic.PneumaticRegistration.Kind;
+import com.hbm.port.block.signals.RadioEndpoint;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.machine.slopperradiolysis.BedrockOreItem;
 import com.hbm.port.sound.HbmSounds;
@@ -22,6 +25,7 @@ import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -32,8 +36,9 @@ import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 import net.minecraftforge.items.wrapper.RangedWrapper;
 
-public final class PneumaticEntity extends BlockEntity implements MenuProvider, IFluidStandardReceiver {
+public final class PneumaticEntity extends BlockEntity implements MenuProvider, IFluidStandardReceiver, RadioEndpoint.Interactive {
     static final int CAPACITY = 100_000;
+    public static final int SLOT_DELAY = 10;
     static final int[] RANGE = {0, 10, 25, 100, 250, 1000};
     final Kind kind;
     final SimpleContainer items;
@@ -42,6 +47,9 @@ public final class PneumaticEntity extends BlockEntity implements MenuProvider, 
     Direction input, output;
     BlockState paint;
     boolean hidden, whitelist, redstone, continuous, lastRedstone, keep;
+    /** Original exporter RoR state: ignore ghost filters and use {@link #rorFilters}. */
+    public boolean rorConfiguredMode;
+    public final short[][] rorFilters = new short[9][3];
     int sendOrder, receiveOrder, counter, soundDelay, requestMode;
     private Component name;
     private LazyOptional<IItemHandler> handler = LazyOptional.of(this::automation);
@@ -138,9 +146,119 @@ public final class PneumaticEntity extends BlockEntity implements MenuProvider, 
         }
     }
 
+    public ItemStack getItem(int slot) { return this.items.getItem(slot); }
+    void setItem(int slot, ItemStack stack) { this.items.setItem(slot, stack); }
+
+    public boolean isExporter() { return kind == Kind.EXPORTER; }
+
+    private static ItemStack legacyStack(short itemId, short meta, int amount) {
+        if (itemId < 0) return null;
+        Item item = BuiltInRegistries.ITEM.byId(itemId);
+        if (item == null || item == net.minecraft.world.item.Items.AIR) return null;
+        ItemStack stack = new ItemStack(item, Math.max(1, amount));
+        if (meta != 0) stack.setDamageValue(meta & 0xFFFF);
+        return stack;
+    }
+
+    /** Exporter request filter: RoR configured filters in RoR mode, ghost slots otherwise. */
+    ItemStack filterStack(int slot) {
+        if (kind == Kind.EXPORTER && rorConfiguredMode) {
+            if (slot < 0 || slot >= 9 || rorFilters[slot][2] <= 0) return ItemStack.EMPTY;
+            ItemStack stack = legacyStack(rorFilters[slot][0], rorFilters[slot][1], rorFilters[slot][2]);
+            return stack == null ? ItemStack.EMPTY : stack;
+        }
+        return items.getItem(slot);
+    }
+
+    /** Original {@code getAvailability(itemId, meta)} resolved against the port's loaded pneumatic network. */
+    public long getAvailability(int itemId, int meta) {
+        if (itemId < 0 || itemId > Short.MAX_VALUE || level == null) return 0L;
+        Item item = BuiltInRegistries.ITEM.byId(itemId);
+        if (item == null || item == net.minecraft.world.item.Items.AIR) return 0L;
+        ItemStack key = new ItemStack(item);
+        if (meta != 0) key.setDamageValue(meta & 0xFFFF);
+        return new PneumaticNetwork(this).count(requestKey(key));
+    }
+
+    /** Original {@code requestSlot(slot, force)} for one exporter filter slot. */
+    public boolean requestSlot(int slot, boolean force) {
+        if (kind != Kind.EXPORTER || slot < 0 || slot >= 9 || level == null) return false;
+        if (!force && delays[slot] > 0) return true;
+        ItemStack filter = filterStack(slot);
+        if (filter.isEmpty()) return false;
+        int requestSize = filter.getCount();
+        ItemStack key = requestKey(filter);
+        ItemStack existing = items.getItem(slot + 9);
+        int existingSize = 0;
+        if (!existing.isEmpty()) {
+            if (ItemStack.isSameItemSameTags(existing, key)) existingSize = existing.getCount();
+            else return false;
+        }
+        int capacityLeft = key.getMaxStackSize() - existingSize;
+        if (capacityLeft < requestSize && requestMode != 0) return false;
+        long available = new PneumaticNetwork(this).count(key);
+        if (available < requestSize && requestMode != 0) return false;
+        if (available <= 0L) return false;
+        int toPull = (int) Math.min(Math.min(requestSize, available), capacityLeft);
+        if (toPull <= 0) return false;
+        int pulled = new PneumaticNetwork(this).withdraw(key, toPull);
+        if (pulled <= 0) return false;
+        items.setItem(slot + 9, key.copyWithCount(existingSize + pulled));
+        setChanged();
+        return true;
+    }
+
+    /** Original {@code getFunctionInfo} of TileEntityPneumoStorageExporter. */
+    public String[] getFunctionInfo() {
+        return new String[]{
+                "FUN:setfilter!slot:itemid:itemmeta:amount",
+                "FUN:setcontinuous!on/off",
+                "FUN:request",
+                "FUN:requestslot!slot",
+                "FUN:checkavailability!itemid:itemmeta:returnchannel"
+        };
+    }
+
+    @Override
+    public void runRORFunction(String name, String[] params) {
+        if (kind != Kind.EXPORTER) return;
+        if ("FUN:setfilter".equals(name) && params.length == 4) {
+            int slot = ROR.parseInt(params[0], 1, 9) - 1;
+            int itemId = ROR.parseInt(params[1], 0, Short.MAX_VALUE);
+            int meta = ROR.parseInt(params[2], 0, Short.MAX_VALUE);
+            int amount = ROR.parseInt(params[3], 1, 64);
+            rorFilters[slot][0] = (short) itemId;
+            rorFilters[slot][1] = (short) meta;
+            rorFilters[slot][2] = (short) amount;
+            setChanged();
+            return;
+        }
+        if ("FUN:setcontinuous".equals(name) && params.length == 1) {
+            continuous = ROR.parseBool(params[0]);
+            setChanged();
+            return;
+        }
+        if ("FUN:request".equals(name)) {
+            request(true);
+            return;
+        }
+        if ("FUN:requestslot".equals(name) && params.length == 1) {
+            int slot = ROR.parseInt(params[0], 1, 9) - 1;
+            if (!requestSlot(slot, true)) delays[slot] = SLOT_DELAY;
+            return;
+        }
+        if ("FUN:checkavailability".equals(name) && params.length == 3) {
+            int itemId = ROR.parseInt(params[0], 0, Short.MAX_VALUE);
+            int meta = ROR.parseInt(params[1], 0, Short.MAX_VALUE);
+            String ret = params[2];
+            long availability = getAvailability(itemId, meta);
+            if (level != null) RTTYSystem.broadcast(level, ret, availability + "");
+        }
+    }
+
     private static ItemStack requestKey(ItemStack filter) {
         ItemStack key = new ItemStack(filter.getItem());
-        if (filter.isDamageableItem()) key.setDamageValue(filter.getDamageValue());
+        if (filter.isDamageableItem() || filter.getDamageValue() != 0) key.setDamageValue(filter.getDamageValue());
         if (filter.getItem() instanceof BedrockOreItem && BedrockOreItem.meta(filter) != 0) {
             key.getOrCreateTag().putInt(BedrockOreItem.TAG_VARIANT, BedrockOreItem.meta(filter));
             key.getOrCreateTag().putInt("CustomModelData", BedrockOreItem.meta(filter));
@@ -152,7 +270,7 @@ public final class PneumaticEntity extends BlockEntity implements MenuProvider, 
         PneumaticNetwork net = null;
         int[] planned = new int[9];
         for (int i = 0; i < 9; i++) {
-            ItemStack filter = items.getItem(i);
+            ItemStack filter = filterStack(i);
             if (!force && delays[i] > 0) {
                 if (requestMode == 2 && !filter.isEmpty()) return;
                 continue;
@@ -167,7 +285,7 @@ public final class PneumaticEntity extends BlockEntity implements MenuProvider, 
             int room = existing.isEmpty() || ItemStack.isSameItemSameTags(existing, key) ? key.getMaxStackSize() - existing.getCount() : 0;
             long available = net.count(key);
             for (int j = 0; j < i; j++) {
-                if (planned[j] > 0 && ItemStack.isSameItemSameTags(requestKey(items.getItem(j)), key)) available -= planned[j];
+                if (planned[j] > 0 && ItemStack.isSameItemSameTags(requestKey(filterStack(j)), key)) available -= planned[j];
             }
             int amount = (int) Math.min(Math.min(room, available), filter.getCount());
             if (amount <= 0 || requestMode != 0 && amount < filter.getCount()) {
@@ -177,7 +295,7 @@ public final class PneumaticEntity extends BlockEntity implements MenuProvider, 
             } else planned[i] = amount;
         }
         for (int i = 0; i < 9; i++) if (planned[i] > 0) {
-            ItemStack key = requestKey(items.getItem(i));
+            ItemStack key = requestKey(filterStack(i));
             key.setCount(items.getItem(i + 9).getCount() + net.withdraw(key, planned[i]));
             items.setItem(i + 9, key);
         }
@@ -302,7 +420,18 @@ public final class PneumaticEntity extends BlockEntity implements MenuProvider, 
         tag.putBoolean("continuous", continuous);
         tag.putBoolean("lastRedstone", lastRedstone);
         tag.putInt("requestMode", requestMode);
-        if (kind == Kind.EXPORTER) tag.putIntArray("delays", delays);
+        if (kind == Kind.EXPORTER) {
+            tag.putIntArray("delays", delays);
+            /* Original TileEntityPneumoStorageExporter NBT keys. */
+            tag.putBoolean("continuousRequest", continuous);
+            tag.putBoolean("rorConfiguredMode", rorConfiguredMode);
+            for (int i = 0; i < 9; i++) {
+                tag.putShort("filter_" + i + "_0", rorFilters[i][0]);
+                tag.putShort("filter_" + i + "_1", rorFilters[i][1]);
+                tag.putShort("filter_" + i + "_2", rorFilters[i][2]);
+            }
+            tag.putIntArray("slotDelay", delays);
+        }
     }
     @Override public void load(CompoundTag tag) {
         super.load(tag);
@@ -318,10 +447,19 @@ public final class PneumaticEntity extends BlockEntity implements MenuProvider, 
         sendOrder = tag.getInt("sendOrder");
         receiveOrder = tag.getInt("receiveOrder");
         counter = tag.getInt("counter");
-        continuous = tag.getBoolean("continuous");
+        continuous = tag.contains("continuous") ? tag.getBoolean("continuous") : tag.getBoolean("continuousRequest");
         lastRedstone = tag.getBoolean("lastRedstone");
         requestMode = tag.getInt("requestMode");
         if (tag.getIntArray("delays").length == 9) System.arraycopy(tag.getIntArray("delays"), 0, delays, 0, 9);
+        else if (tag.getIntArray("slotDelay").length == 9) System.arraycopy(tag.getIntArray("slotDelay"), 0, delays, 0, 9);
+        if (kind == Kind.EXPORTER) {
+            rorConfiguredMode = tag.getBoolean("rorConfiguredMode");
+            for (int i = 0; i < 9; i++) {
+                rorFilters[i][0] = tag.getShort("filter_" + i + "_0");
+                rorFilters[i][1] = tag.getShort("filter_" + i + "_1");
+                rorFilters[i][2] = tag.getShort("filter_" + i + "_2");
+            }
+        }
         if (kind.tube()) for (int i = 0; i < 15; i++) {
             String value = tag.getString("mode" + i);
             patterns[i] = switch (value) {

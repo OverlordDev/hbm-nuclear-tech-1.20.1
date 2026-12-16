@@ -4504,5 +4504,7 @@
   "entity.hbm.entity_ntm_bounding_dummy": "Bounding Box Dummy",
   "container.hbm.train_cargo_tram": "Electric Flat Bed Tram",
   "container.hbm.train_cargo_tram_trailer": "Cargo Tram Trailer",
-  "key.hbm.trainInv": "Train Inventory"
+  "key.hbm.trainInv": "Train Inventory",
+  "item.hbm.rtty_card": "RTTY Card (Tier 2)",
+  "item.hbm.rtty_card.desc": "Allows sending and receiving of RoR signals."
 }

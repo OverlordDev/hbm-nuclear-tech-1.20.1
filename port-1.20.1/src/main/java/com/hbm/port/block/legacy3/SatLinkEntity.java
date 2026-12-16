@@ -1,7 +1,9 @@
 package com.hbm.port.block.legacy3;
 
+import com.hbm.port.api.rtty.ComputerPeripheral;
+import com.hbm.port.api.rtty.ROR;
+import com.hbm.port.api.rtty.RTTYSystem;
 import com.hbm.port.block.signals.RadioEndpoint;
-import com.hbm.port.machine.rbmk.RbmkRtty;
 import com.hbm.port.machine.satellite.SatelliteBase;
 import com.hbm.port.machine.satellite.SatelliteSavedData;
 import java.util.Arrays;
@@ -20,7 +22,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
  * {@code setfreq}/{@code tx}/{@code txrx} functions. {@code SatelliteRayScan.reportEvent} is not
  * ported because the ray-scan satellite map is outside this port.
  */
-public class SatLinkEntity extends BlockEntity implements RadioEndpoint.Provider, RadioEndpoint.Interactive {
+public class SatLinkEntity extends BlockEntity implements RadioEndpoint.Provider, RadioEndpoint.Interactive, ComputerPeripheral {
     public static final float SPEED = 0.25F;
     public static final float ACTIVE_ROT = -15F;
     public static final float ACTIVE_LIFT = -45F;
@@ -127,7 +129,7 @@ public class SatLinkEntity extends BlockEntity implements RadioEndpoint.Provider
     public void runRORFunction(String name, String[] params) {
         if (this.level == null) return;
         if (name.equals(Legacy3Ror.PREFIX_FUNCTION + "setfreq") && params.length == 1) {
-            this.freq = Legacy3Ror.parseInt(params[0], 0, 100_000);
+            this.freq = ROR.parseInt(params[0], 0, 100_000);
             this.setChanged();
         }
         if (name.equals(Legacy3Ror.PREFIX_FUNCTION + "tx") && params.length > 0) {
@@ -147,10 +149,31 @@ public class SatLinkEntity extends BlockEntity implements RadioEndpoint.Provider
             String[] cmd = String.join(Legacy3Ror.PARAM_SEPARATOR, args).split(" ");
             if (sat != null) {
                 sat.onCommand(this.level, cmd);
-                RbmkRtty.broadcast(this.level, params[0], sat.tx);
+                RTTYSystem.broadcast(this.level, params[0], sat.tx);
                 data.setDirty();
             }
             this.setChanged();
         }
+    }
+
+    /* ComputerPeripheral: the original OC component of TileEntityMachineSatLink. */
+
+    @Override public String componentName() { return "ntm_satlink"; }
+
+    @Override public String[] methods() {
+        return new String[]{"isConnected", "setFreq", "getFreq", "getType", "send", "read"};
+    }
+
+    @Override
+    public Object[] invoke(String method, Arguments args) throws Exception {
+        return switch (method) {
+            case "isConnected" -> new Object[]{this.connected};
+            case "setFreq" -> { this.freq = args.checkInteger(0); yield new Object[0]; }
+            case "getFreq" -> new Object[]{this.freq};
+            case "getType" -> new Object[]{provideRORValue("VAL:type")};
+            case "send" -> { runRORFunction("FUN:tx", new String[]{args.checkString(0)}); yield new Object[0]; }
+            case "read" -> new Object[]{provideRORValue("VAL:rx")};
+            default -> throw new NoSuchMethodException(method);
+        };
     }
 }

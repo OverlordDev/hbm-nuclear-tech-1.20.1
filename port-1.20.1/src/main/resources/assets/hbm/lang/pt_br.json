@@ -4513,5 +4513,7 @@
   "entity.hbm.entity_ntm_bounding_dummy": "Bounding Box Dummy",
   "container.hbm.train_cargo_tram": "Vagão Plataforma Elétrico",
   "container.hbm.train_cargo_tram_trailer": "Reboque de Bonde de Carga (DEBUG)",
-  "key.hbm.trainInv": "Inventário do Trem"
+  "key.hbm.trainInv": "Inventário do Trem",
+  "item.hbm.rtty_card": "RTTY Card (Tier 2)",
+  "item.hbm.rtty_card.desc": "Allows sending and receiving of RoR signals."
 }

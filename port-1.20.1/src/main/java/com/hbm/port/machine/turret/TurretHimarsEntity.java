@@ -1,6 +1,6 @@
 package com.hbm.port.machine.turret;
 import com.hbm.port.api.energy.BatterySlots;
-
+import com.hbm.port.api.rtty.ROR;
 import com.hbm.port.machine.turret.Turret2Ammo.Pod;
 import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
@@ -69,6 +69,15 @@ public class TurretHimarsEntity extends TurretArtilleryEntity {
 
     @Override public String turretId() { return "turret_himars"; }
     @Override public List<BulletConfig> getAmmoList() { return List.of(); }
+
+    @Override
+    public void runRORFunction(String name, String[] params) {
+        super.runRORFunction(name, params);
+        if ("FUN:setmanual".equals(name) && params.length == 1) {
+            this.mode = (short) ROR.parseInt(params[0], 0, 1);
+            this.setChanged();
+        }
+    }
 
     @Override public long getMaxPower() { return MAX_POWER; }
     @Override public double getBarrelLength() { return BARREL; }

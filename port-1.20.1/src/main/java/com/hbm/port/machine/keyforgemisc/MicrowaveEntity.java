@@ -1,6 +1,7 @@
 package com.hbm.port.machine.keyforgemisc;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.api.rtty.ComputerPeripheral;
 import com.hbm.port.explosion.EntityProcessorCrossSmooth;
 import com.hbm.port.explosion.ExplosionEffectWeapon;
 import com.hbm.port.explosion.ExplosionVNT;
@@ -52,7 +53,7 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * transient in the original and stays transient here. The GUI provides the original plus and minus
  * buttons through {@link #handleButtonPacket}.</p>
  */
-public class MicrowaveEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver {
+public class MicrowaveEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IEnergyReceiver, ComputerPeripheral {
     public static final long MAX_POWER = 50_000L;
     public static final int CONSUMPTION = 50;
     public static final int MAX_TIME = 300;
@@ -178,6 +179,27 @@ public class MicrowaveEntity extends BlockEntity implements WorldlyContainer, Me
         if (this.speed < 0) this.speed = 0;
         if (this.speed > MAX_SPEED) this.speed = MAX_SPEED;
         this.setChanged();
+    }
+
+    /* ComputerPeripheral: the original OC test callbacks of TileEntityMicrowave. */
+
+    @Override public String componentName() { return "ntm_microwave"; }
+
+    @Override public String[] methods() { return new String[]{"test", "variableget", "variableset"}; }
+
+    @Override
+    public Object[] invoke(String method, Arguments args) throws Exception {
+        return switch (method) {
+            case "test" -> new Object[]{"This is a testing device for everything OC."};
+            case "variableget" -> new Object[]{this.speed, "test of the `getter` callback function"};
+            case "variableset" -> {
+                int value = args.checkInteger(0);
+                this.speed = Math.max(0, Math.min(MAX_SPEED, value));
+                this.setChanged();
+                yield new Object[]{"test of the `setter` callback function"};
+            }
+            default -> throw new NoSuchMethodException(method);
+        };
     }
 
     public ContainerData data() { return this.data; }

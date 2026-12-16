@@ -1,6 +1,7 @@
 package com.hbm.port.block.radio;
 
-import com.hbm.port.machine.rbmk.RbmkRtty;
+import com.hbm.port.api.rtty.ComputerPeripheral;
+import com.hbm.port.api.rtty.RTTYSystem;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -22,7 +23,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Port of {@code com.hbm.tileentity.network.TileEntityRadioTelex}. */
-public class RadioTelexEntity extends BlockEntity implements MenuProvider {
+public class RadioTelexEntity extends BlockEntity implements MenuProvider, ComputerPeripheral {
     public static final int lineWidth = 33;
     public String txChannel = "";
     public String rxChannel = "";
@@ -50,7 +51,7 @@ public class RadioTelexEntity extends BlockEntity implements MenuProvider {
 
     void tick() {
         if (level == null || level.isClientSide) return;
-        RbmkRtty.serverTick(level);
+        RTTYSystem.serverTick(level);
         sendingChar = ' ';
         if (isSending && txChannel.isEmpty()) isSending = false;
         if (isSending) {
@@ -64,23 +65,23 @@ public class RadioTelexEntity extends BlockEntity implements MenuProvider {
                     if (c == pause) {
                         sendingWait = 20;
                     } else {
-                        RbmkRtty.broadcast(level, txChannel, c);
+                        RTTYSystem.broadcast(level, txChannel, c);
                         sendingChar = c;
                     }
                 } else if (sendingLine >= 4) {
                     isSending = false;
-                    RbmkRtty.broadcast(level, txChannel, eot);
+                    RTTYSystem.broadcast(level, txChannel, eot);
                     sendingLine = 0;
                     sendingIndex = 0;
                 } else {
-                    RbmkRtty.broadcast(level, txChannel, eol);
+                    RTTYSystem.broadcast(level, txChannel, eol);
                     sendingLine++;
                     sendingIndex = 0;
                 }
             }
         }
         if (!rxChannel.isEmpty()) {
-            RbmkRtty.Channel chan = RadioBus.listen(level, rxChannel);
+            RTTYSystem.Channel chan = RadioBus.listen(level, rxChannel);
             // RbmkRtty stamps at publication time; equality is the port equivalent of the
             // original PRE-phase timestamp window (timeStamp > worldTime - 2).
             if (chan != null && chan.signal instanceof Character && chan.timeStamp == level.getGameTime() && chan.timeStamp != -1) {
@@ -173,6 +174,63 @@ public class RadioTelexEntity extends BlockEntity implements MenuProvider {
         stack.setHoverName(Component.literal("Message"));
         level.addFreshEntity(new ItemEntity(level, worldPosition.getX() + 0.5, worldPosition.getY() + 1,
                 worldPosition.getZ() + 0.5, stack));
+    }
+
+    /* ComputerPeripheral: exact original OpenComputers callbacks of TileEntityRadioTelex. */
+
+    @Override public String componentName() { return "ntm_telex"; }
+
+    @Override public String[] methods() {
+        return new String[]{"getChannels", "setChannels", "getSendingTexts", "getReceivingText",
+                "setSendingText", "printMessage", "clearAll", "sendMessage"};
+    }
+
+    @Override
+    public Object[] invoke(String method, Arguments args) throws Exception {
+        return switch (method) {
+            case "getChannels" -> new Object[]{txChannel, rxChannel};
+            case "setChannels" -> {
+                String[] old = {txChannel, rxChannel};
+                rxChannel = args.checkString(0);
+                txChannel = args.checkString(1);
+                setChanged();
+                syncClient();
+                yield new Object[]{old[0], old[1]};
+            }
+            case "getSendingTexts" -> new Object[]{txBuffer[0], txBuffer[1], txBuffer[2], txBuffer[3], txBuffer[4]};
+            case "getReceivingText" -> new Object[]{rxBuffer[0], rxBuffer[1], rxBuffer[2], rxBuffer[3], rxBuffer[4]};
+            case "setSendingText" -> {
+                for (int i = 0; i < 5; i++) {
+                    if (args.checkAny(i) == null || args.checkString(i).isEmpty()) {
+                        txBuffer[i] = "";
+                        continue;
+                    }
+                    String text = args.checkString(i);
+                    txBuffer[i] = text.length() > lineWidth ? text.substring(0, lineWidth) : text;
+                }
+                setChanged();
+                syncClient();
+                yield new Object[]{true};
+            }
+            case "printMessage" -> { print(); yield new Object[0]; }
+            case "clearAll" -> {
+                for (int i = 0; i < 5; i++) rxBuffer[i] = "";
+                writingLine = 0;
+                setChanged();
+                syncClient();
+                yield new Object[0];
+            }
+            case "sendMessage" -> {
+                if (!isSending) {
+                    isSending = true;
+                    sendingLine = 0;
+                    sendingIndex = 0;
+                    yield new Object[]{true};
+                }
+                yield new Object[]{false};
+            }
+            default -> throw new NoSuchMethodException(method);
+        };
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {

@@ -3,6 +3,7 @@ package com.hbm.port.machine.turret;
 import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.entity.train.EntityRailCarBase;
+import com.hbm.port.block.signals.RadioEndpoint;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.missile.MissileEntity;
 import com.hbm.port.weapon.BulletConfig;
@@ -67,7 +68,7 @@ import net.minecraftforge.common.util.FakePlayer;
  * casing particle ejects, the radar command receiver of Howard (the port has no radar network)
  * and the sound effects.</p>
  */
-public abstract class TurretEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer {
+public abstract class TurretEntity extends BlockEntity implements IEnergyReceiver, WorldlyContainer, RadioEndpoint.Interactive {
     public static final int SLOT_CHIP = 0;
     public static final int SLOT_AMMO_FIRST = 1;
     public static final int SLOT_AMMO_LAST = 9;
@@ -440,6 +441,47 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
     @Nullable
     public List<String> getWhitelist() {
         return null;
+    }
+
+    /* Original TileEntityTurretBaseNT RoR command surface. */
+
+    public String[] getFunctionInfo() {
+        return new String[]{
+                "FUN:setactive!active (0 or 1)",
+                "FUN:targetplayers!enabled (0 or 1)",
+                "FUN:targetanimals!enabled (0 or 1)",
+                "FUN:targetmobs!enabled (0 or 1)",
+                "FUN:targetmachines!enabled (0 or 1)",
+                "FUN:addwhitelist!name",
+                "FUN:removewhitelist!name"
+        };
+    }
+
+    @Override
+    public void runRORFunction(String name, String[] params) {
+        if ("FUN:setactive".equals(name) && params.length > 0) {
+            try { this.isOn = Integer.parseInt(params[0]) == 1; this.setChanged(); } catch (NumberFormatException ignored) { }
+        }
+        if ("FUN:targetplayers".equals(name) && params.length > 0) {
+            try { this.targetPlayers = Integer.parseInt(params[0]) == 1; this.setChanged(); } catch (NumberFormatException ignored) { }
+        }
+        if ("FUN:targetanimals".equals(name) && params.length > 0) {
+            try { this.targetAnimals = Integer.parseInt(params[0]) == 1; this.setChanged(); } catch (NumberFormatException ignored) { }
+        }
+        if ("FUN:targetmobs".equals(name) && params.length > 0) {
+            try { this.targetMobs = Integer.parseInt(params[0]) == 1; this.setChanged(); } catch (NumberFormatException ignored) { }
+        }
+        if ("FUN:targetmachines".equals(name) && params.length > 0) {
+            try { this.targetMachines = Integer.parseInt(params[0]) == 1; this.setChanged(); } catch (NumberFormatException ignored) { }
+        }
+        if ("FUN:addwhitelist".equals(name) && params.length > 0) {
+            List<String> whitelist = this.getWhitelist();
+            if (whitelist != null && !whitelist.contains(params[0])) this.setChanged();
+        }
+        if ("FUN:removewhitelist".equals(name) && params.length > 0) {
+            List<String> whitelist = this.getWhitelist();
+            if (whitelist != null && whitelist.contains(params[0])) this.setChanged();
+        }
     }
 
     /** {@code attackEntityFromIgnoreIFrame}: a failed hit retries with the previous damage added. */

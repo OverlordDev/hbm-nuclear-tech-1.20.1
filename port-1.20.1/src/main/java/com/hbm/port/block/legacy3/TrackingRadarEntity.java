@@ -2,9 +2,11 @@ package com.hbm.port.block.legacy3;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.energy.IBatteryItem;
+import com.hbm.port.api.rtty.ComputerPeripheral;
+import com.hbm.port.api.rtty.ROR;
+import com.hbm.port.api.rtty.RTTYSystem;
 import com.hbm.port.block.signals.RadioEndpoint;
 import com.hbm.port.machine.battery.BatteryEntity;
-import com.hbm.port.machine.rbmk.RbmkRtty;
 import com.hbm.port.machine.satellite.SatelliteBase;
 import com.hbm.port.machine.satellite.SatelliteDetector;
 import com.hbm.port.machine.satellite.SatelliteDetector.BurstIntensity;
@@ -349,10 +351,10 @@ public class TrackingRadarEntity extends BlockEntity implements IEnergyReceiver,
             }
         }
         if (name.equals(Legacy3Ror.PREFIX_FUNCTION + "getdata") && params.length == 2) {
-            int index = Legacy3Ror.parseInt(params[0]) - 1;
+            int index = ROR.parseInt(params[0]) - 1;
             if (index < 0 || index >= this.knownSats.size()) return;
             int[] sat = this.knownSats.get(index);
-            RbmkRtty.broadcast(this.level, params[1], sat[1] + "-" + sat[2] + "-" + sat[3]);
+            RTTYSystem.broadcast(this.level, params[1], sat[1] + "-" + sat[2] + "-" + sat[3]);
         }
         if (name.equals(Legacy3Ror.PREFIX_FUNCTION + "clear")) {
             this.knownSats.clear();
@@ -362,10 +364,10 @@ public class TrackingRadarEntity extends BlockEntity implements IEnergyReceiver,
 
     @Nullable
     protected BlockPos isDataValid(String[] params, int requiredMode) {
-        int x = Legacy3Ror.parseInt(params[0]);
-        int y = Legacy3Ror.parseInt(params[1]);
-        int z = Legacy3Ror.parseInt(params[2]);
-        int d = Legacy3Ror.parseInt(params[3]);
+        int x = ROR.parseInt(params[0]);
+        int y = ROR.parseInt(params[1]);
+        int z = ROR.parseInt(params[2]);
+        int d = ROR.parseInt(params[3]);
         if (this.level == null || !this.level.hasChunkAt(new BlockPos(x, y, z))) return null;
         BlockEntity tile = this.level.getBlockEntity(new BlockPos(x, y, z));
         if (tile instanceof TrackingRadarEntity radar) {

@@ -1,7 +1,8 @@
 package com.hbm.port.block.radio;
 
+import com.hbm.port.api.rtty.ComputerPeripheral;
+import com.hbm.port.api.rtty.RTTYSystem;
 import com.hbm.port.block.signals.RadioEndpoint;
-import com.hbm.port.machine.rbmk.RbmkRtty;
 import java.util.Locale;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -18,7 +19,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /** Port of {@code com.hbm.tileentity.network.TileEntityRadioAUTOCAL}. */
-public class RadioAutocalEntity extends BlockEntity implements MenuProvider, RadioEndpoint.Interactive {
+public class RadioAutocalEntity extends BlockEntity implements MenuProvider, RadioEndpoint.Interactive, ComputerPeripheral {
     public boolean isOn = false;
     public boolean ignoreError = false;
     public boolean autoReboot = false;
@@ -39,7 +40,7 @@ public class RadioAutocalEntity extends BlockEntity implements MenuProvider, Rad
 
     void tick() {
         if (level == null || level.isClientSide) return;
-        RbmkRtty.serverTick(level);
+        RTTYSystem.serverTick(level);
         if (level.getGameTime() % 60 == 0) setChanged();
         ensureContext();
         if (!isOn && autoReboot) isOn = true;
@@ -158,6 +159,77 @@ public class RadioAutocalEntity extends BlockEntity implements MenuProvider, Rad
         if (name.equals("FUN:disable") && isOn) stop("RoR requested shutdown");
         if (name.equals("FUN:suspend") && !suspended) suspend("Suspended");
         if (name.equals("FUN:resume") && suspended) suspended = false;
+        setChanged();
+        if (level != null) syncClient();
+    }
+
+    /* ComputerPeripheral: exact original OpenComputers callbacks of TileEntityRadioAUTOCAL. */
+
+    @Override public String componentName() { return "radio_autocal"; }
+
+    @Override public String[] methods() {
+        return new String[]{"setBuffer", "getBuffer", "setScript", "getScript", "setState", "getState",
+                "setIgnoreError", "getIgnoreError", "setAutoReboot", "getAutoReboot", "getHistory"};
+    }
+
+    @Override
+    public Object[] invoke(String method, Arguments args) throws Exception {
+        return switch (method) {
+            case "setBuffer" -> setBuffer(args.checkString(0));
+            case "getBuffer" -> new Object[]{getBuffer()};
+            case "setScript" -> { setScript(args.checkString(0)); yield new Object[0]; }
+            case "getScript" -> new Object[]{getScript()};
+            case "setState" -> { setState(args.checkBoolean(0)); yield new Object[0]; }
+            case "getState" -> new Object[]{isOn};
+            case "setIgnoreError" -> { ignoreError = args.checkBoolean(0); setChanged(); yield new Object[0]; }
+            case "getIgnoreError" -> new Object[]{ignoreError};
+            case "setAutoReboot" -> { autoReboot = args.checkBoolean(0); setChanged(); yield new Object[0]; }
+            case "getAutoReboot" -> new Object[]{autoReboot};
+            case "getHistory" -> {
+                int index = args.checkInteger(0);
+                if (index >= 0 && index < history.length) yield new Object[]{history[index]};
+                yield new Object[0];
+            }
+            default -> throw new NoSuchMethodException(method);
+        };
+    }
+
+    public Object[] setBuffer(String value) {
+        ensureContext();
+        return new Object[]{ctx.writeBuffer(value)};
+    }
+
+    public String getBuffer() {
+        ensureContext();
+        return ctx.readBuffer();
+    }
+
+    public void setScript(String data) {
+        ensureContext();
+        ctx.jmp.clear();
+        script = data.split("\n");
+        for (int i = 0; i < script.length; i++) {
+            script[i] = script[i].trim();
+            AutocalParser.generateJumpPoints(ctx, script[i], i);
+        }
+        if (isOn) stop("Script has changed");
+        setChanged();
+        if (level != null) syncClient();
+    }
+
+    public String getScript() {
+        StringBuilder joined = new StringBuilder();
+        for (String line : script) joined.append(line).append('\n');
+        return joined.toString();
+    }
+
+    public void setState(boolean state) {
+        if (state) {
+            isOn = true;
+        } else {
+            ensureContext();
+            stop("User requested shutdown");
+        }
         setChanged();
         if (level != null) syncClient();
     }

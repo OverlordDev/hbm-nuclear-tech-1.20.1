@@ -1,5 +1,7 @@
 package com.hbm.port.machine.satellite;
 
+import com.hbm.port.api.rtty.ROR;
+import com.hbm.port.block.signals.RadioEndpoint;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * exactly the original {@code updateEntity}. The RTTY {@code freq}/{@code setfreq} functions of
  * {@code IRORValueProvider} have no ported radio system and are omitted.</p>
  */
-public class SatLinkerEntity extends BlockEntity implements WorldlyContainer, MenuProvider {
+public class SatLinkerEntity extends BlockEntity implements WorldlyContainer, MenuProvider, RadioEndpoint.Provider, RadioEndpoint.Interactive {
     /** {@code TileEntityMachineSatLinker.SAT_ID_RANGE}. */
     public static final int SAT_ID_RANGE = SatelliteRegistry.SAT_ID_RANGE;
     public static final int SLOT_COUNT = 3;
@@ -60,6 +62,24 @@ public class SatLinkerEntity extends BlockEntity implements WorldlyContainer, Me
             SatelliteSavedData data = SatelliteSavedData.get(this.level);
             int id = this.level.getRandom().nextInt(SAT_ID_RANGE);
             if (!data.isFreqTaken(id)) SatChip.setFrequency(random, id);
+        }
+    }
+
+    /** Original RoR values/functions: {@code VAL:freq} and {@code FUN:setfreq} on slot 0. */
+    public String[] getFunctionInfo() {
+        return new String[]{"VAL:freq", "FUN:setfreq!freq"};
+    }
+
+    @Override
+    public String provideRORValue(String name) {
+        if (("VAL:freq").equals(name)) return Integer.toString(SatChip.frequency(this.items.get(SLOT_SOURCE)));
+        return null;
+    }
+
+    @Override
+    public void runRORFunction(String name, String[] params) {
+        if (("FUN:setfreq").equals(name) && params.length == 1) {
+            SatChip.setFrequency(this.items.get(SLOT_SOURCE), ROR.parseInt(params[0], 1, SAT_ID_RANGE));
         }
     }
 

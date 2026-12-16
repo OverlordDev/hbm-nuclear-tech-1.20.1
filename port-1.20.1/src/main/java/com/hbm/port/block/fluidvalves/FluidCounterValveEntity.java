@@ -4,6 +4,9 @@ import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidPipe;
+import com.hbm.port.api.rtty.ComputerPeripheral;
+import com.hbm.port.api.rtty.ROR;
+import com.hbm.port.block.signals.RadioEndpoint;
 import com.hbm.port.fluid.FluidNode;
 import com.hbm.port.fluid.FluidNodespace;
 import com.hbm.port.sound.HbmSounds;
@@ -39,7 +42,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code getCurrentCounter} are public API and {@link FluidCounterValveBlock} adds a documented
  * plain-right-click toggle that calls {@code setState} (no original value is changed).</p>
  */
-public class FluidCounterValveEntity extends BlockEntity implements IFluidPipe, IFluidCopiable{
+public class FluidCounterValveEntity extends BlockEntity implements IFluidPipe, IFluidCopiable, RadioEndpoint.Provider, RadioEndpoint.Interactive, ComputerPeripheral {
     public static final String NBT_TYPE = "type";
     public static final String NBT_COUNTER = "counter";
 
@@ -131,6 +134,53 @@ public class FluidCounterValveEntity extends BlockEntity implements IFluidPipe, 
         this.updateCounter();
         this.counter = 0L;
         this.setChanged();
+    }
+
+    /* Original IRORValueProvider / IRORInteractive surface of TileEntityFluidCounterValve. */
+
+    public String[] getFunctionInfo() {
+        return new String[]{"VAL:value", "VAL:state", "FUN:reset", "FUN:setstate!state"};
+    }
+
+    @Override
+    public String provideRORValue(String name) {
+        if ("VAL:value".equals(name)) return String.valueOf(getCurrentCounter());
+        if ("VAL:state".equals(name)) return String.valueOf(getState());
+        return null;
+    }
+
+    @Override
+    public void runRORFunction(String name, String[] params) {
+        if ("FUN:reset".equals(name)) {
+            resetCounter();
+        } else if ("FUN:setstate".equals(name) && params.length > 0) {
+            setState(ROR.parseInt(params[0], 0, 1));
+        }
+    }
+
+    /* ComputerPeripheral: exact original OC callbacks (ntm_fluid_counter_valve). */
+
+    @Override public String componentName() { return "ntm_fluid_counter_valve"; }
+
+    @Override public String[] methods() {
+        return new String[]{"getFluid", "getCounter", "resetCounter", "getState", "setState"};
+    }
+
+    @Override
+    public Object[] invoke(String method, Arguments args) throws Exception {
+        return switch (method) {
+            case "getFluid" -> new Object[]{this.type.getName()};
+            case "getCounter" -> new Object[]{this.counter};
+            case "resetCounter" -> { resetCounter(); yield new Object[0]; }
+            case "getState" -> new Object[]{getState()};
+            case "setState" -> {
+                int state = args.checkInteger(0);
+                if (state != 0 && state != 1) throw new IllegalArgumentException();
+                setState(state);
+                yield new Object[0];
+            }
+            default -> throw new NoSuchMethodException(method);
+        };
     }
 
     @Override public HbmFluid getFluidType() {
