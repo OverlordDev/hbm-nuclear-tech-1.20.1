@@ -152,6 +152,10 @@ public class SatelliteBase {
     public void onOrbit(Level level, double x, double y, double z) {
         this.setTarget((int) Math.floor(x), (int) Math.floor(z));
         this.generateNewPositionInfo();
+        if (level != null) {
+            com.hbm.port.api.rtty.RTTYSystem.broadcast(level, CHAN_SATLINK,
+                    "Established connection to " + getType() + " at " + targetX + " / " + targetZ);
+        }
     }
 
     /** For subsequent items sent under the same frequency as an existing satellite. */

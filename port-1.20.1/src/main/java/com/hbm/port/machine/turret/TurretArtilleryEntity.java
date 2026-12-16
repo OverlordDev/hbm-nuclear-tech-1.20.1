@@ -155,6 +155,26 @@ public abstract class TurretArtilleryEntity extends TurretEntity {
     /** The mode index the menu syncs and the screen shows. */
     @Override public int modeIndex() { return this.mode; }
 
+    /** {@code TileEntityTurretBaseArtillery.sendCommandPosition}: enqueues the block centre at y. */
+    public boolean sendCommandPosition(int x, int y, int z) {
+        this.enqueueTarget(x + 0.5D, y, z + 0.5D);
+        return true;
+    }
+
+    @Override
+    public void runRORFunction(String name, String[] params) {
+        super.runRORFunction(name, params);
+        if ("FUN:enqueue".equals(name) && params.length > 2) {
+            try {
+                int x = Integer.parseInt(params[0]);
+                int y = Integer.parseInt(params[1]);
+                int z = Integer.parseInt(params[2]);
+                this.sendCommandPosition(x, y, z);
+                this.setChanged();
+            } catch (NumberFormatException ignored) { }
+        }
+    }
+
     /** {@code getShellLoaded}-style scan of the nine ammo slots for the first matching item. */
     @Nullable
     protected net.minecraft.world.item.ItemStack firstAmmoOf(java.util.function.Predicate<net.minecraft.world.item.Item> test) {

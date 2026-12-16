@@ -13,7 +13,7 @@ public final class RadioEndpoint {
     public interface Provider { String provideRORValue(String name); }
     public interface Interactive { void runRORFunction(String name, String[] params); }
 
-    static Provider reader(BlockEntity tile) {
+    public static Provider reader(BlockEntity tile) {
         if (tile instanceof Provider provider) return provider;
         if (tile instanceof RbmkControlEntity rods) {
             return key -> key.equals("VAL:extraction") ? Integer.toString((int) (rods.level * 100)) : null;
@@ -21,7 +21,10 @@ public final class RadioEndpoint {
         return null;
     }
 
-    static Interactive controller(BlockEntity tile) {
+    public static Interactive controller(BlockEntity tile) {
+        if (tile instanceof com.hbm.port.block.pneumatic.PneumaticEntity pneumatic) {
+            return pneumatic.isExporter() ? pneumatic : null;
+        }
         if (tile instanceof Interactive target) return target;
         if (tile instanceof RbmkControlManualEntity rods) return (key, args) -> {
             if (args.length == 0) return;
@@ -51,7 +54,7 @@ public final class RadioEndpoint {
         catch (NumberFormatException ex) { return (int) Math.round(Double.parseDouble(text)); }
     }
 
-    static void dispatch(Interactive target, String message) {
+    public static void dispatch(Interactive target, String message) {
         String[] parts = message.split("!");
         if (parts.length == 0 || parts.length > 2 || parts[0].isEmpty()) return;
         try {

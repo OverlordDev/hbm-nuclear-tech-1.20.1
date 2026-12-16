@@ -3,7 +3,9 @@ package com.hbm.port.block.ducts;
 import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.rtty.ComputerPeripheral;
 import com.hbm.port.block.fluidvalves.FluidValves;
+import com.hbm.port.block.signals.RadioEndpoint;
 import com.hbm.port.api.fluid.IFluidConnector;
 import com.hbm.port.api.fluid.IFluidPipe;
 import com.hbm.port.fluid.FluidNode;
@@ -22,7 +24,7 @@ import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class DuctEntity extends BlockEntity implements IFluidConnector, IFluidCopiable {
+public class DuctEntity extends BlockEntity implements IFluidConnector, IFluidCopiable, RadioEndpoint.Provider, ComputerPeripheral {
     static final HbmFluid[] SMOKES = {HbmFluids.SMOKE, HbmFluids.SMOKE_LEADED, HbmFluids.SMOKE_POISON};
     private final FluidNode[] nodes;
     BlockState paint;
@@ -92,6 +94,40 @@ public class DuctEntity extends BlockEntity implements IFluidConnector, IFluidCo
             deltaSecond = 0;
         }
         deltaSecond += deltaTick;
+    }
+
+    boolean gauge() { return getBlockState().getBlock() instanceof DuctBlock.Gauge; }
+
+    /* Original TileEntityPipeGauge IRORValueProvider surface (gauge ducts only). */
+
+    public String[] getFunctionInfo() { return new String[]{"VAL:deltatick", "VAL:deltasecond"}; }
+
+    @Override
+    public String provideRORValue(String name) {
+        if (!gauge()) return null;
+        if ("VAL:deltatick".equals(name)) return "" + deltaTick;
+        if ("VAL:deltasecond".equals(name)) return "" + deltaLastSecond;
+        return null;
+    }
+
+    /* ComputerPeripheral: exact original OC callbacks (ntm_fluid_gauge) for gauge ducts. */
+
+    @Override public String componentName() { return gauge() ? "ntm_fluid_gauge" : null; }
+
+    @Override public String[] methods() {
+        return gauge() ? new String[]{"getTransfer", "getFluid", "getInfo"} : new String[0];
+    }
+
+    @Override
+    public Object[] invoke(String method, Arguments args) throws Exception {
+        if (!gauge()) throw new NoSuchMethodException(method);
+        return switch (method) {
+            case "getTransfer" -> new Object[]{deltaTick, deltaLastSecond};
+            case "getFluid" -> new Object[]{getFluidType().getName()};
+            case "getInfo" -> new Object[]{deltaTick, deltaLastSecond, getFluidType().getName(),
+                    worldPosition.getX(), worldPosition.getY(), worldPosition.getZ()};
+            default -> throw new NoSuchMethodException(method);
+        };
     }
 
     @Override public void setRemoved() {

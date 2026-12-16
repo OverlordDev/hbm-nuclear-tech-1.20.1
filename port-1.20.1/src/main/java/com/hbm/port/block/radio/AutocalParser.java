@@ -1,6 +1,6 @@
 package com.hbm.port.block.radio;
 
-import com.hbm.port.machine.rbmk.RbmkRtty;
+import com.hbm.port.api.rtty.RTTYSystem;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.regex.Pattern;
@@ -184,7 +184,7 @@ final class AutocalParser {
         }
         if (lower.startsWith("poll ")) {
             if (line.length() <= 5) return StatementReturn.PARAMETER_MISSING;
-            RbmkRtty.Channel chan = RadioBus.listen(ctx.world, substitute(ctx, line.substring(5), false));
+            RTTYSystem.Channel chan = RadioBus.listen(ctx.world, substitute(ctx, line.substring(5), false));
             if (chan != null && chan.signal != null && chan.timeStamp >= ctx.world.getGameTime() - 1) {
                 ctx.writeBuffer(chan.signal + "");
             }
@@ -357,12 +357,12 @@ final class AutocalParser {
         if (lower.startsWith("send ")) {
             if (line.length() <= 5) return StatementReturn.PARAMETER_MISSING;
             if (ctx.readBuffer().isEmpty()) return StatementReturn.BUFFER_EMPTY;
-            RbmkRtty.broadcast(ctx.world, substitute(ctx, line.substring(5), false), ctx.readBuffer());
+            RTTYSystem.broadcast(ctx.world, substitute(ctx, line.substring(5), false), ctx.readBuffer());
             return StatementReturn.OK;
         }
         if (lower.startsWith("listen ")) {
             if (line.length() <= 7) return StatementReturn.PARAMETER_MISSING;
-            RbmkRtty.Channel chan = RadioBus.listen(ctx.world, substitute(ctx, line.substring(7), false));
+            RTTYSystem.Channel chan = RadioBus.listen(ctx.world, substitute(ctx, line.substring(7), false));
             if (chan != null) ctx.writeBuffer(chan.signal + "");
             return StatementReturn.OK;
         }

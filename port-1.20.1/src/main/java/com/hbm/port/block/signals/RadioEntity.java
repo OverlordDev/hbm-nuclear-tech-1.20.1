@@ -5,9 +5,11 @@ import com.hbm.port.explosion.EntityProcessorCrossSmooth;
 import com.hbm.port.explosion.ExplosionEffectWeapon;
 import com.hbm.port.explosion.ExplosionVNT;
 import com.hbm.port.explosion.PlayerProcessorStandard;
-import com.hbm.port.machine.rbmk.RbmkRtty;
+import com.hbm.port.api.rtty.ComputerPeripheral;
+import com.hbm.port.api.rtty.RTTYSystem;
 import java.util.Arrays;
 import java.util.Locale;
+import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -28,7 +30,7 @@ import net.minecraftforge.common.capabilities.ForgeCapabilities;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.wrapper.InvWrapper;
 
-public final class RadioEntity extends BlockEntity implements MenuProvider {
+public final class RadioEntity extends BlockEntity implements MenuProvider, ComputerPeripheral {
     final Kind kind;
     String channel = "", expression = "", result = "", prev;
     int signal;
@@ -70,8 +72,117 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
     @Override public Component getDisplayName() { return getBlockState().getBlock().getName(); }
     @Override public RadioMenu createMenu(int id, Inventory inv, Player player) { return new RadioMenu(id, inv, this); }
 
+    /* ComputerPeripheral: the original OC component names and callbacks of the radio torches. */
+
+    @Override
+    public String componentName() {
+        return switch (kind) {
+            case SENDER, RECEIVER -> "radio_torch";
+            case CONTROLLER -> "radio_controller";
+            case READER -> "radio_reader";
+            default -> null;
+        };
+    }
+
+    @Override
+    public String[] methods() {
+        return switch (kind) {
+            case SENDER, RECEIVER -> new String[]{"setChannel", "getChannel", "setPolling", "getPolling",
+                    "setCustomMap", "getCustomMap", "setCustomMapValues", "getCustomMapValues"};
+            case CONTROLLER -> new String[]{"setChannel", "getChannel", "setPolling", "getPolling", "send"};
+            case READER -> new String[]{"setChannel", "getChannel", "setName", "getName", "setPolling", "getPolling", "read"};
+            default -> new String[0];
+        };
+    }
+
+    @Override
+    public Object[] invoke(String method, Arguments args) throws Exception {
+        if (kind == Kind.SENDER || kind == Kind.RECEIVER) {
+            switch (method) {
+                case "setChannel" -> { channel = args.checkString(0); setChanged(); return new Object[0]; }
+                case "getChannel" -> { return new Object[]{channel}; }
+                case "setPolling" -> { polling = args.checkBoolean(0); setChanged(); return new Object[0]; }
+                case "getPolling" -> { return new Object[]{polling}; }
+                case "setCustomMap" -> { mode = args.checkBoolean(0); setChanged(); return new Object[0]; }
+                case "getCustomMap" -> { return new Object[]{mode}; }
+                case "setCustomMapValues" -> {
+                    Map<?, ?> values = args.checkTable(0);
+                    for (int i = 1; i <= 16; i++) {
+                        Object value = values.containsKey(i) ? values.get(i) : values.get(Integer.toString(i));
+                        if (value instanceof String text) mapping[i - 1] = text;
+                    }
+                    setChanged();
+                    return new Object[0];
+                }
+                case "getCustomMapValues" -> { return new Object[]{mapping.clone()}; }
+                default -> { }
+            }
+        }
+        if (kind == Kind.CONTROLLER) {
+            switch (method) {
+                case "setChannel" -> { setControllerChannel(args.checkString(0)); return new Object[0]; }
+                case "getChannel" -> { return new Object[]{channel}; }
+                case "setPolling" -> { polling = args.checkBoolean(0); setChanged(); return new Object[0]; }
+                case "getPolling" -> { return new Object[]{polling}; }
+                case "send" -> {
+                    String command = args.checkString(0);
+                    if (level != null && channel != null && !channel.isEmpty() && command != null && !command.isEmpty()) {
+                        RTTYSystem.broadcast(level, channel, command);
+                    }
+                    return new Object[0];
+                }
+                default -> { }
+            }
+        }
+        if (kind == Kind.READER) {
+            switch (method) {
+                case "setChannel" -> {
+                    int index = args.checkInteger(0);
+                    if (index >= 0 && index < channels.length) {
+                        String next = args.checkString(1);
+                        if (!next.equals(channels[index])) { channels[index] = next; force[index] = true; setChanged(); }
+                    }
+                    return new Object[0];
+                }
+                case "getChannel" -> {
+                    int index = args.checkInteger(0);
+                    return index >= 0 && index < channels.length ? new Object[]{channels[index]} : new Object[0];
+                }
+                case "setName" -> {
+                    int index = args.checkInteger(0);
+                    if (index >= 0 && index < names.length) {
+                        String next = args.checkString(1);
+                        if (!next.equals(names[index])) { names[index] = next; force[index] = true; setChanged(); }
+                    }
+                    return new Object[0];
+                }
+                case "getName" -> {
+                    int index = args.checkInteger(0);
+                    return index >= 0 && index < names.length ? new Object[]{names[index]} : new Object[0];
+                }
+                case "setPolling" -> { polling = args.checkBoolean(0); setChanged(); return new Object[0]; }
+                case "getPolling" -> { return new Object[]{polling}; }
+                case "read" -> {
+                    int index = args.checkInteger(0);
+                    return index >= 0 && index < channels.length ? new Object[]{previous[index]} : new Object[0];
+                }
+                default -> { }
+            }
+        }
+        throw new NoSuchMethodException(method);
+    }
+
+    private void setControllerChannel(String next) {
+        if (!next.equals(channel)) {
+            channel = next;
+            prev = null;
+            receiving = false;
+            setChanged();
+        }
+    }
+
     void tick() {
-        RbmkRtty.serverTick(level);
+        RTTYSystem.serverTick(level);
         Direction face = getBlockState().getValue(RadioTorch.FACE);
         BlockPos base = worldPosition.relative(face.getOpposite());
         switch (kind) {
@@ -81,7 +192,7 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
                 if (polling || power != signal) {
                     changeSignal(power);
                     String message = mode ? mapping[power] : Integer.toString(power);
-                    if (!channel.isEmpty() && !message.isEmpty()) RbmkRtty.broadcast(level, channel, message);
+                    if (!channel.isEmpty() && !message.isEmpty()) RTTYSystem.broadcast(level, channel, message);
                 }
             }
             case RECEIVER, LOGIC -> receive();
@@ -114,16 +225,12 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
         return true;
     }
 
-    private RbmkRtty.Channel listen(String name) {
-        RbmkRtty.Channel incoming = RbmkRtty.listen(level, name);
-        if (incoming != null && incoming.timeStamp >= level.getGameTime() - 1 && "ping".equalsIgnoreCase(incoming.signal.toString())) {
-            RbmkRtty.broadcast(level, name, "pong");
-        }
-        return incoming;
+    private RTTYSystem.Channel listen(String name) {
+        return RTTYSystem.listen(level, name);
     }
 
     private void receive() {
-        RbmkRtty.Channel incoming = listen(channel);
+        RTTYSystem.Channel incoming = listen(channel);
         if (incoming == null) {
             if (polling) changeSignal(0);
             return;
@@ -172,7 +279,7 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
     }
 
     void control(RadioEndpoint.Interactive target) {
-        RbmkRtty.Channel input = target == null ? null : listen(channel);
+        RTTYSystem.Channel input = target == null ? null : listen(channel);
         if (input != null && destruct(input.signal.toString())) return;
         boolean active = input != null && input.timeStamp >= level.getGameTime() - 1 && input.timeStamp != -1;
         if (active) {
@@ -196,7 +303,7 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
             if (channels[i].isEmpty() || names[i].isEmpty()) continue;
             String value = target.provideRORValue("VAL:" + names[i].toLowerCase(Locale.US));
             if (value != null && (polling || force[i] || !value.equals(previous[i]))) {
-                RbmkRtty.broadcast(level, channels[i], value);
+                RTTYSystem.broadcast(level, channels[i], value);
                 previous[i] = value;
                 force[i] = false;
                 setChanged();
@@ -242,7 +349,7 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
                 if (!item.isEmpty() && accepts(i, item)) total += item.getCount();
             }
             if (polling || force[i] || total != counts[i]) {
-                RbmkRtty.broadcast(level, channels[i], total);
+                RTTYSystem.broadcast(level, channels[i], total);
                 force[i] = false;
                 counts[i] = total;
                 setChanged();
@@ -266,7 +373,7 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
         if (expression.isEmpty() || channel.isEmpty()) return;
         boolean send = false;
         for (String key : variables.getAllKeys()) {
-            RbmkRtty.Channel input = listen(key);
+            RTTYSystem.Channel input = listen(key);
             if (input == null) continue;
             String value = input.signal.toString();
             if (polling || forceRelay || !variables.getString(key).equals(value)) {
@@ -279,7 +386,7 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
             String text = expand(false);
             result = mode ? text : Double.toString(Calculator.evaluateExpression(text));
         } catch (RuntimeException ignored) { result = "0"; }
-        RbmkRtty.broadcast(level, channel, result);
+        RTTYSystem.broadcast(level, channel, result);
         setChanged();
     }
 

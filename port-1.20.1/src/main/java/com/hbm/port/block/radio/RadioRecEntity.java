@@ -1,6 +1,6 @@
 package com.hbm.port.block.radio;
 
-import com.hbm.port.machine.rbmk.RbmkRtty;
+import com.hbm.port.api.rtty.RTTYSystem;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -24,9 +24,9 @@ public class RadioRecEntity extends BlockEntity implements MenuProvider {
 
     void tick() {
         if (level == null || level.isClientSide) return;
-        RbmkRtty.serverTick(level);
+        RTTYSystem.serverTick(level);
         if (isOn && !channel.isEmpty()) {
-            RbmkRtty.Channel chan = RadioBus.listen(level, channel);
+            RTTYSystem.Channel chan = RadioBus.listen(level, channel);
             if (chan != null && chan.signal != null && chan.timeStamp == level.getGameTime()) {
                 for (RadioNotes.Beat beat : RadioNotes.translate(chan.signal.toString())) {
                     float pitch = RadioNotes.pitch(beat.note(), beat.octave());

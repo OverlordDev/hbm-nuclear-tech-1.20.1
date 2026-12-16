@@ -95,6 +95,7 @@ final class PneumaticScreen extends AbstractContainerScreen<PneumaticMenu> {
         if (kind == Kind.EXPORTER) {
             if (over(142, 16, 18, 18, mx, my)) return 5;
             if (over(142, 34, 18, 18, mx, my)) return 6;
+            if (over(142, 52, 18, 18, mx, my)) return 7;
         }
         return -1;
     }
@@ -176,6 +177,7 @@ final class PneumaticScreen extends AbstractContainerScreen<PneumaticMenu> {
                 g.blit(tex, x + 151, y + 52, 215, menu.data.get(5) * 18, 18, 18);
             }
         } else if (kind == Kind.EXPORTER) {
+            if (menu.data.get(29) != 0) g.blit(tex, x + 142, y + 52, 176, 18, 18, 18);
             if (menu.data.get(7) == 0) g.blit(tex, x + 142, y + 16, 176, 0, 18, 18);
             if (menu.data.get(8) > 0) g.blit(tex, x + 142, y + 34, 194, (menu.data.get(8) - 1) * 18, 18, 18);
         } else if (kind == Kind.MONO) {
@@ -232,6 +234,8 @@ final class PneumaticScreen extends AbstractContainerScreen<PneumaticMenu> {
                     ? "gui.hbm.clientgui1.pneumatic.by_request" : "gui.hbm.clientgui1.pneumatic.continuous");
             case 6 -> Component.translatable(List.of("gui.hbm.clientgui1.pneumatic.as_much_as_possible",
                     "gui.hbm.clientgui1.pneumatic.full_stack", "gui.hbm.clientgui1.pneumatic.full_request").get(menu.data.get(8)));
+            case 7 -> Component.literal(menu.data.get(29) != 0
+                    ? "Filter type: RoR configured" : "Filter type: Manually configured");
             default -> null;
         };
         if ((kind.storage() || kind.tube() && menu.data.get(2) == 1) && over(kind.storage() ? 175 : 7, 16, 18, 18, mx, my)) {

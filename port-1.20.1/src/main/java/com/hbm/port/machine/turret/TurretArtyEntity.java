@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.api.rtty.ROR;
 import com.hbm.port.machine.turret.Turret2Ammo.Shell;
 import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
@@ -82,6 +83,15 @@ public class TurretArtyEntity extends TurretArtilleryEntity {
     @Override public String turretId() { return "turret_arty"; }
     /** {@code getAmmoList} returns an empty list: the shells are not {@code BulletConfig}s. */
     @Override public List<BulletConfig> getAmmoList() { return List.of(); }
+
+    @Override
+    public void runRORFunction(String name, String[] params) {
+        super.runRORFunction(name, params);
+        if ("FUN:setmode".equals(name) && params.length == 1) {
+            this.mode = (short) ROR.parseInt(params[0], 0, 2);
+            this.setChanged();
+        }
+    }
 
     @Override public long getMaxPower() { return MAX_POWER; }
     @Override public double getBarrelLength() { return BARREL; }

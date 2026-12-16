@@ -163,6 +163,9 @@ public final class HbmConfig {
     public static final ForgeConfigSpec.BooleanValue ABILITY_MERCURY;
     public static final ForgeConfigSpec.BooleanValue ABILITY_EXPLOSION;
 
+    // 07_redstone_over_radio (ServerConfig)
+    public static final ForgeConfigSpec.BooleanValue ROR_ALLOW_PING;
+
     // 07_missile_machines (WeaponConfig)
     public static final ForgeConfigSpec.ConfigValue<Integer> CIWS_ACCURACY;
 
@@ -408,6 +411,11 @@ public final class HbmConfig {
         ABILITY_MERCURY = bool(b, "11.11_abilityMercury", true,
                 "Allow mercury touch ability (digging redstone gives mercury)");
         ABILITY_EXPLOSION = bool(b, "11.12_abilityExplosion", true, "Allow explosion ability");
+        b.pop();
+
+        b.push("07_redstone_over_radio");
+        ROR_ALLOW_PING = bool(b, "ROR_ALLOW_PING", true,
+                "Whether a fresh RTTY signal 'ping' is answered with 'pong'");
         b.pop();
 
         b.push("07_missile_machines");
@@ -693,6 +701,9 @@ public final class HbmConfig {
     }
 
     // Weapons.
+
+    /** Original {@code ServerConfig.ROR_ALLOW_PING} (default true). */
+    public static boolean rorAllowPing() { return bool(ROR_ALLOW_PING, true); }
 
     public static int ciwsAccuracy() { return intVal(CIWS_ACCURACY, 50); }
 }

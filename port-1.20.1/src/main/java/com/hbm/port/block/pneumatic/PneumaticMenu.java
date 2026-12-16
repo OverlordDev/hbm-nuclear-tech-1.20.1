@@ -82,6 +82,7 @@ final class PneumaticMenu extends AbstractContainerMenu {
             data.set(12 + i, be.amounts[i] >>> 16);
         }
         if (kind.tube()) for (int i = 0; i < 15; i++) data.set(15 + i, be.patterns[i]);
+        if (kind == Kind.EXPORTER) data.set(29, be.rorConfiguredMode ? 1 : 0);
     }
     int amount(int i) { return (data.get(9 + i) & 65535) | data.get(12 + i) << 16; }
     @Override public void broadcastChanges() {
@@ -104,6 +105,7 @@ final class PneumaticMenu extends AbstractContainerMenu {
         else if (button == 4 && be.input != null) be.receiveOrder ^= 1;
         else if (button == 5 && kind == Kind.EXPORTER) be.continuous = !be.continuous;
         else if (button == 6 && kind == Kind.EXPORTER) be.requestMode = (be.requestMode + 1) % 3;
+        else if (button == 7 && kind == Kind.EXPORTER) be.rorConfiguredMode = !be.rorConfiguredMode;
         else return false;
         be.setChanged();
         broadcastChanges();
