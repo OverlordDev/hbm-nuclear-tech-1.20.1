@@ -85,6 +85,9 @@ public final class Turret2Registration {
             ENTITY_TYPES.register("entity_artillery_shell", ArtilleryShellEntity::createType);
     public static final RegistryObject<EntityType<ArtilleryRocketEntity>> ARTILLERY_ROCKET =
             ENTITY_TYPES.register("entity_artillery_rocket", ArtilleryRocketEntity::createType);
+    /** Mustard branch of {@code EntityMist} used by the 16" mustard gas shell. */
+    public static final RegistryObject<EntityType<MustardGasMistEntity>> MUSTARD_MIST =
+            ENTITY_TYPES.register("entity_mustard_mist", MustardGasMistEntity::createType);
 
     /* ------------------------------------------------------------------ ammunition */
 
@@ -132,7 +135,9 @@ public final class Turret2Registration {
     /** Original {@code ItemAmmoArty} stack size (the default 64) and its damage-value table. */
     private static RegistryObject<Item> shell(Shell shell) {
         RegistryObject<Item> item = ITEMS.register(shell.itemId, () -> {
-            Item created = new Item(new Item.Properties());
+            Item created = shell.meta == Turret2Ammo.SHELL_CARGO
+                    ? new CargoShellItem(new Item.Properties())
+                    : new Item(new Item.Properties());
             shell.item = created;
             return created;
         });

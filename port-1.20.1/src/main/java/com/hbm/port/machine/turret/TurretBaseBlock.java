@@ -29,6 +29,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.minecraftforge.network.NetworkHooks;
 
 /**
  * Shared block class of the ported turrets, replacing {@code com.hbm.blocks.turret.TurretBaseNT}.
@@ -159,9 +160,15 @@ public class TurretBaseBlock extends BaseEntityBlock implements IMultiblock {
             InteractionHand hand, BlockHitResult hit) {
         if (!this.hasGui || player.isShiftKeyDown()) return InteractionResult.PASS;
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof TurretEntity turret) {
-            player.openMenu(new net.minecraft.world.SimpleMenuProvider(
-                    (id, inventory, player2) -> TurretMenu.server(id, inventory, turret),
-                    turret.getDisplayName()));
+            if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                NetworkHooks.openScreen(serverPlayer, new net.minecraft.world.SimpleMenuProvider(
+                        (id, inventory, player2) -> TurretMenu.server(id, inventory, turret),
+                        turret.getDisplayName()), pos);
+            } else {
+                player.openMenu(new net.minecraft.world.SimpleMenuProvider(
+                        (id, inventory, player2) -> TurretMenu.server(id, inventory, turret),
+                        turret.getDisplayName()));
+            }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

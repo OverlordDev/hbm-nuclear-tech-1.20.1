@@ -1,19 +1,23 @@
 package com.hbm.port.machine.turret;
 
-import net.minecraft.client.gui.GuiGraphics;
-import java.util.List;
-import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.player.Inventory;
 
 /**
- * Port of {@code GUITurretBase} and its five per-turret subclasses: the shared 176 x 222 background,
- * the power bar at (152, 45) and the five buttons at the original positions. The whitelist field and
- * list of the original chip panel are omitted together with the chip item; the ammunition tooltip
- * strip is replaced by the plain slot tooltips.
+ * Port of {@code GUITurretBase} and its per-turret subclasses: the shared 176 x 222 background,
+ * the power bar at (152, 45), the five buttons at the original positions, the artillery mode lamp
+ * and the AI-chip whitelist panel (hidden text field at (10, 65), name list and its four 18x18
+ * buttons at (7, 80), (43, 80), (7, 98), (43, 98)) plus the stattrak tally marks at (77, 50).
  */
 public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
     private static final ResourceLocation[] TEXTURES = {
@@ -34,10 +38,24 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         return new ResourceLocation("hbm", "textures/gui/weapon/" + name + ".png");
     }
 
+    private EditBox field;
+    private int index;
+
     public TurretScreen(TurretMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         this.imageWidth = 176;
         this.imageHeight = 222;
+    }
+
+    @Override protected void init() {
+        super.init();
+        this.field = new EditBox(this.font, this.leftPos + 10, this.topPos + 65, 50, 14,
+                Component.empty());
+        this.field.setMaxLength(25);
+        this.field.setBordered(false);
+        this.field.setTextColor(0xFFFFFF);
+        this.field.setTextColorUneditable(0xFFFFFF);
+        this.field.setFocused(false);
     }
 
     private ResourceLocation texture() {
@@ -64,15 +82,62 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         };
     }
 
+    private int whitelistCount() {
+        List<String> names = this.menu.whitelist();
+        return names == null ? 0 : names.size();
+    }
+
+    private void playPress() {
+        if (this.minecraft != null) {
+            this.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(
+                    SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        }
+    }
+
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         graphics.drawString(this.font, this.title, this.imageWidth / 2 - this.font.width(this.title) / 2, 6,
                 4210752, false);
         graphics.drawString(this.font, this.playerInventoryTitle, 8, this.imageHeight - 96 + 2, 4210752, false);
+
+        List<String> names = this.menu.whitelist();
+        while (this.index >= this.whitelistCount()) this.index--;
+        if (this.index < 0) this.index = 0;
+        String n;
+        if (names != null && !names.isEmpty()) {
+            n = names.get(this.index);
+        } else {
+            n = Component.translatable("gui.hbm.turret.none").withStyle(ChatFormatting.ITALIC).getString();
+        }
+        String t = this.field == null ? "" : this.field.getValue();
+        String cursor = System.currentTimeMillis() % 1000 < 500 ? " " : "||";
+        if (this.field != null && this.field.isFocused()) {
+            int cursorPos = Math.min(this.field.getCursorPosition(), t.length());
+            t = t.substring(0, cursorPos) + cursor + t.substring(cursorPos);
+        }
+        var pose = graphics.pose();
+        pose.pushPose();
+        pose.scale(0.5F, 0.5F, 0.5F);
+        graphics.drawString(this.font, n, 24, 102, 0x00FF00, false);
+        graphics.drawString(this.font, t, 24, 138, 0x00FF00, false);
+        pose.popPose();
     }
 
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         ResourceLocation texture = texture();
         graphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
+
+        if (isHovering(7, 80, 18, 18, mouseX, mouseY)) {
+            graphics.blit(texture, this.leftPos + 7, this.topPos + 80, 176, 58, 18, 18);
+        }
+        if (isHovering(43, 80, 18, 18, mouseX, mouseY)) {
+            graphics.blit(texture, this.leftPos + 43, this.topPos + 80, 194, 58, 18, 18);
+        }
+        if (isHovering(7, 98, 18, 18, mouseX, mouseY)) {
+            graphics.blit(texture, this.leftPos + 7, this.topPos + 98, 176, 76, 18, 18);
+        }
+        if (isHovering(43, 98, 18, 18, mouseX, mouseY)) {
+            graphics.blit(texture, this.leftPos + 43, this.topPos + 98, 194, 76, 18, 18);
+        }
 
         int power = this.menu.power() > 0
                 ? (int) Math.min(53D, this.menu.power() * 53D / Math.max(this.menu.maxPower(), 1L))
@@ -91,6 +156,28 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         if (this.menu.targetAnimals()) graphics.blit(texture, this.leftPos + 22, this.topPos + 30, 176, 10, 10, 10);
         if (this.menu.targetMobs()) graphics.blit(texture, this.leftPos + 36, this.topPos + 30, 176, 20, 10, 10);
         if (this.menu.targetMachines()) graphics.blit(texture, this.leftPos + 50, this.topPos + 30, 176, 30, 10, 10);
+
+        if (this.menu.textureIndex() == 7) {
+            if (this.menu.mode() == 1) graphics.blit(texture, this.leftPos + 151, this.topPos + 16, 210, 0, 18, 18);
+            if (this.menu.mode() == 2) graphics.blit(texture, this.leftPos + 151, this.topPos + 16, 210, 18, 18, 18);
+        } else if (this.menu.textureIndex() == 8) {
+            if (this.menu.mode() == 1) graphics.blit(texture, this.leftPos + 151, this.topPos + 16, 210, 0, 18, 18);
+        }
+
+        int tallies = this.menu.stattrak();
+        if (tallies >= 36) {
+            graphics.blit(texture, this.leftPos + 77, this.topPos + 50, 176, 120, 63, 6);
+        } else {
+            int steps = (int) Math.ceil(tallies / 5D);
+            for (int s = 0; s < steps; s++) {
+                int m = tallies % 5;
+                if (s < steps - 1 || m == 0) {
+                    graphics.blit(texture, this.leftPos + 77 + 9 * s, this.topPos + 50, 194, 94, 9, 6);
+                } else {
+                    graphics.blit(texture, this.leftPos + 77 + 9 * s, this.topPos + 50, 176, 94, m * 2, 6);
+                }
+            }
+        }
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -130,16 +217,69 @@ public class TurretScreen extends AbstractContainerScreen<TurretMenu> {
         graphics.renderTooltip(this.font, Component.translatable(key, state), mouseX, mouseY);
     }
 
-    /** Original {@code mouseClicked}: the five clickable regions send button ids 0..4. */
+    /** Original {@code GUITurretBase} / zero-arg {@code GUIScreenBase.mouseClicked} order. */
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (button == 0 && this.minecraft != null && this.minecraft.gameMode != null) {
+        if (button != 0) return super.mouseClicked(mouseX, mouseY, button);
+
+        boolean fieldClicked = this.isHovering(10, 65, 50, 14, mouseX, mouseY);
+        if (this.field != null) this.field.setFocused(fieldClicked);
+
+        int count = whitelistCount();
+        if (count > 0 && isHovering(7, 80, 18, 18, mouseX, mouseY)) {
+            this.playPress();
+            this.index--;
+            if (this.index < 0) this.index = count - 1;
+            return true;
+        }
+        if (count > 0 && isHovering(43, 80, 18, 18, mouseX, mouseY)) {
+            this.playPress();
+            this.index++;
+            this.index %= count;
+            return true;
+        }
+        if (isHovering(7, 98, 18, 18, mouseX, mouseY)) {
+            this.playPress();
+            if (this.field == null || this.field.getValue().isEmpty()) return true;
+            if (this.menu.pos() != null) {
+                TurretNetwork.sendControl(this.menu.pos(), this.field.getValue(), -1);
+            }
+            this.field.setValue("");
+            return true;
+        }
+        if (isHovering(43, 98, 18, 18, mouseX, mouseY)) {
+            this.playPress();
+            if (count > 0 && this.menu.pos() != null) {
+                TurretNetwork.sendControl(this.menu.pos(), "", this.index);
+            }
+            return true;
+        }
+
+        if (this.minecraft != null && this.minecraft.gameMode != null) {
             int id = buttonId(mouseX, mouseY);
             if (id >= 0) {
+                this.playPress();
                 this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, id);
                 return true;
             }
         }
+        if (fieldClicked) return true;
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (this.field != null && this.field.isFocused() && keyCode != 256) {
+            this.field.keyPressed(keyCode, scanCode, modifiers);
+            return true;
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override public boolean charTyped(char codePoint, int modifiers) {
+        if (this.field != null && this.field.isFocused()) {
+            this.field.charTyped(codePoint, modifiers);
+            return true;
+        }
+        return super.charTyped(codePoint, modifiers);
     }
 
     private int buttonId(double mouseX, double mouseY) {

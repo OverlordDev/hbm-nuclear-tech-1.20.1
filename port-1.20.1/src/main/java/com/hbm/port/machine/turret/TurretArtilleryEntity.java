@@ -23,11 +23,11 @@ import net.minecraft.world.phys.Vec3;
  * double alignment pass of the original {@code updateEntity} (which re-reads a dead target after
  * aiming, exactly like the 1.7.10 code did).</p>
  *
- * <p>The original class also exposed an {@code IRadarCommandReceiver} and OpenComputers callbacks;
- * neither exists in the port, so radar-designated targets and the OC methods are not available.
- * The target queue is still filled by the port-only {@link #enqueueTarget} used by the tests.</p>
+ * <p>Implements the original radar command receiver ({@link RadarCommandReceiver}) feeding the
+ * target queue through {@link #enqueueTarget}; the OpenComputers callbacks are exposed through
+ * {@link com.hbm.port.api.rtty.ComputerPeripheral}.</p>
  */
-public abstract class TurretArtilleryEntity extends TurretEntity {
+public abstract class TurretArtilleryEntity extends TurretEntity implements RadarCommandReceiver {
     public static final short MODE_ARTILLERY = 0;
     public static final short MODE_CANNON = 1;
     public static final short MODE_MANUAL = 2;
@@ -156,10 +156,20 @@ public abstract class TurretArtilleryEntity extends TurretEntity {
     @Override public int modeIndex() { return this.mode; }
 
     /** {@code TileEntityTurretBaseArtillery.sendCommandPosition}: enqueues the block centre at y. */
+    @Override
     public boolean sendCommandPosition(int x, int y, int z) {
         this.enqueueTarget(x + 0.5D, y, z + 0.5D);
         return true;
     }
+
+    /** {@code TileEntityTurretBaseArtillery.sendCommandEntity}: enqueues the entity position. */
+    @Override
+    public boolean sendCommandEntity(Entity target) {
+        this.enqueueTarget(target.getX(), target.getY(), target.getZ());
+        return true;
+    }
+
+    @Override public String componentName() { return "ntm_artillery"; }
 
     @Override
     public void runRORFunction(String name, String[] params) {

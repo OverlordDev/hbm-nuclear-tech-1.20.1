@@ -17,7 +17,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * entity except creative players, ignoring the four target flags. The original alternated between
  * spawning the bullet and only playing the ejection sound on the other half of its ten tick cycle,
  * so the effective rate is one round per twenty ticks; the port keeps that alternation (the
- * cosmetic half is a no-op) and consumes no ammunition, like the original.</p>
+ * cosmetic half ejects the original p9_fmj casing without firing) and consumes no ammunition,
+ * like the original.</p>
  */
 public class TurretSentryDamagedEntity extends TurretSentryEntity {
 
@@ -54,9 +55,15 @@ public class TurretSentryDamagedEntity extends TurretSentryEntity {
 
         BulletConfig config = Turret2Ammo.SENTRY_DAMAGED;
         if (config != null) {
+            this.cachedCasingConfig = config.casing;
             HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
                     this.worldPosition.getZ(), "turret.sentry_fire", 2.0F, this.shotSide ? 1.0F : 0.75F);
-            if (this.shotSide) this.spawnBullet(config);
+            if (this.shotSide) {
+                this.spawnBullet(config);
+            } else if (this.usesCasings()) {
+                if (this.casingDelay() == 0) this.spawnCasing();
+                else this.casingDelay = this.casingDelay();
+            }
         }
         if (this.shotSide) this.didJustShootLeft = true;
         else this.didJustShootRight = true;

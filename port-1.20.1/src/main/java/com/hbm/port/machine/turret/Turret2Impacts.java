@@ -1,20 +1,29 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.api.fluid.trait.PollutionType;
+import com.hbm.port.block.bomb.multi.BombMultiRegistration;
+import com.hbm.port.block.bomb.multi.ChlorineMistEntity;
+import com.hbm.port.entity.mob.EntityPhosgeneMist;
+import com.hbm.port.entity.mob.MobRegistration;
 import com.hbm.port.nuke.NukeConfig;
 import com.hbm.port.nuke.NukeEffects;
 import com.hbm.port.nuke.NukeExplosion;
 import com.hbm.port.nuke.NukeTorex;
+import com.hbm.port.pollution.PollutionHandler;
 import com.hbm.port.weapon.BulletMK4Entity;
 import com.hbm.port.weapon.LingeringFireEntity;
 import com.hbm.port.weapon.grenade.EntityGrenadeUniversal;
 import com.hbm.port.weapon.grenade.GrenadeExplosion;
 import java.util.List;
+import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
@@ -33,15 +42,14 @@ import net.minecraft.world.phys.Vec3;
  * and approximates {@code World.getBlockDensity} with a visibility ray per node, the same
  * approximation the ported grenade explosion uses.</p>
  *
- * <p>Not ported, documented in {@code merge/turret2/NOTES.md}: {@code EntityMist} (chlorine,
- * phosgene, mustard gas) and {@code ExplosionLarge.spawnShrapnels} do not exist in the port, so the
- * gas shells keep their exact 5 block non-destructive blast and drop the mist, and the phosphorus
- * and thermobaric rounds keep their blast, ignition, lingering fire and mushroom but drop the
- * shrapnel pellet entity. {@code BlockMutatorDebris(block_slag)} has no ported slag block, so block
- * destruction uses the standard allocator without debris. The original
- * {@code standardExplosion} had its {@code setSFX} call commented out, so the standard shells spawn
- * no explosion sound or particle here either; the gas shells keep their vanilla
- * {@code createExplosion}.</p>
+ * <p>The turrets2 slice adds the gas-shell clouds ({@link #gasShell}: chlorine, phosgene and the
+ * new {@code hbm:entity_mustard_mist}), the phosphorus lingering fire/ignition/entity burn and
+ * the exact {@code ExplosionChaos.igniteAllBlocks} loop. Not ported:
+ * {@code ExplosionLarge.spawnShrapnels} (no shrapnel pellet entity) and
+ * {@code BlockMutatorDebris(block_slag)} (no ported slag block), so block destruction uses the
+ * standard allocator without debris. The original {@code standardExplosion} had its
+ * {@code setSFX} call commented out, so the standard shells spawn no explosion sound or particle
+ * here either; the gas shells keep their vanilla {@code createExplosion}.</p>
  */
 public final class Turret2Impacts {
 
@@ -99,12 +107,30 @@ public final class Turret2Impacts {
     /** The {@code LAMBDA_STANDARD_EXPLODE} family: blast plus the original lingering fire. */
     public static void phosphorus(Level level, double x, double y, double z, float size,
             float rangeMod) {
-        standard(level, x, y, z, size, rangeMod, false);
+        phosphorus(level, x, y, z, x, y, z, size, rangeMod, 12, 15D, null);
+    }
+
+    /**
+     * {@code ItemAmmoArty.PHOSPHORUS} / {@code ItemAmmoHIMARS.SMALL_WP}: standard explosion at
+     * {@code hitVec - vec}, block fire at the raw hit block (radius 12 for shells, 17 for pods?
+     * the original passes 12 and 20), a 15/30 block entity fire radius, the lingering phosphorus
+     * fire and fire on every entity in range.
+     */
+    public static void phosphorus(Level level, double explosionX, double explosionY,
+            double explosionZ, double hitX, double hitY, double hitZ, float size, float rangeMod,
+            int igniteRadius, double fireRadius, @Nullable Entity excluded) {
+        standard(level, explosionX, explosionY, explosionZ, size, rangeMod, false);
         if (level.isClientSide) return;
         LingeringFireEntity fire = new LingeringFireEntity(level).setArea(6F, 2F).setDuration(600)
                 .setType(LingeringFireEntity.TYPE_PHOSPHORUS);
-        fire.setPos(x, y, z);
+        fire.setPos(hitX, hitY, hitZ);
         level.addFreshEntity(fire);
+        igniteAllBlocks(level, (int) hitX, (int) hitY, (int) hitZ, igniteRadius);
+        AABB area = new AABB(hitX - fireRadius, hitY - fireRadius, hitZ - fireRadius,
+                hitX + fireRadius, hitY + fireRadius, hitZ + fireRadius);
+        for (Entity entity : level.getEntities(excluded, area, candidate -> candidate != excluded)) {
+            entity.setSecondsOnFire(5);
+        }
     }
 
     /** {@code ExplosionNukeSmall.PARAMS_MEDIUM}: 20 block blast, 55 kill radius, radiation 3. */
@@ -126,6 +152,102 @@ public final class Turret2Impacts {
     public static void gas(Level level, double x, double y, double z) {
         if (level.isClientSide) return;
         level.explode(null, x, y, z, 5F, Level.ExplosionInteraction.NONE);
+    }
+
+    /**
+     * Complete gas-shell impact of {@code ItemAmmoArty.CHLORINE/PHOSGENE/MUSTARD}: the 5 block
+     * non-destructive explosion at {@code hitVec - vec}, the {@code EntityMist} clouds with their
+     * original positions/areas/types and the {@code PollutionHandler} increments at the block hit.
+     */
+    public static void gasShell(Level level, double hitX, double hitY, double hitZ, Vec3 direction,
+            Turret2Ammo.Impact impact, BlockPos blockPos) {
+        if (level.isClientSide) return;
+        double x = hitX - direction.x;
+        double y = hitY - direction.y;
+        double z = hitZ - direction.z;
+        level.explode(null, x, y, z, 5F, Level.ExplosionInteraction.NONE);
+        switch (impact) {
+            case CHLORINE -> {
+                ChlorineMistEntity mist = new ChlorineMistEntity(
+                        BombMultiRegistration.CHLORINE_MIST.get(), level);
+                mist.setArea(15F, 7.5F);
+                mist.setPos(x, y - 3D, z);
+                level.addFreshEntity(mist);
+                PollutionHandler.incrementPollution(level, blockPos.getX(), blockPos.getY(),
+                        blockPos.getZ(), PollutionType.HEAVYMETAL, 5F);
+            }
+            case PHOSGENE -> {
+                for (int i = 0; i < 3; i++) {
+                    EntityPhosgeneMist mist = new EntityPhosgeneMist(
+                            MobRegistration.PHOSGENE_MIST.get(), level);
+                    mist.setArea(15F, 10F);
+                    double mx = x;
+                    double mz = z;
+                    if (i > 0) {
+                        mx += level.random.nextGaussian() * 15D;
+                        mz += level.random.nextGaussian() * 15D;
+                    }
+                    mist.setPos(mx, y - 5D, mz);
+                    level.addFreshEntity(mist);
+                }
+                PollutionHandler.incrementPollution(level, blockPos.getX(), blockPos.getY(),
+                        blockPos.getZ(), PollutionType.HEAVYMETAL, 10F);
+                PollutionHandler.incrementPollution(level, blockPos.getX(), blockPos.getY(),
+                        blockPos.getZ(), PollutionType.POISON, 15F);
+            }
+            case MUSTARD -> {
+                for (int i = 0; i < 5; i++) {
+                    MustardGasMistEntity mist = new MustardGasMistEntity(
+                            Turret2Registration.MUSTARD_MIST.get(), level);
+                    mist.setArea(20F, 10F);
+                    double mx = x;
+                    double mz = z;
+                    if (i > 0) {
+                        mx += level.random.nextGaussian() * 25D;
+                        mz += level.random.nextGaussian() * 25D;
+                    }
+                    mist.setPos(mx, y - 5D, mz);
+                    level.addFreshEntity(mist);
+                }
+                PollutionHandler.incrementPollution(level, blockPos.getX(), blockPos.getY(),
+                        blockPos.getZ(), PollutionType.HEAVYMETAL, 15F);
+                PollutionHandler.incrementPollution(level, blockPos.getX(), blockPos.getY(),
+                        blockPos.getZ(), PollutionType.POISON, 30F);
+            }
+            default -> { }
+        }
+    }
+
+    /**
+     * {@code ExplosionChaos.igniteAllBlocks}: fire in the sphere {@code r^2 / 2} where the block
+     * above the scanned position is air or a snow layer and the scanned block itself is not air.
+     */
+    public static void igniteAllBlocks(Level level, int x, int y, int z, int bound) {
+        if (level.isClientSide) return;
+        int r = bound;
+        int r2 = r * r;
+        int r22 = r2 / 2;
+        for (int xx = -r; xx < r; xx++) {
+            int blockX = xx + x;
+            int xx2 = xx * xx;
+            for (int yy = -r; yy < r; yy++) {
+                int blockY = yy + y;
+                int yy2 = xx2 + yy * yy;
+                for (int zz = -r; zz < r; zz++) {
+                    int blockZ = zz + z;
+                    int zz2 = yy2 + zz * zz;
+                    if (zz2 < r22) {
+                        BlockPos below = new BlockPos(blockX, blockY, blockZ);
+                        BlockPos above = below.above();
+                        BlockState aboveState = level.getBlockState(above);
+                        if ((aboveState.isAir() || aboveState.is(Blocks.SNOW))
+                                && !level.getBlockState(below).isAir()) {
+                            level.setBlockAndUpdate(above, Blocks.FIRE.defaultBlockState());
+                        }
+                    }
+                }
+            }
+        }
     }
 
     /** {@code standardMush}: the RBMMK mushroom particle of the thermobaric pods. */

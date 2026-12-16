@@ -2,19 +2,21 @@ package com.hbm.port.machine.turret;
 
 import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
+import com.hbm.port.weapon.CasingEjector;
 import com.hbm.port.weapon.Guns8Registration;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 /**
  * Port of {@code TileEntityTurretChekhov}: the .50 BMG heavy machine gun.
  *
  * <p>Exact values: elevation 45, max power 10,000, barrel length 3.5, firing inaccuracy 15, a two
  * tick cycle after the original 20 tick spin-up ({@code timer > 20 && timer % 2 == 0}) and base
- * damage 10. The original consumed one .50 BMG round per shot and played the Chekhov fire sound;
- * the casing ejector and the muzzle "largeexplode" particle packet are cosmetic and not ported.</p>
+ * damage 10. It consumes one .50 BMG round per shot, plays the Chekhov fire sound and ejects the
+ * original BMG50 casing; the muzzle "largeexplode" particle packet is not ported.</p>
  */
 public class TurretChekhovEntity extends TurretEntity {
     public static final long MAX_POWER = 10_000L;
@@ -65,6 +67,20 @@ public class TurretChekhovEntity extends TurretEntity {
     /** Original {@code getDelay}. */
     public int getDelay() { return 2; }
 
+    protected static final CasingEjector CASING_EJECTOR = new CasingEjector()
+            .setMotion(-0.8D, 0.8D, 0D).setAngleRange(0.1F, 0.1F);
+
+    @Override public boolean usesCasings() { return true; }
+    @Override protected CasingEjector getEjector() { return CASING_EJECTOR; }
+
+    @Override protected Vec3 getCasingSpawnPos() {
+        Vec3 pos = this.getTurretPos();
+        Vec3 vec = new Vec3(-1.125D, 0.125D, 0.25D)
+                .zRot((float) -this.rotationPitch)
+                .yRot((float) -(this.rotationYaw + Math.PI * 0.5D));
+        return pos.add(vec);
+    }
+
     @Override public void tick() {
         super.tick();
         if (this.level != null && !this.level.isClientSide && this.tPos == null) {
@@ -80,6 +96,7 @@ public class TurretChekhovEntity extends TurretEntity {
         if (this.timer > 20 && this.timer % this.getDelay() == 0) {
             BulletConfig config = this.getFirstConfigLoaded();
             if (config != null) {
+                this.cachedCasingConfig = config.casing;
                 this.spawnBullet(config);
                 this.consumeAmmo(config);
                 HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),

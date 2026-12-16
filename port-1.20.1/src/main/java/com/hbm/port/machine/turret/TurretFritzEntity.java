@@ -78,6 +78,11 @@ public class TurretFritzEntity extends TurretEntity implements IFluidCopiable {
     @Override public double getAcceptableInaccuracy() { return 15D; }
     @Override public float getBaseDamage() { return Guns8Registration.TURRET_FRITZ_DAMAGE; }
 
+    /** {@code TileEntityTurretFritz.getAccessibleSlotsFromSide}: slots 1..8 only. */
+    @Override public int[] getSlotsForFace(net.minecraft.core.Direction side) {
+        return new int[]{1, 2, 3, 4, 5, 6, 7, 8};
+    }
+
     /** {@code FT_Flammable.getHeatEnergy() / 500_000F}, capped at 20 and multiplied by the damage. */
     public float fuelDamage(HbmFluid type) {
         if (type == null || !type.hasTrait(FT_Flammable.class)) return 0F;

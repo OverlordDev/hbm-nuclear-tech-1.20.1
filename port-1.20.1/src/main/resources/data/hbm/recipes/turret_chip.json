@@ -1,0 +1,28 @@
+{
+    "type": "minecraft:crafting_shaped",
+    "pattern": [
+        "WWW",
+        "CPC",
+        "WWW"
+    ],
+    "key": {
+        "W": {
+            "item": "hbm:wire_fine_gold"
+        },
+        "C": {
+            "item": "hbm:circuit_advanced"
+        },
+        "P": [
+            {
+                "item": "hbm:ingot_polymer"
+            },
+            {
+                "item": "hbm:ingot_bakelite"
+            }
+        ]
+    },
+    "result": {
+        "item": "hbm:turret_chip",
+        "count": 1
+    }
+}

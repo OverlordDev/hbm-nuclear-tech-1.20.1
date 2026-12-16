@@ -75,6 +75,8 @@ public class BulletConfig {
     public float breakThreshold = 0F;
     /** Flamethrower impact behaviour of {@code XFactoryFlamer}; {@code NONE} for every other round. */
     public FlamerType flamer = FlamerType.NONE;
+    /** Original {@code BulletConfig.casing}: the spent casing ejected per shot, null when none. */
+    public SpentCasing casing;
 
     public BulletConfig() {
         this.id = CONFIGS.size();
@@ -129,6 +131,11 @@ public class BulletConfig {
     /** Original flamethrower impact pair ({@code onImpact}/{@code onRicochet}). */
     public BulletConfig setFlamer(FlamerType flamer) {
         this.flamer = flamer;
+        return this;
+    }
+    /** Original {@code BulletConfig.setCasing(SpentCasing)}. */
+    public BulletConfig setCasing(SpentCasing casing) {
+        this.casing = casing;
         return this;
     }
 
@@ -292,6 +299,7 @@ public class BulletConfig {
         clone.guidance = this.guidance;
         clone.breakThreshold = this.breakThreshold;
         clone.flamer = this.flamer;
+        clone.casing = this.casing;
         return clone;
     }
 }

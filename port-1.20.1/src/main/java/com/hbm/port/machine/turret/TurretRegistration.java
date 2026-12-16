@@ -10,10 +10,13 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -21,8 +24,9 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 /**
- * Registration of the first turret slice: the six light conventional turrets plus the wrecked
- * Howard.
+ * Registration of the first turret slice: the seven conventional/light turrets, the AI chip
+ * ({@code turret_chip}), the shared turret menu and the CargoShell recipe serializer; the second
+ * turret slice is registered through {@link Turret2Registration}.
  *
  * <p>Original block ids and values: {@code turret_chekhov} (5 / 10), {@code turret_friendly}
  * (5 / 10), {@code turret_jeremy} (5 / 600), {@code turret_richard} (5 / 600), {@code turret_howard}
@@ -31,14 +35,15 @@ import net.minecraftforge.registries.RegistryObject;
  * is mapped to a metal sound, a pickaxe requirement and the original {@code block_steel} /
  * {@code block_rust} textures. All seven share the turret menu.</p>
  *
- * <p>{@code HbmPort} is not modified: {@link TurretModEvents} registers this class from the mod
- * event bus, the same pattern the boiler slice uses.</p>
+ * <p>{@code HbmPort} is not modified: {@code HbmPort} already calls
+ * {@link #register(IEventBus)} on the mod event bus.</p>
  */
 public final class TurretRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES = DeferredRegister.create(ForgeRegistries.BLOCK_ENTITY_TYPES, HbmPort.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(ForgeRegistries.MENU_TYPES, HbmPort.MOD_ID);
+    private static final DeferredRegister<RecipeSerializer<?>> RECIPE_SERIALIZERS = DeferredRegister.create(ForgeRegistries.RECIPE_SERIALIZERS, HbmPort.MOD_ID);
     private static final List<RegistryObject<Item>> CREATIVE_ITEMS = new ArrayList<>();
 
     /* ------------------------------------------------------------------ blocks */
@@ -84,7 +89,17 @@ public final class TurretRegistration {
 
     /** One shared menu; the screen picks the original GUI texture from the synced turret id. */
     public static final RegistryObject<MenuType<TurretMenu>> TURRET_MENU = MENUS.register("turret",
-            () -> new MenuType<>(TurretMenu::new, FeatureFlags.DEFAULT_FLAGS));
+            () -> IForgeMenuType.create((id, inventory, buffer) -> new TurretMenu(id, inventory, buffer)));
+
+    /** Original CargoShellCraftingHandler serializer. */
+    public static final RegistryObject<RecipeSerializer<?>> CARGO_SHELL_RECIPE = RECIPE_SERIALIZERS.register(
+            "cargo_shell", () -> new SimpleCraftingRecipeSerializer<>(CargoShellRecipe::new));
+
+    /* ------------------------------------------------------------------ AI chip */
+
+    /** Original {@code ModItems.turret_chip}: {@code new ItemTurretChip()} stack size 1. */
+    public static final RegistryObject<Item> TURRET_CHIP = ITEMS.register("turret_chip",
+            () -> new ItemTurretChip(new Item.Properties().stacksTo(1)));
 
     /* ------------------------------------------------------------------ .50 BMG ammo */
 
@@ -93,6 +108,10 @@ public final class TurretRegistration {
     public static final RegistryObject<Item> AMMO_BMG50_JHP = ammo("ammo_bmg50_jhp", TurretAmmo.BMG50_JHP);
     public static final RegistryObject<Item> AMMO_BMG50_AP = ammo("ammo_bmg50_ap", TurretAmmo.BMG50_AP);
     public static final RegistryObject<Item> AMMO_BMG50_DU = ammo("ammo_bmg50_du", TurretAmmo.BMG50_DU);
+
+    static {
+        CREATIVE_ITEMS.add(TURRET_CHIP);
+    }
 
     private static RegistryObject<Block> turret(String name, float resistance,
             TurretBaseBlock.EntityFactory factory, boolean hasGui) {
@@ -132,6 +151,8 @@ public final class TurretRegistration {
         ITEMS.register(modBus);
         BLOCK_ENTITIES.register(modBus);
         MENUS.register(modBus);
+        RECIPE_SERIALIZERS.register(modBus);
+        TurretNetwork.register();
         modBus.addListener(TurretRegistration::addCreativeItems);
         Turret2Registration.register(modBus);
     }

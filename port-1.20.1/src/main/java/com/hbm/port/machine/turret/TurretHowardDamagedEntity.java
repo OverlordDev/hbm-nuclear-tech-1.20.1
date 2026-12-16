@@ -49,6 +49,8 @@ public class TurretHowardDamagedEntity extends TurretHowardEntity {
         HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
                 this.worldPosition.getZ(), "turret.howard_fire", 4.0F,
                 0.7F + this.level.random.nextFloat() * 0.3F);
+        this.cachedCasingConfig = TurretAmmo.CASING_DGK;
+        this.spawnCasing();
         if (this.level.random.nextInt(100) + 1 <= HbmConfig.ciwsAccuracy() * 0.5 && this.target != null) {
             this.attackIgnoreIFrame(this.target, this.level.damageSources().generic(),
                     this.getBaseDamage() + this.level.random.nextInt(2));

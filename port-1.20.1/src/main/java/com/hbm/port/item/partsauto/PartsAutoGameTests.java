@@ -166,12 +166,12 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void assemblyRecipesUnblocked(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 547) {
-            helper.fail("Expected 547 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 557) {
+            helper.fail("Expected 557 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 544) {
-            helper.fail("Expected 544 plate-pool available recipes, got "
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 554) {
+            helper.fail("Expected 554 plate-pool available recipes, got "
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size());
             return;
         }
@@ -277,7 +277,8 @@ public class PartsAutoGameTests {
 
     @GameTest(template = "empty", batch = "parts1")
     public static void stillBlockedRecipesStayAbsent(GameTestHelper helper) {
-        for (String name : new String[]{"turret_chekhov", "machine_fel", "satellite_precision_laser", "satellite_death_ray",
+        // ass.turret_chekhov and the other turret-family assemblies are ported by turrets2.
+        for (String name : new String[]{"machine_fel", "satellite_precision_laser", "satellite_death_ray",
                 "satellite_detector", "satellite_xenium_resonator", "satellite_miner_astro", "satellite_miner_lunar",
                 "satellite_science_assembler", "machine_tracking_radar"}) {
             if (helper.getLevel().getRecipeManager().byKey(id("assembly/" + name)).isPresent()) {

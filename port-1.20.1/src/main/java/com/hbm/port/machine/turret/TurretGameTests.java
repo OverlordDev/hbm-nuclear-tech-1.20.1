@@ -89,8 +89,8 @@ public class TurretGameTests {
                 helper.fail(ids[i] + " block entity type has the wrong id"); return;
             }
         }
-        if (TurretRegistration.creativeItems().size() != 12) {
-            helper.fail("Expected seven turret items and five .50 BMG ammo items"); return;
+        if (TurretRegistration.creativeItems().size() != 13) {
+            helper.fail("Expected seven turret items, the AI chip and five .50 BMG ammo items"); return;
         }
         if (!TurretRegistration.TURRET_MENU.isPresent()) { helper.fail("Turret menu is not registered"); return; }
         helper.succeed();

@@ -261,8 +261,8 @@ public class Recipes2bGameTests {
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        pass &= check(helper, AssemblyRecipes.all(helper.getLevel()).size() == 547 && available.size() == 544
-                && copper == 477, "assembly counts/index are not 547/544/477");
+        pass &= check(helper, AssemblyRecipes.all(helper.getLevel()).size() == 557 && available.size() == 554
+                && copper == 477, "assembly counts/index are not 557/554/477");
         if (pass) helper.succeed();
     }
 

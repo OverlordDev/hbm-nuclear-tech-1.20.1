@@ -26,8 +26,8 @@ import net.minecraft.world.phys.Vec3;
  *
  * <p>The shell is a real {@link ArtilleryShellEntity} at the muzzle with the original velocity and
  * the int-cast target coordinates; the whistle flag is set outside cannon mode. Ammunition is the
- * twelve {@code ammo_arty} shells, scanned in slot order. Casings, the muzzle particle packet and
- * the fire sound are not ported.</p>
+ * twelve {@code ammo_arty} shells, scanned in slot order. The casing composeEffect payload
+ * (7 tick delay) and the fire sound are ported; the muzzle particle packet is not.</p>
  */
 public class TurretArtyEntity extends TurretArtilleryEntity {
     public static final long MAX_POWER = 100_000L;
@@ -154,6 +154,8 @@ public class TurretArtyEntity extends TurretArtilleryEntity {
 
         ItemStack loaded = this.getShellLoaded();
         if (loaded != null) {
+            Shell shell = Turret2Ammo.shellOf(loaded.getItem());
+            this.cachedCasingConfig = shell == null ? null : shell.casing;
             this.spawnShell(loaded);
             this.consumeAmmoItem(loaded.getItem());
             HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
@@ -184,7 +186,64 @@ public class TurretArtyEntity extends TurretArtilleryEntity {
         if (this.mode != MODE_CANNON) projectile.setWhistle(true);
         this.didJustShoot = true;
         this.level.addFreshEntity(projectile);
+        this.casingDelay = this.casingDelay();
         return projectile;
+    }
+
+    @Override public int casingDelay() { return 7; }
+
+    /** Original {@code TileEntityTurretArty.updateEntity} casing tail: one tick countdown then eject. */
+    @Override public void tick() {
+        super.tick();
+        if (this.level == null || this.level.isClientSide) return;
+        if (this.casingDelay > 0) this.casingDelay--;
+        else this.spawnCasing();
+    }
+
+    @Override protected void spawnCasing() {
+        if (this.cachedCasingConfig == null || this.level == null) return;
+        Vec3 spawn = this.getCasingSpawnPos();
+        float yaw = (float) Math.toDegrees(this.rotationYaw);
+        float pitch = (float) -Math.toDegrees(this.rotationPitch);
+        TurretCasings.composeEffect(this.level, spawn.x, spawn.y, spawn.z, yaw, pitch,
+                -0.6D, 0.3D, 0D, 0.01D, this.level.random.nextFloat() * 20F - 10F, 0F,
+                this.cachedCasingConfig.getName(), true, 200, 1D, 20);
+        this.cachedCasingConfig = null;
+    }
+
+    @Override public String[] methods() {
+        return new String[]{"setActive", "isActive", "getEnergyInfo", "getWhitelisted",
+                "addWhitelist", "removeWhitelist", "setTargeting", "getTargeting", "hasTarget",
+                "getAngle", "isAligned", "getCurrentTarget", "getTargetDistance", "addCoords"};
+    }
+
+    @Override
+    public Object[] invoke(String method, com.hbm.port.api.rtty.ComputerPeripheral.Arguments args) throws Exception {
+        switch (method) {
+            case "getCurrentTarget": {
+                Vec3 first = this.targetQueue.get(0);
+                return new Object[]{first.x, first.y, first.z};
+            }
+            case "getTargetDistance":
+                return new Object[]{Math.sqrt(Math.pow(this.worldPosition.getX() - args.checkDouble(0), 2D)
+                        + Math.pow(this.worldPosition.getY() - args.checkDouble(1), 2D)
+                        + Math.pow(this.worldPosition.getZ() - args.checkDouble(2), 2D))};
+            case "addCoords": {
+                this.mode = MODE_MANUAL;
+                double x = args.checkDouble(0);
+                double y = args.checkDouble(1);
+                double z = args.checkDouble(2);
+                if (Math.sqrt(Math.pow(this.worldPosition.getX() - x, 2D)
+                        + Math.pow(this.worldPosition.getY() - y, 2D)
+                        + Math.pow(this.worldPosition.getZ() - z, 2D)) >= this.getDecetorRange()) {
+                    return new Object[]{false};
+                }
+                this.targetQueue.add(new Vec3(x, y, z));
+                return new Object[]{true};
+            }
+            default:
+                return super.invoke(method, args);
+        }
     }
 
     @Override protected void loadTurret(CompoundTag tag) { this.mode = tag.getShort("mode"); }

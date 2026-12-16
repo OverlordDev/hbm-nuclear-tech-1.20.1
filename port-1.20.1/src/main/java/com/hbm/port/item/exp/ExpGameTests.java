@@ -147,8 +147,8 @@ public class ExpGameTests {
             helper.fail("ass.explosivelenses1 does not carry the original values"); return;
         }
         List<AssemblyRecipe> available = AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES);
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 547 || available.size() != 544) {
-            helper.fail("Assembly counts are not 547/544"); return;
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 557 || available.size() != 554) {
+            helper.fail("Assembly counts are not 557/554"); return;
         }
         int copper = -1;
         for (int i = 0; i < available.size(); i++) {
