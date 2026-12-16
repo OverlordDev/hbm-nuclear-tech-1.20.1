@@ -437,7 +437,9 @@ public class FxGameTests {
                     if (!fragment.get(key).isJsonPrimitive() || fragment.get(key).getAsString().isBlank()) {
                         h.fail("Blank lang key " + key + " in " + code); return;
                     }
-                    if (existing.has(key)) { h.fail("Lang fragment repeats existing key " + key + " in " + code); return; }
+                    if (!existing.has(key) || !existing.get(key).getAsString().equals(fragment.get(key).getAsString())) {
+                        h.fail("Lang " + code + " merged file does not match fragment for " + key); return;
+                    }
                 }
             } catch (IOException e) { h.fail("Lang fragment read failed: " + code); return; }
         }
@@ -642,8 +644,8 @@ public class FxGameTests {
         }
         List<AssemblyRecipe> assembly = AssemblyRecipes.all(level);
         List<AssemblyRecipe> available = AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES);
-        if (assembly.size() != 560 || available.size() != 557) {
-            h.fail("Assembly counts are " + assembly.size() + "/" + available.size() + " instead of 560/557"); return;
+        if (assembly.size() != 561 || available.size() != 558) {
+            h.fail("Assembly counts are " + assembly.size() + "/" + available.size() + " instead of 561/558"); return;
         }
         int copper = -1;
         for (int i = 0; i < available.size(); i++) {
