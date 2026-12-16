@@ -4297,5 +4297,12 @@
   "upgrade.gui.effectiveness": "* §a效率§r：叠加至%s级",
   "upgrade.gui.overdrive": "* §7超速传动§r：叠加至%s级",
   "upgrade.gui.power": "* §9节能§r：叠加至%s级",
-  "upgrade.gui.speed": "* §4速度§r：叠加至%s级"
+  "upgrade.gui.speed": "* §4速度§r：叠加至%s级",
+  "item.hbm.ingot_euphemium": "Ep锭",
+  "item.hbm.nugget_euphemium": "Ep粒",
+  "item.hbm.ingot_schraranium": "低丰度Sa326锭",
+  "item.hbm.ingot_u238m2": "亚稳铀238-2锭",
+  "item.hbm.schrabidium_hammer": "Sa326锤",
+  "item.hbm.nuclear_waste_vitrified": "玻璃化核废料",
+  "item.hbm.ash_fullerene": "富勒烯"
 }

@@ -4298,5 +4298,12 @@
   "upgrade.gui.effectiveness": "* §aEficiência§r: Acumula até o nível %s",
   "upgrade.gui.overdrive": "* §7Sobrecarga§r: Acumula até o nível %s",
   "upgrade.gui.power": "* §9Economia de Energia§r: Acumula até o nível %s",
-  "upgrade.gui.speed": "* §4Velocidade§r: Acumula até o nível %s"
+  "upgrade.gui.speed": "* §4Velocidade§r: Acumula até o nível %s",
+  "item.hbm.ingot_euphemium": "Lingote de Eufêmio",
+  "item.hbm.nugget_euphemium": "Pepita de Eufêmio",
+  "item.hbm.ingot_schraranium": "Lingote de Schrarânio",
+  "item.hbm.ingot_u238m2": "Lingote de Urânio-238M2 Metaestável",
+  "item.hbm.schrabidium_hammer": "Martelo de Schrabídio",
+  "item.hbm.nuclear_waste_vitrified": "Resíduo Nuclear Vitrificado",
+  "item.hbm.ash_fullerene": "Fulereno"
 }

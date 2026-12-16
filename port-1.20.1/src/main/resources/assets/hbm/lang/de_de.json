@@ -4297,5 +4297,12 @@
   "upgrade.gui.effectiveness": " * §aEffectiveness§r: Stacks to level %s",
   "upgrade.gui.overdrive": " * §7Overdrive§r: Stacks to level %s",
   "upgrade.gui.power": " * §9Power-Saving§r: Stacks to level %s",
-  "upgrade.gui.speed": " * §4Speed§r: Stacks to level %s"
+  "upgrade.gui.speed": " * §4Speed§r: Stacks to level %s",
+  "item.hbm.ingot_euphemium": "Euphemiumbarren",
+  "item.hbm.nugget_euphemium": "Euphemiumnugget",
+  "item.hbm.ingot_schraranium": "Schraraniumbarren",
+  "item.hbm.ingot_u238m2": "Metastabiler Uran-238M2-Barren",
+  "item.hbm.schrabidium_hammer": "Schrabidiumhammer",
+  "item.hbm.nuclear_waste_vitrified": "Vitrifizierter Atommüll",
+  "item.hbm.ash_fullerene": "Fulleren"
 }

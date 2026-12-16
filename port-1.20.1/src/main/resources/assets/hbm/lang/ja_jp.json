@@ -4297,5 +4297,12 @@
   "upgrade.gui.effectiveness": " * §a効率§r：積み重ね最大レベル %s",
   "upgrade.gui.overdrive": " * §7オーバードライブ§r：積み重ね最大レベル %s",
   "upgrade.gui.power": " * §9消費電力削減§r：積み重ね最大レベル %s",
-  "upgrade.gui.speed": " * §4速度向上§r：積み重ね最大レベル %s"
+  "upgrade.gui.speed": " * §4速度向上§r：積み重ね最大レベル %s",
+  "item.hbm.ingot_euphemium": "ユーフェミウムインゴット",
+  "item.hbm.nugget_euphemium": "ユーフェミウム塊",
+  "item.hbm.ingot_schraranium": "シュララニウムインゴット",
+  "item.hbm.ingot_u238m2": "準安定ウラン238M2インゴット",
+  "item.hbm.schrabidium_hammer": "シュラビジウムのハンマー",
+  "item.hbm.nuclear_waste_vitrified": "ガラス化した放射性廃棄物",
+  "item.hbm.ash_fullerene": "フラーレン"
 }

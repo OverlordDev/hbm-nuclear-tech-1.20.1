@@ -12,10 +12,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -36,12 +32,8 @@ import net.minecraftforge.registries.RegistryObject;
  * texture is the original {@code powder_ash.fullerene.png}). All other stack
  * sizes are the original default of 64.
  *
- * <p>Guarded {@link #register(IEventBus)} plus the
- * {@code @Mod.EventBusSubscriber} self-registration, so this isolated worktree
- * needs no {@code HbmPort} edit; the merge call to
- * {@code OreProc2Registration.register(modBus)} is a no-op next to it.</p>
+ * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class OreProc2Registration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
@@ -61,12 +53,6 @@ public final class OreProc2Registration {
 
     private static void registerPlain(String id, Item.Properties properties) {
         ITEM_MAP.put(id, ITEMS.register(id, () -> new Item(properties)));
-    }
-
-    /** Self-registration for this isolated worktree; the merge call is covered by the guard. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     /** Registers the oreproc2 items on the mod bus. Safe to call more than once. */

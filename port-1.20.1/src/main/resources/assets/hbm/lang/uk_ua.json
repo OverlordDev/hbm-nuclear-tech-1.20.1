@@ -4297,5 +4297,12 @@
   "upgrade.gui.effectiveness": " * §aЕфективність§r: Складається до %s рівнів",
   "upgrade.gui.overdrive": " * §7Перевантаження§r: Складається до %s рівнів",
   "upgrade.gui.power": " * §9Енергозбереження§r: Складається до %s рівнів",
-  "upgrade.gui.speed": " * §4Швидкість§r: Складається до %s рівнів"
+  "upgrade.gui.speed": " * §4Швидкість§r: Складається до %s рівнів",
+  "item.hbm.ingot_euphemium": "Евфемієвий зливок",
+  "item.hbm.nugget_euphemium": "Евфемієвий самородок",
+  "item.hbm.ingot_schraranium": "Шраранієвий зливок",
+  "item.hbm.ingot_u238m2": "Зливок метастабільного урану-238М2",
+  "item.hbm.schrabidium_hammer": "Шрабідієвий молот",
+  "item.hbm.nuclear_waste_vitrified": "Заскловані ядерні відходи",
+  "item.hbm.ash_fullerene": "Фулерен"
 }

@@ -4297,5 +4297,12 @@
   "upgrade.gui.effectiveness": " * §aЭффективность§r: Стакается до %s уровней",
   "upgrade.gui.overdrive": " * §7Перегруз§r: Стакается до %s уровней",
   "upgrade.gui.power": " * §9Энергосбережение§r: Стакается до %s уровней",
-  "upgrade.gui.speed": " * §4Скорость§r: Стакается до %s уровней"
+  "upgrade.gui.speed": " * §4Скорость§r: Стакается до %s уровней",
+  "item.hbm.ingot_euphemium": "Эвфемиевый слиток",
+  "item.hbm.nugget_euphemium": "Эвфемиевый самородок",
+  "item.hbm.ingot_schraranium": "Шрараниевый слиток",
+  "item.hbm.ingot_u238m2": "Слиток метастабильного урана-238M2",
+  "item.hbm.schrabidium_hammer": "Шрабидиевый молот",
+  "item.hbm.nuclear_waste_vitrified": "Остеклованные ядерные отходы",
+  "item.hbm.ash_fullerene": "Фуллерен"
 }
