@@ -39,7 +39,10 @@ import net.minecraft.world.phys.BlockHitResult;
  *
  * <p>Material.iron, hardness 5, resistance 60, {@code block_steel} texture, no TESR. The original
  * {@code getRenderBoundingBox} and {@code getMaxRenderDistanceSquared} only served the TESR and
- * are not needed.</p>
+ * are not needed. In {@code dummyable3} the shells sit on the shared dummyable layer
+ * ({@code IDummyPart} + orphan/redstone forwarding + facing-aware dismantle); the footprint
+ * stays a multi-box union owned by {@link IcfStructureLayout}, so the core does not implement
+ * the single-box {@code IMultiblock} contract.</p>
  */
 public class IcfReactorBlock extends BaseEntityBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -133,7 +136,7 @@ public class IcfReactorBlock extends BaseEntityBlock {
             }
             if (!level.isClientSide) {
                 if (level.getBlockEntity(pos) instanceof IcfReactorEntity reactor) Containers.dropContents(level, pos, reactor);
-                IcfStructureLayout.dismantle(level, pos, false);
+                IcfStructureLayout.dismantle(level, pos, false, state.getValue(FACING));
             }
             super.onRemove(state, level, pos, next, moving);
         }

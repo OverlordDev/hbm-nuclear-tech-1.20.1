@@ -469,8 +469,12 @@ public class SatelliteGameTests {
         if (!(helper.getLevel().getBlockEntity(screenPos) instanceof RadarScreenEntity screen)) {
             helper.fail("Radar screen was not created"); return;
         }
-        if (!(helper.getLevel().getBlockEntity(screenPos.above()) instanceof SatellitePartEntity)) {
-            helper.fail("The radar screen shell is missing"); return;
+        // dummyable3: screen dummies carry no tile entity in the original (only the core does);
+        // the shell resolves its core from block state instead.
+        if (!helper.getLevel().getBlockState(screenPos.above()).is(SatelliteRegistration.SATELLITE_PART.get())
+                || helper.getLevel().getBlockEntity(screenPos.above()) != null
+                || !SatellitePartBlock.core(screenPos.above(), helper.getLevel().getBlockState(screenPos.above())).equals(screenPos)) {
+            helper.fail("The radar screen shell is missing or malformed"); return;
         }
 
         radar.setItem(RadarEntity.SLOT_LINKER, linkedStack(screenPos));

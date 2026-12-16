@@ -1,5 +1,7 @@
 package com.hbm.port.machine.fusion;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import javax.annotation.Nullable;
@@ -36,9 +38,25 @@ import net.minecraft.world.phys.BlockHitResult;
  * inside a completed {@code fusion_component} shell converts the components into the assembled
  * vessel once every layout cell matches its component metadata (see
  * {@link FusionStructCoreEntity}).</p>
+ *
+ * <p>Migrated to the shared dummyable layer in {@code dummyable3}: the core implements
+ * {@link IMultiblock} with the original bounding {@code getDimensions() {4, 0, 7, 7, 7, 7}} and
+ * {@code getOffset() 7} (the sparse layout itself stays owned by {@link FusionLayout}, like the
+ * multi-box unions of dummyable2), placement moves the core seven cells behind the clicked
+ * anchor, and the visible variant shells implement {@code IDummyPart} with the original
+ * {@code makeExtra} port cells. The layout is symmetric under 90 degree rotations, so the
+ * rotated port set coincides with the authored one for every facing.</p>
  */
-public class FusionTorusBlock extends BaseEntityBlock {
+public class FusionTorusBlock extends BaseEntityBlock implements IMultiblock {
+    /** Original bounding {@code getDimensions()} with {@code getOffset() 7}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{4, 0, 7, 7, 7, 7}, 7);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return FusionRegistration.FUSION_TORUS_PART.get(); }
+
     private static final Set<BlockPos> DISMANTLING = ConcurrentHashMap.newKeySet();
+    /** Set while {@link #buildShell} replaces cells, so replaced blocks do not dismantle. */
+    private static final ThreadLocal<Boolean> BUILDING = ThreadLocal.withInitial(() -> Boolean.FALSE);
 
     public FusionTorusBlock(Properties properties) {
         super(properties);
@@ -52,7 +70,9 @@ public class FusionTorusBlock extends BaseEntityBlock {
     @Override
     @Nullable
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return canPlace(context.getLevel(), context.getClickedPos()) ? defaultBlockState() : null;
+        Direction facing = context.getHorizontalDirection().getOpposite();
+        BlockPos core = SHAPE.coreFromAnchor(context.getClickedPos(), facing);
+        return canPlace(context.getLevel(), core) ? defaultBlockState() : null;
     }
 
     @Override
@@ -68,8 +88,19 @@ public class FusionTorusBlock extends BaseEntityBlock {
     }
 
     @Override
-    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
-        if (!level.isClientSide) buildShell(level, pos);
+    public void setPlacedBy(Level level, BlockPos anchor, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
+        if (level.isClientSide) return;
+        Direction facing = placer == null ? Direction.SOUTH : MultiblockShape.placementFacing(placer.getYRot());
+        BlockPos core = SHAPE.coreFromAnchor(anchor, facing);
+        boolean previous = BUILDING.get();
+        BUILDING.set(Boolean.TRUE);
+        try {
+            if (!core.equals(anchor)) level.removeBlock(anchor, false);
+            level.setBlock(core, state, 3);
+        } finally {
+            BUILDING.set(previous);
+        }
+        buildShell(level, core);
     }
 
     @Override
@@ -82,7 +113,7 @@ public class FusionTorusBlock extends BaseEntityBlock {
     @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (!state.is(next.getBlock())) {
-            if (!level.isClientSide) {
+            if (!BUILDING.get() && !level.isClientSide) {
                 if (level.getBlockEntity(pos) instanceof FusionTorusEntity torus) {
                     net.minecraft.world.Containers.dropContents(level, pos, torus);
                 }
@@ -113,6 +144,9 @@ public class FusionTorusBlock extends BaseEntityBlock {
 
     /** {@code MachineFusionTorus.fillSpace}: convert the free layout volume into vessel parts. */
     public static void buildShell(Level level, BlockPos core) {
+        boolean previous = BUILDING.get();
+        BUILDING.set(Boolean.TRUE);
+        try {
         for (int dy = 0; dy < FusionLayout.HEIGHT; dy++) {
             for (int dx = -FusionLayout.RADIUS; dx <= FusionLayout.RADIUS; dx++) {
                 for (int dz = -FusionLayout.RADIUS; dz <= FusionLayout.RADIUS; dz++) {
@@ -128,6 +162,9 @@ public class FusionTorusBlock extends BaseEntityBlock {
                     level.setBlock(core.offset(dx, dy, dz), part, Block.UPDATE_ALL);
                 }
             }
+        }
+        } finally {
+            BUILDING.set(previous);
         }
     }
 

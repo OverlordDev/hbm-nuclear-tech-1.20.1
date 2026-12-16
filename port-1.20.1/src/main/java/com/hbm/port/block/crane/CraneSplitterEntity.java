@@ -105,6 +105,20 @@ public class CraneSplitterEntity extends CraneBlockEntity {
         return facing.getAxis().isHorizontal() ? facing.getClockWise() : Direction.EAST;
     }
 
+    /** Original {@code onScrew} by cell: the core cell edits the left ratio, the dummy the right. */
+    public boolean adjustRatioCell(Level level, Player player, com.hbm.port.material.tool.special.SpecialToolType tool, boolean rightCell) {
+        if (tool != com.hbm.port.material.tool.special.SpecialToolType.SCREWDRIVER) return false;
+        if (level.isClientSide) return true;
+        int adjust = player.isShiftKeyDown() ? -1 : 1;
+        if (rightCell) {
+            this.rightRatio = (byte) Mth.clamp(this.rightRatio + adjust, MIN_RATIO, MAX_RATIO);
+        } else {
+            this.leftRatio = (byte) Mth.clamp(this.leftRatio + adjust, MIN_RATIO, MAX_RATIO);
+        }
+        setChanged();
+        return true;
+    }
+
     /** The original {@code onScrew}: core (front) edits the left ratio, the dummy (back) the right. */
     public boolean adjustRatio(Level level, Player player, Direction side, com.hbm.port.material.tool.special.SpecialToolType tool) {
         if (tool != com.hbm.port.material.tool.special.SpecialToolType.SCREWDRIVER) return false;

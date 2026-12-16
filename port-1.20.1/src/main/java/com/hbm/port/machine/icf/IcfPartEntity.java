@@ -1,35 +1,35 @@
 package com.hbm.port.machine.icf;
 
 import com.hbm.port.api.fluid.IFluidUser;
-import com.hbm.port.fluid.IFluidProxy;
+import com.hbm.port.block.multiblock.DummyProxyEntity;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
  * One of the five reactor port cells, the 1.20 counterpart of the original
  * {@code TileEntityProxyCombo().inventory().fluid()} dummy created for metadata 6 and above.
  *
- * <p>Fluid participation resolves to the core through {@link IFluidProxy}; the inventory half
- * forwards the core's {@link WorldlyContainer} so hoppers can feed the five pellet inputs and pull
- * the five depleted outputs through any port, exactly like the original inventory proxy.</p>
+ * <p>Fluid participation resolves to the core through the shared proxy layer; the inventory
+ * half forwards the core's {@link WorldlyContainer} so hoppers can feed the five pellet inputs
+ * and pull the five depleted outputs through any port, exactly like the original inventory
+ * proxy. Migrated to {@link DummyProxyEntity} in {@code dummyable3} with the original
+ * inventory+fluid flags; the {@code WorldlyContainer} forwarding is kept because hoppers
+ * address the port cell through that interface.</p>
  */
-public class IcfPartEntity extends BlockEntity implements IFluidProxy, WorldlyContainer {
+public class IcfPartEntity extends DummyProxyEntity implements WorldlyContainer {
     public IcfPartEntity(BlockPos pos, BlockState state) {
         super(IcfRegistration.ICF_PART_ENTITY.get(), pos, state);
+        this.inventory().fluid();
     }
 
     @Nullable
     public IcfReactorEntity core() {
-        if (this.level == null) return null;
-        BlockPos core = IcfPartBlock.core(this.worldPosition, this.getBlockState());
-        if (!this.level.hasChunkAt(core)) return null;
-        return this.level.getBlockEntity(core) instanceof IcfReactorEntity reactor ? reactor : null;
+        return this.getTE() instanceof IcfReactorEntity reactor ? reactor : null;
     }
 
     @Override

@@ -1,5 +1,7 @@
 package com.hbm.port.block.powergen2;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -30,9 +32,33 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraftforge.network.NetworkHooks;
 
-final class MachineBlock extends BaseEntityBlock {
+/**
+ * Core block of the powergen2 dummyable family (steam engine, stirling variants, gas turbine,
+ * heatex). Migrated to the shared dummyable layer in {@code dummyable3}: {@link IMultiblock}
+ * carries each kind's exact original dimensions/offset - the gas turbine is
+ * {@code MachineTurbineGas} with {@code {2, 0, 1, 1, 4, 5}}, offset 1, a port block does
+ * exist port-side after all - while placement, the per-cell port masks and dismantling keep
+ * the slice's own logic.
+ */
+final class MachineBlock extends BaseEntityBlock implements IMultiblock {
     static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     final Machine kind;
+
+    private static final MultiblockShape STEAM_SHAPE = new MultiblockShape(new int[]{1, 0, 5, 1, 1, 1}, 1);
+    private static final MultiblockShape STIRLING_SHAPE = new MultiblockShape(new int[]{1, 0, 1, 1, 1, 1}, 1);
+    private static final MultiblockShape GAS_SHAPE = new MultiblockShape(new int[]{2, 0, 1, 1, 4, 5}, 1);
+    private static final MultiblockShape HEATER_SHAPE = new MultiblockShape(new int[]{0, 0, 1, 1, 1, 1}, 1);
+
+    @Override public MultiblockShape shape() {
+        return switch (this.kind) {
+            case STEAM -> STEAM_SHAPE;
+            case GAS -> GAS_SHAPE;
+            case HEATER -> HEATER_SHAPE;
+            default -> STIRLING_SHAPE;
+        };
+    }
+
+    @Override public Block dummyBlock() { return Powergen2Registration.PART.get(); }
 
     static Properties properties() {
         return Properties.of().strength(5, 10).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops();

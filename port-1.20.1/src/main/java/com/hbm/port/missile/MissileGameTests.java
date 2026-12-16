@@ -310,9 +310,13 @@ public class MissileGameTests {
         for (int i = 0; i < LaunchPadPartBlock.DX.length; i++) {
             BlockPos part = LaunchPadPartBlock.part(core, i);
             BlockState state = helper.getLevel().getBlockState(part);
+            // dummyable3: only the four corner makeExtra cells carry a proxy entity, like the
+            // original; the edge cells have none.
+            boolean corner = LaunchPadPartBlock.CORNERS.contains(i);
+            boolean hasProxy = helper.getLevel().getBlockEntity(part) instanceof LaunchPadPartEntity;
             if (!state.is(MissileRegistration.LAUNCH_PAD_PART.get())
                     || state.getValue(LaunchPadPartBlock.PART) != i
-                    || !(helper.getLevel().getBlockEntity(part) instanceof LaunchPadPartEntity)) {
+                    || hasProxy != corner) {
                 helper.fail("Pad part " + i + " is missing or malformed"); return;
             }
         }
@@ -412,8 +416,10 @@ public class MissileGameTests {
         }
         BlockState state = MissileRegistration.LAUNCH_PAD.get().defaultBlockState()
                 .setValue(LaunchPadBlock.FACING, Direction.SOUTH);
-        level.setBlockAndUpdate(core, state);
-        ((LaunchPadBlock) state.getBlock()).setPlacedBy(level, core, state, null, ItemStack.EMPTY);
+        // dummyable3: setPlacedBy takes the clicked anchor; the core sits one cell behind it.
+        BlockPos anchor = core.relative(Direction.SOUTH, LaunchPadBlock.SHAPE.offset());
+        level.setBlockAndUpdate(anchor, state);
+        ((LaunchPadBlock) state.getBlock()).setPlacedBy(level, anchor, state, null, ItemStack.EMPTY);
         return level.getBlockEntity(core) instanceof LaunchPadEntity pad ? pad : null;
     }
 

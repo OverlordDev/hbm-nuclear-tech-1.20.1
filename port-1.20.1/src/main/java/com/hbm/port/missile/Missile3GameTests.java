@@ -505,8 +505,10 @@ public class Missile3GameTests {
         }
         BlockState state = Missile3Registration.LAUNCH_PAD_LARGE.get().defaultBlockState()
                 .setValue(LaunchPadLargeBlock.FACING, Direction.SOUTH);
-        level.setBlockAndUpdate(core, state);
-        ((LaunchPadLargeBlock) state.getBlock()).setPlacedBy(level, core, state, null, ItemStack.EMPTY);
+        // dummyable3: setPlacedBy takes the clicked anchor; the core sits four cells behind it.
+        BlockPos anchor = core.relative(Direction.SOUTH, LaunchPadLargeBlock.SHAPE.offset());
+        level.setBlockAndUpdate(anchor, state);
+        ((LaunchPadLargeBlock) state.getBlock()).setPlacedBy(level, anchor, state, null, ItemStack.EMPTY);
         return level.getBlockEntity(core) instanceof LaunchPadLargeEntity pad ? pad : null;
     }
 
@@ -520,8 +522,9 @@ public class Missile3GameTests {
         }
         BlockState state = Missile3Registration.LAUNCH_PAD_RUSTED.get().defaultBlockState()
                 .setValue(LaunchPadRustedBlock.FACING, Direction.SOUTH);
-        level.setBlockAndUpdate(core, state);
-        ((LaunchPadRustedBlock) state.getBlock()).setPlacedBy(level, core, state, null, ItemStack.EMPTY);
+        BlockPos anchor = core.relative(Direction.SOUTH, LaunchPadRustedBlock.SHAPE.offset());
+        level.setBlockAndUpdate(anchor, state);
+        ((LaunchPadRustedBlock) state.getBlock()).setPlacedBy(level, anchor, state, null, ItemStack.EMPTY);
         return level.getBlockEntity(core) instanceof LaunchPadRustedEntity pad ? pad : null;
     }
 

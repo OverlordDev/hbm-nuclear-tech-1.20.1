@@ -1,9 +1,13 @@
 package com.hbm.port.block.crane;
 
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
 import com.hbm.port.block.conveyor.IConveyorBelt;
 import com.hbm.port.block.conveyor.IConveyorItem;
 import com.hbm.port.block.conveyor.IConveyorPackage;
 import com.hbm.port.block.conveyor.IEnterableBlock;
+import com.hbm.port.block.multiblock.MultiblockHelper;
+import net.minecraft.world.entity.LivingEntity;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,33 +26,61 @@ import net.minecraft.world.phys.Vec3;
  * Port of {@code com.hbm.blocks.network.CraneSplitter} (the original "Conveyor Splitter").
  *
  * <p>The original is a two-block {@code BlockDummyable} lying along the belt, with the core being
- * the left lane; it is both a belt and an enterable block. This port collapses it to one block
- * (see the crane slice notes) but keeps the network roles: the belt travel direction is the
- * core's {@code orientation.getRotation(UP)} (clockwise of the facing, as in the bendable belts),
- * items enter from that side, are split by {@link CraneSplitterEntity#enterFromBelt}, and the two
- * halves are re-spawned snapped with the original splitter snapping formula - the left half on
- * this cell, the right half on the counter-clockwise neighbour that stands in for the dummy cell.
- * Packages never enter.</p>
+ * the left lane; it is both a belt and an enterable block. Migrated to a physical dummyable in
+ * {@code dummyable3}: placement fills the counter-clockwise neighbour with a
+ * {@link CraneSplitterPartBlock} carrying its own splitter tile entity, exactly like the
+ * original dummy metadata cell. The belt travel direction of the core is the core's
+ * {@code orientation.getRotation(UP)} (clockwise of the facing, as in the bendable belts),
+ * items enter from that side, are split by {@link CraneSplitterEntity#enterFromBelt}, and the
+ * two halves are re-spawned snapped with the original splitter snapping formula - the left
+ * half on this cell, the right half on the physical dummy cell. Packages never enter.</p>
  */
-public class CraneSplitterBlock extends CraneBlock implements IConveyorBelt, IEnterableBlock {
+public class CraneSplitterBlock extends CraneBlock implements IConveyorBelt, IEnterableBlock, IMultiblock {
+    /** Original {@code getDimensions() {0, 0, 0, 0, 0, 1}} with {@code getOffset() 0}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{0, 0, 0, 0, 0, 1}, 0);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public net.minecraft.world.level.block.Block dummyBlock() { return CraneRegistration.CRANE_SPLITTER_PART.get(); }
+
     public CraneSplitterBlock(Properties properties) { super(properties); }
 
     @Override @Nullable public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new CraneSplitterEntity(pos, state);
     }
 
-    /** The original dummyable places horizontally, like the partitioner. */
+    /** The original dummyable places horizontally, like the partitioner; a blocked dummy cell refuses placement. */
     @Override @Nullable public BlockState getStateForPlacement(BlockPlaceContext context) {
         Player player = context.getPlayer();
         Direction facing = player == null ? Direction.NORTH : Direction.fromYRot(player.getYRot()).getOpposite();
         if (!facing.getAxis().isHorizontal()) facing = Direction.NORTH;
+        BlockPos anchor = context.getClickedPos();
+        if (!SHAPE.canPlace(context.getLevel(), anchor, anchor, facing)) return null;
         return defaultBlockState().setValue(FACING, facing);
+    }
+
+    /** {@code fillSpace}: the counter-clockwise neighbour becomes the physical dummy cell. */
+    @Override public void setPlacedBy(Level level, BlockPos anchor, BlockState state, @Nullable LivingEntity placer, net.minecraft.world.item.ItemStack stack) {
+        if (level.isClientSide) return;
+        Direction facing = state.getValue(FACING);
+        if (!facing.getAxis().isHorizontal()) return;
+        BlockPos dummy = anchor.relative(facing.getCounterClockWise());
+        level.setBlock(dummy, CraneRegistration.CRANE_SPLITTER_PART.get().defaultBlockState()
+                .setValue(CraneSplitterPartBlock.FACING, facing), 3);
+    }
+
+    @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
+        if (!state.is(next.getBlock())) {
+            if (!level.isClientSide) {
+                MultiblockHelper.dismantle(level, pos, this, CraneRegistration.CRANE_SPLITTER_PART.get(), false, state);
+            }
+            super.onRemove(state, level, pos, next, moving);
+        }
     }
 
     @Override public boolean onToolUse(Level level, Player player, BlockPos pos, Direction side, float hitX, float hitY,
             float hitZ, com.hbm.port.material.tool.special.SpecialToolType tool) {
         if (!(level.getBlockEntity(pos) instanceof CraneSplitterEntity splitter)) return false;
-        return splitter.adjustRatio(level, player, side, tool);
+        return splitter.adjustRatioCell(level, player, tool, false);
     }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {

@@ -2,9 +2,11 @@ package com.hbm.port.block.powergen2;
 
 import com.hbm.port.api.energy.IEnergyHandler;
 import com.hbm.port.api.fluid.IFluidUser;
-import com.hbm.port.energy.IEnergyProxy;
-import com.hbm.port.fluid.IFluidProxy;
+import com.hbm.port.api.multiblock.IDummyPart;
+import com.hbm.port.block.multiblock.DummyProxyEntity;
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -20,7 +22,14 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 
-final class MachinePart extends BaseEntityBlock {
+/**
+ * Shared shell cell of the powergen2 family, on the shared dummyable layer ({@code dummyable3}):
+ * {@code IDummyPart} core resolution from the world-biased offsets, orphan removal and
+ * redstone forwarding; breaking a shell still destroys the core through
+ * {@link #onRemove}, and port cells still resolve per-cell fluid/power masks through the
+ * {@link DummyProxyEntity} subclass below.
+ */
+final class MachinePart extends BaseEntityBlock implements IDummyPart {
     private static final IntegerProperty X = IntegerProperty.create("dx", 0, 10);
     private static final IntegerProperty Z = IntegerProperty.create("dz", 0, 10);
     private static final IntegerProperty Y = IntegerProperty.create("dy", 0, 2);
@@ -36,6 +45,27 @@ final class MachinePart extends BaseEntityBlock {
 
     static BlockPos core(BlockPos pos, BlockState state) {
         return pos.offset(5 - state.getValue(X), -state.getValue(Y), 5 - state.getValue(Z));
+    }
+
+    @Override public BlockPos coreOf(BlockPos pos, BlockState state) { return core(pos, state); }
+
+    /** One shell block serves every kind; the shared helper accepts any IMultiblock core. */
+    @Override public Block coreBlock() { return null; }
+
+    @Override public boolean isExtra(BlockState state) { return state.getValue(PORT); }
+
+    /** {@code BlockDummyable.onNeighborBlockChange}: an orphan shell removes itself. */
+    @Override public void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbor, BlockPos neighborPos, boolean movedByPiston) {
+        super.neighborChanged(state, level, pos, neighbor, neighborPos, movedByPiston);
+        MultiblockHelper.destroyIfOrphan(level, pos, this);
+    }
+
+    @Override public int getSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, false) : 0;
+    }
+
+    @Override public int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
+        return level instanceof Level l ? MultiblockHelper.signal(l, pos, side, true) : 0;
     }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return state.getValue(PORT) ? new Proxy(pos, state) : null; }
@@ -56,7 +86,7 @@ final class MachinePart extends BaseEntityBlock {
         super.onRemove(state, level, pos, next, moving);
     }
 
-    static final class Proxy extends BlockEntity implements IEnergyProxy, IFluidProxy {
+    static final class Proxy extends DummyProxyEntity {
         Proxy(BlockPos pos, BlockState state) { super(Powergen2Registration.PROXY.get(), pos, state); }
         private BlockEntity target(int mask) {
             BlockPos pos = core(worldPosition, getBlockState());

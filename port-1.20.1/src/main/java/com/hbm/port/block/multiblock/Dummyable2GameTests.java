@@ -63,8 +63,9 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
  * the generic layer from {@code dummyable1} - exact {@link MultiblockShape} geometry,
  * {@code IDummyPart} shells resolving to the core from every cell, {@link DummyProxyEntity}
  * port flags copied from the original {@code createNewTileEntity} tables, orphan removal,
- * redstone forwarding and single-drop dismantle. The crane splitter and the single-block
- * assembly machine keep their documented legacy fallback and are spot-checked at the end.
+ * redstone forwarding and single-drop dismantle. The crane splitter and assembly machine
+ * kept their legacy fallback in this slice and were migrated in {@code dummyable3}; the
+ * spot-checks at the end now assert the physical dummyable forms.
  *
  * <p>Kept to eight tests on purpose: the runner's structure grid is sequential, and a larger
  * batch pushes the pre-existing {@code mushspreadtransposition} test past the build-height
@@ -553,34 +554,41 @@ public class Dummyable2GameTests {
         level.explode(null, boom.x, boom.y, boom.z, 20.0F, false, Level.ExplosionInteraction.BLOCK);
         checkAllAir(helper, level, FractionTowerBlock.SHAPE.occupiedPositions(core, Direction.SOUTH));
 
-        // Crane splitter: deliberately still collapsed to one block (see NOTES); the right
-        // split half is virtual on the counter-clockwise neighbour, no physical dummy cell.
+        // Crane splitter: migrated to a physical dummyable in dummyable3 - the
+        // counter-clockwise neighbour is a dummy cell carrying its own splitter entity.
         Block splitter = CraneRegistration.CRANE_SPLITTER.get();
         BlockPos splitPos = helper.absolutePos(new BlockPos(3, 2, 3));
-        level.setBlockAndUpdate(splitPos, splitter.defaultBlockState().setValue(CraneBlock.FACING, Direction.NORTH));
+        BlockState splitState = splitter.defaultBlockState().setValue(CraneBlock.FACING, Direction.NORTH);
+        level.setBlockAndUpdate(splitPos, splitState);
+        splitter.setPlacedBy(level, splitPos, splitState, null, ItemStack.EMPTY);
         if (!(level.getBlockEntity(splitPos) instanceof CraneSplitterEntity)) {
             helper.fail("Splitter entity missing"); return;
         }
         Direction travel = ((CraneSplitterBlock) splitter).getTravelDirection(level, splitPos, Vec3.ZERO);
         if (travel != Direction.EAST) { helper.fail("Splitter travel direction wrong: " + travel); return; }
-        if (!level.getBlockState(splitPos.west(1)).isAir()) {
-            helper.fail("Splitter unexpectedly occupies a physical dummy cell"); return;
+        if (!level.getBlockState(splitPos.west(1)).is(CraneRegistration.CRANE_SPLITTER_PART.get())) {
+            helper.fail("Splitter physical dummy cell missing"); return;
         }
 
-        // Assembly machine: deliberately still the single block its slice shipped; no shells
-        // are filled around it and the core entity is the machine itself.
+        // Assembly machine: migrated to the full 3 x 3 x 3 dummyable in dummyable3.
         BlockPos asmPos = helper.absolutePos(new BlockPos(7, 2, 7));
         Block asm = AssemblyRegistration.ASSEMBLY_MACHINE.get();
         level.setBlockAndUpdate(asmPos, asm.defaultBlockState().setValue(AssemblyBlock.FACING, Direction.NORTH));
+        AssemblyBlock.createParts(level, asmPos, Direction.NORTH, asmPos.relative(Direction.NORTH, 1));
         if (!level.getBlockState(asmPos).is(asm)) { helper.fail("Assembly machine block missing"); return; }
-        // Single-block fallback: no neighbour cell expands into another assembly machine
-        // (the empty template may contain floor structure blocks, which are not ours).
-        for (Direction dir : Direction.values()) {
-            BlockPos neighbour = asmPos.relative(dir);
-            if (level.getBlockState(neighbour).is(asm)) {
-                helper.fail("Assembly machine unexpectedly expanded into neighbour " + neighbour
-                        + " = " + level.getBlockState(neighbour)); return;
+        int asmParts = 0;
+        int asmPorts = 0;
+        for (BlockPos cell : AssemblyBlock.SHAPE.occupiedPositions(asmPos, Direction.NORTH)) {
+            if (cell.equals(asmPos)) continue;
+            if (!level.getBlockState(cell).is(AssemblyRegistration.ASSEMBLY_MACHINE_PART.get())) {
+                helper.fail("Assembly machine shell missing at " + cell); return;
             }
+            asmParts++;
+            if (level.getBlockEntity(cell) instanceof com.hbm.port.machine.assembly.AssemblyPartEntity) asmPorts++;
+        }
+        if (asmParts != 26 || asmPorts != 8) {
+            helper.fail("Assembly machine should fill 26 shells with 8 port proxies, got "
+                    + asmParts + "/" + asmPorts); return;
         }
         helper.succeed();
     }

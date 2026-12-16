@@ -54,14 +54,27 @@ public class AssemblyGameTests {
         Player player = helper.makeMockPlayer();
         BlockPos pos = helper.absolutePos(ANCHOR);
 
+        // The original is a 3 x 3 x 3 dummyable with offset 1 (dummyable3): the core lands one
+        // cell behind the clicked anchor and the other 26 cells become invisible shells.
         for (Direction facing : Direction.Plane.HORIZONTAL) {
             player.setYRot(yawFor(facing));
             player.setYHeadRot(yawFor(facing));
             if (!placeBlock(player, pos).consumesAction()) { helper.fail("Placement failed for facing " + facing); return; }
-            BlockState state = helper.getLevel().getBlockState(pos);
-            if (!state.is(AssemblyRegistration.ASSEMBLY_MACHINE.get())) { helper.fail("Block missing for facing " + facing); return; }
+            BlockPos core = AssemblyBlock.SHAPE.coreFromAnchor(pos, facing);
+            BlockState state = helper.getLevel().getBlockState(core);
+            if (!state.is(AssemblyRegistration.ASSEMBLY_MACHINE.get())) { helper.fail("Core block missing for facing " + facing + " at " + core); return; }
             if (state.getValue(AssemblyBlock.FACING) != facing) { helper.fail("Facing is wrong for " + facing); return; }
-            helper.getLevel().setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
+            for (BlockPos cell : AssemblyBlock.SHAPE.occupiedPositions(core, facing)) {
+                if (!cell.equals(core) && !helper.getLevel().getBlockState(cell).is(AssemblyRegistration.ASSEMBLY_MACHINE_PART.get())) {
+                    helper.fail("Shell missing for facing " + facing + " at " + cell); return;
+                }
+            }
+            // Remove the core cell first: its onRemove dismantles the shells without a loot
+            // drop; removing a shell first would dismantle with the core drop.
+            helper.getLevel().setBlockAndUpdate(core, Blocks.AIR.defaultBlockState());
+            for (BlockPos cell : AssemblyBlock.SHAPE.occupiedPositions(core, facing)) {
+                helper.getLevel().setBlockAndUpdate(cell, Blocks.AIR.defaultBlockState());
+            }
         }
 
         player.setYRot(yawFor(Direction.NORTH));
