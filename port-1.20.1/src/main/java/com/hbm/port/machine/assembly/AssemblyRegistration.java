@@ -3,7 +3,6 @@ package com.hbm.port.machine.assembly;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -34,9 +33,10 @@ public final class AssemblyRegistration {
             () -> new AssemblyBlock(BlockBehaviour.Properties.of()
                     .strength(5.0F, 30.0F)
                     .sound(SoundType.METAL)
+                    .noOcclusion()
                     .requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> ASSEMBLY_MACHINE_ITEM = ITEMS.register("machine_assembly_machine",
-            () -> new BlockItem(ASSEMBLY_MACHINE.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(ASSEMBLY_MACHINE.get(), new Item.Properties()));
     /** Invisible dummy cell of the 3 x 3 x 3 assembly machine body; no item, no loot. */
     public static final RegistryObject<Block> ASSEMBLY_MACHINE_PART = BLOCKS.register("machine_assembly_machine_part",
             () -> new AssemblyPartBlock(BlockBehaviour.Properties.of()

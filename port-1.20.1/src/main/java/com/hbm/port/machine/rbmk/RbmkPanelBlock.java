@@ -35,6 +35,13 @@ import net.minecraft.world.phys.BlockHitResult;
  * keypad panels.</p>
  */
 public class RbmkPanelBlock extends BaseEntityBlock {
+    /** The model is drawn by a block entity renderer. An occluding core is lit with 0 and renders black. */
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return this.kind == RbmkPanelKind.CRANE ? net.minecraft.world.phys.shapes.Shapes.empty() : super.getOcclusionShape(state, level, pos);
+    }
+
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private final RbmkPanelKind kind;
 

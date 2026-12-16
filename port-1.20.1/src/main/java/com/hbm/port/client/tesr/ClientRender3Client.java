@@ -63,6 +63,7 @@ public final class ClientRender3Client {
         block(event, "machine_liquefactor", LiquefactorRenderer::new);
         block(event, "machine_solidifier", SolidifierRenderer::new);
         block(event, "machine_chemical_plant", ChemicalPlantRenderer::new);
+        block(event, "machine_assembly_machine", AssemblyMachineRenderer::new);
         block(event, "machine_arc_furnace", ArcFurnaceRenderer::new);
         block(event, "machine_refinery", RefineryRenderer::new);
         block(event, "machine_catalytic_cracker", CrackerRenderer::new);

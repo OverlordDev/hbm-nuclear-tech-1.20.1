@@ -48,6 +48,13 @@ import net.minecraft.world.phys.BlockHitResult;
  * rotated port set coincides with the authored one for every facing.</p>
  */
 public class FusionTorusBlock extends BaseEntityBlock implements IMultiblock {
+    /** The model is drawn by a block entity renderer. An occluding core is lit with 0 and renders black. */
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.world.phys.shapes.Shapes.empty();
+    }
+
     /** Original bounding {@code getDimensions()} with {@code getOffset() 7}. */
     public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{4, 0, 7, 7, 7, 7}, 7);
 

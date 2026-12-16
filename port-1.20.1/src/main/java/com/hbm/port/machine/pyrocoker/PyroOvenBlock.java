@@ -40,6 +40,13 @@ import net.minecraftforge.network.NetworkHooks;
  * {@code merge/pyrocoker/NOTES.md}.</p>
  */
 public class PyroOvenBlock extends BaseEntityBlock implements IMultiblock {
+    /** The model is drawn by a block entity renderer. An occluding core is lit with 0 and renders black. */
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.world.phys.shapes.Shapes.empty();
+    }
+
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     /** Original {@code getDimensions() {2, 0, 3, 3, 2, 2}} with {@code getOffset() 3}. */
     public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{2, 0, 3, 3, 2, 2}, 3);

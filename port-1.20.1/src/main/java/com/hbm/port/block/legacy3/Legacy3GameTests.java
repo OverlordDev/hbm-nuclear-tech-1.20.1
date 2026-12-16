@@ -190,7 +190,10 @@ public final class Legacy3GameTests {
             h.assertTrue(block.getLootTable().equals(Legacy3Registration.id("blocks/" + id)), id + " loot id");
             h.assertTrue(state.getShape(h.getLevel(), pos).equals(Shapes.block())
                     && state.getCollisionShape(h.getLevel(), pos).equals(Shapes.block()), id + " cube shape");
-            h.assertTrue(state.canOcclude() && state.isSolidRender(h.getLevel(), pos), id + " opaque");
+            // Multiblock cores are drawn by a block entity renderer and would be lit with 0 if they occluded.
+            boolean rendered = block instanceof Legacy3MultiblockBlock;
+            h.assertTrue(state.canOcclude() && state.isSolidRender(h.getLevel(), pos) != rendered,
+                    id + (rendered ? " must not occlude" : " opaque"));
         }
         Block part = Legacy3Registration.LEGACY3_PART.get();
         h.assertTrue(!ForgeRegistries.ITEMS.containsKey(Legacy3Registration.id("legacy3_part")), "part has no item");

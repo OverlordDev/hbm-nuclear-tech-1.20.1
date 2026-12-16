@@ -29,6 +29,13 @@ import net.minecraft.world.phys.BlockHitResult;
  * {@code machine_rtg}.</p>
  */
 public class RtgBlock extends BaseEntityBlock {
+    /** The model is drawn by a block entity renderer. An occluding core is lit with 0 and renders black. */
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.world.phys.shapes.Shapes.empty();
+    }
+
     public RtgBlock(Properties properties) {
         super(properties);
     }

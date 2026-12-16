@@ -25,7 +25,7 @@ final class ChemicalPlantRenderer extends Render3BaseRenderer<ChemicalPlantEntit
         pose.pushPose();
         pose.translate(0.5, 0, 0.5);
         rotY(pose, 90);
-        faceY(pose, horizontalFacing(tile.getBlockState()), 0, 90, 180, 270);
+        faceY(pose, horizontalFacing(tile.getBlockState()), 0, 180, 90, 270);
 
         float anim = (float) lerp(tile.prevAnim, tile.anim, partial);
         part(MESH, "Base", pose, buffers, TEX, light, overlay);

@@ -35,7 +35,7 @@ public final class ChemicalPlantRegistration {
     /** {@code ModBlocks.machine_chemical_plant}: Material.iron, hardness 5, resistance 30, block_steel texture. */
     public static final RegistryObject<Block> MACHINE_CHEMICAL_PLANT = BLOCKS.register("machine_chemical_plant",
             () -> new ChemicalPlantBlock(BlockBehaviour.Properties.of()
-                    .strength(5.0F, 30.0F).sound(SoundType.METAL).requiresCorrectToolForDrops()));
+                    .strength(5.0F, 30.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()));
     /** The 26 invisible {@code BlockDummyable} shells of the chemical plant. */
     public static final RegistryObject<Block> MACHINE_CHEMICAL_PLANT_PART = BLOCKS.register("machine_chemical_plant_part",
             () -> new ChemicalPlantPartBlock(BlockBehaviour.Properties.of()

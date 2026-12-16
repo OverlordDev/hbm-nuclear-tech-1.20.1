@@ -40,6 +40,12 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
         return buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
     }
 
+    /** 1.7.10 drew GUI items in pixels, origin at the top left of the slot, Y down. */
+    protected static void legacyGuiSpace(PoseStack pose) {
+        pose.translate(0D, 1D, 0.5D);
+        pose.scale(1F / 16F, -1F / 16F, 1F / 16F);
+    }
+
     /** Generated-model style sprite quad (front and back faces) used as the no-mesh fallback. */
     protected static void drawSprite(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture,
             int light, int overlay) {
@@ -235,36 +241,33 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
             if (spec.otherRotY != 0F) pose.mulPose(Axis.YP.rotationDegrees(spec.otherRotY));
         }
 
+        /** {@code setupInv} of the originals, run in their 1.7.10 GUI space. */
         private void gui(PoseStack pose) {
             var spec = this.spec;
-            // Original inventory setups ran in 16px GUI units; BEWLR GUI space is block units.
-            pose.translate(0.5D, 0.5D, 0.5D);
+            legacyGuiSpace(pose);
             pose.scale(1F, 1F, -1F);
             if (spec.kind == GunSpec.Kind.PA_MELEE) {
-                pose.translate(0.5D, 0.5D, 0D);
+                pose.translate(8D, 8D, 0D);
                 pose.scale(2.5F, 2.5F, 2.5F);
                 pose.scale(0.3125F, 0.3125F, 0.3125F);
                 pose.mulPose(Axis.ZP.rotationDegrees(135F));
                 pose.mulPose(Axis.YP.rotationDegrees(135F));
                 pose.translate(0D, -5.5D, 0D);
                 pose.translate(-3.5D, 0D, 0D);
-                pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
                 return;
             }
             if (spec.invCustom) {
-                pose.translate(0.5D, spec.invTy / 16D, 0D);
+                pose.translate(8D, spec.invTy, 0D);
                 pose.scale(spec.invScale, spec.invScale, spec.invScale);
-                pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
                 return;
             }
-            pose.translate(0.5D, 0.5D, 0D);
+            pose.translate(8D, 8D, 0D);
             pose.mulPose(Axis.ZP.rotationDegrees(225F));
             pose.mulPose(Axis.YP.rotationDegrees(90F));
             pose.scale(spec.invScale, spec.invScale, spec.invScale);
             pose.mulPose(Axis.XP.rotationDegrees(25F));
             pose.mulPose(Axis.YP.rotationDegrees(spec.invRotY));
             pose.translate(spec.invx, spec.invy, spec.invz);
-            pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
             if (spec.otherRotY != 0F) pose.mulPose(Axis.YP.rotationDegrees(spec.otherRotY));
         }
 
@@ -287,9 +290,8 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                     pose.translate(0.75D, -2.75D, 0.5D);
                 }
                 case GUI -> {
-                    pose.translate(0.5D, 0.5D, 0.5D);
+                    legacyGuiSpace(pose);
                     pose.scale(1F, 1F, -1F);
-                    pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
                     pose.translate(2D, 14D, 0D);
                     pose.mulPose(Axis.YP.rotationDegrees(-90F));
                     pose.mulPose(Axis.XP.rotationDegrees(-135F));

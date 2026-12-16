@@ -4,7 +4,6 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 
@@ -20,16 +19,22 @@ public final class Render3Items {
 
     /** Attaches the item's spec renderer when the render3 slice covers the item. */
     public static void attach(Item item, Consumer<IClientItemExtensions> consumer) {
-        ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
-        if (id == null) return;
-        var spec = Render3ItemSpecs.forId(id.getPath());
-        if (spec == null) return;
-        var renderer = RENDERERS.computeIfAbsent(spec.id(), key -> new Render3ItemRenderer(spec));
+        // Forge calls initializeClient from the Item constructor: the item is not registered yet
+        // and its id reads as minecraft:air, so the spec can only be looked up on first use.
         consumer.accept(new IClientItemExtensions() {
+            private net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer renderer;
+
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                return renderer;
+                if (this.renderer == null) this.renderer = resolve(item);
+                return this.renderer;
             }
         });
+    }
+
+    private static net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer resolve(Item item) {
+        var spec = Render3ItemSpecs.forId(BuiltInRegistries.ITEM.getKey(item).getPath());
+        if (spec == null) return IClientItemExtensions.DEFAULT.getCustomRenderer();
+        return RENDERERS.computeIfAbsent(spec.id(), key -> new Render3ItemRenderer(spec));
     }
 }

@@ -45,7 +45,7 @@ public final class CustomMissileRenderers {
                 case GUI -> {
                     double height = spec.guiHeight() == 0F ? 4D : spec.guiHeight();
                     double scale = 10D / height;
-                    pose.translate(0.5D, 0.5D, 0.5D);
+                    legacyGuiSpace(pose);
                     pose.translate(height / 2D * scale, 0D, 0D);
                     pose.mulPose(Axis.ZP.rotationDegrees(135F));
                     pose.mulPose(Axis.XP.rotationDegrees(145F));
@@ -54,7 +54,6 @@ public final class CustomMissileRenderers {
                     pose.translate(3.5D, 14D, 0D);
                     pose.scale((float) -scale, (float) -scale, (float) -scale);
                     pose.mulPose(Axis.YP.rotationDegrees((float) -(System.currentTimeMillis() / 25 % 360)));
-                    pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
                 }
                 default -> { }
             }
@@ -75,6 +74,11 @@ public final class CustomMissileRenderers {
             var struct = ItemCustomMissile.getStruct(stack);
             pose.pushPose();
             boolean gui = context == ItemDisplayContext.GUI;
+            if (gui && (struct == null || struct.warhead == null && struct.fuselage == null && struct.thruster == null)) {
+                drawSprite(pose, buffers, tex("textures/item/missile_custom.png"), light, overlay);
+                pose.popPose();
+                return;
+            }
             if (gui) {
                 double height = 0D;
                 height += heightOf(struct == null ? null : struct.warhead);
@@ -82,14 +86,13 @@ public final class CustomMissileRenderers {
                 height += heightOf(struct == null ? null : struct.thruster);
                 if (height == 0D) height = 4D;
                 double scale = 20D / height;
-                pose.translate(0.5D, 0.5D, 0.5D);
+                legacyGuiSpace(pose);
                 pose.translate(height / 2D * scale, 0D, 0D);
                 pose.mulPose(Axis.ZP.rotationDegrees(135F));
                 pose.mulPose(Axis.XP.rotationDegrees(215F));
                 pose.translate(7D, 14D, 0D);
                 pose.scale((float) -scale, (float) -scale, (float) -scale);
                 pose.mulPose(Axis.YP.rotationDegrees((float) -(System.currentTimeMillis() / 25 % 360)));
-                pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
             } else {
                 pose.scale(0.2F, 0.2F, 0.2F);
                 pose.translate(2D, 0D, 0D);

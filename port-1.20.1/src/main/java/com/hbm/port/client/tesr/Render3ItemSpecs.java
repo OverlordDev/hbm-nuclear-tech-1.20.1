@@ -40,6 +40,8 @@ public final class Render3ItemSpecs {
     private static final String MIXER_TEX = "textures/models/machines/mixer.png";
     private static final String CHEM = "models/machines/chemical_plant.obj";
     private static final String CHEM_TEX = "textures/models/machines/chemical_plant.png";
+    private static final String ASSEMBLER = "models/machines/assembly_machine.obj";
+    private static final String ASSEMBLER_TEX = "textures/models/machines/assembly_machine.png";
     private static final String ARC = "models/machines/arc_furnace.obj";
     private static final String ARC_TEX = "textures/models/machines/arc_furnace.png";
 
@@ -57,6 +59,8 @@ public final class Render3ItemSpecs {
             spec("machine_chemical_plant", STEEL, inv(t(0, -2.75F, 0), s(4.5F)),
                     common(ry(90), s(0.75F), p(CHEM, "Base", CHEM_TEX), p(CHEM, "Slider", CHEM_TEX),
                             p(CHEM, "Spinner", CHEM_TEX), p(CHEM, "Frame", CHEM_TEX))),
+            spec("machine_assembly_machine", STEEL, inv(t(0, -2.75F, 0), s(4.5F)),
+                    common(ry(90), s(0.75F), all(ASSEMBLER, ASSEMBLER_TEX))),
             spec("machine_arc_furnace", STEEL, inv(t(0, -3, 0), s(3.5F)),
                     common(s(0.5F), p(ARC, "Furnace", ARC_TEX), p(ARC, "Lid", ARC_TEX),
                             p(ARC, "Ring1", ARC_TEX), p(ARC, "Ring2", ARC_TEX), p(ARC, "Ring3", ARC_TEX),

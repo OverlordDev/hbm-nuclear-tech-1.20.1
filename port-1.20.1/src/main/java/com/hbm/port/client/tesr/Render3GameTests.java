@@ -205,7 +205,7 @@ public class Render3GameTests {
             var type = ForgeRegistries.ENTITY_TYPES.getValue(ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, entry.entityId()));
             helper.assertTrue(type != null, "No entity type hbm:" + entry.entityId() + " for " + entry.portRenderer());
         }
-        helper.assertTrue(Render3ItemSpecs.SPECS.size() == 8, "Expected 8 item specs, got " + Render3ItemSpecs.SPECS.size());
+        helper.assertTrue(Render3ItemSpecs.SPECS.size() == 9, "Expected 9 item specs, got " + Render3ItemSpecs.SPECS.size());
         for (var spec : Render3ItemSpecs.SPECS) {
             ResourceLocation id = ResourceLocation.fromNamespaceAndPath(HbmPort.MOD_ID, spec.id());
             helper.assertTrue(ForgeRegistries.ITEMS.getValue(id) != null, "No item hbm:" + spec.id() + " for its spec");

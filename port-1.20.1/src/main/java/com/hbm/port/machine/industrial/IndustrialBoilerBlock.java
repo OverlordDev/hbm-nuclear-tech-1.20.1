@@ -44,6 +44,13 @@ import net.minecraft.world.phys.BlockHitResult;
  * {@code block_steel} texture as a cube. This is documented in the package notes.</p>
  */
 public class IndustrialBoilerBlock extends BaseEntityBlock implements IMultiblock {
+    /** The model is drawn by a block entity renderer. An occluding core is lit with 0 and renders black. */
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.world.phys.shapes.Shapes.empty();
+    }
+
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     /** Original {@code getDimensions() {4, 0, 1, 1, 1, 1}} with {@code getOffset() 1}. */
     public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{4, 0, 1, 1, 1, 1}, 1);

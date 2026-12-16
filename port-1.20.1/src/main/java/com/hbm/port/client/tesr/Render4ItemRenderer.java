@@ -32,7 +32,9 @@ final class Render4ItemRenderer extends ItemObjRenderer {
         pose.pushPose();
         switch (context) {
             case GUI -> {
-                pose.translate(0.5, 0.5, 0.5);
+                // The original ran in 1.7.10 GUI space: origin (8, 10) px from the top left, Y down.
+                pose.translate(0.5, 0.375, 0.5);
+                pose.scale(1F, -1F, 1F);
                 pose.mulPose(Axis.XP.rotationDegrees(-30F));
                 pose.mulPose(Axis.YP.rotationDegrees(45F));
                 pose.scale(-1F, -1F, -1F);

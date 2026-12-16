@@ -52,15 +52,20 @@ public final class ClientItems1 {
 
     /** Attaches the item's renderer when the ported slice covers it. */
     public static void attach(Item item, Consumer<IClientItemExtensions> consumer) {
-        var renderer = forItem(item);
-        if (renderer != null) {
-            consumer.accept(new IClientItemExtensions() {
-                @Override
-                public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-                    return renderer;
+        // Forge calls initializeClient from the Item constructor: the item is not registered yet
+        // and its id reads as minecraft:air, so the renderer can only be looked up on first use.
+        consumer.accept(new IClientItemExtensions() {
+            private BlockEntityWithoutLevelRenderer renderer;
+
+            @Override
+            public BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                if (this.renderer == null) {
+                    var found = forItem(item);
+                    this.renderer = found != null ? found : IClientItemExtensions.DEFAULT.getCustomRenderer();
                 }
-            });
-        }
+                return this.renderer;
+            }
+        });
     }
 
     private static ItemObjRenderer forItem(Item item) {

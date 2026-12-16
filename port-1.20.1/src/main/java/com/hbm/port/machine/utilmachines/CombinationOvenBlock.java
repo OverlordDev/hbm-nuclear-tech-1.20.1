@@ -21,6 +21,13 @@ import net.minecraft.world.level.block.state.BlockState;
  * particles beyond the client lava specks, which are not ported.</p>
  */
 public class CombinationOvenBlock extends UtilMachineBlock {
+    /** The model is drawn by a block entity renderer. An occluding core is lit with 0 and renders black. */
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.world.phys.shapes.Shapes.empty();
+    }
+
     public CombinationOvenBlock(Properties properties) { super(properties); }
 
     @Override public UtilMachineShape shape() { return CombinationOvenLayout.SHAPE; }

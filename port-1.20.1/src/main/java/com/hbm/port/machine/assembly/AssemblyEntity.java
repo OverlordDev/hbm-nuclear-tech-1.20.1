@@ -123,6 +123,11 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
         @Override public int getCount() { return DATA_COUNT; }
     };
 
+    /** The model fills the whole 3 x 3 x 3 body, so it must not be culled with the core cell. */
+    @Override public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return new net.minecraft.world.phys.AABB(worldPosition.offset(-1, 0, -1), worldPosition.offset(2, 3, 2));
+    }
+
     public AssemblyEntity(BlockPos pos, BlockState state) { super(AssemblyRegistration.ASSEMBLY_ENTITY.get(), pos, state); }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, AssemblyEntity entity) {

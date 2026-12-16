@@ -33,6 +33,13 @@ import net.minecraftforge.network.NetworkHooks;
  * The item form carries the original two hard-coded tooltip lines.</p>
  */
 public class MiningLaserBlock extends BaseEntityBlock {
+    /** The model is drawn by a block entity renderer. An occluding core is lit with 0 and renders black. */
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.world.phys.shapes.Shapes.empty();
+    }
+
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public MiningLaserBlock(Properties properties) {

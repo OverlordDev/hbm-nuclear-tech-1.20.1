@@ -36,6 +36,13 @@ import net.minecraftforge.network.NetworkHooks;
  * {@code ModBlocks} and the original block classes; the shell cells are {@link Legacy3PartBlock}.
  */
 public class Legacy3MultiblockBlock extends BaseEntityBlock {
+    /** The model is drawn by a block entity renderer. An occluding core is lit with 0 and renders black. */
+    @Override
+    public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return net.minecraft.world.phys.shapes.Shapes.empty();
+    }
+
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
     /** Set while replacing the anchor block and building parts so nested removals do not dismantle. */

@@ -45,8 +45,8 @@ public final class OtherRenderers {
                 pose.translate(3D, 1D, -3D);
                 pose.mulPose(Axis.YP.rotationDegrees(180F));
             } else if (gui) {
-                pose.translate(0.5D, 0.5D, 0.5D);
-                pose.translate(0.5D, 0.5D, 0D);
+                legacyGuiSpace(pose);
+                pose.translate(8D, 8D, 0D);
                 pose.scale(-1F, -1F, -1F);
                 pose.mulPose(Axis.ZP.rotationDegrees(45F));
                 pose.mulPose(Axis.YP.rotationDegrees(150F));
@@ -57,7 +57,6 @@ public final class OtherRenderers {
                     case TECH -> { pose.scale(3.5F, 3.5F, 3.5F); pose.translate(0D, -1.75D, 0D); }
                     case NUKE -> { pose.scale(2.5F, 2.5F, 2.5F); pose.translate(0D, -2.75D, 0D); }
                 }
-                pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
             } else {
                 pose.scale(0.125F, 0.125F, 0.125F);
                 if (context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND
@@ -206,13 +205,12 @@ public final class OtherRenderers {
                 }
                 case GROUND, FIXED -> pose.scale(0.15F * spec.scale(), 0.15F * spec.scale(), 0.15F * spec.scale());
                 case GUI -> {
-                    pose.translate(0.5D, 0.5D, 0.5D);
+                    legacyGuiSpace(pose);
                     pose.scale(spec.guiScale(), spec.guiScale(), spec.guiScale());
                     pose.mulPose(Axis.ZP.rotationDegrees(135F));
                     pose.mulPose(Axis.YP.rotationDegrees((float) (System.currentTimeMillis() / 15 % 360)));
                     pose.translate(0D, -16D + spec.guiOffset(), 0D);
                     pose.scale(spec.scale(), spec.scale(), spec.scale());
-                    pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
                 }
                 default -> { }
             }
@@ -234,14 +232,13 @@ public final class OtherRenderers {
             var variant = stack.getItem() instanceof ItemBatteryPack pack ? pack.variant() : null;
             pose.pushPose();
             if (context == ItemDisplayContext.GUI) {
-                pose.translate(0.5D, 0.5D, 0.5D);
-                pose.translate(0.5D, 10D / 16D, 0D);
+                legacyGuiSpace(pose);
+                pose.translate(8D, 10D, 0D);
                 pose.mulPose(Axis.XP.rotationDegrees(-30F));
                 pose.mulPose(Axis.YP.rotationDegrees(45F));
                 pose.scale(-1F, -1F, -1F);
                 pose.translate(0D, -3D, 0D);
                 pose.scale(5F, 5F, 5F);
-                pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
             } else {
                 if (context == ItemDisplayContext.GROUND || context == ItemDisplayContext.FIXED) {
                     pose.scale(1.5F, 1.5F, 1.5F);
@@ -287,12 +284,11 @@ public final class OtherRenderers {
                 }
                 case GROUND, FIXED -> pose.scale(0.1F, 0.1F, 0.1F);
                 case GUI -> {
-                    pose.translate(0.5D, 0.5D, 0.5D);
-                    pose.translate(7D / 16D, 10D / 16D, 0D);
+                    legacyGuiSpace(pose);
+                    pose.translate(7D, 10D, 0D);
                     pose.mulPose(Axis.YP.rotationDegrees(-90F));
                     pose.mulPose(Axis.XP.rotationDegrees(-135F));
                     pose.scale(1.75F, 1.75F, -1.75F);
-                    pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
                 }
                 default -> { }
             }
@@ -329,12 +325,11 @@ public final class OtherRenderers {
                 }
                 case GROUND, FIXED -> pose.scale(0.5F, 0.5F, 0.5F);
                 case GUI -> {
-                    pose.translate(0.5D, 0.5D, 0.5D);
-                    pose.translate(8D / 16D, 10D / 16D, 0D);
+                    legacyGuiSpace(pose);
+                    pose.translate(8D, 10D, 0D);
                     pose.mulPose(Axis.YP.rotationDegrees(-90F));
                     pose.mulPose(Axis.XP.rotationDegrees(-135F));
                     pose.scale(4F, 4F, -4F);
-                    pose.scale(1F / 16F, 1F / 16F, 1F / 16F);
                 }
                 default -> { }
             }
