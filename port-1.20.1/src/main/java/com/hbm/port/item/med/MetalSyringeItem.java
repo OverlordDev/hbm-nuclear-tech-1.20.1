@@ -1,5 +1,6 @@
 package com.hbm.port.item.med;
 
+import com.hbm.port.sound.HbmSounds;
 import java.util.List;
 import java.util.function.Supplier;
 import javax.annotation.Nullable;
@@ -42,6 +43,7 @@ public class MetalSyringeItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide) return InteractionResultHolder.consume(stack);
+        HbmSounds.playAt(player, "item.syringe", 1.0F, 1.0F);
         apply(player, player);
         stack.shrink(1);
         if (stack.isEmpty()) {
@@ -54,6 +56,7 @@ public class MetalSyringeItem extends Item {
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (!target.level().isClientSide && attacker instanceof Player player) {
+            HbmSounds.play(target.level(), target.getX(), target.getY(), target.getZ(), "item.syringe", 1.0F, 1.0F);
             apply(target, player);
             stack.shrink(1);
             MedRegistration.give(player, "syringe_metal_empty");

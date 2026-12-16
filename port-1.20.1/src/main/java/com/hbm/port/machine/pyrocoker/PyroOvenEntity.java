@@ -23,6 +23,8 @@ import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import com.hbm.port.pollution.PollutionHandler;
 import com.hbm.port.pollution.TileEntityMachinePolluting;
+import com.hbm.port.sound.HbmSounds;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -101,6 +103,8 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
     public boolean isProgressing;
     public float progress;
 
+    /** Server loop state for the original {@code block.pyroOperate} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
@@ -188,6 +192,7 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
         }
 
         if (changed) this.setChanged();
+        this.loopAudio.tick(this.level, this.worldPosition, this.isProgressing, LoopAudio.PYRO);
     }
 
     /** {@code TileEntityMachinePyroOven.getConsumption}. */
@@ -317,6 +322,11 @@ public class PyroOvenEntity extends TileEntityMachinePolluting
     @Override public void setItem(int slot, ItemStack stack) {
         this.items.set(slot, stack);
         if (stack.getCount() > this.getMaxStackSize()) stack.setCount(this.getMaxStackSize());
+        if ((slot == SLOT_UPGRADE_A || slot == SLOT_UPGRADE_B) && stack.getItem() instanceof MachineUpgradeItem
+                && this.level != null && !this.level.isClientSide) {
+            HbmSounds.play(this.level, this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 0.5D,
+                    this.worldPosition.getZ() + 0.5D, "item.upgradePlug", 1.0F, 1.0F);
+        }
         this.setChanged();
     }
 

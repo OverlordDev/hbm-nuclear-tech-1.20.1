@@ -19,6 +19,8 @@ import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import com.hbm.port.pollution.TileEntityMachinePolluting;
+import com.hbm.port.sound.HbmSounds;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -69,8 +71,8 @@ import net.minecraft.world.phys.Vec3;
  * A dying living entity fills the gore tank by 50 mB and sets {@code showBlood}.</p>
  *
  * <p>Deviations, documented in {@code merge/powergen/NOTES.md}: the battery slot is inert because
- * {@code IBatteryItem} is not ported; the audio loop, the gas-fire particles, the giblet packet, the
- * {@code flame_pony} easter egg (item not ported), the client-side duplicate motion and the
+ * {@code IBatteryItem} is not ported; the gas-fire particles, the giblet packet, the
+ * client-side duplicate motion and the
  * {@code getBlockMetadata() < 12} legacy migration are omitted; the blade damage uses the vanilla
  * absolute {@code genericKill} source because the original {@code ModDamageSource.turbofan} damage
  * type is not ported.</p>
@@ -129,6 +131,10 @@ public class TurbofanEntity extends TileEntityMachinePolluting
     /** {@code protected int output} / {@code protected int consumption}: the last tick's values. */
     public int output;
     public int consumption;
+    /** Original {@code momentum} 0..100; drives the loop volume/pitch (now server-side). */
+    public int momentum;
+    /** Server loop state for the original {@code TURBOFAN_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
@@ -186,6 +192,10 @@ public class TurbofanEntity extends TileEntityMachinePolluting
 
         this.wasOn = false;
         this.afterburner = this.upgradeLevel();
+        if (this.items.get(SLOT_UPGRADE).is(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                .get(new net.minecraft.resources.ResourceLocation("hbm", "flame_pony")))) {
+            this.afterburner = 100;
+        }
 
         long burnValue = 0L;
         int amount = 1 + this.afterburner;
@@ -213,6 +223,16 @@ public class TurbofanEntity extends TileEntityMachinePolluting
         if (burnValue > 0 && amountToBurn > 0) this.applyExhaust();
 
         if (changed) this.setChanged();
+
+        if (this.afterburner > 90 && this.level.random.nextInt(30) == 0) {
+            HbmSounds.play(this.level, this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 1.5D,
+                    this.worldPosition.getZ() + 0.5D, "block.damage", 3.0F,
+                    0.95F + this.level.random.nextFloat() * 0.2F);
+        }
+        this.momentum = this.wasOn ? Math.min(100, this.momentum + 1) : Math.max(0, this.momentum - 1);
+        this.loopAudio.tick(this.level, this.worldPosition, this.momentum > 0, LoopAudio.TURBOFAN.key(),
+                LoopAudio.turbofanVolume(this.momentum), LoopAudio.turbofanPitch(this.momentum, this.afterburner),
+                LoopAudio.turbofanInterval(this.momentum, this.afterburner));
     }
 
     /** {@code tank.setType(4, slots)}: the identifier changes the type and voids the tank. */
@@ -276,6 +296,11 @@ public class TurbofanEntity extends TileEntityMachinePolluting
             entity.makeStuckInBlock(Blocks.COBWEB.defaultBlockState(), new Vec3(0.25D, 0.05D, 0.25D));
 
             if (!entity.isAlive() && entity instanceof LivingEntity) {
+                float pitch = 0.95F + this.level.random.nextFloat() * 0.2F;
+                HbmSounds.note("mob.zombie.woodbreak", entity.getX(), entity.getY(), entity.getZ(), 2.0F, pitch);
+                this.level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                        net.minecraft.sounds.SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 2.0F, pitch);
                 this.blood.setFill(Math.min(this.blood.getFill() + BLOOD_PER_KILL, this.blood.getMaxFill()));
                 this.showBlood = true;
             }

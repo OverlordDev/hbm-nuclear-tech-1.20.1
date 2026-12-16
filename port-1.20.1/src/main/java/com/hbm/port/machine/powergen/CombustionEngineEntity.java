@@ -12,6 +12,7 @@ import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import com.hbm.port.pollution.TileEntityMachinePolluting;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -102,6 +103,8 @@ public class CombustionEngineEntity extends TileEntityMachinePolluting
     public int tenth;
     public boolean wasOn;
 
+    /** Server loop state for the original {@code block.igeneratorOperate} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     private boolean loaded = true;
 
@@ -169,6 +172,7 @@ public class CombustionEngineEntity extends TileEntityMachinePolluting
         if (this.power > MAX_POWER) this.power = MAX_POWER;
         if (this.wasOn) changed = true;
         if (changed) this.setChanged();
+        this.loopAudio.tick(this.level, this.worldPosition, this.wasOn, LoopAudio.COMBUSTION);
     }
 
     /** {@code tank.setType(4, slots)}: the identifier changes the type and voids the tank. */

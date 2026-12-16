@@ -1,6 +1,7 @@
 package com.hbm.port.machine.turret;
 
 import com.hbm.port.machine.turret.Turret2Ammo.Shell;
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -118,6 +119,8 @@ public class TurretArtyEntity extends TurretArtilleryEntity {
         if (loaded != null) {
             this.spawnShell(loaded);
             this.consumeAmmoItem(loaded.getItem());
+            HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                    this.worldPosition.getZ(), "turret.jeremy_fire", 25.0F, 1.0F);
         }
         this.consumeManualTarget();
     }

@@ -17,6 +17,7 @@ import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.BlueprintItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -105,6 +106,8 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
     public boolean didProcess;
     public boolean restrictedMode;
 
+    /** Server loop state for the original {@code CHEMPLANT_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     private String recipe = "null";
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
@@ -162,6 +165,7 @@ public class PurexEntity extends BlockEntity implements WorldlyContainer, MenuPr
         pow += Math.min(upgradeLevel(UpgradeType.OVERDRIVE), 3) * 10D / 3D;
 
         if (update(speed, pow)) setChanged();
+        this.loopAudio.tick(this.level, this.worldPosition, this.didProcess, LoopAudio.PUREX);
     }
 
     /** {@code ModuleMachineBase.update}. */

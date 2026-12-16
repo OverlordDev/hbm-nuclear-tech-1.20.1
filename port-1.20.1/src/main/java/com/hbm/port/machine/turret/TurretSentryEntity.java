@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns8Registration;
 import java.util.List;
@@ -48,6 +49,16 @@ public class TurretSentryEntity extends TurretEntity {
     @Override public boolean hasThermalVision() { return false; }
     @Override public float getBaseDamage() { return Guns8Registration.TURRET_BROWN_DAMAGE; }
 
+    /** Original lock-on beep when a fresh target is acquired. */
+    @Override public void seekNewTarget() {
+        Object previous = this.target;
+        super.seekNewTarget();
+        if (previous != this.target && this.target != null && this.level != null && !this.level.isClientSide) {
+            HbmSounds.play(this.level, this.target.getX(), this.target.getY(), this.target.getZ(),
+                    "turret.sentry_lockon", 2.0F, 1.5F);
+        }
+    }
+
     /** {@code TileEntityTurretSentry.updateFiringTick}: one 9mm round every ten ticks. */
     @Override
     public void updateFiringTick() {
@@ -58,5 +69,7 @@ public class TurretSentryEntity extends TurretEntity {
         if (config == null) return;
         this.spawnBullet(config);
         this.consumeAmmo(config);
+        HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                this.worldPosition.getZ(), "turret.sentry_fire", 2.0F, 1.0F);
     }
 }

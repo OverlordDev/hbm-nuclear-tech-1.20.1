@@ -17,6 +17,7 @@ import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import java.util.HashMap;
 import java.util.List;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import com.hbm.port.sound.LoopAudio;
 import com.hbm.port.pollution.PollutionHandler;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -45,6 +46,8 @@ abstract class HeaterEntity extends UtilityEntity implements IHeatSource {
 
     static final class Electric extends HeaterEntity implements IEnergyReceiver, ICopiable {
         private long power;
+        /** Server loop state for the original {@code ELECTRIC_HUM_LOOP} client loop. */
+        public final LoopAudio loopAudio = new LoopAudio();
         Electric(BlockPos pos, BlockState state) { super(pos, state); }
         void toggle() { setting = (setting + 1) % 11; setChanged(); }
         long consumption() { return (long) (Math.pow(setting, 1.4D) * 200D); }
@@ -68,6 +71,7 @@ abstract class HeaterEntity extends UtilityEntity implements IHeatSource {
                 level.setBlockAndUpdate(worldPosition, getBlockState().setValue(UtilityBlock.RUNNING, on));
             }
             if (active || old != heat) setChanged();
+            this.loopAudio.tick(level, worldPosition, active, LoopAudio.ELECTRIC_HUM);
         }
         /** Original {@code TileEntityHeaterElectric} settings: the heat setting only. */
         @Override public CompoundTag getSettings(net.minecraft.world.level.Level level, net.minecraft.core.BlockPos pos) {

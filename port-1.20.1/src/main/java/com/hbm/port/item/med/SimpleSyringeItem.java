@@ -1,5 +1,6 @@
 package com.hbm.port.item.med;
 
+import com.hbm.port.sound.HbmSounds;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.network.chat.Component;
@@ -60,6 +61,7 @@ public class SimpleSyringeItem extends Item {
     }
 
     private void apply(LivingEntity target, LivingEntity source) {
+        HbmSounds.play(source.level(), source.getX(), source.getY(), source.getZ(), "item.syringe", 1.0F, 1.0F);
         switch (kind) {
             case ANTIDOTE -> target.removeAllEffects();
             case POISON -> target.hurt(MedDamage.euthanized(target.level(), source), 30F);

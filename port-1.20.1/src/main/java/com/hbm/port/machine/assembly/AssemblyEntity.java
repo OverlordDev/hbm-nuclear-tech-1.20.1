@@ -1,6 +1,7 @@
 package com.hbm.port.machine.assembly;
 
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.sound.LoopAudio;
 
 import com.hbm.port.api.upgrade.IUpgradeInfoProvider;
 import com.hbm.port.api.upgrade.UpgradeManagerNT;
@@ -90,6 +91,8 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
     private long maxPower = BASE_MAX_POWER;
     private double progress;
     private boolean didProcess;
+    /** Server loop state for the original {@code ELECTRIC_MOTOR_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     private String recipe = "null";
     private boolean loaded = true;
     private LazyOptional<IItemHandlerModifiable>[] handlers = SidedInvWrapper.create(this, Direction.values());
@@ -158,6 +161,7 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
         boolean oldDidProcess = didProcess;
         didProcess = update(speed, pow);
         if (oldPower != power || oldProgress != progress || oldDidProcess != didProcess) setChanged();
+        this.loopAudio.tick(this.level, this.worldPosition, this.didProcess, LoopAudio.MOTOR);
     }
 
     /** ModuleMachineBase.update with the original pool check, auto-switch group and process call. */

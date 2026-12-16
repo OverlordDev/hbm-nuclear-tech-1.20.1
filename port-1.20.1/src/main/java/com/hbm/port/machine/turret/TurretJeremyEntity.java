@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns8Registration;
 import java.util.List;
@@ -37,7 +38,13 @@ public class TurretJeremyEntity extends TurretEntity {
     @Override public float getBaseDamage() { return Guns8Registration.TURRET_JEREMY_DAMAGE; }
 
     @Override public void tick() {
-        if (this.reload > 0 && this.level != null && !this.level.isClientSide) this.reload--;
+        if (this.reload > 0 && this.level != null && !this.level.isClientSide) {
+            this.reload--;
+            if (this.reload == 1) {
+                HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                        this.worldPosition.getZ(), "turret.jeremy_reload", 2.0F, 1.0F);
+            }
+        }
         super.tick();
     }
 
@@ -49,6 +56,8 @@ public class TurretJeremyEntity extends TurretEntity {
             if (config != null) {
                 this.spawnBullet(config);
                 this.consumeAmmo(config);
+                HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                        this.worldPosition.getZ(), "turret.jeremy_fire", 4.0F, 1.0F);
                 this.reload = 20;
             }
         }

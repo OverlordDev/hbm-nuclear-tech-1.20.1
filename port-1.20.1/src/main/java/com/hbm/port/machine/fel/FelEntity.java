@@ -6,6 +6,7 @@ import com.hbm.port.machine.silex.SilexBlock;
 import com.hbm.port.machine.silex.SilexEntity;
 import com.hbm.port.machine.silex.SilexRegistration;
 import com.hbm.port.radiation.RadiationContamination;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -83,6 +84,10 @@ public class FelEntity extends BlockEntity implements WorldlyContainer, MenuProv
     public long power;
     public FelWavelength mode = FelWavelength.NULL;
     public boolean isOn;
+    /** Original {@code audioDuration} spin-up counter; drives the loop pitch ramp. */
+    public int audioDuration;
+    /** Server loop state for the original {@code block.fel} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     public boolean missingValidSilex = true;
     public int distance;
 
@@ -152,6 +157,12 @@ public class FelEntity extends BlockEntity implements WorldlyContainer, MenuProv
                 || oldDistance != this.distance || oldMissing != this.missingValidSilex) {
             this.setChanged();
         }
+        boolean audible = this.isOn && this.mode != FelWavelength.NULL && this.distance - 3 > 0
+                && this.power > 1250 * Math.pow(2, this.mode.ordinal());
+        this.audioDuration = net.minecraft.util.Mth.clamp(this.audioDuration + (audible ? 2 : -3), 0, 60);
+        float pitch = (this.audioDuration - 10) / 100F + 0.5F;
+        this.loopAudio.tick(this.level, this.worldPosition, this.audioDuration > 10, "block.fel",
+                2.0F, pitch, Math.max(20, Math.round(215F / pitch)));
         if (++this.syncTimer >= 40) {
             this.syncTimer = 0;
             this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
