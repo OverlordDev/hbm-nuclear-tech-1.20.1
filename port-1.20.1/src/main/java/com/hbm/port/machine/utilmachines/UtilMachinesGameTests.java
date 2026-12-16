@@ -352,13 +352,16 @@ public class UtilMachinesGameTests {
                 helper.fail("Wrong port flag at " + pos); return;
             }
             BlockEntity partEntity = helper.getLevel().getBlockEntity(helper.absolutePos(pos));
+            if (!(partEntity instanceof CombinationOvenPartEntity part) || part.getFluidCore() != oven) {
+                helper.fail("The shell at " + pos + " does not resolve to the oven core"); return;
+            }
             if (port) {
-                if (!(partEntity instanceof CombinationOvenPartEntity part) || part.getFluidCore() != oven) {
-                    helper.fail("The port shell at " + pos + " does not resolve to the oven core"); return;
-                }
                 ports++;
-            } else if (partEntity != null) {
-                helper.fail("The non-port shell at " + pos + " carries a block entity"); return;
+            } else if (!part.hasInventoryFlag() || !part.hasFluidFlag()
+                    || part.getCapability(net.minecraftforge.common.capabilities.ForgeCapabilities.ITEM_HANDLER, Direction.NORTH).resolve() == null) {
+                // Original FurnaceCombination: every dummy below core meta carries
+                // TileEntityProxyCombo().inventory().fluid(), the top centre included.
+                helper.fail("The non-port shell at " + pos + " is not an inventory+fluid proxy"); return;
             }
         }
         if (ports != CombinationOvenLayout.PORT_COUNT) {

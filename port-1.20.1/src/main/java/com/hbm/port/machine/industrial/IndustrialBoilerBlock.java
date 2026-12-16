@@ -1,6 +1,9 @@
 package com.hbm.port.machine.industrial;
 
 import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.multiblock.IMultiblock;
+import com.hbm.port.api.multiblock.MultiblockShape;
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import java.util.HashSet;
 import java.util.Set;
@@ -40,9 +43,14 @@ import net.minecraft.world.phys.BlockHitResult;
  * and the TESR are omitted because the port has neither system; the core renders the original
  * {@code block_steel} texture as a cube. This is documented in the package notes.</p>
  */
-public class IndustrialBoilerBlock extends BaseEntityBlock {
+public class IndustrialBoilerBlock extends BaseEntityBlock implements IMultiblock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
+    /** Original {@code getDimensions() {4, 0, 1, 1, 1, 1}} with {@code getOffset() 1}. */
+    public static final MultiblockShape SHAPE = new MultiblockShape(new int[]{4, 0, 1, 1, 1, 1}, 1);
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
+
+    @Override public MultiblockShape shape() { return SHAPE; }
+    @Override public Block dummyBlock() { return IndustrialRegistration.MACHINE_INDUSTRIAL_BOILER_PART; }
 
     public IndustrialBoilerBlock(Properties properties) {
         super(properties);
@@ -134,6 +142,7 @@ public class IndustrialBoilerBlock extends BaseEntityBlock {
         if (!level.hasChunkAt(core)) return;
         Set<BlockPos> active = DISMANTLING.get();
         if (!active.add(core.immutable())) return;
+        boolean previousSafeRem = MultiblockHelper.enterSafeRemove();
         try {
             BlockState coreState = knownCoreState != null ? knownCoreState : level.getBlockState(core);
 
@@ -154,6 +163,7 @@ public class IndustrialBoilerBlock extends BaseEntityBlock {
                 level.removeBlock(core, false);
             }
         } finally {
+            MultiblockHelper.exitSafeRemove(previousSafeRem);
             active.remove(core);
             if (active.isEmpty()) DISMANTLING.remove();
         }

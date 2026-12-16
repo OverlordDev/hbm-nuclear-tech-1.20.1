@@ -1,5 +1,6 @@
 package com.hbm.port.machine.utilmachines;
 
+import com.hbm.port.block.multiblock.MultiblockHelper;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -50,6 +51,7 @@ public final class UtilMachinesMultiblock {
         if (!level.hasChunkAt(core)) return;
         Set<BlockPos> active = DISMANTLING.get();
         if (!active.add(core.immutable())) return;
+        boolean previousSafeRem = MultiblockHelper.enterSafeRemove();
         try {
             BlockState coreState = knownCoreState != null ? knownCoreState : level.getBlockState(core);
             if (coreState.is(coreBlock) && partBlock instanceof UtilMachinePart part) {
@@ -68,6 +70,7 @@ public final class UtilMachinesMultiblock {
                 level.removeBlock(core, false);
             }
         } finally {
+            MultiblockHelper.exitSafeRemove(previousSafeRem);
             active.remove(core);
             if (active.isEmpty()) DISMANTLING.remove();
         }
