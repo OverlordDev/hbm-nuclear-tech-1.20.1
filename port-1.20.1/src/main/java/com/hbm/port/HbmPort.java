@@ -125,6 +125,7 @@ import com.hbm.port.item.pipes.PipesRegistration;
 import com.hbm.port.item.plain3.Plain3Registration;
 import com.hbm.port.material.missing.MissingItemsRegistration;
 import com.hbm.port.material.ore.OreRegistration;
+import com.hbm.port.world.world2.World2Registration;
 import com.hbm.port.material.oreworld.OreWorldRegistration;
 import com.hbm.port.material.parts2.Parts2Registration;
 import com.hbm.port.material.zirnox.ZirnoxRodRegistration;
@@ -413,6 +414,7 @@ public class HbmPort {
         RbmkPelletRegistration.register(modBus);
         BreedRodRegistration.register(modBus);
         OreWorldRegistration.register(modBus);
+        World2Registration.register(modBus);
         KitRegistration.register(modBus);
         MiscItemsRegistration.register(modBus);
         ArmorFoodRegistration.register(modBus);

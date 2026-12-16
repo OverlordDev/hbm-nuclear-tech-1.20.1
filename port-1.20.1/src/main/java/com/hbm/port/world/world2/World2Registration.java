@@ -17,10 +17,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
@@ -28,11 +24,9 @@ import net.minecraftforge.registries.RegistryObject;
 
 /**
  * Registration of the world2 slice: {@code leaves_layer} (block + item) and the two feature
- * types {@code hbm:jungle_dungeon} and {@code hbm:legacy_flowers}. The class self-registers on
- * the mod bus from {@code FMLConstructModEvent} for this isolated worktree; the merge may also
- * call {@link #register(IEventBus)} explicitly, the guard makes a second call a no-op.
+ * types {@code hbm:jungle_dungeon} and {@code hbm:legacy_flowers}. {@link HbmPort} calls the
+ * guarded {@link #register(IEventBus)} on the mod bus.
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class World2Registration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
@@ -66,11 +60,6 @@ public final class World2Registration {
         ITEMS.register(modBus);
         modBus.addListener(World2Registration::onRegister);
         modBus.addListener(World2Registration::addCreativeItems);
-    }
-
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(FMLJavaModLoadingContext.get().getModEventBus());
     }
 
     private static void onRegister(RegisterEvent event) {
