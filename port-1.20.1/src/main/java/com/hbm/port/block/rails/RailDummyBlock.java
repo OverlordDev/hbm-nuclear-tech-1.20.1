@@ -1,5 +1,6 @@
 package com.hbm.port.block.rails;
 
+import com.hbm.port.entity.train.ItemTrain;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -219,9 +220,10 @@ public abstract class RailDummyBlock extends Block implements IRailNTM, EntityBl
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (!supportsSwitch()) return InteractionResult.PASS;
+        // Original RailStandardSwitch/Flipped: holding ModItems.train returns false (train placement wins).
+        if (player.getItemInHand(hand).getItem() instanceof ItemTrain) return InteractionResult.PASS;
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
-        // Original: holding ModItems.train returns false; the train item is not part of the port.
         BlockPos core = findCore(level, pos);
         if (core != null && level.getBlockEntity(core) instanceof RailCoreBlockEntity be) {
             be.toggleSwitch();

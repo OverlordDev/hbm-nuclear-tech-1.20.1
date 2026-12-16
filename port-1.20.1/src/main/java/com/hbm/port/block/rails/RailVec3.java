@@ -47,4 +47,14 @@ public final class RailVec3 {
         y = ny;
         z = nz;
     }
+
+    /** 1.7.10 {@code Vec3.rotateAroundX}, used by the original train seat/dummy offsets. */
+    public void rotateAroundX(float angle) {
+        float cos = Mth.cos(angle);
+        float sin = Mth.sin(angle);
+        double ny = y * (double) cos + z * (double) sin;
+        double nz = z * (double) cos - y * (double) sin;
+        y = ny;
+        z = nz;
+    }
 }

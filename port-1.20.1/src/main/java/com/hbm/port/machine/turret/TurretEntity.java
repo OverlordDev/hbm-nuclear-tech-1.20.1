@@ -2,6 +2,7 @@ package com.hbm.port.machine.turret;
 
 import com.hbm.port.api.energy.BatterySlots;
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.entity.train.EntityRailCarBase;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.missile.MissileEntity;
 import com.hbm.port.weapon.BulletConfig;
@@ -280,6 +281,7 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
         if (this.targetMachines) {
             if (e instanceof MissileEntity missile) return missile.getDeltaMovement().y < 0;
             if (e instanceof AbstractMinecart) return true;
+            if (e instanceof EntityRailCarBase) return true;
         }
 
         if (this.targetPlayers) {
