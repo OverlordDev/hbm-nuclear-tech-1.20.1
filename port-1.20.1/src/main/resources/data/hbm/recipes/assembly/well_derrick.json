@@ -1,0 +1,40 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/steel"
+      },
+      "count": 8
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_copper"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:pipes/steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:motor"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:drill_titanium"
+      },
+      "count": 1
+    }
+  ],
+  "output": {
+    "item": "hbm:machine_well"
+  },
+  "duration": 200,
+  "power": 100
+}

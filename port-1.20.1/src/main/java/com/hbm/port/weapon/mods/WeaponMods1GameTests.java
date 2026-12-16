@@ -825,13 +825,13 @@ public final class WeaponMods1GameTests {
                         .getAllRecipesFor(ShredderRegistration.SHREDDER_TYPE.get()).size() == 165,
                 "shredder count changed");
         // fxentities1 (merged after this slice's base) adds ass_stealthmissile + ass_shuttlemissile:
-        // base 559/556/478 and combined-main 561/558/480 are both accepted, keyed on their presence.
+        // base 559/556/478 and combined-main 563/560/480 are both accepted, keyed on their presence.
         boolean fxMerged = helper.getLevel().getRecipeManager()
                 .byKey(new ResourceLocation(HbmPort.MOD_ID, "assembly/ass_stealthmissile")).isPresent()
                 && helper.getLevel().getRecipeManager()
                 .byKey(new ResourceLocation(HbmPort.MOD_ID, "assembly/ass_shuttlemissile")).isPresent();
-        int expectedAll = fxMerged ? 561 : 559;
-        int expectedAvailable = fxMerged ? 558 : 556;
+        int expectedAll = fxMerged ? 563 : 559;
+        int expectedAvailable = fxMerged ? 560 : 556;
         int expectedCopper = fxMerged ? 480 : 478;
         var available = AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES);
         int copper = -1;

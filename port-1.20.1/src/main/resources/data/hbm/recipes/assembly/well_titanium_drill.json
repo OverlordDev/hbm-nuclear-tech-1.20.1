@@ -1,0 +1,22 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_durasteel"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/titanium"
+      },
+      "count": 8
+    }
+  ],
+  "output": {
+    "item": "hbm:drill_titanium"
+  },
+  "duration": 100,
+  "power": 100
+}
