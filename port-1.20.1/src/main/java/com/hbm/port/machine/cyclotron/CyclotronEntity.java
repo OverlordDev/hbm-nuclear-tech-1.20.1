@@ -281,6 +281,15 @@ public class CyclotronEntity extends BlockEntity implements WorldlyContainer, Me
     @Override public void setItem(int slot, ItemStack stack) {
         this.items.set(slot, stack);
         if (stack.getCount() > getMaxStackSize()) stack.setCount(getMaxStackSize());
+        if ((slot == SLOT_UPGRADE || slot == SLOT_UPGRADE_END)
+                && stack.getItem() instanceof com.hbm.port.machine.assembly.MachineUpgradeItem
+                && this.level != null && !this.level.isClientSide) {
+            this.level.playSound(null, this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 1.5D,
+                    this.worldPosition.getZ() + 0.5D, CyclotronRegistration.UPGRADE_PLUG.get(),
+                    net.minecraft.sounds.SoundSource.BLOCKS, 1.5F, 1.0F);
+            com.hbm.port.sound.HbmSounds.note("item.upgradePlug", this.worldPosition.getX() + 0.5D,
+                    this.worldPosition.getY() + 1.5D, this.worldPosition.getZ() + 0.5D, 1.5F, 1.0F);
+        }
         setChanged();
     }
 

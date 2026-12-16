@@ -14,6 +14,7 @@ import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import com.hbm.port.pollution.PollutionSources;
 import com.hbm.port.pollution.TileEntityMachinePolluting;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import java.util.Map;
 import javax.annotation.Nullable;
@@ -99,6 +100,8 @@ public class DieselEntity extends TileEntityMachinePolluting implements WorldlyC
     public long power;
     public long powerCap = maxPower;
     public boolean wasOn;
+    /** Server loop state for the original {@code ENGINE_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     private boolean loaded = true;
@@ -144,6 +147,7 @@ public class DieselEntity extends TileEntityMachinePolluting implements WorldlyC
         if (this.isOn) generate();
 
         if (changed) this.setChanged();
+        this.loopAudio.tick(this.level, this.worldPosition, this.wasOn, LoopAudio.ENGINE);
     }
 
     /** {@code tank.setType(3, slots)}: the identifier in slot 3 changes the type and voids the tank. */

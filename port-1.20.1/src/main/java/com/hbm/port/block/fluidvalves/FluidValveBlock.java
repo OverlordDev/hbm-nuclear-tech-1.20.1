@@ -1,6 +1,7 @@
 package com.hbm.port.block.fluidvalves;
 
 import com.hbm.port.sound.HbmSounds;
+import com.hbm.port.sound.LoopAudio;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.InteractionHand;
@@ -53,7 +54,7 @@ public class FluidValveBlock extends BaseEntityBlock {
         if (!player.isShiftKeyDown()) {
             boolean open = !state.getValue(FluidValves.OPEN);
             level.setBlock(pos, state.setValue(FluidValves.OPEN, open), 2);
-            HbmSounds.play(level, pos.getX(), pos.getY(), pos.getZ(), "block.reactorStart", 1.0F, open ? 1.0F : 0.85F);
+            HbmSounds.play(level, pos.getX(), pos.getY(), pos.getZ(), "block.reactorStart", 1.0F, LoopAudio.valvePitch(open));
             if (level.getBlockEntity(pos) instanceof FluidValveEntity valve) valve.updateState();
             return InteractionResult.CONSUME;
         }

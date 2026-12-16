@@ -1,5 +1,6 @@
 package com.hbm.port.item.med;
 
+import com.hbm.port.sound.HbmSounds;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.network.chat.Component;
@@ -29,6 +30,7 @@ public class TaintSyringeItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide) return InteractionResultHolder.consume(stack);
+        HbmSounds.playAt(player, "item.syringe", 1.0F, 1.0F);
         apply(player);
         stack.shrink(1);
         giveEmpties(player);
@@ -38,6 +40,7 @@ public class TaintSyringeItem extends Item {
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
         if (!target.level().isClientSide && attacker instanceof Player player) {
+            HbmSounds.play(target.level(), target.getX(), target.getY(), target.getZ(), "item.syringe", 1.0F, 1.0F);
             apply(target);
             stack.shrink(1);
             giveEmpties(player);

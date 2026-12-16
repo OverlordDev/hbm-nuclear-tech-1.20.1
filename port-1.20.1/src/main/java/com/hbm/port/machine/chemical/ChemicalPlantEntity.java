@@ -15,6 +15,7 @@ import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.BlueprintItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -106,6 +107,8 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
     public long maxPower = BASE_MAX_POWER;
     public double progress;
     public boolean didProcess;
+    /** Server loop state for the original {@code CHEMPLANT_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     public boolean restrictedMode;
 
     private String recipe = "null";
@@ -173,6 +176,7 @@ public class ChemicalPlantEntity extends BlockEntity implements WorldlyContainer
 
         changed |= update(speed, pow);
         if (changed) setChanged();
+        this.loopAudio.tick(this.level, this.worldPosition, this.didProcess, LoopAudio.CHEMPLANT);
     }
 
     /** {@code ModuleMachineBase.update}: pool gate, tank conformance, process or reset progress. */

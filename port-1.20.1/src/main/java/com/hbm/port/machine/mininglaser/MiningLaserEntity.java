@@ -356,8 +356,15 @@ public class MiningLaserEntity extends BlockEntity implements WorldlyContainer, 
 
         this.level.destroyBlock(target, false);
         suckDrops(target);
+        if (this.doesScream()) {
+            com.hbm.port.sound.HbmSounds.play(this.level, target.getX() + 0.5D, target.getY() + 0.5D,
+                    target.getZ() + 0.5D, "block.screm", 2000.0F, 1.0F);
+        }
         this.breakProgress = 0;
     }
+
+    /** {@code TileEntityMachineMiningLaser.doesScream}: a screm upgrade in slots 1..8. */
+    public boolean doesScream() { return this.hasUpgrade("upgrade_screm"); }
 
     /** {@code suckDrops}: pulls item entities into slots 9..29, eats ore_oil, burns mobs. */
     private void suckDrops(BlockPos target) {

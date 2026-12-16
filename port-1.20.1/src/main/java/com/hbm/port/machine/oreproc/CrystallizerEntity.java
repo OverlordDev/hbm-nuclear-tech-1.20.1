@@ -15,6 +15,8 @@ import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.sound.HbmSounds;
+import com.hbm.port.sound.LoopAudio;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import java.util.List;
 import javax.annotation.Nullable;
@@ -95,6 +97,8 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
     public short progress;
     public short duration = BASE_DURATION;
     public boolean isOn;
+    /** Server loop state for the original {@code CHEMPLANT_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     public final HbmFluidTank tank = new HbmFluidTank(HbmFluids.PEROXIDE, TANK_CAPACITY);
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
@@ -163,6 +167,7 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
         }
 
         if (changed) this.setChanged();
+        this.loopAudio.tick(this.level, this.worldPosition, this.isOn, LoopAudio.PUREX);
         if (++this.syncTimer >= 25) {
             this.syncTimer = 0;
             this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
@@ -286,6 +291,11 @@ public class CrystallizerEntity extends BlockEntity implements WorldlyContainer,
     @Override public void setItem(int slot, ItemStack stack) {
         this.items.set(slot, stack);
         if (stack.getCount() > this.getMaxStackSize()) stack.setCount(this.getMaxStackSize());
+        if ((slot == SLOT_UPGRADE_A || slot == SLOT_UPGRADE_B) && stack.getItem() instanceof MachineUpgradeItem
+                && this.level != null && !this.level.isClientSide) {
+            HbmSounds.play(this.level, this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 0.5D,
+                    this.worldPosition.getZ() + 0.5D, "item.upgradePlug", 1.0F, 1.0F);
+        }
         this.setChanged();
     }
     @Override public boolean stillValid(Player player) { return Container.stillValidBlockEntity(this, player); }

@@ -2,6 +2,7 @@ package com.hbm.port.machine.turret;
 
 import com.hbm.port.config.HbmConfig;
 
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns8Registration;
 import java.util.List;
@@ -62,6 +63,8 @@ public class TurretHowardEntity extends TurretEntity {
             BulletConfig config = this.getFirstConfigLoaded();
             if (config != null) {
                 this.consumeAmmo(config);
+                HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                        this.worldPosition.getZ(), "turret.howard_reload", 4.0F, 1.0F);
                 this.loaded = BURST;
             }
         }
@@ -74,6 +77,12 @@ public class TurretHowardEntity extends TurretEntity {
         if (this.loaded <= 0 || this.tPos == null) return;
 
         if (this.timer % 2 == 0) {
+            HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                    this.worldPosition.getZ(), "turret.howard_fire", 4.0F,
+                    0.9F + this.level.random.nextFloat() * 0.3F);
+            HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                    this.worldPosition.getZ(), "turret.howard_fire", 4.0F,
+                    1.0F + this.level.random.nextFloat() * 0.3F);
             this.loaded--;
             if (this.level.random.nextInt(100) + 1 <= HbmConfig.ciwsAccuracy() && this.target != null) {
                 this.attackIgnoreIFrame(this.target, this.level.damageSources().generic(),

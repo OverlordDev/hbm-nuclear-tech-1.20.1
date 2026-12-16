@@ -9,6 +9,7 @@ import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Liquid;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.BulletMK4Entity;
 import com.hbm.port.weapon.EnumAmmo;
@@ -109,6 +110,9 @@ public class TurretFritzEntity extends TurretEntity implements IFluidCopiable {
                 0.05F, (float) this.rotationYaw, (float) this.rotationPitch);
         projectile.setPos(pos.x + vec.x, pos.y + vec.y, pos.z + vec.z);
         this.level.addFreshEntity(projectile);
+        HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                this.worldPosition.getZ(), "weapon.flamethrowerShoot", 2.0F,
+                1.0F + this.level.random.nextFloat() * 0.5F);
         this.setChanged();
     }
 

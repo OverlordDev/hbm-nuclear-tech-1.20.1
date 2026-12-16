@@ -8,6 +8,7 @@ import java.util.HashMap;
 import net.minecraft.ChatFormatting;
 
 import com.hbm.port.machine.assembly.AssemblyRegistration;
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns8Registration;
 import java.util.List;
@@ -124,6 +125,20 @@ public class TurretMaxwellEntity extends TurretEntity implements IUpgradeInfoPro
         }
 
         if (this.pinkLevel > 0) this.target.setSecondsOnFire(this.pinkLevel * 3);
+
+        if (!this.target.isAlive() && this.target instanceof net.minecraft.world.entity.LivingEntity) {
+            if (this.screm) {
+                HbmSounds.play(this.level, this.target.getX(), this.target.getY(), this.target.getZ(),
+                        "block.screm", 20.0F, 1.0F);
+            } else {
+                float pitch = 0.95F + this.level.random.nextFloat() * 0.2F;
+                HbmSounds.note("mob.zombie.woodbreak", this.target.getX(), this.target.getY(),
+                        this.target.getZ(), 2.0F, pitch);
+                this.level.playSound(null, this.target.getX(), this.target.getY(), this.target.getZ(),
+                        net.minecraft.sounds.SoundEvents.ZOMBIE_BREAK_WOODEN_DOOR,
+                        net.minecraft.sounds.SoundSource.BLOCKS, 2.0F, pitch);
+            }
+        }
 
         this.power -= demand;
     }

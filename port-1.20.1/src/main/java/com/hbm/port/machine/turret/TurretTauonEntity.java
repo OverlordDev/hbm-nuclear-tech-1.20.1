@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns7Registration;
 import com.hbm.port.weapon.Guns8Registration;
@@ -70,5 +71,8 @@ public class TurretTauonEntity extends TurretEntity {
         this.target.hurt(this.level.damageSources().generic(),
                 this.getBaseDamage() * (1F + this.level.random.nextFloat() / 3F));
         this.consumeAmmo(config);
+        HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                this.worldPosition.getZ(), "weapon.tauShoot", 4.0F,
+                0.9F + this.level.random.nextFloat() * 0.3F);
     }
 }

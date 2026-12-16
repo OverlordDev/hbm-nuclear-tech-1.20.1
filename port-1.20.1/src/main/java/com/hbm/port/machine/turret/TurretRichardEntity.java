@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns8Registration;
 import com.hbm.port.weapon.RocketEntity;
@@ -69,6 +70,8 @@ public class TurretRichardEntity extends TurretEntity {
             if (config != null) {
                 this.spawnBullet(config);
                 this.consumeAmmo(config);
+                HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                        this.worldPosition.getZ(), "turret.richard_fire", 2.0F, 1.0F);
                 this.loaded--;
             } else {
                 this.loaded = 0;

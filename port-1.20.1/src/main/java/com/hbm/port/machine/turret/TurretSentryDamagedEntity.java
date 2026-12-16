@@ -1,5 +1,6 @@
 package com.hbm.port.machine.turret;
 
+import com.hbm.port.sound.HbmSounds;
 import com.hbm.port.weapon.BulletConfig;
 import com.hbm.port.weapon.Guns8Registration;
 import net.minecraft.core.BlockPos;
@@ -52,7 +53,11 @@ public class TurretSentryDamagedEntity extends TurretSentryEntity {
         if (this.timer % CYCLE != 0) return;
 
         BulletConfig config = Turret2Ammo.SENTRY_DAMAGED;
-        if (config != null && this.shotSide) this.spawnBullet(config);
+        if (config != null) {
+            HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
+                    this.worldPosition.getZ(), "turret.sentry_fire", 2.0F, this.shotSide ? 1.0F : 0.75F);
+            if (this.shotSide) this.spawnBullet(config);
+        }
         this.shotSide = !this.shotSide;
     }
 }

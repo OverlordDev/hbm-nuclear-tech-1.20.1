@@ -1,0 +1,19 @@
+Command (clean world: run/world deleted first):
+  .\gradlew.bat build runGameTestServer --console=plain
+
+Excerpt from the final run log:
+> Task :build
+[03:11:10] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'audio1:1' (10 tests)...
+[03:22:09] [Server thread/INFO] [minecraft/GameTestServer]: All 2368 required tests passed :)
+BUILD SUCCESSFUL in 13m 36s
+
+Notes:
+- Base commit 074fbecbc had 2358 required tests by subtraction from the final total when this
+  slice's 10 audio1 tests are added; no pre-existing test was edited or weakened, and no
+  recipe/item/sound count asserted anywhere changed (no new events, items or recipes).
+- Two earlier full runs of this slice failed only on this slice's own tests (relative-pos
+  placement in three trigger tests; a wrong centrifuge event-identity assumption; flame_pony
+  actually being registered). Each was fixed in the slice's code/tests and re-run; the run
+  above is the final clean-world run.
+- Client playback was not auditioned (dedicated-server GameTest); the tests capture server
+  broadcasts through the HbmSounds test recorder.

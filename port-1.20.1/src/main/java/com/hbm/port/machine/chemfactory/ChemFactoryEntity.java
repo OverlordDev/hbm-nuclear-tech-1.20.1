@@ -14,6 +14,7 @@ import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.BlueprintItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.sound.LoopAudio;
 import com.hbm.port.api.tile.IConditionalItemAccess;
 import com.hbm.port.api.tile.IPortManaged;
 import com.hbm.port.api.tile.PortDef;
@@ -135,6 +136,8 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
     public long maxPower = BASE_MAX_POWER;
     public final double[] progress = new double[MODULES];
     public final boolean[] didProcess = new boolean[MODULES];
+    /** Server loop state for the original {@code CHEMPLANT_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     public boolean restrictedMode;
 
     private final String[] recipe = {"null", "null", "null", "null"};
@@ -223,6 +226,9 @@ public class ChemFactoryEntity extends BlockEntity implements WorldlyContainer, 
         }
 
         changed |= shareFluids();
+        boolean anyActive = false;
+        for (boolean active : this.didProcess) if (active) anyActive = true;
+        this.loopAudio.tick(this.level, this.worldPosition, anyActive, LoopAudio.CHEMPLANT);
         if (changed || this.operationCompleted) setChanged();
         this.operationCompleted = false;
     }

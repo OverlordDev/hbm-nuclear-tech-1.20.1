@@ -8,6 +8,7 @@ import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.gascent.GasCentrifugeRecipes.PseudoFluidType;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -114,6 +115,10 @@ public class GasCentEntity extends BlockEntity implements WorldlyContainer, Menu
     public long power;
     public int progress;
     public boolean isProgressing;
+    /** Original {@code audioDuration} spin-up counter; drives the loop pitch ramp. */
+    public int audioDuration;
+    /** Server loop state for the original {@code block.centrifugeOperate} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     private final HbmFluidTank[] tanks = {this.tank};
@@ -188,6 +193,11 @@ public class GasCentEntity extends BlockEntity implements WorldlyContainer, Menu
         }
 
         if (oldPower != this.power || oldProgress != this.progress || oldProgressing != this.isProgressing) this.setChanged();
+
+        this.audioDuration = net.minecraft.util.Mth.clamp(this.audioDuration + (this.isProgressing ? 2 : -3), 0, 60);
+        float pitch = (this.audioDuration - 10) / 100F + 0.5F;
+        this.loopAudio.tick(this.level, this.worldPosition, this.audioDuration > 10, "block.centrifugeOperate",
+                1.0F, pitch, Math.max(20, Math.round(200F / pitch)));
 
         if (++this.syncTimer >= 50) {
             this.syncTimer = 0;

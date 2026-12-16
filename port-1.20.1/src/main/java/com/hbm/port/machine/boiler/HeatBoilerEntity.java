@@ -9,6 +9,8 @@ import com.hbm.port.api.fluid.trait.FT_Heatable.HeatingStep;
 import com.hbm.port.api.fluid.trait.FT_Heatable.HeatingType;
 import com.hbm.port.api.tile.IHeatSource;
 import com.hbm.port.fluid.HbmFluidTank;
+import com.hbm.port.sound.HbmSounds;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -50,6 +52,8 @@ public class HeatBoilerEntity extends BlockEntity implements IFluidStandardTrans
 
     public int heat;
     public boolean isOn;
+    /** Server loop state for the original {@code BOILER_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
 
     private boolean loaded = true;
 
@@ -69,6 +73,7 @@ public class HeatBoilerEntity extends BlockEntity implements IFluidStandardTrans
         this.tryPullHeat();
         this.isOn = false;
         this.tryConvert();
+        this.loopAudio.tick(this.level, this.worldPosition, this.isOn, LoopAudio.BOILER);
 
         BlockState state = this.level.getBlockState(this.worldPosition);
         if (state.getValue(HeatBoilerBlock.LIT) != this.isOn) {
@@ -133,6 +138,10 @@ public class HeatBoilerEntity extends BlockEntity implements IFluidStandardTrans
         this.tanks[1].setFill(this.tanks[1].getFill() + step.amountProduced * ops);
         this.heat -= heatReq * ops;
 
+        if (ops > 0 && this.level != null && this.level.random.nextInt(400) == 0) {
+            HbmSounds.play(this.level, this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 2D,
+                    this.worldPosition.getZ() + 0.5D, "block.boilerGroan", 0.5F, 1.0F);
+        }
         if (ops > 0) this.isOn = true;
     }
 

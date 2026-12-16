@@ -14,6 +14,7 @@ import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.BlueprintItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.sound.LoopAudio;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -107,6 +108,8 @@ public class AssemblyFactoryEntity extends BlockEntity implements WorldlyContain
     public long maxPower = BASE_MAX_POWER;
 
     private final Module[] modules = new Module[MODULE_COUNT];
+    /** Server loop state for the original {@code ELECTRIC_MOTOR_LOOP} client loop. */
+    public final LoopAudio loopAudio = new LoopAudio();
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
     private boolean loaded = true;
@@ -192,6 +195,9 @@ public class AssemblyFactoryEntity extends BlockEntity implements WorldlyContain
         }
 
         if (changed) this.setChanged();
+        boolean anyActive = false;
+        for (Module module : this.modules) if (module.didProcess()) anyActive = true;
+        this.loopAudio.tick(this.level, this.worldPosition, anyActive, LoopAudio.MOTOR);
     }
 
     /** {@code canCool()}: {@code water.getFill() >= 100 && lps.getFill() <= lps.getMaxFill() - 100}. */

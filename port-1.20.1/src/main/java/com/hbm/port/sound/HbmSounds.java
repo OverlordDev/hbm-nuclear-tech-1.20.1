@@ -7,7 +7,9 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import net.minecraft.resources.ResourceLocation;
@@ -25,6 +27,19 @@ public final class HbmSounds {
             "block.centrifuge_operate", "item.upgradeplug", "weapon.fstbmb_ping", "weapon.fstbmb_start");
     private record Entry(RegistryObject<SoundEvent> event, SoundSource source) {}
     private static final Map<String, Entry> BY_KEY = new HashMap<>();
+
+    /** One broadcast play, captured only while {@link #startRecording()} is active (GameTests). */
+    public record Played(String key, double x, double y, double z, float volume, float pitch) {}
+    private static final List<Played> RECORDED = new ArrayList<>();
+    private static boolean recording;
+
+    public static void startRecording() { RECORDED.clear(); recording = true; }
+    public static void stopRecording() { recording = false; RECORDED.clear(); }
+    public static List<Played> recorded() { return List.copyOf(RECORDED); }
+    /** Records a vanilla stand-in play (e.g. woodbreak) through the same test hook. */
+    public static void note(String key, double x, double y, double z, float volume, float pitch) {
+        if (recording) RECORDED.add(new Played(key, x, y, z, volume, pitch));
+    }
 
     static {
         catalog().entrySet().forEach(pair -> {
@@ -71,6 +86,7 @@ public final class HbmSounds {
     public static void play(Level level, double x, double y, double z, String key, float volume, float pitch) {
         if (level.isClientSide) return;
         Entry entry = entry(key);
+        note(key, x, y, z, volume, pitch);
         level.playSound(null, x, y, z, entry.event().get(), entry.source(), volume, pitch);
     }
 

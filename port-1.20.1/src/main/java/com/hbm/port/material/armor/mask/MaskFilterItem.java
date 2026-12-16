@@ -1,6 +1,7 @@
 package com.hbm.port.material.armor.mask;
 
 import com.hbm.port.material.armor.ArmorAbilities.HazardClass;
+import com.hbm.port.sound.HbmSounds;
 import java.util.Set;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -35,6 +36,7 @@ public class MaskFilterItem extends Item {
         }
         ItemStack current = mask.getFilter(helmet);
         mask.installFilter(helmet, filter.copy());
+        if (!level.isClientSide) HbmSounds.playAt(player, "item.gasmaskScrew", 1.0F, 1.0F);
         return InteractionResultHolder.success(current == null ? ItemStack.EMPTY : current);
     }
 }

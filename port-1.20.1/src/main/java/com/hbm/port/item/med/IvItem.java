@@ -1,5 +1,6 @@
 package com.hbm.port.item.med;
 
+import com.hbm.port.sound.HbmSounds;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -37,6 +38,7 @@ public class IvItem extends Item {
         switch (kind) {
             case DONATE_BLOOD -> {
                 if (player instanceof FakePlayer) return InteractionResultHolder.consume(stack);
+                HbmSounds.playAt(player, "item.syringe", 1.0F, 1.0F);
                 stack.shrink(1);
                 MedRegistration.give(player, "iv_blood");
                 float health = Math.max(player.getHealth() - 5F, 0F);
@@ -44,6 +46,7 @@ public class IvItem extends Item {
                 if (health <= 0F) player.die(player.damageSources().magic());
             }
             case BLOOD -> {
+                HbmSounds.playAt(player, "item.radaway", 1.0F, 1.0F);
                 stack.shrink(1);
                 MedRegistration.give(player, "iv_empty");
                 player.heal(5F);
@@ -52,12 +55,17 @@ public class IvItem extends Item {
                 if (player instanceof FakePlayer) return InteractionResultHolder.consume(stack);
                 int total = getTotalExperience(player);
                 if (total >= XP_PER_BAG) {
+                    HbmSounds.playAt(player, "item.syringe", 1.0F, 1.0F);
                     stack.shrink(1);
                     MedRegistration.give(player, "iv_xp");
                     setExperience(player, total - XP_PER_BAG);
                 }
             }
             case XP -> {
+                HbmSounds.note("random.orb", player.getX(), player.getY(), player.getZ(), 1.0F, 1.0F);
+                level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                        net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP,
+                        net.minecraft.sounds.SoundSource.PLAYERS, 1.0F, 1.0F);
                 stack.shrink(1);
                 MedRegistration.give(player, "iv_xp_empty");
                 addExperienceSilent(player, XP_PER_BAG);
