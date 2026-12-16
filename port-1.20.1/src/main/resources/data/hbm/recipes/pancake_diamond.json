@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "hbm:powder_diamond"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "tag": "forge:bolts/steel"
+    },
+    {
+      "item": "hbm:wire_fine_copper"
+    },
+    {
+      "tag": "forge:plates/steel"
+    }
+  ],
+  "result": {
+    "item": "hbm:pancake",
+    "count": 1
+  }
+}

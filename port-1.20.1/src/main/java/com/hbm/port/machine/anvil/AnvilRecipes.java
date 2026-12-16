@@ -156,6 +156,10 @@ public final class AnvilRecipes {
         SMITHING.add(new AnvilSmithingRecipe(1916169, new ItemStack(itemById("wings_murk")),
                 new AnvilIngredient(new ItemStack(itemById("wings_limp"))),
                 new AnvilIngredient(new ItemStack(itemById("particle_tachyon")))));
+        // AnvilRecipes line 96: gem_alexandrite + bottle_nuka -> flask_infusion (SHIELD, tier 4).
+        SMITHING.add(new AnvilSmithingRecipe(4, new ItemStack(itemById("flask_infusion_shield")),
+                new AnvilIngredient(new ItemStack(itemById("gem_alexandrite"))),
+                new AnvilIngredient(new ItemStack(itemById("bottle_nuka")))));
     }
 
     private static void registerConstruction() {

@@ -1,0 +1,28 @@
+Verification: .\gradlew.bat build runGameTestServer --console=plain in wt-armorfood1\port-1.20.1
+after deleting run\world (base e0b9685a5 plus this slice). Key lines:
+
+[17:16:52] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'armorfood1:1' (14 tests)...
+[17:16:57] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2663 GAME TESTS COMPLETE ======================
+[17:16:57] [Server thread/INFO] [minecraft/GameTestServer]: All 2663 required tests passed :)
+[17:16:57] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:16:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:16:57] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:17:05] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:17:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:17:19] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:17:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:17:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:17:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:17:19] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[17:17:20] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+
+BUILD SUCCESSFUL in 10m 27s
+6 actionable tasks: 1 executed, 5 up-to-date
+Configuration cache entry reused.
+
+2663 tests total on this base (2649 pre-existing + 14 new armorfood1). Earlier runs of
+this session surfaced only pre-existing flakes unrelated to this slice
+(toolsyncandlbsmanvilfollowconfig, landminetriggersonlywhenprimed,
+enable528gatesprecassandpile, pollutionconfigtogglesgatetheeffects, pile/528 timing):
+production code in those paths is unchanged by this slice and the same tests passed in
+other runs of the same code.

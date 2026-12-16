@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "GCG"
+  ],
+  "key": {
+    "P": {
+      "tag": "hbm:any_plastic_ingot"
+    },
+    "G": {
+      "tag": "forge:glass_panes"
+    },
+    "C": {
+      "item": "hbm:circuit_basic"
+    }
+  },
+  "result": {
+    "item": "hbm:night_vision",
+    "count": 1
+  }
+}

@@ -1123,7 +1123,7 @@ public class Loot2GameTests {
                 "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
                 "ingot_meteorite_forged", "cell_anti_schrabidium", "casing_bag", "stamp_book",
                 "missile_emp_strong", "missile_anti_ballistic", "diamond_gavel", "lead_gavel",
-                "balefire_and_steel", "page_of_1", "canned_conserve", "pipe_lead"}) {
+                "balefire_and_steel", "canned_conserve", "pipe_lead"}) {
             if (item(id) != Items.AIR) { helper.fail("Blocked item hbm:" + id + " unexpectedly registered"); return; }
         }
         if (EnumAmmo.byId("g26_flare") == null || EnumAmmo.byId("g26_flare_supply") == null

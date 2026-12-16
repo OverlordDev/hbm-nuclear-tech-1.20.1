@@ -277,12 +277,8 @@ public class MedicalGameTests {
     @GameTest(template = "empty")
     public static void skippedMedicalItemsAndRecipesStayAbsent(GameTestHelper helper) {
         // siox is registered by the loot2 slice (the lung-disease properties it resets are
-        // still unported there, following the herbal-paste omission); xanax stays absent.
-        for (String name : new String[]{"xanax"}) {
-            if (BuiltInRegistries.ITEM.get(id(name)) != Items.AIR) {
-                helper.fail("Skipped medical item hbm:" + name + " is registered"); return;
-            }
-        }
+        // still unported there, following the herbal-paste omission); xanax is registered by
+        // the armorfood1 slice together with fmn/five_htp/plan_c.
         List<Item> ported = new ArrayList<>();
         ported.add(MedicalRegistration.RADAWAY.get());
         ported.add(MedicalRegistration.RADAWAY_STRONG.get());

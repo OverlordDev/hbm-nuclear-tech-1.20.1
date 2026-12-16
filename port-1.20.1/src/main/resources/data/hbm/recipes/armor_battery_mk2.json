@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "PCP",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "tag": "hbm:any_plastic_ingot"
+    },
+    "C": {
+      "item": "hbm:battery_pack_capacitor_niobium"
+    },
+    "W": {
+      "item": "hbm:wire_dense_red_copper"
+    }
+  },
+  "result": {
+    "item": "hbm:armor_battery_mk2",
+    "count": 1
+  }
+}
