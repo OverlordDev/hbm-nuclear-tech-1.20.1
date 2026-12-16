@@ -211,7 +211,13 @@ public final class Legacy3GameTests {
             JsonObject model = assetJson("/assets/hbm/models/block/" + id + ".json");
             h.assertTrue(model.has("parent"), id + " block model parent");
             JsonObject itemModel = assetJson("/assets/hbm/models/item/" + id + ".json");
-            h.assertTrue(itemModel.get("parent").getAsString().equals("hbm:block/" + id), id + " item model");
+            // clienttesr1: the four machine blocks are drawn by block entity renderers over an
+            // empty block model, so their items fall back to the shared steel cube.
+            String expectedItemParent = switch (id) {
+                case "machine_lpw2", "machine_chungus", "machine_satlink", "machine_tracking_radar" -> "hbm:block/tesr1_steel_cube";
+                default -> "hbm:block/" + id;
+            };
+            h.assertTrue(itemModel.get("parent").getAsString().equals(expectedItemParent), id + " item model");
             JsonObject loot = assetJson("/data/hbm/loot_tables/blocks/" + id + ".json");
             h.assertTrue(loot.get("type").getAsString().equals("minecraft:block"), id + " loot type");
             if (id.startsWith("geysir_")) h.assertTrue(loot.getAsJsonArray("pools").size() == 0, id + " empty loot");
