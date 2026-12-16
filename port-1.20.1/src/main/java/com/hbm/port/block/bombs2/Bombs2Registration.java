@@ -49,6 +49,15 @@ public final class Bombs2Registration {
     static final RegistryObject<SimpleParticleType> MUKE = PARTICLES.register("muke", () -> new SimpleParticleType(true));
     static final RegistryObject<SimpleParticleType> MUKE_BF = PARTICLES.register("muke_bf", () -> new SimpleParticleType(true));
 
+    /** {@code new EntityEMPBlast(world, 50)}: the existing 50-tick EMP wave entity of this slice. */
+    public static net.minecraft.world.entity.Entity spawnEmpWave(net.minecraft.world.level.Level level,
+            double x, double y, double z) {
+        BombEffect wave = new BombEffect(WAVE.get(), level);
+        wave.setPos(x, y, z);
+        level.addFreshEntity(wave);
+        return wave;
+    }
+
     static void mushroom(ServerLevel level, Vec3 center, boolean balefire) {
         var effect = balefire || level.random.nextInt(100) == 0 ? MUKE_BF.get() : MUKE.get();
         for (var player : level.players()) {

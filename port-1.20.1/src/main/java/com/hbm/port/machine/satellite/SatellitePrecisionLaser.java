@@ -137,13 +137,10 @@ public class SatellitePrecisionLaser extends SatelliteBase {
         this.lastShot = level.getGameTime();
         this.markDirty();
 
-        ExplosionVNT vnt = new ExplosionVNT(level, x, y, z, BLAST_SIZE);
-        vnt.setBlockAllocator(new BlockAllocatorStandard());
-        vnt.setBlockProcessor(new BlockProcessorStandard());
-        vnt.setEntityProcessor(new EntityProcessorCrossSmooth(NODE_DIST, FIXED_DAMAGE)
-                .setupPiercing(PIERCE_DT, PIERCE_DR).setDamageClass(DamageClass.LASER));
-        vnt.setPlayerProcessor(new PlayerProcessorStandard());
-        vnt.setSFX(new ExplosionEffectWeapon(15, 3.5F, 1.25F));
-        vnt.explode();
+        com.hbm.port.entity.fx.OrbitalLaserEntity blast = new com.hbm.port.entity.fx.OrbitalLaserEntity(
+                com.hbm.port.entity.fx.FxEntityRegistration.ORBITAL_LASER.get(), level);
+        blast.setPos(x, y, z);
+        blast.explode();
+        level.addFreshEntity(blast);
     }
 }

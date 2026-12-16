@@ -220,17 +220,7 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
     /** Original {@code finalizeLaunch}: consumes power, both fuel tanks and the missile item. */
     public void finalizeLaunch(MissileEntity missile) {
         this.level.addFreshEntity(missile);
-        this.power -= LAUNCH_POWER;
-        if (this.isMissileValid()) {
-            MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
-            int cap = item.profile.fuelCap();
-            this.tanks[0].setFill(this.tanks[0].getFill() - cap);
-            this.tanks[1].setFill(this.tanks[1].getFill() - cap);
-        }
-        this.items.get(SLOT_MISSILE).shrink(1);
-        if (this.items.get(SLOT_MISSILE).isEmpty()) this.items.set(SLOT_MISSILE, ItemStack.EMPTY);
-        this.delay = LOADING_DELAY;
-        this.setChanged();
+        this.consumeLaunchCost();
     }
 
     /**
@@ -248,10 +238,61 @@ public class LaunchPadEntity extends BlockEntity implements IEnergyReceiver, IFl
 
     public boolean launchToCoordinate(int targetX, int targetZ) {
         if (!this.canLaunch()) return false;
+        MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
+        if (item.profile == com.hbm.port.missile.MissileSpecialType.ANTI_BALLISTIC) {
+            AbmMissileEntity abm = this.instantiateAbm();
+            this.finalizeAbmLaunch(abm);
+            return true;
+        }
         MissileEntity missile = this.instantiateMissile(targetX, targetZ);
         if (missile == null) return false;
         this.finalizeLaunch(missile);
         return true;
+    }
+
+    /** Original {@code instantiateMissile} ABM branch: no target coordinates, starts upward at 1.5. */
+    public AbmMissileEntity instantiateAbm() {
+        if (!this.isMissileValid()) return null;
+        AbmMissileEntity abm = new AbmMissileEntity(com.hbm.port.entity.fx.FxEntityRegistration.ABM.get(), this.level);
+        abm.setPos(this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 1D,
+                this.worldPosition.getZ() + 0.5D);
+        abm.setDeltaMovement(0D, AbmMissileEntity.BASE_SPEED, 0D);
+        return abm;
+    }
+
+    public void finalizeAbmLaunch(AbmMissileEntity missile) {
+        if (missile.tracking == null) {
+            /* launchToCoordinate: original leaves tracking null so the ABM searches after activation. */
+        }
+        this.level.addFreshEntity(missile);
+        this.consumeLaunchCost();
+    }
+
+    private void consumeLaunchCost() {
+        this.power -= LAUNCH_POWER;
+        if (this.isMissileValid()) {
+            MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
+            int cap = item.profile.fuelCap();
+            this.tanks[0].setFill(this.tanks[0].getFill() - cap);
+            this.tanks[1].setFill(this.tanks[1].getFill() - cap);
+        }
+        this.items.get(SLOT_MISSILE).shrink(1);
+        if (this.items.get(SLOT_MISSILE).isEmpty()) this.items.set(SLOT_MISSILE, ItemStack.EMPTY);
+        this.delay = LOADING_DELAY;
+        this.setChanged();
+    }
+
+    /** Original {@code launchToEntity}: an ABM gets the entity as tracking target, others aim at its coordinates. */
+    public boolean launchToEntity(net.minecraft.world.entity.Entity target) {
+        if (!this.canLaunch()) return false;
+        MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
+        if (item.profile == com.hbm.port.missile.MissileSpecialType.ANTI_BALLISTIC) {
+            AbmMissileEntity abm = this.instantiateAbm();
+            abm.tracking = target;
+            this.finalizeAbmLaunch(abm);
+            return true;
+        }
+        return this.launchToCoordinate((int) Math.floor(target.getX()), (int) Math.floor(target.getZ()));
     }
 
     /** Original {@code getFuelState}; -1 short, 0 solid, 1 full. */

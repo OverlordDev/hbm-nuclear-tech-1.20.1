@@ -374,11 +374,11 @@ public class DetonGameTests {
         if (level.getRecipeManager().byKey(id("assembly/mine_naval")).isEmpty()) {
             helper.fail("ass.minenaval is missing (ported by recipes2b)"); return;
         }
-        if (AssemblyRecipes.all(level).size() != 559
-                || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 556) {
+        if (AssemblyRecipes.all(level).size() != 561
+                || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 558) {
             helper.fail("Assembly counts are " + AssemblyRecipes.all(level).size() + "/"
                     + AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size()
-                    + " instead of 558/555"); return;
+                    + " instead of 560/557"); return;
         }
         helper.succeed();
     }

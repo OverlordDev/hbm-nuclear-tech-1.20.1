@@ -1121,8 +1121,9 @@ public class Loot2GameTests {
     public static void stillBlockedItemsAndReasonsStayDocumented(GameTestHelper helper) {
         for (String id : new String[]{
                 "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
+                "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
                 "cell_anti_schrabidium", "casing_bag", "stamp_book",
-                "missile_emp_strong", "missile_anti_ballistic", "diamond_gavel", "lead_gavel",
+                "diamond_gavel", "lead_gavel",
                 "balefire_and_steel", "page_of_1", "canned_conserve", "pipe_lead"}) {
             if (item(id) != Items.AIR) { helper.fail("Blocked item hbm:" + id + " unexpectedly registered"); return; }
         }

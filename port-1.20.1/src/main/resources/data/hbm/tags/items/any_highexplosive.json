@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:ball_tnt",
+    "hbm:ball_tatb"
+  ]
+}

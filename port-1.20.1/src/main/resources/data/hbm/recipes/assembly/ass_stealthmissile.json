@@ -1,0 +1,53 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:plate_titanium"
+      },
+      "count": 20
+    },
+    {
+      "ingredient": {
+        "item": "hbm:plate_aluminium"
+      },
+      "count": 20
+    },
+    {
+      "ingredient": {
+        "item": "minecraft:black_dye"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "hbm:any_hardplastic_ingot"
+      },
+      "count": 16
+    },
+    {
+      "ingredient": {
+        "tag": "hbm:any_highexplosive"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:circuit_advanced"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "item": "hbm:bolt_steel"
+      },
+      "count": 32
+    }
+  ],
+  "output": {
+    "item": "hbm:missile_stealth",
+    "count": 1
+  },
+  "duration": 1200,
+  "power": 100
+}

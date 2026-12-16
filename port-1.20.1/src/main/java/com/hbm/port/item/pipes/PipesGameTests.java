@@ -102,12 +102,12 @@ public class PipesGameTests {
 
     @GameTest(template = "empty", batch = "pipes1")
     public static void assemblyRecipesUnblocked(GameTestHelper helper) {
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 559) {
-            helper.fail("Expected 559 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 561) {
+            helper.fail("Expected 561 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 556) {
-            helper.fail("Expected 556 plate-pool available recipes, got "
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 558) {
+            helper.fail("Expected 558 plate-pool available recipes, got "
                     + AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size());
             return;
         }

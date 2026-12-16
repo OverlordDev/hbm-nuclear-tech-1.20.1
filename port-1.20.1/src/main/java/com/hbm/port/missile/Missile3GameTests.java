@@ -304,21 +304,37 @@ public class Missile3GameTests {
         DesignatorItem designatorItem = (DesignatorItem) Missile3Registration.DESIGNATOR.get();
         designatorItem.setTarget(designator, null, 400, -400);
         pad.setItem(LaunchPadRustedEntity.SLOT_DESIGNATOR, designator);
-        if (pad.launch() != LaunchPadRustedEntity.Result.PAYLOAD_NOT_PORTED) {
-            helper.fail("The complete gate did not pass the designator check"); return;
+        /* fxentities1: the rusted pad now launches the original EntityMissileDoomsdayRusted. */
+        if (pad.launch() != LaunchPadRustedEntity.Result.LAUNCHED) {
+            helper.fail("The complete gate did not launch the doomsday missile"); return;
         }
-        if (!pad.isMissileLoaded() || pad.getItem(LaunchPadRustedEntity.SLOT_CODE).isEmpty()) {
-            helper.fail("The unported payload consumed the pad components"); return;
+        MissileEntity rusted = helper.getLevel().getEntitiesOfClass(MissileEntity.class,
+                new AABB(core.getX() - 2D, core.getY() - 2D, core.getZ() - 2D,
+                        core.getX() + 3D, core.getY() + 5D, core.getZ() + 3D)).stream()
+                .filter(m -> m.getProfile() == com.hbm.port.missile.MissileSpecialType.DOOMSDAY_RUSTED)
+                .findFirst().orElse(null);
+        if (rusted == null || !rusted.getType().equals(com.hbm.port.entity.fx.FxEntityRegistration.MISSILE_DOOMSDAY_RUSTED.get())
+                || rusted.targetX != 400 || rusted.targetZ != -400) {
+            helper.fail("The rusted pad did not spawn the original rusted doomsday entity"); return;
+        }
+        rusted.discard();
+        if (pad.isMissileLoaded() || !pad.getItem(LaunchPadRustedEntity.SLOT_CODE).isEmpty()
+                || pad.getItem(LaunchPadRustedEntity.SLOT_KEY).isEmpty()) {
+            helper.fail("The doomsday launch consumed the wrong pad components"); return;
         }
         if (!pad.canPlaceItem(LaunchPadRustedEntity.SLOT_CODE, new ItemStack(Missile3Registration.LAUNCH_CODE.get()))
                 || pad.canPlaceItem(LaunchPadRustedEntity.SLOT_CODE, new ItemStack(Missile3Registration.LAUNCH_KEY.get()))) {
             helper.fail("The code slot accepts the wrong items"); return;
         }
+        pad.setMissileLoaded(true);
         helper.getLevel().setBlockAndUpdate(core.east(), Blocks.REDSTONE_BLOCK.defaultBlockState());
         pad.tick();
         if (pad.redstonePower() <= 0) { helper.fail("The rusted pad did not see the redstone signal"); return; }
         if (!pad.release()) { helper.fail("The release control did not unlock the missile"); return; }
         if (pad.isMissileLoaded() || pad.release()) { helper.fail("The release control unlocked twice"); return; }
+        if (!pad.getItem(LaunchPadRustedEntity.SLOT_RELEASED).is(Missile3Registration.MISSILE_DOOMSDAY_RUSTED.get())) {
+            helper.fail("The release control did not return the damaged doomsday missile"); return;
+        }
         helper.succeed();
     }
 

@@ -261,8 +261,8 @@ public class Recipes2bGameTests {
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        pass &= check(helper, AssemblyRecipes.all(helper.getLevel()).size() == 559 && available.size() == 556
-                && copper == 478, "assembly counts/index are not 559/556/478");
+        pass &= check(helper, AssemblyRecipes.all(helper.getLevel()).size() == 561 && available.size() == 558
+                && copper == 480, "assembly counts/index are not 561/558/480");
         if (pass) helper.succeed();
     }
 
@@ -458,10 +458,9 @@ public class Recipes2bGameTests {
                 && tankLarge.ingredients().get(2).ingredient().test(stack("steel_scaffold")),
                 "fuel_tank_large does not take steel scaffold");
         pass &= check(helper, helper.getLevel().getRecipeManager()
-                        .getAllRecipesFor(com.hbm.port.machine.welder.WelderRegistration.ARC_WELDER_TYPE.get()).size() == 30,
-                "arc welder count is not 30");
-        for (String absent : new String[]{"missile_anti_ballistic", "missile_emp_strong", "missile_burst",
-                "missile_nuclear"}) {
+                        .getAllRecipesFor(com.hbm.port.machine.welder.WelderRegistration.ARC_WELDER_TYPE.get()).size() == 32,
+                "arc welder count is not 32");
+        for (String absent : new String[]{"missile_burst", "missile_nuclear"}) {
             pass &= check(helper, helper.getLevel().getRecipeManager()
                             .byKey(new ResourceLocation("hbm:arc_welder/" + absent)).isEmpty(),
                     absent + " must stay absent (missile item not ported)");

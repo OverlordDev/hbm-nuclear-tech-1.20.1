@@ -127,9 +127,20 @@ public final class Digamma {
      * ContaminationType.DIGAMMA, amount)}. Players are protected by the digamma suits/stability,
      * creative mode and the 200 tick join grace; every other living entity is contaminated.
      */
-    static boolean contaminate(LivingEntity entity, float amount) {
+    public static boolean contaminate(LivingEntity entity, float amount) {
         if (entity instanceof Player player) {
             if (checkForDigamma(player)) return false;
+            if (checkForDigamma2(player)) return false;
+            if (player.isCreative()) return false;
+            if (player.tickCount < 200) return false;
+        }
+        increment(entity, amount);
+        return true;
+    }
+
+    /** {@code ContaminationUtil.contaminate(..., HazardType.DIGAMMA, ContaminationType.DIGAMMA2, amount)}. */
+    public static boolean contaminate2(LivingEntity entity, float amount) {
+        if (entity instanceof Player player) {
             if (checkForDigamma2(player)) return false;
             if (player.isCreative()) return false;
             if (player.tickCount < 200) return false;

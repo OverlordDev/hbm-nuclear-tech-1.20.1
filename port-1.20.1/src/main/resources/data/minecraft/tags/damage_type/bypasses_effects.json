@@ -7,6 +7,9 @@
     "hbm:asbestos",
     "hbm:blacklung",
     "hbm:broadcast",
-    "hbm:enervation"
+    "hbm:enervation",
+    "hbm:blackhole",
+    "hbm:building",
+    "hbm:exhaust"
   ]
 }

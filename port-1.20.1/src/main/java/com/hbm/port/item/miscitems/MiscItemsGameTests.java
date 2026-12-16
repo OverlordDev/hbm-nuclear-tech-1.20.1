@@ -261,8 +261,8 @@ public class MiscItemsGameTests {
                 || level.getRecipeManager().getAllRecipesFor(ShredderRegistration.SHREDDER_TYPE.get()).size() != 165
                 || LegacyBlastRecipes.recipeCount() != 13
                 || AnvilRecipes.getConstruction().size() != 161 || AnvilRecipes.getSmithing().size() != 22
-                || AssemblyRecipes.all(level).size() != 559
-                || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 556
+                || AssemblyRecipes.all(level).size() != 561
+                || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 558
                 || com.hbm.port.machine.reactorlegacy.BreederRecipes.all().size() != 31) {
             helper.fail("Recipe totals mismatch: combination=" + CombinationRecipes.count()
                     + " press=" + PressRecipes.recipeCount() + " cryst=" + level.getRecipeManager()

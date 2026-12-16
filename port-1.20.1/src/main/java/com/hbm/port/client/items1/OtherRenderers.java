@@ -168,7 +168,16 @@ public final class OtherRenderers {
                 Map.entry("missile_nuclear_cluster", new Spec("models/missile_atlas.obj", "textures/models/missile/missile_atlas_thermo.png", 1F, 1.375F, 1.5F)),
                 Map.entry("missile_volcano", new Spec("models/missile_atlas.obj", "textures/models/missile/missile_atlas_tectonic.png", 1F, 1.375F, 1.5F)),
                 Map.entry("missile_doomsday", new Spec("models/missile_atlas.obj", "textures/models/missile/missile_atlas_doomsday.png", 1F, 1.375F, 1.5F)),
-                Map.entry("missile_doomsday_rusted", new Spec("models/missile_atlas.obj", "textures/models/missile/missile_atlas_doomsday_weathered.png", 1F, 1.375F, 1.5F)));
+                Map.entry("missile_doomsday_rusted", new Spec("models/missile_atlas.obj", "textures/models/missile/missile_atlas_doomsday_weathered.png", 1F, 1.375F, 1.5F)),
+                Map.entry("missile_taint", new Spec("models/missile_micro.obj", "textures/models/missile/missile_micro_taint.png", 1F, 3.75F, 10.75F)),
+                Map.entry("missile_micro", new Spec("models/missile_micro.obj", "textures/models/missile/missile_micro.png", 1F, 3.75F, 10.75F)),
+                Map.entry("missile_bhole", new Spec("models/missile_micro.obj", "textures/models/missile/missile_micro_bhole.png", 1F, 3.75F, 10.75F)),
+                Map.entry("missile_schrabidium", new Spec("models/missile_micro.obj", "textures/models/missile/missile_micro_schrab.png", 1F, 3.75F, 10.75F)),
+                Map.entry("missile_emp", new Spec("models/missile_micro.obj", "textures/models/missile/missile_micro_emp.png", 1F, 3.75F, 10.75F)),
+                Map.entry("missile_anti_ballistic", new Spec("models/missile_abm.obj", "textures/models/missile/missile_abm.png", 1F, 2.25F, 7F)),
+                Map.entry("missile_stealth", new Spec("models/missile_stealth.obj", "textures/models/missile/missile_stealth.png", 1F, 1.75F, 4.75F)),
+                Map.entry("missile_emp_strong", new Spec("models/missile_strong.obj", "textures/models/missile/missile_strong_emp.png", 1.5F, 2F, 6.5F)),
+                Map.entry("missile_shuttle", new Spec("models/missileShuttle.obj", "textures/models/missile/missile_shuttle.png", 1F, 1.25F, 2F)));
 
         public static boolean hasSpec(String id) {
             return SPECS.containsKey(id);

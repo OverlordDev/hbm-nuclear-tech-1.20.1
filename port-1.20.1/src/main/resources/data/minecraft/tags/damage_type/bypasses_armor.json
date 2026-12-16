@@ -17,6 +17,9 @@
     "hbm:boxcar",
     "hbm:boat",
     "hbm:blender",
-    "hbm:cmb"
+    "hbm:cmb",
+    "hbm:blackhole",
+    "hbm:building",
+    "hbm:exhaust"
   ]
 }

@@ -73,7 +73,15 @@ public class SatelliteHorizons extends SatelliteBase {
         this.used = true;
         SatelliteSavedData.get(level).setDirty();
 
-        /* EntityTom.setPosition(x + 0.5, 600, z + 0.5) and the chunk load are skipped with the entity. */
+        if (!level.isClientSide) {
+            com.hbm.port.entity.fx.TomEntity tom = new com.hbm.port.entity.fx.TomEntity(
+                    com.hbm.port.entity.fx.FxEntityRegistration.TOM.get(), level);
+            tom.setPos(x + 0.5D, 600D, z + 0.5D);
+            if (level instanceof net.minecraft.server.level.ServerLevel server) {
+                server.getChunk(x >> 4, z >> 4);
+            }
+            level.addFreshEntity(tom);
+        }
 
         if (!level.isClientSide && level.getServer() != null) {
             level.getServer().getPlayerList().broadcastSystemMessage(

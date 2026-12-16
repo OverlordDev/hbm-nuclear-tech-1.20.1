@@ -246,7 +246,7 @@ public class ArcWelderGameTests {
     @GameTest(template = "empty")
     public static void recipesKeepOriginalValues(GameTestHelper helper) {
         List<ArcWelderRecipe> all = ArcWelderRecipes.all(helper.getLevel());
-        if (all.size() != 30) { helper.fail("Expected the thirty ported arc welder recipes, got " + all.size()); return; }
+        if (all.size() != 32) { helper.fail("Expected the thirty-two ported arc welder recipes, got " + all.size()); return; }
 
         ArcWelderRecipe motor = ArcWelderRecipes.byId(helper.getLevel(), new ResourceLocation(MOTOR));
         if (motor == null) { helper.fail("Missing the motor recipe"); return; }
@@ -622,15 +622,15 @@ public class ArcWelderGameTests {
     public static void skippedRecipesAndItemsAreAbsent(GameTestHelper helper) {
         for (String skipped : new String[]{"plate_welded_cmb", "plate_welded_gold", "plate_welded_lead",
                 "part_lde_aluminium", "part_lde_titanium", "neutron_reflector",
-                "missile_anti_ballistic", "missile_emp_strong", "missile_burst", "missile_inferno",
+                "missile_burst", "missile_inferno",
                 "missile_rain", "missile_drill", "missile_nuclear", "missile_nuclear_cluster",
                 "missile_volcano"}) {
             if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation(HbmPort.MOD_ID, "arc_welder/" + skipped)).isPresent()) {
                 helper.fail("Invented skipped recipe " + skipped); return;
             }
         }
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(WelderRegistration.ARC_WELDER_TYPE.get()).size() != 30) {
-            helper.fail("More than the thirty ported recipes are loaded"); return;
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(WelderRegistration.ARC_WELDER_TYPE.get()).size() != 32) {
+            helper.fail("More than the thirty-two ported recipes are loaded"); return;
         }
         // The exotic welded plates (zirconium, TC/CD alloy, combine steel, osmiridium) are ported
         // by the exotic1 slice under their material ids; their recipes are checked there.

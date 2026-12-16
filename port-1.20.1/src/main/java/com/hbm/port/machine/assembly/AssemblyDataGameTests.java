@@ -30,13 +30,13 @@ public class AssemblyDataGameTests {
 
     @GameTest(template = "empty")
     public static void portedRecipesLoadAndCarryOriginalValues(GameTestHelper helper) {
-        // Sixteen recipes predate the excavator slice, which adds the machine plus ten drill bits.
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 559) {
-            helper.fail("Expected 559 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        // Combined assembly table: base + excavator + turrets + kits1 chopper + miscitems satellite + fx missiles.
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 561) {
+            helper.fail("Expected 561 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 556) {
-            helper.fail("The plate blueprint pool does not expose all 555 available recipes");
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 558) {
+            helper.fail("The plate blueprint pool does not expose all 558 available recipes");
             return;
         }
 
@@ -198,7 +198,7 @@ public class AssemblyDataGameTests {
             helper.fail("machine_rtg does not carry the ass.rtg values");
             return;
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 559) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 561) {
             helper.fail("Unexpected assembly recipe count: " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }

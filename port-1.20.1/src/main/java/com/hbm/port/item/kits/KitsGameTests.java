@@ -1166,11 +1166,12 @@ public class KitsGameTests {
                 }
             }
         } catch (IOException e) { helper.fail("Recipe JSON read failed: " + e); return; }
-        // Assembly: ass_chopper appended and loaded; combined counts 558/555/478.
+        // Assembly: ass_chopper appended and loaded; combined counts 561/558/480
+        // (kits1 ass_chopper + miscitems1 satellite + fxentities1 stealth/shuttle missiles).
         var assembly = AssemblyRecipes.all(helper.getLevel());
         AssemblyRecipe chopper = assembly.stream().filter(r -> r.getId().toString().equals("hbm:assembly/ass_chopper"))
                 .findFirst().orElse(null);
-        if (assembly.size() != 559 || chopper == null || chopper.inputCount() != 5
+        if (assembly.size() != 561 || chopper == null || chopper.inputCount() != 5
                 || !chopper.output().is(item("spawn_chopper")) || chopper.duration() != 1200
                 || chopper.power() != 100 || !chopper.input(0).test(stack("plate_cast_combine_steel"))
                 || chopper.count(0) != 24 || !chopper.input(1).test(stack("plate_steel")) || chopper.count(1) != 32
@@ -1182,7 +1183,7 @@ public class KitsGameTests {
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        if (available.size() != 556 || copper != 478) {
+        if (available.size() != 558 || copper != 480) {
             helper.fail("Assembly available/index wrong: " + available.size() + "/" + copper); return;
         }
         // Anvil: wings_limp construction (tier 2) and wings_murk smithing (tier 1916169).
@@ -1318,7 +1319,6 @@ public class KitsGameTests {
     @GameTest(template = TEMPLATE, batch = "kits1")
     public static void stillBlockedItemsAndPreciseReasons(GameTestHelper helper) {
         for (String id : new String[]{"t45_kit",
-                "missile_emp_strong", "missile_anti_ballistic", "missile_stealth", "missile_shuttle",
                 "cell_anti_schrabidium", "blades_desh", "chlorophyte_pickaxe",
                 "plate_rubber", "diamond_gavel", "lead_gavel", "balefire_and_steel", "page_of_1",
                 "canned_conserve", "pipe_lead", "loot_20", "ingot_steel_dusted", "casing_bag", "stamp_book"}) {
