@@ -145,7 +145,10 @@ final class Engine extends BlockEntity implements IEnergyProvider, IFluidStandar
             level.explode(null, x, y, z, 5, Level.ExplosionInteraction.NONE);
             Direction facing = getBlockState().getValue(MachineBlock.FACING);
             Direction turn = facing.getCounterClockWise();
-            ItemEntity cog = new ItemEntity(level, x + facing.getStepX(), y, z + facing.getStepZ(), gear());
+            com.hbm.port.entity.fx.CogEntity cog = new com.hbm.port.entity.fx.CogEntity(level,
+                    x + facing.getStepX(), y, z + facing.getStepZ());
+            cog.setOrientation(facing.ordinal());
+            cog.setMeta(kind == Machine.STIRLING ? 0 : kind == Machine.CREATIVE ? 2 : 1);
             cog.setDeltaMovement(turn.getStepX(), 1 + (heat - maxHeat()) * 0.0001, turn.getStepZ());
             level.addFreshEntity(cog);
         }

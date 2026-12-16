@@ -444,6 +444,18 @@ public class SatelliteFxGameTests {
         horizons.setTarget(10, 20);
         horizons.onCommand(level, SatelliteHorizons.CMD_FIRE);
         if (!horizons.used) { helper.fail("Horizons did not consume its one shot"); return; }
+        /* fxentities1: fire now spawns the original EntityTom payload at y=600; discard it so it
+           cannot reach the ground and crater the shared test world during later batches. */
+        List<com.hbm.port.entity.fx.TomEntity> toms = level.getEntitiesOfClass(
+                com.hbm.port.entity.fx.TomEntity.class,
+                new AABB(10.5D - 4D, 590D, 20.5D - 4D, 10.5D + 4D, 610D, 20.5D + 4D));
+        if (toms.size() != 1 || Math.abs(toms.get(0).getX() - 10.5D) > 1.0E-4D
+                || Math.abs(toms.get(0).getY() - 600D) > 1.0E-4D
+                || Math.abs(toms.get(0).getZ() - 20.5D) > 1.0E-4D) {
+            helper.fail("Horizons did not spawn the EntityTom payload at (x+0.5, 600, z+0.5): " + toms.size());
+            return;
+        }
+        toms.forEach(com.hbm.port.entity.fx.TomEntity::discard);
         horizons.onCommand(level, SatelliteHorizons.CMD_CANFIRE);
         if (!"FALSE".equals(horizons.tx)) { helper.fail("A spent Horizons still reports ready"); return; }
 

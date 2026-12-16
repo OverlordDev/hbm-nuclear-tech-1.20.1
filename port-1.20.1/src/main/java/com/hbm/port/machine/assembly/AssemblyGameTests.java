@@ -131,14 +131,14 @@ public class AssemblyGameTests {
         if (ShortSync.join(menu.rawData(0), menu.rawData(1)) != power) { helper.fail("ShortSync join did not restore power"); return; }
         if (menu.progressPermille() != (int) Math.round(entity.progress() * 1000D)) { helper.fail("Progress sync is wrong"); return; }
         if (!menu.didProcess()) { helper.fail("didProcess was not synced"); return; }
-        if (menu.recipeIndex() != 478 || menu.availableCount() != 555) { helper.fail("Recipe index/count is wrong: " + menu.recipeIndex() + "/" + menu.availableCount()); return; }
+        if (menu.recipeIndex() != 480 || menu.availableCount() != 557) { helper.fail("Recipe index/count is wrong: " + menu.recipeIndex() + "/" + menu.availableCount()); return; }
         helper.succeed();
     }
 
     @GameTest(template = "empty")
     public static void recipesMatchPositionallyWithCounts(GameTestHelper helper) {
         // The excavator slice adds its machine recipe and the ten drill bits to the original sixteen.
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 558) { helper.fail("Expected 558 ported assembly recipes"); return; }
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 560) { helper.fail("Expected 560 ported assembly recipes"); return; }
 
         AssemblyRecipe copper = (AssemblyRecipe) helper.getLevel().getRecipeManager()
                 .byKey(new ResourceLocation(RECIPE_COPPER)).orElseThrow(() -> new IllegalStateException("Missing plate_copper recipe"));
@@ -417,7 +417,7 @@ public class AssemblyGameTests {
         Player player = helper.makeMockPlayer();
         AssemblyMenu menu = new AssemblyMenu(0, player.getInventory(), entity, entity.data());
         if (!menu.clickMenuButton(player, 0)) { helper.fail("The menu selector button was rejected"); return; }
-        if (menu.recipeIndex() != 478) { helper.fail("The menu selector button did not cycle to copper"); return; }
+        if (menu.recipeIndex() != 480) { helper.fail("The menu selector button did not cycle to copper"); return; }
         helper.succeed();
     }
 

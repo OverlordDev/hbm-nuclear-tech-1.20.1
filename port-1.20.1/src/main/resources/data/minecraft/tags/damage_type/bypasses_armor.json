@@ -13,6 +13,9 @@
     "hbm:blacklung",
     "hbm:broadcast",
     "hbm:enervation",
-    "hbm:spikes"
+    "hbm:spikes",
+    "hbm:blackhole",
+    "hbm:building",
+    "hbm:exhaust"
   ]
 }

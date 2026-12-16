@@ -292,17 +292,7 @@ public class LaunchPadLargeEntity extends BlockEntity implements IEnergyReceiver
 
     public void finalizeLaunch(MissileEntity missile) {
         this.level.addFreshEntity(missile);
-        this.power -= LAUNCH_POWER;
-        if (this.isMissileValid()) {
-            MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
-            int cap = item.profile.fuelCap();
-            this.tanks[0].setFill(this.tanks[0].getFill() - cap);
-            this.tanks[1].setFill(this.tanks[1].getFill() - cap);
-        }
-        this.items.get(SLOT_MISSILE).shrink(1);
-        if (this.items.get(SLOT_MISSILE).isEmpty()) this.items.set(SLOT_MISSILE, ItemStack.EMPTY);
-        this.erected = false;
-        this.setChanged();
+        this.consumeLaunchCost();
     }
 
     /** Original {@code launchFromDesignator}: designator in slot 1, else the stored target. */
@@ -316,10 +306,56 @@ public class LaunchPadLargeEntity extends BlockEntity implements IEnergyReceiver
 
     public boolean launchToCoordinate(int targetX, int targetZ) {
         if (!this.canLaunch()) return false;
+        MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
+        if (item.profile == com.hbm.port.missile.MissileSpecialType.ANTI_BALLISTIC) {
+            AbmMissileEntity abm = this.instantiateAbm();
+            this.finalizeAbmLaunch(abm);
+            return true;
+        }
         MissileEntity missile = this.instantiateMissile(targetX, targetZ);
         if (missile == null) return false;
         this.finalizeLaunch(missile);
         return true;
+    }
+
+    public AbmMissileEntity instantiateAbm() {
+        if (!this.isMissileValid()) return null;
+        AbmMissileEntity abm = new AbmMissileEntity(com.hbm.port.entity.fx.FxEntityRegistration.ABM.get(), this.level);
+        abm.setPos(this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 2D,
+                this.worldPosition.getZ() + 0.5D);
+        abm.setDeltaMovement(0D, AbmMissileEntity.BASE_SPEED, 0D);
+        return abm;
+    }
+
+    public void finalizeAbmLaunch(AbmMissileEntity missile) {
+        this.level.addFreshEntity(missile);
+        this.consumeLaunchCost();
+    }
+
+    private void consumeLaunchCost() {
+        this.power -= LAUNCH_POWER;
+        if (this.isMissileValid()) {
+            MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
+            int cap = item.profile.fuelCap();
+            this.tanks[0].setFill(this.tanks[0].getFill() - cap);
+            this.tanks[1].setFill(this.tanks[1].getFill() - cap);
+        }
+        this.items.get(SLOT_MISSILE).shrink(1);
+        if (this.items.get(SLOT_MISSILE).isEmpty()) this.items.set(SLOT_MISSILE, ItemStack.EMPTY);
+        this.erected = false;
+        this.setChanged();
+    }
+
+    public boolean launchToEntity(net.minecraft.world.entity.Entity target) {
+        if (!this.canLaunch()) return false;
+        MissileItem item = (MissileItem) this.items.get(SLOT_MISSILE).getItem();
+        if (item.profile == com.hbm.port.missile.MissileSpecialType.ANTI_BALLISTIC) {
+            AbmMissileEntity abm = this.instantiateAbm();
+            abm.tracking = target;
+            this.finalizeAbmLaunch(abm);
+            return true;
+        }
+        return this.launchToCoordinate((int) Math.floor(target.getX()), (int) Math.floor(target.getZ()));
     }
 
     public int getGaugeState(int tank) {

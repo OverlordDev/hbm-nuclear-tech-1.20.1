@@ -111,10 +111,11 @@ public final class KitRegistration {
         register("euphemium_legs", () -> new EuphemiumArmorItem(net.minecraft.world.item.ArmorItem.Type.LEGGINGS));
         register("euphemium_boots", () -> new EuphemiumArmorItem(net.minecraft.world.item.ArmorItem.Type.BOOTS));
 
-        for (String id : List.of("missile_taint", "missile_micro", "missile_bhole", "missile_schrabidium",
-                "missile_emp")) {
-            CREATIVE_COMBAT.add(register(id, () -> new MissileItem(MissileTier.TIER0)));
-        }
+        CREATIVE_COMBAT.add(register("missile_taint", () -> new MissileItem(com.hbm.port.missile.MissileSpecialType.TAINT)));
+        CREATIVE_COMBAT.add(register("missile_micro", () -> new MissileItem(com.hbm.port.missile.MissileSpecialType.MICRONUCLEAR)));
+        CREATIVE_COMBAT.add(register("missile_bhole", () -> new MissileItem(com.hbm.port.missile.MissileSpecialType.BLACKHOLE)));
+        CREATIVE_COMBAT.add(register("missile_schrabidium", () -> new MissileItem(com.hbm.port.missile.MissileSpecialType.SCHRABIDIUM)));
+        CREATIVE_COMBAT.add(register("missile_emp", () -> new MissileItem(com.hbm.port.missile.MissileSpecialType.EMP)));
         CREATIVE_TOOLS.add(register("spawn_chopper", () -> new Item(new Item.Properties().stacksTo(1))));
         CREATIVE_TOOLS.add(register("spawn_ufo", () -> new Item(new Item.Properties().stacksTo(1))));
     }

@@ -1,0 +1,25 @@
+Command: .\gradlew.bat build runGameTestServer --console=plain
+Worktree: C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-fxentities1\port-1.20.1
+Run: 2026-12-16, run/world deleted before the run
+Result: 2628 game tests, 14 added by this slice (batch fxentities1), 0 failed, BUILD SUCCESSFUL in 10m 51s
+
+[15:11:55] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'fxentities1:1' (14 tests)...
+[15:20:38] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2628 GAME TESTS COMPLETE ======================
+[15:20:38] [Server thread/INFO] [minecraft/GameTestServer]: All 2628 required tests passed :)
+[15:20:38] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[15:21:16] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+BUILD SUCCESSFUL in 10m 51s
+6 actionable tasks: 4 executed, 2 up-to-date
+
+Verification history (same command, run/world deleted each time):
+- Initial test iteration (before fixes): 6 new fxentities1 assertions and 2 stale existing
+  assertions failed (sawmill per-tick heat decay 400 -> 399; Tom floor entity-section tracking
+  moved to the loaded y=250 spawn chunk; falling-block zombie armor zeroed before the 8 damage
+  check; poison cloud checked on cows because undead are immune to Poison; orbital laser
+  tickCount advanced like ServerLevel.tickNonPassenger; Horizons payload checked in the loaded
+  spawn region; Turrets2GameTests stale 557/554/477 -> 560/557/480; KitsGameTests merged-lang
+  check). All were fixed; production behaviour was not weakened.
+- Pre-final clean single-server run 6: 2628 tests complete, 1 failed - only the documented
+  unrelated flake `parasitemaggotisarthropodandhunts` (mob movement; listed as a known flake in
+  earlier slice NOTES, e.g. bedrock1/clientgui2/combat2/dummyable1).
+- Re-run once per instructions (run 7, above): all 2628 tests passed, 0 failed, exit code 0.

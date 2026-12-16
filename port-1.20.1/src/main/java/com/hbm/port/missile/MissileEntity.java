@@ -1,5 +1,11 @@
 package com.hbm.port.missile;
 
+import com.hbm.port.entity.fx.BlackHoleEntity;
+import com.hbm.port.entity.fx.EmpLogicEntity;
+import com.hbm.port.entity.fx.FxEffects;
+import com.hbm.port.entity.fx.FxEntityRegistration;
+import java.util.IdentityHashMap;
+import java.util.Map;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -47,6 +53,19 @@ public class MissileEntity extends Projectile {
 
     private static final EntityDataAccessor<Integer> DATA_TYPE =
             SynchedEntityData.defineId(MissileEntity.class, EntityDataSerializers.INT);
+    private static final Map<EntityType<?>, MissileProfile> TYPE_PROFILES = new IdentityHashMap<>();
+    private static final Map<MissileProfile, EntityType<? extends MissileEntity>> PROFILE_TYPES = new IdentityHashMap<>();
+
+    /** Wires one of the original {@code entity_missile_*} ids to its profile and back. */
+    public static void bindType(EntityType<? extends MissileEntity> type, MissileProfile profile) {
+        TYPE_PROFILES.put(type, profile);
+        PROFILE_TYPES.put(profile, type);
+    }
+
+    public static EntityType<? extends MissileEntity> typeFor(MissileProfile profile) {
+        EntityType<? extends MissileEntity> type = PROFILE_TYPES.get(profile);
+        return type == null ? MissileRegistration.MISSILE_ENTITY.get() : type;
+    }
 
     public int startX;
     public int startZ;
@@ -65,11 +84,13 @@ public class MissileEntity extends Projectile {
         this.startZ = (int) this.getZ();
         this.targetX = this.startX;
         this.targetZ = this.startZ;
+        MissileProfile bound = TYPE_PROFILES.get(type);
+        if (bound != null) this.setProfile(bound);
     }
 
     /** Original {@code EntityMissileBaseNT(World, float x, y, z, int targetX, int targetZ)}. */
     public MissileEntity(Level level, double x, double y, double z, int targetX, int targetZ, MissileProfile profile) {
-        this(MissileRegistration.MISSILE_ENTITY.get(), level);
+        this(typeFor(profile), level);
         this.setPos(x, y, z);
         this.startX = (int) x;
         this.startZ = (int) z;
@@ -182,6 +203,26 @@ public class MissileEntity extends Projectile {
             case DRILL -> MissileEffects.drill(this.level(), x, y, z, profile.radius(), profile.count());
             case NUKE, MIRV -> MissileEffects.nuke(this.level(), x, y, z, profile.radius(), profile.falloutAdd());
             case VOLCANO -> MissileEffects.volcano(this.level(), x, y, z, profile.radius());
+            case ABM -> { }
+            case EMP_WAVE -> {
+                FxEffects.empBlast(this.level(), Mth.floor(x), Mth.floor(y), Mth.floor(z), (int) profile.radius());
+                com.hbm.port.block.bombs2.Bombs2Registration.spawnEmpWave(this.level(), x, y, z);
+            }
+            case EMP_LOGIC -> {
+                EmpLogicEntity emp = new EmpLogicEntity(FxEntityRegistration.EMP_LOGIC.get(), this.level());
+                emp.setPos(x, y, z);
+                this.level().addFreshEntity(emp);
+            }
+            case TAINT -> FxEffects.taintMissile(this.level(), x, y, z, profile.count());
+            case MICRO_NUKE -> FxEffects.micronuke(this.level(), x, y + 0.5D, z);
+            case BLACKHOLE -> {
+                this.level().explode(this, x, y, z, profile.radius(), true, Level.ExplosionInteraction.TNT);
+                BlackHoleEntity hole = new BlackHoleEntity(FxEntityRegistration.BLACKHOLE.get(), this.level(), profile.radius());
+                hole.setPos(x, y, z);
+                this.level().addFreshEntity(hole);
+            }
+            case SCHRABIDIUM -> FxEffects.schrabidiumMissile(this.level(), x, y, z, (int) profile.radius());
+            case SHUTTLE -> FxEffects.shuttleMissile(this.level(), x, y, z);
         }
         if (profile.igniteAll() > 0) {
             MissileEffects.igniteAll(this.level(), Mth.floor(x + 0.5F), Mth.floor(y + 0.5F),

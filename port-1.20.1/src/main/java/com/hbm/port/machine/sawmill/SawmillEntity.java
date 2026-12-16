@@ -49,6 +49,8 @@ public class SawmillEntity extends BlockEntity implements WorldlyContainer {
     public int heat;
     public int progress;
     public boolean hasBlade = true;
+    private int warnCooldown;
+    private int overspeed;
     /** Client-side saw animation (original {@code spin}/{@code lastSpin}). */
     public float spin;
     public float lastSpin;
@@ -77,6 +79,7 @@ public class SawmillEntity extends BlockEntity implements WorldlyContainer {
     public void tick() {
         if (hasBlade) {
             tryPullHeat();
+            if (warnCooldown > 0) warnCooldown--;
 
             if (heat >= 100) {
                 ItemStack result = getOutput(items.get(SLOT_INPUT));
@@ -101,6 +104,40 @@ public class SawmillEntity extends BlockEntity implements WorldlyContainer {
             } else {
                 this.progress = 0;
             }
+
+            if (heat > 300) {
+                overspeed++;
+                if (overspeed > 60 && warnCooldown == 0) {
+                    warnCooldown = 100;
+                    if (level != null) {
+                        com.hbm.port.sound.HbmSounds.play(level, worldPosition.getX() + 0.5D,
+                                worldPosition.getY() + 1D, worldPosition.getZ() + 0.5D,
+                                "block.warnOverspeed", 2F, 1F);
+                    }
+                }
+                if (overspeed > 300) {
+                    hasBlade = false;
+                    if (level != null) {
+                        double x = worldPosition.getX() + 0.5D, y = worldPosition.getY() + 1D,
+                                z = worldPosition.getZ() + 0.5D;
+                        level.explode(null, x, y, z, 5F, false, Level.ExplosionInteraction.NONE);
+                        Direction facing = getBlockState().hasProperty(SawmillBlock.FACING)
+                                ? getBlockState().getValue(SawmillBlock.FACING) : Direction.NORTH;
+                        int orientation = facing.ordinal();
+                        com.hbm.port.entity.fx.SawbladeEntity blade = new com.hbm.port.entity.fx.SawbladeEntity(
+                                level, x + facing.getStepX(), y, z + facing.getStepZ()).setOrientation(orientation);
+                        Direction rot = facing.getCounterClockWise();
+                        blade.setDeltaMovement(rot.getStepX(), 1D + (heat - 100) * 0.0001D, rot.getStepZ());
+                        level.addFreshEntity(blade);
+                    }
+                    setChanged();
+                }
+            } else {
+                overspeed = 0;
+            }
+        } else {
+            overspeed = 0;
+            warnCooldown = 0;
         }
 
         if (level != null && !level.isClientSide && (this.heat != 0 || this.syncedHeat != 0)) {

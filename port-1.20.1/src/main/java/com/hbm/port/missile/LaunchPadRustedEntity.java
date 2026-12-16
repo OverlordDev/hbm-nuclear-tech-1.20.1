@@ -111,13 +111,28 @@ public class LaunchPadRustedEntity extends BlockEntity implements WorldlyContain
         if (!this.items.get(SLOT_KEY).is(Missile3Registration.LAUNCH_KEY.get())) return Result.MISSING_COMPONENT;
         ItemStack designator = this.items.get(SLOT_DESIGNATOR);
         if (!(designator.getItem() instanceof Designator item) || !item.isReady(designator)) return Result.MISSING_COMPONENT;
-        return Result.PAYLOAD_NOT_PORTED;
+        int targetX = item.targetX(designator);
+        int targetZ = item.targetZ(designator);
+        if (this.level == null) return Result.MISSING_COMPONENT;
+        MissileEntity missile = new MissileEntity(this.level, this.worldPosition.getX() + 0.5D,
+                this.worldPosition.getY() + 1D, this.worldPosition.getZ() + 0.5D, targetX, targetZ,
+                com.hbm.port.missile.MissileSpecialType.DOOMSDAY_RUSTED);
+        this.level.addFreshEntity(missile);
+        if (this.level instanceof net.minecraft.server.level.ServerLevel server) {
+            com.hbm.port.sound.HbmSounds.play(server, this.worldPosition.getX() + 0.5D, this.worldPosition.getY(),
+                    this.worldPosition.getZ() + 0.5D, "weapon.missileTakeOff", 2F, 1F);
+        }
+        this.missileLoaded = false;
+        this.removeItem(SLOT_CODE, 1);
+        this.setChanged();
+        return Result.LAUNCHED;
     }
 
-    /** Original {@code receiveControl("release")}; the payload item is not registered. */
+    /** Original {@code receiveControl("release")}: unlocks and returns the damaged doomsday missile. */
     public boolean release() {
         if (!this.missileLoaded || !this.items.get(SLOT_RELEASED).isEmpty()) return false;
         this.missileLoaded = false;
+        this.items.set(SLOT_RELEASED, new ItemStack(Missile3Registration.MISSILE_DOOMSDAY_RUSTED.get()));
         this.setChanged();
         return true;
     }

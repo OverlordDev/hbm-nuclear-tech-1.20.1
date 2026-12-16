@@ -291,18 +291,18 @@ public class Turrets2GameTests {
     @GameTest(template = "blast_layout", batch = "turrets2")
     public static void assemblyTurretRecipesAndNewCounts(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        if (AssemblyRecipes.all(level).size() != 557) {
-            helper.fail("Assembly recipe count is " + AssemblyRecipes.all(level).size() + " instead of 557"); return;
+        if (AssemblyRecipes.all(level).size() != 560) {
+            helper.fail("Assembly recipe count is " + AssemblyRecipes.all(level).size() + " instead of 560"); return;
         }
         List<AssemblyRecipe> available = AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES);
-        if (available.size() != 554) {
-            helper.fail("Plate-pool available assembly recipes are " + available.size() + " instead of 554"); return;
+        if (available.size() != 557) {
+            helper.fail("Plate-pool available assembly recipes are " + available.size() + " instead of 557"); return;
         }
         int copperIndex = -1;
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copperIndex = i;
         }
-        if (copperIndex != 477) { helper.fail("plate_copper index is " + copperIndex + " instead of 477"); return; }
+        if (copperIndex != 480) { helper.fail("plate_copper index is " + copperIndex + " instead of 480"); return; }
 
         String[] ids = {"turret_chekhov", "turret_friendly", "turret_jeremy", "turret_tauon",
                 "turret_richard", "turret_howard", "turret_maxwell", "turret_fritz", "turret_arty",

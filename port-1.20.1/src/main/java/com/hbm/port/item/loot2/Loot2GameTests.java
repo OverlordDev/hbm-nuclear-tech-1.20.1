@@ -1118,7 +1118,7 @@ public class Loot2GameTests {
                 "ammo_m44_equestrian", "ammo_g12_equestrian", "ammo_bmg50_equestrian",
                 "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
                 "ingot_meteorite_forged", "cell_anti_schrabidium", "casing_bag", "stamp_book",
-                "missile_emp_strong", "missile_anti_ballistic", "diamond_gavel", "lead_gavel",
+                "diamond_gavel", "lead_gavel",
                 "balefire_and_steel", "page_of_1", "canned_conserve", "pipe_lead"}) {
             if (item(id) != Items.AIR) { helper.fail("Blocked item hbm:" + id + " unexpectedly registered"); return; }
         }

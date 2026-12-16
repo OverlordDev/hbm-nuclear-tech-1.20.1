@@ -60,15 +60,19 @@ public class GeysirEntity extends BlockEntity {
         else this.fire();
     }
 
-    /** {@code chlorine()}: three orange particles with gaussian horizontal motion and timer*0.3 lift. */
+    /** {@code chlorine()}: three {@code EntityOrangeFX} clouds with gaussian horizontal motion and timer*0.3 lift. */
     private void chlorine() {
-        if (!(this.level instanceof ServerLevel server)) return;
+        if (this.level == null || this.level.isClientSide) return;
         for (int i = 0; i < 3; i++) {
             double mx = this.level.random.nextGaussian() * 0.45D;
             double mz = this.level.random.nextGaussian() * 0.45D;
             double my = this.timer * 0.3D;
-            server.sendParticles(ParticleTypes.FLAME, this.worldPosition.getX() + 0.5D,
-                    this.worldPosition.getY() + 1.5D, this.worldPosition.getZ() + 0.5D, 0, mx, my, mz, 0D);
+            com.hbm.port.entity.fx.OrangeFxEntity fx = new com.hbm.port.entity.fx.OrangeFxEntity(
+                    com.hbm.port.entity.fx.FxEntityRegistration.ORANGE_FX.get(), this.level,
+                    this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 1.5D,
+                    this.worldPosition.getZ() + 0.5D, 0D, 0D, 0D);
+            fx.setDeltaMovement(mx, my, mz);
+            this.level.addFreshEntity(fx);
         }
     }
 

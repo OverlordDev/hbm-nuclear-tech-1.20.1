@@ -147,15 +147,15 @@ public class ExpGameTests {
             helper.fail("ass.explosivelenses1 does not carry the original values"); return;
         }
         List<AssemblyRecipe> available = AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES);
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 558 || available.size() != 555) {
-            helper.fail("Assembly counts are not 558/555"); return;
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 560 || available.size() != 557) {
+            helper.fail("Assembly counts are not 560/557"); return;
         }
         int copper = -1;
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        if (copper != 478) {
-            helper.fail("plate_copper index is " + copper + " instead of 478"); return;
+        if (copper != 480) {
+            helper.fail("plate_copper index is " + copper + " instead of 480"); return;
         }
         if (helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "assembly/mine_naval")).isEmpty()) {
             helper.fail("ass.minenaval is missing (ported by recipes2b)"); return;

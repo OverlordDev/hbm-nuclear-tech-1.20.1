@@ -41,7 +41,7 @@ import net.minecraftforge.registries.ForgeRegistries;
  * condition of {@code checkForDigamma2} is delegated to the ported {@link ArmorUtil}, including
  * its armor-mod cladding test.</p>
  */
-final class Digamma {
+public final class Digamma {
     static final UUID MODIFIER_ID = UUID.fromString("2a3d8aec-5ab9-4218-9b8b-ca812bdf378b");
     static final String NBT_KEY = "hfr_digamma";
     static final ResourceKey<DamageType> DAMAGE_TYPE = ResourceKey.create(Registries.DAMAGE_TYPE,
@@ -85,7 +85,7 @@ final class Digamma {
     }
 
     /** {@code HbmLivingProps.incrementDigamma}. */
-    static void increment(LivingEntity entity, float amount) {
+    public static void increment(LivingEntity entity, float amount) {
         float dose = get(entity) + amount;
         if (dose > MAX) dose = MAX;
         if (dose < 0F) dose = 0F;
@@ -107,9 +107,20 @@ final class Digamma {
      * ContaminationType.DIGAMMA, amount)}. Players are protected by the digamma suits/stability,
      * creative mode and the 200 tick join grace; every other living entity is contaminated.
      */
-    static boolean contaminate(LivingEntity entity, float amount) {
+    public static boolean contaminate(LivingEntity entity, float amount) {
         if (entity instanceof Player player) {
             if (checkForDigamma(player)) return false;
+            if (checkForDigamma2(player)) return false;
+            if (player.isCreative()) return false;
+            if (player.tickCount < 200) return false;
+        }
+        increment(entity, amount);
+        return true;
+    }
+
+    /** {@code ContaminationUtil.contaminate(..., HazardType.DIGAMMA, ContaminationType.DIGAMMA2, amount)}. */
+    public static boolean contaminate2(LivingEntity entity, float amount) {
+        if (entity instanceof Player player) {
             if (checkForDigamma2(player)) return false;
             if (player.isCreative()) return false;
             if (player.tickCount < 200) return false;
