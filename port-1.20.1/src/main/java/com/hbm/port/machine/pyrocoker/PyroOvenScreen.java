@@ -1,7 +1,7 @@
 package com.hbm.port.machine.pyrocoker;
 
-import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -16,9 +16,9 @@ import net.minecraft.world.entity.player.Inventory;
  * the 27 x 12 progress bar at (57, 47). The title is drawn at {@code xSize / 2 - width / 2 - 18},
  * exactly like the original.
  *
- * <p>The original renders the fluid texture atlas inside the gauges; the port fills them with the
- * tank's fluid colour, like the other ported machine screens. The upgrade info panel at (108, 76)
- * is not ported because the port has no {@code IUpgradeInfoProvider} GUI.</p>
+ * <p>The original renders the fluid texture atlas inside the gauges; the port draws the atlas
+ * tiles. The upgrade info panel at (108, 76) is not ported because the port has no
+ * {@code IUpgradeInfoProvider} GUI.</p>
  */
 public class PyroOvenScreen extends AbstractContainerScreen<PyroOvenMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_pyrooven.png");
@@ -62,11 +62,8 @@ public class PyroOvenScreen extends AbstractContainerScreen<PyroOvenMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int x, int fill, int typeId) {
-        int bar = Math.min(TANK_HEIGHT, Math.max(0, fill * TANK_HEIGHT / PyroOvenEntity.TANK_CAPACITY));
-        if (bar <= 0) return;
-        HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + TANK_Y + TANK_HEIGHT - bar, this.leftPos + x + 16,
-                this.topPos + TANK_Y + TANK_HEIGHT, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, PyroOvenEntity.TANK_CAPACITY,
+                this.leftPos + x, this.topPos + TANK_Y, 16, TANK_HEIGHT);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

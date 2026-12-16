@@ -144,7 +144,8 @@ public final class SatelliteRegistration {
     public static final RegistryObject<MenuType<RadarViewMenu>> RADAR_VIEW_MENU = MENUS.register("radar_view",
             () -> IForgeMenuType.create((id, inventory, buffer) -> new RadarViewMenu(id, inventory, buffer)));
     public static final RegistryObject<MenuType<SatDockMenu>> SAT_DOCK_MENU = MENUS.register("sat_dock",
-            () -> new MenuType<>(SatDockMenu::new, FeatureFlags.DEFAULT_FLAGS));
+            () -> net.minecraftforge.common.extensions.IForgeMenuType.create((id, inventory, buffer) ->
+                    new SatDockMenu(id, inventory, buffer)));
     public static final RegistryObject<MenuType<SatLinkerMenu>> SAT_LINKER_MENU = MENUS.register("machine_satlinker",
             () -> new MenuType<>(SatLinkerMenu::new, FeatureFlags.DEFAULT_FLAGS));
 

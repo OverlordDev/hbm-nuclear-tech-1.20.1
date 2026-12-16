@@ -1,6 +1,7 @@
 package com.hbm.port.machine.icf;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.machine.ShortSync;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -11,8 +12,13 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -35,7 +41,51 @@ import net.minecraft.world.phys.AABB;
  * chains. The error marker packet is not ported; a failed scan simply leaves {@code assembled}
  * false.</p>
  */
-public class IcfControllerEntity extends BlockEntity implements IEnergyReceiver {
+public class IcfControllerEntity extends BlockEntity implements IEnergyReceiver, MenuProvider {
+    /** Synced controller values for {@link IcfControllerMenu} (15-bit halves for the longs). */
+    public static final int DATA_COUNT = 11;
+    public static final int DATA_ASSEMBLED = 0;
+    public static final int DATA_POWER_LOW = 1;
+    public static final int DATA_POWER_HIGH = 2;
+    public static final int DATA_MAX_POWER_LOW = 3;
+    public static final int DATA_MAX_POWER_HIGH = 4;
+    public static final int DATA_CELL_COUNT = 5;
+    public static final int DATA_EMITTER_COUNT = 6;
+    public static final int DATA_CAPACITOR_COUNT = 7;
+    public static final int DATA_TURBOCHARGER_COUNT = 8;
+    public static final int DATA_LASER_LENGTH = 9;
+    public static final int DATA_PORT_COUNT = 10;
+
+    private final ContainerData data = new ContainerData() {
+        @Override public int get(int index) {
+            return switch (index) {
+                case DATA_ASSEMBLED -> assembled ? 1 : 0;
+                case DATA_POWER_LOW -> ShortSync.low((int) Math.min(getPower(), Integer.MAX_VALUE));
+                case DATA_POWER_HIGH -> ShortSync.high((int) Math.min(getPower(), Integer.MAX_VALUE));
+                case DATA_MAX_POWER_LOW -> ShortSync.low((int) Math.min(getMaxPower(), Integer.MAX_VALUE));
+                case DATA_MAX_POWER_HIGH -> ShortSync.high((int) Math.min(getMaxPower(), Integer.MAX_VALUE));
+                case DATA_CELL_COUNT -> cellCount;
+                case DATA_EMITTER_COUNT -> emitterCount;
+                case DATA_CAPACITOR_COUNT -> capacitorCount;
+                case DATA_TURBOCHARGER_COUNT -> turbochargerCount;
+                case DATA_LASER_LENGTH -> laserLength;
+                case DATA_PORT_COUNT -> ports.size();
+                default -> 0;
+            };
+        }
+        @Override public void set(int index, int value) { }
+        @Override public int getCount() { return DATA_COUNT; }
+    };
+
+    public ContainerData data() { return this.data; }
+
+    @Override public Component getDisplayName() {
+        return Component.translatable("container.hbm.icf_controller");
+    }
+
+    @Override public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new IcfControllerMenu(id, inventory, this.data, this.worldPosition);
+    }
     /** {@code TileEntityICFController.capacitorPower}. */
     public static final long CAPACITOR_POWER = 2_500_000L;
     /** {@code TileEntityICFController.turboPower}. */

@@ -3,6 +3,11 @@ package com.hbm.port.block.powergen2;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.trait.FT_Combustible;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import com.hbm.port.client.gui.GuiInfoPanels;
+import java.util.ArrayList;
+import java.util.List;
 import com.hbm.port.sound.HbmSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.AbstractTickableSoundInstance;
@@ -27,6 +32,8 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
     private final EditBox[] fields = new EditBox[2];
     private boolean syncing, dragging;
     private String tip;
+    private Component panelTip;
+    private final StartupDigits startup = new StartupDigits();
 
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
@@ -124,16 +131,30 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
 
     @Override public void render(GuiGraphics g, int x, int y, float partial) {
         tip = null;
+        panelTip = null;
         renderBackground(g);
         super.render(g, x, y, partial);
         renderTooltip(g, x, y);
         if (tip != null) g.renderTooltip(font, Component.literal(tip), x, y);
+        else if (panelTip != null) g.renderTooltip(font, panelTip, x, y);
+    }
+
+    /** Original {@code drawPowerMeterDisplay}: seven digits at (65, 71), leading zeros blanked. */
+    private void drawPowerMeter(GuiGraphics g, int number) {
+        int[] digit = StartupDigits.digits(number);
+        for (int i = 0; i < 7; i++) {
+            g.blit(texture, leftPos + 65 + i * 7, topPos + 71, 194 + digit[i] * 5, 0, 5, 11);
+        }
+        int useless = StartupDigits.uselessZeros(digit);
+        for (int i = 0; i < useless; i++) {
+            g.blit(texture, leftPos + 65 + i * 7, topPos + 71, 244, 0, 5, 11);
+        }
     }
 
     private void tank(GuiGraphics g, int i, int x, int bottom, int height, int capacity, int mx, int my) {
         HbmFluid fluid = HbmFluids.fromId(menu.value(i * 2 + 1));
         int fill = menu.value(i * 2);
-        g.fill(leftPos + x, topPos + bottom - fill * height / capacity, leftPos + x + 16, topPos + bottom, 0xff000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(g, fluid, fill, capacity, leftPos + x, topPos + bottom - height, 16, height);
         if (isHovering(x, bottom - height, 16, height, mx, my)) tip = fluid.getName() + "  " + fill + " / " + capacity + " mB";
     }
 
@@ -173,9 +194,29 @@ public final class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                 }
             }
         }
-        int number = phase == 1 ? menu.value(14) * 20 : menu.value(15) < 50 ? 8888888 : 0;
-        for (int i = 6; phase != 0 && i >= 0; i--, number /= 10) {
-            g.blit(texture, x + 65 + i * 7, y + 71, number == 0 && i != 6 ? 244 : 194 + number % 10 * 5, 0, 5, 11);
+        if (phase == 1) drawPowerMeter(g, (int) (20D * menu.value(14)));
+        else if (phase == -1) drawPowerMeter(g, startup.advance(menu.value(15)));
+        boolean lowFuel = menu.value(0) < 5000 || menu.value(2) < 1000;
+        if (lowFuel) GuiInfoPanels.draw(g, x - 16, y + 34 + 32, 7);
+        if (menu.value(0) == 0 || menu.value(2) == 0) GuiInfoPanels.draw(g, x - 16, y + 34 + 32, 6);
+        GuiInfoPanels.draw(g, x - 16, y + 34, 3);
+        GuiInfoPanels.draw(g, x - 16, y + 34 + 16, 2);
+        if (isHovering(-16, 34, 16, 16, mx, my)) {
+            panelTip = Component.translatable("desc.gui.turbinegas.automode");
+        } else if (isHovering(-16, 50, 16, 16, mx, my)) {
+            List<Component> fuels = new ArrayList<>();
+            fuels.add(Component.translatable("desc.gui.turbinegas.fuels"));
+            for (HbmFluid fluid : HbmFluids.all()) {
+                FT_Combustible trait = fluid.getTrait(FT_Combustible.class);
+                if (trait != null && trait.getGrade() == FT_Combustible.FuelGrade.GAS) {
+                    fuels.add(Component.literal("  " + fluid.getName()));
+                }
+            }
+            panelTip = fuels.get(0);
+            g.renderComponentTooltip(font, fuels, mx, my);
+            panelTip = null;
+        } else if (lowFuel && isHovering(-16, 66, 16, 16, mx, my)) {
+            panelTip = Component.translatable("desc.gui.turbinegas.warning");
         }
         if (isHovering(26, 109, 142, 16, mx, my)) tip = menu.value(8) + " / 1000000 HE";
         if (isHovering(64, 16, 48, 48, mx, my)) tip = "RPM " + menu.value(13) + "%";

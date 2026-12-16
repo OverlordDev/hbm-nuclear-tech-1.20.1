@@ -2,6 +2,7 @@ package com.hbm.port.machine.icf;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.machine.battery.BatteryFormat;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
@@ -57,14 +58,9 @@ public class IcfScreen extends AbstractContainerScreen<IcfMenu> {
     }
 
     private void drawTank(GuiGraphics graphics, int index) {
-        int fill = this.menu.tankFill(index);
-        int capacity = this.menu.tankCapacity(index);
-        if (fill <= 0) return;
-        int height = Math.max(1, (int) Math.min(TANK_HEIGHT, (long) fill * TANK_HEIGHT / Math.max(1, capacity)));
         HbmFluid fluid = HbmFluids.fromId(this.menu.tankType(index));
-        int color = 0xFF000000 | fluid.getColor();
-        graphics.fill(this.leftPos + TANK_X[index], this.topPos + TANK_Y + TANK_HEIGHT - height,
-                this.leftPos + TANK_X[index] + 16, this.topPos + TANK_Y + TANK_HEIGHT, color);
+        FluidGuiRenderer.drawVerticalTank(graphics, fluid, this.menu.tankFill(index), this.menu.tankCapacity(index),
+                this.leftPos + TANK_X[index], this.topPos + TANK_Y, 16, TANK_HEIGHT);
     }
 
     /** {@code GUIElements.drawSmoothGauge(guiLeft + 196, guiTop + 98, ..., 5, 2, 1, 0xFF00AF)}. */

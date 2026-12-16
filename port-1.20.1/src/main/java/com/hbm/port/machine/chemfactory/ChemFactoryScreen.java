@@ -2,6 +2,7 @@ package com.hbm.port.machine.chemfactory;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.machine.assembly.BlueprintItem;
 import com.hbm.port.machine.chemical.ChemicalPlantRecipe;
 import com.hbm.port.machine.chemical.ChemicalPlantRecipes;
@@ -25,9 +26,9 @@ import net.minecraft.world.level.Level;
  * 125) 7 x 52.
  *
  * <p>The original rendered the fluid texture atlas inside the gauges and opened the global recipe
- * selector; the port fills the gauges with the tank's fluid colour and cycles the ported recipes
- * with the four recipe boxes, like the chemical plant screen. Ghost items inside empty input slots
- * are not drawn.</p>
+ * selector; the port draws the atlas tiles and cycles the ported recipes with the four recipe
+ * boxes, like the chemical plant screen. Ghost items cycle inside empty input slots (see
+ * {@link #drawGhostItems}).</p>
  */
 public class ChemFactoryScreen extends AbstractContainerScreen<ChemFactoryMenu> {
     private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/processing/gui_chemical_factory.png");
@@ -84,7 +85,14 @@ public class ChemFactoryScreen extends AbstractContainerScreen<ChemFactoryMenu> 
             ChemicalPlantRecipe selected = selectedRecipe(module);
             if (selected != null && selected.itemOutputCount() > 0) {
                 graphics.renderItem(selected.itemOutput(0).stack(), this.leftPos + 75, this.topPos + MODULE_Y + module * MODULE_STEP);
+            } else if (selected == null) {
+                net.minecraft.world.item.Item template = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(
+                        new ResourceLocation("hbm", "template_folder"));
+                if (template != net.minecraft.world.item.Items.AIR) {
+                    graphics.renderItem(new net.minecraft.world.item.ItemStack(template), this.leftPos + 75, this.topPos + MODULE_Y + module * MODULE_STEP);
+                }
             }
+            this.drawGhostItems(graphics, module, selected);
             for (int tank = 0; tank < 3; tank++) {
                 int index = module * 3 + tank;
                 this.drawColumn(graphics, INPUT_X + tank * TANK_STEP, MODULE_Y + module * MODULE_STEP, this.menu.tankFill(index), this.menu.tankTypeId(index), TANK_WIDTH, TANK_HEIGHT);
@@ -111,13 +119,31 @@ public class ChemFactoryScreen extends AbstractContainerScreen<ChemFactoryMenu> 
         }
     }
 
+    /**
+     * Original ghost items: for every empty item-input slot of the selected recipe, cycle through
+     * the ingredient's stacks ({@code extractForCyclingDisplay(20)}) and wash them with the slot
+     * background. The port washes with a translucent grey fill instead of a 50%-alpha re-blit of
+     * the slot region, which 1.20.1 {@code GuiGraphics.blit} cannot tint.
+     */
+    private void drawGhostItems(GuiGraphics graphics, int module, ChemicalPlantRecipe selected) {
+        if (selected == null) return;
+        for (int i = 0; i < selected.itemInputCount(); i++) {
+            int menuSlot = ChemFactoryEntity.SLOT_ITEM_INPUT + module * ChemFactoryEntity.SLOTS_PER_MODULE + i;
+            net.minecraft.world.inventory.Slot slot = this.menu.getSlot(menuSlot);
+            if (slot.hasItem()) continue;
+            var input = selected.itemInput(i);
+            net.minecraft.world.item.ItemStack ghost = GhostItems.cyclingStack(input.ingredient(), input.count());
+            if (ghost.isEmpty()) continue;
+            graphics.renderItem(ghost, this.leftPos + slot.x, this.topPos + slot.y);
+            graphics.fill(this.leftPos + slot.x, this.topPos + slot.y, this.leftPos + slot.x + 16, this.topPos + slot.y + 16, 0x7FB0B0B0);
+        }
+    }
+
     /** One vertical gauge occupying {@code top .. top + height}, filled upwards like {@code renderTank}. */
     private void drawColumn(GuiGraphics graphics, int x, int top, int fill, int typeId, int width, int height) {
         int capacity = height == COOLANT_HEIGHT ? ChemFactoryEntity.COOLANT_CAPACITY : ChemFactoryEntity.TANK_CAPACITY;
-        int bar = (int) Math.min(height, Math.max(0L, (long) fill * height / capacity));
-        if (bar <= 0) return;
         HbmFluid fluid = HbmFluids.fromId(typeId);
-        graphics.fill(this.leftPos + x, this.topPos + top + height - bar, this.leftPos + x + width, this.topPos + top + height, 0xFF000000 | fluid.getColor());
+        FluidGuiRenderer.drawVerticalTank(graphics, fluid, fill, capacity, this.leftPos + x, this.topPos + top, width, height);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

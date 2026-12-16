@@ -94,6 +94,7 @@ public final class WandsRegistration {
         BLOCKS.register(modBus);
         ITEMS.register(modBus);
         ENTITIES.register(modBus);
+        WandControlNetwork.register();
         modBus.addListener(WandsRegistration::addCreativeItems);
     }
 

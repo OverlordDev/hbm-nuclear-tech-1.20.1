@@ -1,5 +1,6 @@
 package com.hbm.port.machine.satellite;
 
+import com.hbm.port.client.gui.GuiInfoPanels;
 import java.util.List;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -30,10 +31,8 @@ public class SatLinkerScreen extends AbstractContainerScreen<SatLinkerMenu> {
 
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
-        graphics.fill(this.leftPos + 12, this.topPos + 28, this.leftPos + 28, this.topPos + 44, 0xFF404040);
-        graphics.drawString(this.font, "?", this.leftPos + 16, this.topPos + 32, 0xFFFFFF, false);
-        graphics.fill(this.leftPos + 12, this.topPos + 44, this.leftPos + 28, this.topPos + 60, 0xFF404040);
-        graphics.drawString(this.font, "?", this.leftPos + 16, this.topPos + 48, 0xFFFFFF, false);
+        GuiInfoPanels.draw(graphics, this.leftPos + 12, this.topPos + 28, 2);
+        GuiInfoPanels.draw(graphics, this.leftPos + 12, this.topPos + 44, 3);
     }
 
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

@@ -1,5 +1,8 @@
 package com.hbm.port.machine.satellite;
 
+import javax.annotation.Nullable;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -17,16 +20,46 @@ import net.minecraft.world.item.ItemStack;
  */
 public class SatDockMenu extends AbstractContainerMenu {
     private final Container container;
+    @Nullable private final BlockPos pos;
 
     public SatDockMenu(int id, Inventory inventory) {
         this(id, inventory, new SimpleContainer(SatDockEntity.SLOT_COUNT), new SimpleContainerData(SatDockEntity.DATA_COUNT));
     }
 
+    /** Client constructor: the block position written by {@code NetworkHooks.openScreen}. */
+    public SatDockMenu(int id, Inventory inventory, FriendlyByteBuf buffer) {
+        this(id, inventory, buffer.readBlockPos());
+    }
+
+    private SatDockMenu(int id, Inventory inventory, BlockPos pos) {
+        this(id, inventory, resolveContainer(inventory, pos), resolveData(inventory, pos), pos);
+    }
+
+    private static Container resolveContainer(Inventory inventory, BlockPos pos) {
+        if (inventory.player.level() != null && inventory.player.level().getBlockEntity(pos) instanceof SatDockEntity dock) {
+            return dock;
+        }
+        return new SimpleContainer(SatDockEntity.SLOT_COUNT);
+    }
+
+    private static ContainerData resolveData(Inventory inventory, BlockPos pos) {
+        if (inventory.player.level() != null && inventory.player.level().getBlockEntity(pos) instanceof SatDockEntity dock) {
+            return dock.data();
+        }
+        return new SimpleContainerData(SatDockEntity.DATA_COUNT);
+    }
+
     public SatDockMenu(int id, Inventory inventory, Container container, ContainerData data) {
+        this(id, inventory, container, data,
+                container instanceof SatDockEntity dock ? dock.getBlockPos() : null);
+    }
+
+    private SatDockMenu(int id, Inventory inventory, Container container, ContainerData data, @Nullable BlockPos pos) {
         super(SatelliteRegistration.SAT_DOCK_MENU.get(), id);
         checkContainerSize(container, SatDockEntity.SLOT_COUNT);
         checkContainerDataCount(data, SatDockEntity.DATA_COUNT);
         this.container = container;
+        this.pos = pos;
 
         for (int i = 0; i < SatDockEntity.STORAGE_SLOTS; i++) {
             int column = i % 5;
@@ -47,6 +80,9 @@ public class SatDockMenu extends AbstractContainerMenu {
     }
 
     public Container dockContainer() { return this.container; }
+
+    /** Dock position for the terminal packet, or null for the plain test constructor. */
+    @Nullable public BlockPos dockPos() { return this.pos; }
 
     @Override public boolean stillValid(Player player) { return this.container.stillValid(player); }
 

@@ -17,7 +17,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.TooltipFlag;
 
 final class PneumaticScreen extends AbstractContainerScreen<PneumaticMenu> {
-    private static final String[] SORT_LABELS = {"Amount", "Item ID", "Name", "Internal Name"};
+    private static final String[] SORT_KEYS = {
+            "gui.hbm.clientgui1.pneumatic.sorting_amount", "gui.hbm.clientgui1.pneumatic.sorting_item_id",
+            "gui.hbm.clientgui1.pneumatic.sorting_name", "gui.hbm.clientgui1.pneumatic.sorting_internal_name"};
     private static int sort;
     private static boolean focus, detailed;
     private final Kind kind;
@@ -207,33 +209,43 @@ final class PneumaticScreen extends AbstractContainerScreen<PneumaticMenu> {
         if (kind.tube() && hoveredSlot != null && hoveredSlot.index < 15 && hoveredSlot.hasItem() && menu.getCarried().isEmpty()) {
             int mode = menu.data.get(15 + hoveredSlot.index);
             List<String> tags = PneumaticEntity.tags(hoveredSlot.getItem());
-            String match = switch (mode) {
-                case -1 -> "Item and bedrock grade match";
-                case 1 -> "Item matches";
-                default -> mode >= 2 && mode - 2 < tags.size() ? tags.get(mode - 2) : "Item and meta match";
+            Component match = switch (mode) {
+                case -1 -> Component.translatable("gui.hbm.clientgui1.pneumatic.match_item_bedrock");
+                case 1 -> Component.translatable("gui.hbm.clientgui1.pneumatic.match_item");
+                default -> mode >= 2 && mode - 2 < tags.size()
+                        ? Component.literal(tags.get(mode - 2)) : Component.translatable("gui.hbm.clientgui1.pneumatic.match_meta");
             };
-            g.renderComponentTooltip(font, List.of(hoveredSlot.getItem().getHoverName(), Component.literal(match)), mx, my);
+            g.renderComponentTooltip(font, List.of(hoveredSlot.getItem().getHoverName(), match), mx, my);
         } else renderTooltip(g, mx, my);
         int pressure = menu.data.get(1);
-        String label = switch (control(mx, my)) {
-            case 0 -> pressure + " PU / " + PneumaticEntity.RANGE[pressure] + " m";
-            case 1 -> menu.data.get(3) == 1 ? "Whitelist" : "Blacklist";
-            case 2 -> menu.data.get(4) == 1 ? "ON with Redstone" : "OFF with Redstone";
-            case 3 -> List.of("First to last", "Last to first", "Random").get(menu.data.get(5));
-            case 4 -> menu.data.get(6) == 0 ? "Round robin" : "Random";
-            case 5 -> menu.data.get(7) == 0 ? "By request" : "Continuous";
-            case 6 -> List.of("As much as possible", "Full stack", "Full request").get(menu.data.get(8));
+        Component label = switch (control(mx, my)) {
+            case 0 -> Component.translatable("gui.hbm.clientgui1.pneumatic.pressure_range", pressure, PneumaticEntity.RANGE[pressure]);
+            case 1 -> Component.translatable(menu.data.get(3) == 1
+                    ? "gui.hbm.clientgui1.pneumatic.whitelist" : "gui.hbm.clientgui1.pneumatic.blacklist");
+            case 2 -> Component.translatable(menu.data.get(4) == 1
+                    ? "gui.hbm.clientgui1.pneumatic.on_redstone" : "gui.hbm.clientgui1.pneumatic.off_redstone");
+            case 3 -> Component.translatable(List.of("gui.hbm.clientgui1.pneumatic.first_to_last",
+                    "gui.hbm.clientgui1.pneumatic.last_to_first", "gui.hbm.clientgui1.pneumatic.random").get(menu.data.get(5)));
+            case 4 -> Component.translatable(menu.data.get(6) == 0
+                    ? "gui.hbm.clientgui1.pneumatic.round_robin" : "gui.hbm.clientgui1.pneumatic.random");
+            case 5 -> Component.translatable(menu.data.get(7) == 0
+                    ? "gui.hbm.clientgui1.pneumatic.by_request" : "gui.hbm.clientgui1.pneumatic.continuous");
+            case 6 -> Component.translatable(List.of("gui.hbm.clientgui1.pneumatic.as_much_as_possible",
+                    "gui.hbm.clientgui1.pneumatic.full_stack", "gui.hbm.clientgui1.pneumatic.full_request").get(menu.data.get(8)));
             default -> null;
         };
-        if ((kind.storage() || kind.tube() && menu.data.get(2) == 1) && over(kind.storage() ? 175 : 7, 16, 18, 18, mx, my)) label = menu.data.get(0) + "/4000 mB";
+        if ((kind.storage() || kind.tube() && menu.data.get(2) == 1) && over(kind.storage() ? 175 : 7, 16, 18, 18, mx, my)) {
+            label = Component.translatable("gui.hbm.clientgui1.pneumatic.air", menu.data.get(0));
+        }
         if (kind == Kind.ACCESS && hoveredSlot != null && hoveredSlot.index < 48 && getMenu().getCarried().isEmpty()) {
             Entry entry = entry(hoveredSlot.index);
             if (entry != null) g.renderTooltip(font, entry.stack(), mx, my);
         }
         if (kind == Kind.ACCESS && over(7, 7, 18, 108, mx, my)) {
             int i = (my - topPos - 7) / 18;
-            label = i < 4 ? "Sorting: " + SORT_LABELS[i] : i == 4 ? "Focus search by default" : "Include tooltips in search";
+            label = Component.translatable(i < 4 ? SORT_KEYS[i] : i == 4
+                    ? "gui.hbm.clientgui1.pneumatic.focus_search" : "gui.hbm.clientgui1.pneumatic.include_tooltips");
         }
-        if (label != null) g.renderTooltip(font, Component.literal(label), mx, my);
+        if (label != null) g.renderTooltip(font, label, mx, my);
     }
 }

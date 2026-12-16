@@ -47,6 +47,11 @@ public final class SatelliteNetwork {
                 .decoder(RadarRequestMessage::new)
                 .consumerMainThread(RadarRequestMessage::handle)
                 .add();
+        CHANNEL.messageBuilder(SatelliteTerminalMessage.class, 3, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(SatelliteTerminalMessage::encode)
+                .decoder(SatelliteTerminalMessage::new)
+                .consumerMainThread(SatelliteTerminalMessage::handle)
+                .add();
     }
 
     public static void sendToServer(Object message) {

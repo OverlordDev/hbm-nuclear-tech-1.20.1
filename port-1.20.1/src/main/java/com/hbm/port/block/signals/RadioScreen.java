@@ -104,26 +104,33 @@ public final class RadioScreen extends AbstractContainerScreen<RadioMenu> {
         renderBackground(g);
         super.render(g, x, y, partial);
         renderTooltip(g, x, y);
-        String hint = null;
-        if (pollHit(x, y)) hint = "Polling";
-        if (saveHit(x, y)) hint = "Apply";
-        if (modeHit(x, y)) hint = basic ? "Custom mapping" : kind == Kind.LOGIC ? "Descending" : "Concatenate";
-        if (kind == Kind.READER && isHovering(29, 17, 18, 18, x, y)) hint = "Readable values: extraction";
+        Component hint = null;
+        if (pollHit(x, y)) hint = Component.translatable(draft.getBoolean("p")
+                ? "gui.hbm.clientgui1.rtty.polling" : "gui.hbm.clientgui1.rtty.state_change");
+        if (saveHit(x, y)) hint = Component.translatable("gui.hbm.clientgui1.rtty.apply");
+        if (modeHit(x, y)) {
+            if (basic) hint = Component.translatable(draft.getBoolean("m")
+                    ? "gui.hbm.clientgui1.rtty.custom_mapping" : "gui.hbm.clientgui1.rtty.redstone_passthrough");
+            else if (kind == Kind.LOGIC) hint = Component.translatable(draft.getBoolean("d")
+                    ? "gui.hbm.clientgui1.rtty.descending_order" : "gui.hbm.clientgui1.rtty.ascending_order");
+            else hint = Component.translatable(draft.getBoolean("m")
+                    ? "gui.hbm.clientgui1.rtty.concatenate" : "gui.hbm.clientgui1.rtty.calculate");
+        }
+        if (kind == Kind.READER && isHovering(29, 17, 18, 18, x, y)) hint = Component.translatable("gui.hbm.clientgui1.rtty.readable_values");
         if (kind == Kind.CONTROLLER && isHovering(137, 17, 18, 18, x, y)) {
             var base = menu.radio.getBlockPos().relative(menu.radio.getBlockState().getValue(RadioTorch.FACE).getOpposite());
-            hint = menu.radio.getLevel().getBlockEntity(base) instanceof RbmkTerminalEntity
-                    ? "clear, write!text, set<line#>!text, submit!command" : "setrods!percent, extendrods!percent";
+            hint = Component.translatable(menu.radio.getLevel().getBlockEntity(base) instanceof RbmkTerminalEntity
+                    ? "gui.hbm.clientgui1.rtty.controller_terminal" : "gui.hbm.clientgui1.rtty.controller_rods");
         }
         if (kind == Kind.LOGIC) for (int i = 0; i < 16; i++) {
             if (isHovering(7 + 130 * (i / 8), 53 + 18 * (i % 8), 18, 18, x, y)) {
-                String[] operators = {"<", "<=", ">=", ">", "==", "!=", "equals", "!equals", "contains", "!contains"};
-                hint = operators[draft.getInt("c" + i)];
+                hint = Component.translatable("desc.gui.rttyLogic.cond" + draft.getInt("c" + i));
             }
         }
         if (counter && hoveredSlot != null && hoveredSlot.index < 3 && hoveredSlot.hasItem()) {
-            hint = "Right click to change: " + menu.radio.modes[hoveredSlot.index];
+            hint = Component.translatable("gui.hbm.clientgui1.rtty.right_click_change", menu.radio.modes[hoveredSlot.index]);
         }
-        if (hint != null) g.renderTooltip(font, Component.literal(hint), x, y - (counter ? 30 : 0));
+        if (hint != null) g.renderTooltip(font, hint, x, y - (counter ? 30 : 0));
     }
 
     private boolean pollHit(double x, double y) { return isHovering(counter ? 193 : 173, counter ? 8 : 17, 18, 18, x, y); }
