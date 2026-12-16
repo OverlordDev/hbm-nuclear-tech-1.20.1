@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DSD",
+    "PPP",
+    "DSD"
+  ],
+  "key": {
+    "D": {
+      "tag": "forge:plates/cast_bismoidbronze"
+    },
+    "P": {
+      "item": "hbm:piston_selenium"
+    },
+    "S": {
+      "item": "hbm:weaponsteel_mechanism"
+    }
+  },
+  "result": {
+    "item": "hbm:weapon_mod_special_engine_turbo",
+    "count": 1
+  }
+}

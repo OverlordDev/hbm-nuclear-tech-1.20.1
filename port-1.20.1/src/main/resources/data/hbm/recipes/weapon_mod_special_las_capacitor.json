@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "PIP"
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:circuit_capacitor_tantalium"
+    },
+    "P": {
+      "tag": "forge:ingots/hardplastic"
+    },
+    "I": {
+      "item": "hbm:circuit_chip_bismoid"
+    }
+  },
+  "result": {
+    "item": "hbm:weapon_mod_special_las_capacitor",
+    "count": 1
+  }
+}

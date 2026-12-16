@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "hbm:plate_cast_tcalloy",
+    "hbm:plate_cast_cdalloy"
+  ]
+}

@@ -2,14 +2,38 @@ package com.hbm.port.weapon;
 
 import java.util.function.BiConsumer;
 import com.hbm.port.weapon.ItemGunBase.LambdaContext;
+import com.hbm.port.weapon.mods.WeaponModManager;
 import net.minecraft.world.item.ItemStack;
 
 /**
  * Port of {@code com.hbm.items.weapon.sedna.GunConfig}. Holds the receivers, durability, draw
- * delay and the press/release/decider lambdas of a gun. The Sedna weapon-mod, animation, scope and
- * HUD-component hooks are not ported; the B92 does not use them.
+ * delay and the press/release/decider lambdas of a gun. All getters pass through
+ * {@link WeaponModManager#eval} with the original key names, so installed weapon mods change the
+ * values seen by the gun state machine, tooltips and the weapon table. The original animation,
+ * orchestra, smoke and HUD-component hooks remain unported.
  */
 public class GunConfig {
+    public static final String O_RECEIVERS = "O_RECEIVERS";
+    public static final String F_DURABILITY = "F_DURABILITY";
+    public static final String I_DRAWDURATION = "I_DRAWDURATION";
+    public static final String I_INSPECTDURATION = "I_INSPECTDURATION";
+    public static final String I_INSPECTCANCEL = "I_INSPECTCANCEL";
+    public static final String O_CROSSHAIR = "O_CROSSHAIR";
+    public static final String B_HIDECROSSHAIR = "B_HIDECROSSHAIR";
+    public static final String B_THERMALSIGHTS = "B_THERMALSIGHTS";
+    public static final String B_RELOADREQUIRESTYPECHANGE = "B_RELOADREQUIRESTYPECHANGE";
+    public static final String B_RELOADANIMATIONSEQUENTIAL = "B_RELOADANIMATIONSEQUENTIAL";
+    public static final String O_SCOPETEXTURE = "O_SCOPETEXTURE";
+    public static final String CON_ORCHESTRA = "CON_ORCHESTRA";
+    public static final String CON_ONPRESSPRIMARY = "CON_ONPRESSPRIMARY";
+    public static final String CON_ONPRESSSECONDARY = "CON_ONPRESSSECONDARY";
+    public static final String CON_ONPRESSRELOAD = "CON_ONPRESSRELOAD";
+    public static final String CON_ONRELEASEPRIMARY = "CON_ONRELEASEPRIMARY";
+    public static final String CON_ONRELEASESECONDARY = "CON_ONRELEASESECONDARY";
+    public static final String CON_ONRELEASERELOAD = "CON_ONRELEASERELOAD";
+    public static final String CON_DECIDER = "CON_DECIDER";
+    public static final String FUN_ANIMNATIONS = "FUN_ANIMNATIONS";
+
     public int index;
     protected Receiver[] receivers = new Receiver[0];
     protected float durability;
@@ -56,22 +80,22 @@ public class GunConfig {
     public GunConfig rr(BiConsumer<ItemStack, LambdaContext> lambda) { this.onReleaseReload = lambda; return this; }
     public GunConfig decider(BiConsumer<ItemStack, LambdaContext> lambda) { this.decider = lambda; return this; }
 
-    public Receiver[] getReceivers(ItemStack stack) { return receivers; }
-    public float getDurability(ItemStack stack) { return durability; }
-    public int getDrawDuration(ItemStack stack) { return drawDuration; }
-    public int getInspectDuration(ItemStack stack) { return inspectDuration; }
-    public boolean getInspectCancel(ItemStack stack) { return inspectCancel; }
-    public String getCrosshair(ItemStack stack) { return crosshair; }
-    public boolean getHideCrosshair(ItemStack stack) { return hideCrosshair; }
-    public boolean getThermalSights(ItemStack stack) { return thermalSights; }
-    public boolean getReloadChangesType(ItemStack stack) { return reloadChangesType; }
-    public boolean getReloadSequential(ItemStack stack) { return reloadSequential; }
-    public String getScopeTexture(ItemStack stack) { return scopeTexture; }
-    public BiConsumer<ItemStack, LambdaContext> getPressPrimary(ItemStack stack) { return onPressPrimary; }
-    public BiConsumer<ItemStack, LambdaContext> getPressSecondary(ItemStack stack) { return onPressSecondary; }
-    public BiConsumer<ItemStack, LambdaContext> getPressReload(ItemStack stack) { return onPressReload; }
-    public BiConsumer<ItemStack, LambdaContext> getReleasePrimary(ItemStack stack) { return onReleasePrimary; }
-    public BiConsumer<ItemStack, LambdaContext> getReleaseSecondary(ItemStack stack) { return onReleaseSecondary; }
-    public BiConsumer<ItemStack, LambdaContext> getReleaseReload(ItemStack stack) { return onReleaseReload; }
-    public BiConsumer<ItemStack, LambdaContext> getDecider(ItemStack stack) { return decider; }
+    public Receiver[] getReceivers(ItemStack stack) { return WeaponModManager.eval(receivers, stack, O_RECEIVERS, this, this.index); }
+    public float getDurability(ItemStack stack) { return WeaponModManager.eval(durability, stack, F_DURABILITY, this, this.index); }
+    public int getDrawDuration(ItemStack stack) { return WeaponModManager.eval(drawDuration, stack, I_DRAWDURATION, this, this.index); }
+    public int getInspectDuration(ItemStack stack) { return WeaponModManager.eval(inspectDuration, stack, I_INSPECTDURATION, this, this.index); }
+    public boolean getInspectCancel(ItemStack stack) { return WeaponModManager.eval(inspectCancel, stack, I_INSPECTCANCEL, this, this.index); }
+    public String getCrosshair(ItemStack stack) { return WeaponModManager.eval(crosshair, stack, O_CROSSHAIR, this, this.index); }
+    public boolean getHideCrosshair(ItemStack stack) { return WeaponModManager.eval(hideCrosshair, stack, B_HIDECROSSHAIR, this, this.index); }
+    public boolean getThermalSights(ItemStack stack) { return WeaponModManager.eval(thermalSights, stack, B_THERMALSIGHTS, this, this.index); }
+    public boolean getReloadChangesType(ItemStack stack) { return WeaponModManager.eval(reloadChangesType, stack, B_RELOADREQUIRESTYPECHANGE, this, this.index); }
+    public boolean getReloadSequential(ItemStack stack) { return WeaponModManager.eval(reloadSequential, stack, B_RELOADANIMATIONSEQUENTIAL, this, this.index); }
+    public String getScopeTexture(ItemStack stack) { return WeaponModManager.eval(scopeTexture, stack, O_SCOPETEXTURE, this, this.index); }
+    public BiConsumer<ItemStack, LambdaContext> getPressPrimary(ItemStack stack) { return WeaponModManager.eval(onPressPrimary, stack, CON_ONPRESSPRIMARY, this, this.index); }
+    public BiConsumer<ItemStack, LambdaContext> getPressSecondary(ItemStack stack) { return WeaponModManager.eval(onPressSecondary, stack, CON_ONPRESSSECONDARY, this, this.index); }
+    public BiConsumer<ItemStack, LambdaContext> getPressReload(ItemStack stack) { return WeaponModManager.eval(onPressReload, stack, CON_ONPRESSRELOAD, this, this.index); }
+    public BiConsumer<ItemStack, LambdaContext> getReleasePrimary(ItemStack stack) { return WeaponModManager.eval(onReleasePrimary, stack, CON_ONRELEASEPRIMARY, this, this.index); }
+    public BiConsumer<ItemStack, LambdaContext> getReleaseSecondary(ItemStack stack) { return WeaponModManager.eval(onReleaseSecondary, stack, CON_ONRELEASESECONDARY, this, this.index); }
+    public BiConsumer<ItemStack, LambdaContext> getReleaseReload(ItemStack stack) { return WeaponModManager.eval(onReleaseReload, stack, CON_ONRELEASERELOAD, this, this.index); }
+    public BiConsumer<ItemStack, LambdaContext> getDecider(ItemStack stack) { return WeaponModManager.eval(decider, stack, CON_DECIDER, this, this.index); }
 }

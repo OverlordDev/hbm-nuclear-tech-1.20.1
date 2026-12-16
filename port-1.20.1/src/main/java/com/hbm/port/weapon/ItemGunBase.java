@@ -4,6 +4,7 @@ import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.List;
 import com.hbm.port.client.items1.ClientItems1;
+import com.hbm.port.weapon.mods.WeaponModManager;
 import java.util.Locale;
 import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
@@ -466,6 +467,11 @@ public class ItemGunBase extends Item {
             if (maxDurability > 0F) {
                 int condition = (int) Math.max(0F, Math.min(100F, (maxDurability - getWear(stack, i)) * 100F / maxDurability));
                 tooltip.add(Component.translatable("gui.weapon.condition").append(": " + condition + "%"));
+            }
+            for (ItemStack upgrade : WeaponModManager.getUpgradeItems(stack, i)) {
+                if (upgrade != null && !upgrade.isEmpty()) {
+                    tooltip.add(upgrade.getHoverName().copy().withStyle(ChatFormatting.YELLOW));
+                }
             }
         }
         if (qualityTooltip) tooltip.add(Component.translatable("gui.weapon.quality." + quality.key).withStyle(quality.color));

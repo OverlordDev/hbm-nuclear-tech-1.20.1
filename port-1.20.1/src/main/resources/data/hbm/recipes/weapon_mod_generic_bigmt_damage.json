@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:saturnite_mechanism"
+    },
+    {
+      "item": "hbm:plate_cast_saturnite"
+    },
+    {
+      "item": "hbm:plate_cast_saturnite"
+    },
+    {
+      "item": "hbm:plate_cast_saturnite"
+    },
+    {
+      "item": "hbm:ducttape"
+    }
+  ],
+  "result": {
+    "item": "hbm:weapon_mod_generic_bigmt_damage",
+    "count": 1
+  }
+}

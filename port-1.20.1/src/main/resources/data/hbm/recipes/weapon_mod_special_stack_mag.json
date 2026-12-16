@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P P",
+    "P P",
+    "PMP"
+  ],
+  "key": {
+    "P": {
+      "item": "hbm:plate_weaponsteel"
+    },
+    "M": {
+      "item": "hbm:saturnite_mechanism"
+    }
+  },
+  "result": {
+    "item": "hbm:weapon_mod_special_stack_mag",
+    "count": 1
+  }
+}

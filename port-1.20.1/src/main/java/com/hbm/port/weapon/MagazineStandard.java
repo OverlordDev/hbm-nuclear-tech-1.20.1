@@ -24,11 +24,12 @@ public class MagazineStandard implements IMagazine {
     public static final String KEY_MAG_PREV = "magprev";
     public static final String KEY_MAG_AFTER = "magafter";
 
-    public final int index;
-    public final int capacity;
+    public int index;
+    public int capacity;
     /** {@code true} for {@code MagazineSingleReload}, {@code false} for {@code MagazineFullReload}. */
     public final boolean incremental;
-    protected final List<BulletConfig> acceptedBullets = new ArrayList<>();
+    /* mutable like the original MagazineSingleTypeBase fields, so the weapon-mod dummies can copy state */
+    public List<BulletConfig> acceptedBullets = new ArrayList<>();
 
     public MagazineStandard(int index, int capacity, boolean incremental) {
         this.index = index;

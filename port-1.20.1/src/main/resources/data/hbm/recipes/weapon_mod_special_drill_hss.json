@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " IP",
+    "IIM",
+    " IP"
+  ],
+  "key": {
+    "I": {
+      "item": "hbm:ingot_dura_steel"
+    },
+    "P": {
+      "tag": "forge:ingots/plastic"
+    },
+    "M": {
+      "item": "hbm:gunmetal_mechanism"
+    }
+  },
+  "result": {
+    "item": "hbm:weapon_mod_special_drill_hss",
+    "count": 1
+  }
+}

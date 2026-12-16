@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "hbm:plate_saturnite"
+    },
+    {
+      "tag": "forge:plates/cast_bismoidbronze"
+    },
+    {
+      "item": "hbm:ducttape"
+    }
+  ],
+  "result": {
+    "item": "hbm:weapon_mod_generic_bronze_dura",
+    "count": 1
+  }
+}

@@ -20,9 +20,10 @@ public class MagazineLiquidEngine implements IMagazine {
     public static final String KEY_MAG_PREV = "magprev";
     public static final String KEY_MAG_AFTER = "magafter";
 
-    public final int index;
-    public final int capacity;
-    public final List<HbmFluid> acceptedTypes;
+    /* mutable like the original MagazineLiquidEngine fields, adjusted by weapon-mod dummies */
+    public int index;
+    public int capacity;
+    public List<HbmFluid> acceptedTypes;
 
     public MagazineLiquidEngine(int index, int capacity, HbmFluid... acceptedTypes) {
         this.index = index;
