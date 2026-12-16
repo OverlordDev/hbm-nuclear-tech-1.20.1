@@ -100,6 +100,10 @@ public final class OreWorldRegistration {
             new ResourceLocation(HbmPort.MOD_ID, "bedrock_oil_feature");
     public static final BedrockOilFeature BEDROCK_OIL_FEATURE =
             new BedrockOilFeature(NoneFeatureConfiguration.CODEC);
+    public static final OilBubbleFeature OIL_BUBBLE_FEATURE =
+            new OilBubbleFeature(NoneFeatureConfiguration.CODEC, OilBubbleFeature.Kind.STONE);
+    public static final OilBubbleFeature OIL_SAND_BUBBLE_FEATURE =
+            new OilBubbleFeature(NoneFeatureConfiguration.CODEC, OilBubbleFeature.Kind.SAND);
     /** All ten blocks in registration order. */
     public static final List<RegistryObject<Block>> ALL = List.of(ORE_RARE, ORE_GNEISS_RARE, ORE_NETHER_COAL,
             ORE_NETHER_SMOLDERING, ORE_NETHER_FIRE, ORE_ALEXANDRITE, ORE_DEPTH_ZIRCONIUM, ORE_BEDROCK_OIL,
@@ -165,6 +169,10 @@ public final class OreWorldRegistration {
         featureRegistered = true;
         event.register(Registries.FEATURE, SMOLDERING_FEATURE_ID, () -> SMOLDERING_FEATURE);
         event.register(Registries.FEATURE, BEDROCK_OIL_FEATURE_ID, () -> BEDROCK_OIL_FEATURE);
+        event.register(Registries.FEATURE, new ResourceLocation(HbmPort.MOD_ID, "oil_bubble_feature"),
+                () -> OIL_BUBBLE_FEATURE);
+        event.register(Registries.FEATURE, new ResourceLocation(HbmPort.MOD_ID, "oil_sand_bubble_feature"),
+                () -> OIL_SAND_BUBBLE_FEATURE);
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
