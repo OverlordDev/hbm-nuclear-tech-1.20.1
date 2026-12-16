@@ -16,11 +16,11 @@ public final class PollutionConfig {
     public static final boolean ENABLE_POLLUTION = true;
     /** {@code RadiationConfig.buffMobThreshold}: soot required to buff naturally spawning mobs. */
     public static final double BUFF_MOB_THRESHOLD = 15D;
-    /** {@code RadiationConfig.sootFogThreshold}: soot required for smog. Unused, no fog yet. */
+    /** {@code RadiationConfig.sootFogThreshold}: soot required for smog. */
     public static final double SOOT_FOG_THRESHOLD = 35D;
     /** {@code RadiationConfig.enablePoison}: the poison part of {@code handlePollution}. */
     public static final boolean ENABLE_POISON = true;
-    /** {@code RadiationConfig.enableLeadPoisoning}: the heavy-metal effect is not ported. */
+    /** {@code RadiationConfig.enableLeadPoisoning}: the heavy-metal part of {@code handlePollution}. */
     public static final boolean ENABLE_LEAD_POISONING = true;
     /** {@code MobConfig.pollutionMult}, runtime default {@code 1}. */
     public static final float POLLUTION_MULTIPLIER = 1F;

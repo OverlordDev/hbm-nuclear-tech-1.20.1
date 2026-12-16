@@ -50,9 +50,8 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code Library.chargeItemsFromTE} call is omitted. The original
  * {@code pollute(type, BURN, 5F)} call is ported: every 5th world tick the consumed diesel fills
  * the three 100 mB smoke tanks through the {@link TileEntityMachinePolluting} base, and overflow
- * enters the world grid. {@link #getSendingTanks()} still returns an empty array because the
- * port's fluid network has no chimney consumer yet; {@code getSmokeTanks()} exposes the buffers.
- * These deviations are documented in {@code merge/pollution/NOTES.md}.</p>
+ * enters the world grid. {@link #getSendingTanks()} returns the three smoke tanks exactly like
+ * the original, so a ducted smokestack consumes the buffered smoke (pollution2 slice).</p>
  *
  * <p>The original registers one generic port group with {@code TilePortShapes.around(x, y, z)};
  * the port's nodespace discovers block entities through their six neighbours, so
@@ -299,11 +298,13 @@ public class DieselEntity extends TileEntityMachinePolluting implements WorldlyC
     @Override public HbmFluidTank[] getAllTanks() { return this.tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return this.tanks; }
 
-    /** The original sent its three smoke tanks here; the port exposes them via getSmokeTanks only. */
-    @Override public HbmFluidTank[] getSendingTanks() { return HbmFluidTank.EMPTY_ARRAY; }
+    /** {@code TileEntityMachineDiesel.getSendingTanks}: the three smoke buffers go to the fluid network. */
+    @Override public HbmFluidTank[] getSendingTanks() { return this.getSmokeTanks(); }
 
+    /** Fuel type on every side (unchanged), plus the three smoke types for the smokestacks. */
     @Override public boolean canConnect(HbmFluid type, Direction side) {
-        return side != null && type == this.tank.getTankType();
+        return side != null && (type == this.tank.getTankType() || type == HbmFluids.SMOKE
+                || type == HbmFluids.SMOKE_LEADED || type == HbmFluids.SMOKE_POISON);
     }
 
     @Override public long getPower() { return this.power; }

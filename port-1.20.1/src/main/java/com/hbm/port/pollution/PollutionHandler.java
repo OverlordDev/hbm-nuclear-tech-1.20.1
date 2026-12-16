@@ -1,16 +1,27 @@
 package com.hbm.port.pollution;
 
 import com.hbm.port.api.fluid.trait.PollutionType;
+import com.hbm.port.armor.ArmorUtil;
 import com.hbm.port.config.HbmConfig;
+import com.hbm.port.entity.glyphid.EntityGlyphid;
+import com.hbm.port.material.armor.ArmorAbilities.HazardClass;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
@@ -215,28 +226,123 @@ public final class PollutionHandler {
 
     /// MOB EFFECTS ///
 
+    /** {@code PollutionHandler.maxHealth} of the original mob buff. */
+    public static final UUID MOB_BUFF_HEALTH = UUID.fromString("25462f6c-2cb2-4ca8-9b47-3a011cc61207");
+    /** {@code PollutionHandler.attackDamage} of the original mob buff. */
+    public static final UUID MOB_BUFF_ATTACK = UUID.fromString("8f442d7c-d03f-49f6-a040-249ae742eed9");
+
     /**
-     * The poison half of the original {@code EntityEffectHandler.handlePollution}. It ran every
-     * 60 entity ticks at the entity's eye position; the caller in {@code PollutionEvents} keeps
-     * that cadence.
+     * The entity half of the original {@code EntityEffectHandler.handlePollution}, both halves:
+     * poison (gated by {@code enablePoison} and {@code GAS_BLISTERING} helmet protection) and
+     * lead poisoning (gated by {@code enableLeadPoisoning} and {@code PARTICLE_FINE} helmet
+     * protection, the original {@code ArmorRegistry.hasProtection(entity, 3, ...)} helmet-slot
+     * checks, ported as {@link ArmorUtil#hasAllProtection}). Both ran every 60 entity ticks at
+     * the entity's eye position; the caller in {@code PollutionEvents} keeps that cadence.
      *
-     * <p>The original lead-poisoning half used the unported {@code HbmPotion.lead}; it is not
-     * applied here. The original hazmat checks use the unported armor hazard API as well.</p>
+     * <p>Lead thresholds are the original ones, including the repeated amplifier 2: above 25
+     * gives lead I, at least 50 gives lead III. The absent {@code HbmPotion.lead} is ported as
+     * {@link LeadMobEffect}.</p>
      */
     public static void applyEntityEffects(LivingEntity entity) {
-        if (!HbmConfig.enablePollution() || !HbmConfig.enablePoison()) return;
+        if (!HbmConfig.enablePollution()) return;
         Level level = entity.level();
         if (level.isClientSide) return;
-        float poison = getPollution(level, Mth.floor(entity.getX()),
-                Mth.floor(entity.getY() + entity.getEyeHeight()), Mth.floor(entity.getZ()), PollutionType.POISON);
-        if (poison <= 10F) return;
-        if (poison < 25F) {
-            entity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
-        } else if (poison < 50F) {
-            entity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));
-        } else {
-            entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 2));
+        int x = Mth.floor(entity.getX());
+        int y = Mth.floor(entity.getY() + entity.getEyeHeight());
+        int z = Mth.floor(entity.getZ());
+
+        if (HbmConfig.enablePoison() && !ArmorUtil.hasAllProtection(entity, HazardClass.GAS_BLISTERING)) {
+            float poison = getPollution(level, x, y, z, PollutionType.POISON);
+            if (poison > 10F) {
+                if (poison < 25F) {
+                    entity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
+                } else if (poison < 50F) {
+                    entity.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));
+                } else {
+                    entity.addEffect(new MobEffectInstance(MobEffects.WITHER, 100, 2));
+                }
+            }
         }
+
+        if (HbmConfig.enableLeadPoisoning() && !ArmorUtil.hasAllProtection(entity, HazardClass.PARTICLE_FINE)) {
+            MobEffect lead = Pollution2Registration.leadEffect();
+            if (lead == null) return;
+            float metal = getPollution(level, x, y, z, PollutionType.HEAVYMETAL);
+            if (metal > 25F) {
+                if (metal < 50F) {
+                    entity.addEffect(new MobEffectInstance(lead, 100, 0));
+                } else if (metal < 75F) {
+                    entity.addEffect(new MobEffectInstance(lead, 100, 2));
+                } else {
+                    entity.addEffect(new MobEffectInstance(lead, 100, 2));
+                }
+            }
+        }
+    }
+
+    /**
+     * The heavy-metal block-break half of the original {@code ModEventHandler.onBlockBreak}:
+     * breaking a block in a cell with at least 5 heavy metal poisons the (server-side) player,
+     * gated by {@code enableLeadFromBlocks} and {@code PARTICLE_FINE} helmet protection.
+     * Thresholds: below 10 lead I, below 25 lead II, otherwise lead III, each for 100 ticks.
+     */
+    public static void applyLeadFromBlock(Player player, int x, int y, int z) {
+        if (!HbmConfig.enablePollution() || !HbmConfig.enableLeadFromBlocks()) return;
+        if (player.level().isClientSide) return;
+        if (ArmorUtil.hasAllProtection(player, HazardClass.PARTICLE_FINE)) return;
+        MobEffect lead = Pollution2Registration.leadEffect();
+        if (lead == null) return;
+        float metal = getPollution(player.level(), x, y, z, PollutionType.HEAVYMETAL);
+        if (metal < 5F) return;
+        if (metal < 10F) {
+            player.addEffect(new MobEffectInstance(lead, 100, 0));
+        } else if (metal < 25F) {
+            player.addEffect(new MobEffectInstance(lead, 100, 1));
+        } else {
+            player.addEffect(new MobEffectInstance(lead, 100, 2));
+        }
+    }
+
+    /**
+     * The original {@code PollutionHandler.decorateMob}: a hostile mob (but never a glyphid)
+     * spawning in a cell with soot above {@code buffMobThreshold} gets its max health doubled
+     * and its attack damage multiplied by 2.5 (operation 1 = multiply base, amounts 1.0 and
+     * 1.5), then a full heal. The port hooks this at entity join (see {@code PollutionEvents});
+     * the heal only runs when a modifier was newly applied, so chunk reloads do not re-top-up.
+     */
+    public static void decorateMob(LivingEntity living) {
+        if (!HbmConfig.enablePollution()) return;
+        Level level = living.level();
+        if (level.isClientSide) return;
+        if (!(living instanceof Enemy) || living instanceof EntityGlyphid) return;
+        PollutionData data = getPollutionData(level, Mth.floor(living.getX()),
+                Mth.floor(living.getY()), Mth.floor(living.getZ()));
+        if (data == null) return;
+        if (data.pollution[PollutionType.SOOT.ordinal()] <= HbmConfig.buffMobThreshold()) return;
+
+        boolean applied = applyBuffModifier(living, Attributes.MAX_HEALTH, MOB_BUFF_HEALTH,
+                "Soot Anger Health Increase", 1D);
+        applied |= applyBuffModifier(living, Attributes.ATTACK_DAMAGE, MOB_BUFF_ATTACK,
+                "Soot Anger Damage Increase", 1.5D);
+        if (applied) living.heal(living.getMaxHealth());
+    }
+
+    private static boolean applyBuffModifier(LivingEntity living, net.minecraft.world.entity.ai.attributes.Attribute attribute,
+            UUID id, String name, double amount) {
+        AttributeInstance instance = living.getAttribute(attribute);
+        if (instance == null || instance.getModifier(id) != null) return false;
+        instance.addPermanentModifier(new AttributeModifier(id, name, amount, AttributeModifier.Operation.MULTIPLY_BASE));
+        return true;
+    }
+
+    /** The synced cell values of one server player, for the perma-sync fog packet. */
+    public static float[] pollutionAt(ServerPlayer player) {
+        float[] values = new float[PollutionType.values().length];
+        if (!HbmConfig.enablePollution()) return values;
+        PollutionData data = getPollutionData(player.level(), Mth.floor(player.getX()),
+                Mth.floor(player.getY()), Mth.floor(player.getZ()));
+        if (data != null) System.arraycopy(data.pollution, 0, values, 0, values.length);
+        return values;
     }
 
     /// TEST AND ADMIN HELPERS ///

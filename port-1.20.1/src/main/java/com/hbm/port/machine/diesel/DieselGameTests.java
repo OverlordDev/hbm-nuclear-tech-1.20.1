@@ -143,8 +143,11 @@ public class DieselGameTests {
             helper.fail("An empty DIESEL tank does not report the original 375 HE/mB"); return;
         }
         if (diesel.getAllTanks().length != 1 || diesel.getReceivingTanks().length != 1
-                || diesel.getReceivingTanks()[0] != diesel.tank || diesel.getSendingTanks().length != 0) {
-            helper.fail("The diesel tank is not the single receiving tank"); return;
+                || diesel.getReceivingTanks()[0] != diesel.tank || diesel.getSendingTanks().length != 3
+                || diesel.getSendingTanks()[0] != diesel.getSmokeTanks()[0]
+                || diesel.getSendingTanks()[1] != diesel.getSmokeTanks()[1]
+                || diesel.getSendingTanks()[2] != diesel.getSmokeTanks()[2]) {
+            helper.fail("The diesel tank is not the single receiving tank, or its three smoke buffers are not the sending tanks"); return;
         }
         List<DieselEntity.Port> ports = diesel.getPorts();
         if (ports.size() != 6) { helper.fail("Expected six ports, found " + ports.size()); return; }

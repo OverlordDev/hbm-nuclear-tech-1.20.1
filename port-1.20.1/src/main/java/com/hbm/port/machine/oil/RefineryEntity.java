@@ -22,8 +22,11 @@ import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -49,11 +52,17 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code Library.chargeTEFromItems} is omitted because the port has no {@code IBatteryItem} API, so
  * the battery slot is inert; {@code TilePort}/{@code setupAllPorts} are replaced by the four
  * passive corner proxies; the GUI sync uses {@link ContainerData} instead of
- * {@code networkPackNT}; the overpressure/fire/repair system ({@code IOverpressurable},
- * {@code IRepairable}), its {@code exploded}/{@code onFire} NBT keys, the pollution emissions, the
- * tilt check, the boiler audio loop and {@code IFluidCopiable} are not ported because the
+ * {@code networkPackNT}; the tilt check and the boiler audio loop are not ported because the
  * corresponding port systems do not exist yet; the original TESR model is replaced by the
  * {@code machine_refinery} cube.</p>
+ *
+ * <p>The exploded/on-fire state is ported (pollution2 slice): {@link #explode()} sets both
+ * flags (the original {@code IOverpressurable} callback), refining stops, the fluid provider
+ * and receiver speeds drop to zero and {@link #tickOnFire()} burns 10 mB per tank per tick,
+ * igniting entities in the original box and emitting {@code SOOT_PER_SECOND * 70} soot every
+ * 20 ticks; {@link #tryExtinguish(ExtinguishType)} keeps the original foam/CO2/water rules.
+ * The overpressure system that calls {@code explode()} in the original is not ported, so the
+ * trigger itself stays blocked.</p>
  */
 public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT {
     /** {@code maxPower}. */
@@ -104,6 +113,13 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
     public long power;
     public int sulfur;
     public boolean isOn;
+    /** {@code TileEntityMachineRefinery.hasExploded}. */
+    public boolean hasExploded;
+    /** {@code TileEntityMachineRefinery.onFire}. */
+    public boolean onFire;
+
+    /** Mirror of the original {@code IRepairable.EnumExtinguishType} (the port has no IRepairable). */
+    public enum ExtinguishType { WATER, FOAM, SAND, CO2 }
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     private boolean loaded = true;
@@ -157,6 +173,11 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         }
         this.isOn = false;
 
+        if (this.hasExploded) {
+            if (this.onFire) this.tickOnFire();
+            return;
+        }
+
         this.applyIdentifierSlot();
         boolean changed = FluidContainerSlots.drainInto(this.tanks[0], this.items, SLOT_INPUT_CAN_IN, SLOT_INPUT_CAN_OUT);
 
@@ -168,6 +189,72 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         changed |= FluidContainerSlots.fillFrom(this.tanks[4], this.items, SLOT_PETROLEUM_IN, SLOT_PETROLEUM_OUT);
 
         if (changed) this.setChanged();
+    }
+
+    /** {@code TileEntityMachineRefinery.explode}: the overpressure callback; sets both flags once. */
+    public void explode() {
+        if (this.hasExploded) return;
+        this.hasExploded = true;
+        this.onFire = true;
+        this.setChanged();
+    }
+
+    /** {@code TileEntityMachineRefinery.isDamaged}: the exploded state. */
+    public boolean isDamaged() {
+        return this.hasExploded;
+    }
+
+    /** {@code TileEntityMachineRefinery.tryExtinguish}: foam/CO2 put the fire out, water on fuel explodes. */
+    public void tryExtinguish(ExtinguishType type) {
+        if (!this.hasExploded || !this.onFire) return;
+        if (type == ExtinguishType.FOAM || type == ExtinguishType.CO2) {
+            this.onFire = false;
+            this.setChanged();
+            return;
+        }
+        if (type == ExtinguishType.WATER && this.level != null) {
+            for (HbmFluidTank tank : this.tanks) {
+                if (tank.getFill() > 0) {
+                    this.level.explode(null, this.worldPosition.getX() + 0.5D, this.worldPosition.getY() + 1.5D,
+                            this.worldPosition.getZ() + 0.5D, 5F, true, net.minecraft.world.level.Level.ExplosionInteraction.TNT);
+                    return;
+                }
+            }
+        }
+    }
+
+    /**
+     * The on-fire branch of {@code TileEntityMachineRefinery.updateEntity}: burn 10 mB from
+     * every non-empty tank, ignite entities in the original box for 5 seconds, spawn one flame
+     * particle, and every 20 ticks emit {@code SOOT_PER_SECOND * 70} soot directly.
+     */
+    public void tickOnFire() {
+        tickOnFire(this.level != null && this.level.getGameTime() % 20 == 0);
+    }
+
+    /** {@link #tickOnFire()} with the 20-tick soot gate supplied (the game-time gate split out for tests). */
+    public void tickOnFire(boolean emitSoot) {
+        if (this.level == null || this.level.isClientSide || !this.hasExploded || !this.onFire) return;
+        boolean hasFuel = false;
+        for (int i = 0; i < this.tanks.length; i++) {
+            if (this.tanks[i].getFill() > 0) {
+                this.tanks[i].setFill(Math.max(this.tanks[i].getFill() - 10, 0));
+                hasFuel = true;
+            }
+        }
+        if (!hasFuel) return;
+        int x = this.worldPosition.getX();
+        int y = this.worldPosition.getY();
+        int z = this.worldPosition.getZ();
+        AABB box = new AABB(x - 1.5D, y, z - 1.5D, x + 2.5D, y + 8D, z + 2.5D);
+        for (Entity affected : this.level.getEntitiesOfClass(Entity.class, box)) affected.setSecondsOnFire(5);
+        this.level.addParticle(ParticleTypes.FLAME, x + this.level.random.nextDouble(),
+                y + 1.5D + this.level.random.nextDouble() * 3D, z + this.level.random.nextDouble(),
+                this.level.random.nextGaussian() * 0.05D, 0.1D, this.level.random.nextGaussian() * 0.05D);
+        if (emitSoot) {
+            PollutionHandler.pollute(this.level, this.worldPosition, PollutionType.SOOT, PollutionSources.REFINERY_ON_FIRE_SOOT);
+        }
+        this.setChanged();
     }
 
     /** {@code tanks[0].setType(12, slots)}: a fluid identifier in slot 12 retypes the input tank. */
@@ -297,6 +384,12 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
     /** {@code canConnect}: every side except the bottom one. */
     @Override public boolean canConnect(HbmFluid type, Direction side) { return side != null && side != Direction.DOWN; }
 
+    /** {@code getProviderSpeed}: zero once exploded. */
+    @Override public long getProviderSpeed(HbmFluid type, int pressure) { return this.hasExploded ? 0L : 1_000_000_000L; }
+
+    /** {@code getReceiverSpeed}: zero once exploded. */
+    @Override public long getReceiverSpeed(HbmFluid type, int pressure) { return this.hasExploded ? 0L : 1_000_000_000L; }
+
     @Override public long getPower() { return this.power; }
     @Override public void setPower(long power) { this.power = Math.max(0L, Math.min(power, MAX_POWER)); }
     @Override public long getMaxPower() { return MAX_POWER; }
@@ -323,7 +416,7 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
 
     /// PERSISTENT ITEM NBT ///
 
-    /** {@code TileEntityMachineRefinery.writeNBT}: the five tanks under numeric keys plus hasExploded/onFire (the port never sets either flag, so both are written false). */
+    /** {@code TileEntityMachineRefinery.writeNBT}: the five tanks under numeric keys plus hasExploded/onFire. */
     @Override public void writePersistentNBT(CompoundTag nbt) {
         if (this.tanks[0].getFill() == 0 && this.tanks[1].getFill() == 0 && this.tanks[2].getFill() == 0 && this.tanks[3].getFill() == 0 && this.tanks[4].getFill() == 0) return;
         CompoundTag data = new CompoundTag();
@@ -332,8 +425,8 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         this.tanks[2].writeToNBT(data, "2");
         this.tanks[3].writeToNBT(data, "3");
         this.tanks[4].writeToNBT(data, "4");
-        data.putBoolean("hasExploded", false);
-        data.putBoolean("onFire", false);
+        data.putBoolean("hasExploded", this.hasExploded);
+        data.putBoolean("onFire", this.onFire);
         nbt.put(NBT_PERSISTENT_KEY, data);
     }
 
@@ -344,6 +437,8 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         this.tanks[2].readFromNBT(data, "2");
         this.tanks[3].readFromNBT(data, "3");
         this.tanks[4].readFromNBT(data, "4");
+        this.hasExploded = data.getBoolean("hasExploded");
+        this.onFire = data.getBoolean("onFire");
         if (this.level != null) this.setChanged();
     }
 
@@ -357,6 +452,8 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         this.tanks[3].readFromNBT(tag, "light");
         this.tanks[4].readFromNBT(tag, "petroleum");
         this.sulfur = tag.getInt("sulfur");
+        this.hasExploded = tag.getBoolean("exploded");
+        this.onFire = tag.getBoolean("onFire");
     }
 
     @Override protected void saveAdditional(CompoundTag tag) {
@@ -369,5 +466,7 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         this.tanks[3].writeToNBT(tag, "light");
         this.tanks[4].writeToNBT(tag, "petroleum");
         tag.putInt("sulfur", this.sulfur);
+        tag.putBoolean("exploded", this.hasExploded);
+        tag.putBoolean("onFire", this.onFire);
     }
 }
