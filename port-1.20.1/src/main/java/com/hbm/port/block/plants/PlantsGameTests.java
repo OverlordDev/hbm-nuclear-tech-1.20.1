@@ -569,7 +569,10 @@ public final class PlantsGameTests {
     @GameTest(template = "empty", batch = "plants2")
     public static void mushSpreadTransposition(GameTestHelper h) {
         ServerLevel level = h.getLevel();
-        BlockPos abs = h.absolutePos(POS);
+        // The original transposes Y/Z of the absolute position; use a fixed location whose
+        // Z coordinate is a valid build height so the test does not depend on this test's
+        // structure grid row (z can exceed the build height in the GameTest world).
+        BlockPos abs = new BlockPos(120002, -50, 200);
         Block mush = block("mush");
         // Original BlockMush transposes Y/Z for the spread candidate box: origin=(x,z,y).
         BlockPos transposed = new BlockPos(abs.getX(), abs.getZ(), abs.getY());
@@ -586,6 +589,12 @@ public final class PlantsGameTests {
                 2, 0, 0, 2});
         level.getBlockState(abs).randomTick(level, abs, scripted);
         h.assertTrue(level.getBlockState(transposed).is(mush), "mush spread uses original transposed candidate coordinates");
+        level.setBlockAndUpdate(abs, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(abs.below(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(transposed, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(transposed.below(), Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(invalid, Blocks.AIR.defaultBlockState());
+        level.setBlockAndUpdate(invalid.below(), Blocks.AIR.defaultBlockState());
         h.succeed();
     }
 

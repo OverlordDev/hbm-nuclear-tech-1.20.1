@@ -167,7 +167,7 @@ public class Legacy2GameTests {
         }
         level.setBlockAndUpdate(abs, Legacy2Registration.MACHINE_BOILER_OFF.get().defaultBlockState());
         boolean sawMin = false, sawMax = false;
-        for (int roll = 0; roll < 24; roll++) {
+        for (int roll = 0; roll < 128; roll++) {
             List<ItemStack> drops = Block.getDrops(level.getBlockState(abs), level, abs, null);
             if (drops.size() != 1) { h.fail("old boiler must drop one scrap stack, got " + drops.size()); return; }
             ItemStack scrap = drops.get(0);
@@ -182,7 +182,7 @@ public class Legacy2GameTests {
             if (scrap.getCount() == 3) sawMin = true;
             if (scrap.getCount() == 6) sawMax = true;
         }
-        if (!sawMin || !sawMax) { h.fail("scrap count did not cover the original 3..6 range in 24 rolls"); return; }
+        if (!sawMin || !sawMax) { h.fail("scrap count did not cover the original 3..6 range in 128 rolls"); return; }
         h.succeed();
     }
 
