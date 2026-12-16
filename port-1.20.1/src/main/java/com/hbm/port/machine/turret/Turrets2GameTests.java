@@ -1316,8 +1316,8 @@ public class Turrets2GameTests {
                 helper.fail("Skipped assembly " + skippedAssembly + " unexpectedly exists"); return;
             }
         }
-        if (level.getRecipeManager().byKey(id("battery_potatos")).isPresent()) {
-            helper.fail("battery_potatos recipe must stay skipped (output item unported)"); return;
+        if (level.getRecipeManager().byKey(id("battery_potatos")).isEmpty()) {
+            helper.fail("battery_potatos recipe must be present after armorfood1 (output item ported)"); return;
         }
         helper.succeed();
     }

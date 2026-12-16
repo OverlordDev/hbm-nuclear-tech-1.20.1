@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "PCP",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/steel"
+    },
+    "C": {
+      "item": "hbm:battery_pack_capacitor_gold"
+    },
+    "W": {
+      "item": "hbm:wire_dense_red_copper"
+    }
+  },
+  "result": {
+    "item": "hbm:armor_battery",
+    "count": 1
+  }
+}

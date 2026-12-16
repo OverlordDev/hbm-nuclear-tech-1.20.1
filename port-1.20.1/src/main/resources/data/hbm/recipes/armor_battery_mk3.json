@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PWP",
+    "PCP",
+    "PWP"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:plates/gold"
+    },
+    "C": {
+      "item": "hbm:battery_pack_capacitor_tantalum"
+    },
+    "W": {
+      "item": "hbm:wire_dense_red_copper"
+    }
+  },
+  "result": {
+    "item": "hbm:armor_battery_mk3",
+    "count": 1
+  }
+}

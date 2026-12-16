@@ -6,7 +6,7 @@
   ],
   "key": {
     "I": {
-      "item": "hbm:ingot_rubber"
+      "tag": "hbm:any_rubber_ingot"
     },
     "G": {
       "item": "hbm:glass_ash"

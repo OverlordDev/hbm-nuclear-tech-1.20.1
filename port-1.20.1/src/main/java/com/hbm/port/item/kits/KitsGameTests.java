@@ -1187,7 +1187,7 @@ public class KitsGameTests {
             helper.fail("Assembly available/index wrong: " + available.size() + "/" + copper); return;
         }
         // Anvil: wings_limp construction (tier 2) and wings_murk smithing (tier 1916169).
-        if (AnvilRecipes.getConstruction().size() != 161 || AnvilRecipes.getSmithing().size() != 22) {
+        if (AnvilRecipes.getConstruction().size() != 161 || AnvilRecipes.getSmithing().size() != 23) {
             helper.fail("Anvil counts wrong: " + AnvilRecipes.getConstruction().size() + "/"
                     + AnvilRecipes.getSmithing().size()); return;
         }
@@ -1320,7 +1320,7 @@ public class KitsGameTests {
     public static void stillBlockedItemsAndPreciseReasons(GameTestHelper helper) {
         for (String id : new String[]{"t45_kit",
                 "cell_anti_schrabidium", "blades_desh", "chlorophyte_pickaxe",
-                "plate_rubber", "diamond_gavel", "lead_gavel", "balefire_and_steel", "page_of_1",
+                "plate_rubber", "diamond_gavel", "lead_gavel", "balefire_and_steel",
                 "canned_conserve", "pipe_lead", "loot_20", "ingot_steel_dusted", "casing_bag", "stamp_book"}) {
             if (BuiltInRegistries.ITEM.getOptional(id(id)).isPresent()) {
                 helper.fail("Still-blocked item unexpectedly registered: hbm:" + id); return;

@@ -1,6 +1,8 @@
 package com.hbm.port.material.armor.powered;
 
 import com.hbm.port.api.energy.IBatteryItem;
+import com.hbm.port.item.armorfood.ArmorBatteryItem;
+import com.hbm.port.armor.ArmorModHandler;
 import com.hbm.port.machine.battery.BatteryFormat;
 import com.hbm.port.material.armor.HbmArmorItem;
 import java.util.List;
@@ -91,9 +93,15 @@ public class PoweredArmorItem extends HbmArmorItem implements IBatteryItem {
         return Math.min(tag.getLong(CHARGE_TAG), getMaxCharge(stack));
     }
 
-    /** {@code ArmorFSBPowered.getMaxCharge}: the mod multiplier has no port counterpart. */
+    /** {@code ArmorFSBPowered.getMaxCharge}: maxPower times the 1.25/1.5/2.0 battery-slot armor mod. */
     @Override
     public long getMaxCharge(ItemStack stack) {
+        if (ArmorModHandler.hasMods(stack)) {
+            ItemStack mod = ArmorModHandler.pryMod(stack, ArmorModHandler.battery);
+            if (mod != null && mod.getItem() instanceof ArmorBatteryItem battery) {
+                return (long) (set.maxPower() * battery.multiplier());
+            }
+        }
         return set.maxPower();
     }
 

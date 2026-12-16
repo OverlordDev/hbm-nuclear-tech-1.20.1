@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "hbm:ingot_combine_steel"
+    }
+  },
+  "result": {
+    "item": "hbm:cmb_boots",
+    "count": 1
+  }
+}
