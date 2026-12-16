@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 public class NossyHatItem extends HbmArmorItem {
     public NossyHatItem() {
         super(ArmorSetRegistration.ALLOY, ArmorItem.Type.HELMET,
-                "hbm:textures/models/capes/CapeUnknown.png", ArmorAbilities.NONE,
+                "hbm:textures/models/capes/capeunknown.png", ArmorAbilities.NONE,
                 new Properties().stacksTo(1));
     }
 

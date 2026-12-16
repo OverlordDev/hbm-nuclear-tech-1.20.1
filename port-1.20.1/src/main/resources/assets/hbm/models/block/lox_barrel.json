@@ -5,7 +5,7 @@
   "flip_v": true,
   "automatic_culling": false,
   "textures": {
-    "particle": "hbm:block/lox_barrel",
-    "surface": "hbm:block/lox_barrel"
+    "particle": "hbm:block/barrel_lox",
+    "surface": "hbm:block/barrel_lox"
   }
 }

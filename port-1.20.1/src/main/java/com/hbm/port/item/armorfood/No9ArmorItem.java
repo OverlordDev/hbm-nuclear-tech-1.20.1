@@ -28,7 +28,7 @@ import net.minecraft.world.level.Level;
 public class No9ArmorItem extends HbmArmorItem {
     public No9ArmorItem() {
         super(ArmorRegistration.STEEL, ArmorItem.Type.HELMET,
-                "hbm:textures/models/capes/CapeUnknown.png", ArmorAbilities.NONE,
+                "hbm:textures/models/capes/capeunknown.png", ArmorAbilities.NONE,
                 new Properties().stacksTo(1));
     }
 

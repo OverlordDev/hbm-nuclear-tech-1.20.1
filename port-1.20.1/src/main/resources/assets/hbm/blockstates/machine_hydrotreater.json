@@ -1,15 +1,15 @@
 {
   "variants": {
-    "north": {
+    "facing=north": {
       "model": "hbm:block/machine_hydrotreater"
     },
-    "east": {
+    "facing=east": {
       "model": "hbm:block/machine_hydrotreater"
     },
-    "south": {
+    "facing=south": {
       "model": "hbm:block/machine_hydrotreater"
     },
-    "west": {
+    "facing=west": {
       "model": "hbm:block/machine_hydrotreater"
     }
   }

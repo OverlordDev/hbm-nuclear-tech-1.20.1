@@ -7,8 +7,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Port of {@code RenderNukeCustom}: the LilBoy draw with the custom-bomb skin (cull off in the original). */
 final class NukeCustomRenderer extends NukeRendererBase<NukeBomb2Entity> {
-    private static final TesrObjMesh MESH = TesrObjMesh.get("models/LilBoy1.obj");
-    private static final ResourceLocation TEX = tex("textures/models/CustomNuke.png");
+    private static final TesrObjMesh MESH = TesrObjMesh.get("models/lilboy1.obj");
+    private static final ResourceLocation TEX = tex("textures/models/customnuke.png");
 
     @Override
     public void render(NukeBomb2Entity tile, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {

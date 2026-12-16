@@ -5,7 +5,7 @@
   "flip_v": true,
   "automatic_culling": false,
   "textures": {
-    "particle": "hbm:block/vitrified_barrel",
-    "surface": "hbm:block/vitrified_barrel"
+    "particle": "hbm:block/barrel_vitrified",
+    "surface": "hbm:block/barrel_vitrified"
   }
 }

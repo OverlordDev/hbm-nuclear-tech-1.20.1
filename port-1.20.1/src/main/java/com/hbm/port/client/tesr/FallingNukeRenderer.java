@@ -18,8 +18,8 @@ import net.minecraft.resources.ResourceLocation;
  * (original data watcher 20) and the pitch follows the original 2-degrees-per-tick drop.
  */
 public final class FallingNukeRenderer extends EntityRenderer<NukeFallingBomb> {
-    private static final TesrObjMesh MESH = TesrObjMesh.get("models/LilBoy1.obj");
-    private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("hbm", "textures/models/CustomNuke.png");
+    private static final TesrObjMesh MESH = TesrObjMesh.get("models/lilboy1.obj");
+    private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("hbm", "textures/models/customnuke.png");
 
     public FallingNukeRenderer(EntityRendererProvider.Context context) {
         super(context);

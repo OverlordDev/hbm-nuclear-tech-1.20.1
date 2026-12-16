@@ -6,6 +6,14 @@
     "facing=north": {
       "model": "hbm:block/blast_door",
       "y": 90
+    },
+    "facing=west": {
+      "model": "hbm:block/blast_door",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "hbm:block/blast_door",
+      "y": 270
     }
   }
 }

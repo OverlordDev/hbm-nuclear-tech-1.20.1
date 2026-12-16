@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 final class NukeFstbmbRenderer extends NukeRendererBase<NukeBomb2Entity> {
     private static final TesrObjMesh MESH = TesrObjMesh.get("models/bombs/fstbmb.obj");
     private static final ResourceLocation TEX = tex("textures/models/bombs/fstbmb.png");
-    private static final ResourceLocation GLINT = tex("textures/misc/glintBF.png");
+    private static final ResourceLocation GLINT = tex("textures/misc/glintbf.png");
     private static final int GLINT_COLOR = 0xFF009E1D;
 
     @Override

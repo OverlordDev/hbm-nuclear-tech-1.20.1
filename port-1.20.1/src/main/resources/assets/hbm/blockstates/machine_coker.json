@@ -1,15 +1,15 @@
 {
   "variants": {
-    "north": {
+    "facing=north": {
       "model": "hbm:block/machine_coker"
     },
-    "east": {
+    "facing=east": {
       "model": "hbm:block/machine_coker"
     },
-    "south": {
+    "facing=south": {
       "model": "hbm:block/machine_coker"
     },
-    "west": {
+    "facing=west": {
       "model": "hbm:block/machine_coker"
     }
   }

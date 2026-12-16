@@ -304,7 +304,7 @@ public class ArmorFoodGameTests {
         }
         Item mask = item("mask_of_infamy");
         if (!check(helper, mask instanceof PlainMaskItem plain
-                && "hbm:textures/armor/MaskOfInfamy.png".equals(
+                && "hbm:textures/armor/maskofinfamy.png".equals(
                 plain.getArmorTexture(new ItemStack(mask), null, EquipmentSlot.HEAD, null))
                 && plain.getMaxDamage() == 165 && plain.getDefense() == 2,
                 "Mask of Infamy stats/texture changed")) return;

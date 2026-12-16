@@ -5,7 +5,7 @@
   "flip_v": true,
   "automatic_culling": false,
   "textures": {
-    "particle": "hbm:block/taint_barrel",
-    "surface": "hbm:block/taint_barrel"
+    "particle": "hbm:block/barrel_taint",
+    "surface": "hbm:block/barrel_taint"
   }
 }

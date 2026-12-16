@@ -7,8 +7,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Port of {@code RenderBombMulti}: the generic bomb model flipped 180 about X, then yawed by facing. */
 final class BombMultiRenderer extends TesrRenderer<BombMultiEntity> {
-    private static final TesrObjMesh MESH = TesrObjMesh.get("models/BombGeneric.obj");
-    private static final ResourceLocation TEX = tex("textures/models/BombGeneric.png");
+    private static final TesrObjMesh MESH = TesrObjMesh.get("models/bombgeneric.obj");
+    private static final ResourceLocation TEX = tex("textures/models/bombgeneric.png");
 
     @Override
     public void render(BombMultiEntity tile, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {

@@ -447,7 +447,7 @@ public class MobGameTests {
     @GameTest(template = "empty", batch = "mobs1")
     public static void copiedAssetsAreByteIdentical(GameTestHelper helper) {
         String[][] files = {
-                {"textures/entity/Crab.png", "602", "7600e8272ed696b4"},
+                {"textures/entity/crab.png", "602", "7600e8272ed696b4"},
                 {"textures/entity/teslacrab.png", "249", "09a1d46214c6a4bd"},
                 {"textures/entity/taintcrab.png", "2474", "10758aa05de9393b"},
                 {"textures/entity/creeper.png", "2525", "5a127cf2322d0c09"},
@@ -471,7 +471,7 @@ public class MobGameTests {
                 {"textures/entity/glyphid_nuclear.png", "2027", "6e3c045654e793f5"},
                 {"textures/entity/glyphid_scout.png", "2378", "b6908a5a71dfdf15"},
                 {"textures/models/projectiles/mini_nuke.png", "521", "d274f06efa494c49"},
-                {"textures/items/spawn_worm.png", "218", "a8fcf34443bbc1cf"},
+                {"textures/item/spawn_worm.png", "218", "a8fcf34443bbc1cf"},
                 {"models/mobs/glyphid.obj", "27302", "06b9468a545d664c"},
                 {"models/mobs/teslacrab.obj", "17245", "94ea4671ae086415"},
                 {"models/mobs/taintcrab.obj", "34626", "06bcf41919321bfa"},

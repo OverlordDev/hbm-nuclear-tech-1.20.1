@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:builtin/entity",
   "textures": {
-    "particle": "hbm:item/obj_tester"
+    "particle": "minecraft:block/iron_block"
   }
 }

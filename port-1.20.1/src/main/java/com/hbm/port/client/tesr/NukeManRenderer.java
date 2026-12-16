@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 /** Port of {@code RenderNukeMan}: the Fat Man model on its own facing table. */
 final class NukeManRenderer extends NukeRendererBase<NukeBombEntity> {
     private static final TesrObjMesh MESH = TesrObjMesh.get("models/bombs/fat_man.obj");
-    private static final ResourceLocation TEX = tex("textures/models/FatMan.png");
+    private static final ResourceLocation TEX = tex("textures/models/fatman.png");
 
     @Override
     public void render(NukeBombEntity tile, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {

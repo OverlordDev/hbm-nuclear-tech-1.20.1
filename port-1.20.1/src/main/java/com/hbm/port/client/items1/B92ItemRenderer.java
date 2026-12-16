@@ -46,7 +46,7 @@ public final class B92ItemRenderer extends ItemObjRenderer {
             default -> { }
         }
         if (this.root == null) this.root = B92Model.bake();
-        this.root.render(pose, buffer(buffers, tex("textures/models/ModelB92SM.png")), light, overlay);
+        this.root.render(pose, buffer(buffers, tex("textures/models/modelb92sm.png")), light, overlay);
         pose.popPose();
     }
 }

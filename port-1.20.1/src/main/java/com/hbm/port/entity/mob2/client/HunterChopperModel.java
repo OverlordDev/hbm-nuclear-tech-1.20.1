@@ -66,6 +66,8 @@ final class HunterChopperModel {
         root.addOrReplaceChild("TorsoRotorFront", CubeListBuilder.create().texOffs(0, 2).addBox(0F, 0F, 0F, 1F, 3F, 1F), PartPose.offsetAndRotation(-8F, 9F, -0.5F, 0F, 0F, 0F));
         root.addOrReplaceChild("TorsoRotorBack", CubeListBuilder.create().texOffs(0, 6).addBox(0F, 0F, 0F, 1F, 2F, 1F), PartPose.offsetAndRotation(-4F, 10F, -0.5F, 0F, 0F, 0F));
         root.addOrReplaceChild("TorsoRotorPivot", CubeListBuilder.create().texOffs(0, 9).addBox(0F, 0F, 0F, 1F, 2F, 1F), PartPose.offsetAndRotation(-6F, 8.5F, -0.5F, 0F, 0F, 0F));
+        root.addOrReplaceChild("TorsoRotorBlades", CubeListBuilder.create().texOffs(112, 120).mirror().addBox(-1.5F, -1.5F, 0F, 3F, 3F, 0F), PartPose.offset(-5.5F, 10F, 0F));
+        root.addOrReplaceChild("TailRotorBlades", CubeListBuilder.create().texOffs(120, 120).mirror().addBox(-1.5F, -1.5F, 0F, 3F, 3F, 0F), PartPose.offset(18.5F, 8.5F, 0F));
         root.addOrReplaceChild("RotorBlades", CubeListBuilder.create().texOffs(76, 68).addBox(-30F, 0F, -30F, 60F, 0F, 60F), PartPose.offsetAndRotation(0F, 1.5F, 0F, 0F, 0F, 0F));
         root.addOrReplaceChild("Antenna1", CubeListBuilder.create().texOffs(0, 95).addBox(0F, 0F, 0F, 4F, 1F, 1F), PartPose.offsetAndRotation(-14F, 4F, 0.5F, 0F, 0F, 0F));
         root.addOrReplaceChild("Antenna2", CubeListBuilder.create().texOffs(0, 97).addBox(0F, 0F, 0F, 2F, 1F, 1F), PartPose.offsetAndRotation(-15F, 7F, 0F, 0F, 0F, 0F));
@@ -127,6 +129,8 @@ final class HunterChopperModel {
         this.root.getChild("TorsoRotorFront").render(poses, buffer, light, overlay);
         this.root.getChild("TorsoRotorBack").render(poses, buffer, light, overlay);
         this.root.getChild("TorsoRotorPivot").render(poses, buffer, light, overlay);
+        this.tailRotorBlades.render(poses, buffer, light, overlay);
+        this.torsoRotorBlades.render(poses, buffer, light, overlay);
         this.root.getChild("RotorBlades").render(poses, buffer, light, overlay);
         this.root.getChild("Antenna1").render(poses, buffer, light, overlay);
         this.root.getChild("Antenna2").render(poses, buffer, light, overlay);

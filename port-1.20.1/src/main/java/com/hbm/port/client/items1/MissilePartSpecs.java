@@ -48,7 +48,7 @@ public final class MissilePartSpecs {
         put("mp_stability_15_flat", "FINS", 0F, 3F, "models/missile_parts/mp_s_15_flat.obj", "textures/models/missile_parts/stability/mp_s_15_flat.png");
         put("mp_stability_15_thin", "FINS", 0F, 3F, "models/missile_parts/mp_s_15_thin.obj", "textures/models/missile_parts/stability/mp_s_15_thin.png");
         put("mp_stability_15_soyuz", "FINS", 0F, 3F, "models/missile_parts/mp_s_15_soyuz.obj", "textures/models/missile_parts/stability/mp_s_15_soyuz.png");
-        put("mp_s_20", "FINS", 0F, 3F, "models/missile_parts/mp_s_20.obj", "textures/models/TheGadget3_.png");
+        put("mp_s_20", "FINS", 0F, 3F, "models/missile_parts/mp_s_20.obj", "textures/models/thegadget3_.png");
         put("mp_fuselage_10_kerosene", "FUSELAGE", 4F, 3F, "models/missile_parts/mp_f_10_kerosene.obj", "textures/models/missile_parts/fuselages/mp_f_10_kerosene.png");
         put("mp_fuselage_10_kerosene_camo", "FUSELAGE", 4F, 3F, "models/missile_parts/mp_f_10_kerosene.obj", "textures/models/missile_parts/fuselages/mp_f_10_kerosene_camo.png");
         put("mp_fuselage_10_kerosene_desert", "FUSELAGE", 4F, 3F, "models/missile_parts/mp_f_10_kerosene.obj", "textures/models/missile_parts/fuselages/mp_f_10_kerosene_desert.png");

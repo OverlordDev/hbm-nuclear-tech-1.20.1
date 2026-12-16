@@ -329,7 +329,7 @@ final class RenderSiegeLaser extends EntityRenderer<EntitySiegeLaser> {
 
 final class RenderChopperMine extends EntityRenderer<EntityChopperMine> {
     private static final ResourceLocation TEXTURE =
-            new ResourceLocation(HbmPort.MOD_ID, "textures/models/chopperBomb.png");
+            new ResourceLocation(HbmPort.MOD_ID, "textures/models/chopperbomb.png");
     private final ChopperMineModel model;
 
     RenderChopperMine(EntityRendererProvider.Context context) {

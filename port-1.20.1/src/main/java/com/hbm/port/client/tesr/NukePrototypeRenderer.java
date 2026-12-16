@@ -7,8 +7,8 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Port of {@code RenderNukePrototype}: the Prototype model on the Mike facing table. */
 final class NukePrototypeRenderer extends NukeRendererBase<NukeBomb2Entity> {
-    private static final TesrObjMesh MESH = TesrObjMesh.get("models/bombs/Prototype.obj");
-    private static final ResourceLocation TEX = tex("textures/models/bombs/Prototype.png");
+    private static final TesrObjMesh MESH = TesrObjMesh.get("models/bombs/prototype.obj");
+    private static final ResourceLocation TEX = tex("textures/models/bombs/prototype.png");
 
     @Override
     public void render(NukeBomb2Entity tile, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {

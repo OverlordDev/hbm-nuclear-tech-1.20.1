@@ -177,7 +177,7 @@ public final class OtherRenderers {
                 Map.entry("missile_anti_ballistic", new Spec("models/missile_abm.obj", "textures/models/missile/missile_abm.png", 1F, 2.25F, 7F)),
                 Map.entry("missile_stealth", new Spec("models/missile_stealth.obj", "textures/models/missile/missile_stealth.png", 1F, 1.75F, 4.75F)),
                 Map.entry("missile_emp_strong", new Spec("models/missile_strong.obj", "textures/models/missile/missile_strong_emp.png", 1.5F, 2F, 6.5F)),
-                Map.entry("missile_shuttle", new Spec("models/missileShuttle.obj", "textures/models/missile/missile_shuttle.png", 1F, 1.25F, 2F)));
+                Map.entry("missile_shuttle", new Spec("models/missileshuttle.obj", "textures/models/missile/missile_shuttle.png", 1F, 1.25F, 2F)));
 
         public static boolean hasSpec(String id) {
             return SPECS.containsKey(id);

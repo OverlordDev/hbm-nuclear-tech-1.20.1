@@ -126,7 +126,7 @@ final class MobCrabRenderers {
     static final class Cyber extends net.minecraft.client.renderer.entity.LivingEntityRenderer<
             EntityCyberCrab, CrabModel> {
         private static final ResourceLocation TEX =
-                new ResourceLocation(HbmPort.MOD_ID, "textures/entity/Crab.png");
+                new ResourceLocation(HbmPort.MOD_ID, "textures/entity/crab.png");
 
         Cyber(EntityRendererProvider.Context context) {
             super(context, new CrabModel(context.bakeLayer(MobClient.CRAB_LAYER)), 1.0F);

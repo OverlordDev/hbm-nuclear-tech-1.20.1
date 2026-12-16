@@ -61,7 +61,7 @@ public class ClientTesr1GameTests {
         HASHES.put("models/rbmk/crane_console.obj", "1e394533a64b2b976455057a3eb1599ab67202ba57d9273a651ecee98a70c796");
         HASHES.put("models/machines/fensu2.obj", "93f8e7c2cc2794f92e4f215e06ea5392f5f7fe4b1f75a98f632d8dff6cdf4d94");
         HASHES.put("textures/models/machines/battery_quantum.png", "647a4bd2c90e23d164411cf745b527e5278f8a7aa19ed1eaee1969cb0564b666");
-        HASHES.put("models/BombGeneric.obj", "cb5cb61821994b0e0f7088f560bec99f5051dd3e2067556807d9444463ab43e1");
+        HASHES.put("models/bombgeneric.obj", "cb5cb61821994b0e0f7088f560bec99f5051dd3e2067556807d9444463ab43e1");
     }
 
     private static final List<String> SUPPLEMENTARY_ASSETS = List.of(
@@ -80,7 +80,7 @@ public class ClientTesr1GameTests {
             "textures/models/machines/capacitor_bismuth.png", "textures/models/machines/capacitor_spark.png",
             "textures/models/misc/danger_diamond.png", "textures/models/fusion/plasma.png",
             "textures/models/fusion/plasma_sparkle.png", "textures/models/machines/lpw2_term_error.png",
-            "textures/models/BombGeneric.png", "models/rbmk/crane.obj", "textures/models/machines/rbmk_crane.png");
+            "textures/models/bombgeneric.png", "models/rbmk/crane.obj", "textures/models/machines/rbmk_crane.png");
 
     @GameTest(template = "empty", batch = "clienttesr1")
     public static void rendererClassBytesPresent(GameTestHelper helper) throws IOException {

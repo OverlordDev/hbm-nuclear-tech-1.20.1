@@ -27,7 +27,7 @@ public final class NukeCloudRenderer extends EntityRenderer<NukeCloud> {
     private static final ResourceLocation WHITE =
             ResourceLocation.fromNamespaceAndPath("minecraft", "textures/misc/white.png");
     private static final TesrObjMesh SPHERE_NEW = TesrObjMesh.get("models/sphere_new.obj");
-    private static final TesrObjMesh SPHERE = TesrObjMesh.get("models/Sphere.obj");
+    private static final TesrObjMesh SPHERE = TesrObjMesh.get("models/sphere.obj");
 
     public NukeCloudRenderer(EntityRendererProvider.Context context) {
         super(context);

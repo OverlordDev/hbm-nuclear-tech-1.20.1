@@ -10,14 +10,14 @@ import net.minecraft.world.entity.player.Inventory;
 
 /**
  * Port of {@code com.hbm.inventory.gui.GUIDiFurnace}: the original 176 x 166
- * {@code textures/gui/GUIDiFurnace.png}. Fuel bar: 16 wide, 52 high, texture source (201, 53 - i1)
+ * {@code textures/gui/guidifurnace.png}. Fuel bar: 16 wide, 52 high, texture source (201, 53 - i1)
  * at (44, 70 - i1) with {@code i1 = fuel * 52 / 12800}. Progress: texture (176, 14), size
  * (progress * 24 / 400 + 1, 17) at (101, 35). Active flame icon: (176, 0) 14 x 14 at (63, 37)
  * when the furnace has fuel and can process or has progress. Hovering slots 0..2 with an empty
  * cursor shows the accepted input side, as the original did.
  */
 public class LegacyDiFurnaceScreen extends AbstractContainerScreen<LegacyDiFurnaceMenu> {
-    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/GUIDiFurnace.png");
+    private static final ResourceLocation TEXTURE = new ResourceLocation("hbm", "textures/gui/guidifurnace.png");
     private static final int[][] SLOT_POS = {{80, 18}, {80, 54}, {8, 36}};
 
     public LegacyDiFurnaceScreen(LegacyDiFurnaceMenu menu, Inventory inventory, Component title) {

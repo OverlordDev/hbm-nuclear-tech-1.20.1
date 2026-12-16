@@ -58,7 +58,7 @@ public class Render2GameTests {
         HASHES.put("models/turrets/turret_howard_damaged.obj", "b80bbb0c0310e709e25691fe5802e51302da5a87814d443795870e460914ef5f");
         HASHES.put("models/turrets/turret_himars.obj", "a371ebf673ab392c8726e3875fbeba2c46b4c9c2830d3317c66d611f87583452");
         HASHES.put("models/turrets/turret_microwave.obj", "83d7d7ed93f30d26e000985007640cdd3bf1482ec52f3d81d2dca1174a4c6162");
-        HASHES.put("models/LilBoy1.obj", "f5e99074a0055e6e4dc39bd806a903801a85ab9b89d69c635c6ec4441354ca34");
+        HASHES.put("models/lilboy1.obj", "f5e99074a0055e6e4dc39bd806a903801a85ab9b89d69c635c6ec4441354ca34");
         HASHES.put("models/bombs/gadget.obj", "f60061a3ae08634211d10d62915c5db8d9a10bf38d3acbed2818718bed7fb37f");
         HASHES.put("models/bombs/tsar.obj", "08c0828e6cb1f019b6439b4a09eed5377615d2c178bfecfddae3d9f0f2bf9840");
         HASHES.put("models/bombs/fstbmb.obj", "fdd458b74624c5243ce114170b88c51060cffdb9d3a2afcffcd2981ba2b2da25");
@@ -68,11 +68,11 @@ public class Render2GameTests {
         HASHES.put("textures/models/turrets/chekhov.png", "69655d676b0e3ea66d1aa8705eb67d8baeba0c3637eb7babb8a9cc5ac996ab5f");
         HASHES.put("textures/models/turrets/sentry.png", "81c3c8cd4277016105b65e175f1eab1bdd3632d97909942d614081299db9a3e2");
         HASHES.put("textures/models/turrets/connector.png", "a5511c761a394d74f196da046e6d9f5fe3c93017b8fb3a9c501c6d92c0f6c1c5");
-        HASHES.put("textures/models/FatMan.png", "c4a491269f40c7516fdb1f740d6e1490f3fd21c1c3e23cb7c90bef625946c0ec");
-        HASHES.put("textures/models/CustomNuke.png", "1e8cff3ec7c484998418094f7b2db6ff8a9c0493c9fdb289967e1ab603b90241");
+        HASHES.put("textures/models/fatman.png", "c4a491269f40c7516fdb1f740d6e1490f3fd21c1c3e23cb7c90bef625946c0ec");
+        HASHES.put("textures/models/customnuke.png", "1e8cff3ec7c484998418094f7b2db6ff8a9c0493c9fdb289967e1ab603b90241");
         HASHES.put("textures/models/machines/precass.png", "3d2adb8219c1852a22674078f00a313c8d2e3242658ab64855a19c738803be98");
         HASHES.put("textures/models/projectiles/himars_standard.png", "072757def8ca089b3c43ff6cd6b20824c4fed71fc189d4d8eb18f439d807f2ed");
-        HASHES.put("textures/misc/glintBF.png", "1c929675dc02a3d970c6883fd3aebc3f602b5e7b500a234d055a1087db8a9081");
+        HASHES.put("textures/misc/glintbf.png", "1c929675dc02a3d970c6883fd3aebc3f602b5e7b500a234d055a1087db8a9081");
         HASHES.put("textures/models/turrets/rusted/howard.png", "bcaff10ec503c289e841ee5bb8adee18e8e0643a4f3dac11a1cab93110d61377");
     }
 
@@ -176,8 +176,8 @@ public class Render2GameTests {
                 "textures/models/projectiles/himars_standard_he.png", "textures/models/projectiles/himars_standard_wp.png",
                 "textures/models/projectiles/himars_standard_tb.png", "textures/models/projectiles/himars_standard_mini_nuke.png",
                 "textures/models/projectiles/himars_standard_lava.png",
-                "models/bombs/fleija.obj", "models/bombs/Prototype.obj", "models/bombs/fat_man.obj",
-                "models/bombs/ivymike.obj", "textures/models/lilboy.png", "textures/models/bombs/Prototype.png",
+                "models/bombs/fleija.obj", "models/bombs/prototype.obj", "models/bombs/fat_man.obj",
+                "models/bombs/ivymike.obj", "textures/models/lilboy.png", "textures/models/bombs/prototype.png",
                 "textures/models/bombs/fleija.png", "textures/models/bombs/ufp.png", "textures/models/bombs/n2.png",
                 "textures/models/bombs/fstbmb.png", "textures/models/bombs/gadget.png",
                 "textures/models/bombs/ivymike.png", "textures/models/bombs/tsar.png")) {

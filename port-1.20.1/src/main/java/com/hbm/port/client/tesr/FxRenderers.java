@@ -148,7 +148,7 @@ public final class FxRenderers {
                     };
                 }
                 case "missile_stealth" -> { model = "models/missile_stealth.obj"; texture = "textures/models/missile/missile_stealth.png"; }
-                case "missile_shuttle" -> { model = "models/missileShuttle.obj"; texture = "textures/models/missile/missile_shuttle.png"; }
+                case "missile_shuttle" -> { model = "models/missileshuttle.obj"; texture = "textures/models/missile/missile_shuttle.png"; }
                 case "missile_generic", "missile_incendiary", "missile_cluster", "missile_buster", "missile_decoy" -> {
                     texture = switch (profile) {
                         case "missile_incendiary" -> "textures/models/missile/missile_v2_inc.png";
@@ -292,7 +292,7 @@ public final class FxRenderers {
             pose.popPose();
         }
 
-        @Override public ResourceLocation getTextureLocation(OrbitalLaserEntity entity) { return id("textures/models/BlackHole.png"); }
+        @Override public ResourceLocation getTextureLocation(OrbitalLaserEntity entity) { return id("textures/models/blackhole.png"); }
     }
 
     private static final class BlackHoleRenderer extends EntityRenderer<BlackHoleEntity> {
@@ -303,7 +303,7 @@ public final class FxRenderers {
             float size = entity.getHoleSize();
             pose.pushPose();
             pose.scale(size, size, size);
-            draw(TesrObjMesh.get("models/Sphere.obj"), pose, buffers, id("textures/models/BlackHole.png"), light);
+            draw(TesrObjMesh.get("models/sphere.obj"), pose, buffers, id("textures/models/blackhole.png"), light);
             /* flattened accretion disc: simplified additive concentric rings using bhole textures' tint */
             int color = entity instanceof VortexEntity ? 0x803898B3 : entity instanceof RagingVortexEntity ? 0x80E8390D : 0x80FFB900;
             VertexConsumer out = buffers.getBuffer(TesrBeam.SOLID_TYPE);
@@ -326,7 +326,7 @@ public final class FxRenderers {
             pose.popPose();
         }
 
-        @Override public ResourceLocation getTextureLocation(BlackHoleEntity entity) { return id("textures/models/BlackHole.png"); }
+        @Override public ResourceLocation getTextureLocation(BlackHoleEntity entity) { return id("textures/models/blackhole.png"); }
     }
 
     private static final class SpearRenderer extends EntityRenderer<SpearEntity> {
@@ -443,7 +443,7 @@ public final class FxRenderers {
     /* ------------------------------------------------------------------ projectiles, debris */
 
     private static final class BombletRenderer extends EntityRenderer<BombletZetaEntity> {
-        private static final ResourceLocation TEX = id("textures/models/bombletZetaTexture.png");
+        private static final ResourceLocation TEX = id("textures/models/bombletzetatexture.png");
         private BombletRenderer(EntityRendererProvider.Context context) { super(context); this.shadowRadius = 0F; }
 
         @Override
@@ -454,7 +454,7 @@ public final class FxRenderers {
             pose.mulPose(Axis.YP.rotationDegrees(ry - 90F));
             pose.mulPose(Axis.ZP.rotationDegrees(rx));
             pose.scale(0.5F, 0.5F, 0.5F);
-            draw(TesrObjMesh.get("models/bombletTheta.obj"), pose, buffers, TEX, light);
+            draw(TesrObjMesh.get("models/bomblettheta.obj"), pose, buffers, TEX, light);
             pose.popPose();
         }
 
@@ -636,7 +636,7 @@ public final class FxRenderers {
     private static final class EmptyRenderer<T extends net.minecraft.world.entity.Entity> extends EntityRenderer<T> {
         private EmptyRenderer(EntityRendererProvider.Context context) { super(context); this.shadowRadius = 0F; }
         @Override public void render(T entity, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) { }
-        @Override public ResourceLocation getTextureLocation(T entity) { return id("textures/models/BlackHole.png"); }
+        @Override public ResourceLocation getTextureLocation(T entity) { return id("textures/models/blackhole.png"); }
     }
 
     /* ------------------------------------------------------------------ vertex helpers */

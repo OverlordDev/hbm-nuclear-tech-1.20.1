@@ -89,7 +89,7 @@ public class Render3GameTests {
         HASHES.put("models/machines/fraction_tower.obj", "63892db368dc578a7c75daf61322ba643dc29a0d637390f0c8bfa940587ba951");
         HASHES.put("textures/models/machines/fraction_tower.png", "454f92d2ad26bf2dd7ea85c9f7ace7ee077abe1ce788056e4b7cc5ec6e677806");
         HASHES.put("models/sphere_new.obj", "1f14fd50cf98c72f08f4ddceceb689620be80675aeadfe500f2d9dfdd44e263d");
-        HASHES.put("models/Sphere.obj", "6f5b81d13eaaa18b85a3927a12560eb7d1f927e465c1aa6e02dffe890bde8bf0");
+        HASHES.put("models/sphere.obj", "6f5b81d13eaaa18b85a3927a12560eb7d1f927e465c1aa6e02dffe890bde8bf0");
         HASHES.put("models/machines/centrifuge.obj", "0c6b172e47eb30b8b2cb63a7eda0e94a1023fec683b6bc52a8c6fe67882748e2");
         HASHES.put("textures/models/machines/centrifuge.png", "28f39a5bbe7634f55b9b1d171e904972fba0d8dda86d1919f894c3e75c871444");
         HASHES.put("models/machines/arc_furnace.obj", "fcd3e0f0266e501a88eae7ebaef5a6491314521cb161ebf90bd56a89eae68a31");
@@ -102,9 +102,9 @@ public class Render3GameTests {
             "textures/models/machines/chemical_plant_fluid.png",
             "models/refinery_exploded.obj",
             "models/sphere_new.obj",
-            "models/Sphere.obj",
-            "models/LilBoy1.obj",
-            "textures/models/CustomNuke.png");
+            "models/sphere.obj",
+            "models/lilboy1.obj",
+            "textures/models/customnuke.png");
 
     private static final List<String> BLOCK_IDS = List.of(
             "machine_silex", "machine_centrifuge", "machine_gascent", "machine_electrolyser",

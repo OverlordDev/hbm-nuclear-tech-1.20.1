@@ -1,15 +1,15 @@
 {
   "variants": {
-    "north": {
+    "facing=north": {
       "model": "hbm:block/machine_industrial_boiler"
     },
-    "east": {
+    "facing=east": {
       "model": "hbm:block/machine_industrial_boiler"
     },
-    "south": {
+    "facing=south": {
       "model": "hbm:block/machine_industrial_boiler"
     },
-    "west": {
+    "facing=west": {
       "model": "hbm:block/machine_industrial_boiler"
     }
   }

@@ -7,6 +7,118 @@
     {
       "type": "single",
       "resource": "hbm:fluid/flue"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/ashpit"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/bigasstank"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/firebox"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/furnace_steel"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/heater_heatex"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/heating_oven"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/refueler"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/solar_boiler"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/solar_mirror"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/steam_engine"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/stirling"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/stirling_creative"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/stirling_steel"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/turbinegas"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/watz"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/watz_pump"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/machines/wood_burner"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/particleaccelerator/beamline"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/particleaccelerator/detector"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/particleaccelerator/dipole"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/particleaccelerator/quadrupole"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/particleaccelerator/rfc"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/particleaccelerator/source"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/tank"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/uf6tank"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/zirnox_destroyed"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/tank/tank_none"
+    },
+    {
+      "type": "single",
+      "resource": "hbm:models/puf6tank"
     }
   ]
 }

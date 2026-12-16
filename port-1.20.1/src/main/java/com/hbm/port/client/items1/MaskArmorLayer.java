@@ -55,7 +55,7 @@ public final class MaskArmorLayer extends RenderLayer<LivingEntity, HumanoidMode
                             Minecraft.getInstance().getEntityModels().bakeLayer(ClientItems1Client.GAS_MASK_LAYER));
                 }
                 model = this.gasModel;
-                texture = tex("textures/models/GasMask.png");
+                texture = tex("textures/models/gasmask.png");
                 scale = 1.15F;
             }
             case "gas_mask_m65", "gas_mask_mono", "gas_mask_olde" -> {
@@ -65,9 +65,9 @@ public final class MaskArmorLayer extends RenderLayer<LivingEntity, HumanoidMode
                 }
                 model = this.m65Model;
                 texture = switch (id.getPath()) {
-                    case "gas_mask_mono" -> tex("textures/models/ModelM65Mono.png");
+                    case "gas_mask_mono" -> tex("textures/models/modelm65mono.png");
                     case "gas_mask_olde" -> tex("textures/armor/mask_olde.png");
-                    default -> tex("textures/models/ModelM65.png");
+                    default -> tex("textures/models/modelm65.png");
                 };
                 scale = 18F / 16F * 1.01F;
                 withFilter = GasMaskFilters.get(head) != null;

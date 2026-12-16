@@ -118,8 +118,8 @@ public class ClientItems1GameTests {
                 {"models/dropship.obj", "23782", "80c8bc561b8c4c3c"},
                 {"models/weapons/pepperbox.obj", "110643", "e2e51094d4c9e7b4"},
                 {"textures/models/weapons/tau.png", "13978", "120ca367fb326a3d"},
-                {"textures/models/GasMask.png", "511", "df096530851bbb9e"},
-                {"textures/models/ModelM65.png", "883", "c4a6dab19725b784"},
+                {"textures/models/gasmask.png", "511", "df096530851bbb9e"},
+                {"textures/models/modelm65.png", "883", "c4a6dab19725b784"},
                 {"textures/misc/overlay_gasmask_0.png", "26177", "dc64d761b123d5b8"},
                 {"textures/misc/overlay_hazmat.png", "29584", "5aec1737045223f3"},
                 {"models/missile_v2.obj", "15366", "26f198c58d332ef3"},
@@ -127,7 +127,7 @@ public class ClientItems1GameTests {
                 {"models/missile_parts/mp_t_10_kerosene.obj", "11731", "798373f16e1fb713"},
                 {"textures/models/grenades/frag.png", "1262", "ae79453dc54ebd6c"},
                 {"models/machines/battery.obj", "35649", "735d399e477bddac"},
-                {"textures/models/ModelB92SM.png", "1740", "c8f66312216861b0"},
+                {"textures/models/modelb92sm.png", "1740", "c8f66312216861b0"},
                 {"models/soyuz_module.obj", "220333", "a8de84ba810e9bff"}};
         for (String[] file : files) {
             String resource = "/assets/hbm/" + file[0];
@@ -188,8 +188,8 @@ public class ClientItems1GameTests {
             if (item(maskId) == null) { helper.fail("Mask item is not registered: " + maskId); return; }
         }
         for (String tex : new String[] {
-                "textures/models/GasMask.png", "textures/models/ModelM65.png",
-                "textures/models/ModelM65Mono.png", "textures/armor/mask_olde.png",
+                "textures/models/gasmask.png", "textures/models/modelm65.png",
+                "textures/models/modelm65mono.png", "textures/armor/mask_olde.png",
                 "textures/misc/overlay_hazmat.png", "textures/misc/overlay_asbestos.png"}) {
             try (InputStream stream = ClientItems1GameTests.class.getResourceAsStream("/assets/hbm/" + tex)) {
                 if (stream == null) { helper.fail("Missing mask asset " + tex); return; }

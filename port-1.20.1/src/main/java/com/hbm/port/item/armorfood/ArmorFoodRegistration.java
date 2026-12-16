@@ -120,7 +120,7 @@ public final class ArmorFoodRegistration {
         /* Armor pieces. */
         // goggles/ashglasses are registered by the miscitems1 slice (same ids/stats).
         register("mask_of_infamy", () -> new PlainMaskItem(IRON_MATERIAL,
-                "hbm:textures/armor/MaskOfInfamy.png", Set.of()));
+                "hbm:textures/armor/maskofinfamy.png", Set.of()));
         register("nossy_hat", NossyHatItem::new);
         register("no9", No9ArmorItem::new);
         /* Armor mods. */

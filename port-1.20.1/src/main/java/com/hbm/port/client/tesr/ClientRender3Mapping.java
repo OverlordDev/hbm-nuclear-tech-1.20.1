@@ -53,9 +53,9 @@ public final class ClientRender3Mapping {
             new EntityEntry("RenderCloudSolinium", "NukeCloudRenderer", "entity_cloud_solinium",
                     "models/sphere_new.obj", null),
             new EntityEntry("RenderCloudRainbow", "NukeCloudRenderer", "entity_cloud_rainbow",
-                    "models/Sphere.obj", null),
+                    "models/sphere.obj", null),
             new EntityEntry("RenderFallingNuke", "FallingNukeRenderer", "entity_falling_bomb",
-                    "models/LilBoy1.obj", "textures/models/CustomNuke.png"),
+                    "models/lilboy1.obj", "textures/models/customnuke.png"),
             new EntityEntry("RenderTNTPrimedBase", "PrimedTntRenderer", "entity_ntm_tnt_primed",
                     null, null));
 

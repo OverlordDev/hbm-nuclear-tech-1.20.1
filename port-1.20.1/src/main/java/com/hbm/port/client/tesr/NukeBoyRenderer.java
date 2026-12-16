@@ -7,7 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 
 /** Port of {@code RenderNukeBoy}: the LilBoy model shifted -2 after the facing rotation. */
 final class NukeBoyRenderer extends NukeRendererBase<NukeBombEntity> {
-    private static final TesrObjMesh MESH = TesrObjMesh.get("models/LilBoy1.obj");
+    private static final TesrObjMesh MESH = TesrObjMesh.get("models/lilboy1.obj");
     private static final ResourceLocation TEX = tex("textures/models/lilboy.png");
 
     @Override

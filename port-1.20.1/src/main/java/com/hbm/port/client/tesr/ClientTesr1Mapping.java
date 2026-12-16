@@ -78,7 +78,7 @@ public final class ClientTesr1Mapping {
             new Entry("rbmk_crane_console", "RenderCraneConsole", "CraneConsoleRenderer",
                     "models/rbmk/crane_console.obj", "textures/models/machines/crane_console.png"),
             new Entry("tileentity_bombmulti", "RenderBombMulti", "BombMultiRenderer",
-                    "models/BombGeneric.obj", "textures/models/BombGeneric.png"));
+                    "models/bombgeneric.obj", "textures/models/bombgeneric.png"));
 
     private ClientTesr1Mapping() { }
 }

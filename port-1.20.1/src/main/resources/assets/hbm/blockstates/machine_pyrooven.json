@@ -1,15 +1,15 @@
 {
   "variants": {
-    "north": {
+    "facing=north": {
       "model": "hbm:block/machine_pyrooven"
     },
-    "east": {
+    "facing=east": {
       "model": "hbm:block/machine_pyrooven"
     },
-    "south": {
+    "facing=south": {
       "model": "hbm:block/machine_pyrooven"
     },
-    "west": {
+    "facing=west": {
       "model": "hbm:block/machine_pyrooven"
     }
   }
