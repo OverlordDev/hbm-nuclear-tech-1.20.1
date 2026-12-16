@@ -4498,5 +4498,7 @@
   "death.attack.plasma": "%1$s був спалений %2$s.",
   "death.attack.subatomic": "%1$s's atoms have been destroyed by %2$s.",
   "item.hbm.jackt": "До біса стильна балістична куртка",
-  "item.hbm.jackt2": "До біса стильна балістична куртка 2: Токійський дрифт"
+  "item.hbm.jackt2": "До біса стильна балістична куртка 2: Токійський дрифт",
+  "block.hbm.ore_bedrock": "Корінна руда",
+  "tile.ore_bedrock.name": "Корінна руда"
 }

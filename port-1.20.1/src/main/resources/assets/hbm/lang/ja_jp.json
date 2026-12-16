@@ -4492,5 +4492,7 @@
   "death.attack.plasma": "%1$sは%2$sによって焼き殺された",
   "death.attack.subatomic": "%1$sの原子は%2$sによって破壊された",
   "item.hbm.jackt": "エグいかっけえバリスティックジャケット",
-  "item.hbm.jackt2": "エグいかっけえバリスティックジャケット2：東京ドリフト"
+  "item.hbm.jackt2": "エグいかっけえバリスティックジャケット2：東京ドリフト",
+  "block.hbm.ore_bedrock": "岩盤鉱石",
+  "tile.ore_bedrock.name": "岩盤鉱石"
 }

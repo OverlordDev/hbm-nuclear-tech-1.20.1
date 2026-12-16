@@ -4362,5 +4362,7 @@
   "death.attack.plasma": "%1$s a été immolé par %2$s.",
   "death.attack.subatomic": "%1$s's atoms have been destroyed by %2$s.",
   "item.hbm.jackt": "Damn Stylish Ballistic Jacket",
-  "item.hbm.jackt2": "Damn Stylish Ballistic Jacket 2: Tokyo Drift"
+  "item.hbm.jackt2": "Damn Stylish Ballistic Jacket 2: Tokyo Drift",
+  "block.hbm.ore_bedrock": "Bedrock Ore",
+  "tile.ore_bedrock.name": "Bedrock Ore"
 }

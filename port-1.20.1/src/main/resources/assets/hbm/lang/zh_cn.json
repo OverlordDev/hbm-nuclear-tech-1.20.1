@@ -4498,5 +4498,7 @@
   "death.attack.plasma": "%1$s 被 %2$s 烧死",
   "death.attack.subatomic": "%1$s 的原子已被 %2$s 销毁.",
   "item.hbm.jackt": "时尚防弹夹克",
-  "item.hbm.jackt2": "时尚防弹夹克2：东京漂移"
+  "item.hbm.jackt2": "时尚防弹夹克2：东京漂移",
+  "block.hbm.ore_bedrock": "基岩矿石",
+  "tile.ore_bedrock.name": "基岩矿石"
 }

@@ -4391,5 +4391,7 @@
   "death.attack.plasma": "%1$s wurde von %2$s eingeäschert.",
   "death.attack.subatomic": "%1$s's Atome wurden von %2$s vernichtet.",
   "item.hbm.jackt": "Verdammt stylische Kugeljacke",
-  "item.hbm.jackt2": "Verdammt stylische Kugeljacke 2: Tokyo Drift"
+  "item.hbm.jackt2": "Verdammt stylische Kugeljacke 2: Tokyo Drift",
+  "block.hbm.ore_bedrock": "Bedrock-Erz",
+  "tile.ore_bedrock.name": "Bedrock-Erz"
 }
