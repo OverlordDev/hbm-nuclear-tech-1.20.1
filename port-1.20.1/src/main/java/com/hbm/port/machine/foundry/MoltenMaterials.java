@@ -84,6 +84,11 @@ public final class MoltenMaterials {
     public static final MoltenMaterial SODIUM = smeltable(1100, "Sodium", "sodium", 0xD3BF9E, 0x3A5A6B, 0x7E9493);
     public static final MoltenMaterial SILICON = smeltable(1400, "Silicon", "silicon", 0xD1D7DF, 0x1A1A3D, 0x878B9E);
     public static final MoltenMaterial ASBESTOS = smeltable(1401, "Asbestos", "asbestos", 0xD8D9CF, 0x616258, 0xB0B3A8);
+    // Electrolyser crystal outputs (ElectrolyserMetalRecipes crystal entries, bedrock2 slice):
+    // original Mats ids/colours; "Aluminum" is the original names[0] spelling (DictFrame AL).
+    public static final MoltenMaterial TITANIUM = smeltable(2200, "Titanium", "titanium", 0xF7F3F2, 0x4F4C4B, 0xA99E79);
+    public static final MoltenMaterial PLUTONIUM = smeltable(9400, "Plutonium", "plutonium", 0x9AA3A0, 0x111A17, 0x78817E);
+    public static final MoltenMaterial ALUMINIUM = smeltable(1300, "Aluminum", "aluminum", 0xFFFFFF, 0x344550, 0xD0B8EB);
 
     private MoltenMaterials() { }
 

@@ -26,11 +26,9 @@ import net.minecraft.world.level.Level;
  * molten material outputs and optional item by-products.
  *
  * <p>The original writes its molten outputs as {@code [materialName, amount]} and consumes 100 mB
- * of nitric acid per operation. The port has no {@code Mats}/{@code MaterialShapes} and no
- * crucible casting, and none of the original crystal or bedrock-ore items exist, so no entry can
- * be ported in this slice. The type and its serializer are registered so the original data shape
- * has a home once the material system arrives; see {@code merge/electrolyser/NOTES.md} for the
- * full list of skipped inputs.</p>
+ * of nitric acid per operation. All 36 original entries are loaded (bedrock1 slice: the 18
+ * bedrock-ore entries; bedrock2 slice: the 18 crystal entries) and the electrolyser's metal
+ * branch consumes them; see {@code merge/bedrock2/NOTES.md}.</p>
  */
 public class ElectrolyserMetalRecipe implements Recipe<Container> {
     private final ResourceLocation id;

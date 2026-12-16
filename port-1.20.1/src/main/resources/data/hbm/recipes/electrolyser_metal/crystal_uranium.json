@@ -1,0 +1,21 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "item": "hbm:crystal_uranium"
+  },
+  "output1": [
+    "Uranium",
+    432
+  ],
+  "output2": [
+    "Radium226",
+    32
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:powder_lithium_tiny",
+      "count": 3
+    }
+  ],
+  "duration": 600
+}

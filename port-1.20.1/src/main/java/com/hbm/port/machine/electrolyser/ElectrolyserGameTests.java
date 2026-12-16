@@ -258,11 +258,10 @@ public class ElectrolyserGameTests {
         if (helper.getLevel().getRecipeManager().getAllRecipesFor(ElectrolyserRegistration.ELECTROLYSER_FLUID_TYPE.get()).size() != 1) {
             helper.fail("More than the single water fluid recipe is loaded"); return;
         }
-        // bedrock1 slice: exactly the 18 bedrock-ore metal entries are loaded as data; the
-        // 18 crystal entries stay absent (no crystal item is ported) and the metal branch
-        // itself stays dark (see metalBranchIsDocumentedDark).
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(ElectrolyserRegistration.ELECTROLYSER_METAL_TYPE.get()).size() != 18) {
-            helper.fail("The metal table is not exactly the 18 bedrock entries"); return;
+        // bedrock1 slice: the 18 bedrock-ore metal entries; bedrock2 slice adds the 18 crystal
+        // entries and enables the metal branch (see metalBranchProcessesCrystals).
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(ElectrolyserRegistration.ELECTROLYSER_METAL_TYPE.get()).size() != 36) {
+            helper.fail("The metal table is not 36 entries (18 bedrock + 18 crystal)"); return;
         }
         if (ElectrolyserMetalRecipe.find(helper.getLevel(), new ItemStack(HbmPort.INGOT_STEEL.get())) != null) {
             helper.fail("A crystal metal recipe was invented for steel"); return;
@@ -631,8 +630,8 @@ public class ElectrolyserGameTests {
     }
 
     @GameTest(template = "electrolyser_layout")
-    public static void metalBranchIsDocumentedDark(GameTestHelper helper) {
-        if (ElectrolyserEntity.METAL_BRANCH_PORTED) { helper.fail("The unported metal branch reports itself enabled"); return; }
+    public static void metalBranchProcessesCrystals(GameTestHelper helper) {
+        if (!ElectrolyserEntity.METAL_BRANCH_PORTED) { helper.fail("The ported metal branch reports itself disabled"); return; }
         ElectrolyserEntity electrolyser = build(helper, CORE, FACING);
         if (electrolyser == null) { helper.fail("Electrolyser core was not created"); return; }
         electrolyser.power = ElectrolyserEntity.MAX_POWER;
@@ -645,6 +644,23 @@ public class ElectrolyserGameTests {
         }
         if (ElectrolyserMetalRecipe.find(helper.getLevel(), new ItemStack(HbmPort.INGOT_STEEL.get())) != null) {
             helper.fail("A metal recipe was invented for a ported item"); return;
+        }
+        // A crystal input is accepted and one full operation lands in the buffers.
+        net.minecraft.world.item.Item crystalIron = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, "crystal_iron"));
+        if (crystalIron == null) { helper.fail("crystal_iron is not registered"); return; }
+        electrolyser.setItem(ElectrolyserEntity.SLOT_METAL_INPUT, new ItemStack(crystalIron, 2));
+        if (!electrolyser.canPlaceItem(ElectrolyserEntity.SLOT_METAL_INPUT, new ItemStack(crystalIron))
+                || !electrolyser.canProcessMetal()) {
+            helper.fail("Slot 14 does not accept crystal_iron"); return;
+        }
+        electrolyser.processMetal();
+        if (electrolyser.leftStack == null || electrolyser.leftStack.material.id() != 2600 || electrolyser.leftStack.amount != 432
+                || electrolyser.rightStack == null || electrolyser.rightStack.material.id() != 2200 || electrolyser.rightStack.amount != 144
+                || electrolyser.tanks[3].getFill() != 15_900
+                || electrolyser.getItem(ElectrolyserEntity.SLOT_METAL_INPUT).getCount() != 1
+                || !electrolyser.getItem(ElectrolyserEntity.SLOT_METAL_OUTPUT_1).is(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, "powder_lithium_tiny")))
+                || electrolyser.getItem(ElectrolyserEntity.SLOT_METAL_OUTPUT_1).getCount() != 3) {
+            helper.fail("crystal_iron operation did not keep the original buffer/byproduct values"); return;
         }
         helper.succeed();
     }

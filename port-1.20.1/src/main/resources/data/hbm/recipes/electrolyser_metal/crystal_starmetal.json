@@ -1,0 +1,25 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "item": "hbm:crystal_starmetal"
+  },
+  "output1": [
+    "DuraSteel",
+    288
+  ],
+  "output2": [
+    "Cobalt",
+    288
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:powder_astatine",
+      "count": 3
+    },
+    {
+      "item": "hbm:ingot_mercury",
+      "count": 8
+    }
+  ],
+  "duration": 600
+}

@@ -1,0 +1,25 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "item": "hbm:crystal_aluminium"
+  },
+  "output1": [
+    "Aluminum",
+    144
+  ],
+  "output2": [
+    "Iron",
+    144
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:chunk_cryolite",
+      "count": 4
+    },
+    {
+      "item": "hbm:powder_lithium_tiny",
+      "count": 3
+    }
+  ],
+  "duration": 600
+}

@@ -15,7 +15,11 @@ import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
+import com.hbm.port.machine.bedrock.BedrockOreEntity;
+import com.hbm.port.machine.bedrock.BedrockRegistration;
 import com.hbm.port.machine.shredder.ShredderRecipes;
+import com.hbm.port.machine.slopperradiolysis.BedrockOreBaseItem;
+import com.hbm.port.machine.slopperradiolysis.SlopperRadiolysisRegistration;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import com.hbm.port.material.coltan.ColtanRegistration;
 import java.util.ArrayList;
@@ -67,10 +71,13 @@ import net.minecraft.world.phys.Vec3;
  * modes, the 40 tick chute timer, the upgrade formulas and the client drill extension/rotation
  * interpolation.</p>
  *
- * <p>The mining rules that reference content this port does not have are omitted rather than
- * replaced: the bedrock vein branch ({@code ModBlocks.ore_bedrock} /
- * {@code TileEntityBedrockOre}), the depth-rock {@code BlockDepth} guard, the gas material check
- * and the conveyor belt output. All of them are listed in {@code merge/excavator/NOTES.md}. The
+ * <p>The bedrock vein branch is ported (bedrock2 slice): an {@code ore_bedrock} cell fixes the
+ * ring hardness at {@code 5 * 60 * 20}, disables the crusher and, once worked, runs
+ * {@code collectBedrock} (tier gate, acid deduction, {@code bedrock_ore_base} amounts at
+ * {@code 1 + fortune * 0.1}, chute container then buffer slots; the original leaves the ore block
+ * in place). The mining rules that reference content this port does not have are still omitted
+ * rather than replaced: the depth-rock {@code BlockDepth} guard, the gas material check and the
+ * conveyor belt output. All of them are listed in {@code merge/excavator/NOTES.md}. The
  * output chute and the drill-bit fortune use 1.20 loot tables through a netherite pickaxe enchanted
  * with exactly the drill's fortune level, and silk touch uses {@code Block#getCloneItemStack},
  * the 1.20 equivalent of {@code createStackedBlock}.</p>
@@ -134,7 +141,7 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
     protected int ticksWorked = 0;
     /** 0 is the first block below the null position; {@code getY()} is {@code y - targetDepth - 4}. */
     protected int targetDepth = 0;
-    /** Always false: the original only sets it for the unported bedrock ore branch. */
+    /** Set for the current ring while it contains an {@code ore_bedrock} cell. */
     protected boolean bedrockDrilling = false;
 
     public float drillRotation = 0F;
@@ -310,6 +317,7 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
         for (int ring = 1; ring <= radius; ring++) {
             boolean ignoreAll = true;
             float combinedHardness = 0F;
+            BlockPos bedrockOre = null;
             this.bedrockDrilling = false;
 
             for (int x = this.worldPosition.getX() - ring; x <= this.worldPosition.getX() + ring; x++) {
@@ -319,8 +327,14 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
 
                     BlockPos pos = new BlockPos(x, y, z);
                     BlockState state = this.level.getBlockState(pos);
-                    // The original also enters bedrock vein drilling here (ModBlocks.ore_bedrock /
-                    // TileEntityBedrockOre). Neither block exists in the port; documented omission.
+                    if (state.is(BedrockRegistration.ORE_BEDROCK.get())) {
+                        combinedHardness = 5 * 60 * 20;
+                        bedrockOre = pos;
+                        this.bedrockDrilling = true;
+                        this.enableCrusher = false;
+                        ignoreAll = false;
+                        break;
+                    }
                     if (this.shouldIgnoreBlock(state, pos)) continue;
 
                     ignoreAll = false;
@@ -332,10 +346,14 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
                 this.ticksWorked++;
                 int ticksToWork = (int) Math.ceil(combinedHardness / this.speed);
                 if (this.ticksWorked >= ticksToWork) {
-                    this.breakBlocks(ring);
-                    this.buildWall(ring + 1, ring == radius && this.enableWalling);
-                    if (ring == radius) this.mineOuterOres(ring + 1);
-                    this.tryCollect(radius + 1);
+                    if (bedrockOre == null) {
+                        this.breakBlocks(ring);
+                        this.buildWall(ring + 1, ring == radius && this.enableWalling);
+                        if (ring == radius) this.mineOuterOres(ring + 1);
+                        this.tryCollect(radius + 1);
+                    } else {
+                        this.collectBedrock(bedrockOre);
+                    }
                     this.ticksWorked = 0;
                 }
                 return false;
@@ -346,6 +364,50 @@ public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, Me
         this.buildWall(radius + 1, this.enableWalling);
         this.ticksWorked = 0;
         return true;
+    }
+
+    /**
+     * {@code collectBedrock}: harvest one bedrock-ore cell. The drill tier must cover the ore
+     * tier and the tank must hold the acid requirement (deducted on success). A
+     * {@code bedrock_ore_base} resource gains its ore amounts at
+     * {@code 1 + fortune * 0.1}; the stack goes to the chute container first, then merges into
+     * the buffer slots. The conveyor-belt branch is not ported (no conveyor network), and like
+     * the original this never removes the ore block itself.
+     */
+    public void collectBedrock(BlockPos pos) {
+        if (!(this.level.getBlockEntity(pos) instanceof BedrockOreEntity ore)) return;
+        DrillType drill = this.getInstalledDrill();
+        if (drill == null || ore.resource.isEmpty()) return;
+        if (ore.tier > drill.tier) return;
+        if (ore.acidFluid != null) {
+            if (ore.acidFluid != this.tank.getTankType() || ore.acidAmount > this.tank.getFill()) return;
+            this.tank.setFill(this.tank.getFill() - ore.acidAmount);
+        }
+        ItemStack stack = ore.resource.copy();
+        List<ItemStack> stacks = new ArrayList<>();
+        stacks.add(stack);
+        if (stack.is(SlopperRadiolysisRegistration.BEDROCK_ORE_BASE.get())) {
+            BedrockOreBaseItem.setOreAmount(stack, pos.getX(), pos.getZ(), 1D + drill.fortune * 0.1D);
+        }
+        this.supplyContainer(stacks);
+        if (stack.isEmpty()) return;
+        for (int i = SLOT_BUFFER_FIRST; i <= SLOT_BUFFER_LAST; i++) {
+            ItemStack slot = this.items.get(i);
+            if (slot.isEmpty() || slot.getCount() >= slot.getMaxStackSize()
+                    || !ItemStack.isSameItemSameTags(slot, stack)) continue;
+            int toAdd = Math.min(slot.getMaxStackSize() - slot.getCount(), stack.getCount());
+            slot.grow(toAdd);
+            stack.shrink(toAdd);
+            this.chuteTimer = CHUTE_TIME;
+            if (stack.isEmpty()) return;
+        }
+        for (int i = SLOT_BUFFER_FIRST; i <= SLOT_BUFFER_LAST; i++) {
+            if (this.items.get(i).isEmpty()) {
+                this.chuteTimer = CHUTE_TIME;
+                this.items.set(i, stack.copy());
+                return;
+            }
+        }
     }
 
     /**

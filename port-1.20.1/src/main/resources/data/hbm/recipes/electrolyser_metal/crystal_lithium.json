@@ -1,0 +1,25 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "item": "hbm:crystal_lithium"
+  },
+  "output1": [
+    "Lithium",
+    432
+  ],
+  "output2": [
+    "Boron",
+    144
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:powder_quartz",
+      "count": 2
+    },
+    {
+      "item": "hbm:fluorite",
+      "count": 2
+    }
+  ],
+  "duration": 600
+}

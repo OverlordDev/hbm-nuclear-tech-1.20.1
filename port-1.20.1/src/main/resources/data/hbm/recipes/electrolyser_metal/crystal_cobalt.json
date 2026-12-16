@@ -1,0 +1,25 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "item": "hbm:crystal_cobalt"
+  },
+  "output1": [
+    "Cobalt",
+    216
+  ],
+  "output2": [
+    "Iron",
+    288
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:powder_copper",
+      "count": 4
+    },
+    {
+      "item": "hbm:powder_lithium_tiny",
+      "count": 3
+    }
+  ],
+  "duration": 600
+}
