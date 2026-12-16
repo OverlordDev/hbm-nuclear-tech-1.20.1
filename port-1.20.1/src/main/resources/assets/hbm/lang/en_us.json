@@ -4304,5 +4304,7 @@
   "item.hbm.ingot_u238m2": "Metastable Uranium-238M2 Ingot",
   "item.hbm.schrabidium_hammer": "Schrabidium Hammer",
   "item.hbm.nuclear_waste_vitrified": "Vitrified Nuclear Waste",
-  "item.hbm.ash_fullerene": "Fullerene"
+  "item.hbm.ash_fullerene": "Fullerene",
+  "effect.hbm.lead": "Lead Poisoning",
+  "death.attack.lead": "%1$s died from lead poisoning."
 }

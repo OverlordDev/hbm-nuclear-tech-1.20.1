@@ -4304,5 +4304,7 @@
   "item.hbm.ingot_u238m2": "準安定ウラン238M2インゴット",
   "item.hbm.schrabidium_hammer": "シュラビジウムのハンマー",
   "item.hbm.nuclear_waste_vitrified": "ガラス化した放射性廃棄物",
-  "item.hbm.ash_fullerene": "フラーレン"
+  "item.hbm.ash_fullerene": "フラーレン",
+  "effect.hbm.lead": "鉛中毒",
+  "death.attack.lead": "%1$sは鉛中毒で死亡した"
 }

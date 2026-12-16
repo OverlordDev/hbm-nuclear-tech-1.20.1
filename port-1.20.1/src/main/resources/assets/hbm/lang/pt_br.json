@@ -4305,5 +4305,7 @@
   "item.hbm.ingot_u238m2": "Lingote de Urânio-238M2 Metaestável",
   "item.hbm.schrabidium_hammer": "Martelo de Schrabídio",
   "item.hbm.nuclear_waste_vitrified": "Resíduo Nuclear Vitrificado",
-  "item.hbm.ash_fullerene": "Fulereno"
+  "item.hbm.ash_fullerene": "Fulereno",
+  "effect.hbm.lead": "Envenenamento por Chumbo",
+  "death.attack.lead": "%1$s morreu por intoxicacao por chumbo."
 }

@@ -4284,5 +4284,7 @@
   "item.hbm.ingot_u238m2": "Lingot Metastable d'U238-2",
   "item.hbm.schrabidium_hammer": "Marteau de Schrabidium",
   "item.hbm.nuclear_waste_vitrified": "Vitrified Nuclear Waste",
-  "item.hbm.ash_fullerene": "Fullerene"
+  "item.hbm.ash_fullerene": "Fullerene",
+  "effect.hbm.lead": "Lead Poisoning",
+  "death.attack.lead": "%1$s died from lead poisoning."
 }

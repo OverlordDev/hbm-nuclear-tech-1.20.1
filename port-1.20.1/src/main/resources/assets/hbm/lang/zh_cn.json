@@ -4304,5 +4304,7 @@
   "item.hbm.ingot_u238m2": "亚稳铀238-2锭",
   "item.hbm.schrabidium_hammer": "Sa326锤",
   "item.hbm.nuclear_waste_vitrified": "玻璃化核废料",
-  "item.hbm.ash_fullerene": "富勒烯"
+  "item.hbm.ash_fullerene": "富勒烯",
+  "effect.hbm.lead": "铅中毒",
+  "death.attack.lead": "%1$s 死于铅中毒"
 }

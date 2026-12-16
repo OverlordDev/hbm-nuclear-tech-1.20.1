@@ -4304,5 +4304,7 @@
   "item.hbm.ingot_u238m2": "Слиток метастабильного урана-238M2",
   "item.hbm.schrabidium_hammer": "Шрабидиевый молот",
   "item.hbm.nuclear_waste_vitrified": "Остеклованные ядерные отходы",
-  "item.hbm.ash_fullerene": "Фуллерен"
+  "item.hbm.ash_fullerene": "Фуллерен",
+  "effect.hbm.lead": "Отравление свинцом",
+  "death.attack.lead": "%1$s умер от отравления свинцом."
 }

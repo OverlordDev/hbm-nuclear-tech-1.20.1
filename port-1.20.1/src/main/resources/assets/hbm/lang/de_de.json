@@ -4304,5 +4304,7 @@
   "item.hbm.ingot_u238m2": "Metastabiler Uran-238M2-Barren",
   "item.hbm.schrabidium_hammer": "Schrabidiumhammer",
   "item.hbm.nuclear_waste_vitrified": "Vitrifizierter Atommüll",
-  "item.hbm.ash_fullerene": "Fulleren"
+  "item.hbm.ash_fullerene": "Fulleren",
+  "effect.hbm.lead": "Bleivergiftung",
+  "death.attack.lead": "%1$s starb an Bleivergiftung."
 }
