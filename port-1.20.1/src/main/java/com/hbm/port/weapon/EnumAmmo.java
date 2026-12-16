@@ -101,7 +101,13 @@ public enum EnumAmmo {
     NUKE_HIGH("nuke_high"),
     NUKE_TOTS("nuke_tots"),
     NUKE_HIVE("nuke_hive"),
-    NUKE_BALEFIRE("nuke_balefire");
+    NUKE_BALEFIRE("nuke_balefire"),
+    /*
+     * 40mm grenades (XFactory40mm); appended for the same ordinal-stability reason. Only the
+     * high-explosive round is used by the pile supply pool, the ammo crate and the hive loot;
+     * the other 40mm rounds and the guns that fire them are not ported.
+     */
+    G40_HE("g40_he");
 
     public final String id;
     private final String langKey;

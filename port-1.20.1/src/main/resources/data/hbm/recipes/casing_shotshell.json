@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "C"
+  ],
+  "key": {
+    "P": {
+      "item": "hbm:plate_gunmetal"
+    },
+    "C": {
+      "item": "hbm:casing_large"
+    }
+  },
+  "result": {
+    "item": "hbm:casing_shotshell",
+    "count": 2
+  }
+}

@@ -15,13 +15,15 @@ import net.minecraftforge.registries.ForgeRegistries;
  * Port of PressRecipes.getOutput, with the original recipe table translated to the port's items.
  *
  * <p>Ported: the four FLAT dust recipes whose dusts and outputs exist (quartz, lapis, diamond,
- * emerald), the five PLATE recipes whose ingots and plates exist, all eleven WIRE recipes whose fine
+ * emerald), the five PLATE recipes whose ingots and plates exist, the four C9/C50 casing recipes
+ * whose casing outputs were registered by the loot2 slice, all eleven WIRE recipes whose fine
  * wires exist, and the silicon CIRCUIT recipe. Carbon wire takes the graphite ingot directly: in
  * 1.7.10 {@code CARBON.ingot(ingot_graphite)} registered it as {@code ingotCarbon}, and the port has
  * no {@code forge:ingots/carbon} tag. The remaining original recipes stay out because
  * their content is not in the port: the FLAT biomass, coke, meteorite sword, resin, coal/lignite/wood
- * briquette entries need items the port does not have; the C9/C50 entries need the casing item; the
- * PRINTING entries need the page item. The ammo and printing stamps are likewise not registered.</p>
+ * briquette entries need items the port does not have; the PRINTING entries need the page item.
+ * The C357/C44/C9/C50 ammo stamps are registered by the loot2 slice; the printing stamps remain
+ * unported.</p>
  */
 public final class PressRecipes {
     private record PressRecipe(StampType type, TagKey<Item> inputTag, ResourceLocation inputItem,
@@ -39,7 +41,7 @@ public final class PressRecipes {
 
     private static List<PressRecipe> buildRecipes() {
         List<PressRecipe> recipes = new ArrayList<>();
-        // Original registerDefaults order: FLAT, PLATE, C9/C50 (unported), WIRE, CIRCUIT, PRINTING (unported).
+        // Original registerDefaults order: FLAT, PLATE, C9/C50, WIRE, CIRCUIT, PRINTING (unported).
         recipes.add(flat("powder_quartz", new ResourceLocation("minecraft", "quartz")));
         recipes.add(flat("powder_lapis", new ResourceLocation("minecraft", "lapis_lazuli")));
         recipes.add(flat("powder_diamond", new ResourceLocation("minecraft", "diamond")));
@@ -49,6 +51,11 @@ public final class PressRecipes {
         recipes.add(plate("ingots/lead", "plate_lead"));
         recipes.add(plate("ingots/aluminum", "plate_aluminium"));
         recipes.add(plate("ingots/titanium", "plate_titanium"));
+        // C9/C50 casings: gunmetal / weapon steel plates feed the small/large casing stamps.
+        recipes.add(new PressRecipe(StampType.C9, null, id("plate_gunmetal"), id("casing_small"), 4));
+        recipes.add(new PressRecipe(StampType.C50, null, id("plate_gunmetal"), id("casing_large"), 2));
+        recipes.add(new PressRecipe(StampType.C9, null, id("plate_weaponsteel"), id("casing_small_steel"), 4));
+        recipes.add(new PressRecipe(StampType.C50, null, id("plate_weaponsteel"), id("casing_large_steel"), 2));
         recipes.add(wire("ingots/copper", "wire_fine_copper"));
         recipes.add(wire("ingots/mingrade", "wire_fine_red_copper"));
         recipes.add(wire("ingots/steel", "wire_fine_steel"));

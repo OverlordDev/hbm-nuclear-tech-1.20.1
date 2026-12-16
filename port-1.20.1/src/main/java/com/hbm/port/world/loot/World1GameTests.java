@@ -58,7 +58,8 @@ import net.minecraftforge.registries.ForgeRegistries;
  * layouts, the {@code deco_loot} pile block and its NBT, padlock installation, key and
  * pin-pick access, the counterfeit key kit, the muffler plug, door/crate/cabinet lock
  * modes, wand-loot filling and locking, the hive nest-loot rolls, and the lock recipes
- * and assets.
+ * and assets. The loot2 slice added resolution and exact weighted-pick assertions for the
+ * entries that were previously unresolved.
  */
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -137,8 +138,10 @@ public class World1GameTests {
         List<LootPool.Entry> garbage = LootPool.definition(LootPoolsPile.POOL_PILE_OF_GARBAGE);
         LootPool.Entry pin = garbage.stream().filter(e -> "hbm:pin".equals(e.itemId())).findFirst().orElse(null);
         LootPool.Entry pipes = garbage.get(0);
+        LootPool.Entry ash = garbage.get(7);
         if (garbage.size() != 23 || pin == null || pin.min() != 0 || pin.max() != 2 || pin.weight() != 15
-                || !"hbm:pipes_iron".equals(pipes.itemId()) || !"hbm:canned_mystery".equals(garbage.get(22).itemId())) {
+                || !"hbm:pipes_iron".equals(pipes.itemId()) || !"hbm:canned_mystery".equals(garbage.get(22).itemId())
+                || !"hbm:ash_wood".equals(ash.itemId()) || ash.min() != 0 || ash.max() != 1 || ash.weight() != 15) {
             helper.fail("POOL_PILE_OF_GARBAGE definition changed"); return;
         }
         if (LootPool.definition(LootPoolsPile.POOL_PILE_CAPS).size() != 3
@@ -146,6 +149,41 @@ public class World1GameTests {
                 || LootPool.definition(LootPoolsPile.POOL_PILE_SUPPLIES).size() != 7
                 || LootPool.definition("POOL_DOES_NOT_EXIST").size() != 0) {
             helper.fail("A pile pool definition changed"); return;
+        }
+        // Every pile pool entry now resolves to a registered item (loot2 slice).
+        for (String pool : LootPool.poolNames()) {
+            for (LootPool.Entry entry : LootPool.definition(pool)) {
+                if (LootPool.template(entry) == null) {
+                    helper.fail("Pile pool " + pool + " has an unresolved entry " + entry.itemId()); return;
+                }
+            }
+        }
+        // Exact weighted picks for the entries the loot2 slice restored.
+        if (!LootPool.getStack(LootPoolsPile.POOL_PILE_HIVE, new QueueRandom(104, 0)).is(item("ammo_g40_he"))
+                || !LootPool.getStack(LootPoolsPile.POOL_PILE_HIVE, new QueueRandom(106, 1)).is(item("bottle_nuka"))
+                || LootPool.getStack(LootPoolsPile.POOL_PILE_HIVE, new QueueRandom(106, 1)).getCount() != 2
+                || !LootPool.getStack(LootPoolsPile.POOL_PILE_HIVE, new QueueRandom(126, 0)).is(item("bottle_quantum"))
+                || !LootPool.getStack(LootPoolsPile.POOL_PILE_MED_PILLS, new QueueRandom(35, 0)).is(item("siox"))
+                || !LootPool.getStack(LootPoolsPile.POOL_PILE_MAKESHIFT_WRENCH, new QueueRandom(0, 0)).is(item("wrench"))
+                || !LootPool.getStack(LootPoolsPile.POOL_PILE_MECHANICAL, new QueueRandom(0, 0)).is(item("defuser"))
+                || !LootPool.getStack(LootPoolsPile.POOL_PILE_OF_GARBAGE, new QueueRandom(200, 1)).is(item("ash_wood"))
+                || LootPool.getStack(LootPoolsPile.POOL_PILE_OF_GARBAGE, new QueueRandom(200, 1)).getCount() != 1) {
+            helper.fail("A previously skipped loot pool pick did not resolve to its restored item"); return;
+        }
+        Object[][] gearPicks = {
+                {70, "canteen_vodka"}, {110, "casing_small_steel"}, {140, "casing_small"},
+                {180, "casing_buckshot"}, {260, "taurun_helmet"}, {280, "taurun_plate"},
+                {300, "taurun_legs"}, {320, "taurun_boots"}};
+        for (Object[] pick : gearPicks) {
+            ItemStack rolled = LootPool.getStack(LootPoolsPile.POOL_PILE_GEAR, new QueueRandom((int) pick[0], 0));
+            if (!rolled.is(item((String) pick[1]))) {
+                helper.fail("Gear pool roll " + pick[0] + " picked " + rolled + " instead of " + pick[1]); return;
+            }
+        }
+        if (!LootPool.getStack(LootPoolsPile.POOL_PILE_SUPPLIES, new QueueRandom(120, 0)).is(item("ammo_container"))
+                || LootPool.getStack(LootPoolsPile.POOL_PILE_SUPPLIES, new QueueRandom(120, 0)).getCount() != 2
+                || LootPool.getStack(LootPoolsPile.POOL_PILE_GEAR, new QueueRandom(140, 5)).getCount() != 8) {
+            helper.fail("A restored supply or casing count range changed"); return;
         }
         if (LootGenerator.getLootNames().length != 14
                 || !"LOOT_BOOKLET".equals(LootGenerator.getLootNames()[0])

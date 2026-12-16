@@ -1,0 +1,22 @@
+Command: .\gradlew.bat build runGameTestServer --console=plain
+Worktree: C:\Users\negrozoido\AppData\Local\Temp\opencode\wt-loot2\port-1.20.1
+Run: 2026-12-16, run/world deleted before the run
+Result: 2512 game tests, 12 added by this slice (batch loot2), 2500 pre-existing
+
+[09:18:22] [Server thread/INFO] [minecraft/GameTestBatchRunner]: Running test batch 'loot2:1' (12 tests)...
+[09:18:22] [Server thread/INFO] [loot2-tests/]: loot2 missile part lists: 10=33 15=26 misc=12
+[09:29:15] [Server thread/INFO] [minecraft/GameTestServer]: ========= 2512 GAME TESTS COMPLETE ======================
+[09:29:15] [Server thread/INFO] [minecraft/GameTestServer]: All 2512 required tests passed :)
+[09:29:15] [Server thread/INFO] [minecraft/GameTestServer]: ====================================================
+[09:29:48] [Server thread/INFO] [minecraft/GameTestServer]: Game test server shutting down
+BUILD SUCCESSFUL in 13m 27s
+
+Earlier runs in this slice (same command, fresh run/world each time):
+- Run 1: 2512 tests, 2 failed, both in the new Loot2GameTests:
+  * hotitemmatchstickandmysteryshovelbehave: the mock player used for the creative
+    matchstick check was not set instabuild; fixed the test to set
+    creative.getAbilities().instabuild = true.
+  * lootpooldefinitionsstillmatchandresolveall: the generic pick loop used a second
+    QueueRandom value of 0 for the 0..1-count ash_wood entry, which correctly rolled a
+    count-0 (empty) stack; split that check to QueueRandom(200, 1) and assert 1 x ash_wood.
+- Run 2 (above): all 2512 passed; no known-flake rerun was needed.

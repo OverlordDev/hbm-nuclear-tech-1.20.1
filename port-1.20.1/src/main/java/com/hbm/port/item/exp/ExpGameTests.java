@@ -355,8 +355,8 @@ public class ExpGameTests {
 
     @GameTest(template = "empty", batch = "exp1")
     public static void bobmazonFolderOffersAndStillSkipped(GameTestHelper helper) {
-        BobmazonOffers.Offer folder = BobmazonOffers.STANDARD.get(3);
-        BobmazonOffers.Offer discover = BobmazonOffers.STANDARD.get(4);
+        BobmazonOffers.Offer folder = BobmazonOffers.STANDARD.get(6);
+        BobmazonOffers.Offer discover = BobmazonOffers.STANDARD.get(7);
         if (!folder.itemId().equals("hbm:blueprint_folder") || folder.count() != 1
                 || folder.requirement() != BobmazonOffers.Requirement.ASSEMBLY || folder.cost() != 64
                 || folder.sourceIndex() != 6 || folder.item() == null) {

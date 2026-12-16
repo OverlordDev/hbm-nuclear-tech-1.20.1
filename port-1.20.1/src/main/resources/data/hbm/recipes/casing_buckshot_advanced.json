@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "P",
+    "C"
+  ],
+  "key": {
+    "P": {
+      "tag": "forge:ingots/plastic"
+    },
+    "C": {
+      "item": "hbm:casing_large_steel"
+    }
+  },
+  "result": {
+    "item": "hbm:casing_buckshot_advanced",
+    "count": 2
+  }
+}

@@ -91,7 +91,7 @@ public class Guns5GameTests {
 
     @GameTest(template = "empty")
     public static void guns5ItemsRegistered(GameTestHelper helper) {
-        if (EnumAmmo.values().length != 72) {
+        if (EnumAmmo.values().length != 73) {
             helper.fail("Expected 26 black-powder plus 4 nine-millimetre plus 4 five-five-six"
                     + " plus 6 seven-six-two plus 3 capacitor plus 6 rocket plus 13 turret, catapult and Folly"
                     + " ammo types, got "
