@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/machine_mixer"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

@@ -64,7 +64,8 @@ public class MixerBlock extends BaseEntityBlock {
     }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, MixerRegistration.MACHINE_MIXER_ENTITY.get(), MixerEntity::serverTick);
+        if (level.isClientSide) return createTickerHelper(type, MixerRegistration.MACHINE_MIXER_ENTITY.get(), MixerEntity::clientTick);
+        return createTickerHelper(type, MixerRegistration.MACHINE_MIXER_ENTITY.get(), MixerEntity::serverTick);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {

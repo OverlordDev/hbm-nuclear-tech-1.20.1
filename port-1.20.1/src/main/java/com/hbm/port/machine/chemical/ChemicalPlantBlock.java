@@ -72,7 +72,8 @@ public class ChemicalPlantBlock extends BaseEntityBlock implements IMultiblock {
     }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, ChemicalPlantRegistration.MACHINE_CHEMICAL_PLANT_ENTITY.get(), ChemicalPlantEntity::serverTick);
+        if (level.isClientSide) return createTickerHelper(type, ChemicalPlantRegistration.MACHINE_CHEMICAL_PLANT_ENTITY.get(), ChemicalPlantEntity::clientTick);
+        return createTickerHelper(type, ChemicalPlantRegistration.MACHINE_CHEMICAL_PLANT_ENTITY.get(), ChemicalPlantEntity::serverTick);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {

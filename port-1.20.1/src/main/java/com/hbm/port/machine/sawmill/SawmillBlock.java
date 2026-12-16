@@ -50,7 +50,8 @@ public class SawmillBlock extends BaseEntityBlock {
     @Override @Nullable public BlockEntity newBlockEntity(BlockPos pos, BlockState state) { return new SawmillEntity(pos, state); }
 
     @Override @Nullable public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
-        return level.isClientSide ? null : createTickerHelper(type, SawmillRegistration.SAWMILL_ENTITY.get(), SawmillEntity::serverTick);
+        if (level.isClientSide) return createTickerHelper(type, SawmillRegistration.SAWMILL_ENTITY.get(), SawmillEntity::clientTick);
+        return createTickerHelper(type, SawmillRegistration.SAWMILL_ENTITY.get(), SawmillEntity::serverTick);
     }
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {

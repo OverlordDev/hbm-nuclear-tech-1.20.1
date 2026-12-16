@@ -41,6 +41,8 @@ public class PrimedExplosiveEntity extends Entity {
 
     private static final EntityDataAccessor<BlockState> DATA_BLOCK =
             SynchedEntityData.defineId(PrimedExplosiveEntity.class, EntityDataSerializers.BLOCK_STATE);
+    private static final EntityDataAccessor<Integer> DATA_FUSE =
+            SynchedEntityData.defineId(PrimedExplosiveEntity.class, EntityDataSerializers.INT);
 
     public int fuse = DEFAULT_FUSE;
     public boolean detonateOnCollision;
@@ -67,7 +69,16 @@ public class PrimedExplosiveEntity extends Entity {
     @Override
     protected void defineSynchedData() {
         this.entityData.define(DATA_BLOCK, Blocks.TNT.defaultBlockState());
+        this.entityData.define(DATA_FUSE, DEFAULT_FUSE);
     }
+
+    /** Fuse used by {@code RenderTNTPrimedBase}: the synced value on the client, the live field on the server. */
+    public int getRenderFuse() {
+        return this.level() != null && this.level().isClientSide ? this.entityData.get(DATA_FUSE) : this.fuse;
+    }
+
+    /** The entity-data fuse value, for sync tests. */
+    public int getSyncedFuse() { return this.entityData.get(DATA_FUSE); }
 
     public void setBomb(Block bomb) { this.entityData.set(DATA_BLOCK, bomb.defaultBlockState()); }
 
@@ -95,9 +106,12 @@ public class PrimedExplosiveEntity extends Entity {
                 || (this.detonateOnCollision && (this.horizontalCollision || this.verticalCollision))) {
             this.discard();
             if (!this.level().isClientSide) this.explode();
-        } else if (this.level() instanceof ServerLevel server) {
-            server.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.5D, this.getZ(),
-                    1, 0D, 0D, 0D, 0D);
+        } else {
+            if (!this.level().isClientSide) this.entityData.set(DATA_FUSE, Math.max(this.fuse, 0));
+            if (this.level() instanceof ServerLevel server) {
+                server.sendParticles(ParticleTypes.SMOKE, this.getX(), this.getY() + 0.5D, this.getZ(),
+                        1, 0D, 0D, 0D, 0D);
+            }
         }
     }
 
@@ -117,6 +131,7 @@ public class PrimedExplosiveEntity extends Entity {
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
         this.fuse = tag.contains("Fuse") ? tag.getInt("Fuse") : DEFAULT_FUSE;
+        this.entityData.set(DATA_FUSE, Math.max(this.fuse, 0));
         ResourceLocation id = ResourceLocation.tryParse(tag.getString("Tile"));
         if (id != null) {
             Block bomb = BuiltInRegistries.BLOCK.get(id);

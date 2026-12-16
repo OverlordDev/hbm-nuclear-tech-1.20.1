@@ -24,7 +24,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.WorldlyContainer;
@@ -91,6 +93,8 @@ public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, 
     public int usage;
     public int progress;
     public int processTime;
+    private int syncedTankType = -1;
+    private int syncedTankFill = -1;
 
     private final NonNullList<ItemStack> items = NonNullList.withSize(INVENTORY_SIZE, ItemStack.EMPTY);
     public final UpgradeManagerNT upgradeManager = new UpgradeManagerNT(this);
@@ -152,6 +156,38 @@ public class LiquefactorEntity extends BlockEntity implements WorldlyContainer, 
 
         if (this.canProcess()) this.process();
         else this.progress = 0;
+        this.syncTankState();
+    }
+
+    /** Pushes the tank type/fill to the renderer client when it changed. */
+    private void syncTankState() {
+        int type = this.tank.getTankType().getId();
+        int fill = this.tank.getFill();
+        if (type != this.syncedTankType || fill != this.syncedTankFill) {
+            this.syncedTankType = type;
+            this.syncedTankFill = fill;
+            if (this.level != null) {
+                this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+            }
+        }
+    }
+
+    @Override public CompoundTag getUpdateTag() {
+        CompoundTag tag = new CompoundTag();
+        this.tank.writeToNBT(tag, "tank");
+        return tag;
+    }
+
+    @Override public void handleUpdateTag(CompoundTag tag) {
+        this.tank.readFromNBT(tag, "tank");
+    }
+
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.handleUpdateTag(packet.getTag());
     }
 
     /** {@code UpgradeManagerNT.checkSlots(slots, 2, 3)} for the two upgrade types of this machine. */

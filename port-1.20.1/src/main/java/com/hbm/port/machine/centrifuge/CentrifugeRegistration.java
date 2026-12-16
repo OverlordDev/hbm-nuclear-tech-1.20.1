@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
+import com.hbm.port.client.tesr.Render3BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -36,7 +36,7 @@ public final class CentrifugeRegistration {
     public static final RegistryObject<Block> CENTRIFUGE_PART = BLOCKS.register("machine_centrifuge_part",
             () -> new CentrifugePartBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> CENTRIFUGE_ITEM = ITEMS.register("machine_centrifuge",
-            () -> new BlockItem(CENTRIFUGE.get(), new Item.Properties()));
+            () -> new Render3BlockItem(CENTRIFUGE.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<CentrifugeEntity>> CENTRIFUGE_ENTITY = BLOCK_ENTITIES.register("machine_centrifuge",
             () -> BlockEntityType.Builder.of(CentrifugeEntity::new, CENTRIFUGE.get()).build(null));
     public static final RegistryObject<MenuType<CentrifugeMenu>> CENTRIFUGE_MENU = MENUS.register("centrifuge",

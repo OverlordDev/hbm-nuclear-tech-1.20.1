@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.Container;
@@ -48,12 +49,29 @@ public class SawmillEntity extends BlockEntity implements WorldlyContainer {
     public int heat;
     public int progress;
     public boolean hasBlade = true;
+    /** Client-side saw animation (original {@code spin}/{@code lastSpin}). */
+    public float spin;
+    public float lastSpin;
+    private int syncedHeat;
     private final CraftingContainer craftingInventory = new SingleSlotCrafting();
     private LazyOptional<IItemHandlerModifiable>[] handlers = SidedInvWrapper.create(this, Direction.values());
 
     public SawmillEntity(BlockPos pos, BlockState state) { super(SawmillRegistration.SAWMILL_ENTITY.get(), pos, state); }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, SawmillEntity sawmill) { sawmill.tick(); }
+
+    public static void clientTick(Level level, BlockPos pos, BlockState state, SawmillEntity sawmill) { sawmill.clientTick(); }
+
+    /** Original client {@code updateEntity} branch: momentum from the synced heat, wrapped 360. */
+    public void clientTick() {
+        float momentum = this.heat * 25F / 300F;
+        this.lastSpin = this.spin;
+        this.spin += momentum;
+        if (this.spin >= 360F) {
+            this.spin -= 360F;
+            this.lastSpin -= 360F;
+        }
+    }
 
     /** TileEntitySawmill.updateEntity, server side. */
     public void tick() {
@@ -85,6 +103,10 @@ public class SawmillEntity extends BlockEntity implements WorldlyContainer {
             }
         }
 
+        if (level != null && !level.isClientSide && (this.heat != 0 || this.syncedHeat != 0)) {
+            this.syncedHeat = this.heat;
+            level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
         this.heat = 0;
     }
 
@@ -155,6 +177,7 @@ public class SawmillEntity extends BlockEntity implements WorldlyContainer {
                 if (held.isEmpty()) player.setItemInHand(hand, ItemStack.EMPTY);
                 sawmill.hasBlade = true;
                 sawmill.setChanged();
+                sawmill.level.sendBlockUpdated(sawmill.worldPosition, sawmill.getBlockState(), sawmill.getBlockState(), 2);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -227,6 +250,9 @@ public class SawmillEntity extends BlockEntity implements WorldlyContainer {
 
     @Override public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
     @Override public ClientboundBlockEntityDataPacket getUpdatePacket() { return ClientboundBlockEntityDataPacket.create(this); }
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.load(packet.getTag());
+    }
 
     @Override public <T> LazyOptional<T> getCapability(Capability<T> capability, @Nullable Direction side) {
         if (!remove && side != null && capability == ForgeCapabilities.ITEM_HANDLER) return handlers[side.ordinal()].cast();

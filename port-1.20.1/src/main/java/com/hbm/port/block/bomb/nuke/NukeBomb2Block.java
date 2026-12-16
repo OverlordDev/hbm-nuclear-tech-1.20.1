@@ -147,12 +147,28 @@ public class NukeBomb2Block extends BaseEntityBlock implements BombBlock {
             return BombReturnCode.DETONATED;
         }
         NukeFallingBomb falling = new NukeFallingBomb(level, levels);
-        falling.setFacing(level.getBlockState(pos).getValue(FACING).get2DDataValue());
+        falling.setFacing(legacyFacing(level.getBlockState(pos).getValue(FACING)));
         falling.setPos(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D);
+        // NukeCustom.explode: setPositionAndRotation(x + 0.5, y, z + 0.5, 0, 0).
+        falling.setYRot(0F);
+        falling.setXRot(0F);
+        falling.yRotO = 0F;
+        falling.xRotO = 0F;
         bomb.clearSlots();
         level.removeBlock(pos, false);
         level.addFreshEntity(falling);
         return BombReturnCode.TRIGGERED;
+    }
+
+    /** The original {@code world.getBlockMetadata} orientation: 2=NORTH, 3=SOUTH, 4=WEST, 5=EAST. */
+    private static int legacyFacing(Direction facing) {
+        return switch (facing) {
+            case NORTH -> 2;
+            case SOUTH -> 3;
+            case WEST -> 4;
+            case EAST -> 5;
+            default -> 3;
+        };
     }
 
     private void detonateStandard(Level level, BlockPos pos, NukeBomb2Entity bomb) {

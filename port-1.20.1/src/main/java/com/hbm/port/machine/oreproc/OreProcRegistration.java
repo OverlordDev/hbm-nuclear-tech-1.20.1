@@ -3,6 +3,7 @@ package com.hbm.port.machine.oreproc;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
+import com.hbm.port.client.tesr.Render3BlockItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -56,7 +57,7 @@ public final class OreProcRegistration {
     public static final RegistryObject<Item> MACHINE_CRYSTALLIZER_ITEM = ITEMS.register("machine_crystallizer",
             () -> new BlockItem(MACHINE_CRYSTALLIZER.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_ARC_FURNACE_ITEM = ITEMS.register("machine_arc_furnace",
-            () -> new BlockItem(MACHINE_ARC_FURNACE.get(), new Item.Properties()));
+            () -> new Render3BlockItem(MACHINE_ARC_FURNACE.get(), new Item.Properties()));
 
     /** {@code ModItems.arc_electrode}: four metadata subtypes, stack size 1. */
     public static final RegistryObject<Item> ARC_ELECTRODE = ITEMS.register("arc_electrode",

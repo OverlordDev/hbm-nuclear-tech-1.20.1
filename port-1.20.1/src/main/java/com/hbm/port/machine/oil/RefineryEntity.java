@@ -25,7 +25,9 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.Connection;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.ContainerHelper;
@@ -202,6 +204,9 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         this.hasExploded = true;
         this.onFire = true;
         this.setChanged();
+        if (this.level != null && !this.level.isClientSide) {
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+        }
     }
 
     /** {@code TileEntityMachineRefinery.isDamaged}: the exploded state. */
@@ -473,5 +478,15 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
         tag.putInt("sulfur", this.sulfur);
         tag.putBoolean("exploded", this.hasExploded);
         tag.putBoolean("onFire", this.onFire);
+    }
+
+    @Override public CompoundTag getUpdateTag() { return saveWithoutMetadata(); }
+
+    @Override public ClientboundBlockEntityDataPacket getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
+    }
+
+    @Override public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket packet) {
+        if (packet.getTag() != null) this.load(packet.getTag());
     }
 }

@@ -3,7 +3,7 @@ package com.hbm.port.machine.chemical;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.item.BlockItem;
+import com.hbm.port.client.tesr.Render3BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -42,7 +42,7 @@ public final class ChemicalPlantRegistration {
                     .strength(5.0F, 30.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_CHEMICAL_PLANT_ITEM = ITEMS.register("machine_chemical_plant",
-            () -> new BlockItem(MACHINE_CHEMICAL_PLANT.get(), new Item.Properties()));
+            () -> new Render3BlockItem(MACHINE_CHEMICAL_PLANT.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<ChemicalPlantEntity>> MACHINE_CHEMICAL_PLANT_ENTITY = BLOCK_ENTITIES.register("machine_chemical_plant",
             () -> BlockEntityType.Builder.of(ChemicalPlantEntity::new, MACHINE_CHEMICAL_PLANT.get()).build(null));
