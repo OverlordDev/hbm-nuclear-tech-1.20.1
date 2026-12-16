@@ -1,0 +1,21 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "item": "hbm:crystal_lead"
+  },
+  "output1": [
+    "Lead",
+    432
+  ],
+  "output2": [
+    "Gold",
+    144
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:powder_lithium_tiny",
+      "count": 3
+    }
+  ],
+  "duration": 600
+}

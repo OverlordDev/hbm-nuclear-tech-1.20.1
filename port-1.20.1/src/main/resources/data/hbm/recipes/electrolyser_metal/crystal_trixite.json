@@ -1,0 +1,25 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "item": "hbm:crystal_trixite"
+  },
+  "output1": [
+    "Plutonium",
+    216
+  ],
+  "output2": [
+    "Cobalt",
+    288
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:powder_niobium",
+      "count": 4
+    },
+    {
+      "item": "hbm:powder_nitan_mix",
+      "count": 2
+    }
+  ],
+  "duration": 600
+}

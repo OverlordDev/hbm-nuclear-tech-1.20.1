@@ -18,11 +18,12 @@ import net.minecraft.world.level.Level;
  * suffix ({@code light}, {@code heavy}, {@code rare}, {@code actinide}, {@code nonmetal},
  * {@code crystal}) and returns 0 for a missing key, which is exactly what {@link #getOreAmount}
  * does. {@code setOreAmount(stack, x, z, mult)} sampled two 4-octave {@code NoiseGeneratorPerlin}
- * fields (seeds 2114043 and 2082127 + type ordinal) at the chunk-centre-snapped position;
- * {@link #getOreLevel} keeps the seeds, octaves, scale, snap and clamp, but the noise core is a
- * local 2D Perlin implementation, so absolute values differ from 1.7.10. Placing
- * {@code ore_bedrock} blocks in the world ({@code BedrockOre.generateAuto}) stays unported
- * because that block is not ported.</p>
+ * fields (seeds 2114043 and 2082127 + type ordinal) at the chunk-centre-snapped position.
+ * {@link #getOreLevel} ports that 1.7.10 noise verbatim: {@code NoiseGeneratorPerlin} is a stack of
+ * {@code NoiseGeneratorSimplex} octaves built from one {@link java.util.Random} (three discarded
+ * offset doubles, then the permutation shuffle, per octave), sampled by {@code func_151601_a} with
+ * the octave factor halved each step. World placement of {@code ore_bedrock} blocks lives in
+ * {@code com.hbm.port.machine.bedrock.BedrockOreGeneration}.</p>
  */
 public class BedrockOreBaseItem extends Item {
     public BedrockOreBaseItem(Properties properties) {
@@ -57,81 +58,107 @@ public class BedrockOreBaseItem extends Item {
         return Math.max(0D, Math.min(2D, value));
     }
 
-    private static final Perlin2D LEVEL_NOISE = new Perlin2D(2114043L);
-    private static final Perlin2D[] TYPE_NOISE = new Perlin2D[BedrockOreType.values().length];
+    private static final VanillaPerlin LEVEL_NOISE = new VanillaPerlin(2114043L, 4);
+    private static final VanillaPerlin[] TYPE_NOISE = new VanillaPerlin[BedrockOreType.values().length];
 
     static {
         for (BedrockOreType type : BedrockOreType.values()) {
-            TYPE_NOISE[type.ordinal()] = new Perlin2D(2082127L + type.ordinal());
+            TYPE_NOISE[type.ordinal()] = new VanillaPerlin(2082127L + type.ordinal(), 4);
         }
     }
 
-    /** Small deterministic 2D Perlin field: four octaves, lacunarity 2, gain 1/2, normalised. */
-    private static final class Perlin2D {
-        private final int[] perm = new int[512];
+    /**
+     * Verbatim port of 1.7.10 {@code NoiseGeneratorPerlin.func_151601_a}: one
+     * {@code NoiseGeneratorSimplex} per octave, all built from the single seeded Random in order.
+     */
+    private static final class VanillaPerlin {
+        private final Simplex[] octaves;
 
-        Perlin2D(long seed) {
-            int[] p = new int[256];
-            for (int i = 0; i < 256; i++) p[i] = i;
+        VanillaPerlin(long seed, int octaveCount) {
             java.util.Random random = new java.util.Random(seed);
-            for (int i = 255; i > 0; i--) {
-                int j = random.nextInt(i + 1);
-                int swap = p[i];
-                p[i] = p[j];
-                p[j] = swap;
-            }
-            for (int i = 0; i < 512; i++) perm[i] = p[i & 255];
+            this.octaves = new Simplex[octaveCount];
+            for (int i = 0; i < octaveCount; i++) this.octaves[i] = new Simplex(random);
         }
 
         double noise(double x, double z) {
-            double total = 0D;
-            double amplitude = 1D;
-            double frequency = 1D;
-            double norm = 0D;
-            for (int octave = 0; octave < 4; octave++) {
-                total += amplitude * value(x * frequency, z * frequency);
-                norm += amplitude;
-                amplitude *= 0.5;
-                frequency *= 2D;
+            double result = 0D;
+            double factor = 1D;
+            for (Simplex octave : this.octaves) {
+                result += octave.noise(x * factor, z * factor) / factor;
+                factor /= 2D;
             }
-            return total / norm;
+            return result;
+        }
+    }
+
+    /** Verbatim port of 1.7.10 {@code NoiseGeneratorSimplex} (the 2D {@code func_151605_a}). */
+    private static final class Simplex {
+        private static final int[][] GRADIENTS = {{1, 1, 0}, {-1, 1, 0}, {1, -1, 0}, {-1, -1, 0},
+                {1, 0, 1}, {-1, 0, 1}, {1, 0, -1}, {-1, 0, -1},
+                {0, 1, 1}, {0, -1, 1}, {0, 1, -1}, {0, -1, -1}};
+        private static final double SQRT_3 = Math.sqrt(3.0D);
+
+        private final int[] permutations = new int[512];
+        // The 1.7.10 constructor draws the three offsets before shuffling; the 2D sampler itself
+        // never reads them, but the draws advance the shared Random and so set every later octave.
+        private final double offsetX;
+        private final double offsetY;
+        private final double offsetZ;
+
+        Simplex(java.util.Random random) {
+            this.offsetX = random.nextDouble() * 256.0D;
+            this.offsetY = random.nextDouble() * 256.0D;
+            this.offsetZ = random.nextDouble() * 256.0D;
+            for (int i = 0; i < 256; i++) this.permutations[i] = i;
+            for (int i = 0; i < 256; i++) {
+                int j = random.nextInt(256 - i) + i;
+                int swap = this.permutations[i];
+                this.permutations[i] = this.permutations[j];
+                this.permutations[j] = swap;
+                this.permutations[i + 256] = this.permutations[i];
+            }
         }
 
-        private double value(double x, double z) {
-            int xi = (int) Math.floor(x) & 255;
-            int zi = (int) Math.floor(z) & 255;
-            double xf = x - Math.floor(x);
-            double zf = z - Math.floor(z);
-            double u = fade(xf);
-            double v = fade(zf);
-            int aa = perm[perm[xi] + zi];
-            int ab = perm[perm[xi] + zi + 1];
-            int ba = perm[perm[xi + 1] + zi];
-            int bb = perm[perm[xi + 1] + zi + 1];
-            double x1 = lerp(grad(aa, xf, zf), grad(ba, xf - 1, zf), u);
-            double x2 = lerp(grad(ab, xf, zf - 1), grad(bb, xf - 1, zf - 1), u);
-            return lerp(x1, x2, v);
+        double noise(double x, double y) {
+            double skew = (x + y) * (0.5D * (SQRT_3 - 1.0D));
+            int i = floor(x + skew);
+            int j = floor(y + skew);
+            double unskew = (3.0D - SQRT_3) / 6.0D;
+            double d8 = (double) (i + j) * unskew;
+            double x0 = (double) i - d8;
+            double y0 = (double) j - d8;
+            double x1 = x - x0;
+            double y1 = y - y0;
+            int stepX;
+            int stepY;
+            if (x1 > y1) { stepX = 1; stepY = 0; } else { stepX = 0; stepY = 1; }
+            double x2 = x1 - (double) stepX + unskew;
+            double y2 = y1 - (double) stepY + unskew;
+            double x3 = x1 - 1.0D + 2.0D * unskew;
+            double y3 = y1 - 1.0D + 2.0D * unskew;
+            int k = i & 255;
+            int l = j & 255;
+            int gi = this.permutations[k + this.permutations[l]] % 12;
+            int gj = this.permutations[k + stepX + this.permutations[l + stepY]] % 12;
+            int gk = this.permutations[k + 1 + this.permutations[l + 1]] % 12;
+            double t0 = 0.5D - x1 * x1 - y1 * y1;
+            double c0 = 0D;
+            if (t0 >= 0D) { t0 *= t0; c0 = t0 * t0 * dot(gi, x1, y1); }
+            double t1 = 0.5D - x2 * x2 - y2 * y2;
+            double c1 = 0D;
+            if (t1 >= 0D) { t1 *= t1; c1 = t1 * t1 * dot(gj, x2, y2); }
+            double t2 = 0.5D - x3 * x3 - y3 * y3;
+            double c2 = 0D;
+            if (t2 >= 0D) { t2 *= t2; c2 = t2 * t2 * dot(gk, x3, y3); }
+            return 70.0D * (c0 + c1 + c2);
         }
 
-        private static double fade(double t) {
-            return t * t * t * (t * (t * 6 - 15) + 10);
+        private static int floor(double value) {
+            return value > 0.0D ? (int) value : (int) value - 1;
         }
 
-        private static double lerp(double a, double b, double t) {
-            return a + t * (b - a);
-        }
-
-        private static double grad(int hash, double x, double z) {
-            return switch (hash & 7) {
-                case 0 -> x + z;
-                case 1 -> x - z;
-                case 2 -> -x + z;
-                case 3 -> -x - z;
-                case 4 -> x;
-                case 5 -> -x;
-                case 6 -> z;
-                default -> -z;
-            };
+        private static double dot(int gradient, double x, double y) {
+            return (double) GRADIENTS[gradient][0] * x + (double) GRADIENTS[gradient][1] * y;
         }
     }
 

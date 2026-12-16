@@ -351,8 +351,8 @@ public class Bedrock1GameTests {
 
     @GameTest(template = "empty", batch = "bedrock1")
     public static void electrolyserMetalBedrockRecipesAreExact(GameTestHelper helper) {
-        if (helper.getLevel().getRecipeManager().getAllRecipesFor(ElectrolyserRegistration.ELECTROLYSER_METAL_TYPE.get()).size() != 18) {
-            helper.fail("The electrolyser metal table does not have exactly the 18 bedrock entries"); return;
+        if (helper.getLevel().getRecipeManager().getAllRecipesFor(ElectrolyserRegistration.ELECTROLYSER_METAL_TYPE.get()).size() != 36) {
+            helper.fail("The electrolyser metal table does not have 36 entries (18 bedrock + 18 crystal)"); return;
         }
         var light = ElectrolyserMetalRecipe.find(helper.getLevel(),
                 BedrockOreItem.make(BedrockOreGrade.PRIMARY_FIRST, BedrockOreType.LIGHT_METAL));
@@ -422,7 +422,7 @@ public class Bedrock1GameTests {
 
     @GameTest(template = "empty", batch = "bedrock1")
     public static void remainingSkipsStayAbsentAndPatternMatcher(GameTestHelper helper) {
-        // The 18 crystal electrolyser entries stay absent: total is exactly the 18 bedrock ones.
+        // The 18 crystal electrolyser entries were added by the bedrock2 slice (total 36); steel has none.
         if (ElectrolyserMetalRecipe.find(helper.getLevel(), new ItemStack(Items.IRON_INGOT)) != null) {
             helper.fail("A crystal electrolyser recipe was invented for iron"); return;
         }

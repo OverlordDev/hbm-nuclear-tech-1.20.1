@@ -1,0 +1,21 @@
+{
+  "type": "hbm:electrolyser_metal",
+  "input": {
+    "item": "hbm:crystal_schraranium"
+  },
+  "output1": [
+    "Schrabidium",
+    40
+  ],
+  "output2": [
+    "Uranium",
+    16
+  ],
+  "byproducts": [
+    {
+      "item": "hbm:nugget_neptunium",
+      "count": 2
+    }
+  ],
+  "duration": 600
+}

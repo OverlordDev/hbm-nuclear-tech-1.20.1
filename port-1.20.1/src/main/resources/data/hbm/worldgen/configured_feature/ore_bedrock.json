@@ -1,0 +1,7 @@
+{
+  "type": "hbm:bedrock_ore_feature",
+  "config": {
+    "mode": "auto",
+    "depth_rock": "hbm:stone_depth"
+  }
+}

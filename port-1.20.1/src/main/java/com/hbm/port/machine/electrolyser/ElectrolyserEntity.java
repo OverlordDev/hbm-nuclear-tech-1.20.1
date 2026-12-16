@@ -17,6 +17,12 @@ import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
 import com.hbm.port.machine.assembly.MachineUpgradeItem.UpgradeType;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
+import com.hbm.port.machine.foundry.FoundryUtil;
+import com.hbm.port.machine.foundry.MoltenMaterial;
+import com.hbm.port.machine.foundry.MoltenMaterials;
+import com.hbm.port.machine.foundry.MoltenShapes;
+import com.hbm.port.machine.foundry.MoltenStack;
+import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
@@ -48,12 +54,19 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code cycles = min(1 + overdrive * 2, 7)}. {@code canProcessFluid} retypes the two output
  * tanks even when a later check fails, exactly like the original.</p>
  *
- * <p>Not ported, all documented in {@code merge/electrolyser/NOTES.md}: battery charging
- * ({@code Library.chargeTEFromItems}) because the port has no {@code IBatteryItem} API, the metal
- * branch (no {@code Mats}/{@code MaterialShapes}/crucible casting and no crystal items),
- * {@code TilePort}/{@code ModulePortMan*} (replaced by the eleven passive port proxies), the
- * foundry pour particles, {@code IFluidCopiable}/{@code IMetalCopiable}, the upgrade info
- * provider and the second (metal) GUI.</p>
+ * <p>The metal branch (bedrock2 slice) is live: slot 14 takes any {@code hbm:electrolyser_metal}
+ * input (the 18 crystal and 18 bedrock-ore entries), each operation costs 10,000 HE and 100 mB of
+ * nitric acid, the two molten outputs accumulate in the left/right material buffers
+ * ({@code maxMaterial = BLOCK.q(16)}) and pour into foundry acceptors 5.875 blocks to either side
+ * at {@code NUGGET.q(3) * max(cycles * speed, 1)} quanta per tick, exactly like
+ * {@code TileEntityElectrolyser}. Item by-products land in slots 15..20.</p>
+ *
+ * <p>Not ported, all documented in {@code merge/electrolyser/NOTES.md} and
+ * {@code merge/bedrock2/NOTES.md}: battery charging ({@code Library.chargeTEFromItems}) because
+ * the port has no {@code IBatteryItem} API, {@code TilePort}/{@code ModulePortMan*} (replaced by
+ * the eleven passive port proxies), the foundry pour particles, {@code IMetalCopiable} (the
+ * {@code IFluidCopiable} half exists), the upgrade info provider GUI text and the second (metal)
+ * GUI screen; the metal buffers are synced through {@code ContainerData} instead.</p>
  */
 public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
     /** {@code maxPower}. */
@@ -67,8 +80,10 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
     public static final int INVENTORY_SIZE = 21;
     /** {@code tanks[3].getFill() < 100} in {@code canProcessMetal}. */
     public static final int NITRIC_ACID_PER_OPERATION = 100;
-    /** The metal branch is not functional in this slice; see the class comment. */
-    public static final boolean METAL_BRANCH_PORTED = false;
+    /** The metal branch is functional (bedrock2 slice); see the class comment. */
+    public static final boolean METAL_BRANCH_PORTED = true;
+    /** {@code maxMaterial = MaterialShapes.BLOCK.q(16)}. */
+    public static final int MAX_MATERIAL = MoltenShapes.BLOCK.q(16);
 
     public static final int SLOT_BATTERY = 0;
     public static final int SLOT_UPGRADE_SPEED = 1;
@@ -97,7 +112,12 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
     public static final int DATA_USAGE_LOW = 12;
     public static final int DATA_USAGE_HIGH = 13;
     public static final int DATA_POWER_OK = 14;
-    public static final int DATA_COUNT = 15;
+    /** Metal buffer sync (bedrock2): left/right material ids and amounts. */
+    public static final int DATA_LEFT_ID = 15;
+    public static final int DATA_LEFT_AMOUNT = 16;
+    public static final int DATA_RIGHT_ID = 17;
+    public static final int DATA_RIGHT_AMOUNT = 18;
+    public static final int DATA_COUNT = 19;
 
     /** {@code tanks}: index 0 WATER, 1 HYDROGEN, 2 OXYGEN, 3 NITRIC_ACID. */
     public final HbmFluidTank[] tanks = {
@@ -108,6 +128,9 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
     };
 
     public long power;
+    /** {@code leftStack} / {@code rightStack}: the two molten material buffers. */
+    @Nullable public MoltenStack leftStack;
+    @Nullable public MoltenStack rightStack;
     public int usageOre;
     public int usageFluid;
     public int progressFluid;
@@ -131,6 +154,10 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
             if (index == DATA_USAGE_LOW) return ShortSync.low(usageFluid);
             if (index == DATA_USAGE_HIGH) return ShortSync.high(usageFluid);
             if (index == DATA_POWER_OK) return power >= usageFluid ? 1 : 0;
+            if (index == DATA_LEFT_ID) return leftStack == null ? 0 : leftStack.material.id();
+            if (index == DATA_LEFT_AMOUNT) return leftStack == null ? 0 : leftStack.amount;
+            if (index == DATA_RIGHT_ID) return rightStack == null ? 0 : rightStack.material.id();
+            if (index == DATA_RIGHT_AMOUNT) return rightStack == null ? 0 : rightStack.amount;
             return 0;
         }
         @Override public void set(int index, int value) { }
@@ -176,16 +203,58 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
                 }
                 changed = true;
             }
-            // The metal branch is kept dark: see canProcessMetal().
-            if (METAL_BRANCH_PORTED && this.canProcessMetal()) {
+            if (this.canProcessMetal()) {
                 this.progressOre++;
                 this.power -= this.usageOre;
-                if (this.progressOre >= this.getDurationMetal(speedLevel, powerLevel)) this.progressOre = 0;
+                if (this.progressOre >= this.getDurationMetal(speedLevel, powerLevel)) {
+                    this.processMetal();
+                    this.progressOre = 0;
+                }
                 changed = true;
             }
         }
 
+        changed |= this.pourBuffers(speedLevel, overdriveLevel);
+
         if (changed) this.setChanged();
+    }
+
+    /**
+     * The two {@code CrucibleUtil.pourFullStack} calls of {@code updateEntity}: the left buffer
+     * pours opposite the facing, the right buffer along it, both 5.875 blocks out at core Y + 2
+     * with {@code NUGGET.q(3) * max(cycles * speed, 1)} quanta. The original foundry particle
+     * packet is not ported.
+     */
+    private boolean pourBuffers(int speedLevel, int overdriveLevel) {
+        boolean changed = false;
+        int quanta = MoltenShapes.NUGGET.q(3) * Math.max(getCycleCount(overdriveLevel) * speedLevel, 1);
+        Direction facing = ElectrolyserLayout.facingOf(this.level, this.worldPosition);
+        if (this.leftStack != null) {
+            Direction dir = facing.getOpposite();
+            List<MoltenStack> toCast = new ArrayList<>();
+            toCast.add(this.leftStack);
+            MoltenStack poured = FoundryUtil.pourFullStack(this.level,
+                    this.worldPosition.getX() + 0.5D + dir.getStepX() * 5.875D,
+                    this.worldPosition.getY() + 2D,
+                    this.worldPosition.getZ() + 0.5D + dir.getStepZ() * 5.875D, 6, true, toCast, quanta);
+            if (poured != null) {
+                changed = true;
+                if (this.leftStack.amount <= 0) this.leftStack = null;
+            }
+        }
+        if (this.rightStack != null) {
+            List<MoltenStack> toCast = new ArrayList<>();
+            toCast.add(this.rightStack);
+            MoltenStack poured = FoundryUtil.pourFullStack(this.level,
+                    this.worldPosition.getX() + 0.5D + facing.getStepX() * 5.875D,
+                    this.worldPosition.getY() + 2D,
+                    this.worldPosition.getZ() + 0.5D + facing.getStepZ() * 5.875D, 6, true, toCast, quanta);
+            if (poured != null) {
+                changed = true;
+                if (this.rightStack.amount <= 0) this.rightStack = null;
+            }
+        }
+        return changed;
     }
 
     /** {@code tanks[0].setType(3, 4, slots)}: a fluid identifier in slot 3 retypes the input tank. */
@@ -244,18 +313,66 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
     }
 
     /**
-     * {@code canProcessMetal}: the original checks a crystal in slot 14, 10,000 HE, 100 mB of
-     * nitric acid and room for the two molten outputs. None of the 36 original entries can exist
-     * in this port (the crystal and bedrock-ore items are missing and the {@code Mats} material
-     * system plus {@code CrucibleUtil} casting are not ported), so the branch is disabled rather
-     * than pretending to produce material that cannot be represented.
+     * {@code canProcessMetal}: a recipe input in slot 14, 10,000 HE, 100 mB of nitric acid, room
+     * in both material buffers (same material, at most {@code MAX_MATERIAL}) and room for every
+     * item by-product in slots 15....
      */
     public boolean canProcessMetal() {
-        if (!METAL_BRANCH_PORTED) return false;
         if (this.items.get(SLOT_METAL_INPUT).isEmpty()) return false;
         if (this.power < this.usageOre) return false;
         if (this.tanks[3].getFill() < NITRIC_ACID_PER_OPERATION) return false;
-        return ElectrolyserMetalRecipe.find(this.level, this.items.get(SLOT_METAL_INPUT)) != null;
+        ElectrolyserMetalRecipe recipe = ElectrolyserMetalRecipe.find(this.level, this.items.get(SLOT_METAL_INPUT));
+        if (recipe == null) return false;
+        MoltenMaterial output1 = materialOf(recipe.output1());
+        MoltenMaterial output2 = materialOf(recipe.output2());
+        if (recipe.output1() != null && output1 == null) return false;
+        if (recipe.output2() != null && output2 == null) return false;
+        if (this.leftStack != null && output1 != null) {
+            if (output1 != this.leftStack.material) return false;
+            if (recipe.output1().amount() + this.leftStack.amount > MAX_MATERIAL) return false;
+        }
+        if (this.rightStack != null && output2 != null) {
+            if (output2 != this.rightStack.material) return false;
+            if (recipe.output2().amount() + this.rightStack.amount > MAX_MATERIAL) return false;
+        }
+        for (int i = 0; i < recipe.byproducts().size(); i++) {
+            ItemStack slot = this.items.get(SLOT_METAL_OUTPUT_1 + i);
+            ItemStack byproduct = recipe.byproducts().get(i);
+            if (slot.isEmpty()) continue;
+            if (!ItemStack.isSameItem(slot, byproduct)) return false;
+            if (slot.getCount() + byproduct.getCount() > slot.getMaxStackSize()) return false;
+        }
+        return true;
+    }
+
+    /** {@code processMetal}: buffers gain both outputs, by-products fill slots 15..., acid and input are spent. */
+    public void processMetal() {
+        ElectrolyserMetalRecipe recipe = ElectrolyserMetalRecipe.find(this.level, this.items.get(SLOT_METAL_INPUT));
+        if (recipe == null) return;
+        MoltenMaterial output1 = materialOf(recipe.output1());
+        MoltenMaterial output2 = materialOf(recipe.output2());
+        if (output1 != null) {
+            if (this.leftStack == null) this.leftStack = new MoltenStack(output1, recipe.output1().amount());
+            else this.leftStack.amount += recipe.output1().amount();
+        }
+        if (output2 != null) {
+            if (this.rightStack == null) this.rightStack = new MoltenStack(output2, recipe.output2().amount());
+            else this.rightStack.amount += recipe.output2().amount();
+        }
+        for (int i = 0; i < recipe.byproducts().size(); i++) {
+            ItemStack slot = this.items.get(SLOT_METAL_OUTPUT_1 + i);
+            ItemStack byproduct = recipe.byproducts().get(i);
+            if (slot.isEmpty()) this.items.set(SLOT_METAL_OUTPUT_1 + i, byproduct.copy());
+            else slot.grow(byproduct.getCount());
+        }
+        this.tanks[3].setFill(this.tanks[3].getFill() - NITRIC_ACID_PER_OPERATION);
+        ItemStack input = this.items.get(SLOT_METAL_INPUT);
+        input.shrink(1);
+        if (input.isEmpty()) this.items.set(SLOT_METAL_INPUT, ItemStack.EMPTY);
+    }
+
+    private static MoltenMaterial materialOf(ElectrolyserMetalRecipe.MaterialOutput output) {
+        return output == null ? null : MoltenMaterials.byName(output.material());
     }
 
     public int getDurationMetal() {
@@ -342,7 +459,7 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
                 SLOT_METAL_OUTPUT_1 + 3, SLOT_METAL_OUTPUT_1 + 4, SLOT_METAL_OUTPUT_6};
     }
 
-    /** {@code isItemValidForSlot}: only slot 14, and only with a metal recipe (none exist here). */
+    /** {@code isItemValidForSlot}: only slot 14, and only with a metal recipe. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
         if (slot != SLOT_METAL_INPUT) return false;
         return ElectrolyserMetalRecipe.find(this.level, stack) != null;
@@ -391,6 +508,8 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
         this.progressOre = tag.getInt("progressOre");
         this.processFluidTime = tag.getInt("processFluidTime");
         this.processOreTime = tag.getInt("processOreTime");
+        this.leftStack = readBuffer(tag, "leftType", "leftAmount");
+        this.rightStack = readBuffer(tag, "rightType", "rightAmount");
         for (int i = 0; i < this.tanks.length; i++) this.tanks[i].readFromNBT(tag, "t" + i);
         this.lastSelectedGUI = tag.getInt("lastSelectedGUI");
     }
@@ -403,9 +522,23 @@ public class ElectrolyserEntity extends BlockEntity implements WorldlyContainer,
         tag.putInt("progressOre", this.progressOre);
         tag.putInt("processFluidTime", this.getDurationFluid());
         tag.putInt("processOreTime", this.getDurationMetal());
+        writeBuffer(tag, "leftType", "leftAmount", this.leftStack);
+        writeBuffer(tag, "rightType", "rightAmount", this.rightStack);
         for (int i = 0; i < this.tanks.length; i++) this.tanks[i].writeToNBT(tag, "t" + i);
         tag.putInt("lastSelectedGUI", this.lastSelectedGUI);
     }
+    private static MoltenStack readBuffer(CompoundTag tag, String typeKey, String amountKey) {
+        if (!tag.contains(typeKey)) return null;
+        MoltenMaterial material = MoltenMaterials.byId(tag.getInt(typeKey));
+        return material == null ? null : new MoltenStack(material, tag.getInt(amountKey));
+    }
+
+    private static void writeBuffer(CompoundTag tag, String typeKey, String amountKey, @Nullable MoltenStack stack) {
+        if (stack == null) return;
+        tag.putInt(typeKey, stack.material.id());
+        tag.putInt(amountKey, stack.amount);
+    }
+
     // IUpgradeInfoProvider (original lines verbatim)
     @Override public boolean canProvideInfo(UpgradeType type, int level, boolean extendedInfo) {
         return type == UpgradeType.SPEED || type == UpgradeType.POWER || type == UpgradeType.OVERDRIVE;
