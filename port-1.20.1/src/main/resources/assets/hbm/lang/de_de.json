@@ -4268,5 +4268,14 @@
   "hbmmat.molysite": "Molysit",
   "entity.hbm.entity_c_package": "Conveyor Package",
   "item.hbm.upgrade_radius.name": "Kraftfeld-Radiusupgrade",
-  "item.hbm.upgrade_health.name": "Kraftfeld-Resistenzupgrade"
+  "item.hbm.upgrade_health.name": "Kraftfeld-Resistenzupgrade",
+  "config.hbm.enable_mycelium_spread": "Myzelverbreitung aktivieren",
+  "config.hbm.enable_expensive_mode": "Teuren Modus aktivieren",
+  "config.hbm.enable528_mode": "528-Modus aktivieren",
+  "config.hbm.scale_rtg_power": "RTG-Leistung skalieren",
+  "config.hbm.do_rtgs_decay": "RTGs zerfallen",
+  "config.hbm.enable_hives": "Glyphidenstöcke aktivieren",
+  "config.hbm.hive_spawn": "Stock-Spawn (Chunks pro Stock)",
+  "config.hbm.rampant_mode": "Rampant-Modus",
+  "config.hbm.pollution_mult": "Verschmutzungsmultiplikator"
 }

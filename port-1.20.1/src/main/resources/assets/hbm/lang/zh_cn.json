@@ -4268,5 +4268,14 @@
   "hbmmat.molysite": "氯化铁",
   "entity.hbm.entity_c_package": "Conveyor Package",
   "item.hbm.upgrade_radius.name": "青色力场发生器升级",
-  "item.hbm.upgrade_health.name": "粉色力场发生器升级"
+  "item.hbm.upgrade_health.name": "粉色力场发生器升级",
+  "config.hbm.enable_mycelium_spread": "启用菌丝扩散",
+  "config.hbm.enable_expensive_mode": "启用昂贵模式",
+  "config.hbm.enable528_mode": "启用528模式",
+  "config.hbm.scale_rtg_power": "缩放RTG功率",
+  "config.hbm.do_rtgs_decay": "RTG衰变",
+  "config.hbm.enable_hives": "启用字形蜂巢",
+  "config.hbm.hive_spawn": "蜂巢生成（每巢区块数）",
+  "config.hbm.rampant_mode": "Rampant模式",
+  "config.hbm.pollution_mult": "污染倍率"
 }

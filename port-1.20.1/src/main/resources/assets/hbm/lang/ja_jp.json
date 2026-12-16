@@ -4268,5 +4268,14 @@
   "hbmmat.molysite": "モリサイト",
   "entity.hbm.entity_c_package": "Conveyor Package",
   "item.hbm.upgrade_radius.name": "エミッター範囲アップグレード",
-  "item.hbm.upgrade_health.name": "エミッター耐久力アップグレード"
+  "item.hbm.upgrade_health.name": "エミッター耐久力アップグレード",
+  "config.hbm.enable_mycelium_spread": "菌糸の拡散を有効化",
+  "config.hbm.enable_expensive_mode": "高コストモードを有効化",
+  "config.hbm.enable528_mode": "528モードを有効化",
+  "config.hbm.scale_rtg_power": "RTG出力をスケーリング",
+  "config.hbm.do_rtgs_decay": "RTGが崩壊する",
+  "config.hbm.enable_hives": "グリフィッドの巣を有効化",
+  "config.hbm.hive_spawn": "巣の出現（巣あたりのチャンク数）",
+  "config.hbm.rampant_mode": "Rampantモード",
+  "config.hbm.pollution_mult": "汚染倍率"
 }

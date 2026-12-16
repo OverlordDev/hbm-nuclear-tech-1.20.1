@@ -4268,5 +4268,14 @@
   "hbmmat.molysite": "Молизит",
   "entity.hbm.entity_c_package": "Conveyor Package",
   "item.hbm.upgrade_radius.name": "Улучшение радиуса излучателя",
-  "item.hbm.upgrade_health.name": "Улучшение прочности излучателя"
+  "item.hbm.upgrade_health.name": "Улучшение прочности излучателя",
+  "config.hbm.enable_mycelium_spread": "Включить распространение мицелия",
+  "config.hbm.enable_expensive_mode": "Включить дорогой режим",
+  "config.hbm.enable528_mode": "Включить режим 528",
+  "config.hbm.scale_rtg_power": "Масштабировать мощность РТГ",
+  "config.hbm.do_rtgs_decay": "РТГ распадаются",
+  "config.hbm.enable_hives": "Включить гнёзда глифидов",
+  "config.hbm.hive_spawn": "Появление гнёзд (чанков на гнездо)",
+  "config.hbm.rampant_mode": "Режим Rampant",
+  "config.hbm.pollution_mult": "Множитель загрязнения"
 }

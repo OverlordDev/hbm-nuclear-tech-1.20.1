@@ -74,7 +74,7 @@ final class BlockMush extends Block implements IPlantable, BonemealableBlock {
         if (!state.canSurvive(level, pos)) level.destroyBlock(pos, true);
         // GeneralConfig.enableMyceliumSpread: the central hbm.toml value, or the plants slice's own
         // hbm-plants.toml value (both default false; the merge may drop the slice-local one).
-        if ((PlantsRegistration.MYCELIUM.get() || HbmConfig.enableMyceliumSpread()) && level.getBlockState(pos.below()).is(DecoRegistration.WASTE_EARTH.get())
+        if (HbmConfig.enableMyceliumSpread() && level.getBlockState(pos.below()).is(DecoRegistration.WASTE_EARTH.get())
                 && random.nextInt(5) == 0) {
             level.setBlockAndUpdate(pos.below(), DecoRegistration.WASTE_MYCELIUM.get().defaultBlockState());
         }

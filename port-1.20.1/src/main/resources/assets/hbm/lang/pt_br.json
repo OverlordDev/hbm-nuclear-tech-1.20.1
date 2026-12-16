@@ -4269,5 +4269,14 @@
   "hbmmat.molysite": "Molysita",
   "entity.hbm.entity_c_package": "Conveyor Package",
   "item.hbm.upgrade_radius.name": "Melhoria de Alcance do Emissor",
-  "item.hbm.upgrade_health.name": "Melhoria de Integridade do Emissor"
+  "item.hbm.upgrade_health.name": "Melhoria de Integridade do Emissor",
+  "config.hbm.enable_mycelium_spread": "Ativar a propagação de micélio",
+  "config.hbm.enable_expensive_mode": "Ativar o modo caro",
+  "config.hbm.enable528_mode": "Ativar o modo 528",
+  "config.hbm.scale_rtg_power": "Escalar a potência do RTG",
+  "config.hbm.do_rtgs_decay": "RTGs decaem",
+  "config.hbm.enable_hives": "Ativar colmeias de glifídeos",
+  "config.hbm.hive_spawn": "Spawn de colmeias (chunks por colmeia)",
+  "config.hbm.rampant_mode": "Modo Rampant",
+  "config.hbm.pollution_mult": "Multiplicador de poluição"
 }

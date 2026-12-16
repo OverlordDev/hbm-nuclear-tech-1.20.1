@@ -4268,5 +4268,14 @@
   "hbmmat.molysite": "Трихлорид заліза",
   "entity.hbm.entity_c_package": "Conveyor Package",
   "item.hbm.upgrade_radius.name": "Покращення випромінювача \"Радіус\"",
-  "item.hbm.upgrade_health.name": "Покращення випромінювача \"Захист\""
+  "item.hbm.upgrade_health.name": "Покращення випромінювача \"Захист\"",
+  "config.hbm.enable_mycelium_spread": "Увімкнути поширення міцелію",
+  "config.hbm.enable_expensive_mode": "Увімкнути дорогий режим",
+  "config.hbm.enable528_mode": "Увімкнути режим 528",
+  "config.hbm.scale_rtg_power": "Масштабувати потужність РТГ",
+  "config.hbm.do_rtgs_decay": "РТГ розпадаються",
+  "config.hbm.enable_hives": "Увімкнути вулики гліфідів",
+  "config.hbm.hive_spawn": "Поява вуликів (чанків на вулик)",
+  "config.hbm.rampant_mode": "Режим Rampant",
+  "config.hbm.pollution_mult": "Множник забруднення"
 }

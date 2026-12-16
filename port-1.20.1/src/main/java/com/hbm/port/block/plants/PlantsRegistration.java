@@ -12,11 +12,8 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.fml.ModLoadingContext;
-import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -25,12 +22,9 @@ public final class PlantsRegistration {
     private static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(ForgeRegistries.BLOCKS, HbmPort.MOD_ID);
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static final Map<String, RegistryObject<Block>> PLANTS = new LinkedHashMap<>();
-    private static final ForgeConfigSpec.Builder CONFIG = new ForgeConfigSpec.Builder();
-    static final ForgeConfigSpec.BooleanValue MYCELIUM = CONFIG.define("enableMyceliumSpread", false);
-
-    /** The slice-local {@code enableMyceliumSpread} value (the central config1 value is separate). */
+    /** The central {@code enableMyceliumSpread} config value (config1). */
     public static boolean myceliumEnabled() {
-        return MYCELIUM.get();
+        return com.hbm.port.config.HbmConfig.enableMyceliumSpread();
     }
     private static boolean registered;
 
@@ -80,7 +74,6 @@ public final class PlantsRegistration {
         BLOCKS.register(bus);
         ITEMS.register(bus);
         bus.addListener(PlantsRegistration::creative);
-        ModLoadingContext.get().registerConfig(ModConfig.Type.SERVER, CONFIG.build(), "hbm-plants.toml");
     }
 
     private static void creative(BuildCreativeModeTabContentsEvent event) {

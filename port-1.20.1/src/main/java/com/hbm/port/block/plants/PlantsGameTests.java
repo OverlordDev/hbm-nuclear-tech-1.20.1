@@ -184,7 +184,7 @@ public final class PlantsGameTests {
         }
         h.assertTrue(block("mush") instanceof IPlantable p && p.getPlantType(level, abs) == PlantType.CAVE
                 && p.getPlant(level, abs) == block("mush").defaultBlockState(), "mush plantable");
-        h.assertTrue(!PlantsRegistration.MYCELIUM.get(), "mycelium config default");
+        h.assertTrue(!com.hbm.port.config.HbmConfig.enableMyceliumSpread(), "mycelium config default");
         h.succeed();
     }
 
