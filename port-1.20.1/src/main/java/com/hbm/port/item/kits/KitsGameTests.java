@@ -1007,12 +1007,12 @@ public class KitsGameTests {
 
     @GameTest(template = TEMPLATE, batch = "kits1")
     public static void bobmazonCatalogRestoredOffersAndPurchases(GameTestHelper helper) {
-        if (BobmazonOffers.STANDARD.size() != 34 || BobmazonOffers.SPECIAL.size() != 53
-                || BobmazonOffers.STANDARD_SKIPPED.size() != 0 || BobmazonOffers.SPECIAL_SKIPPED.size() != 2
+        if (BobmazonOffers.STANDARD.size() != 34 || BobmazonOffers.SPECIAL.size() != 55
+                || BobmazonOffers.STANDARD_SKIPPED.size() != 0 || !BobmazonOffers.SPECIAL_SKIPPED.isEmpty()
                 || BobmazonOffers.originalCount(BobmazonOffers.CatalogKind.STANDARD) != 34
                 || BobmazonOffers.originalCount(BobmazonOffers.CatalogKind.SPECIAL) != 55
                 || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) != 11
-                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 17) {
+                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 18) {
             helper.fail("Bobmazon counts/pages/skips wrong"); return;
         }
         int stdCaps = 0, spCaps = 0, stdSteel = 0, spSteel = 0, spHidden = 0, spSingle = 0;
@@ -1032,7 +1032,7 @@ public class KitsGameTests {
             if (offer.requirement() == BobmazonOffers.Requirement.HIDDEN) spHidden++;
             if (offer.count() == 1) spSingle++;
         }
-        if (stdCaps != 1496 || spCaps != 527 || stdSteel != 6 || spSteel != 41 || spHidden != 12 || spSingle != 33) {
+        if (stdCaps != 1496 || spCaps != 623 || stdSteel != 6 || spSteel != 41 || spHidden != 14 || spSingle != 35) {
             helper.fail("Bobmazon derived stats wrong: " + stdCaps + "/" + spCaps + " caps, " + stdSteel + "/"
                     + spSteel + " steel, " + spHidden + " hidden, " + spSingle + " single"); return;
         }
@@ -1059,9 +1059,9 @@ public class KitsGameTests {
         }
         for (var crate : snackCrates) crate.discard();
         snacksBuyer.discard();
-        // Restored hidden kit offers: Fusion Man (source 51, retained index 51) and Nut Bucket (source 53, index 52).
-        for (int[] row : new int[][]{{51, 64, 1}, {52, 64, 1}, {37, 10, 1}}) {
-            int retained = row[0] == 53 ? 52 : row[0];
+        // Restored hidden kit offers: Fusion Man (51), Maid's (52), Nut Bucket (53), Frenchie's (54), sat_laser (37).
+        for (int[] row : new int[][]{{51, 64, 1}, {52, 64, 1}, {53, 64, 1}, {54, 32, 1}, {37, 10, 1}}) {
+            int retained = row[0];
             BobmazonOffers.Offer offer = BobmazonOffers.SPECIAL.get(retained);
             Player buyer = helper.makeMockSurvivalPlayer();
             buyer.getInventory().clearContent();
@@ -1162,11 +1162,11 @@ public class KitsGameTests {
                 }
             }
         } catch (IOException e) { helper.fail("Recipe JSON read failed: " + e); return; }
-        // Assembly: ass_chopper appended and loaded; counts 547/544/477 -> 548/545/478.
+        // Assembly: ass_chopper appended and loaded; combined counts 558/555/478.
         var assembly = AssemblyRecipes.all(helper.getLevel());
         AssemblyRecipe chopper = assembly.stream().filter(r -> r.getId().toString().equals("hbm:assembly/ass_chopper"))
                 .findFirst().orElse(null);
-        if (assembly.size() != 548 || chopper == null || chopper.inputCount() != 5
+        if (assembly.size() != 558 || chopper == null || chopper.inputCount() != 5
                 || !chopper.output().is(item("spawn_chopper")) || chopper.duration() != 1200
                 || chopper.power() != 100 || !chopper.input(0).test(stack("plate_cast_combine_steel"))
                 || chopper.count(0) != 24 || !chopper.input(1).test(stack("plate_steel")) || chopper.count(1) != 32
@@ -1178,7 +1178,7 @@ public class KitsGameTests {
         for (int i = 0; i < available.size(); i++) {
             if (available.get(i).getId().toString().endsWith("assembly/plate_copper")) copper = i;
         }
-        if (available.size() != 545 || copper != 478) {
+        if (available.size() != 555 || copper != 478) {
             helper.fail("Assembly available/index wrong: " + available.size() + "/" + copper); return;
         }
         // Anvil: wings_limp construction (tier 2) and wings_murk smithing (tier 1916169).
@@ -1200,10 +1200,11 @@ public class KitsGameTests {
                 || !murkRecipe.matches(stack("wings_limp"), stack("particle_tachyon"))) {
             helper.fail("wings_murk anvil smithing wrong"); return;
         }
-        // Crate RED pool now resolves ntm_dirt.
-        if (CrateLoot.RED.pool().size() != 10
-                || CrateLoot.RED.pool().stream().noneMatch(s -> s.is(item("ntm_dirt")))) {
-            helper.fail("CrateLoot.RED does not contain the restored ntm_dirt entry"); return;
+        // Crate RED pool now resolves all 14 entries (kits1 ntm_dirt + weapons1 guns/equestrian rounds).
+        if (CrateLoot.RED.pool().size() != 14
+                || CrateLoot.RED.pool().stream().noneMatch(s -> s.is(item("ntm_dirt")))
+                || CrateLoot.RED.pool().stream().noneMatch(s -> s.is(item("gun_autoshotgun_sexy")))) {
+            helper.fail("CrateLoot.RED does not contain the restored entries"); return;
         }
         helper.succeed();
     }
@@ -1229,7 +1230,9 @@ public class KitsGameTests {
                     if (!json.has(key) || json.get(key).getAsString().isEmpty()) {
                         helper.fail("Lang " + code + " missing " + key); return;
                     }
-                    if (existing.has(key)) { helper.fail("Lang " + code + " repeats existing key " + key); return; }
+                    if (!existing.has(key) || !existing.get(key).getAsString().equals(json.get(key).getAsString())) {
+                        helper.fail("Lang " + code + " merged file does not match fragment for " + key); return;
+                    }
                 }
             } catch (IOException e) { helper.fail("Lang fragment read failed for " + code); return; }
         }
@@ -1310,7 +1313,7 @@ public class KitsGameTests {
 
     @GameTest(template = TEMPLATE, batch = "kits1")
     public static void stillBlockedItemsAndPreciseReasons(GameTestHelper helper) {
-        for (String id : new String[]{"t45_kit", "gun_m2", "gun_autoshotgun", "gun_minigun_lacunae",
+        for (String id : new String[]{"t45_kit",
                 "missile_emp_strong", "missile_anti_ballistic", "missile_stealth", "missile_shuttle",
                 "cell_anti_schrabidium", "blades_desh", "chlorophyte_pickaxe", "ingot_meteorite_forged",
                 "plate_rubber", "diamond_gavel", "lead_gavel", "balefire_and_steel", "page_of_1",
@@ -1319,11 +1322,8 @@ public class KitsGameTests {
                 helper.fail("Still-blocked item unexpectedly registered: hbm:" + id); return;
             }
         }
-        var skipped = BobmazonOffers.SPECIAL_SKIPPED;
-        if (skipped.size() != 2 || skipped.get(0).sourceIndex() != 52 || skipped.get(1).sourceIndex() != 54
-                || !skipped.get(0).reason().contains("gun_m2") || !skipped.get(0).reason().contains("gun_autoshotgun")
-                || !skipped.get(1).reason().contains("gun_minigun_lacunae")) {
-            helper.fail("Bobmazon skipped reasons are not precise"); return;
+        if (!BobmazonOffers.SPECIAL_SKIPPED.isEmpty()) {
+            helper.fail("No Bobmazon offer should stay skipped after weapons1"); return;
         }
         // The two item-colour MagicRecipes whose outputs are missing stay absent; the 3 expressible ones exist.
         if (MagicBookRecipes.all().stream().anyMatch(r -> r.output().equals("hbm:balefire_and_steel")

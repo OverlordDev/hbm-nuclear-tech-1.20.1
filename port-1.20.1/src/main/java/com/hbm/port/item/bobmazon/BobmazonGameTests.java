@@ -108,7 +108,7 @@ public class BobmazonGameTests {
             new Expect("hbm:ingot_pu239", 16, BobmazonOffers.Requirement.STEEL, 1, 0, 16),
             // loot2: ammo container, gun oil, repair kit, loot crates, chainsteel, brittle spade.
             new Expect("hbm:ammo_container", 16, BobmazonOffers.Requirement.STEEL, 5, 0, 17),
-            // kits1: every special offer except 52 (Maid's Cleaning Utensils) and 54 (Frenchie's Reward).
+            // kits1 + weapons1: all 55 special offers, including source 52 Maid's and source 54 Frenchie's kits.
             new Expect("hbm:nuke_starter_kit", 1, BobmazonOffers.Requirement.STEEL, 5, 0, 18),
             new Expect("hbm:nuke_advanced_kit", 1, BobmazonOffers.Requirement.STEEL, 5, 0, 19),
             new Expect("hbm:nuke_commercially_kit", 1, BobmazonOffers.Requirement.STEEL, 5, 0, 20),
@@ -143,7 +143,9 @@ public class BobmazonGameTests {
             new Expect("hbm:ntm_dirt", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 49),
             new Expect("hbm:euphemium_kit", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 50),
             new Expect("hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 51),
-            new Expect("hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 53)};
+            new Expect("hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 52),
+            new Expect("hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 53),
+            new Expect("hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 32, 0, 54)};
 
     @GameTest(template = "empty")
     public static void catalogAndCrateAreRegistered(GameTestHelper helper) {
@@ -199,7 +201,7 @@ public class BobmazonGameTests {
             helper.fail("The original 34 standard / 55 special offer counts are not preserved"); return;
         }
         if (BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) != 11
-                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 17) {
+                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 18) {
             helper.fail("The page counts do not follow the original (size - 1) / 3 formula"); return;
         }
         for (int i = 0; i < BobmazonOffers.STANDARD.size(); i++) {
@@ -226,7 +228,9 @@ public class BobmazonGameTests {
                 || !BobmazonOffers.SPECIAL.get(18).itemId().equals("hbm:nuke_starter_kit")
                 || !BobmazonOffers.SPECIAL.get(33).itemId().equals("hbm:loot_15")
                 || !BobmazonOffers.SPECIAL.get(51).itemId().equals("hbm:kit_custom")
-                || !BobmazonOffers.SPECIAL.get(52).itemId().equals("hbm:kit_custom")) {
+                || !BobmazonOffers.SPECIAL.get(52).itemId().equals("hbm:kit_custom")
+                || !BobmazonOffers.SPECIAL.get(53).variant().equals("nut_bucket")
+                || !BobmazonOffers.SPECIAL.get(54).variant().equals("frenchie_kit")) {
             helper.fail("The retained special offers are not in the original relative order"); return;
         }
         if (BobmazonOffers.STANDARD.get(10).ratingBar() != 35 || BobmazonOffers.STANDARD.get(9).ratingBar() != -1
@@ -392,8 +396,8 @@ public class BobmazonGameTests {
             helper.fail("The standard page was not clamped to the last page"); return;
         }
         CatalogItem.setPage(stack, BobmazonOffers.CatalogKind.SPECIAL, 99);
-        if (CatalogItem.getPage(stack, BobmazonOffers.CatalogKind.SPECIAL) != 17) {
-            helper.fail("The special page was not clamped to 17"); return;
+        if (CatalogItem.getPage(stack, BobmazonOffers.CatalogKind.SPECIAL) != 18) {
+            helper.fail("The special page was not clamped to 18"); return;
         }
         CatalogItem.setPage(stack, BobmazonOffers.CatalogKind.SPECIAL, -3);
         if (CatalogItem.getPage(stack, BobmazonOffers.CatalogKind.SPECIAL) != 0) {
@@ -427,12 +431,12 @@ public class BobmazonGameTests {
         }
         for (BobmazonOffers.Skipped skipped : BobmazonOffers.STANDARD_SKIPPED) standardSkipped += skipped.offers();
         for (BobmazonOffers.Skipped skipped : BobmazonOffers.SPECIAL_SKIPPED) specialSkipped += skipped.offers();
-        if (standard != 34 || special != 53 || standardSkipped != 0 || specialSkipped != 2
+        if (standard != 34 || special != 55 || standardSkipped != 0 || specialSkipped != 0
                 || standard + standardSkipped != 34 || special + specialSkipped != 55) {
             helper.fail("Catalog count table is " + standard + "+" + standardSkipped + " standard and "
                     + special + "+" + specialSkipped + " special"); return;
         }
-        if (standardCaps != 1496 || specialCaps != 527 || standardSteel != 6 || specialSteel != 41 || specialHidden != 12) {
+        if (standardCaps != 1496 || specialCaps != 623 || standardSteel != 6 || specialSteel != 41 || specialHidden != 14) {
             helper.fail("Catalog cost/requirement table is " + standardCaps + "/" + specialCaps
                     + " caps, " + standardSteel + "/" + specialSteel + " steel, " + specialHidden + " hidden"); return;
         }
@@ -440,7 +444,7 @@ public class BobmazonGameTests {
         for (BobmazonOffers.Offer offer : BobmazonOffers.offers(BobmazonOffers.CatalogKind.SPECIAL)) {
             if (offer.count() == 1) oneStack++;
         }
-        if (oneStack != 33) { helper.fail("Special single-item offers are not 33"); return; }
+        if (oneStack != 35) { helper.fail("Special single-item offers are not 35"); return; }
         helper.succeed();
     }
 

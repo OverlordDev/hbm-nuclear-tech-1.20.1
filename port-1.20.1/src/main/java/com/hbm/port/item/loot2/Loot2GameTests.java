@@ -790,14 +790,14 @@ public class Loot2GameTests {
 
     @GameTest(template = "empty", batch = "loot2")
     public static void bobmazonRestoredOffersAndCounts(GameTestHelper helper) {
-        if (BobmazonOffers.STANDARD.size() != 34 || BobmazonOffers.SPECIAL.size() != 53
+        if (BobmazonOffers.STANDARD.size() != 34 || BobmazonOffers.SPECIAL.size() != 55
                 || BobmazonOffers.originalCount(BobmazonOffers.CatalogKind.STANDARD) != 34
                 || BobmazonOffers.originalCount(BobmazonOffers.CatalogKind.SPECIAL) != 55
                 || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) != 11
-                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 17) {
+                || BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) != 18) {
             helper.fail("Bobmazon counts/pages changed"); return;
         }
-        if (BobmazonOffers.STANDARD_SKIPPED.size() != 0 || BobmazonOffers.SPECIAL_SKIPPED.size() != 2) {
+        if (BobmazonOffers.STANDARD_SKIPPED.size() != 0 || !BobmazonOffers.SPECIAL_SKIPPED.isEmpty()) {
             helper.fail("Bobmazon skipped table sizes changed"); return;
         }
         Object[][] standard = {{3, "hbm:gun_kit_1", 1, BobmazonOffers.Requirement.ASSEMBLY, 16, 0, 3},
@@ -855,7 +855,9 @@ public class Loot2GameTests {
                 {49, "hbm:ntm_dirt", 1, BobmazonOffers.Requirement.HIDDEN, 16, 0, 49},
                 {50, "hbm:euphemium_kit", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 50},
                 {51, "hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 51},
-                {52, "hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 53}};
+                {52, "hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 52},
+                {53, "hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 64, 0, 53},
+                {54, "hbm:kit_custom", 1, BobmazonOffers.Requirement.HIDDEN, 32, 0, 54}};
         for (Object[] row : special) {
             BobmazonOffers.Offer offer = BobmazonOffers.SPECIAL.get((int) row[0]);
             if (!offer.itemId().equals(row[1]) || offer.count() != (int) row[2] || offer.requirement() != row[3]
@@ -873,7 +875,7 @@ public class Loot2GameTests {
                 || KitCustomItem.getColor(fusion, 1) != 0xFF00FF || KitCustomItem.getColor(fusion, 2) != 0x800080) {
             helper.fail("Fusion Man kit payload changed"); return;
         }
-        ItemStack nut = BobmazonOffers.SPECIAL.get(52).stack();
+        ItemStack nut = BobmazonOffers.SPECIAL.get(53).stack();
         if (!nut.is(KitRegistration.KIT_CUSTOM.get()) || KitCustomItem.readStacks(nut).size() != 4
                 || !"The Nut Bucket".equals(nut.getHoverName().getString())) {
             helper.fail("The Nut Bucket kit payload changed"); return;
@@ -894,7 +896,7 @@ public class Loot2GameTests {
             if (offer.requirement() == BobmazonOffers.Requirement.HIDDEN) hidden++;
             if (offer.count() == 1) single++;
         }
-        if (capsS != 1496 || capsP != 527 || steelS != 6 || steelP != 41 || hidden != 12 || single != 33) {
+        if (capsS != 1496 || capsP != 623 || steelS != 6 || steelP != 41 || hidden != 14 || single != 35) {
             helper.fail("Bobmazon derived table changed: " + capsS + "/" + capsP + " caps " + steelS + "/" + steelP
                     + " steel " + hidden + " hidden " + single + " single"); return;
         }
@@ -1137,9 +1139,8 @@ public class Loot2GameTests {
             skippedIds.add(skipped.item());
             if (skipped.reason().isEmpty()) { helper.fail("Special skipped offer lacks a reason"); return; }
         }
-        if (skippedIds.size() != 2 || !skippedIds.contains("Maid's Cleaning Utensils kit")
-                || !skippedIds.contains("Frenchie's Reward kit")) {
-            helper.fail("Expected only the two gun-blocked Bobmazon kits to stay skipped, got " + skippedIds); return;
+        if (!skippedIds.isEmpty()) {
+            helper.fail("No Bobmazon offer should stay skipped after weapons1, got " + skippedIds); return;
         }
         if (!helper.getLevel().getRecipeManager().byKey(new ResourceLocation("hbm", "rod_of_discord")).isEmpty()) {
             helper.fail("rod_of_discord must stay a book-GUI recipe, not a crafting-table recipe"); return;

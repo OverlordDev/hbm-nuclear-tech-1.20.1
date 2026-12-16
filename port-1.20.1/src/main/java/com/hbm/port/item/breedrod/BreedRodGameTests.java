@@ -707,7 +707,7 @@ public class BreedRodGameTests {
             if (skipped.sourceIndex() == 53) nutBucket = skipped;
         }
         check(h, nutBucket == null, "Bobmazon special source index 53 is now restored by kits1");
-        check(h, BobmazonOffers.SPECIAL_SKIPPED.size() == 2
+        check(h, BobmazonOffers.SPECIAL_SKIPPED.isEmpty()
                         && BobmazonOffers.SPECIAL.stream().anyMatch(o -> o.sourceIndex() == 53
                         && o.itemId().equals("hbm:kit_custom") && o.variant().equals("nut_bucket")),
                 "Bobmazon 53 Nut Bucket offer is not the restored kit_custom offer");

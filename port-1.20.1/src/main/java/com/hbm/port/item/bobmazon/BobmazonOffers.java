@@ -58,6 +58,10 @@ public final class BobmazonOffers {
                 return fusionManStack();
             } else if ("nut_bucket".equals(this.variant)) {
                 return nutBucketStack();
+            } else if ("maid_kit".equals(this.variant)) {
+                return maidKitStack();
+            } else if ("frenchie_kit".equals(this.variant)) {
+                return frenchieKitStack();
             }
             return stack;
         }
@@ -127,11 +131,10 @@ public final class BobmazonOffers {
     public static final List<Skipped> STANDARD_SKIPPED = List.of();
 
     /**
-     * All original special offers except source indices 52 ("Maid's Cleaning Utensils") and 54
-     * ("Frenchie's Reward"), whose `ItemKitCustom`/`ItemKitNBT` contents depend on unported guns
-     * ({@code gun_m2}, {@code gun_autoshotgun}, {@code gun_minigun_lacunae}). The RPA armor set
-     * used by Frenchie's Reward is present in the port. 53 retained offers + 2 skipped = 55
-     * original entries.
+     * All 55 original special offers, including source 52 ("Maid's Cleaning Utensils") and 54
+     * ("Frenchie's Reward") whose {@code ItemKitCustom}/{@code ItemKitNBT} contents are now fully
+     * available after the weapons1 slice ({@code gun_m2}, {@code gun_autoshotgun},
+     * {@code gun_minigun_lacunae}). No special offer is skipped.
      */
     public static final List<Offer> SPECIAL = List.of(
             offer("minecraft:iron_ingot", 64, Requirement.STEEL, 1, 0, 0),
@@ -186,13 +189,11 @@ public final class BobmazonOffers {
             offer("hbm:ntm_dirt", 1, Requirement.HIDDEN, 16, 0, 49),
             offer("hbm:euphemium_kit", 1, Requirement.HIDDEN, 64, 0, 50),
             offer("hbm:kit_custom", 1, Requirement.HIDDEN, 64, 0, 51, "fusion_man"),
-            offer("hbm:kit_custom", 1, Requirement.HIDDEN, 64, 0, 53, "nut_bucket"));
+            offer("hbm:kit_custom", 1, Requirement.HIDDEN, 64, 0, 52, "maid_kit"),
+            offer("hbm:kit_custom", 1, Requirement.HIDDEN, 64, 0, 53, "nut_bucket"),
+            offer("hbm:kit_custom", 1, Requirement.HIDDEN, 32, 0, 54, "frenchie_kit"));
 
-    public static final List<Skipped> SPECIAL_SKIPPED = List.of(
-            new Skipped(52, "Maid's Cleaning Utensils kit", 1,
-                    "ItemKitCustom depends on unported guns gun_m2 and gun_autoshotgun"),
-            new Skipped(54, "Frenchie's Reward kit", 1,
-                    "ItemKitNBT depends on the unported gun gun_minigun_lacunae"));
+    public static final List<Skipped> SPECIAL_SKIPPED = List.of();
 
     private BobmazonOffers() { }
 
@@ -232,6 +233,27 @@ public final class BobmazonOffers {
                 stack("substation", 4), stack("red_connector", 64), stack("wiring_red_copper", 1),
                 stack("machine_chungus", 3), stack("template_folder", 1),
                 new ItemStack(Items.PAPER, 64), new ItemStack(Items.INK_SAC, 64));
+    }
+
+    /** The original "Maid's Cleaning Utensils" {@code ItemKitCustom.create(...)} payload. */
+    public static ItemStack maidKitStack() {
+        return KitCustomItem.createCustom("Maid's Cleaning Utensils", "For the hard to reach spots",
+                0x00FF00, 0x008000,
+                stack("gun_m2", 1),
+                stack("ammo_bmg50_du", 64), stack("ammo_bmg50_du", 64), stack("ammo_bmg50_du", 64),
+                stack("ammo_bmg50_du", 64), stack("ammo_bmg50_du", 64),
+                stack("gun_autoshotgun", 1),
+                stack("ammo_g12_magnum", 64), stack("ammo_g12_magnum", 64), stack("ammo_g12_magnum", 64),
+                stack("ammo_g12_explosive", 64), stack("ammo_g12_explosive", 64));
+    }
+
+    /** The original "Frenchie's Reward" {@code ItemKitNBT.create(...)} payload. */
+    public static ItemStack frenchieKitStack() {
+        return KitCustomItem.withDisplayName(KitCustomItem.createNbt(
+                stack("rpa_helmet", 1), stack("rpa_plate", 1), stack("rpa_legs", 1), stack("rpa_boots", 1),
+                stack("gun_minigun_lacunae", 1),
+                stack("ammo_capacitor_overcharge", 64), stack("ammo_capacitor_overcharge", 64),
+                stack("ammo_capacitor_overcharge", 64)), "Frenchie's Reward");
     }
 
     /** The original "The Nut Bucket" {@code ItemKitNBT.create(...)} payload. */
