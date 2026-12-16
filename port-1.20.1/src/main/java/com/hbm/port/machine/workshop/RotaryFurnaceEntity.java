@@ -4,7 +4,10 @@ import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.fluid.HbmFluidTank;
+import com.hbm.port.pollution.PollutionSources;
+import com.hbm.port.pollution.TileEntityMachinePolluting;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
 import com.hbm.port.module.ModuleBurnTime;
@@ -24,7 +27,6 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 /**
@@ -38,12 +40,16 @@ import net.minecraft.world.level.block.state.BlockState;
  * {@code MaterialStack}: a material and an amount in material units, capped at
  * {@code MaterialShapes.BLOCK.q(16) = 10,368}.</p>
  *
- * <p>Not ported, documented in {@code merge/workshops/NOTES.md}: pollution and the smoke tank,
+ * <p>The original {@code super(5, 50)} smoke buffer is ported (pollution2 slice): while
+ * progressing with burn time left, {@code pollute(SOOT, SOOT_PER_SECOND / 10)} fills the 50 mB
+ * smoke tank and the {@code smoke} tank joins the sending tanks for a ducted smokestack.</p>
+ *
+ * <p>Not ported, documented in {@code merge/workshops/NOTES.md}:
  * {@code CrucibleUtil} pouring and the foundry particle packet (the port has no crucible acceptor,
  * so the output buffer never empties and blocks at {@code maxOutput}, exactly like a furnace whose
  * casting target is full), the configurable burn module and the client particles/animation.</p>
  */
-public class RotaryFurnaceEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
+public class RotaryFurnaceEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
     /** {@code super(5, 50)}. */
     public static final int INVENTORY_SIZE = 5;
     /** {@code new FluidTank(Fluids.NONE, 16_000)}, {@code STEAM 12_000}, {@code SPENTSTEAM 120}. */
@@ -130,14 +136,14 @@ public class RotaryFurnaceEntity extends BlockEntity implements WorldlyContainer
     };
 
     public RotaryFurnaceEntity(BlockPos pos, BlockState state) {
-        super(WorkshopRegistration.ROTARY_FURNACE_ENTITY.get(), pos, state);
+        super(WorkshopRegistration.ROTARY_FURNACE_ENTITY.get(), pos, state, 50);
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, RotaryFurnaceEntity furnace) {
         furnace.tick();
     }
 
-    /** {@code TileEntityMachineRotaryFurnace.updateEntity}, server side, minus pollution/pouring. */
+    /** {@code TileEntityMachineRotaryFurnace.updateEntity}, server side, minus pouring. */
     public void tick() {
         if (this.level == null || this.level.isClientSide) return;
         this.loaded = true;
@@ -180,7 +186,10 @@ public class RotaryFurnaceEntity extends BlockEntity implements WorldlyContainer
                     this.setChanged();
                 }
 
-                if (this.burnTime > 0) this.burnTime--;
+                if (this.burnTime > 0) {
+                    this.pollute(PollutionType.SOOT, PollutionSources.ROTARY_FURNACE_SOOT);
+                    this.burnTime--;
+                }
 
             } else {
                 this.progress = 0;
@@ -310,8 +319,8 @@ public class RotaryFurnaceEntity extends BlockEntity implements WorldlyContainer
 
     /// FLUID NETWORKS ///
 
-    @Override public HbmFluidTank[] getAllTanks() { return new HbmFluidTank[]{this.tanks[0], this.tanks[1], this.tanks[2]}; }
-    @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[]{this.tanks[2]}; }
+    @Override public HbmFluidTank[] getAllTanks() { return new HbmFluidTank[]{this.tanks[0], this.tanks[1], this.tanks[2], this.smoke}; }
+    @Override public HbmFluidTank[] getSendingTanks() { return new HbmFluidTank[]{this.tanks[2], this.smoke}; }
     @Override public HbmFluidTank[] getReceivingTanks() { return new HbmFluidTank[]{this.tanks[0], this.tanks[1]}; }
 
     @Override public boolean isLoaded() { return this.loaded && !this.isRemoved() && this.level != null; }

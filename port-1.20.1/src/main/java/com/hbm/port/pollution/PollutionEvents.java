@@ -3,9 +3,12 @@ package com.hbm.port.pollution;
 import com.hbm.port.HbmPort;
 import com.hbm.port.config.HbmConfig;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.event.entity.EntityJoinLevelEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
+import net.minecraftforge.event.level.BlockEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -43,6 +46,30 @@ public final class PollutionEvents {
         LivingEntity entity = event.getEntity();
         if (entity.level().isClientSide || entity.tickCount % 60 != 0) return;
         PollutionHandler.applyEntityEffects(entity);
+    }
+
+    /** {@code PollutionHandler.decorateMob} (the original {@code LivingSpawnEvent} hook). */
+    @SubscribeEvent
+    public static void onEntityJoin(EntityJoinLevelEvent event) {
+        if (!HbmConfig.enablePollution()) return;
+        if (event.getLevel().isClientSide()) return;
+        if (event.getEntity() instanceof LivingEntity living) PollutionHandler.decorateMob(living);
+    }
+
+    /** {@code ModEventHandler.onBlockBreak}'s lead-from-blocks half. */
+    @SubscribeEvent
+    public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
+        PollutionHandler.applyLeadFromBlock(player, event.getPos().getX(), event.getPos().getY(), event.getPos().getZ());
+    }
+
+    /** The pollution slice of the original per-tick perma-sync packet (to the player only). */
+    @SubscribeEvent
+    public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (!(event.player instanceof ServerPlayer player)) return;
+        if (!PollutionSyncNetwork.isRegistered()) return;
+        PollutionSyncNetwork.send(player, PollutionHandler.pollutionAt(player));
     }
 
     @SubscribeEvent

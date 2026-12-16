@@ -407,8 +407,9 @@ public class RefineryGameTests {
                 helper.fail("Tank " + i + " does not use the original " + prefixes[i] + " NBT keys"); return;
             }
         }
-        if (saved.contains("exploded") || saved.contains("onFire")) {
-            helper.fail("The refinery wrote NBT keys of the unported overpressure system"); return;
+        if (!saved.contains("exploded") || !saved.contains("onFire")
+                || saved.getBoolean("exploded") || saved.getBoolean("onFire")) {
+            helper.fail("The refinery does not write its exploded/onFire keys (false before any explosion)"); return;
         }
 
         RefineryEntity loaded = new RefineryEntity(BlockPos.ZERO, RefineryRegistration.MACHINE_REFINERY.get().defaultBlockState());

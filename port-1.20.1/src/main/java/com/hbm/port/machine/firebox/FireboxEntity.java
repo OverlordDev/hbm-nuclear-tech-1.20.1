@@ -1,7 +1,11 @@
 package com.hbm.port.machine.firebox;
 
 import com.hbm.port.api.tile.IHeatSource;
+import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.IFluidStandardSender;
 import com.hbm.port.api.fluid.trait.PollutionType;
+import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.machine.ShortSync;
 import com.hbm.port.machine.ashpit.AshType;
 import com.hbm.port.machine.ashpit.AshpitEntity;
@@ -38,14 +42,16 @@ import net.minecraftforge.items.IItemHandlerModifiable;
 import net.minecraftforge.items.wrapper.SidedInvWrapper;
 
 /**
- * Port of {@code TileEntityFireboxBase} + {@code TileEntityHeaterFirebox}. The smoke port,
- * muffler/sound and the rest of the original base class are not ported; the ash transfer to an
+ * Port of {@code TileEntityFireboxBase} + {@code TileEntityHeaterFirebox}. The muffler/sound
+ * and the rest of the original base class are not ported; the smoke tanks are sent to the fluid
+ * network ({@code getSendingTanks} + horizontal smoke-only {@code canConnect}, pollution2
+ * slice); the ash transfer to an
  * ash pit below (including {@code getAshFromFuel}) is. The pollution buffer is the ported
  * {@code TileEntityMachinePolluting} base with the original 50 mB smoke tanks and
  * {@code SOOT_PER_SECOND * 3} per 20 ticks. Everything else (burn module, heat production and
  * decay, slots) follows the original code.
  */
-public class FireboxEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IHeatSource {
+public class FireboxEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IHeatSource, IFluidStandardSender {
     public static final int SLOT_FUEL_A = 0;
     public static final int SLOT_FUEL_B = 1;
     public static final int BASE_HEAT = 100;
@@ -158,6 +164,18 @@ public class FireboxEntity extends TileEntityMachinePolluting implements Worldly
     /** {@code TileEntityFireboxBase}'s {@code pollute(SOOT, SOOT_PER_SECOND * 3)} hook. */
     public void emitPollution() {
         this.pollute(PollutionType.SOOT, PollutionSources.FIREBOX_SOOT);
+    }
+
+    /** {@code TileEntityFireboxBase.getSendingTanks}: the three smoke buffers. */
+    @Override public HbmFluidTank[] getSendingTanks() { return this.getSmokeTanks(); }
+
+    /** {@code TileEntityFireboxBase.getAllTanks}: the original returns no tanks here. */
+    @Override public HbmFluidTank[] getAllTanks() { return HbmFluidTank.EMPTY_ARRAY; }
+
+    /** {@code TileEntityFireboxBase.canConnect}: horizontal sides only, smoke types only. */
+    @Override public boolean canConnect(HbmFluid type, Direction side) {
+        return side != null && side.getAxis().isHorizontal()
+                && (type == HbmFluids.SMOKE || type == HbmFluids.SMOKE_LEADED || type == HbmFluids.SMOKE_POISON);
     }
 
     /** Opens the GUI counter of the original; only the server menu changes it. */

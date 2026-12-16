@@ -21,6 +21,10 @@ public final class PollutionSources {
     public static final float ELECTRIC_FURNACE_SOOT = PollutionHandler.SOOT_PER_SECOND;
     /** {@code TileEntityMachineRefinery.refine}: {@code SOOT_PER_SECOND * 5} per 20 ticks. */
     public static final float REFINERY_SOOT = PollutionHandler.SOOT_PER_SECOND * 5F;
+    /** {@code TileEntityMachineRefinery} on-fire branch: {@code SOOT_PER_SECOND * 70} every 20 ticks while any tank burns. Not a {@link #SOURCES} row. */
+    public static final float REFINERY_ON_FIRE_SOOT = PollutionHandler.SOOT_PER_SECOND * 70F;
+    /** {@code TileEntityMachineRotaryFurnace}: {@code SOOT_PER_SECOND / 10} per progressing tick with burn time left, buffered in the 50 mB smoke tank. Not a {@link #SOURCES} row. */
+    public static final float ROTARY_FURNACE_SOOT = PollutionHandler.SOOT_PER_SECOND / 10F;
     /** {@code TileEntityMachinePyroOven.updateEntity}: {@code SOOT_PER_SECOND} per progressing tick, buffered in the 50 mB smoke tank. Not a {@link #SOURCES} row: that table is pinned at its seven entries. */
     public static final float PYRO_OVEN_SOOT = PollutionHandler.SOOT_PER_SECOND;
     /** {@code TileEntityMachineCoker.updateEntity}: {@code SOOT_PER_SECOND * 5} every 5 ticks while running. Not a {@link #SOURCES} row. */
