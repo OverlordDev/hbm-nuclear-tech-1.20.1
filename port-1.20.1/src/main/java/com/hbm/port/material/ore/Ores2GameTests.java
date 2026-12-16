@@ -403,8 +403,19 @@ public class Ores2GameTests {
                 return;
             }
         }
-        if (helper.getLevel().getRecipeManager().byKey(id("chunk_rare_from_ore_meteor_rareearth")).isPresent()) {
-            helper.fail("ore_meteor_rareearth invented a chunk_ore smelting output");
+        // SmeltingRecipes line 50: ore_meteor RAREEARTH smelts to 16 chunk_rare at
+        // 10 XP (ported by the oreproc2 slice once chunk_rare exists).
+        Recipe<?> rareearthSmelt = helper.getLevel().getRecipeManager()
+                .byKey(id("chunk_rare_from_ore_meteor_rareearth")).orElse(null);
+        if (!(rareearthSmelt instanceof SmeltingRecipe rareSmelt)
+                || Math.abs(rareSmelt.getExperience() - 10.0F) > EPSILON || rareSmelt.getCookingTime() != 200
+                || !rareSmelt.getResultItem(helper.getLevel().registryAccess())
+                        .is(net.minecraft.core.registries.BuiltInRegistries.ITEM
+                                .get(new net.minecraft.resources.ResourceLocation("hbm", "chunk_rare")))
+                || rareSmelt.getResultItem(helper.getLevel().registryAccess()).getCount() != 16
+                || !rareSmelt.getIngredients().get(0)
+                        .test(new ItemStack(Ores2Registration.block("ore_meteor_rareearth").asItem()))) {
+            helper.fail("ore_meteor_rareearth smelting does not keep the original values");
             return;
         }
         helper.succeed();

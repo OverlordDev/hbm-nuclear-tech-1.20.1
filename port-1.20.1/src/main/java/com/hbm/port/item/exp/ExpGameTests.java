@@ -256,9 +256,9 @@ public class ExpGameTests {
                 helper.fail(ported + " is missing (ported by recipes2b)"); return;
             }
         }
-        if (FusionForgeRecipes.all().size() != 48
+        if (FusionForgeRecipes.all().size() != 51
                 || FusionForgeRecipes.inGroup(FusionForgeRecipes.GROUP_PLATES).size() != 11) {
-            helper.fail("Plasma forge table/group counts are not 48/11"); return;
+            helper.fail("Plasma forge table/group counts are not 51/11"); return;
         }
         helper.succeed();
     }

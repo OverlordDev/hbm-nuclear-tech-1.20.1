@@ -91,21 +91,24 @@ public class SilexGameTests {
         // batch then registered fallout, powder_boron, ingot_australium and crystal_schraranium,
         // which the table already referenced, so coverage reached thirty-two. The fluid-table slice
         // registered DEATH, VITRIOL and REDMUD, which activates their three fluid recipes; FULLERENE
-        // still waits for powder_ash_fullerene, so coverage is thirty-five.
-        if (SilexRecipes.portedCount() != 35) {
-            helper.fail("Expected thirty-five active recipes, got " + SilexRecipes.portedCount()); return;
+        // waited for powder_ash_fullerene, so coverage was thirty-five. The oreproc2 slice registered
+        // ingot_schraranium, nugget_euphemium and ash_fullerene, which activates the schraranium
+        // ingot recipe, both schrabidium waste recipes and the FULLERENE fluid recipe: coverage is
+        // thirty-nine, with the ore_tikite row the only non-RBMK skip left.
+        if (SilexRecipes.portedCount() != 39) {
+            helper.fail("Expected thirty-nine active recipes, got " + SilexRecipes.portedCount()); return;
         }
         if (SilexRecipes.examinedCount() != 40) {
             helper.fail("Expected 40 enumerated recipes, got " + SilexRecipes.examinedCount()); return;
         }
-        if (SilexRecipes.skippedCount() != 260) {
-            helper.fail("Expected 260 skipped recipes, got " + SilexRecipes.skippedCount()); return;
+        if (SilexRecipes.skippedCount() != 256) {
+            helper.fail("Expected 256 skipped recipes, got " + SilexRecipes.skippedCount()); return;
         }
         var reasons = SilexRecipes.skippedReasons();
         if (reasons.getOrDefault("no rbmk_pellet_* items (255 original RBMK recipes)", 0) != 255) {
             helper.fail("The RBMK skip category is missing"); return;
         }
-        if (SilexRecipes.entries().size() != 35) { helper.fail("The entry list is not the thirty-five active recipes"); return; }
+        if (SilexRecipes.entries().size() != 39) { helper.fail("The entry list is not the thirty-nine active recipes"); return; }
         helper.succeed();
     }
 

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:gravel_obsidian"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:brick_obsidian"
+  },
+  "duration": 100,
+  "item_amount": 1,
+  "productivity": 0
+}

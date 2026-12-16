@@ -38,8 +38,9 @@ import net.minecraft.world.item.Items;
  * <p>The two fluid translations of the original {@code itemTranslation} are kept natively:
  * {@code UF6} behaves as the uranium ingot recipe and {@code PUF6} as the plutonium ingot recipe.
  * {@code DEATH}, {@code VITRIOL} and {@code REDMUD} are registered fluid types since the
- * fluid-table slice, so their three recipes are active; {@code FULLERENE} is registered too but its
- * recipe stays skipped because {@code powder_ash_fullerene} is not ported. All 255
+ * fluid-table slice, so their three recipes are active; the {@code FULLERENE} recipe is
+ * active since the oreproc2 slice registered {@code ash_fullerene} (the port's flattened
+ * id for the original {@code powder_ash} FULLERENE variant). All 255
  * {@code rbmk_pellet_*} recipes are skipped because the port has no RBMK pellets yet; they are
  * accounted for by {@link #SKIPPED_RBMK_RECIPES}.</p>
  */
@@ -263,7 +264,7 @@ public final class SilexRecipes {
                 new Out("nugget_co60", 2), new Out("powder_sr90_tiny", 3), new Out("powder_i131_tiny", 1),
                 new Out("powder_cs137_tiny", 3), new Out("nugget_au198", 1));
         addFluid("FULLERENE", 1000, 1000, FelWavelength.VISIBLE, "unported fluids (DEATH/VITRIOL/REDMUD/FULLERENE)",
-                new Out("powder_ash_fullerene", 1));
+                new Out("ash_fullerene", 1));
 
         // The 255 RBMK pellet recipes (51 entries x 5 damage states) are skipped: no rbmk_pellet_* item exists.
     }

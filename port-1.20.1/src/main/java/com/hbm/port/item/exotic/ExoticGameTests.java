@@ -235,7 +235,7 @@ public class ExoticGameTests {
 
     @GameTest(template = "empty", batch = "exotic1")
     public static void plasmaForgeWeldAndDfcRecipesMatchOriginal(GameTestHelper h) {
-        h.assertTrue(FusionForgeRecipes.all().size() == 48, "plasma forge total " + FusionForgeRecipes.all().size());
+        h.assertTrue(FusionForgeRecipes.all().size() == 51, "plasma forge total " + FusionForgeRecipes.all().size());
         h.assertTrue(FusionForgeRecipes.inGroup(FusionForgeRecipes.GROUP_PLATES).size() == 11, "weld group size");
         checkWeld(h, "plsm.weldzirconium", "plate_cast_zirconium", "plate_welded_zirconium", 300, 10_000L, null, 0);
         checkWeld(h, "plsm.weldtcalloy", "plate_cast_tcalloy", "plate_welded_tcalloy", 600, 1_000_000L, HbmFluids.OXYGEN, 1_000);

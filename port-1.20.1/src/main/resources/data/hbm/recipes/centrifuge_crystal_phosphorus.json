@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:crystal_phosphorus"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_fire",
+      "count": 3
+    },
+    {
+      "item": "hbm:powder_fire",
+      "count": 3
+    },
+    {
+      "item": "hbm:ingot_phosphorus",
+      "count": 2
+    },
+    {
+      "item": "minecraft:blaze_powder",
+      "count": 2
+    }
+  ]
+}

@@ -175,12 +175,12 @@ public class Recipes2bGameTests {
                         && capacitor.inputs().get(0).alternatives().get(0).is(item("plate_welded_tcalloy"))
                         && capacitor.inputs().get(0).alternatives().get(1).is(item("plate_welded_cdalloy")),
                 "icfcapacitor ANY_RESISTANTALLOY welded group is wrong");
-        pass &= check(helper, FusionForgeRecipes.all().size() == 48
+        pass &= check(helper, FusionForgeRecipes.all().size() == 51
                         && FusionForgeRecipes.inGroup(FusionForgeRecipes.GROUP_PLATES).size() == 11,
-                "plasma forge counts are not 48/11: " + FusionForgeRecipes.all().size());
-        for (String absent : new String[]{"plsm.plateeuphemium", "plsm.schrabhammer", "ass.fensusan"}) {
-            pass &= check(helper, FusionForgeRecipes.byName(absent) == null,
-                    absent + " must stay absent (missing ingot_euphemium / schrabidium_hammer / ingot_u238m2)");
+                "plasma forge counts are not 51/11: " + FusionForgeRecipes.all().size());
+        for (String present : new String[]{"plsm.plateeuphemium", "plsm.schrabhammer", "ass.fensusan"}) {
+            pass &= check(helper, FusionForgeRecipes.byName(present) != null,
+                    present + " must be present since the oreproc2 slice");
         }
         if (pass) helper.succeed();
     }
@@ -355,8 +355,8 @@ public class Recipes2bGameTests {
                 && quartz.duration() == 20 && quartz.itemAmount() == 1
                 && Float.compare(quartz.productivity(), 0F) == 0, "crystallizer quartz_sand values are wrong");
         pass &= check(helper, helper.getLevel().getRecipeManager()
-                        .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() == 227,
-                "crystallizer count is not 227 (base + quartz_sand + bedrock roasts)");
+                        .getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() == 283,
+                "crystallizer count is not 283 (base + quartz_sand + oreproc2 + bedrock roasts)");
         boolean passCombination = ok(helper, CombinationRecipes.count() == 47,
                 "combination count is not 47 (base + sodalite + bedrock roasts)");
         var sodalite = CombinationRecipes.find(stack("gem_sodalite"));
@@ -407,8 +407,8 @@ public class Recipes2bGameTests {
                 && deshPlate.input.size() == 3
                 && deshPlate.input.get(1).matches(stack("powder_polymer", 2))
                 && deshPlate.input.get(1).matches(stack("powder_bakelite", 2)), "desh plate recipe is wrong");
-        pass &= check(helper, com.hbm.port.machine.anvil.AnvilRecipes.getConstruction().size() == 122,
-                "anvil construction count is not 122");
+        pass &= check(helper, com.hbm.port.machine.anvil.AnvilRecipes.getConstruction().size() == 123,
+                "anvil construction count is not 123");
         if (pass) helper.succeed();
     }
 
@@ -479,22 +479,22 @@ public class Recipes2bGameTests {
                 && pile.fluidInput(0).fluid() == HbmFluids.SULFURIC_ACID && pile.fluidInput(0).amount() == 100
                 && pile.itemOutput(0).stack().is(item("billet_pu239")) && pile.itemOutput(0).stack().getCount() == 2
                 && pile.itemOutput(1).stack().is(item("billet_uranium")), "purex.pilepu239 is wrong");
-        // The HES326/327 and schrab/hes Watz rows output nugget_euphemium, which is not
-        // registered in the port, so those four rows stay absent.
-        pass &= check(helper, PurexRecipes.byName(helper.getLevel(), "purex.pwrhes326") == null
-                && PurexRecipes.byName(helper.getLevel(), "purex.watzschrab") == null,
-                "euphemium-output PUREX rows must stay absent");
+        // The HES326/327 and schrab/hes Watz rows output nugget_euphemium, registered by
+        // the oreproc2 slice, so those four rows are present now.
+        pass &= check(helper, PurexRecipes.byName(helper.getLevel(), "purex.pwrhes326") != null
+                && PurexRecipes.byName(helper.getLevel(), "purex.watzschrab") != null,
+                "euphemium-output PUREX rows must be present");
         PurexRecipe watz = PurexRecipes.byName(helper.getLevel(), "purex.watzmes");
         pass &= check(helper, watz != null && watz.duration() == 60 && watz.power() == 10_000L
                 && "autoswitch.watz".equals(watz.autoSwitch())
                 && watz.itemInput(0).ingredient().test(stack("watz_pellet_depleted_mes"))
                 && watz.fluidOutput(0).fluid() == HbmFluids.WATZ && watz.fluidOutput(0).amount() == 1_000
                 && watz.itemOutput(0).stack().getCount() == 12, "purex.watzmes is wrong");
-        pass &= check(helper, PurexRecipes.all(helper.getLevel()).size() == 42
-                && PurexRecipes.SKIPPED_NAMES.size() == 10
+        pass &= check(helper, PurexRecipes.all(helper.getLevel()).size() == 50
+                && PurexRecipes.SKIPPED_NAMES.size() == 2
                 && PurexRecipes.group(helper.getLevel(), "autoswitch.pile").size() == 4
-                && PurexRecipes.group(helper.getLevel(), "autoswitch.pwr").size() == 13
-                && PurexRecipes.group(helper.getLevel(), "autoswitch.watz").size() == 8,
+                && PurexRecipes.group(helper.getLevel(), "autoswitch.pwr").size() == 15
+                && PurexRecipes.group(helper.getLevel(), "autoswitch.watz").size() == 10,
                 "PUREX counts/groups are wrong");
         CyclotronRecipes.Result lithium = CyclotronRecipes.getOutput(stack("powder_lithium"), stack("part_lithium"));
         pass &= check(helper, lithium != null && lithium.output().is(item("powder_beryllium"))
@@ -511,7 +511,7 @@ public class Recipes2bGameTests {
     @GameTest(template = "empty", batch = "recipes2b")
     public static void bobmazonRecipes2bOffersMatchOriginal(GameTestHelper helper) {
         boolean pass = true;
-        pass &= check(helper, BobmazonOffers.STANDARD.size() == 31 && BobmazonOffers.SPECIAL.size() == 25
+        pass &= check(helper, BobmazonOffers.STANDARD.size() == 31 && BobmazonOffers.SPECIAL.size() == 26
                 && BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.STANDARD) == 10
                 && BobmazonOffers.pageCount(BobmazonOffers.CatalogKind.SPECIAL) == 8,
                 "Bobmazon counts/pages are wrong");
@@ -525,8 +525,8 @@ public class Recipes2bGameTests {
             specialCaps += offer.cost();
             pass &= check(helper, offer.item() != Items.AIR, "unresolved special offer item " + offer.itemId());
         }
-        pass &= check(helper, standardCaps == 1414 && specialCaps == 149,
-                "Bobmazon cap totals are not 1414/149: " + standardCaps + "/" + specialCaps);
+        pass &= check(helper, standardCaps == 1414 && specialCaps == 165,
+                "Bobmazon cap totals are not 1414/165: " + standardCaps + "/" + specialCaps);
         pass &= check(helper, offer(BobmazonOffers.STANDARD, "hbm:plant_flower_cd0").cost() == 64
                 && offer(BobmazonOffers.STANDARD, "hbm:plant_flower_cd0").requirement() == BobmazonOffers.Requirement.NUCLEAR
                 && offer(BobmazonOffers.STANDARD, "hbm:plant_flower_cd0").rating() == 8
@@ -541,7 +541,7 @@ public class Recipes2bGameTests {
                 && BobmazonOffers.STANDARD_SKIPPED.stream().anyMatch(s -> s.item().equals("gun_kit_1"))
                 && BobmazonOffers.STANDARD_SKIPPED.stream().anyMatch(s -> s.item().equals("matchstick"))
                 && BobmazonOffers.STANDARD_SKIPPED.stream().anyMatch(s -> s.item().equals("vending_machine:1"))
-                && BobmazonOffers.SPECIAL_SKIPPED.size() == 30,
+                && BobmazonOffers.SPECIAL_SKIPPED.size() == 29,
                 "Bobmazon skip lists are wrong");
         if (pass) helper.succeed();
     }

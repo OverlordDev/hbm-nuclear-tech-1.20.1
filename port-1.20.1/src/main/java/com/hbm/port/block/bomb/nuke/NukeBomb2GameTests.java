@@ -400,9 +400,9 @@ public class NukeBomb2GameTests {
         if (NukeCustomNuke.compute(grid).amat() != 0F) {
             helper.fail("The unported anti-matter cell must not add antimatter"); return;
         }
-        if (entries.containsKey(item("ingot_euphemium"))
-                || entries.containsKey(item("nugget_euphemium"))) {
-            helper.fail("The table claims a euphemium item that is not ported"); return;
+        if (!entries.containsKey(item("ingot_euphemium"))
+                || !entries.containsKey(item("nugget_euphemium"))) {
+            helper.fail("The euphemium items are registered (oreproc2) but missing from the table"); return;
         }
         NukeCustomNuke.Levels manual = new NukeCustomNuke.Levels(20F, 105F, 40F, 30F, 200F, 15F, 1F);
         if (manual.nukeAdj() != 115 || manual.hydroAdj() != 97 || manual.amatAdj() != 78

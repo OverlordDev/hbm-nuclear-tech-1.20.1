@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:coal_infernal"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:solid_fuel"
+  },
+  "duration": 100,
+  "item_amount": 1,
+  "productivity": 0
+}

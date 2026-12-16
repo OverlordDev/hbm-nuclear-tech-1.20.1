@@ -284,6 +284,21 @@ public final class AnvilRecipes {
                 AnvilIngredient.tag("forge:dusts/plastic", 2),
                 AnvilIngredient.tag("forge:ingots/durasteel", 1)
         }, new AnvilOutput(new ItemStack(MissingItemsRegistration.item("plate_desh"), 4))).setTier(3));
+
+        // Lines 636-648: chunk_rare recycling, tier 2 (appended last by the oreproc2 slice,
+        // now that chunk_rare is registered; chances are the original per-output rolls).
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(
+                new ItemStack(itemById("chunk_rare"))),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(itemById("fragment_boron"))),
+                        new AnvilOutput(new ItemStack(itemById("fragment_boron")), 0.5F),
+                        new AnvilOutput(new ItemStack(itemById("fragment_lanthanium")), 0.1F),
+                        new AnvilOutput(new ItemStack(itemById("fragment_cobalt"))),
+                        new AnvilOutput(new ItemStack(itemById("fragment_cobalt")), 0.5F),
+                        new AnvilOutput(new ItemStack(itemById("fragment_cerium")), 0.1F),
+                        new AnvilOutput(new ItemStack(itemById("fragment_neodymium")), 0.5F),
+                        new AnvilOutput(new ItemStack(itemById("fragment_niobium")), 0.5F)
+                }).setTier(2));
     }
 
     /**

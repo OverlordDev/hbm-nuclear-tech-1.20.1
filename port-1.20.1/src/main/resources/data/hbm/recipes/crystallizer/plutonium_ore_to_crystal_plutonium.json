@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "tag": "forge:ores/plutonium"
+  },
+  "fluid": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:crystal_plutonium"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.05
+}

@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:powder_tektite"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_meteorite_tiny",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_paleogenite_tiny",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_meteorite_tiny",
+      "count": 1
+    },
+    {
+      "item": "hbm:dust",
+      "count": 6
+    }
+  ]
+}

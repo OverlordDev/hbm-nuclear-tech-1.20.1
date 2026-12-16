@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "minecraft:coal_block"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:block_graphite"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0
+}

@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:powder_impure_osmiridium"
+  },
+  "fluid": {
+    "fluid": "SCHRABIDIC",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:crystal_osmiridium"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0
+}

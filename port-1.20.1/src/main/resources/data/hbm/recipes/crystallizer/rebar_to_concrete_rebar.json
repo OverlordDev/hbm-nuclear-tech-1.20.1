@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:rebar"
+  },
+  "fluid": {
+    "fluid": "CONCRETE",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:concrete_rebar"
+  },
+  "duration": 1,
+  "item_amount": 1,
+  "productivity": 0
+}

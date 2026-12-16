@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:ingot_schraranium"
+  },
+  "result": {
+    "item": "hbm:nugget_schrabidium",
+    "count": 1
+  },
+  "experience": 2.0,
+  "cookingtime": 200
+}

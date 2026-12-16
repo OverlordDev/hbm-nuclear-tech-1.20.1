@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "minecraft:sand"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:ingot_fiberglass"
+  },
+  "duration": 100,
+  "item_amount": 1,
+  "productivity": 0.15
+}

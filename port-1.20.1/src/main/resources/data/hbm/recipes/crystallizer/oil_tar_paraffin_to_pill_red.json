@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:oil_tar_paraffin"
+  },
+  "fluid": {
+    "fluid": "ESTRADIOL",
+    "amount": 250
+  },
+  "output": {
+    "item": "hbm:pill_red"
+  },
+  "duration": 200,
+  "item_amount": 1,
+  "productivity": 0
+}

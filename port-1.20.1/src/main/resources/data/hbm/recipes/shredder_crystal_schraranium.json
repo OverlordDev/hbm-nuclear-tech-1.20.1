@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:crystal_schraranium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:nugget_schrabidium",
+      "count": 3
+    }
+  ]
+}

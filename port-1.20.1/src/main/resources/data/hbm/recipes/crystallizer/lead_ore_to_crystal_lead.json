@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "tag": "forge:ores/lead"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:crystal_lead"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.05
+}

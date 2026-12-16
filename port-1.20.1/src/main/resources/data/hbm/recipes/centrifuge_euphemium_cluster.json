@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:block_euphemium_cluster"
+  },
+  "outputs": [
+    {
+      "item": "hbm:nugget_euphemium",
+      "count": 7
+    },
+    {
+      "item": "hbm:powder_schrabidium",
+      "count": 4
+    },
+    {
+      "item": "hbm:ingot_starmetal",
+      "count": 2
+    },
+    {
+      "item": "hbm:nugget_solinium",
+      "count": 2
+    }
+  ]
+}

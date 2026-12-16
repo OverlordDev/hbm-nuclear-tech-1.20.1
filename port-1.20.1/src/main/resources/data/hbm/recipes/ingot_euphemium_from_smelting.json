@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:powder_euphemium"
+  },
+  "result": {
+    "item": "hbm:ingot_euphemium",
+    "count": 1
+  },
+  "experience": 10.0,
+  "cookingtime": 200
+}

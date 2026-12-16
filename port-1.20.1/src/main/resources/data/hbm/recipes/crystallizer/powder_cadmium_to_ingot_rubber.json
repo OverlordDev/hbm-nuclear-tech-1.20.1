@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:powder_cadmium"
+  },
+  "fluid": {
+    "fluid": "FISHOIL",
+    "amount": 4000
+  },
+  "output": {
+    "item": "hbm:ingot_rubber",
+    "count": 16
+  },
+  "duration": 100,
+  "item_amount": 1,
+  "productivity": 0
+}

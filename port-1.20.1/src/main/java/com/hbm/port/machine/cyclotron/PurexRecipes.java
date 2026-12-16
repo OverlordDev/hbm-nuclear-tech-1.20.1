@@ -72,16 +72,13 @@ public final class PurexRecipes {
     /**
      * Ids that the original machine had but that cannot be expressed with the ported content.
      * The pile and depleted-Watz rows were ported by the recipes2b slice once their rod and
-     * pellet items were registered; the HES326/327 and schrab/hes Watz rows stay out because
-     * their {@code nugget_euphemium} output is not registered, the naquadria rows because the
-     * port has no naquadria nugget (the original registers them only when that ore exists),
-     * the vitrification rows need the unported {@code nuclear_waste_vitrified} item and
-     * {@code purex.schraranium} needs the unported {@code ingot_schraranium}.
+     * pellet items were registered; the oreproc2 slice ports the HES326/327 and schrab/hes
+     * Watz rows, the vitrification rows and {@code purex.schraranium} once
+     * {@code nugget_euphemium}, {@code nuclear_waste_vitrified} and
+     * {@code ingot_schraranium} are registered. The naquadria rows stay out because the port
+     * has no naquadria nugget (the original registers them only when that external ore
+     * exists, and HBM itself defines no naquadria item).
      */
     public static final List<String> SKIPPED_NAMES = List.of(
-            "purex.pwrhes326", "purex.pwrhes327",
-            "purex.watzschrab", "purex.watzhes",
-            "purex.watznaqadah", "purex.watznaqadria",
-            "purex.vitliquid", "purex.vitgaseous", "purex.vitsolid",
-            "purex.schraranium");
+            "purex.watznaqadah", "purex.watznaqadria");
 }

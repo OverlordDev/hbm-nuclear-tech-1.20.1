@@ -330,8 +330,8 @@ public class FusionStage2GameTests {
 
     @GameTest(template = TEMPLATE)
     public static void plasmaForgeTableMatchesTheOriginal(GameTestHelper helper) {
-        if (FusionForgeRecipes.all().size() != 48) {
-            helper.fail("The plasma forge table does not have the forty-eight ported entries (exp1 added 13, recipes2b added 19): " + FusionForgeRecipes.all().size()); return;
+        if (FusionForgeRecipes.all().size() != 51) {
+            helper.fail("The plasma forge table does not have the fifty-one ported entries (exp1 added 13, recipes2b added 19, oreproc2 added 3): " + FusionForgeRecipes.all().size()); return;
         }
         FusionForgeRecipes.Recipe iron = FusionForgeRecipes.byName("plsm.weldiron");
         if (iron == null || iron.ignitionTemp() != 500_000L || iron.duration() != 50 || iron.power() != 100L

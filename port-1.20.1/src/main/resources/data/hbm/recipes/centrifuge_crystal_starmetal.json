@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:crystal_starmetal"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_dura_steel",
+      "count": 3
+    },
+    {
+      "item": "hbm:powder_cobalt",
+      "count": 3
+    },
+    {
+      "item": "hbm:powder_astatine",
+      "count": 2
+    },
+    {
+      "item": "hbm:ingot_mercury",
+      "count": 5
+    }
+  ]
+}

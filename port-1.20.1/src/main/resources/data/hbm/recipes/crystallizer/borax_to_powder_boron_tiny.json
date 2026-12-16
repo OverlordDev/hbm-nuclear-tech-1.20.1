@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:powder_borax"
+  },
+  "fluid": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:powder_boron_tiny",
+    "count": 3
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.25
+}

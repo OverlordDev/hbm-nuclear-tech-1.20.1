@@ -94,6 +94,8 @@ public class BobmazonGameTests {
             new Expect("hbm:ingot_tantalium", 64, BobmazonOffers.Requirement.STEEL, 5, 0, 8),
             new Expect("hbm:ingot_bismuth", 16, BobmazonOffers.Requirement.STEEL, 5, 0, 9),
             new Expect("hbm:ingot_schrabidium", 16, BobmazonOffers.Requirement.STEEL, 5, 0, 10),
+            // oreproc2: ingot_euphemium retained (source 11, STEEL, 16 caps, stack of 8).
+            new Expect("hbm:ingot_euphemium", 8, BobmazonOffers.Requirement.STEEL, 16, 0, 11),
             new Expect("hbm:ingot_dineutronium", 1, BobmazonOffers.Requirement.STEEL, 16, 0, 12),
             // recipes2b: ingot_starmetal (source 13, STEEL, 8 caps).
             new Expect("hbm:ingot_starmetal", 16, BobmazonOffers.Requirement.STEEL, 8, 0, 13),
@@ -186,8 +188,8 @@ public class BobmazonGameTests {
             helper.fail("The retained standard offers are not in the original relative order"); return;
         }
         if (!BobmazonOffers.SPECIAL.get(0).itemId().equals("minecraft:iron_ingot")
-                || !BobmazonOffers.SPECIAL.get(15).itemId().equals("hbm:ingot_pu239")
-                || !BobmazonOffers.SPECIAL.get(24).itemId().equals("hbm:ingot_electronium")) {
+                || !BobmazonOffers.SPECIAL.get(16).itemId().equals("hbm:ingot_pu239")
+                || !BobmazonOffers.SPECIAL.get(25).itemId().equals("hbm:ingot_electronium")) {
             helper.fail("The retained special offers are not in the original relative order"); return;
         }
         if (BobmazonOffers.STANDARD.get(7).ratingBar() != 35 || BobmazonOffers.STANDARD.get(0).ratingBar() != -1) {
@@ -271,7 +273,7 @@ public class BobmazonGameTests {
         hidden.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(BobmazonRegistration.HIDDEN_CATALOG.get()));
         hidden.getInventory().add(new ItemStack(MissingItems2Registration.item("cap_korl"), 8));
         BobmazonMenu hiddenMenu = new BobmazonMenu(1, hidden.getInventory(), BobmazonOffers.CatalogKind.SPECIAL, 2);
-        if (!hiddenMenu.purchase(hidden, 21)) { helper.fail("The 8 cap Orbital Death Ray was refused"); return; }
+        if (!hiddenMenu.purchase(hidden, 22)) { helper.fail("The 8 cap Orbital Death Ray was refused"); return; }
         if (count(hidden, MissingItems2Registration.item("cap_korl")) != 0) {
             helper.fail("The 8 cap price was not paid exactly"); return;
         }
@@ -387,12 +389,12 @@ public class BobmazonGameTests {
         }
         for (BobmazonOffers.Skipped skipped : BobmazonOffers.STANDARD_SKIPPED) standardSkipped += skipped.offers();
         for (BobmazonOffers.Skipped skipped : BobmazonOffers.SPECIAL_SKIPPED) specialSkipped += skipped.offers();
-        if (standard != 31 || special != 25 || standardSkipped != 3 || specialSkipped != 30
+        if (standard != 31 || special != 26 || standardSkipped != 3 || specialSkipped != 29
                 || standard + standardSkipped != 34 || special + specialSkipped != 55) {
             helper.fail("Catalog count table is " + standard + "+" + standardSkipped + " standard and "
                     + special + "+" + specialSkipped + " special"); return;
         }
-        if (standardCaps != 1414 || specialCaps != 149 || standardSteel != 5 || specialSteel != 21 || specialHidden != 4) {
+        if (standardCaps != 1414 || specialCaps != 165 || standardSteel != 5 || specialSteel != 22 || specialHidden != 4) {
             helper.fail("Catalog cost/requirement table is " + standardCaps + "/" + specialCaps
                     + " caps, " + standardSteel + "/" + specialSteel + " steel, " + specialHidden + " hidden"); return;
         }
