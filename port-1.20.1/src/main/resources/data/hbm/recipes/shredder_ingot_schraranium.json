@@ -1,0 +1,12 @@
+{
+  "type": "hbm:shredder",
+  "ingredient": {
+    "item": "hbm:ingot_schraranium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:nugget_schrabidium",
+      "count": 2
+    }
+  ]
+}

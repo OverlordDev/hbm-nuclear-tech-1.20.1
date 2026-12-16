@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
+    "minecraft:iron_ore",
+    "minecraft:deepslate_iron_ore",
     "hbm:ore_gneiss_iron"
   ]
 }

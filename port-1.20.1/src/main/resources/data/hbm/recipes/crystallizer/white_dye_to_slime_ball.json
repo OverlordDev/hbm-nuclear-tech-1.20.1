@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "minecraft:white_dye"
+  },
+  "fluid": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 250
+  },
+  "output": {
+    "item": "minecraft:slime_ball",
+    "count": 4
+  },
+  "duration": 20,
+  "item_amount": 1,
+  "productivity": 0
+}

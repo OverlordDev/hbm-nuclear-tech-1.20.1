@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "minecraft:sand"
+  },
+  "fluid": {
+    "fluid": "COLLOID",
+    "amount": 1000
+  },
+  "output": {
+    "item": "minecraft:clay"
+  },
+  "duration": 20,
+  "item_amount": 1,
+  "productivity": 0
+}

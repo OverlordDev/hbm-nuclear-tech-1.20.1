@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:oil_tar_wax"
+  },
+  "fluid": {
+    "fluid": "IONGEL",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:pellet_charged"
+  },
+  "duration": 200,
+  "item_amount": 1,
+  "productivity": 0
+}

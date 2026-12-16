@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:powder_sawdust"
+  },
+  "fluid": {
+    "fluid": "NITROGLYCERIN",
+    "amount": 250
+  },
+  "output": {
+    "item": "hbm:cordite"
+  },
+  "duration": 20,
+  "item_amount": 1,
+  "productivity": 0.25
+}

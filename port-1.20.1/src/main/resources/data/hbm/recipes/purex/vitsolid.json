@@ -1,0 +1,27 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.vitsolid",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:sand_mix_lead"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:nuclear_waste"
+      },
+      "count": 4
+    }
+  ],
+  "fluid_inputs": [],
+  "item_outputs": [
+    {
+      "item": "hbm:nuclear_waste_vitrified",
+      "count": 4
+    }
+  ],
+  "duration": 300,
+  "power": 1000
+}

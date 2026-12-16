@@ -126,6 +126,8 @@ public final class BobmazonOffers {
             offer("hbm:ingot_tantalium", 64, Requirement.STEEL, 5, 0, 8),
             offer("hbm:ingot_bismuth", 16, Requirement.STEEL, 5, 0, 9),
             offer("hbm:ingot_schrabidium", 16, Requirement.STEEL, 5, 0, 10),
+            // oreproc2: ingot_euphemium (source 11) is registered now.
+            offer("hbm:ingot_euphemium", 8, Requirement.STEEL, 16, 0, 11),
             offer("hbm:ingot_dineutronium", 1, Requirement.STEEL, 16, 0, 12),
             // recipes2b: ingot_starmetal (source 13) is registered by the geology slice.
             offer("hbm:ingot_starmetal", 16, Requirement.STEEL, 8, 0, 13),
@@ -145,7 +147,6 @@ public final class BobmazonOffers {
             offer("hbm:ingot_electronium", 1, Requirement.HIDDEN, 16, 0, 45));
 
     public static final List<Skipped> SPECIAL_SKIPPED = List.of(
-            new Skipped(11, "ingot_euphemium", 1, "ingot not ported (only nugget, plate and powder exist)"),
             new Skipped(17, "ammo_container", 1, "item not ported"),
             new Skipped(18, "nuke_starter_kit", 1, "kit item not ported"),
             new Skipped(19, "nuke_advanced_kit", 1, "kit item not ported"),

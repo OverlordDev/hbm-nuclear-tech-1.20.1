@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:ash_fullerene"
+  },
+  "fluid": {
+    "fluid": "XYLENE",
+    "amount": 1000
+  },
+  "output": {
+    "item": "hbm:ingot_cft"
+  },
+  "duration": 600,
+  "item_amount": 4,
+  "productivity": 0.1
+}

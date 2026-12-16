@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "tag": "forge:ores/lapis"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_lapis",
+      "count": 6
+    },
+    {
+      "item": "hbm:powder_cobalt_tiny",
+      "count": 1
+    },
+    {
+      "item": "hbm:gem_sodalite",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

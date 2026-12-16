@@ -1,0 +1,46 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.watzschrab",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:watz_pellet_depleted_schrabidium"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "KEROSENE",
+      "amount": 500
+    },
+    {
+      "fluid": "NITRIC_ACID",
+      "amount": 250
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:nugget_solinium",
+      "count": 15
+    },
+    {
+      "item": "hbm:nugget_euphemium",
+      "count": 3
+    },
+    {
+      "item": "hbm:nuclear_waste",
+      "count": 2
+    }
+  ],
+  "duration": 60,
+  "power": 10000,
+  "fluid_outputs": [
+    {
+      "fluid": "WATZ",
+      "amount": 1000
+    }
+  ],
+  "auto_switch": "autoswitch.watz",
+  "name_wrapper": "purex.recycle"
+}

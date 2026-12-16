@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:ingot_biorubber"
+  },
+  "fluid": {
+    "fluid": "SOURGAS",
+    "amount": 25
+  },
+  "output": {
+    "item": "hbm:ingot_rubber"
+  },
+  "duration": 20,
+  "item_amount": 1,
+  "productivity": 0.15
+}

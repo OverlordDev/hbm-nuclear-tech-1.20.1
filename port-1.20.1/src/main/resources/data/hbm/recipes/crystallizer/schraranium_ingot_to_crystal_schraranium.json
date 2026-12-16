@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:ingot_schraranium"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:crystal_schraranium"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.05
+}

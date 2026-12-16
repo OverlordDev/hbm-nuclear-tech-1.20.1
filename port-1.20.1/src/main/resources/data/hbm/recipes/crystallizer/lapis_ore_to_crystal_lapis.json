@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "tag": "forge:ores/lapis"
+  },
+  "fluid": {
+    "fluid": "PEROXIDE",
+    "amount": 500
+  },
+  "output": {
+    "item": "hbm:crystal_lapis"
+  },
+  "duration": 600,
+  "item_amount": 1,
+  "productivity": 0.05
+}

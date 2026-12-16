@@ -39,10 +39,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  * {@link Input} with ANY-group item arrays and {@link Recipe} with the original
  * {@code GenericRecipe.outputFluid} field, and adds {@code plsm.platednt},
  * {@code plsm.exheavyframe}/{@code exferroplating}/{@code explastic}/{@code bronzetubes},
- * {@code plsm.hde}, the twelve ICF recipes and {@code plsm.gerald}. Still omitted, because an
- * input or output item is not registered in the port: {@code plsm.plateeuphemium} (no
- * {@code ingot_euphemium}), {@code plsm.schrabhammer} (no {@code schrabidium_hammer}) and
- * {@code ass.fensusan} (no {@code ingot_u238m2}). The original {@code ModuleMachinePlasma} declares
+ * {@code plsm.hde}, the twelve ICF recipes and {@code plsm.gerald}. The oreproc2 slice adds the
+ * last three original entries, {@code plsm.plateeuphemium}, {@code plsm.schrabhammer} and
+ * {@code ass.fensusan}, once {@code ingot_euphemium}, {@code schrabidium_hammer} and
+ * {@code ingot_u238m2} are registered. The original {@code ModuleMachinePlasma} declares
  * zero output tanks, so its one fluid-output recipe silently drops the fluid; the port implements
  * the {@code GenericRecipe.outputFluid} semantics with a single output tank instead (see
  * {@code FusionPlasmaForgeEntity}).</p>
@@ -148,6 +148,7 @@ public final class FusionForgeRecipes {
         addDfcRecipes(list);
         addExp1Recipes(list);
         addRecipes2Recipes(list);
+        addOreProc2Recipes(list);
 
         recipes = List.copyOf(list);
         return recipes;
@@ -296,6 +297,32 @@ public final class FusionForgeRecipes {
                         input(CircuitRegistration.item(CircuitType.CONTROLLER_QUANTUM), 64),
                         input(CircuitRegistration.item(CircuitType.CRYSTAL), 12),
                         input(byId("drive_disk_orbitdata_processed"), 16)));
+    }
+
+    /**
+     * Oreproc2 entries (original {@code PlasmaForgeRecipes} lines 53-54, 220-233 and 235-247):
+     * the euphemium plate, the schrabidium hammer and the FEnSU itself. Expensive-mode
+     * alternates ({@code inputItemsEx} on {@code ass.fensusan}) stay dropped, as everywhere.
+     */
+    private static void addOreProc2Recipes(List<Recipe> list) {
+        icfOut(list, "plsm.plateeuphemium", plateStack("plate_euphemium", 4), 600, null, 0,
+                List.of(input(byId("ingot_euphemium"), 4), input(byId("powder_astatine"), 3),
+                        input(byId("powder_bismuth"), 1), input(byId("gem_volcanic"), 1),
+                        input(byId("ingot_osmiridium"), 1)));
+        forge(list, "plsm.schrabhammer", "schrabidium_hammer", 25_000_000L, 6_000, 10_000_000L, null, 0,
+                List.of(input(byId("block_schrabidium"), 35), input(byId("billet_yharonite"), 64),
+                        input(byId("billet_yharonite"), 64), input(byId("coin_ufo"), 1),
+                        input(byId("fragment_meteorite"), 64), input(byId("fragment_meteorite"), 64),
+                        input(byId("fragment_meteorite"), 64), input(byId("fragment_meteorite"), 64),
+                        input(byId("fragment_meteorite"), 64), input(byId("fragment_meteorite"), 64),
+                        input(byId("fragment_meteorite"), 64), input(byId("fragment_meteorite"), 64)));
+        forge(list, "ass.fensusan", "machine_battery_redd", 50_000_000L, 6_000, 50_000_000L, null, 0,
+                List.of(input(byId("ingot_electronium"), 64), input(byId("battery_pack_battery_quantum"), 1),
+                        input(byId("plate_welded_osmiridium"), 64), input(byId("plate_welded_osmiridium"), 64),
+                        anyBismoidCast(64), input(byId("plate_cast_combine_steel"), 32),
+                        input(byId("wire_dense_magnetized_tungsten"), 32), input(byId("plate_dineutronium"), 64),
+                        input(byId("powder_magic"), 64), input(byId("ingot_u238m2"), 1),
+                        input(byId("ingot_cft"), 64), input(byId("ingot_cft"), 64)));
     }
 
     /** The twelve {@code plsm.icf*} recipes: ignition 1,000,000, 800 ticks / 10,000,000 HE except the core. */

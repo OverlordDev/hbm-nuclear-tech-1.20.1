@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:scrap_oil"
+  },
+  "fluid": {
+    "fluid": "RADIOSOLVENT",
+    "amount": 100
+  },
+  "output": {
+    "item": "hbm:nugget_arsenic"
+  },
+  "duration": 100,
+  "item_amount": 16,
+  "productivity": 0.3
+}

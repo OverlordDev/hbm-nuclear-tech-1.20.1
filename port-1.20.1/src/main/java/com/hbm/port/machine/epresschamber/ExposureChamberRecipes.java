@@ -13,8 +13,8 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Port of {@code com.hbm.inventory.recipes.ExposureChamberRecipes}.
  *
- * <p>The original default table has four entries; the port keeps the two whose particle, ingredient
- * and output all exist:</p>
+ * <p>The original default table has four entries; the port keeps all four (the last two since
+ * the oreproc2 slice):</p>
  *
  * <ul>
  *   <li>{@code particle_higgs + ingotUranium238 -> ingot_schrabidium} (original line 2);</li>
@@ -27,11 +27,10 @@ import net.minecraftforge.registries.ForgeRegistries;
  * item_expensive_degenerate_matter -> ingot_dineutronium}, and the schrabidate ingredient no
  * longer matches, exactly as in the original registration.</p>
  *
- * <p>Dropped entries: {@code particle_higgs + ingotUranium -> ingot_schraranium} because
- * {@code ingot_schraranium} is not ported (only {@code crystal_schraranium} is), and
- * {@code particle_dark + ingotPlutonium -> ingot_euphemium} because {@code ingot_euphemium} is not
- * ported (only the nugget, plate and powder are). All documented in
- * {@code merge/epresschamber/NOTES.md}.</p>
+ * <p>The oreproc2 slice appends the two remaining original entries once their outputs are
+ * registered: {@code particle_higgs + ingotUranium -> ingot_schraranium} (original line 29)
+ * and {@code particle_dark + ingotPlutonium -> ingot_euphemium} (original line 31). They are
+ * appended after the two established entries so their indices stay stable.</p>
  *
  * <p>The original matches {@code OreDictStack}/{@code ComparableStack} with
  * {@code matchesRecipe(stack, true)}: the ingredient is a forge tag where the port has one
@@ -55,7 +54,9 @@ public final class ExposureChamberRecipes {
 
     private static final List<Recipe> RECIPES = List.of(
             new Recipe(id("particle_higgs"), forgeTag("ingots/u238"), null, id("ingot_schrabidium"), 1),
-            new Recipe(id("particle_sparkticle"), null, id("ingot_schrabidate"), id("ingot_dineutronium"), 1)
+            new Recipe(id("particle_sparkticle"), null, id("ingot_schrabidate"), id("ingot_dineutronium"), 1),
+            new Recipe(id("particle_higgs"), forgeTag("ingots/uranium"), null, id("ingot_schraranium"), 1),
+            new Recipe(id("particle_dark"), forgeTag("ingots/plutonium"), null, id("ingot_euphemium"), 1)
     );
 
     /** The expensive-mode branch of the sparkticle recipe (original line 4, {@code if} arm). */

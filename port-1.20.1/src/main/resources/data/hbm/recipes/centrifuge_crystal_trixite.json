@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:crystal_trixite"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_plutonium",
+      "count": 2
+    },
+    {
+      "item": "hbm:powder_cobalt",
+      "count": 3
+    },
+    {
+      "item": "hbm:powder_niobium",
+      "count": 2
+    },
+    {
+      "item": "hbm:powder_nitan_mix",
+      "count": 1
+    }
+  ]
+}

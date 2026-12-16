@@ -1,0 +1,16 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "hbm:oil_tar_crack"
+  },
+  "fluid": {
+    "fluid": "CHLORINE",
+    "amount": 100
+  },
+  "output": {
+    "item": "hbm:oil_tar_wax"
+  },
+  "duration": 20,
+  "item_amount": 1,
+  "productivity": 0
+}

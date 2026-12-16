@@ -1,0 +1,17 @@
+{
+  "type": "hbm:crystallizer",
+  "input": {
+    "item": "minecraft:bone"
+  },
+  "fluid": {
+    "fluid": "SULFURIC_ACID",
+    "amount": 1000
+  },
+  "output": {
+    "item": "minecraft:slime_ball",
+    "count": 16
+  },
+  "duration": 20,
+  "item_amount": 1,
+  "productivity": 0
+}

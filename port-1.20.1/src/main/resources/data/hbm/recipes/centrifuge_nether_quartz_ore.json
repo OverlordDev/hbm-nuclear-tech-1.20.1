@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "minecraft:nether_quartz_ore"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_quartz",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_quartz",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_lithium_tiny",
+      "count": 1
+    },
+    {
+      "item": "minecraft:netherrack",
+      "count": 1
+    }
+  ]
+}

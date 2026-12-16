@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "tag": "forge:ores/schrabidium"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_schrabidium",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_schrabidium",
+      "count": 1
+    },
+    {
+      "item": "hbm:nugget_solinium",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

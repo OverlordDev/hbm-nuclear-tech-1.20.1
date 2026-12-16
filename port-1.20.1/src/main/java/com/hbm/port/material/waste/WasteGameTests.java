@@ -222,11 +222,15 @@ public class WasteGameTests {
                 return;
             }
         }
-        for (String vitrified : new String[]{"nuclear_waste_vitrified", "nuclear_waste_vitrified_tiny"}) {
-            if (BuiltInRegistries.ITEM.get(id(vitrified)) != Items.AIR) {
-                helper.fail("Out-of-scope vitrified item is registered: " + vitrified);
-                return;
-            }
+        // nuclear_waste_vitrified is registered by the oreproc2 slice (the PUREX
+        // vitrification rows output it); the tiny variant stays unported.
+        if (BuiltInRegistries.ITEM.get(id("nuclear_waste_vitrified")) == Items.AIR) {
+            helper.fail("Missing vitrified waste item: nuclear_waste_vitrified");
+            return;
+        }
+        if (BuiltInRegistries.ITEM.get(id("nuclear_waste_vitrified_tiny")) != Items.AIR) {
+            helper.fail("Out-of-scope vitrified item is registered: nuclear_waste_vitrified_tiny");
+            return;
         }
         int wasteRecipes = 0;
         for (Recipe<?> recipe : helper.getLevel().getRecipeManager().getRecipes()) {

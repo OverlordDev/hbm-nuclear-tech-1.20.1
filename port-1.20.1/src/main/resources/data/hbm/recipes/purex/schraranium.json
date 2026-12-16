@@ -1,0 +1,39 @@
+{
+  "type": "hbm:purex",
+  "name": "purex.schraranium",
+  "item_inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:ingot_schraranium"
+      },
+      "count": 1
+    }
+  ],
+  "fluid_inputs": [
+    {
+      "fluid": "KEROSENE",
+      "amount": 2000
+    },
+    {
+      "fluid": "NITRIC_ACID",
+      "amount": 1000
+    }
+  ],
+  "item_outputs": [
+    {
+      "item": "hbm:nugget_schrabidium",
+      "count": 3
+    },
+    {
+      "item": "hbm:nugget_uranium",
+      "count": 3
+    },
+    {
+      "item": "hbm:nugget_neptunium",
+      "count": 2
+    }
+  ],
+  "duration": 200,
+  "power": 1000,
+  "name_wrapper": "purex.schrab"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "tag": "forge:ores/fluorite"
+  },
+  "outputs": [
+    {
+      "item": "hbm:fluorite",
+      "count": 3
+    },
+    {
+      "item": "hbm:fluorite",
+      "count": 3
+    },
+    {
+      "item": "hbm:gem_sodalite",
+      "count": 1
+    },
+    {
+      "item": "minecraft:gravel",
+      "count": 1
+    }
+  ]
+}

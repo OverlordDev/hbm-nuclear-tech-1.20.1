@@ -1,0 +1,24 @@
+{
+  "type": "hbm:centrifuge",
+  "ingredient": {
+    "item": "hbm:crystal_rare"
+  },
+  "outputs": [
+    {
+      "item": "hbm:powder_desh_mix",
+      "count": 1
+    },
+    {
+      "item": "hbm:powder_desh_mix",
+      "count": 1
+    },
+    {
+      "item": "hbm:nugget_zirconium",
+      "count": 2
+    },
+    {
+      "item": "hbm:nugget_zirconium",
+      "count": 2
+    }
+  ]
+}

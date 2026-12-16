@@ -264,11 +264,11 @@ public class CyclotronGameTests {
 
     @GameTest(template = "oil_layout")
     public static void purexRecipesKeepOriginalValues(GameTestHelper helper) {
-        if (PurexRecipes.all(helper.getLevel()).size() != 42) {
-            helper.fail("Loaded " + PurexRecipes.all(helper.getLevel()).size() + " PUREX recipes instead of 42"); return;
+        if (PurexRecipes.all(helper.getLevel()).size() != 50) {
+            helper.fail("Loaded " + PurexRecipes.all(helper.getLevel()).size() + " PUREX recipes instead of 50"); return;
         }
         if (PurexRecipes.ORIGINAL_RECIPES != 52) { helper.fail("The original PUREX table has 52 entries"); return; }
-        if (PurexRecipes.SKIPPED_NAMES.size() != 10) { helper.fail("The PUREX skip list is not 10 entries"); return; }
+        if (PurexRecipes.SKIPPED_NAMES.size() != 2) { helper.fail("The PUREX skip list is not 2 entries"); return; }
 
         PurexRecipe uzh = PurexRecipes.byName(helper.getLevel(), "purex.uzh");
         if (uzh == null) { helper.fail("purex.uzh is not loaded"); return; }
@@ -317,11 +317,11 @@ public class CyclotronGameTests {
             }
         }
         if (PurexRecipes.group(helper.getLevel(), "autoswitch.zirnox").size() != 9
-                || PurexRecipes.group(helper.getLevel(), "autoswitch.pwr").size() != 13
+                || PurexRecipes.group(helper.getLevel(), "autoswitch.pwr").size() != 15
                 || PurexRecipes.group(helper.getLevel(), "autoswitch.schrab").size() != 3
                 || PurexRecipes.group(helper.getLevel(), "autoswitch.pile").size() != 4
-                || PurexRecipes.group(helper.getLevel(), "autoswitch.watz").size() != 8) {
-            helper.fail("The auto-switch groups are not 9 zirnox / 13 PWR / 3 schrabidium / 4 pile / 8 watz recipes"); return;
+                || PurexRecipes.group(helper.getLevel(), "autoswitch.watz").size() != 10) {
+            helper.fail("The auto-switch groups are not 9 zirnox / 15 PWR / 3 schrabidium / 4 pile / 10 watz recipes"); return;
         }
         helper.succeed();
     }
