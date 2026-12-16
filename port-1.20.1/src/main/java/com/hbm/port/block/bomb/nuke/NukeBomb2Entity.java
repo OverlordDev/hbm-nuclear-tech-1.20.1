@@ -117,6 +117,8 @@ public class NukeBomb2Entity extends BlockEntity implements Container, MenuProvi
         this.timer--;
         if (this.timer % 20 == 0) {
             this.level.playSound(null, this.worldPosition, NukeBomb2Registration.FSTBMB_PING, SoundSource.BLOCKS, 5F, 1F);
+            // The balefire countdown font reads timer/loaded on the client (RenderNukeFstbmb).
+            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
         }
         if (this.timer <= 0) this.explode();
     }
@@ -131,10 +133,16 @@ public class NukeBomb2Entity extends BlockEntity implements Container, MenuProvi
                         SoundSource.BLOCKS, 5F, 1F);
             }
             this.started = true;
+            if (this.level != null && !this.level.isClientSide) {
+                this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+            }
             return true;
         }
         if (id >= 1001 && id <= 1999) {
             this.timer = (id - 1000) * 20;
+            if (this.level != null && !this.level.isClientSide) {
+                this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 2);
+            }
             return true;
         }
         return false;
@@ -263,6 +271,13 @@ public class NukeBomb2Entity extends BlockEntity implements Container, MenuProvi
         tag.putFloat("dirty", this.levels.dirty());
         tag.putFloat("schrab", this.levels.schrab());
         tag.putFloat("euph", this.levels.euph());
+    }
+
+    /** The persistent save doubles as the client sync tag (balefire timer/loaded/started). */
+    @Override public CompoundTag getUpdateTag() { return this.saveWithoutMetadata(); }
+
+    @Override public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override public void load(CompoundTag tag) {

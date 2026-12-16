@@ -1,5 +1,6 @@
 package com.hbm.port.machine.icf;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.trait.FT_Heatable;
@@ -75,7 +76,7 @@ public final class IcfRegistration {
                     .sound(SoundType.STONE).noLootTable()));
 
     public static final RegistryObject<Item> ICF_ITEM = ITEMS.register("icf",
-            () -> new BlockItem(ICF.get(), new Item.Properties()));
+            () -> new Render2BlockItem(ICF.get(), new Item.Properties()));
     public static final RegistryObject<Item> ICF_CONTROLLER_ITEM = ITEMS.register("icf_controller",
             () -> new BlockItem(ICF_CONTROLLER.get(), new Item.Properties()));
     public static final RegistryObject<Item> ICF_STRUCT_CORE_ITEM = ITEMS.register("struct_icf_core",

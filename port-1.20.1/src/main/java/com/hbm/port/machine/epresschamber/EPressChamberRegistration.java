@@ -1,5 +1,6 @@
 package com.hbm.port.machine.epresschamber;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -58,9 +59,9 @@ public final class EPressChamberRegistration {
                     .strength(5.0F, 10.0F).sound(SoundType.METAL).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> EPRESS_ITEM = ITEMS.register("machine_epress",
-            () -> new BlockItem(EPRESS.get(), new Item.Properties()));
+            () -> new Render2BlockItem(EPRESS.get(), new Item.Properties()));
     public static final RegistryObject<Item> EXPOSURE_CHAMBER_ITEM = ITEMS.register("machine_exposure_chamber",
-            () -> new BlockItem(EXPOSURE_CHAMBER.get(), new Item.Properties()));
+            () -> new Render2BlockItem(EXPOSURE_CHAMBER.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<EPressEntity>> EPRESS_ENTITY = BLOCK_ENTITIES.register("epress",
             () -> BlockEntityType.Builder.of(EPressEntity::new, EPRESS.get()).build(null));

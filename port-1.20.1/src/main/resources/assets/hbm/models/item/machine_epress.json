@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/tesr1_steel_cube"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

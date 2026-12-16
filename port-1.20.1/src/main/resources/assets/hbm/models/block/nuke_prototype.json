@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/block",
   "textures": {
-    "all": "hbm:block/prototype"
+    "particle": "hbm:block/prototype"
   }
 }

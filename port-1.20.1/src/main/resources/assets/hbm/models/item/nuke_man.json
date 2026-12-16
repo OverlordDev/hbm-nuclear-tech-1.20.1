@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/nuke_man"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/fat_man"
+  }
 }

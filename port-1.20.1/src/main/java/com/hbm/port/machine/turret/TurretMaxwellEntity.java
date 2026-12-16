@@ -39,8 +39,23 @@ import net.minecraft.world.level.block.state.BlockState;
 public class TurretMaxwellEntity extends TurretEntity implements IUpgradeInfoProvider {
     public static final long MAX_POWER = 10_000_000L;
 
+    /** Original render-only beam counter; set to 5 on each hit, decayed client-side. */
     public int beam;
+    /** Original client-side beam length to the synced target position. */
     public double lastDist;
+
+    /** Original client {@code updateEntity}: beam decay and target distance. */
+    @Override public void clientTick() {
+        super.clientTick();
+        if (this.tPos != null) this.lastDist = this.tPos.distanceTo(this.getTurretPos());
+        if (this.beam > 0) this.beam--;
+    }
+
+    @Override protected void writeRenderSync(net.minecraft.nbt.CompoundTag tag) { tag.putInt("beam", this.beam); }
+    @Override protected void readRenderSync(net.minecraft.nbt.CompoundTag tag) {
+        if (tag.contains("beam")) this.beam = tag.getInt("beam");
+    }
+    @Override protected void afterRenderSync() { this.beam = 0; }
 
     public int redLevel;
     public int greenLevel;
@@ -117,6 +132,7 @@ public class TurretMaxwellEntity extends TurretEntity implements IUpgradeInfoPro
         long demand = this.getConsumption() * 10L;
         if (this.target == null || this.getPower() < demand) return;
 
+        this.beam = 5;
         if (this.fiveG && this.target instanceof Player) {
             // HbmPotion.astolfization is not ported; the original applied it here instead of damage.
         } else {

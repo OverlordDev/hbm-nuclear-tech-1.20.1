@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/nuke_boy"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/lil_boy"
+  }
 }

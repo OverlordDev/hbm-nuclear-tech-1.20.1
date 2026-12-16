@@ -42,7 +42,21 @@ public class TurretHimarsEntity extends TurretArtilleryEntity {
     public int typeLoaded = -1;
     public int ammo;
     public float crane;
+    /** Original client interpolation value for {@link #crane}. */
+    public float lastCrane;
     public int timer;
+
+    @Override protected void writeRenderSync(net.minecraft.nbt.CompoundTag tag) {
+        tag.putFloat("crane", this.crane);
+    }
+    @Override protected void readRenderSync(net.minecraft.nbt.CompoundTag tag) {
+        if (tag.contains("crane")) {
+            // The original captured lastCrane at the head of its client update; capturing the
+            // outgoing value here gives the same one-tick interpolation window in the port.
+            this.lastCrane = this.crane;
+            this.crane = tag.getFloat("crane");
+        }
+    }
 
     public TurretHimarsEntity(BlockPos pos, BlockState state) {
         this(Turret2Registration.TURRET_HIMARS_ENTITY.get(), pos, state);
@@ -159,7 +173,7 @@ public class TurretHimarsEntity extends TurretArtilleryEntity {
 
         // Library.chargeTEFromItems(slots, 10, power, maxPower), after the firing pass.
         this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
-
+        this.syncRenderState();
         this.setChanged();
     }
 

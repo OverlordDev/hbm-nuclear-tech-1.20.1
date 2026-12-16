@@ -1,5 +1,6 @@
 package com.hbm.port.machine.keyforgemisc;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
@@ -55,7 +56,7 @@ public final class KeyForgeMiscRegistration {
     public static final RegistryObject<Item> MACHINE_KEYFORGE_ITEM = ITEMS.register("machine_keyforge",
             () -> new BlockItem(MACHINE_KEYFORGE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_MICROWAVE_ITEM = ITEMS.register("machine_microwave",
-            () -> new BlockItem(MACHINE_MICROWAVE.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_MICROWAVE.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_RTG_ITEM = ITEMS.register("machine_rtg",
             () -> new BlockItem(MACHINE_RTG.get(), new Item.Properties()));
 

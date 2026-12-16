@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/turret_rust"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_rust"
+  }
 }

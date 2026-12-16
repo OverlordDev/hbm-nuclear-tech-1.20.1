@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/nuke_prototype"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/prototype"
+  }
 }

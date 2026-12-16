@@ -1,5 +1,6 @@
 package com.hbm.port.machine.rbmk;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
@@ -97,7 +98,7 @@ public final class RbmkPanelRegistration {
     }
 
     private static RegistryObject<Item> item(RbmkPanelKind kind, RegistryObject<Block> block) {
-        return ITEMS.register(kind.id, () -> new BlockItem(block.get(), new Item.Properties()));
+        return ITEMS.register(kind.id, () -> new Render2BlockItem(block.get(), new Item.Properties()));
     }
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {

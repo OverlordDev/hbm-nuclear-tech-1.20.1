@@ -20,6 +20,12 @@ import net.minecraft.world.level.block.Block;
 public class CokerItem extends BlockItem {
     public CokerItem(Block block, Properties properties) { super(block, properties); }
 
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            com.hbm.port.client.tesr.Render2Items.attach(this, consumer);
+        }
+    }
+
     @Override public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         super.appendHoverText(stack, level, tooltip, flag);
         if (!Screen.hasShiftDown()) {

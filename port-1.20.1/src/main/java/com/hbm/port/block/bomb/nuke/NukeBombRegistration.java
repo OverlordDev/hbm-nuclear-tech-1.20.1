@@ -1,5 +1,7 @@
 package com.hbm.port.block.bomb.nuke;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
+
 import com.hbm.port.HbmPort;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -136,7 +138,7 @@ public final class NukeBombRegistration {
     }
 
     private static RegistryObject<Item> bombItem(NukeBombKind kind, RegistryObject<Block> block) {
-        RegistryObject<Item> item = ITEMS.register(kind.id(), () -> new BlockItem(block.get(), new Item.Properties()));
+        RegistryObject<Item> item = ITEMS.register(kind.id(), () -> new Render2BlockItem(block.get(), new Item.Properties()));
         ITEMS_BY_KIND.put(kind, item);
         return item;
     }

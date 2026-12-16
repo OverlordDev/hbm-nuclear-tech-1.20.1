@@ -17,6 +17,12 @@ public class DescBlockItem extends BlockItem {
         this.descriptionKey = descriptionKey;
     }
 
+    @Override public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientItemExtensions> consumer) {
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist == net.minecraftforge.api.distmarker.Dist.CLIENT) {
+            com.hbm.port.client.tesr.Render2Items.attach(this, consumer);
+        }
+    }
+
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
         tooltip.add(Component.translatable(this.descriptionKey));

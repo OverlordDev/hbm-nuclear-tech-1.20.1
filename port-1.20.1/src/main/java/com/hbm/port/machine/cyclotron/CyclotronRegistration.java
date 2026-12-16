@@ -1,5 +1,6 @@
 package com.hbm.port.machine.cyclotron;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
 import com.hbm.port.HbmPort;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -56,7 +57,7 @@ public final class CyclotronRegistration {
                     .strength(5.0F, 30.0F).sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> MACHINE_CYCLOTRON_ITEM = ITEMS.register("machine_cyclotron",
-            () -> new BlockItem(MACHINE_CYCLOTRON.get(), new Item.Properties()));
+            () -> new Render2BlockItem(MACHINE_CYCLOTRON.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_PUREX_ITEM = ITEMS.register("machine_purex",
             () -> new PurexBlockItem(MACHINE_PUREX.get(), new Item.Properties()));
 

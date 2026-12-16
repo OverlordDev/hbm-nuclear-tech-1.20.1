@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/nuke_fleija"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/fleija"
+  }
 }

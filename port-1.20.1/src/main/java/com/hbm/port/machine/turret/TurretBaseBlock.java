@@ -142,7 +142,13 @@ public class TurretBaseBlock extends BaseEntityBlock implements IMultiblock {
 
     @Nullable @Override public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level,
             BlockState state, BlockEntityType<T> type) {
-        if (level.isClientSide) return null;
+        if (level.isClientSide) {
+            // The original updateEntity ran on both sides; the client half only advances the
+            // renderer interpolation/animation state from the synced fields.
+            return (tickLevel, pos, tickState, entity) -> {
+                if (entity instanceof TurretEntity turret) turret.clientTick();
+            };
+        }
         return (tickLevel, pos, tickState, entity) -> {
             if (entity instanceof TurretEntity turret) turret.tick();
         };

@@ -21,6 +21,28 @@ public class TurretChekhovEntity extends TurretEntity {
 
     /** Original {@code timer}; counts firing ticks and cools down without a target. */
     public int timer;
+    /** Original client-only barrel spin in degrees ({@code spin}/{@code lastSpin}). */
+    public float spin;
+    public float lastSpin;
+    private float accel;
+    private boolean manual;
+
+    /** Original {@code manualSetup()}: one manual spin-up pulse from the GUI button. */
+    public void manualSetup() { this.manual = true; }
+
+    /** Original client {@code updateEntity}: accel toward 45 deg/t while a target is held. */
+    @Override public void clientTick() {
+        super.clientTick();
+        if (this.tPos != null || this.manual) this.accel = Math.min(45F, this.accel += 2F);
+        else this.accel = Math.max(0F, this.accel -= 2F);
+        this.manual = false;
+        this.lastSpin = this.spin;
+        this.spin += this.accel;
+        if (this.spin >= 360F) {
+            this.spin -= 360F;
+            this.lastSpin -= 360F;
+        }
+    }
 
     public TurretChekhovEntity(BlockPos pos, BlockState state) {
         this(TurretRegistration.TURRET_CHEKHOV_ENTITY.get(), pos, state);

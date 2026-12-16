@@ -1,5 +1,7 @@
 package com.hbm.port.block.bomb.nuke;
 
+import com.hbm.port.client.tesr.Render2BlockItem;
+
 import com.hbm.port.HbmPort;
 import com.hbm.port.material.missing2.MissingItems2Registration;
 import java.util.ArrayList;
@@ -215,7 +217,7 @@ public final class NukeBomb2Registration {
 
     private static RegistryObject<Item> bombItem(NukeBomb2Kind kind, RegistryObject<Block> block) {
         RegistryObject<Item> item = ITEMS.register(kind.id(),
-                () -> new BlockItem(block.get(), new Item.Properties()));
+                () -> new Render2BlockItem(block.get(), new Item.Properties()));
         ITEMS_BY_KIND.put(kind, item);
         return item;
     }

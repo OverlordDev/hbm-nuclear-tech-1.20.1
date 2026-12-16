@@ -112,7 +112,7 @@ public abstract class TurretArtilleryEntity extends TurretEntity {
 
         // Library.chargeTEFromItems(slots, 10, power, maxPower), after the firing pass.
         this.power = BatterySlots.chargeTEFromItems(this.items, SLOT_BATTERY, this.power, this.getMaxPower());
-
+        this.syncRenderState();
         this.setChanged();
     }
 

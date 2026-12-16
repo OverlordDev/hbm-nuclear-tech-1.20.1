@@ -24,6 +24,52 @@ public class TurretSentryEntity extends TurretEntity {
     public static final int CYCLE = 10;
 
     public int timer;
+    /** Original {@code shotSide}: alternates the firing barrel (and its recoil pulse). */
+    public boolean shotSide;
+    /** Original client-only barrel recoil positions in blocks. */
+    public double barrelLeftPos;
+    public double barrelRightPos;
+    public double lastBarrelLeftPos;
+    public double lastBarrelRightPos;
+    public boolean retractingLeft;
+    public boolean retractingRight;
+    /** Server one-shot pulses, synced then cleared like the original {@code serialize}. */
+    public boolean didJustShootLeft;
+    public boolean didJustShootRight;
+
+    /** Original client {@code updateEntity}: recoil pins at 0.5/t retract, 0.25/t push. */
+    @Override public void clientTick() {
+        super.clientTick();
+        this.lastBarrelLeftPos = this.barrelLeftPos;
+        this.lastBarrelRightPos = this.barrelRightPos;
+        if (this.retractingLeft) {
+            this.barrelLeftPos += 0.5F;
+            if (this.barrelLeftPos >= 1) this.retractingLeft = false;
+        } else {
+            this.barrelLeftPos -= 0.25F;
+            if (this.barrelLeftPos < 0) this.barrelLeftPos = 0;
+        }
+        if (this.retractingRight) {
+            this.barrelRightPos += 0.5F;
+            if (this.barrelRightPos >= 1) this.retractingRight = false;
+        } else {
+            this.barrelRightPos -= 0.25F;
+            if (this.barrelRightPos < 0) this.barrelRightPos = 0;
+        }
+    }
+
+    @Override protected void writeRenderSync(net.minecraft.nbt.CompoundTag tag) {
+        tag.putBoolean("didJustShootLeft", this.didJustShootLeft);
+        tag.putBoolean("didJustShootRight", this.didJustShootRight);
+    }
+    @Override protected void readRenderSync(net.minecraft.nbt.CompoundTag tag) {
+        if (tag.contains("didJustShootLeft")) this.retractingLeft = tag.getBoolean("didJustShootLeft");
+        if (tag.contains("didJustShootRight")) this.retractingRight = tag.getBoolean("didJustShootRight");
+    }
+    @Override protected void afterRenderSync() {
+        this.didJustShootLeft = false;
+        this.didJustShootRight = false;
+    }
 
     public TurretSentryEntity(BlockPos pos, BlockState state) {
         this(Turret2Registration.TURRET_SENTRY_ENTITY.get(), pos, state);
@@ -71,5 +117,8 @@ public class TurretSentryEntity extends TurretEntity {
         this.consumeAmmo(config);
         HbmSounds.play(this.level, this.worldPosition.getX(), this.worldPosition.getY(),
                 this.worldPosition.getZ(), "turret.sentry_fire", 2.0F, 1.0F);
+        if (this.shotSide) this.didJustShootLeft = true;
+        else this.didJustShootRight = true;
+        this.shotSide = !this.shotSide;
     }
 }

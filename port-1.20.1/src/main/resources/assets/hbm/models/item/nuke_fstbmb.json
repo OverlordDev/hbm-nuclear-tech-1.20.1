@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/nuke_fstbmb"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/nuke_fstbmb"
+  }
 }
