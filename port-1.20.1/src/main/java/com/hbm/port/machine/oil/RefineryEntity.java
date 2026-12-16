@@ -10,6 +10,7 @@ import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.api.fluid.trait.PollutionType;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
@@ -54,7 +55,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * corresponding port systems do not exist yet; the original TESR model is replaced by the
  * {@code machine_refinery} cube.</p>
  */
-public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
+public class RefineryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 1_000L;
     /** {@code maxSulfur}. */
@@ -319,6 +320,32 @@ public class RefineryEntity extends BlockEntity implements WorldlyContainer, Men
     }
 
     /// NBT ///
+
+    /// PERSISTENT ITEM NBT ///
+
+    /** {@code TileEntityMachineRefinery.writeNBT}: the five tanks under numeric keys plus hasExploded/onFire (the port never sets either flag, so both are written false). */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        if (this.tanks[0].getFill() == 0 && this.tanks[1].getFill() == 0 && this.tanks[2].getFill() == 0 && this.tanks[3].getFill() == 0 && this.tanks[4].getFill() == 0) return;
+        CompoundTag data = new CompoundTag();
+        this.tanks[0].writeToNBT(data, "0");
+        this.tanks[1].writeToNBT(data, "1");
+        this.tanks[2].writeToNBT(data, "2");
+        this.tanks[3].writeToNBT(data, "3");
+        this.tanks[4].writeToNBT(data, "4");
+        data.putBoolean("hasExploded", false);
+        data.putBoolean("onFire", false);
+        nbt.put(NBT_PERSISTENT_KEY, data);
+    }
+
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        CompoundTag data = nbt.getCompound(NBT_PERSISTENT_KEY);
+        this.tanks[0].readFromNBT(data, "0");
+        this.tanks[1].readFromNBT(data, "1");
+        this.tanks[2].readFromNBT(data, "2");
+        this.tanks[3].readFromNBT(data, "3");
+        this.tanks[4].readFromNBT(data, "4");
+        if (this.level != null) this.setChanged();
+    }
 
     @Override public void load(CompoundTag tag) {
         super.load(tag);

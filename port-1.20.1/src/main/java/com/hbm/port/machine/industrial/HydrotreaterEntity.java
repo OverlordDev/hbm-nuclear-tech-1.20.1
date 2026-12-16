@@ -11,6 +11,7 @@ import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.storage.ItemFluidIdentifier;
@@ -54,7 +55,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * because the port has no block-item NBT copying; the original TESR is replaced by the
  * {@code block_steel} cube.</p>
  */
-public class HydrotreaterEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
+public class HydrotreaterEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code new FluidTank(Fluids.OIL, 64_000)}. */
@@ -304,6 +305,28 @@ public class HydrotreaterEntity extends BlockEntity implements WorldlyContainer,
     }
 
     /// NBT ///
+
+    /// PERSISTENT ITEM NBT ///
+
+    /** {@code TileEntityMachineHydrotreater.writeNBT}: the four tanks under numeric keys. */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        if (this.tanks[0].getFill() == 0 && this.tanks[1].getFill() == 0 && this.tanks[2].getFill() == 0 && this.tanks[3].getFill() == 0) return;
+        CompoundTag data = new CompoundTag();
+        this.tanks[0].writeToNBT(data, "0");
+        this.tanks[1].writeToNBT(data, "1");
+        this.tanks[2].writeToNBT(data, "2");
+        this.tanks[3].writeToNBT(data, "3");
+        nbt.put(NBT_PERSISTENT_KEY, data);
+    }
+
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        CompoundTag data = nbt.getCompound(NBT_PERSISTENT_KEY);
+        this.tanks[0].readFromNBT(data, "0");
+        this.tanks[1].readFromNBT(data, "1");
+        this.tanks[2].readFromNBT(data, "2");
+        this.tanks[3].readFromNBT(data, "3");
+        if (this.level != null) this.setChanged();
+    }
 
     @Override public void load(CompoundTag tag) {
         super.load(tag);

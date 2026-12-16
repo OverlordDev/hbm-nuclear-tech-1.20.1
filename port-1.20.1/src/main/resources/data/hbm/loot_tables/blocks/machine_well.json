@@ -6,60 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "hbm:machine_well",
-          "functions": [
-            {
-              "function": "minecraft:copy_nbt",
-              "source": "block_entity",
-              "ops": [
-                {
-                  "source": "power",
-                  "target": "BlockEntityTag.power",
-                  "op": "replace"
-                },
-                {
-                  "source": "t0",
-                  "target": "BlockEntityTag.t0",
-                  "op": "replace"
-                },
-                {
-                  "source": "t0_max",
-                  "target": "BlockEntityTag.t0_max",
-                  "op": "replace"
-                },
-                {
-                  "source": "t0_type",
-                  "target": "BlockEntityTag.t0_type",
-                  "op": "replace"
-                },
-                {
-                  "source": "t0_p",
-                  "target": "BlockEntityTag.t0_p",
-                  "op": "replace"
-                },
-                {
-                  "source": "t1",
-                  "target": "BlockEntityTag.t1",
-                  "op": "replace"
-                },
-                {
-                  "source": "t1_max",
-                  "target": "BlockEntityTag.t1_max",
-                  "op": "replace"
-                },
-                {
-                  "source": "t1_type",
-                  "target": "BlockEntityTag.t1_type",
-                  "op": "replace"
-                },
-                {
-                  "source": "t1_p",
-                  "target": "BlockEntityTag.t1_p",
-                  "op": "replace"
-                }
-              ]
-            }
-          ]
+          "name": "hbm:machine_well"
         }
       ],
       "conditions": [

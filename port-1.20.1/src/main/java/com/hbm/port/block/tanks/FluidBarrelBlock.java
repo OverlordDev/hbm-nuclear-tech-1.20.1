@@ -11,6 +11,7 @@ import com.hbm.port.machine.storage.BarrelRegistration;
 import java.util.List;
 import java.util.Locale;
 import net.minecraft.ChatFormatting;
+import com.hbm.port.api.persist.PersistentInfo;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -60,26 +61,6 @@ public final class FluidBarrelBlock extends BarrelBlock {
         super.onRemove(state, level, pos, next, moving);
     }
 
-    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        List<ItemStack> drops = super.getDrops(state, params);
-        if (params.getOptionalParameter(LootContextParams.BLOCK_ENTITY) instanceof BarrelEntity barrel && barrel.tank.getFill() > 0) {
-            for (ItemStack stack : drops) if (stack.is(asItem())) {
-                CompoundTag data = stack.getOrCreateTagElement("persistent");
-                barrel.tank.writeToNBT(data, "tank");
-                data.putShort("mode", barrel.getMode());
-            }
-        }
-        return drops;
-    }
-
-    @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
-        CompoundTag data = stack.getTagElement("persistent");
-        if (data != null && level.getBlockEntity(pos) instanceof BarrelEntity barrel) {
-            barrel.tank.readFromNBT(data, "tank");
-            barrel.setMode(data.getShort("nbt")); // TileEntityBarrel.readNBT reads a different key than writeNBT.
-        }
-    }
-
     @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> text, TooltipFlag flag) {
         text.add(Component.literal(String.format(Locale.US, "Capacity: %,dmB", capacity)).withStyle(ChatFormatting.AQUA));
         if (this == TanksRegistration.CORRODED.get()) text.add(Component.literal("Leaky").withStyle(ChatFormatting.RED));
@@ -90,9 +71,7 @@ public final class FluidBarrelBlock extends BarrelBlock {
             text.add(storage(!plastic, plastic ? "corrosive fluids" : "highly corrosive fluids"));
             text.add(storage(magnetic, "antimatter"));
         }
-        CompoundTag data = stack.getTagElement("persistent");
-        if (data != null) text.add(Component.literal(data.getInt("tank") + "/" + capacity + "mB ")
-                .append(Component.translatable(HbmFluids.fromId(data.getInt("tank_type")).getUnlocalizedName())).withStyle(ChatFormatting.YELLOW));
+        PersistentInfo.addInformation(stack, this, null, text, flag.isAdvanced());
     }
 
     private Component storage(boolean allowed, String fluid) {

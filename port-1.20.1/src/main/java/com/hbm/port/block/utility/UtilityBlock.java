@@ -32,12 +32,22 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import com.hbm.port.api.persist.IPersistentInfoProvider;
+import com.hbm.port.api.persist.IPersistentNBT;
+import com.hbm.port.api.persist.PersistentInfo;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import com.hbm.port.machine.battery.BatteryFormat;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraftforge.network.NetworkHooks;
 
-final class UtilityBlock extends BaseEntityBlock implements ISpecialToolable {
+final class UtilityBlock extends BaseEntityBlock implements ISpecialToolable, IPersistentInfoProvider {
     static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     static final BooleanProperty RUNNING = BlockStateProperties.LIT;
     final String id;
@@ -92,6 +102,7 @@ final class UtilityBlock extends BaseEntityBlock implements ISpecialToolable {
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, LivingEntity placer, ItemStack stack) {
         if (level.isClientSide) return;
         if (stack.hasCustomHoverName() && level.getBlockEntity(pos) instanceof UtilityEntity tile) tile.name = stack.getHoverName();
+        IPersistentNBT.restoreData(level, pos, stack);
         UtilityPart.layout(pos, state).forEach((p, role) -> {
             level.setBlockAndUpdate(p, UtilityRegistration.PART.get().defaultBlockState().setValue(UtilityPart.ROLE, role));
             if (level.getBlockEntity(p) instanceof UtilityPart.Link link) {
@@ -99,6 +110,19 @@ final class UtilityBlock extends BaseEntityBlock implements ISpecialToolable {
                 link.setChanged();
             }
         });
+    }
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return IPersistentNBT.applyToDrops(super.getDrops(state, params), params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
+    }
+
+    @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+        if (id.equals("machine_well")) PersistentInfo.addInformation(stack, this, null, tooltip, flag.isAdvanced());
+    }
+
+    /** {@code MachineOilWell.addInformation(persistent)}: stored power and the two tanks (dead gate, see {@link PersistentInfo}). */
+    @Override public void addPersistentInformation(ItemStack stack, CompoundTag persistentTag, Player player, List<Component> list, boolean ext) {
+        list.add(Component.literal(BatteryFormat.shortNumber(persistentTag.getLong("power")) + "HE").withStyle(ChatFormatting.GREEN));
+        for (int i = 0; i < 2; i++) list.add(PersistentInfo.tankLine(persistentTag, "t" + i));
     }
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
         if (state.is(next.getBlock())) return;

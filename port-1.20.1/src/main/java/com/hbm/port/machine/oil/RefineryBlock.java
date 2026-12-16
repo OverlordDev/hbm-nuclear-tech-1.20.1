@@ -24,6 +24,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import com.hbm.port.api.persist.IPersistentInfoProvider;
+import com.hbm.port.api.persist.IPersistentNBT;
+import com.hbm.port.api.persist.PersistentInfo;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -38,7 +49,7 @@ import net.minecraftforge.network.NetworkHooks;
  * ({@code getRenderType() == -1}); the core renders the refinery texture. The original TESR and the
  * overpressure/fire/repair system are not ported; see {@code merge/refinery/NOTES.md}.</p>
  */
-public class RefineryBlock extends BaseEntityBlock {
+public class RefineryBlock extends BaseEntityBlock implements IPersistentInfoProvider {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
@@ -72,6 +83,7 @@ public class RefineryBlock extends BaseEntityBlock {
         if (level.isClientSide) return;
         BlockPos core = RefineryLayout.coreFromAnchor(pos, state.getValue(FACING));
         if (!core.equals(pos)) level.setBlock(core, state, 3);
+        IPersistentNBT.restoreData(level, core, stack);
         createParts(level, core);
     }
 
@@ -103,6 +115,19 @@ public class RefineryBlock extends BaseEntityBlock {
             NetworkHooks.openScreen(serverPlayer, refinery, core);
         }
         return InteractionResult.CONSUME;
+    }
+
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return IPersistentNBT.applyToDrops(super.getDrops(state, params), params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
+    }
+
+    @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+        PersistentInfo.addInformation(stack, this, null, tooltip, flag.isAdvanced());
+    }
+
+    /** {@code MachineRefinery.addInformation(persistent)}: the five stored tanks. */
+    @Override public void addPersistentInformation(ItemStack stack, CompoundTag persistentTag, Player player, List<Component> list, boolean ext) {
+        PersistentInfo.addTankLines(list, persistentTag, "0", "1", "2", "3", "4");
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {

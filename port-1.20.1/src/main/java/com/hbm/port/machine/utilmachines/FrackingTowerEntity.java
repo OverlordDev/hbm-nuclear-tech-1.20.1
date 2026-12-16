@@ -9,6 +9,7 @@ import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.ShortSync;
@@ -52,7 +53,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * ported, and the battery slot is inert because the port has no battery item API.</p>
  */
 public class FrackingTowerEntity extends BlockEntity
-        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged {
+        implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT {
     /** {@code maxPower}. */
     public static final long MAX_POWER = 5_000_000L;
     /** {@code consumption}. */
@@ -380,6 +381,29 @@ public class FrackingTowerEntity extends BlockEntity
     }
 
     /// NBT ///
+
+    /// PERSISTENT ITEM NBT ///
+
+    /**
+     * {@code TileEntityOilDrillBase.writeNBT} with the fracking tower's three tanks: power and t0/t1/t2 flat at the tag root, only when non-empty.
+     */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        boolean empty = this.power == 0 && this.tanks[0].getFill() == 0 && this.tanks[1].getFill() == 0 && this.tanks[2].getFill() == 0;
+        if (!empty) {
+            nbt.putLong("power", this.power);
+            this.tanks[0].writeToNBT(nbt, "t0");
+            this.tanks[1].writeToNBT(nbt, "t1");
+            this.tanks[2].writeToNBT(nbt, "t2");
+        }
+    }
+
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        this.power = nbt.getLong("power");
+        this.tanks[0].readFromNBT(nbt, "t0");
+        this.tanks[1].readFromNBT(nbt, "t1");
+        this.tanks[2].readFromNBT(nbt, "t2");
+        if (this.level != null) this.setChanged();
+    }
 
     @Override public void load(CompoundTag tag) {
         super.load(tag);

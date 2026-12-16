@@ -5,6 +5,7 @@ import com.hbm.port.api.energy.IEnergyReceiver.ConnectionPriority;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.block.tanks.FluidBarrelBlock;
 import com.hbm.port.fluid.container.FluidContainerRegistry;
 import com.hbm.port.fluid.HbmFluidTank;
@@ -47,7 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * slot 0, which is still consumed into slot 1 exactly like {@code FluidTank.setType(0, 1, ...)}.
  * Fluid interactions are shared with the other barrel materials.</p>
  */
-public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable{
+public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT {
     /** {@code ModBlocks.barrel_steel}: new BlockFluidBarrel(Material.iron, 16_000). */
     public static final int CAPACITY = 16_000;
     public static final short MODE_RECEIVE = 0;
@@ -189,6 +190,27 @@ public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuP
         return slot == 2 && content > 0 && content <= tank.getMaxFill();
     }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot == 3 || slot == 5; }
+
+    /// PERSISTENT ITEM NBT ///
+
+    /** {@code TileEntityBarrel.writeNBT}: tank contents and mode; nothing is carried while the tank is empty. */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        if (this.tank.getFill() == 0) return;
+        CompoundTag data = new CompoundTag();
+        this.tank.writeToNBT(data, "tank");
+        data.putShort("mode", this.mode);
+        nbt.put(NBT_PERSISTENT_KEY, data);
+    }
+
+    /**
+     * {@code TileEntityBarrel.readNBT}. The original reads the mode from the {@code "nbt"}
+     * key it never writes, so a restored barrel always falls back to mode 0; kept faithfully.
+     */
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        CompoundTag data = nbt.getCompound(NBT_PERSISTENT_KEY);
+        this.tank.readFromNBT(data, "tank");
+        this.setMode(data.getShort("nbt"));
+    }
 
     /// NBT ///
     @Override public void load(CompoundTag tag) {

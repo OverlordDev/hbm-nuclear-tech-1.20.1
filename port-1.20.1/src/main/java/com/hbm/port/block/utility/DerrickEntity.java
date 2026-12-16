@@ -4,6 +4,7 @@ import com.hbm.port.api.copy.IFluidCopiable;
 import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
 import com.hbm.port.machine.assembly.MachineUpgradeItem;
@@ -19,7 +20,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.block.state.BlockState;
 
-final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable{
+final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT {
     final HbmFluidTank oil = new HbmFluidTank(HbmFluids.OIL, 64000);
     final HbmFluidTank gas = new HbmFluidTank(HbmFluids.GAS, 64000);
     private final HbmFluidTank[] tanks = {oil, gas};
@@ -97,6 +98,27 @@ final class DerrickEntity extends UtilityEntity implements IEnergyReceiver, IFlu
     @Override public HbmFluidTank[] getAllTanks() { return tanks; }
     @Override public HbmFluidTank[] getSendingTanks() { return tanks; }
     @Override public HbmFluidTank[] getReceivingTanks() { return HbmFluidTank.EMPTY_ARRAY; }
+    /// PERSISTENT ITEM NBT ///
+
+    /**
+     * {@code TileEntityOilDrillBase.writeNBT} for the oil well: power and the t0 (oil) / t1 (gas) tanks flat at the tag root, only when non-empty.
+     */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        boolean empty = this.power == 0 && this.oil.getFill() == 0 && this.gas.getFill() == 0;
+        if (!empty) {
+            nbt.putLong("power", this.power);
+            this.oil.writeToNBT(nbt, "t0");
+            this.gas.writeToNBT(nbt, "t1");
+        }
+    }
+
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        this.power = nbt.getLong("power");
+        this.oil.readFromNBT(nbt, "t0");
+        this.gas.readFromNBT(nbt, "t1");
+        if (this.level != null) this.setChanged();
+    }
+
     @Override protected void saveAdditional(CompoundTag tag) {
         super.saveAdditional(tag);
         tag.putLong("power", power);

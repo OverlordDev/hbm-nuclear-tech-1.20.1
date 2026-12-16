@@ -5,6 +5,7 @@ import com.hbm.port.api.energy.IEnergyReceiver;
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.HbmFluids;
 import com.hbm.port.api.fluid.IFluidStandardTransceiver;
+import com.hbm.port.api.persist.IPersistentNBT;
 import com.hbm.port.api.fluid.trait.FT_Heatable;
 import com.hbm.port.fluid.HbmFluidTank;
 import com.hbm.port.fluid.container.FluidContainerSlots;
@@ -26,7 +27,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraftforge.registries.ForgeRegistries;
 
-final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable{
+final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardTransceiver, IFluidCopiable, IPersistentNBT {
     private static final int[] FRACTIONS = {40, 25, 20, 15};
     private static final String[] VACUUM_KEYS = {"input", "heavy", "reformate", "light", "gas"};
     private static final String[] TOWER_KEYS = {"water", "steam"};
@@ -224,6 +225,29 @@ final class MachineEntity extends BlockEntity implements IEnergyReceiver, IFluid
         if (ops == 0) return;
         tanks[0].setFill(tanks[0].getFill() - step.amountReq * ops);
         tanks[1].setFill(tanks[1].getFill() + step.amountProduced * ops);
+        setChanged();
+    }
+
+    /// PERSISTENT ITEM NBT ///
+
+    /**
+     * {@code TileEntityMachineVacuumDistill.writeNBT} (vacuum kind only): the five tanks
+     * under numeric keys, nothing carried while all five are empty.
+     */
+    @Override public void writePersistentNBT(CompoundTag nbt) {
+        if (!vacuum) return;
+        boolean empty = true;
+        for (HbmFluidTank tank : tanks) if (tank.getFill() > 0) empty = false;
+        if (empty) return;
+        CompoundTag data = new CompoundTag();
+        for (int i = 0; i < tanks.length; i++) tanks[i].writeToNBT(data, Integer.toString(i));
+        nbt.put(NBT_PERSISTENT_KEY, data);
+    }
+
+    @Override public void readPersistentNBT(CompoundTag nbt) {
+        if (!vacuum) return;
+        CompoundTag data = nbt.getCompound(NBT_PERSISTENT_KEY);
+        readTanks(data);
         setChanged();
     }
 

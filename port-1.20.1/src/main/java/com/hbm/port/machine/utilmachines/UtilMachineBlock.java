@@ -18,6 +18,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import com.hbm.port.api.persist.IPersistentNBT;
+import java.util.List;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 
 /**
@@ -71,7 +75,12 @@ public abstract class UtilMachineBlock extends BaseEntityBlock {
         Direction facing = state.getValue(FACING);
         BlockPos core = this.shape().coreFromAnchor(pos, facing);
         if (!core.equals(pos)) level.setBlock(core, state, 3);
+        IPersistentNBT.restoreData(level, core, stack);
         createParts(level, core, facing);
+    }
+
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return IPersistentNBT.applyToDrops(super.getDrops(state, params), params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
     }
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {

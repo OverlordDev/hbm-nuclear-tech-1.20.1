@@ -25,6 +25,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import com.hbm.port.api.persist.IPersistentInfoProvider;
+import com.hbm.port.api.persist.IPersistentNBT;
+import com.hbm.port.api.persist.PersistentInfo;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import com.hbm.port.machine.battery.BatteryFormat;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -40,7 +51,7 @@ import net.minecraftforge.network.NetworkHooks;
  * {@code RenderPumpjack} is not ported; the original {@code rot}/{@code prevRot} values only exist
  * for that TESR, so the block entity keeps none of them.</p>
  */
-public class PumpjackBlock extends BaseEntityBlock {
+public class PumpjackBlock extends BaseEntityBlock implements IPersistentInfoProvider {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
@@ -73,6 +84,7 @@ public class PumpjackBlock extends BaseEntityBlock {
 
     @Override public void setPlacedBy(Level level, BlockPos pos, BlockState state, @Nullable LivingEntity placer, ItemStack stack) {
         if (level.isClientSide) return;
+        IPersistentNBT.restoreData(level, pos, stack);
         createParts(level, pos, state.getValue(FACING));
     }
 
@@ -102,6 +114,20 @@ public class PumpjackBlock extends BaseEntityBlock {
             NetworkHooks.openScreen(serverPlayer, pumpjack, core);
         }
         return InteractionResult.CONSUME;
+    }
+
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return IPersistentNBT.applyToDrops(super.getDrops(state, params), params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
+    }
+
+    @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+        PersistentInfo.addInformation(stack, this, null, tooltip, flag.isAdvanced());
+    }
+
+    /** {@code MachinePumpjack.addInformation(persistent)}: stored power and the two tanks (see the gate note in {@link PersistentInfo}). */
+    @Override public void addPersistentInformation(ItemStack stack, CompoundTag persistentTag, Player player, List<Component> list, boolean ext) {
+        list.add(Component.literal(BatteryFormat.shortNumber(persistentTag.getLong("power")) + "HE").withStyle(ChatFormatting.GREEN));
+        for (int i = 0; i < 2; i++) list.add(PersistentInfo.tankLine(persistentTag, "t" + i));
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {

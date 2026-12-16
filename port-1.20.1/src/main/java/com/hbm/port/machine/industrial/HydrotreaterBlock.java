@@ -24,6 +24,17 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import com.hbm.port.api.persist.IPersistentInfoProvider;
+import com.hbm.port.api.persist.IPersistentNBT;
+import com.hbm.port.api.persist.PersistentInfo;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraftforge.network.NetworkHooks;
 
@@ -38,7 +49,7 @@ import net.minecraftforge.network.NetworkHooks;
  * {@code IPersistentNBT} item tooltip is not ported because the port has no block-item NBT
  * copying; see {@code merge/industrial/NOTES.md}.</p>
  */
-public class HydrotreaterBlock extends BaseEntityBlock {
+public class HydrotreaterBlock extends BaseEntityBlock implements IPersistentInfoProvider {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
@@ -73,6 +84,7 @@ public class HydrotreaterBlock extends BaseEntityBlock {
         if (level.isClientSide) return;
         BlockPos core = HydrotreaterLayout.coreFromAnchor(pos, state.getValue(FACING));
         if (!core.equals(pos)) level.setBlock(core, state, 3);
+        IPersistentNBT.restoreData(level, core, stack);
         createParts(level, core);
     }
 
@@ -104,6 +116,19 @@ public class HydrotreaterBlock extends BaseEntityBlock {
             NetworkHooks.openScreen(serverPlayer, hydrotreater, core);
         }
         return InteractionResult.CONSUME;
+    }
+
+    @Override public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
+        return IPersistentNBT.applyToDrops(super.getDrops(state, params), params.getOptionalParameter(LootContextParams.BLOCK_ENTITY), asItem());
+    }
+
+    @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
+        PersistentInfo.addInformation(stack, this, null, tooltip, flag.isAdvanced());
+    }
+
+    /** {@code MachineHydrotreater.addInformation(persistent)}: the four stored tanks. */
+    @Override public void addPersistentInformation(ItemStack stack, CompoundTag persistentTag, Player player, List<Component> list, boolean ext) {
+        PersistentInfo.addTankLines(list, persistentTag, "0", "1", "2", "3");
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {
