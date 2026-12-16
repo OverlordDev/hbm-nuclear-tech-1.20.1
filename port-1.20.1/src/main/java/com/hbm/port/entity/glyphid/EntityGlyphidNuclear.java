@@ -3,6 +3,7 @@ package com.hbm.port.entity.glyphid;
 import com.hbm.port.explosion.BlockAllocatorStandard;
 import com.hbm.port.explosion.BlockMutatorDebris;
 import com.hbm.port.explosion.BlockProcessorStandard;
+import com.hbm.port.explosion.CombatNetwork;
 import com.hbm.port.explosion.EntityProcessorStandard;
 import com.hbm.port.explosion.ExplosionVNT;
 import com.hbm.port.explosion.PlayerProcessorStandard;
@@ -35,10 +36,12 @@ import net.minecraft.world.phys.AABB;
  * reproduced), and at tick 100 it explodes with radius 25. The explosion is
  * {@code ExplosionVNT} with {@code BlockAllocatorStandard(24)}, no drops, entity and player
  * damage, and the {@code BlockMutatorDebris(volcanic_lava_block)} shell. An infected subtype skips the block
- * destruction and instead spawns 15-20 {@code EntityParasiteMaggot}s, which is not ported, so
- * only the entity damage remains for that branch. The muke sound is played through the port's
- * {@code hbm:weapon.mukeexplosion} sound event; the {@code AuxParticlePacketNT("muke")} cloud,
- * the balefire polaroid roll and the giblet packet are not ported.</p>
+ * destruction and instead spawns {@code 15 + rand(6)} parasite maggots (the base {@code die}
+ * branch is disabled by {@link #doesInfectedSpawnMaggots()}, as in the original). The muke
+ * sound is played through the port's {@code hbm:weapon.mukeexplosion} sound event and the
+ * {@code AuxParticlePacketNT("muke")} cloud goes out as a {@code CombatNetwork} aux packet,
+ * range 250 from {@code y + 0.5}; its balefire roll is the original 1-in-100 only, because the
+ * polaroid asset id behind the always-balefire branch has no port equivalent.</p>
  */
 public class EntityGlyphidNuclear extends EntityGlyphid {
     /** {@code ExplosionVNT(worldObj, posX, posY, posZ, 25)}. */
@@ -84,6 +87,12 @@ public class EntityGlyphidNuclear extends EntityGlyphid {
     @Override
     public boolean isArmorBroken(float amount) {
         return this.random.nextInt(100) <= Math.min(Math.pow(amount * 0.12, 2), 100);
+    }
+
+    /** Original: the nuclear glyphid handles its infected maggots in the death blast instead. */
+    @Override
+    public boolean doesInfectedSpawnMaggots() {
+        return false;
     }
 
     @Override
@@ -134,6 +143,8 @@ public class EntityGlyphidNuclear extends EntityGlyphid {
             if (!this.level().isClientSide) {
                 explodeNuclear();
                 this.level().playSound(null, getX(), getY(), getZ(), MUKE, SoundSource.BLOCKS, 15F, 1F);
+                CombatNetwork.sendAuxMuke(this.level(), getX(), getY(), getZ(),
+                        this.random.nextInt(100) == 0);
             }
             discard();
         } else if (!this.level().isClientSide && this.deathTicks % 10 == 0) {
@@ -142,9 +153,11 @@ public class EntityGlyphidNuclear extends EntityGlyphid {
     }
 
     /** The original nuclear death blast, as an {@code ExplosionVNT} with its exact wiring. */
-    protected void explodeNuclear() {
+    public void explodeNuclear() {
         ExplosionVNT vnt = new ExplosionVNT(this.level(), getX(), getY(), getZ(), EXPLOSION_RADIUS, this);
-        if (getSubtype() != TYPE_INFECTED) {
+        if (getSubtype() == TYPE_INFECTED) {
+            spawnParasiteMaggots(15 + this.random.nextInt(6));
+        } else {
             vnt.setBlockAllocator(new BlockAllocatorStandard(ALLOCATOR_RESOLUTION));
             // BlockMutatorDebris(volcanic_lava_block) with the registered block; magma is the fallback.
             net.minecraft.world.level.block.Block volcanic = net.minecraftforge.registries.ForgeRegistries.BLOCKS

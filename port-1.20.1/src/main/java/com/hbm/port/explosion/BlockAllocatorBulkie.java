@@ -53,7 +53,7 @@ public class BlockAllocatorBulkie implements IBlockAllocator {
                         if (!level.isInWorldBounds(pos)) break;
                         BlockState state = level.getBlockState(pos);
                         if (!state.isAir()) {
-                            float resistance = state.getExplosionResistance(level, pos, null);
+                            float resistance = state.getExplosionResistance(level, pos, explosion.compat);
                             if (maximum < resistance) break;
                         }
                         affectedBlocks.add(pos.immutable());

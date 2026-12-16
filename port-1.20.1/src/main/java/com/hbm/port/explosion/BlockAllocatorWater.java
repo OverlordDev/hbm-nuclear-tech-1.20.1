@@ -41,7 +41,7 @@ public class BlockAllocatorWater implements IBlockAllocator {
                         BlockState state = level.getBlockState(pos);
                         boolean liquid = !state.getFluidState().isEmpty();
                         if (!state.isAir() && !liquid) {
-                            float resistance = state.getExplosionResistance(level, pos, null);
+                            float resistance = state.getExplosionResistance(level, pos, explosion.compat);
                             powerRemaining -= (resistance + 0.3F) * stepSize;
                         }
                         if (powerRemaining > 0F && !liquid) affectedBlocks.add(pos.immutable());

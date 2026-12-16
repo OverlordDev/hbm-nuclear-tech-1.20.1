@@ -15,11 +15,11 @@ import net.minecraft.world.level.Level;
  * {@code EntityProcessorCrossSmooth}: fixed damage falling off linearly with distance, cut off
  * when the density drops below 0.125, half damage to the exploder itself, and armor piercing
  * (DT/DR) fed through {@link DamageResistanceHandler#attackFromNT} with the damage class source
- * of {@code BulletConfig.getDamage}. Classes without a ported damage type fall back documentedly:
- * PHYSICAL to projectile-style generic, ELECTRIC to the ported {@code hbm:electricity} type, and
- * PLASMA/MICROWAVE/SUBATOMIC to the laser type's energy category via the explosion source is not
- * used; only LASER has a dedicated ported type ({@code hbm:laser}), the rest use the explosion
- * source. Self damage is allowed, as in the original constructor.
+ * of {@code BulletConfig.getDamage}. Every class now has a ported damage type: LASER, PLASMA,
+ * MICROWAVE and SUBATOMIC to their {@code hbm:} types (all ENERGY category, none absolute -
+ * the Sedna sources set no absolute flag), ELECTRIC to {@code hbm:electricity}, FIRE to
+ * {@code minecraft:in_fire}; PHYSICAL keeps the mob-attack source and EXPLOSIVE/OTHER keep the
+ * explosion source. Self damage is allowed, as in the original constructor.
  */
 public class EntityProcessorCrossSmooth extends EntityProcessorCross {
     private static final ResourceKey<DamageType> LASER = ResourceKey.create(Registries.DAMAGE_TYPE,
@@ -28,6 +28,12 @@ public class EntityProcessorCrossSmooth extends EntityProcessorCross {
             new ResourceLocation("hbm", "electricity"));
     private static final ResourceKey<DamageType> IN_FIRE = ResourceKey.create(Registries.DAMAGE_TYPE,
             new ResourceLocation("minecraft", "in_fire"));
+    private static final ResourceKey<DamageType> PLASMA = ResourceKey.create(Registries.DAMAGE_TYPE,
+            new ResourceLocation("hbm", "plasma"));
+    private static final ResourceKey<DamageType> MICROWAVE = ResourceKey.create(Registries.DAMAGE_TYPE,
+            new ResourceLocation("hbm", "microwave"));
+    private static final ResourceKey<DamageType> SUBATOMIC = ResourceKey.create(Registries.DAMAGE_TYPE,
+            new ResourceLocation("hbm", "subatomic"));
 
     protected float fixedDamage;
     protected float pierceDT = 0;
@@ -75,6 +81,9 @@ public class EntityProcessorCrossSmooth extends EntityProcessorCross {
         return switch (clazz) {
             case FIRE -> new DamageSource(holder(level, IN_FIRE), living, living);
             case LASER -> new DamageSource(holder(level, LASER), living, living);
+            case PLASMA -> new DamageSource(holder(level, PLASMA), living, living);
+            case MICROWAVE -> new DamageSource(holder(level, MICROWAVE), living, living);
+            case SUBATOMIC -> new DamageSource(holder(level, SUBATOMIC), living, living);
             case ELECTRIC -> new DamageSource(holder(level, ELECTRICITY), living, living);
             case PHYSICAL -> level.damageSources().mobAttack(living == null ? null : living);
             default -> EntityProcessorCross.explosionSource(level, shooter);

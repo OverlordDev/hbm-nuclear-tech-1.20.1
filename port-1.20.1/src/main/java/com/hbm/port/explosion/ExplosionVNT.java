@@ -1,21 +1,25 @@
 package com.hbm.port.explosion;
 
+import java.util.ArrayList;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
  * Port of {@code com.hbm.explosion.vanillant.ExplosionVNT}: a composable explosion made of one
  * block allocator, one block processor, one entity processor, one player processor and any number
- * of SFX effects. The original also kept a vanilla {@code Explosion} compat object for the Forge
- * detonate event and the client particle packet; 1.20.1 has no equivalent hook here, so neither is
- * reproduced (the affected sets are still built in the original order: allocate blocks, process
- * entities, process blocks, process players, then SFX).
+ * of SFX effects. The vanilla compat {@code Explosion} is kept as in the original: the processors
+ * fire the Forge detonate event on it, allocators pass it to block resistance queries, and the
+ * standard effect sends its affected blocks to clients. The original mutated {@code compat.exploder}
+ * and {@code compat.explosionSize} at {@code explode()} time; the 1.20.1 fields are final, so the
+ * compat object is rebuilt from the current VNT fields there instead. Processing order is the
+ * original one: allocate, entities, blocks, players, then SFX.
  */
 public class ExplosionVNT {
     private IBlockAllocator blockAllocator;
@@ -35,6 +39,8 @@ public class ExplosionVNT {
     public Set<BlockPos> affectedBlocks;
     /** Last affected-player knockback map, as in the original compat players map. */
     public Map<Player, Vec3> affectedPlayers;
+    /** The vanilla compat explosion, as in the original {@code compat} field. */
+    public Explosion compat;
 
     public ExplosionVNT(Level level, double x, double y, double z, float size) {
         this(level, x, y, z, size, null);
@@ -47,9 +53,14 @@ public class ExplosionVNT {
         this.posZ = z;
         this.size = size;
         this.exploder = exploder;
+        this.compat = new Explosion(level, exploder, x, y, z, size, new ArrayList<>());
     }
 
     public void explode() {
+        // Refresh the compat object from the (public, mutable) VNT fields, as the original
+        // copied exploder/size into compat at the top of explode(). (1.20.1 has no getRadius
+        // and its compat fields are final, so the object is rebuilt unconditionally.)
+        this.compat = new Explosion(level, exploder, posX, posY, posZ, size, new ArrayList<>());
         boolean processBlocks = blockAllocator != null && blockProcessor != null;
         boolean processEntities = entityProcessor != null && playerProcessor != null;
 
@@ -58,8 +69,10 @@ public class ExplosionVNT {
 
         if (processBlocks) affected = blockAllocator.allocate(this, level, posX, posY, posZ, size);
         this.affectedBlocks = affected;
+        if (processBlocks && affected != null) this.compat.getToBlow().addAll(affected);
         if (processEntities) players = entityProcessor.process(this, level, posX, posY, posZ, size);
         this.affectedPlayers = players;
+        if (processEntities && players != null) this.compat.getHitPlayers().putAll(players);
 
         if (processBlocks) blockProcessor.process(this, level, posX, posY, posZ, affected);
         if (processEntities) playerProcessor.process(this, level, posX, posY, posZ, affectedPlayers);

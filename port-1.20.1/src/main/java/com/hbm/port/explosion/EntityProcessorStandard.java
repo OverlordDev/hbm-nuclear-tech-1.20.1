@@ -4,17 +4,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.enchantment.ProtectionEnchantment;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.minecraftforge.event.ForgeEventFactory;
 
 /**
  * {@code EntityProcessorStandard} (deprecated in the original in favour of the cross processors,
  * but still the one the nuclear glyphid and {@code makeStandard}/{@code makeAmat} use): single
- * centre node density, damage applied inline per entity. The blast-protection knockback factor
- * {@code EnchantmentProtection.func_92092_a} has no 1.20.1 equivalent and is skipped, so the full
- * knockback is pushed.
+ * centre node density (the exact {@code getBlockDensity} sampling of the cross processor),
+ * damage applied inline per entity, blast-protection knockback factor, and the Forge detonate
+ * event on the compat explosion.
  */
 public class EntityProcessorStandard implements IEntityProcessor {
     protected IEntityRangeMutator range;
@@ -45,6 +48,7 @@ public class EntityProcessorStandard implements IEntityProcessor {
         AABB box = new AABB(x - size - 1D, y - size - 1D, z - size - 1D,
                 x + size + 1D, y + size + 1D, z + size + 1D);
         List<Entity> list = level.getEntities(allowSelfDamage ? null : explosion.exploder, box, Entity::isAlive);
+        ForgeEventFactory.onExplosionDetonate(level, explosion.compat, list, size);
         Vec3[] nodes = {new Vec3(x, y, z)};
 
         for (Entity entity : list) {
@@ -62,7 +66,10 @@ public class EntityProcessorStandard implements IEntityProcessor {
 
             entity.hurt(EntityProcessorCross.explosionSource(level, explosion.exploder),
                     calculateDamage(distanceScaled, density, knockback, size));
-            entity.push(direction.x * knockback, direction.y * knockback, direction.z * knockback);
+            double enchKnockback = entity instanceof LivingEntity living
+                    ? ProtectionEnchantment.getExplosionKnockbackAfterDampener(living, knockback) : knockback;
+            entity.push(direction.x * enchKnockback, direction.y * enchKnockback,
+                    direction.z * enchKnockback);
             entity.hurtMarked = true;
 
             if (entity instanceof Player player) {

@@ -3,10 +3,14 @@ package com.hbm.port.armor;
 import com.hbm.port.material.armor.ArmorAbilities.HazardClass;
 import com.hbm.port.material.armor.mask.GasMask;
 import com.hbm.port.material.armor.mask.GasMaskFilters;
+import java.util.List;
 import java.util.Set;
 import javax.annotation.Nullable;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.level.Level;
@@ -59,6 +63,25 @@ public class AttachmentMaskItem extends ArmorModItem implements GasMask {
     @Override
     public boolean isFilterApplicable(ItemStack stack, ItemStack filter) {
         return true;
+    }
+
+    /** Original {@code ItemModGasmask.addInformation}: gas line, base mod lines, filter, blacklist. */
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+        lines.add(Component.literal("Gas protection").withStyle(ChatFormatting.GREEN));
+        lines.add(Component.literal(""));
+        super.appendHoverText(stack, level, lines, flag);
+        GasMaskFilters.addTooltip(stack, getBlacklist(), lines, level, flag);
+    }
+
+    /** Original {@code ItemModGasmask.addDesc}: green name line plus the filter tooltip. */
+    @Override
+    public void addDesc(List<Component> lines, ItemStack stack, ItemStack armor) {
+        lines.add(Component.literal("  " + stack.getHoverName().getString() + " (gas protection)")
+                .withStyle(ChatFormatting.GREEN));
+        // The nested filter tooltip needs no world in the port (filter items ignore the level);
+        // blacklist lines are not part of addDesc, matching the original.
+        GasMaskFilters.addTooltip(stack, Set.of(), lines, null, TooltipFlag.Default.NORMAL);
     }
 
     @Override
