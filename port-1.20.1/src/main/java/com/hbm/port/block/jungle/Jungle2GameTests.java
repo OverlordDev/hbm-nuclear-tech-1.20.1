@@ -346,7 +346,8 @@ public final class Jungle2GameTests {
                 && player.getEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED).getAmplifier() == 0, "set effects applied");
         List<Component> tooltip = new ArrayList<>();
         item("trenchmaster_plate").appendHoverText(new ItemStack(item("trenchmaster_plate")), null, tooltip, TooltipFlag.NORMAL);
-        h.assertTrue(tooltip.stream().anyMatch(line -> line.getString().startsWith("  ") && line.getString().contains("armor.moreAmmo")), "more ammo tooltip");
+        h.assertTrue(tooltip.stream().anyMatch(line -> line.getString().startsWith("  ")
+                && (line.toString().contains("armor.moreAmmo") || line.getString().contains("More Ammo"))), "more ammo tooltip");
         var hurt = new LivingHurtEvent(player, player.damageSources().explosion(player, player), 10F);
         TrenchmasterArmorHandler.onLivingHurt(hurt);
         h.assertTrue(hurt.getAmount() == 0F, "self explosion negated");
