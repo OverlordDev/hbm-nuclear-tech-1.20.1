@@ -1,7 +1,9 @@
 package com.hbm.port.machine.reactorlegacy;
 
+import com.hbm.port.material.missing2.MissingItems2Registration;
 import java.util.Locale;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 
 /**
  * Port of {@code com.hbm.items.machine.ItemBreedingRod} / {@code BreedingRodType}.
@@ -44,4 +46,24 @@ public class BreedingRodItem extends Item {
 
     public Type type() { return this.type; }
     public Size size() { return this.size; }
+
+    /** The original {@code setContainerItem} empty rod for this size, resolved lazily. */
+    private Item emptyRod() {
+        return MissingItems2Registration.item(switch (this.size) {
+            case SINGLE -> "rod_empty";
+            case DUAL -> "rod_dual_empty";
+            case QUAD -> "rod_quad_empty";
+        });
+    }
+
+    @Override
+    public boolean hasCraftingRemainingItem(ItemStack stack) {
+        return this.emptyRod() != null;
+    }
+
+    @Override
+    public ItemStack getCraftingRemainingItem(ItemStack stack) {
+        Item empty = this.emptyRod();
+        return empty == null ? ItemStack.EMPTY : new ItemStack(empty);
+    }
 }

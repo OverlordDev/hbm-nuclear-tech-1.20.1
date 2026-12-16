@@ -239,8 +239,11 @@ public class WasteGameTests {
             String path = BuiltInRegistries.ITEM.getKey(result.getItem()).getPath();
             if (WasteRegistration.allItems().containsKey(path)) wasteRecipes++;
         }
-        if (wasteRecipes != 69) {
-            helper.fail("Expected 69 crafting recipes including both waste block conversions, found " + wasteRecipes);
+        // 72 = the 69 waste-recipe rows pinned before breedrod1 plus the three original
+        // RodRecipes WASTE-rod -> billet_nuclear_waste unload recipes added by that slice.
+        if (wasteRecipes != 72) {
+            helper.fail("Expected 72 crafting recipes including both waste block conversions and "
+                    + "the three WASTE-rod unloads, found " + wasteRecipes);
             return;
         }
         for (String cold : WasteRegistration.DEPLETED_FUEL) {

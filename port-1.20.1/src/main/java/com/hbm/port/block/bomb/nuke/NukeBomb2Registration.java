@@ -3,6 +3,7 @@ package com.hbm.port.block.bomb.nuke;
 import com.hbm.port.client.tesr.Render2BlockItem;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.machine.reactorlegacy.BreedingRodItem;
 import com.hbm.port.material.missing2.MissingItems2Registration;
 import java.util.ArrayList;
 import java.util.EnumMap;
@@ -124,12 +125,12 @@ public final class NukeBomb2Registration {
     /** {@code ModItems.igniter}: stack 1, the prototype's hand trigger. */
     public static final RegistryObject<Item> IGNITER = ITEMS.register("igniter",
             () -> new NukeLoreItem(new Item.Properties().stacksTo(1)));
-    /** {@code ModItems.rod_quad} variant {@code BreedingRodType.LEAD}. */
-    public static final RegistryObject<Item> ROD_QUAD_LEAD = single("rod_quad_lead");
-    /** {@code ModItems.rod_quad} variant {@code BreedingRodType.URANIUM}. */
-    public static final RegistryObject<Item> ROD_QUAD_URANIUM = single("rod_quad_uranium");
-    /** {@code ModItems.rod_quad} variant {@code BreedingRodType.NP237}. */
-    public static final RegistryObject<Item> ROD_QUAD_NP237 = single("rod_quad_np237");
+    /** {@code ModItems.rod_quad} variant {@code BreedingRodType.LEAD}: stack 64, empty quad rod remainder. */
+    public static final RegistryObject<Item> ROD_QUAD_LEAD = breedingRodQuad("rod_quad_lead", BreedingRodItem.Type.LEAD);
+    /** {@code ModItems.rod_quad} variant {@code BreedingRodType.URANIUM}: stack 64, empty quad rod remainder. */
+    public static final RegistryObject<Item> ROD_QUAD_URANIUM = breedingRodQuad("rod_quad_uranium", BreedingRodItem.Type.URANIUM);
+    /** {@code ModItems.rod_quad} variant {@code BreedingRodType.NP237}: stack 64, empty quad rod remainder. */
+    public static final RegistryObject<Item> ROD_QUAD_NP237 = breedingRodQuad("rod_quad_np237", BreedingRodItem.Type.NP237);
 
     /** {@code ModItems.custom_tnt}: stack 1. */
     public static final RegistryObject<Item> CUSTOM_TNT = single("custom_tnt");
@@ -258,6 +259,16 @@ public final class NukeBomb2Registration {
 
     private static RegistryObject<Item> single(String id, Rarity rarity) {
         return ITEMS.register(id, () -> new Item(new Item.Properties().stacksTo(1).rarity(rarity)));
+    }
+
+    /** {@code ModItems.rod_quad} variant shared with the prototype bomb and the breeder family. */
+    private static RegistryObject<Item> breedingRodQuad(String id, BreedingRodItem.Type type) {
+        return ITEMS.register(id, () -> {
+            Item.Properties properties = new Item.Properties().stacksTo(64);
+            Item empty = MissingItems2Registration.item("rod_quad_empty");
+            if (empty != null) properties.craftRemainder(empty);
+            return new BreedingRodItem(properties, type, BreedingRodItem.Size.QUAD);
+        });
     }
 
     private static RegistryObject<Item> part(String id, NukeBomb2Kind bomb, Rarity rarity) {
