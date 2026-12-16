@@ -1,6 +1,7 @@
 package com.hbm.port.block.radio;
 
 import com.hbm.port.api.energy.IEnergyReceiver;
+import com.hbm.port.entity.mob2.Mob2Hooks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -32,6 +33,7 @@ public class RadioboxEntity extends BlockEntity implements IEnergyReceiver {
         AABB box = new AABB(worldPosition.getX() - range, worldPosition.getY() - range, worldPosition.getZ() - range,
                 worldPosition.getX() + range, worldPosition.getY() + range, worldPosition.getZ() + range);
         for (Entity entity : level.getEntitiesOfClass(Entity.class, box)) {
+            if (Mob2Hooks.radioboxExempt(entity)) continue;
             if (entity instanceof Enemy && entity instanceof LivingEntity living) {
                 living.hurt(RadioDamage.source(level, RadioDamage.ENERVATION), 20.0F);
             }

@@ -142,6 +142,7 @@ public class DungeonSpawnerBlockEntity extends BlockEntity {
                     double pz = p.getZ() + 0.5 + z;
                     mob.moveTo(px, py, pz, i * 36.0F, 0F);
                     if (MobSpawn.canSpawnHere(level, mob)) {
+                        MobSpawn.finalizeSpawn(level, mob);
                         level.addFreshEntity(mob);
                         break;
                     }

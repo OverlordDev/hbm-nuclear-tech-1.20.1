@@ -281,7 +281,8 @@ public class BulletMK4Entity extends Projectile {
                 return true;
             }
             case EQUESTRIAN_BOXCAR, EQUESTRIAN_TORPEDO, EQUESTRIAN_BOAT, EQUESTRIAN_BUILDING -> {
-                /* Unported EntityBoxcar/EntityTorpedo/EntityDuchessGambit/EntityBuilding spawn: inert. */
+                /* Boxcar/Torpedo/DuchessGambit are ported by mobs2; EntityBuilding stays inert. */
+                com.hbm.port.entity.mob2.Mob2Vehicles.equestrianImpact(this.level(), config.impactEffect, hitVec);
                 this.discard();
                 return true;
             }
@@ -462,6 +463,8 @@ public class BulletMK4Entity extends Projectile {
                 return;
             }
             case EQUESTRIAN_BOXCAR, EQUESTRIAN_TORPEDO, EQUESTRIAN_BOAT, EQUESTRIAN_BUILDING -> {
+                com.hbm.port.entity.mob2.Mob2Vehicles.equestrianImpact(this.level(), config.impactEffect,
+                        hit.getLocation());
                 this.discard();
                 return;
             }

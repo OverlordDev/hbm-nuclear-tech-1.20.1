@@ -54,7 +54,10 @@ public class ZirnoxPartBlock extends BaseEntityBlock {
         BlockPos core = core(pos, state);
         if (!level.hasChunkAt(core)) return InteractionResult.PASS;
         if (level.getBlockEntity(core) instanceof ZirnoxEntity zirnox) {
-            if (!level.isClientSide && !player.isShiftKeyDown()) player.openMenu(zirnox);
+            if (!level.isClientSide && !player.isShiftKeyDown()) {
+                com.hbm.port.entity.mob2.Mob2Hooks.markFBI(player);
+                player.openMenu(zirnox);
+            }
             return player.isShiftKeyDown() ? InteractionResult.PASS : InteractionResult.sidedSuccess(level.isClientSide);
         }
         return InteractionResult.PASS;

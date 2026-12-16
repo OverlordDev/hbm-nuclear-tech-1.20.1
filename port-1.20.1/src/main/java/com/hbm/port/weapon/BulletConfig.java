@@ -242,11 +242,11 @@ public class BulletConfig {
         FIREEXT_FOAM,
         /** {@code XFactoryTool.LAMBDA_SAND_HIT}: extinguishes fire; sand layer placement is unported. */
         FIREEXT_SAND,
-        /** {@code XFactory44.LAMBDA_BOXCAR}: EntityBoxcar spawn is unported; the round is inert. */
+        /** {@code XFactory44.LAMBDA_BOXCAR}: spawns the mobs2 EntityBoxcar at the impact. */
         EQUESTRIAN_BOXCAR,
-        /** {@code XFactory44.LAMBDA_TORPEDO}: EntityTorpedo spawn is unported; the round is inert. */
+        /** {@code XFactory44.LAMBDA_TORPEDO}: spawns the mobs2 EntityTorpedo at the impact. */
         EQUESTRIAN_TORPEDO,
-        /** {@code XFactory12ga.LAMBDA_BOAT}: EntityDuchessGambit spawn is unported; the round is inert. */
+        /** {@code XFactory12ga.LAMBDA_BOAT}: spawns the mobs2 EntityDuchessGambit at the impact. */
         EQUESTRIAN_BOAT,
         /** {@code XFactory50.LAMBDA_BUILDING}: EntityBuilding spawn is unported; the round is inert. */
         EQUESTRIAN_BUILDING

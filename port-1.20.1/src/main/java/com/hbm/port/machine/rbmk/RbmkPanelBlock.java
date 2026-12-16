@@ -113,6 +113,7 @@ public class RbmkPanelBlock extends BaseEntityBlock {
                 return InteractionResult.sidedSuccess(level.isClientSide);
             }
             if (!level.isClientSide && this.kind.hasGui()) {
+                if (this.kind == RbmkPanelKind.CONSOLE) com.hbm.port.entity.mob2.Mob2Hooks.markFBI(player);
                 net.minecraft.server.level.ServerPlayer server = (net.minecraft.server.level.ServerPlayer) player;
                 net.minecraftforge.network.NetworkHooks.openScreen(server, panel, buffer -> {
                     buffer.writeBlockPos(pos);

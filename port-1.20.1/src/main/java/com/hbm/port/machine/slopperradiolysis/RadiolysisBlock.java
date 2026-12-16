@@ -2,6 +2,7 @@ package com.hbm.port.machine.slopperradiolysis;
 
 import com.hbm.port.api.multiblock.IMultiblock;
 import com.hbm.port.api.multiblock.MultiblockShape;
+import com.hbm.port.entity.mob2.Mob2Hooks;
 import java.util.HashSet;
 import java.util.Set;
 import javax.annotation.Nullable;
@@ -105,6 +106,7 @@ public class RadiolysisBlock extends BaseEntityBlock implements IMultiblock {
     static InteractionResult openMenu(Level level, BlockPos core, Player player) {
         if (level.isClientSide) return InteractionResult.SUCCESS;
         if (player.isShiftKeyDown()) return InteractionResult.CONSUME;
+        Mob2Hooks.markFBI(player);
         if (level.getBlockEntity(core) instanceof RadiolysisEntity radiolysis && player instanceof ServerPlayer serverPlayer) {
             NetworkHooks.openScreen(serverPlayer, radiolysis, core);
         }

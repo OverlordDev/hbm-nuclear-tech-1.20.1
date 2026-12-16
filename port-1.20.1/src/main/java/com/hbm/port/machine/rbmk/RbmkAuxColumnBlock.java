@@ -27,7 +27,13 @@ public class RbmkAuxColumnBlock extends RbmkColumnBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof MenuProvider provider) player.openMenu(provider);
+        if (!level.isClientSide) {
+            if ("rbmk_storage".equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                    .getKey(state.getBlock()).getPath())) {
+                com.hbm.port.entity.mob2.Mob2Hooks.markFBI(player);
+            }
+            if (level.getBlockEntity(pos) instanceof MenuProvider provider) player.openMenu(provider);
+        }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 

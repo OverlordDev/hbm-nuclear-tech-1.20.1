@@ -283,6 +283,14 @@ public class ZirnoxEntity extends BlockEntity implements WorldlyContainer, MenuP
         ReactorLeftRegistration.WRECK.get().build(this.level, core, facing);
         this.level.explode(null, core.getX() + 0.5D, core.getY() + 3.5D, core.getZ() + 0.5D, 12.0F,
                 Level.ExplosionInteraction.TNT);
+        if (this.level instanceof net.minecraft.server.level.ServerLevel server) {
+            net.minecraft.world.phys.AABB box = new net.minecraft.world.phys.AABB(core.getX() + 0.5D,
+                    core.getY() + 0.5D, core.getZ() + 0.5D, core.getX() + 0.5D, core.getY() + 0.5D,
+                    core.getZ() + 0.5D).inflate(100.0D);
+            for (var player : server.getEntitiesOfClass(net.minecraft.world.entity.player.Player.class, box)) {
+                com.hbm.port.entity.mob2.Mob2Hooks.markRad(player);
+            }
+        }
     }
 
     /** {@code getGaugeScaled}. */
