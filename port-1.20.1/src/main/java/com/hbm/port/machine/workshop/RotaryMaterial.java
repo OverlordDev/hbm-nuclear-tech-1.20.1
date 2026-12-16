@@ -21,7 +21,11 @@ public enum RotaryMaterial {
     /** {@code Mats.MAT_GUNMETAL}: id {@code _AS + 19}, molten 0xF9C62C. */
     GUNMETAL(49, "GunMetal", "Gunmetal", 0xF9C62C),
     /** {@code Mats.MAT_WEAPONSTEEL}: id {@code _AS + 20}, molten 0x808080. */
-    WEAPONSTEEL(50, "WeaponSteel", "Weapon Steel", 0x808080);
+    WEAPONSTEEL(50, "WeaponSteel", "Weapon Steel", 0x808080),
+    /** {@code Mats.MAT_ALUMINIUM}: id 1300, molten 0xD0B8EB. */
+    ALUMINIUM(1300, "Aluminum", "Aluminum", 0xD0B8EB),
+    /** {@code Mats.MAT_TITANIUM}: id 2200, molten 0xA99E79. */
+    TITANIUM(2200, "Titanium", "Titanium", 0xA99E79);
 
     /** {@code MaterialShapes.NUGGET.quantity}. */
     public static final int NUGGET_UNITS = 8;

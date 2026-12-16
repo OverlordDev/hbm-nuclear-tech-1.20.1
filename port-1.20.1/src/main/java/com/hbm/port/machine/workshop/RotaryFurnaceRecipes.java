@@ -14,10 +14,11 @@ import net.minecraft.world.level.Level;
  * Lookup helpers for the ported {@code hbm:rotary_furnace} recipes, equivalent to the static list
  * of {@code RotaryFurnaceRecipes}.
  *
- * <p>The original iterated its registration list and skipped a recipe when it needed a fluid the
- * machine's tank did not hold. Data-pack recipes have no stable order, so the port sorts by id and
- * then applies the same pass. The two ported entries do not overlap, so the order never changes
- * the result.</p>
+ * <p>The original has 13 entries (the two ported earlier plus eleven transcribed from
+ * {@code RotaryFurnaceRecipes.registerDefaults}); all 13 are loaded as data-pack recipes, including
+ * the fluid-only {@code aluminium_from_sodium_aluminate} row. The port has no stable data-pack
+ * iteration order, so the lookup sorts by id and then applies the same pass; the 13 entries do not
+ * overlap in a way that changes the result.</p>
  */
 public final class RotaryFurnaceRecipes {
     private static final Comparator<RotaryFurnaceRecipe> BY_ID =

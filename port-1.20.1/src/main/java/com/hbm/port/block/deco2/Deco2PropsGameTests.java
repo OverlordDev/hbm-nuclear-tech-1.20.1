@@ -178,7 +178,7 @@ public final class Deco2PropsGameTests {
     public static void propRecycling(GameTestHelper h) {
         var recipes = AnvilRecipes.availableRecipes();
         int first = AnvilRecipes.getConstruction().size();
-        h.assertTrue(recipes.size() == first + 6, "Computer, four CRTs and dusty cabinet");
+        h.assertTrue(recipes.size() == first + 8, "Computer, four CRTs, dusty cabinet, radio and tape recorder");
         for (int i = first; i < recipes.size(); i++) {
             var recipe = recipes.get(i);
             h.assertTrue(AnvilRecipes.indexOf(recipe) == i && recipe.output.stream().noneMatch(out -> out.stack.isEmpty()), "Valid recycling outputs");

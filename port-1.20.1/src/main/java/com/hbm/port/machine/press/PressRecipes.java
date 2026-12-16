@@ -14,16 +14,19 @@ import net.minecraftforge.registries.ForgeRegistries;
 /**
  * Port of PressRecipes.getOutput, with the original recipe table translated to the port's items.
  *
- * <p>Ported: the four FLAT dust recipes whose dusts and outputs exist (quartz, lapis, diamond,
- * emerald), the five PLATE recipes whose ingots and plates exist, the four C9/C50 casing recipes
- * whose casing outputs were registered by the loot2 slice, all eleven WIRE recipes whose fine
- * wires exist, and the silicon CIRCUIT recipe. Carbon wire takes the graphite ingot directly: in
- * 1.7.10 {@code CARBON.ingot(ingot_graphite)} registered it as {@code ingotCarbon}, and the port has
- * no {@code forge:ingots/carbon} tag. The remaining original recipes stay out because
- * their content is not in the port: the FLAT biomass, coke, meteorite sword, resin, coal/lignite/wood
- * briquette entries need items the port does not have; the PRINTING entries need the page item.
- * The C357/C44/C9/C50 ammo stamps are registered by the loot2 slice; the printing stamps remain
- * unported.</p>
+ * <p>Ported (36 of the 48 original registrations): the seven FLAT recipes (quartz, lapis, diamond,
+ * emerald, biomass, any coke to graphite via {@code forge:gems/coke}, and jungle log to resin),
+ * the full thirteen-material PLATE loop (copper, steel, lead, aluminium, titanium, iron, gold,
+ * DuraSteel, combine steel, gunmetal, weapon steel, saturnite and schrabidium), the four C9/C50
+ * casing recipes whose casing outputs were registered by the loot2 slice (gunmetal/weaponsteel
+ * plates to casing_small/large(_steel)), all eleven WIRE recipes whose fine wires exist, and the
+ * silicon CIRCUIT recipe. Carbon wire takes the graphite ingot directly because the port has no
+ * {@code forge:ingots/carbon} tag.</p>
+ *
+ * <p>Skipped (12): the FLAT meteorite-sword recipe ({@code meteorite_sword_reforged} absent) and
+ * the three FLAT briquette rows ({@code briquette} item absent); the eight PRINTING rows
+ * ({@code page_of_} items absent). The C357/C44/C9/C50 ammo stamps are registered by the loot2
+ * slice; the printing stamps remain unported.</p>
  */
 public final class PressRecipes {
     private record PressRecipe(StampType type, TagKey<Item> inputTag, ResourceLocation inputItem,
@@ -46,11 +49,22 @@ public final class PressRecipes {
         recipes.add(flat("powder_lapis", new ResourceLocation("minecraft", "lapis_lazuli")));
         recipes.add(flat("powder_diamond", new ResourceLocation("minecraft", "diamond")));
         recipes.add(flat("powder_emerald", new ResourceLocation("minecraft", "emerald")));
+        recipes.add(flat("biomass", id("biomass_compressed")));
+        recipes.add(flatTag(forgeTag("gems/coke"), id("ingot_graphite")));
+        recipes.add(flatItem(new ResourceLocation("minecraft", "jungle_log"), id("ball_resin")));
         recipes.add(plate("ingots/copper", "plate_copper"));
         recipes.add(plate("ingots/steel", "plate_steel"));
         recipes.add(plate("ingots/lead", "plate_lead"));
         recipes.add(plate("ingots/aluminum", "plate_aluminium"));
         recipes.add(plate("ingots/titanium", "plate_titanium"));
+        recipes.add(plate("ingots/iron", "plate_iron"));
+        recipes.add(plate("ingots/gold", "plate_gold"));
+        recipes.add(plate("ingots/durasteel", "plate_dura_steel"));
+        recipes.add(plateItem("ingot_combine_steel", "plate_combine_steel"));
+        recipes.add(plateItem("ingot_gunmetal", "plate_gunmetal"));
+        recipes.add(plateItem("ingot_weaponsteel", "plate_weaponsteel"));
+        recipes.add(plate("ingots/saturnite", "plate_saturnite"));
+        recipes.add(plateItem("ingot_schrabidium", "plate_schrabidium"));
         // C9/C50 casings: gunmetal / weapon steel plates feed the small/large casing stamps.
         recipes.add(new PressRecipe(StampType.C9, null, id("plate_gunmetal"), id("casing_small"), 4));
         recipes.add(new PressRecipe(StampType.C50, null, id("plate_gunmetal"), id("casing_large"), 2));
@@ -75,8 +89,21 @@ public final class PressRecipes {
         return new PressRecipe(StampType.FLAT, null, id(input), output, 1);
     }
 
+    private static PressRecipe flatItem(ResourceLocation input, ResourceLocation output) {
+        return new PressRecipe(StampType.FLAT, null, input, output, 1);
+    }
+
+    private static PressRecipe flatTag(TagKey<Item> input, ResourceLocation output) {
+        return new PressRecipe(StampType.FLAT, input, null, output, 1);
+    }
+
     private static PressRecipe plate(String tag, String output) {
         return new PressRecipe(StampType.PLATE, forgeTag(tag), null, id(output), 1);
+    }
+
+    /** Direct-item variant for plate ingots that have no port Forge ingot tag. */
+    private static PressRecipe plateItem(String inputItem, String output) {
+        return new PressRecipe(StampType.PLATE, null, id(inputItem), id(output), 1);
     }
 
     /** The original WIRE loop always produced eight fine wires per ingot. */

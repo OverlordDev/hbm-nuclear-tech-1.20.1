@@ -233,8 +233,8 @@ public class Bedrock1GameTests {
 
     @GameTest(template = "empty", batch = "bedrock1")
     public static void combinationBedrockRecipesAreExact(GameTestHelper helper) {
-        if (CombinationRecipes.count() != 47) {
-            helper.fail("The combination table has " + CombinationRecipes.count() + " entries instead of 47"); return;
+        if (CombinationRecipes.count() != 50) {
+            helper.fail("The combination table has " + CombinationRecipes.count() + " entries instead of 50"); return;
         }
         BedrockOreGrade[][] pairs = {
                 {BedrockOreGrade.BASE, BedrockOreGrade.BASE_ROASTED},

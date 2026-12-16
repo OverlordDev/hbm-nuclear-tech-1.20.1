@@ -1,6 +1,7 @@
 package com.hbm.port.block.machines7;
 
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.function.Consumer;
 import net.minecraft.world.inventory.MenuType;
@@ -71,5 +72,11 @@ public final class Machines7Registration {
             for (Track t : Track.values()) event.accept(t.item.get());
             for (Media m : Media.values()) event.accept(m.item.get());
         }
+    }
+
+    /** Siren track cassette item ids in the original metadata 1..20 (Track.values()) order. */
+    public static List<String> sirenTrackIds() {
+        return java.util.Arrays.stream(Track.values())
+                .map(track -> "siren_track_" + track.name().toLowerCase(Locale.ROOT)).toList();
     }
 }

@@ -1,0 +1,33 @@
+{
+  "type": "hbm:rotary_furnace",
+  "inputs": [
+    {
+      "ingredient": {
+        "item": "hbm:powder_dura_steel"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "forge:dusts/copper"
+      },
+      "count": 1
+    },
+    {
+      "ingredient": {
+        "item": "hbm:powder_borax"
+      },
+      "count": 1
+    }
+  ],
+  "fluid": {
+    "fluid": "REFORMGAS",
+    "amount": 250
+  },
+  "output": [
+    "Saturnite",
+    288
+  ],
+  "duration": 200,
+  "steam": 300
+}

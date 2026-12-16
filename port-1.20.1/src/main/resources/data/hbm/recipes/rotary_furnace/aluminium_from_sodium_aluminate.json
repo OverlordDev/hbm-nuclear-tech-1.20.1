@@ -1,0 +1,14 @@
+{
+  "type": "hbm:rotary_furnace",
+  "inputs": [],
+  "fluid": {
+    "fluid": "SODIUM_ALUMINATE",
+    "amount": 150
+  },
+  "output": [
+    "Aluminum",
+    144
+  ],
+  "duration": 100,
+  "steam": 400
+}

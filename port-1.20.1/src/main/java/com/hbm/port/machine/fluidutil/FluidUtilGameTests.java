@@ -415,8 +415,8 @@ public class FluidUtilGameTests {
 
     @GameTest(template = "fluidutil_layout")
     public static void compressorRecipeTableMatchesOriginal(GameTestHelper helper) {
-        if (CompressorRecipes.RECIPES.size() != 1 || CompressorRecipes.SKIPPED.length != 4) {
-            helper.fail("Expected one ported and four skipped compressor recipes, got "
+        if (CompressorRecipes.RECIPES.size() != 5 || CompressorRecipes.SKIPPED.length != 0) {
+            helper.fail("Expected all five compressor recipes ported and none skipped, got "
                     + CompressorRecipes.RECIPES.size() + "/" + CompressorRecipes.SKIPPED.length);
             return;
         }
@@ -426,9 +426,34 @@ public class FluidUtilGameTests {
             helper.fail("The petroleum recipe does not match 2,000 mB -> 2,000 mB at pressure 1 in 20 ticks");
             return;
         }
-        if (CompressorRecipes.get(HbmFluids.PETROLEUM, 1) != null
-                || CompressorRecipes.get(HbmFluids.PETROLEUM, 2) != null
-                || CompressorRecipes.get(HbmFluids.WATER, 0) != null) {
+        CompressorRecipes.CompressorRecipe lpg = CompressorRecipes.get(HbmFluids.PETROLEUM, 1);
+        if (lpg == null || lpg.inputAmount() != 2_000 || lpg.outputType() != HbmFluids.LPG
+                || lpg.outputAmount() != 1_000 || lpg.outputPressure() != 0 || lpg.duration() != 20) {
+            helper.fail("The petroleum@1 recipe does not match 2,000 mB -> 1,000 mB LPG at pressure 0 in 20 ticks");
+            return;
+        }
+        CompressorRecipes.CompressorRecipe blood = CompressorRecipes.get(HbmFluids.BLOOD, 3);
+        if (blood == null || blood.inputAmount() != 1_000 || blood.outputType() != HbmFluids.HEAVYOIL
+                || blood.outputAmount() != 250 || blood.outputPressure() != 0 || blood.duration() != 200) {
+            helper.fail("The blood@3 recipe does not match 1,000 mB -> 250 mB HEAVYOIL at pressure 0 in 200 ticks");
+            return;
+        }
+        CompressorRecipes.CompressorRecipe pfm = CompressorRecipes.get(HbmFluids.PERFLUOROMETHYL, 0);
+        if (pfm == null || pfm.inputAmount() != 1_000 || pfm.outputType() != HbmFluids.PERFLUOROMETHYL
+                || pfm.outputAmount() != 1_000 || pfm.outputPressure() != 1 || pfm.duration() != 50) {
+            helper.fail("The PERFLUOROMETHYL@0 recipe does not match 1,000 mB -> 1,000 mB at pressure 1 in 50 ticks");
+            return;
+        }
+        CompressorRecipes.CompressorRecipe cold = CompressorRecipes.get(HbmFluids.PERFLUOROMETHYL, 1);
+        if (cold == null || cold.inputAmount() != 1_000 || cold.outputType() != HbmFluids.PERFLUOROMETHYL_COLD
+                || cold.outputAmount() != 1_000 || cold.outputPressure() != 0 || cold.duration() != 50) {
+            helper.fail("The PERFLUOROMETHYL@1 recipe does not match 1,000 mB -> 1,000 mB COLD at pressure 0 in 50 ticks");
+            return;
+        }
+        if (CompressorRecipes.get(HbmFluids.PETROLEUM, 2) != null
+                || CompressorRecipes.get(HbmFluids.WATER, 0) != null
+                || CompressorRecipes.get(HbmFluids.BLOOD, 2) != null
+                || CompressorRecipes.get(HbmFluids.PERFLUOROMETHYL, 2) != null) {
             helper.fail("The recipe lookup returned a recipe for an unported key");
             return;
         }
