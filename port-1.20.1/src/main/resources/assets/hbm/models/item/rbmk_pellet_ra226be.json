@@ -1,0 +1,33 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hbm:item/rbmk_pellet_ra226be",
+    "layer1": "hbm:item/rbmk_pellet_overlay_e0"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "hbm:item/rbmk_pellet_ra226be_1"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "hbm:item/rbmk_pellet_ra226be_2"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "hbm:item/rbmk_pellet_ra226be_3"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "hbm:item/rbmk_pellet_ra226be_4"
+    }
+  ]
+}

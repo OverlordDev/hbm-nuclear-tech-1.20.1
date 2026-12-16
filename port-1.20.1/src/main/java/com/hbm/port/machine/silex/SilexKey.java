@@ -23,8 +23,10 @@ import net.minecraft.world.item.Items;
  * fluids.</p>
  *
  * <p>NBT keeps the original {@code item} and {@code meta} keys; because 1.20.1 items have no stable
- * numeric id, {@code item} stores the registry name and {@code meta} the damage value. Fluid keys
- * use an additional {@code fluid} key, which the original expressed through the item metadata.</p>
+ * numeric id, {@code item} stores the registry name and {@code meta} the damage value. Custom stack
+ * NBT (for example the RBMK pellet damage state) is stored under {@code stackTag} so it survives a
+ * reload. Fluid keys use an additional {@code fluid} key, which the original expressed through the
+ * item metadata.</p>
  */
 public final class SilexKey {
     private final ItemStack stack;
@@ -76,6 +78,7 @@ public final class SilexKey {
             ResourceLocation id = BuiltInRegistries.ITEM.getKey(this.stack.getItem());
             tag.putString("item", id.toString());
             tag.putInt("meta", this.stack.getDamageValue());
+            if (this.stack.hasTag()) tag.put("stackTag", this.stack.getTag().copy());
         }
     }
 
@@ -91,8 +94,16 @@ public final class SilexKey {
         Item resolved = BuiltInRegistries.ITEM.get(new ResourceLocation(item));
         if (resolved == Items.AIR) return null;
         ItemStack stack = new ItemStack(resolved);
+        boolean restoredTag = false;
+        if (tag.contains("stackTag")) {
+            CompoundTag saved = tag.getCompound("stackTag");
+            if (!saved.isEmpty()) {
+                stack.setTag(saved.copy());
+                restoredTag = true;
+            }
+        }
         int meta = tag.getInt("meta");
-        if (meta != 0) stack.setDamageValue(meta);
+        if (!restoredTag && meta != 0) stack.setDamageValue(meta);
         return item(stack);
     }
 }
