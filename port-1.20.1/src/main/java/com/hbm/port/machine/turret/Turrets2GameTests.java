@@ -925,7 +925,14 @@ public class Turrets2GameTests {
         double hitZ = base.getZ() + 0.5D;
         Vec3 dir = new Vec3(0.6D, 0.8D, 0D);
         BlockPos pollutionPos = new BlockPos(70_000, 80, 70_000);
-        AABB search = new AABB(hitX - 128, hitY - 128, hitZ - 128, hitX + 128, hitY + 128, hitZ + 128);
+        // Pre-load nearby chunks so Gaussian-offset clouds always spawn into loaded chunks.
+        int chunkX = Math.floorDiv((int) Math.floor(hitX), 16);
+        int chunkZ = Math.floorDiv((int) Math.floor(hitZ), 16);
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -8; dz <= 8; dz++) level.getChunk(chunkX + dx, chunkZ + dz);
+        }
+        // Wide search: random Gaussian cloud offsets must all be counted and stale mists cleared.
+        AABB search = new AABB(hitX - 10_000D, hitY - 10_000D, hitZ - 10_000D, hitX + 10_000D, hitY + 10_000D, hitZ + 10_000D);
         float mult = HbmConfig.enablePollution() ? (float) HbmConfig.pollutionMult() : 0F;
 
         for (ChlorineMistEntity old : level.getEntitiesOfClass(ChlorineMistEntity.class, search)) old.discard();
@@ -1057,7 +1064,8 @@ public class Turrets2GameTests {
         double hitX = base.getX() + 0.5D;
         double hitY = base.getY() + 1D;
         double hitZ = base.getZ() + 0.5D;
-        AABB search = new AABB(hitX - 128, hitY - 128, hitZ - 128, hitX + 128, hitY + 128, hitZ + 128);
+        // Wide search: random Gaussian cloud offsets must all be counted and stale mists cleared.
+        AABB search = new AABB(hitX - 10_000D, hitY - 10_000D, hitZ - 10_000D, hitX + 10_000D, hitY + 10_000D, hitZ + 10_000D);
         for (LingeringFireEntity old : level.getEntitiesOfClass(LingeringFireEntity.class, search)) {
             if (Math.hypot(old.getX() - hitX, old.getZ() - hitZ) < 8D) old.discard();
         }
