@@ -4286,5 +4286,6 @@
   "item.hbm.nuclear_waste_vitrified": "Vitrified Nuclear Waste",
   "item.hbm.ash_fullerene": "Fullerene",
   "effect.hbm.lead": "Lead Poisoning",
-  "death.attack.lead": "%1$s died from lead poisoning."
+  "death.attack.lead": "%1$s died from lead poisoning.",
+  "item.hbm.book_secret": "3-596-50802-9"
 }

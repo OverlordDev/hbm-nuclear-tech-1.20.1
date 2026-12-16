@@ -14,9 +14,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLConstructModEvent;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
@@ -26,11 +23,8 @@ import net.minecraftforge.registries.RegistryObject;
  * armor pieces (so the red-room armor pile rolls the original suit instead of falling back
  * to NCRPA every time) and the remaining flattened {@code item_secret} subtypes.
  *
- * <p>{@code HbmPort} is merge-owned and is not edited: this class self-registers from
- * {@link FMLConstructModEvent} in this isolated worktree and also exposes the guarded
- * {@link #register(IEventBus)} entry point the merge step may call instead.</p>
+ * <p>{@link HbmPort} calls {@link #register(IEventBus)} on the mod bus.</p>
  */
-@Mod.EventBusSubscriber(modid = HbmPort.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
 public final class Jungle2Registration {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
     private static boolean registered;
@@ -95,11 +89,6 @@ public final class Jungle2Registration {
     }
 
     /** Self-registration for this isolated worktree; the merge call is covered by the guard. */
-    @SubscribeEvent
-    public static void onConstruct(FMLConstructModEvent event) {
-        register(net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext.get().getModEventBus());
-    }
-
     public static synchronized void register(IEventBus bus) {
         if (registered) return;
         registered = true;

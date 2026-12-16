@@ -43,6 +43,7 @@ import com.hbm.port.block.depth.DepthRegistration;
 import com.hbm.port.block.crane.CraneRegistration;
 import com.hbm.port.block.deco.DecoRegistration;
 import com.hbm.port.block.final1.Final1Registration;
+import com.hbm.port.block.jungle.Jungle2Registration;
 import com.hbm.port.config.ConfigRegistration;
 import com.hbm.port.overlay.OverlayRegistration;
 import com.hbm.port.pollution.Pollution2Registration;
@@ -356,6 +357,7 @@ public class HbmPort {
         ConfigRegistration.register(modBus);
         OverlayRegistration.register(modBus);
         Pollution2Registration.register(modBus);
+        Jungle2Registration.register(modBus);
         HbmFluids.register(modBus);
         FluidRegistration.register(modBus);
         ContainerRegistration.register(modBus);
