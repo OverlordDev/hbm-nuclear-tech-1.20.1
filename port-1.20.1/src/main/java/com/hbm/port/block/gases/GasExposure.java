@@ -1,10 +1,9 @@
 package com.hbm.port.block.gases;
 
+import com.hbm.port.overlay.InformHud;
 import javax.annotation.Nullable;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -28,9 +27,9 @@ import net.minecraftforge.common.util.LazyOptional;
  *
  * <p>1.20.1 substitutions: the capability is attached to every living entity under
  * {@code hbm:gas_exposure}; the original {@code PlayerInformPacket} gas-hazard overlay
- * (3000 ms, red, {@code info.asbestos}/{@code info.coaldust}) is sent as a red action-bar message
- * to a server player. Client HUD sync and the herbal pill's asbestos reset are outside this
- * slice.</p>
+ * (3000 ms, red, {@code info.asbestos}/{@code info.coaldust}, slot 12) is sent through
+ * {@code com.hbm.port.overlay.InformHud} to a server player. The herbal pill's asbestos
+ * reset is outside this slice.</p>
  */
 public final class GasExposure implements ICapabilitySerializable<CompoundTag> {
     public static final String NBT_ASBESTOS = "hfr_asbestos";
@@ -76,7 +75,7 @@ public final class GasExposure implements ICapabilitySerializable<CompoundTag> {
         if (DISABLE_ASBESTOS) return;
         setAsbestos(entity, getAsbestos(entity) + amount);
         if (entity instanceof ServerPlayer player) {
-            player.displayClientMessage(Component.translatable("info.asbestos").withStyle(ChatFormatting.RED), true);
+            InformHud.sendAsbestos(player);
         }
     }
 
@@ -104,7 +103,7 @@ public final class GasExposure implements ICapabilitySerializable<CompoundTag> {
         if (DISABLE_COAL) return;
         setBlackLung(entity, getBlackLung(entity) + amount);
         if (entity instanceof ServerPlayer player) {
-            player.displayClientMessage(Component.translatable("info.coaldust").withStyle(ChatFormatting.RED), true);
+            InformHud.sendCoalDust(player);
         }
     }
 

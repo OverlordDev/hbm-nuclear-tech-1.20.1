@@ -11,8 +11,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-class WaypointEntity extends DroneNode {
+public class WaypointEntity extends DroneNode {
     int height = 5;
+
+    /** Look-overlay access for {@code com.hbm.port.overlay} (original {@code tile.height}). */
+    public int overlayHeight() { return height; }
 
     WaypointEntity(Role role, BlockPos pos, BlockState state) { super(role, pos, state); }
 
@@ -41,8 +44,11 @@ class WaypointEntity extends DroneNode {
         if (tag.contains("height")) height = tag.getInt("height");
     }
 
-    static final class Transport extends WaypointEntity implements DroneLinkable {
+    public static final class Transport extends WaypointEntity implements DroneLinkable {
         BlockPos next = new BlockPos(-1, -1, -1);
+
+        /** Look-overlay/line access for {@code com.hbm.port.overlay} (original {@code tile.next*}). */
+        public BlockPos overlayNext() { return next; }
 
         Transport(BlockPos pos, BlockState state) { super(Role.TRANSPORT, pos, state); }
 

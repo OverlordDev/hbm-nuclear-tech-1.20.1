@@ -48,6 +48,14 @@ public final class RadioEntity extends BlockEntity implements MenuProvider {
         Arrays.fill(force, kind == Kind.READER);
     }
 
+    // Look-overlay access for com.hbm.port.overlay (original tile.channel/lastState/lastCount).
+    public Kind overlayKind() { return kind; }
+    public String overlayChannel() { return channel; }
+    public int overlaySignal() { return signal; }
+    public String overlayChannelAt(int index) { return channels[index]; }
+    public String overlayNameAt(int index) { return names[index]; }
+    public int overlayCount(int index) { return counts[index]; }
+
     private static String[] strings(int size) {
         String[] values = new String[size];
         Arrays.fill(values, "");
