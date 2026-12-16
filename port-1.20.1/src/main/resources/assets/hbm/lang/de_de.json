@@ -4496,5 +4496,6 @@
   "item.hbm.rbmk_pellet_zfb_pu241": "Pu-241 ZFB-Pellet",
   "item.hbm.rbmk_pellet_zfb_am_mix": "Reaktorfähiges Americium ZFB-Pellet",
   "item.hbm.rbmk_pellet_drx": "§cDigamma-Kernbrennstoffpellet§r",
-  "item.hbm.rod_of_discord": "Rute der Zwietracht"
+  "item.hbm.rod_of_discord": "Rute der Zwietracht",
+  "item.hbm.turret_chip": "Geschütz-KI-Chip"
 }

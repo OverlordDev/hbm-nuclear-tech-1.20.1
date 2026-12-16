@@ -326,8 +326,7 @@ public class Loot2GameTests {
                 }
             } catch (IOException e) { helper.fail("Texture read failed: " + extra); return; }
         }
-        // Lang fragments: all new keys in every locale, and none already in the merged files.
-        JsonObject existing = JsonParser.parseString(readResource("/assets/hbm/lang/en_us.json")).getAsJsonObject();
+        // Lang fragments: all new keys in every locale, and the merged files carry the same values.
         Set<String> expectedKeys = new HashSet<>();
         for (String id : Loot2Registration.ids()) expectedKeys.add("item.hbm." + id);
         expectedKeys.add("item.hbm.siox.desc");
@@ -350,7 +349,11 @@ public class Loot2GameTests {
                 }
                 for (String key : json.keySet()) {
                     if (!expectedKeys.contains(key)) { helper.fail("Lang " + code + " has unexpected key " + key); return; }
-                    if (existing.has(key)) { helper.fail("Lang " + code + " repeats existing key " + key); return; }
+                    JsonObject merged = JsonParser.parseString(
+                            readResource("/assets/hbm/lang/" + code + ".json")).getAsJsonObject();
+                    if (!merged.has(key) || !merged.get(key).getAsString().equals(json.get(key).getAsString())) {
+                        helper.fail("Lang " + code + " merged file does not match fragment for " + key); return;
+                    }
                 }
                 if (code.equals("en_us")) {
                     String alt = json.get("item.hbm.ammo_container_alt.desc").getAsString();

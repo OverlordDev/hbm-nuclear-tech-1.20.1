@@ -4603,5 +4603,6 @@
   "item.hbm.rbmk_pellet_zfb_pu241": "ZFB 钚-241燃料芯块",
   "item.hbm.rbmk_pellet_zfb_am_mix": "ZFB 燃料级镅燃料芯块",
   "item.hbm.rbmk_pellet_drx": "§cF迪伽马粒子燃料芯块§r",
-  "item.hbm.rod_of_discord": "混沌传送杖"
+  "item.hbm.rod_of_discord": "混沌传送杖",
+  "item.hbm.turret_chip": "炮塔AI芯片"
 }

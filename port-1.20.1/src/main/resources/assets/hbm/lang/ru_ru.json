@@ -4603,5 +4603,6 @@
   "item.hbm.rbmk_pellet_zfb_pu241": "Топливная пеллета (Плутоний-241 ЦБР)",
   "item.hbm.rbmk_pellet_zfb_am_mix": "Топливная пеллета (Реакторный америций ЦБР)",
   "item.hbm.rbmk_pellet_drx": "§cТопливная пеллета (Дигамма)§r",
-  "item.hbm.rod_of_discord": "Жезл раздора"
+  "item.hbm.rod_of_discord": "Жезл раздора",
+  "item.hbm.turret_chip": "Турельный чип искусственного интеллекта"
 }
