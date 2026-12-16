@@ -4594,5 +4594,6 @@
   "item.hbm.rbmk_pellet_zfb_bismuth": "Bismuth ZFB Pellet",
   "item.hbm.rbmk_pellet_zfb_pu241": "Pu-241 ZFB Pellet",
   "item.hbm.rbmk_pellet_zfb_am_mix": "Fuel Grade Americium ZFB Pellet",
-  "item.hbm.rbmk_pellet_drx": "§cDigamma Fuel Pellet§r"
+  "item.hbm.rbmk_pellet_drx": "§cDigamma Fuel Pellet§r",
+  "item.hbm.rod_of_discord": "Rod of Discord"
 }

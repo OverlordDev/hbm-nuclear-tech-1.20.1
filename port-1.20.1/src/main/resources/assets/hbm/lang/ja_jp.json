@@ -4596,5 +4596,6 @@
   "item.hbm.rbmk_pellet_zfb_bismuth": "[ZFB]ビスマスのジルコニウム高速増殖燃料ペレット",
   "item.hbm.rbmk_pellet_zfb_pu241": "[ZFB]プルトニウム241のジルコニウム高速増殖燃料ペレット",
   "item.hbm.rbmk_pellet_zfb_am_mix": "[ZFB]核燃料級アメリシウムのジルコニウム高速増殖燃料ペレット",
-  "item.hbm.rbmk_pellet_drx": "§cディガンマの燃料ペレット§r"
+  "item.hbm.rbmk_pellet_drx": "§cディガンマの燃料ペレット§r",
+  "item.hbm.rod_of_discord": "不和の棒"
 }
