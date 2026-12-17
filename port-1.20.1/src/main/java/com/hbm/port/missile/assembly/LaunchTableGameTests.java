@@ -298,7 +298,7 @@ public class LaunchTableGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 400)
     public static void customMissileFliesAndDetonatesWithTheWarhead(GameTestHelper helper) {
         BlockPos core = skyCore(helper);
         MissileStruct he = ItemCustomMissile.getStruct(missile("mp_c_1", "mp_warhead_10_he", "mp_fuselage_10_kerosene", "mp_stability_10_flat", "mp_thruster_10_kerosene"));
@@ -368,19 +368,26 @@ public class LaunchTableGameTests {
             server.setChunkForced(cx, cz, true);
             server.getChunk(cx, cz);
         }
-        // A freshly loaded chunk only exposes freshly added entities to entity getters after it becomes ticking.
-        helper.runAfterDelay(5, () -> {
-            if (!nukeDispatch(helper, farBase, WarheadType.NUCLEAR, 125F, 250, true)) {
-                helper.fail("The NUCLEAR warhead did not spawn a strength 250 MK5 with fallout"); return;
-            }
-            if (!nukeDispatch(helper, farBase.offset(0, 0, 32), WarheadType.N2, 100F, 200, false)) {
-                helper.fail("The N2 warhead did not spawn the original dry MK5"); return;
-            }
-            if (!nukeDispatch(helper, farBase.offset(0, 0, -32), WarheadType.BALEFIRE, 100F, 0, false)) {
-                helper.fail("The BALEFIRE warhead did not spawn the original 100 block crater"); return;
-            }
-            helper.succeed();
-        });
+        // A freshly loaded chunk only exposes freshly added entities to entity getters after it becomes ticking, and how
+        // long that takes depends on the machine load: probe with a marker item on independent per-tick checks
+        // (a self-rescheduling poll is dropped by the GameTest runner) and dispatch as soon as it is visible.
+        java.util.concurrent.atomic.AtomicBoolean dispatched = new java.util.concurrent.atomic.AtomicBoolean();
+        for (int delay = 5; delay <= 280; delay += 5) {
+            helper.runAfterDelay(delay, () -> {
+                if (dispatched.get() || !farChunkVisible(server, farBase)) return;
+                dispatched.set(true);
+                if (!nukeDispatch(helper, farBase, WarheadType.NUCLEAR, 125F, 250, true)) {
+                    helper.fail("The NUCLEAR warhead did not spawn a strength 250 MK5 with fallout (" + lastDispatch + ")"); return;
+                }
+                if (!nukeDispatch(helper, farBase.offset(0, 0, 32), WarheadType.N2, 100F, 200, false)) {
+                    helper.fail("The N2 warhead did not spawn the original dry MK5"); return;
+                }
+                if (!nukeDispatch(helper, farBase.offset(0, 0, -32), WarheadType.BALEFIRE, 100F, 0, false)) {
+                    helper.fail("The BALEFIRE warhead did not spawn the original 100 block crater"); return;
+                }
+                helper.succeed();
+            });
+        }
     }
 
     @GameTest(template = "empty")
@@ -532,6 +539,24 @@ public class LaunchTableGameTests {
     }
 
     /** Asserts one dispatched nuclear-family warhead and cleans it up; {@code strength 0} means balefire. */
+    private static String lastDispatch = "";
+
+    /** True once an entity added to the far chunks shows up in the level entity getters. */
+    private static boolean farChunkVisible(ServerLevel level, BlockPos base) {
+        for (int dz : new int[]{0, 32, -32}) {
+            net.minecraft.world.entity.item.ItemEntity probe = new net.minecraft.world.entity.item.ItemEntity(level,
+                    base.getX() + 0.5D, base.getY() + 0.5D, base.getZ() + dz + 0.5D, new ItemStack(Items.STICK));
+            level.addFreshEntity(probe);
+            boolean visible = false;
+            for (Entity entity : level.getAllEntities()) {
+                if (entity == probe) { visible = true; break; }
+            }
+            probe.discard();
+            if (!visible) return false;
+        }
+        return true;
+    }
+
     private static boolean nukeDispatch(GameTestHelper helper, BlockPos pos, WarheadType type, float strength,
             int expectedStrength, boolean expectedFallout) {
         int chunkX = pos.getX() >> 4;
@@ -558,6 +583,8 @@ public class LaunchTableGameTests {
         }
         boolean ok = blasts.size() == 1 && blasts.get(0).strength == expectedStrength
                 && blasts.get(0).fallout == expectedFallout;
+        lastDispatch = type + ": blasts=" + blasts.size() + (blasts.isEmpty() ? "" : " strength=" + blasts.get(0).strength
+                + " fallout=" + blasts.get(0).fallout);
         blasts.forEach(NukeExplosion::discard);
         entitiesNear(level, NukeTorex.class, area).forEach(NukeTorex::discard);
         level.setChunkForced(chunkX, chunkZ, false);

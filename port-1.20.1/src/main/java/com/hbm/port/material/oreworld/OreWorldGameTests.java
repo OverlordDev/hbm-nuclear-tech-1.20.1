@@ -533,7 +533,9 @@ public class OreWorldGameTests {
     @GameTest(template = "empty", batch = BATCH)
     public static void smolderingAndBedrockOilGenerationDeterministic(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        BlockPos anchor = helper.absolutePos(new BlockPos(8, 60, 8));
+        // Fixed chunk instead of the structure position: the seed search and the placement must not depend on where
+        // the GameTest grid happens to put this structure, which changes whenever tests are added.
+        BlockPos anchor = new BlockPos(520_008, 60, 520_008);
         int chunkX = anchor.getX() >> 4;
         int chunkZ = anchor.getZ() >> 4;
         int baseX = chunkX << 4;

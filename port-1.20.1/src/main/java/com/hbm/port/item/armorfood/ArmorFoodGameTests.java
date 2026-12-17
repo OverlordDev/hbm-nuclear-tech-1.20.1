@@ -856,7 +856,7 @@ public class ArmorFoodGameTests {
                 && PressRecipes.recipeCount(ItemStamp.StampType.PRINTING1) == 0,
                 "press count changed on this base")) return;
         if (!check(helper, AnvilRecipes.getConstruction().size() == 167
-                && AnvilRecipes.getSmithing().size() == 41,
+                && AnvilRecipes.getSmithing().size() == 51,
                 "anvil counts changed: " + AnvilRecipes.getConstruction().size()
                         + "/" + AnvilRecipes.getSmithing().size())) return;
         var flask = AnvilRecipes.getSmithing().stream()

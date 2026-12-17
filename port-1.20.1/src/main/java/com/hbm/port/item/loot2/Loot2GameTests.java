@@ -1120,8 +1120,8 @@ public class Loot2GameTests {
     @GameTest(template = "empty", batch = "loot2")
     public static void stillBlockedItemsAndReasonsStayDocumented(GameTestHelper helper) {
         for (String id : new String[]{
-                "loot_20", "ingot_steel_dusted", "chlorophyte_pickaxe", "plate_rubber",
-                "loot_20", "ingot_steel_dusted", "chlorophyte_pickaxe", "plate_rubber",
+                "loot_20", "chlorophyte_pickaxe", "plate_rubber",
+                "loot_20", "chlorophyte_pickaxe", "plate_rubber",
                 "cell_anti_schrabidium", "casing_bag", "stamp_book",
                 "diamond_gavel",
                 "balefire_and_steel", "canned_conserve", "pipe_lead"}) {
@@ -1162,8 +1162,8 @@ public class Loot2GameTests {
                 helper.fail("Unexpected recipe hbm:" + absent); return;
             }
         }
-        // Ingot chainsteel has no anvil smithing recipe because ingot_steel_dusted is unported.
-        if (item("ingot_steel_dusted") != Items.AIR) { helper.fail("ingot_steel_dusted unexpectedly exists"); return; }
+        // ingot_steel_dusted is ported by simple4 (the chainsteel smithing chain), so it must exist.
+        if (item("ingot_steel_dusted") == Items.AIR) { helper.fail("ingot_steel_dusted must exist"); return; }
         helper.succeed();
     }
 

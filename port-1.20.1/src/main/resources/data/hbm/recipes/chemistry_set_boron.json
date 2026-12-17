@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GIG",
+    "GCG"
+  ],
+  "key": {
+    "G": {
+      "item": "hbm:glass_boron"
+    },
+    "I": {
+      "tag": "forge:ingots/steel"
+    },
+    "C": {
+      "tag": "forge:ingots/cobalt"
+    }
+  },
+  "result": {
+    "item": "hbm:chemistry_set_boron",
+    "count": 1
+  }
+}

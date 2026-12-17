@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "hbm:ingot_steel_dusted_6"
+  },
+  "result": {
+    "item": "hbm:ingot_steel_dusted_6",
+    "nbt": {
+      "heat": 140
+    }
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

@@ -421,6 +421,8 @@ public class HbmPort {
         com.hbm.port.item.armormods2.ArmorMods2.register(modBus);
         com.hbm.port.item.melee2.MeleeSpecials.register(modBus);
         com.hbm.port.item.simple3.SimpleItems3.register(modBus);
+        com.hbm.port.item.simple4.SimpleItems4.register(modBus);
+        com.hbm.port.item.tools5.Tools5.register(modBus);
         Mob2Registration.register(modBus);
         FxEntityRegistration.register(modBus);
         Weapons1Registration.register(modBus);

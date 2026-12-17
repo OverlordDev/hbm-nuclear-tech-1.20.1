@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LUL",
+    "UCU",
+    "LUL"
+  ],
+  "key": {
+    "L": {
+      "tag": "forge:plates/lead"
+    },
+    "U": {
+      "tag": "forge:ingots/ferrouranium"
+    },
+    "C": {
+      "item": "hbm:crate_steel"
+    }
+  },
+  "result": {
+    "item": "hbm:containment_box",
+    "count": 1
+  }
+}

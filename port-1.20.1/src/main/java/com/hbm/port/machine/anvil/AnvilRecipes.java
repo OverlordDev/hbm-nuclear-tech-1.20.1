@@ -168,6 +168,16 @@ public final class AnvilRecipes {
                 new AnvilIngredient(new ItemStack(forged)), new AnvilIngredient(new ItemStack(forged))));
         SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(reforged),
                 new AnvilIngredient(new ItemStack(seared)), new AnvilIngredient(new ItemStack(forged))));
+        // AnvilRecipes lines 76-82: two hot dusted steel ingots forge into the next level, the last one into chainsteel.
+        for (int i = 0; i < 9; i++) {
+            Item from = com.hbm.port.item.simple4.SimpleItems4.item(com.hbm.port.item.simple4.SimpleItems4.dustedId(i));
+            Item to = com.hbm.port.item.simple4.SimpleItems4.item(com.hbm.port.item.simple4.SimpleItems4.dustedId(i + 1));
+            SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(to),
+                    new AnvilIngredient(new ItemStack(from)), new AnvilIngredient(new ItemStack(from))));
+        }
+        Item lastDusted = com.hbm.port.item.simple4.SimpleItems4.item(com.hbm.port.item.simple4.SimpleItems4.dustedId(9));
+        SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(itemById("ingot_chainsteel")),
+                new AnvilIngredient(new ItemStack(lastDusted)), new AnvilIngredient(new ItemStack(lastDusted))));
         // AnvilRecipes lines 89-93: every cobalt tool + a meteorite ingot -> its decorated version (hot, tier 3).
         for (String kind : new String[] {"sword", "pickaxe", "axe", "shovel", "hoe"}) {
             SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(itemById("cobalt_decorated_" + kind)),
