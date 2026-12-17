@@ -67,9 +67,12 @@ final class Mob2ObjMesh {
                                     : normals.get(Integer.parseInt(vns) - 1);
                             face.add(new Vertex(p, uv, n));
                         }
+                        // RenderType buffers are QUADS in 1.20.1: each triangle goes out as a degenerate quad
+                        // (last vertex repeated), otherwise vertices regroup in fours and the mesh shreds.
                         for (int i = 1; i + 1 < face.size(); i++) {
                             add(part, face.get(0));
                             add(part, face.get(i));
+                            add(part, face.get(i + 1));
                             add(part, face.get(i + 1));
                         }
                     }
