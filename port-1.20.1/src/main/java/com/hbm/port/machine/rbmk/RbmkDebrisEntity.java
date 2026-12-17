@@ -32,9 +32,8 @@ import net.minecraft.world.phys.Vec3;
  *       the original {@code rn <= 1 || rand.nextInt(rn) == 0} rule.</li>
  * </ul>
  *
- * <p>The original lets a player pick the debris up for the unported {@code debris_metal},
- * {@code debris_fuel}, {@code debris_graphite} and {@code rbmk_lid} items; those items do not
- * exist in the port, so interaction is a no-op and the entity always despawns on its lifetime.</p>
+ * <p>Like the original, right clicking the debris picks it up as {@code debris_metal}, {@code debris_fuel},
+ * {@code debris_graphite} or {@code rbmk_lid} when the player has room.</p>
  */
 public class RbmkDebrisEntity extends Entity {
     private static final EntityDataAccessor<Integer> DATA_TYPE =
@@ -135,6 +134,31 @@ public class RbmkDebrisEntity extends Entity {
                 this.lastRot -= 360F;
             }
         }
+    }
+
+    /** {@code EntityRBMKDebris.interactFirst}: pick the debris up as its item. */
+    @Override
+    public net.minecraft.world.InteractionResult interact(net.minecraft.world.entity.player.Player player,
+            net.minecraft.world.InteractionHand hand) {
+        if (this.level().isClientSide) return net.minecraft.world.InteractionResult.SUCCESS;
+        net.minecraft.world.item.ItemStack stack = switch (this.getDebrisType()) {
+            case FUEL -> debrisItem("debris_fuel");
+            case GRAPHITE -> debrisItem("debris_graphite");
+            case LID -> new net.minecraft.world.item.ItemStack(RbmkItems.RBMK_LID.get());
+            default -> debrisItem("debris_metal");
+        };
+        if (!stack.isEmpty() && player.getInventory().add(stack)) {
+            this.discard();
+            player.inventoryMenu.broadcastChanges();
+        }
+        return net.minecraft.world.InteractionResult.CONSUME;
+    }
+
+    private static net.minecraft.world.item.ItemStack debrisItem(String id) {
+        var item = net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new net.minecraft.resources.ResourceLocation(com.hbm.port.HbmPort.MOD_ID, id));
+        return item == null || item == net.minecraft.world.item.Items.AIR ? net.minecraft.world.item.ItemStack.EMPTY
+                : new net.minecraft.world.item.ItemStack(item);
     }
 
     /** The original lid ray-cast and the 3x3x3 erase. */

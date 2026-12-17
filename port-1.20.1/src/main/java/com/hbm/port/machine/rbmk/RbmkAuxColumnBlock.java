@@ -27,6 +27,8 @@ public class RbmkAuxColumnBlock extends RbmkColumnBlock {
     @Override
     public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {
         if (player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (player.getItemInHand(hand).getItem() instanceof RbmkLidItem && level.getBlockEntity(pos) instanceof RbmkColumnEntity column
+                && !column.hasLid()) return InteractionResult.PASS;
         if (!level.isClientSide) {
             if ("rbmk_storage".equals(net.minecraft.core.registries.BuiltInRegistries.BLOCK
                     .getKey(state.getBlock()).getPath())) {

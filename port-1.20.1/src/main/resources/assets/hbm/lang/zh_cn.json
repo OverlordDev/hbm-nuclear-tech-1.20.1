@@ -5339,5 +5339,15 @@
   "item.hbm.elec_sword": "电棍",
   "item.hbm.elec_pickaxe": "冲击钻",
   "item.hbm.elec_axe": "电锯",
-  "item.hbm.elec_shovel": "螺旋钻"
+  "item.hbm.elec_shovel": "螺旋钻",
+  "item.hbm.bomb_caller": "空袭指示器",
+  "item.hbm.bomb_caller_napalm": "空袭指示器",
+  "item.hbm.bomb_caller_gas": "空袭指示器",
+  "item.hbm.bomb_caller_orange": "空袭指示器",
+  "item.hbm.bomb_caller_atomic": "空袭指示器",
+  "item.hbm.bomb_caller_stinger": "空袭指示器",
+  "item.hbm.bomb_caller_boxcar": "空袭指示器",
+  "item.hbm.bomb_caller_cloud": "空袭指示器",
+  "item.hbm.rbmk_lid": "RBMK反应堆覆盖层",
+  "item.hbm.rbmk_lid_glass": "RBMK反应堆玻璃覆盖层"
 }

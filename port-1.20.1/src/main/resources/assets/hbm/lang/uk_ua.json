@@ -5339,5 +5339,15 @@
   "item.hbm.elec_sword": "Електрошокер",
   "item.hbm.elec_pickaxe": "Ударний бур",
   "item.hbm.elec_axe": "Електрична бензопила",
-  "item.hbm.elec_shovel": "Спіральний бур"
+  "item.hbm.elec_shovel": "Спіральний бур",
+  "item.hbm.bomb_caller": "Позначник авіаудару",
+  "item.hbm.bomb_caller_napalm": "Позначник авіаудару",
+  "item.hbm.bomb_caller_gas": "Позначник авіаудару",
+  "item.hbm.bomb_caller_orange": "Позначник авіаудару",
+  "item.hbm.bomb_caller_atomic": "Позначник авіаудару",
+  "item.hbm.bomb_caller_stinger": "Позначник авіаудару",
+  "item.hbm.bomb_caller_boxcar": "Позначник авіаудару",
+  "item.hbm.bomb_caller_cloud": "Позначник авіаудару",
+  "item.hbm.rbmk_lid": "Покриваюча панель РБМК",
+  "item.hbm.rbmk_lid_glass": "Скляна покриваюча панель РБМК"
 }

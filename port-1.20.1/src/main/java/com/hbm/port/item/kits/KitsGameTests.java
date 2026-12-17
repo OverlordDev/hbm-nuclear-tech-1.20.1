@@ -898,7 +898,10 @@ public class KitsGameTests {
             Player p = helper.makeMockSurvivalPlayer();
             BlockPos dry = helper.absolutePos(new BlockPos(1, 1, 1));
             p.setPos(dry.getX() + 0.5D, helper.getLevel().getMaxBuildHeight() - 4.0D, dry.getZ() + 0.5D);
+            // pick() with partial tick 0 reads the previous rotation, so set both or it looks sideways at whatever
+            // else is standing at the top of the world.
             p.setXRot(-90.0F);
+            p.xRotO = -90.0F;
             p.setItemInHand(InteractionHand.MAIN_HAND, s);
             var result = s.getItem().use(helper.getLevel(), p, InteractionHand.MAIN_HAND);
             if (result.getResult().consumesAction() || s.getCount() != 1 || s.getMaxStackSize() != 1) {

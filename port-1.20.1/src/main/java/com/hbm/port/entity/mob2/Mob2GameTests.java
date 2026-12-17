@@ -799,7 +799,7 @@ public class Mob2GameTests {
             h.fail("Bobmazon chopper/UFO offers not wired to spawn items"); return;
         }
         for (String absent : new String[]{"entity_ntm_siege_craft", "entity_ntm_siege_tunneler",
-                "entity_meteor", "entity_bomber", "entity_c130"}) {
+                "entity_meteor", "entity_c130"}) {
             if (BuiltInRegistries.ENTITY_TYPE.getOptional(id(absent)).isPresent()) {
                 h.fail("Skipped entity unexpectedly registered: " + absent); return;
             }

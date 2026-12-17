@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TRC"
+  ],
+  "key": {
+    "T": {
+      "item": "hbm:ammo_nuke_high"
+    },
+    "R": {
+      "item": "hbm:rangefinder"
+    },
+    "C": {
+      "item": "hbm:circuit_controller"
+    }
+  },
+  "result": {
+    "item": "hbm:bomb_caller_atomic",
+    "count": 1
+  }
+}

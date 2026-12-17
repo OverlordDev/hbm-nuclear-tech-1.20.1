@@ -5166,5 +5166,15 @@
   "item.hbm.elec_sword": "Stunstick",
   "item.hbm.elec_pickaxe": "Perceuse à percussion",
   "item.hbm.elec_axe": "Scie à chaîne électrique",
-  "item.hbm.elec_shovel": "Pelle en spirale"
+  "item.hbm.elec_shovel": "Pelle en spirale",
+  "item.hbm.bomb_caller": "Airstrike Designator",
+  "item.hbm.bomb_caller_napalm": "Airstrike Designator",
+  "item.hbm.bomb_caller_gas": "Airstrike Designator",
+  "item.hbm.bomb_caller_orange": "Airstrike Designator",
+  "item.hbm.bomb_caller_atomic": "Airstrike Designator",
+  "item.hbm.bomb_caller_stinger": "Airstrike Designator",
+  "item.hbm.bomb_caller_boxcar": "Airstrike Designator",
+  "item.hbm.bomb_caller_cloud": "Airstrike Designator",
+  "item.hbm.rbmk_lid": "RBMK Cover Panel",
+  "item.hbm.rbmk_lid_glass": "RBMK Glass Cover Panel"
 }

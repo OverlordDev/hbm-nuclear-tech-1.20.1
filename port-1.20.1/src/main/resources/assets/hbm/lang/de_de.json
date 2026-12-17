@@ -5232,5 +5232,15 @@
   "item.hbm.elec_sword": "Elektroimpulswaffe",
   "item.hbm.elec_pickaxe": "Schlagbohrmaschine",
   "item.hbm.elec_axe": "Elektrische Kettensäge",
-  "item.hbm.elec_shovel": "Spiralbohrer"
+  "item.hbm.elec_shovel": "Spiralbohrer",
+  "item.hbm.bomb_caller": "Luftschlag Zielmarker",
+  "item.hbm.bomb_caller_napalm": "Luftschlag Zielmarker",
+  "item.hbm.bomb_caller_gas": "Luftschlag Zielmarker",
+  "item.hbm.bomb_caller_orange": "Luftschlag Zielmarker",
+  "item.hbm.bomb_caller_atomic": "Luftschlag Zielmarker",
+  "item.hbm.bomb_caller_stinger": "Luftschlag Zielmarker",
+  "item.hbm.bomb_caller_boxcar": "Luftschlag Zielmarker",
+  "item.hbm.bomb_caller_cloud": "Luftschlag Zielmarker",
+  "item.hbm.rbmk_lid": "RBMK-Abdeckplatte",
+  "item.hbm.rbmk_lid_glass": "RBMK-Glasabdeckplatte"
 }

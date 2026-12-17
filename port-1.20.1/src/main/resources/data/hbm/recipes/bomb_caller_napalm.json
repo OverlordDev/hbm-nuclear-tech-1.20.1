@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT",
+    "TRT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "hbm:grenade_filling_inc"
+    },
+    "R": {
+      "item": "hbm:rangefinder"
+    }
+  },
+  "result": {
+    "item": "hbm:bomb_caller_napalm",
+    "count": 1
+  }
+}

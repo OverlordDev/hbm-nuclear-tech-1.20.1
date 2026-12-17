@@ -44,6 +44,20 @@ public abstract class RbmkColumnEntity extends BlockEntity {
     /** {@code TileEntityRBMKBase.craneIndicator}: ticks left on the crane's column marker. */
     public int craneIndicator;
 
+    /** {@code RBMKBase.LID_NONE}, {@code LID_STANDARD} and {@code LID_GLASS}: the cover panel on top of the column. */
+    public static final int LID_NONE = 0;
+    public static final int LID_STANDARD = 1;
+    public static final int LID_GLASS = 2;
+
+    /**
+     * {@code RBMKBase.dropLids}: the original switches this off for the whole meltdown, so the cover panels of melted
+     * columns are not dropped as items (the standard panel is thrown as debris instead).
+     */
+    public static boolean dropLids = true;
+
+    /** The cover panel, one of {@link #LID_NONE}, {@link #LID_STANDARD} and {@link #LID_GLASS}. */
+    public int lid;
+
     private boolean melting;
 
     protected RbmkColumnEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
@@ -58,11 +72,31 @@ public abstract class RbmkColumnEntity extends BlockEntity {
     }
 
     /**
-     * {@code TileEntityRBMKBase.hasLid}: stage 1 has no lid or cover system, so every column is
-     * the original no-lid variant and all lid-gated radiation applies.
+     * {@code TileEntityRBMKBase.hasLid}: a column whose lid cannot be removed (the control rods) always counts as
+     * covered, any other one only while a cover panel sits on it. Uncovered columns leak flux as chunk radiation.
      */
     public boolean hasLid() {
-        return false;
+        return !this.isLidRemovable() || this.lid != LID_NONE;
+    }
+
+    /** {@code TileEntityRBMKBase.isLidRemovable}; the control columns have their own fixed lid. */
+    public boolean isLidRemovable() {
+        return true;
+    }
+
+    /** Puts a panel on the column or takes it off and sends the change to the clients. */
+    public void setLid(int lid) {
+        if (this.lid == lid) return;
+        this.lid = lid;
+        this.setChanged();
+        if (this.level != null) this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), 3);
+    }
+
+    /** The item a panel of this kind turns back into, or null for none. */
+    public static net.minecraft.world.item.ItemStack lidStack(int lid) {
+        if (lid == LID_STANDARD) return new net.minecraft.world.item.ItemStack(RbmkItems.RBMK_LID.get());
+        if (lid == LID_GLASS) return new net.minecraft.world.item.ItemStack(RbmkItems.RBMK_LID_GLASS.get());
+        return net.minecraft.world.item.ItemStack.EMPTY;
     }
 
     /** Approximate melting point of steel, the original base value. */
@@ -164,11 +198,12 @@ public abstract class RbmkColumnEntity extends BlockEntity {
     }
 
     /**
-     * {@code TileEntityRBMKBase.onMelt}: replace the column volume with the pribris shell and, in
-     * the original, throw the lid. Stage 1 has no lid item, so only the shell remains.
+     * {@code TileEntityRBMKBase.onMelt}: replace the column volume with the pribris shell and throw the standard
+     * cover panel as debris (a glass one is lost).
      */
     public void onMelt(int reduce) {
         this.standardMelt(reduce);
+        if (this.lid == LID_STANDARD) this.spawnDebris(RbmkDebrisType.LID);
     }
 
     /**
@@ -224,6 +259,15 @@ public abstract class RbmkColumnEntity extends BlockEntity {
     public void meltdown() {
         if (!(this.level instanceof ServerLevel level) || this.melting) return;
         this.melting = true;
+        dropLids = false;
+        try {
+            this.meltdownNow(level);
+        } finally {
+            dropLids = true;
+        }
+    }
+
+    private void meltdownNow(ServerLevel level) {
         RbmkOverpressure.clear();
 
         Set<RbmkColumnEntity> columns = new LinkedHashSet<>();
@@ -340,6 +384,17 @@ public abstract class RbmkColumnEntity extends BlockEntity {
         tag.putDouble("heat", this.heat);
         tag.putInt("reasimWater", this.reasimWater);
         tag.putInt("reasimSteam", this.reasimSteam);
+        tag.putByte("lid", (byte) this.lid);
+    }
+
+    @Override
+    public net.minecraft.nbt.CompoundTag getUpdateTag() {
+        return this.saveWithoutMetadata();
+    }
+
+    @Override
+    public net.minecraft.network.protocol.Packet<net.minecraft.network.protocol.game.ClientGamePacketListener> getUpdatePacket() {
+        return net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket.create(this);
     }
 
     @Override
@@ -348,5 +403,6 @@ public abstract class RbmkColumnEntity extends BlockEntity {
         this.heat = tag.getDouble("heat");
         this.reasimWater = tag.getInt("reasimWater");
         this.reasimSteam = tag.getInt("reasimSteam");
+        this.lid = this.isLidRemovable() ? tag.getByte("lid") : LID_NONE;
     }
 }

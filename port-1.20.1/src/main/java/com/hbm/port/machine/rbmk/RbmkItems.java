@@ -39,6 +39,12 @@ public final class RbmkItems {
     private static final int TINT_BALEFIRE = 0xB2FF1B;
     private static final int TINT_DRX = 0xD77276;
 
+    /** {@code rbmk_lid} and {@code rbmk_lid_glass} ({@code ItemRBMKLid}): cover panels that stop a column leaking radiation. */
+    public static final RegistryObject<Item> RBMK_LID = ITEMS.register("rbmk_lid",
+            () -> new RbmkLidItem(RbmkColumnEntity.LID_STANDARD, new Item.Properties()));
+    public static final RegistryObject<Item> RBMK_LID_GLASS = ITEMS.register("rbmk_lid_glass",
+            () -> new RbmkLidItem(RbmkColumnEntity.LID_GLASS, new Item.Properties()));
+
     public static final RegistryObject<Item> RBMK_FUEL_EMPTY =
             ITEMS.register("rbmk_fuel_empty", () -> new Item(new Item.Properties()));
 
@@ -149,6 +155,8 @@ public final class RbmkItems {
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() != CreativeModeTabs.INGREDIENTS) return;
+        event.accept(RBMK_LID);
+        event.accept(RBMK_LID_GLASS);
         event.accept(RBMK_FUEL_EMPTY);
         for (RegistryObject<RbmkFuelRodItem> rod : RODS.values()) event.accept(rod);
     }

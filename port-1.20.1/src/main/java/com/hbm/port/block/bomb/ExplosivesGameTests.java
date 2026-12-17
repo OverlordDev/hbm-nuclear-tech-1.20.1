@@ -407,6 +407,9 @@ public class ExplosivesGameTests {
             return;
         }
         waiting.waitingForPlayer = false;
+        // Same as above: a mob that another test left near this fixed plot would keep the mine unarmed.
+        level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                new net.minecraft.world.phys.AABB(waitingPos).inflate(16)).forEach(net.minecraft.world.entity.Entity::discard);
         LandmineBlockEntity.serverTick(level, waitingPos, state, waiting);
         if (!waiting.isPrimed) {
             helper.fail("The mine did not arm after the waiting flag cleared");

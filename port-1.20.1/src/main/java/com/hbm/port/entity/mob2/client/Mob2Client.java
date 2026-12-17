@@ -55,6 +55,7 @@ public final class Mob2Client {
         event.registerEntityRenderer(Mob2Registration.CHOPPER_MINE.get(), RenderChopperMine::new);
         event.registerEntityRenderer(Mob2Registration.BOXCAR.get(), RenderBoxcar::new);
         event.registerEntityRenderer(Mob2Registration.TORPEDO.get(), RenderTorpedo::new);
+        event.registerEntityRenderer(Mob2Registration.BOMBER.get(), RenderBomber::new);
         event.registerEntityRenderer(Mob2Registration.DUCHESS_GAMBIT.get(), RenderDuchessGambit::new);
     }
 }

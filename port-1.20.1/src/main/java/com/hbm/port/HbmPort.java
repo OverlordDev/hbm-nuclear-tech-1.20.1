@@ -423,6 +423,7 @@ public class HbmPort {
         com.hbm.port.item.simple3.SimpleItems3.register(modBus);
         com.hbm.port.item.simple4.SimpleItems4.register(modBus);
         com.hbm.port.item.tools5.Tools5.register(modBus);
+        com.hbm.port.item.tools6.Tools6.register(modBus);
         com.hbm.port.material.tool.elec.ElecTools.register(modBus);
         Mob2Registration.register(modBus);
         FxEntityRegistration.register(modBus);

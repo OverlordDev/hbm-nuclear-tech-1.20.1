@@ -5340,5 +5340,15 @@
   "item.hbm.elec_sword": "Bastão de Choque",
   "item.hbm.elec_pickaxe": "Broca de Impacto",
   "item.hbm.elec_axe": "Motosserra Elétrica",
-  "item.hbm.elec_shovel": "Broca Espiral"
+  "item.hbm.elec_shovel": "Broca Espiral",
+  "item.hbm.bomb_caller": "Designador de Ataque Aéreo",
+  "item.hbm.bomb_caller_napalm": "Designador de Ataque Aéreo",
+  "item.hbm.bomb_caller_gas": "Designador de Ataque Aéreo",
+  "item.hbm.bomb_caller_orange": "Designador de Ataque Aéreo",
+  "item.hbm.bomb_caller_atomic": "Designador de Ataque Aéreo",
+  "item.hbm.bomb_caller_stinger": "Designador de Ataque Aéreo",
+  "item.hbm.bomb_caller_boxcar": "Designador de Ataque Aéreo",
+  "item.hbm.bomb_caller_cloud": "Designador de Ataque Aéreo",
+  "item.hbm.rbmk_lid": "Painel de Cobertura RBMK",
+  "item.hbm.rbmk_lid_glass": "Painel de Cobertura de Vidro RBMK"
 }

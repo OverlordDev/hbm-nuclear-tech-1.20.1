@@ -28,7 +28,7 @@ import net.minecraftforge.registries.RegistryObject;
  * <p>Ids, categories, sizes, fire immunity, tracking ranges (the {@code addMob} entries track 80
  * blocks at interval 3; the {@code addEntity} entries 1000 blocks at interval 1), spill colours and
  * attribute values are the original ones. {@code EntitySiegeCraft}, {@code EntitySiegeTunneler},
- * {@code EntityMeteor}, {@code EntityBomber} and {@code EntityC130} are intentionally absent; see
+ * {@code EntityMeteor} and {@code EntityC130} are intentionally absent; see
  * {@code merge/mobs2/NOTES.md} for the exact reasons.</p>
  *
  * <p>{@link HbmPort} calls the guarded {@link #register(IEventBus)} entry point.</p>
@@ -107,6 +107,10 @@ public final class Mob2Registration {
             "entity_boxcar", () -> EntityType.Builder.<EntityBoxcar>of(EntityBoxcar::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F).fireImmune().clientTrackingRange(LONG_TRACKING)
                     .updateInterval(1).build("entity_boxcar"));
+    public static final RegistryObject<EntityType<EntityBomber>> BOMBER = ENTITY_TYPES.register(
+            "entity_bomber", () -> EntityType.Builder.<EntityBomber>of(EntityBomber::new, MobCategory.MISC)
+                    .sized(8.0F, 4.0F).fireImmune().clientTrackingRange(LONG_TRACKING)
+                    .updateInterval(1).build("entity_bomber"));
     public static final RegistryObject<EntityType<EntityTorpedo>> TORPEDO = ENTITY_TYPES.register(
             "entity_torpedo", () -> EntityType.Builder.<EntityTorpedo>of(EntityTorpedo::new, MobCategory.MISC)
                     .sized(0.25F, 0.25F).fireImmune().clientTrackingRange(LONG_TRACKING)

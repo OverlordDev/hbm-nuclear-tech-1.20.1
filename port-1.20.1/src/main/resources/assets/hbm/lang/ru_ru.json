@@ -5339,5 +5339,15 @@
   "item.hbm.elec_sword": "Электродубинка",
   "item.hbm.elec_pickaxe": "Ударный бур",
   "item.hbm.elec_axe": "Электропила",
-  "item.hbm.elec_shovel": "Спиральный бур"
+  "item.hbm.elec_shovel": "Спиральный бур",
+  "item.hbm.bomb_caller": "Устройство для обозначения авиаудара",
+  "item.hbm.bomb_caller_napalm": "Устройство для обозначения авиаудара",
+  "item.hbm.bomb_caller_gas": "Устройство для обозначения авиаудара",
+  "item.hbm.bomb_caller_orange": "Устройство для обозначения авиаудара",
+  "item.hbm.bomb_caller_atomic": "Устройство для обозначения авиаудара",
+  "item.hbm.bomb_caller_stinger": "Устройство для обозначения авиаудара",
+  "item.hbm.bomb_caller_boxcar": "Устройство для обозначения авиаудара",
+  "item.hbm.bomb_caller_cloud": "Устройство для обозначения авиаудара",
+  "item.hbm.rbmk_lid": "Покрывающая панель РБМК",
+  "item.hbm.rbmk_lid_glass": "Стеклянная покрывающая панель РБМК"
 }

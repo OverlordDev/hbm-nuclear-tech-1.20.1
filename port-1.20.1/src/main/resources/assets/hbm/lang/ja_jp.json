@@ -5333,5 +5333,15 @@
   "item.hbm.elec_sword": "スタンスティック",
   "item.hbm.elec_pickaxe": "インパクトドリル",
   "item.hbm.elec_axe": "エレクトリックチェーンソー",
-  "item.hbm.elec_shovel": "スパイラルドリル"
+  "item.hbm.elec_shovel": "スパイラルドリル",
+  "item.hbm.bomb_caller": "空爆指示装置",
+  "item.hbm.bomb_caller_napalm": "空爆指示装置",
+  "item.hbm.bomb_caller_gas": "空爆指示装置",
+  "item.hbm.bomb_caller_orange": "空爆指示装置",
+  "item.hbm.bomb_caller_atomic": "空爆指示装置",
+  "item.hbm.bomb_caller_stinger": "空爆指示装置",
+  "item.hbm.bomb_caller_boxcar": "空爆指示装置",
+  "item.hbm.bomb_caller_cloud": "空爆指示装置",
+  "item.hbm.rbmk_lid": "RBMK用カバーパネル",
+  "item.hbm.rbmk_lid_glass": "RBMK用ガラスカバーパネル"
 }

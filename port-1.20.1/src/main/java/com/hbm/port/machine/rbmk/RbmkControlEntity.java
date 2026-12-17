@@ -30,6 +30,12 @@ public abstract class RbmkControlEntity extends RbmkColumnEntity implements IEne
     public boolean hasPower = true;
     public long power;
 
+    /** {@code TileEntityRBMKControl.isLidRemovable}: the control column carries its own fixed cover. */
+    @Override
+    public boolean isLidRemovable() {
+        return false;
+    }
+
     protected RbmkControlEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);
     }

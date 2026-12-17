@@ -306,6 +306,7 @@ public abstract class TurretEntity extends BlockEntity implements IEnergyReceive
             if (e instanceof MissileEntity missile) return missile.getDeltaMovement().y < 0;
             if (e instanceof AbstractMinecart) return true;
             if (e instanceof EntityRailCarBase) return true;
+            if (e instanceof com.hbm.port.entity.mob2.EntityBomber) return true;
             if (e instanceof ArtilleryShellEntity) return true;
             if (e instanceof ArtilleryRocketEntity) return true;
         }

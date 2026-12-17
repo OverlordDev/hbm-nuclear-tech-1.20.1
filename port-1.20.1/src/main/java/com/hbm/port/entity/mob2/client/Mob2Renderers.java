@@ -1,6 +1,7 @@
 package com.hbm.port.entity.mob2.client;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.entity.mob2.EntityBomber;
 import com.hbm.port.entity.mob2.EntityBoxcar;
 import com.hbm.port.entity.mob2.EntityChopperMine;
 import com.hbm.port.entity.mob2.EntityDuchessGambit;
@@ -421,5 +422,67 @@ final class RenderTorpedo extends RenderVehicle<EntityTorpedo> {
     protected void configure(EntityTorpedo entity, PoseStack poses, float partial) {
         float f = entity.tickCount + partial;
         poses.mulPose(Axis.XP.rotationDegrees(Math.min(85.0F, f * 3.0F)));
+    }
+}
+
+/**
+ * {@code RenderBomber}: the Dornier (styles 0-4) and the B-29 (styles 5-8) of the airstrike designator, with the
+ * original wobble, scale and orientation.
+ */
+final class RenderBomber extends EntityRenderer<EntityBomber> {
+    private static final ResourceLocation[] TEXTURES = {
+            tex("dornier_1"), tex("dornier_1"), tex("dornier_2"), tex("dornier_1"), tex("dornier_4"),
+            tex("b29_0"), tex("b29_1"), tex("b29_2"), tex("b29_3")};
+    private Mob2ObjMesh dornier;
+    private Mob2ObjMesh b29;
+
+    RenderBomber(EntityRendererProvider.Context context) {
+        super(context);
+        this.shadowRadius = 0F;
+    }
+
+    private static ResourceLocation tex(String name) {
+        return new ResourceLocation(HbmPort.MOD_ID, "textures/models/" + name + ".png");
+    }
+
+    @Override
+    public ResourceLocation getTextureLocation(EntityBomber entity) {
+        int style = entity.getStyle();
+        return TEXTURES[style >= 0 && style < TEXTURES.length ? style : 0];
+    }
+
+    @Override
+    public boolean shouldRender(EntityBomber entity, net.minecraft.client.renderer.culling.Frustum frustum,
+                                double x, double y, double z) {
+        return true;
+    }
+
+    @Override
+    public void render(EntityBomber entity, float yaw, float partial, PoseStack poses,
+                       MultiBufferSource buffers, int light) {
+        poses.pushPose();
+        float yRot = Mth.rotLerp(partial, entity.yRotO, entity.getYRot());
+        float xRot = Mth.rotLerp(partial, entity.xRotO, entity.getXRot());
+        poses.mulPose(Axis.YP.rotationDegrees(yRot - 90.0F));
+        poses.mulPose(Axis.ZP.rotationDegrees(90.0F));
+        poses.mulPose(Axis.ZP.rotationDegrees(xRot));
+        poses.mulPose(Axis.XP.rotationDegrees((float) Math.sin((entity.tickCount + partial) * 0.05D) * 10.0F));
+
+        boolean big = entity.getStyle() >= 5;
+        if (big) {
+            float scale = 30.0F / 3.1F;
+            poses.scale(scale, scale, scale);
+            poses.mulPose(Axis.YP.rotationDegrees(180.0F));
+            if (this.b29 == null) this.b29 = Mob2ObjMesh.load("models/b29.obj");
+        } else {
+            poses.scale(5.0F, 5.0F, 5.0F);
+            poses.mulPose(Axis.YP.rotationDegrees(-90.0F));
+            if (this.dornier == null) this.dornier = Mob2ObjMesh.load("models/dornier.obj");
+        }
+        Mob2ObjMesh mesh = big ? this.b29 : this.dornier;
+        mesh.drawAll(poses.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(this.getTextureLocation(entity))),
+                light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+        poses.popPose();
+        super.render(entity, yaw, partial, poses, buffers, light);
     }
 }
