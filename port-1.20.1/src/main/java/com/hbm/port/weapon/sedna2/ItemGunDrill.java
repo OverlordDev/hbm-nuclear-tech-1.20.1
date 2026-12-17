@@ -35,7 +35,7 @@ import net.minecraft.world.phys.HitResult;
  * drill-bit mods supply reach, damage, DT negation, piercing, AoE, harvest level and the fuel
  * engine replacements through {@link WeaponModManager}.
  */
-public class ItemGunDrill extends ItemGunStandard implements IBatteryItem {
+public class ItemGunDrill extends ItemGunStandard implements IBatteryItem, com.hbm.port.api.fluid.IFillableItem {
     public ItemGunDrill(Properties properties, WeaponQuality quality, BulletConfig defaultAmmo,
             int defaultAmmoAmount, GunConfig... configs) {
         super(properties, quality, defaultAmmo, defaultAmmoAmount, configs);

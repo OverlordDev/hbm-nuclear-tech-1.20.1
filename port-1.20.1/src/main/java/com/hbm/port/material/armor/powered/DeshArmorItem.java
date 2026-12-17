@@ -37,6 +37,11 @@ public class DeshArmorItem extends FueledArmorItem {
     }
 
     @Override
+    public boolean acceptsFuel(com.hbm.port.api.fluid.HbmFluid fluid) {
+        return fluid == com.hbm.port.api.fluid.HbmFluids.STEAM;
+    }
+
+    @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
         Multimap<Attribute, AttributeModifier> modifiers = HashMultimap.create(super.getDefaultAttributeModifiers(slot));
         if (slot == getEquipmentSlot()) {

@@ -21,7 +21,7 @@ import net.minecraft.world.item.ItemStack;
  * tank is non-empty). The original {@code EntityChemical} spray is not ported; the original
  * {@code LAMBDA_CAN_FIRE}/{@code LAMBDA_FIRE} still gate and consume fuel and wear.
  */
-public class ItemGunChemthrower extends ItemGunStandard {
+public class ItemGunChemthrower extends ItemGunStandard implements com.hbm.port.api.fluid.IFillableItem {
     public static final int CONSUMPTION = 3;
     public static final int TRANSFER_SPEED = 50;
 

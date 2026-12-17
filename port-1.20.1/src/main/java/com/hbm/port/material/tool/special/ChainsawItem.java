@@ -64,7 +64,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * KEROSENE. The other eight original ids are not registered yet, so they cannot be accepted; this is
  * recorded in {@code merge/tools/NOTES.md}.</p>
  */
-public class ChainsawItem extends AxeItem implements IAbilityTool {
+public class ChainsawItem extends AxeItem implements IAbilityTool, com.hbm.port.api.fluid.IFillableItem {
     /** {@code ItemToolAbilityFueled.maxFuel}. */
     public static final int MAX_FUEL = 5_000;
     /** {@code ItemToolAbilityFueled.consumption}. */
@@ -132,6 +132,21 @@ public class ChainsawItem extends AxeItem implements IAbilityTool {
         stack.getOrCreateTag().putInt("fuel", Math.max(0, Math.min(fuel, MAX_FUEL)));
     }
 
+    @Override
+    public boolean acceptsFluid(HbmFluid fluid, ItemStack stack) {
+        return acceptsFluid(fluid);
+    }
+
+    @Override
+    public boolean providesFluid(HbmFluid fluid, ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public int tryEmpty(HbmFluid fluid, int amount, ItemStack stack) {
+        return amount;
+    }
+
     /** {@code acceptsFluid(FluidType, ItemStack)}. */
     public boolean acceptsFluid(HbmFluid fluid) {
         for (HbmFluid accepted : ACCEPTED_FUELS) {
@@ -141,6 +156,7 @@ public class ChainsawItem extends AxeItem implements IAbilityTool {
     }
 
     /** {@code tryFill}; returns the amount that did not fit. */
+    @Override
     public int tryFill(HbmFluid fluid, int amount, ItemStack stack) {
         if (!acceptsFluid(fluid)) return amount;
 

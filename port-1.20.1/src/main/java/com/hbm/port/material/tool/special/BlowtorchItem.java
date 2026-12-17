@@ -48,7 +48,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * torch repair inside {@code onScrew}. Repair consumes the block's repair materials from the
  * player's inventory and the same gas cost as any other torch action.</p>
  */
-public class BlowtorchItem extends Item {
+public class BlowtorchItem extends Item implements com.hbm.port.api.fluid.IFillableItem {
     /** {@code Fluids.GAS} capacity of the blowtorch. */
     public static final int GAS_CAPACITY = 4_000;
     /** Gas spent per blowtorch tool action. */
@@ -90,6 +90,21 @@ public class BlowtorchItem extends Item {
         return 0;
     }
 
+    @Override
+    public boolean acceptsFluid(HbmFluid fluid, ItemStack stack) {
+        return acceptsFluid(fluid);
+    }
+
+    @Override
+    public boolean providesFluid(HbmFluid fluid, ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public int tryEmpty(HbmFluid fluid, int amount, ItemStack stack) {
+        return amount;
+    }
+
     /** {@code acceptsFluid(FluidType, ItemStack)}. */
     public boolean acceptsFluid(HbmFluid fluid) {
         if (fluid == null) return false;
@@ -123,6 +138,7 @@ public class BlowtorchItem extends Item {
     }
 
     /** {@code tryFill}; returns the amount that did not fit. */
+    @Override
     public int tryFill(HbmFluid fluid, int amount, ItemStack stack) {
         if (!acceptsFluid(fluid)) return amount;
 

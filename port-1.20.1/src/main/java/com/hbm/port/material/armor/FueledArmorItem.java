@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
  * durability as it was). The tank therefore only drains on the ten-tick clock; the fuel API is
  * what a later fluid-filler slice would call.</p>
  */
-public class FueledArmorItem extends HbmArmorItem {
+public class FueledArmorItem extends HbmArmorItem implements com.hbm.port.api.fluid.IFillableItem {
     public static final String FUEL_TAG = "fuel";
 
     private final int maxFuel;
@@ -79,6 +79,31 @@ public class FueledArmorItem extends HbmArmorItem {
     /** {@code ArmorFSBFueled.drain}, lost per ten-tick tick while the set is worn. */
     public int getDrain() {
         return drain;
+    }
+
+    /** The fuel this suit burns: diesel (or cracked diesel); the desh suit overrides it with steam. */
+    public boolean acceptsFuel(com.hbm.port.api.fluid.HbmFluid fluid) {
+        return fluid == com.hbm.port.api.fluid.HbmFluids.DIESEL || fluid == com.hbm.port.api.fluid.HbmFluids.DIESEL_CRACK;
+    }
+
+    @Override
+    public boolean acceptsFluid(com.hbm.port.api.fluid.HbmFluid fluid, ItemStack stack) {
+        return acceptsFuel(fluid);
+    }
+
+    @Override
+    public int tryFill(com.hbm.port.api.fluid.HbmFluid fluid, int amount, ItemStack stack) {
+        return acceptsFuel(fluid) ? tryFill(stack, amount) : amount;
+    }
+
+    @Override
+    public boolean providesFluid(com.hbm.port.api.fluid.HbmFluid fluid, ItemStack stack) {
+        return false;
+    }
+
+    @Override
+    public int tryEmpty(com.hbm.port.api.fluid.HbmFluid fluid, int amount, ItemStack stack) {
+        return 0;
     }
 
     /** {@code IFillableItem.tryFill}: at most one {@code fillRate} step, never past the tank. */
