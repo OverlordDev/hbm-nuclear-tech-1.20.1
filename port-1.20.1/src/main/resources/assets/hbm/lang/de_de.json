@@ -5284,5 +5284,9 @@
   "item.hbm.weaponized_starblaster_cell": "§cManipulierte Sternenblaster-Energiezelle§r",
   "item.hbm.reacher": "Wolfram-Greifzange",
   "trait.radioactive": "Radioaktiv",
-  "trait.hot": "Pyrophorisch / Heiß"
+  "trait.hot": "Pyrophorisch / Heiß",
+  "trait.blinding": "Blendend",
+  "trait.coal": "Kohlestaub",
+  "trait.explosive": "Entzündlich / Explosiv",
+  "trait.hydro": "Hydro-Reaktiv"
 }

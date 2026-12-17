@@ -5391,5 +5391,9 @@
   "item.hbm.weaponized_starblaster_cell": "§c星际爆能电池§r",
   "item.hbm.reacher": "钨长臂夹",
   "trait.radioactive": "放射性",
-  "trait.hot": "自燃/高温"
+  "trait.hot": "自燃/高温",
+  "trait.blinding": "致盲",
+  "trait.coal": "煤尘",
+  "trait.explosive": "高度易燃/易爆",
+  "trait.hydro": "与水反应"
 }

@@ -5,7 +5,14 @@ import com.hbm.port.config.HbmConfig;
 import com.hbm.port.item.leftovers.LeftoversRegistration;
 import com.hbm.port.radiation.source.HazardRegistry;
 import java.util.List;
+import com.hbm.port.block.gases.GasExposure;
+import com.hbm.port.block.gases.GasProtection;
+import com.hbm.port.block.rad2.Digamma;
+import com.hbm.port.material.armor.ArmorAbilities.HazardClass;
 import net.minecraft.ChatFormatting;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.level.Level;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -31,6 +38,7 @@ public final class ItemHazards {
 
     /** {@code HazardRegistry} HOT entries that map onto port ids. */
     public static float hot(ItemStack stack) {
+        if (HbmConfig.disableHot()) return 0F;
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         String path = key.getPath();
@@ -39,9 +47,96 @@ public final class ItemHazards {
             case "debris_graphite", "debris_fuel" -> 5F;
             case "billet_flashlead" -> 7F;
             case "powder_caesium" -> 3F;
-            case "crystal_phosphorus" -> 2F;
+            case "crystal_phosphorus" -> 20F;
             default -> 0F;
         };
+    }
+
+
+    /** The non-radiation, non-hot {@code HazardRegistry} entries that map onto port ids. */
+    public enum Kind { ASBESTOS, COAL, BLINDING, DIGAMMA, HYDROACTIVE, EXPLOSIVE }
+
+    private static final java.util.Map<String, java.util.Map<Kind, Float>> TABLE = new java.util.HashMap<>();
+
+    private static void put(String id, Kind kind, float level) {
+        TABLE.computeIfAbsent(id, k -> new java.util.EnumMap<>(Kind.class)).put(kind, level);
+    }
+
+    static {
+        // ItemHazards levels: powder = 3, powder_tiny = 0.3, crystal = 10, ingot = 1, nugget = 0.1, billet = 0.5, block = 10.
+        put("minecraft:gunpowder", Kind.EXPLOSIVE, 1F);
+        put("minecraft:tnt", Kind.EXPLOSIVE, 4F);
+        put("minecraft:pumpkin_pie", Kind.EXPLOSIVE, 1F);
+        put("ball_dynamite", Kind.EXPLOSIVE, 2F);
+        put("stick_dynamite", Kind.EXPLOSIVE, 1F);
+        put("stick_tnt", Kind.EXPLOSIVE, 1.5F);
+        put("stick_semtex", Kind.EXPLOSIVE, 2.5F);
+        put("stick_c4", Kind.EXPLOSIVE, 2.5F);
+        put("cordite", Kind.EXPLOSIVE, 2F);
+        put("ballistite", Kind.EXPLOSIVE, 1F);
+        put("boy_propellant", Kind.EXPLOSIVE, 2F);
+        put("fleija_propellant", Kind.EXPLOSIVE, 8F);
+        put("solinium_propellant", Kind.EXPLOSIVE, 10F);
+        put("powder_coal", Kind.COAL, 3F);
+        put("powder_lignite", Kind.COAL, 3F);
+        put("powder_coal_tiny", Kind.COAL, 0.3F);
+        put("powder_lignite_tiny", Kind.COAL, 0.3F);
+        put("tile_lab_broken", Kind.ASBESTOS, 1F);
+        put("powder_coltan_ore", Kind.ASBESTOS, 3F);
+        put("cell_sas3", Kind.BLINDING, 60F);
+        put("rod_zirnox_les_fuel_depleted", Kind.BLINDING, 20F);
+        put("nugget_schrabidium_fuel", Kind.BLINDING, 0.5F);
+        put("billet_schrabidium_fuel", Kind.BLINDING, 2.5F);
+        put("ingot_schrabidium_fuel", Kind.BLINDING, 5F);
+        put("block_schrabidium_fuel", Kind.BLINDING, 50F);
+        put("fleija_propellant", Kind.BLINDING, 50F);
+        put("solinium_core", Kind.BLINDING, 45F);
+        put("powder_caesium", Kind.HYDROACTIVE, 1F);
+        put("crystal_lithium", Kind.HYDROACTIVE, 10F);
+        put("nuke_fstbmb", Kind.DIGAMMA, 0.01F);
+        put("holotape_damaged", Kind.DIGAMMA, 1_000F);
+    }
+
+    /** Level of one of the extra hazards on a stack (0 when it has none). */
+    public static float level(ItemStack stack, Kind kind) {
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (key == null) return 0F;
+        String id = HbmPort.MOD_ID.equals(key.getNamespace()) ? key.getPath() : key.toString();
+        java.util.Map<Kind, Float> entry = TABLE.get(id);
+        return entry == null ? 0F : entry.getOrDefault(kind, 0F);
+    }
+
+    /** {@code HazardTypeAsbestos/Coal/Blinding/Digamma/Explosive/Hydroactive.onUpdate} for one stack; may shrink it. */
+    static void applyExtras(Player player, ItemStack stack) {
+        float level = level(stack, Kind.ASBESTOS);
+        if (level > 0F && !HbmConfig.disableAsbestos()) {
+            if (!GasProtection.hasProtection(player, HazardClass.PARTICLE_FINE)) GasExposure.incrementAsbestos(player, (int) Math.min(level, 10));
+            else GasProtection.damageGasMaskFilter(player, (int) level);
+        }
+        level = level(stack, Kind.COAL);
+        if (level > 0F && !HbmConfig.disableCoal()) {
+            if (!GasProtection.hasProtection(player, HazardClass.PARTICLE_COARSE)) {
+                GasExposure.incrementBlackLung(player, (int) Math.min(level * stack.getCount(), 10));
+            } else if (player.getRandom().nextInt(Math.max(65 - stack.getCount(), 1)) == 0) {
+                GasProtection.damageGasMaskFilter(player, (int) level);
+            }
+        }
+        level = level(stack, Kind.BLINDING);
+        if (level > 0F && !HbmConfig.disableBlinding() && !GasProtection.hasProtection(player, HazardClass.LIGHT)) {
+            player.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, (int) Math.ceil(level), 0));
+        }
+        level = level(stack, Kind.DIGAMMA);
+        if (level > 0F) Digamma.applyData(player, level / 20F);
+        level = level(stack, Kind.EXPLOSIVE);
+        if (level > 0F && !HbmConfig.disableExplosive() && player.isOnFire()) blowUp(player, stack, level);
+        level = level(stack, Kind.HYDROACTIVE);
+        if (level > 0F && !HbmConfig.disableHydroactive() && player.isInWaterRainOrBubble()) blowUp(player, stack, level);
+    }
+
+    private static void blowUp(Player player, ItemStack stack, float power) {
+        if (stack.isEmpty()) return;
+        stack.setCount(0);
+        player.level().explode(null, player.getX(), player.getEyeY(), player.getZ(), power, Level.ExplosionInteraction.TNT);
     }
 
     /** {@code BobMathUtil.squirt}. */
@@ -69,6 +164,8 @@ public final class ItemHazards {
         int fire = 0;
         for (List<ItemStack> list : List.of(player.getInventory().items, player.getInventory().armor)) {
             for (ItemStack stack : list) {
+                if (stack.isEmpty()) continue;
+                applyExtras(player, stack);
                 if (stack.isEmpty()) continue;
                 rad += radiationPerTick(stack, reacher);
                 fire = Math.max(fire, (int) Math.ceil(hot(stack)));
@@ -98,8 +195,25 @@ public final class ItemHazards {
                 lines.add(Component.literal("Stack: " + (Math.floor(rad * 1000 * stack.getCount()) / 1000) + "RAD/s").withStyle(ChatFormatting.YELLOW));
             }
         }
+        addTag(lines, stack, Kind.ASBESTOS, "trait.asbestos", ChatFormatting.WHITE);
+        addTag(lines, stack, Kind.BLINDING, "trait.blinding", ChatFormatting.DARK_AQUA);
+        addTag(lines, stack, Kind.COAL, "trait.coal", ChatFormatting.DARK_GRAY);
+        addTag(lines, stack, Kind.EXPLOSIVE, "trait.explosive", ChatFormatting.RED);
+        addTag(lines, stack, Kind.HYDROACTIVE, "trait.hydro", ChatFormatting.RED);
+        float digamma = level(stack, Kind.DIGAMMA);
+        if (digamma > 0F) {
+            lines.add(Component.literal("[").append(Component.translatable("trait.digamma")).append("]").withStyle(ChatFormatting.RED));
+            lines.add(Component.literal((Math.floor(digamma * 10000F) / 10F) + "mDRX/s").withStyle(ChatFormatting.DARK_RED));
+            if (stack.getCount() > 1) {
+                lines.add(Component.literal("Stack: " + (Math.floor(digamma * 10000F * stack.getCount()) / 10F) + "mDRX/s").withStyle(ChatFormatting.DARK_RED));
+            }
+        }
         if (hot(stack) > 0F) {
             lines.add(Component.literal("[").append(Component.translatable("trait.hot")).append("]").withStyle(ChatFormatting.GOLD));
         }
+    }
+
+    private static void addTag(List<Component> lines, ItemStack stack, Kind kind, String key, ChatFormatting color) {
+        if (level(stack, kind) > 0F) lines.add(Component.literal("[").append(Component.translatable(key)).append("]").withStyle(color));
     }
 }

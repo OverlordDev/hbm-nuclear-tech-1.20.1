@@ -5392,5 +5392,9 @@
   "item.hbm.weaponized_starblaster_cell": "§cCélula de Energia do Star Blaster Adulterada§r",
   "item.hbm.reacher": "Alcançador de Tungstênio",
   "trait.radioactive": "Radioativo",
-  "trait.hot": "Pirofórico / Quente"
+  "trait.hot": "Pirofórico / Quente",
+  "trait.blinding": "Cegante",
+  "trait.coal": "Poeira de Carvão",
+  "trait.explosive": "Inflamável / Explosivo",
+  "trait.hydro": "Hidroreativo"
 }

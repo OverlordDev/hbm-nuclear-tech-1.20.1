@@ -5385,5 +5385,9 @@
   "item.hbm.weaponized_starblaster_cell": "§cリグド・スターブラスター・エネルギーセル§r",
   "item.hbm.reacher": "タングステンのリーチャー",
   "trait.radioactive": "放射性",
-  "trait.hot": "自然発火性／高温"
+  "trait.hot": "自然発火性／高温",
+  "trait.blinding": "盲目",
+  "trait.coal": "炭塵",
+  "trait.explosive": "可燃性／爆発性",
+  "trait.hydro": "水反応性"
 }

@@ -5391,5 +5391,9 @@
   "item.hbm.weaponized_starblaster_cell": "§cЕнергетичний елемент Зоряного бластера§r",
   "item.hbm.reacher": "Вольфрамовий ухват",
   "trait.radioactive": "Радіоактивний",
-  "trait.hot": "Пірофорний / Гарячий"
+  "trait.hot": "Пірофорний / Гарячий",
+  "trait.blinding": "Засліплення",
+  "trait.coal": "Вугільний пил",
+  "trait.explosive": "Вогненебезпечно / Вибухонебезпечно",
+  "trait.hydro": "Гідрореактивний"
 }

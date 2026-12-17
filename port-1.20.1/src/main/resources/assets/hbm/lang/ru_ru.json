@@ -5391,5 +5391,9 @@
   "item.hbm.weaponized_starblaster_cell": "§cСмонтированная энергетическая ячейка Звездного бластера§r",
   "item.hbm.reacher": "Вольфрамовые хваталки",
   "trait.radioactive": "Радиоактивный",
-  "trait.hot": "Пирофорный / Горячий"
+  "trait.hot": "Пирофорный / Горячий",
+  "trait.blinding": "Ослепление",
+  "trait.coal": "Угольная пыль",
+  "trait.explosive": "Воспламеняющийся / Взрывоопасный",
+  "trait.hydro": "Гидрореактивный"
 }

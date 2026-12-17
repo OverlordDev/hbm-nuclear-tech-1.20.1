@@ -5383,5 +5383,9 @@
   "item.hbm.weaponized_starblaster_cell": "§cRigged Star Blaster Energy Cell§r",
   "item.hbm.reacher": "Tungsten Reacher",
   "trait.radioactive": "Radioactive",
-  "trait.hot": "Pyrophoric / Hot"
+  "trait.hot": "Pyrophoric / Hot",
+  "trait.blinding": "Blinding",
+  "trait.coal": "Coal Dust",
+  "trait.explosive": "Flammable / Explosive",
+  "trait.hydro": "Hydroreactive"
 }

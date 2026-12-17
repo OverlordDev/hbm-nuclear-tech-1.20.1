@@ -56,4 +56,23 @@ public final class ItemHazardsGameTests {
         if (guarded.isOnFire()) { h.fail("The reacher stops the fire"); return; }
         h.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void dustBlindingAndExplosivesAffectTheHolder(GameTestHelper h) {
+        Player player = h.makeMockSurvivalPlayer();
+        player.getInventory().add(stack("cell_sas3", 1));
+        ItemHazards.applyInventory(player);
+        if (!player.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)) { h.fail("A star blaster cell blinds its holder"); return; }
+        Player dusty = h.makeMockSurvivalPlayer();
+        dusty.getInventory().add(stack("powder_coltan_ore", 1));
+        ItemHazards.applyInventory(dusty);
+        if (com.hbm.port.block.gases.GasExposure.getAsbestos(dusty) <= 0) { h.fail("Coltan dust is an asbestos hazard"); return; }
+        Player burning = h.makeMockSurvivalPlayer();
+        burning.setSecondsOnFire(3);
+        burning.getInventory().add(new ItemStack(net.minecraft.world.item.Items.GUNPOWDER, 4));
+        ItemHazards.applyInventory(burning);
+        if (burning.getInventory().contains(new ItemStack(net.minecraft.world.item.Items.GUNPOWDER))) { h.fail("Gunpowder detonates on a burning holder"); return; }
+        if (ItemHazards.level(stack("holotape_damaged", 1), ItemHazards.Kind.DIGAMMA) != 1000F) { h.fail("Damaged holotape is a digamma source"); return; }
+        h.succeed();
+    }
 }
