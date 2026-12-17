@@ -382,6 +382,11 @@ public class Glyphid2GameTests {
         }
 
         BlockPos base = far(level, 16, 250);
+        // Every glyphid of the wave lands at a gaussian offset around the spawner and is dropped if it collides
+        // with terrain, so a wall of stone beside the hive made the wave size depend on the seed: clear the area.
+        for (BlockPos cell : BlockPos.betweenClosed(base.offset(-14, -2, -14), base.offset(14, 8, 14))) {
+            level.setBlock(cell, Blocks.AIR.defaultBlockState(), 2 | 16);
+        }
         // The original spawnMax counts every loaded glyphid; clear the leftovers of the other
         // game tests so this wave starts from an empty hive, like a fresh server would.
         List<Entity> loaded = new ArrayList<>();

@@ -266,6 +266,21 @@ public final class Drone2GameTests {
         });
     }
 
+    /** Every block on the line of sight between the dock point and the requester point, with what the ray hits. */
+    private static String rowAbove(GameTestHelper h, BlockPos dock) {
+        StringBuilder out = new StringBuilder();
+        for (int dx = 0; dx <= 6; dx++) {
+            var state = h.getLevel().getBlockState(dock.offset(dx, 1, 0));
+            out.append(dx).append('=').append(state.isAir() ? "air" : state.toString()).append(' ');
+        }
+        var hit = h.getLevel().clip(new net.minecraft.world.level.ClipContext(Vec3.atCenterOf(dock.above()),
+                Vec3.atCenterOf(dock.above().east(6)), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                net.minecraft.world.level.ClipContext.Fluid.NONE, null));
+        return out + "hit " + hit.getType() + " at " + hit.getBlockPos().toShortString() + " ("
+                + h.getLevel().getBlockState(hit.getBlockPos()) + "), above dock = " + h.getLevel().getBlockState(dock.above())
+                + ", inside = " + h.getLevel().getBlockState(BlockPos.containing(Vec3.atCenterOf(dock.above())));
+    }
+
     @GameTest(template = "empty", batch = "drone2_dispatch", timeoutTicks = 600)
     public static void droneRequesterDispatchEndToEnd(GameTestHelper h) {
         // Everything stays in one chunk: the test ticket does not make a neighbouring chunk tick entities.
@@ -276,8 +291,11 @@ public final class Drone2GameTests {
         removeOtherDroneNodes(h);
         // Links need line of sight, and everything outside the template is terrain.
         BlockPos corner = h.absolutePos(origin);
-        for (BlockPos cell : BlockPos.betweenClosed(corner.offset(-2, -1, -3), corner.offset(9, 9, 3))) {
-            h.getLevel().setBlockAndUpdate(cell, Blocks.AIR.defaultBlockState());
+        // The whole column above is cleared too and without neighbour updates: gravel or sand left overhead falls
+        // into the box and blocks the line of sight, which only happened at some terrain positions.
+        int top = h.getLevel().getMaxBuildHeight();
+        for (BlockPos cell : BlockPos.betweenClosed(corner.offset(-2, -1, -3), new BlockPos(corner.getX() + 9, top - 1, corner.getZ() + 3))) {
+            h.getLevel().setBlock(cell, Blocks.AIR.defaultBlockState(), 2 | 16);
         }
         var dock = placeDock(h, Role.DOCK, origin);
         var provider = placeDock(h, Role.PROVIDER, origin.offset(2, 0, 0));
@@ -294,6 +312,12 @@ public final class Drone2GameTests {
             h.assertTrue(provider.isEmpty(), "provider emptied by dispatch; dock slot 0 = " + dock.getItem(0)
                     + ", request drones nearby = " + h.getLevel().getEntitiesOfClass(EntityRequestDrone.class,
                             new AABB(center).inflate(64)).size()
+                    + ", row above = " + rowAbove(h, center)
+                    + ", same dock = " + (h.getLevel().getBlockEntity(center) == dock) + ", same provider = "
+                    + (h.getLevel().getBlockEntity(provider.getBlockPos()) == provider) + ", fresh dock slot 0 = "
+                    + (h.getLevel().getBlockEntity(center) instanceof DockEntity fresh ? fresh.getItem(0) : "none")
+                    + ", fresh provider empty = " + (h.getLevel().getBlockEntity(provider.getBlockPos()) instanceof DockEntity freshProvider
+                            ? String.valueOf(freshProvider.isEmpty()) : "none")
                     + ", dock removed = " + dock.isRemoved() + " (" + h.getLevel().getBlockState(center) + ")"
                     + ", provider removed = " + provider.isRemoved() + ", requester removed = " + requester.isRemoved()
                     + ", waypoint = " + h.getLevel().getBlockState(waypointPos)

@@ -325,9 +325,18 @@ public class MobGameTests {
     @GameTest(template = "empty", batch = "mobs1")
     public static void parasiteMaggotIsArthropodAndHunts(GameTestHelper helper) {
         platform(helper);
-        EntityParasiteMaggot maggot = helper.spawn(MobRegistration.PARASITE_MAGGOT.get(), CENTER);
+        // A strip seven blocks long: on the 3x3 platform the maggot started next to the player and its random
+        // wandering could end a little further away than it began.
+        for (int x = 1; x <= 9; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR);
+                helper.setBlock(new BlockPos(x, 3, z), Blocks.AIR);
+            }
+        }
+        EntityParasiteMaggot maggot = helper.spawn(MobRegistration.PARASITE_MAGGOT.get(), new BlockPos(8, 2, 2));
         Player prey = helper.makeMockSurvivalPlayer();
-        BlockPos preyPos = helper.absolutePos(new BlockPos(1, 2, 1));
+        BlockPos preyPos = helper.absolutePos(new BlockPos(1, 2, 2));
         prey.setPos(preyPos.getX() + 0.5D, preyPos.getY(), preyPos.getZ() + 0.5D);
         if (maggot.getMobType() != net.minecraft.world.entity.MobType.ARTHROPOD) {
             helper.fail("The parasite maggot is not an arthropod"); return;
