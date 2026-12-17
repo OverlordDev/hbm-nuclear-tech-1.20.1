@@ -1322,7 +1322,7 @@ public class KitsGameTests {
     public static void stillBlockedItemsAndPreciseReasons(GameTestHelper helper) {
         for (String id : new String[]{"t45_kit",
                 "cell_anti_schrabidium", "chlorophyte_pickaxe",
-                "plate_rubber", "diamond_gavel", "lead_gavel", "balefire_and_steel",
+                "plate_rubber", "diamond_gavel", "balefire_and_steel",
                 "canned_conserve", "pipe_lead", "loot_20", "ingot_steel_dusted", "casing_bag", "stamp_book"}) {
             if (BuiltInRegistries.ITEM.getOptional(id(id)).isPresent()) {
                 helper.fail("Still-blocked item unexpectedly registered: hbm:" + id); return;

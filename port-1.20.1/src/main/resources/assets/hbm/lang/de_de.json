@@ -5181,5 +5181,19 @@
   "item.hbm.protection_charm": "Schutzamulett",
   "item.hbm.medal_liquidator": "Liquidatorenmedallie",
   "item.hbm.servo_set": "Servo-Set",
-  "item.hbm.servo_set_desh": "Deshservo-Set"
+  "item.hbm.servo_set_desh": "Deshservo-Set",
+  "item.hbm.wood_gavel": "Hölzerner Richterhammer",
+  "item.hbm.lead_gavel": "Bleierner Richterhammer",
+  "item.hbm.ullapool_caber": "Ullapool'sche Stiel",
+  "item.hbm.memespoon": "§eLuftschlag",
+  "item.hbm.wrench_flipped": "Rohrzange mit Klinge",
+  "item.hbm.stopsign": "Stopschild-Streitaxt",
+  "item.hbm.sopsign": "Sopschild-Streitaxt",
+  "item.hbm.chernobylsign": "Tschernobyl-Warnschild-Streitaxt",
+  "item.hbm.redstone_sword": "Redstoneschwert",
+  "item.hbm.big_sword": "Großes Schwert",
+  "item.hbm.powder_fertilizer": "Industriedünger",
+  "item.hbm.fuse": "Sicherung",
+  "item.hbm.detonator_de": "Totmannladung",
+  "item.hbm.polaroid": "Das Polaroid"
 }

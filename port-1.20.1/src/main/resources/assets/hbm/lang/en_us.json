@@ -5289,5 +5289,19 @@
   "item.hbm.protection_charm": "Charm of Protection",
   "item.hbm.medal_liquidator": "Liquidator Medal",
   "item.hbm.servo_set": "Servo Set",
-  "item.hbm.servo_set_desh": "Desh Servo Set"
+  "item.hbm.servo_set_desh": "Desh Servo Set",
+  "item.hbm.wood_gavel": "Wooden Gavel",
+  "item.hbm.lead_gavel": "Leaden Gavel",
+  "item.hbm.ullapool_caber": "Ullapool Caber",
+  "item.hbm.memespoon": "§eMarket Gardener",
+  "item.hbm.wrench_flipped": "Blade on a Wrench",
+  "item.hbm.stopsign": "Stop Sign Battle Axe",
+  "item.hbm.sopsign": "Sop Sign Battle Axe",
+  "item.hbm.chernobylsign": "Chernobyl Warning Sign Battle Axe",
+  "item.hbm.redstone_sword": "Redstone Sword",
+  "item.hbm.big_sword": "Great Sword",
+  "item.hbm.powder_fertilizer": "Industrial Fertilizer",
+  "item.hbm.fuse": "Fuse",
+  "item.hbm.detonator_de": "Dead Man's Explosive",
+  "item.hbm.polaroid": "The Polaroid"
 }

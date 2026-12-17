@@ -5115,5 +5115,19 @@
   "item.hbm.schrabidium_pickaxe": "Pioche de Schrabidium",
   "item.hbm.schrabidium_axe": "Hache de Schrabidium",
   "item.hbm.schrabidium_shovel": "Pelle de schrabidium",
-  "item.hbm.schrabidium_hoe": "Houe de Schrabidium"
+  "item.hbm.schrabidium_hoe": "Houe de Schrabidium",
+  "item.hbm.wood_gavel": "Wooden Gavel",
+  "item.hbm.lead_gavel": "Leaden Gavel",
+  "item.hbm.ullapool_caber": "Caber Ullapool",
+  "item.hbm.memespoon": "§eMarket Gardener",
+  "item.hbm.wrench_flipped": "Blade on a Wrench",
+  "item.hbm.stopsign": "Stop Sign Battle Axe",
+  "item.hbm.sopsign": "Sop Sign Battle Axe",
+  "item.hbm.chernobylsign": "Chernobyl Warning Sign Battle Axe",
+  "item.hbm.redstone_sword": "Épée de Redstone",
+  "item.hbm.big_sword": "Grande Epee",
+  "item.hbm.powder_fertilizer": "Industrial Fertilizer",
+  "item.hbm.fuse": "Fusible",
+  "item.hbm.detonator_de": "Dead Man's Explosive",
+  "item.hbm.polaroid": "Le Polaroid"
 }

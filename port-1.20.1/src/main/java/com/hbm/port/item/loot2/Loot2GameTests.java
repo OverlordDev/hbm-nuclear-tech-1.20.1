@@ -1123,7 +1123,7 @@ public class Loot2GameTests {
                 "loot_20", "ingot_steel_dusted", "chlorophyte_pickaxe", "plate_rubber",
                 "loot_20", "ingot_steel_dusted", "chlorophyte_pickaxe", "plate_rubber",
                 "cell_anti_schrabidium", "casing_bag", "stamp_book",
-                "diamond_gavel", "lead_gavel",
+                "diamond_gavel",
                 "balefire_and_steel", "canned_conserve", "pipe_lead"}) {
             if (item(id) != Items.AIR) { helper.fail("Blocked item hbm:" + id + " unexpectedly registered"); return; }
         }

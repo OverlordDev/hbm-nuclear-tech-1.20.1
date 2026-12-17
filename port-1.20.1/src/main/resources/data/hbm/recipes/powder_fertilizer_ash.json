@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      {
+        "item": "hbm:ash_wood"
+      },
+      {
+        "item": "hbm:ash_coal"
+      },
+      {
+        "item": "hbm:ash_misc"
+      },
+      {
+        "item": "hbm:ash_fly"
+      },
+      {
+        "item": "hbm:ash_soot"
+      }
+    ],
+    {
+      "item": "hbm:powder_fire"
+    },
+    {
+      "tag": "forge:dusts/saltpeter"
+    },
+    {
+      "tag": "forge:dusts/sulfur"
+    }
+  ],
+  "result": {
+    "item": "hbm:powder_fertilizer",
+    "count": 4
+  }
+}

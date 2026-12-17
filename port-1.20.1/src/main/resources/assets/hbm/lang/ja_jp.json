@@ -5282,5 +5282,19 @@
   "item.hbm.protection_charm": "保護のチャーム",
   "item.hbm.medal_liquidator": "除染作業者のメダル",
   "item.hbm.servo_set": "サーボセット",
-  "item.hbm.servo_set_desh": "デッシュのサーボセット"
+  "item.hbm.servo_set_desh": "デッシュのサーボセット",
+  "item.hbm.wood_gavel": "木のガベル",
+  "item.hbm.lead_gavel": "鉛いっぱいガベル",
+  "item.hbm.ullapool_caber": "ウラプール・ケイバー",
+  "item.hbm.memespoon": "§e市場の庭師",
+  "item.hbm.wrench_flipped": "刃付きレンチ",
+  "item.hbm.stopsign": "ストップ標識バトルアックス",
+  "item.hbm.sopsign": "ソップ標識バトルアックス",
+  "item.hbm.chernobylsign": "戦闘用チェルノブイリ警告標識",
+  "item.hbm.redstone_sword": "レッドストーンの剣",
+  "item.hbm.big_sword": "グレートソード",
+  "item.hbm.powder_fertilizer": "工業用肥料",
+  "item.hbm.fuse": "信管",
+  "item.hbm.detonator_de": "デッドマン爆弾",
+  "item.hbm.polaroid": "ポラロイド"
 }

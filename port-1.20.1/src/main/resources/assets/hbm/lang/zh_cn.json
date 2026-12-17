@@ -5288,5 +5288,19 @@
   "item.hbm.protection_charm": "守护项链",
   "item.hbm.medal_liquidator": "核废土清道夫勋章",
   "item.hbm.servo_set": "伺服装置",
-  "item.hbm.servo_set_desh": "Desh伺服装置"
+  "item.hbm.servo_set_desh": "Desh伺服装置",
+  "item.hbm.wood_gavel": "木槌",
+  "item.hbm.lead_gavel": "铅槌",
+  "item.hbm.ullapool_caber": "阿勒浦长木杆",
+  "item.hbm.memespoon": "§ee花园园丁",
+  "item.hbm.wrench_flipped": "刺刀扳手",
+  "item.hbm.stopsign": "停车标志战斧",
+  "item.hbm.sopsign": "Sop标志战斧",
+  "item.hbm.chernobylsign": "辐射警告标志战斧",
+  "item.hbm.redstone_sword": "红石剑",
+  "item.hbm.big_sword": "大剑",
+  "item.hbm.powder_fertilizer": "工业肥料",
+  "item.hbm.fuse": "保险丝",
+  "item.hbm.detonator_de": "死亡炸弹",
+  "item.hbm.polaroid": "偏光片"
 }

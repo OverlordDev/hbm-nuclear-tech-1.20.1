@@ -5288,5 +5288,19 @@
   "item.hbm.protection_charm": "Оберіг захисту",
   "item.hbm.medal_liquidator": "Відзнака \"За участь у ліквідації наслідків аварії на АЕС\"",
   "item.hbm.servo_set": "Комплект сервоприводів",
-  "item.hbm.servo_set_desh": "Деш комплект сервоприводів"
+  "item.hbm.servo_set_desh": "Деш комплект сервоприводів",
+  "item.hbm.wood_gavel": "Дерев'яний молоток",
+  "item.hbm.lead_gavel": "Свинцевий молот",
+  "item.hbm.ullapool_caber": "Алапульська колода",
+  "item.hbm.memespoon": "§eМагазинний садівник (Маркет Гарденер)",
+  "item.hbm.wrench_flipped": "Лезо на гайковому ключі",
+  "item.hbm.stopsign": "Бойова сокира зі знаку СТОП",
+  "item.hbm.sopsign": "Бойова сокира зі знаку СОП",
+  "item.hbm.chernobylsign": "Бойова сокира з Чорнобильського попереджувального знаку",
+  "item.hbm.redstone_sword": "Редстоун меч",
+  "item.hbm.big_sword": "Великий меч",
+  "item.hbm.powder_fertilizer": "Промислове добриво",
+  "item.hbm.fuse": "Запобіжник",
+  "item.hbm.detonator_de": "Вибухівка мерця",
+  "item.hbm.polaroid": "Полароїд"
 }

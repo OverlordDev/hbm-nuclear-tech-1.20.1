@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:plates/steel"
+    },
+    {
+      "item": "hbm:plate_polymer"
+    },
+    {
+      "tag": "forge:wires/fine/tungsten"
+    }
+  ],
+  "result": {
+    "item": "hbm:fuse",
+    "count": 1
+  }
+}

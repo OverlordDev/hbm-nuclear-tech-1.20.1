@@ -5289,5 +5289,19 @@
   "item.hbm.protection_charm": "Amuleto de Proteção",
   "item.hbm.medal_liquidator": "Medalha de Liquidador",
   "item.hbm.servo_set": "Conjunto de Servos",
-  "item.hbm.servo_set_desh": "Conjunto de Servos de Desh"
+  "item.hbm.servo_set_desh": "Conjunto de Servos de Desh",
+  "item.hbm.wood_gavel": "Martelo de Madeira",
+  "item.hbm.lead_gavel": "Malhete de Chumbo",
+  "item.hbm.ullapool_caber": "Ullapool Caber",
+  "item.hbm.memespoon": "§eJardineiro de Mercado",
+  "item.hbm.wrench_flipped": "Lâmina em uma Chave",
+  "item.hbm.stopsign": "Machado de Batalha de Placa de Pare",
+  "item.hbm.sopsign": "Machado de Batalha do Cartaz SOP",
+  "item.hbm.chernobylsign": "Machado de Batalha com Placa de Aviso de Chernobyl",
+  "item.hbm.redstone_sword": "Espada de Redstone",
+  "item.hbm.big_sword": "Espada Grande",
+  "item.hbm.powder_fertilizer": "Fertilizante Industrial",
+  "item.hbm.fuse": "Pavio",
+  "item.hbm.detonator_de": "Explosivo do Homem Morto",
+  "item.hbm.polaroid": "A Polaroid"
 }

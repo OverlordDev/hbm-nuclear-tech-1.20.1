@@ -5288,5 +5288,19 @@
   "item.hbm.protection_charm": "Талисман защиты",
   "item.hbm.medal_liquidator": "Медаль Ликвидатора",
   "item.hbm.servo_set": "Набор сервоприводов",
-  "item.hbm.servo_set_desh": "Набор деш-сервоприводов"
+  "item.hbm.servo_set_desh": "Набор деш-сервоприводов",
+  "item.hbm.wood_gavel": "Деревянный молоток",
+  "item.hbm.lead_gavel": "Свинцовый молоток",
+  "item.hbm.ullapool_caber": "Аллапульское бревно",
+  "item.hbm.memespoon": "§eЗемлекоп",
+  "item.hbm.wrench_flipped": "Лезвие на гаечном ключе",
+  "item.hbm.stopsign": "Боевой топор из знака СТОП",
+  "item.hbm.sopsign": "Боевой топор из знака С ОП",
+  "item.hbm.chernobylsign": "Боевой топор из Чернобыльского предупреждающего знака",
+  "item.hbm.redstone_sword": "Редстоуновый меч",
+  "item.hbm.big_sword": "Большой меч",
+  "item.hbm.powder_fertilizer": "Промышленное удобрение",
+  "item.hbm.fuse": "Предохранитель",
+  "item.hbm.detonator_de": "Взрывчатка смертника",
+  "item.hbm.polaroid": "Полароид"
 }
