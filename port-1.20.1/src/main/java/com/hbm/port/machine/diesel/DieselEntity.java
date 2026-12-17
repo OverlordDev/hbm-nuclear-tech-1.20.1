@@ -287,7 +287,7 @@ public class DieselEntity extends TileEntityMachinePolluting implements WorldlyC
 
     /** {@code isItemValidForSlot}: slot 0 accepts a container of the current fuel type. */
     @Override public boolean canPlaceItem(int slot, ItemStack stack) {
-        if (slot == SLOT_FUEL_IN) return FluidContainerRegistry.getFluidContent(stack, this.tank.getTankType()) > 0;
+        if (slot == SLOT_FUEL_IN) return com.hbm.port.fluid.container.FluidContainerSlots.canDrain(stack, this.tank.getTankType());
         if (slot == SLOT_BATTERY) return BatterySlots.isBatteryItem(stack);
         return false;
     }

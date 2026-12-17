@@ -104,7 +104,7 @@ public class ZirnoxMenu extends AbstractContainerMenu {
 
         if (index <= ZirnoxEntity.SLOT_FLUID_OUT) {
             if (!this.moveItemStackTo(stack, ZirnoxEntity.SLOT_FLUID_OUT + 1, this.slots.size(), true)) return ItemStack.EMPTY;
-        } else if (FluidContainerRegistry.getFluidContent(stack, HbmFluids.CARBONDIOXIDE) > 0) {
+        } else if (com.hbm.port.fluid.container.FluidContainerSlots.canDrain(stack, HbmFluids.CARBONDIOXIDE)) {
             if (!this.moveItemStackTo(stack, ZirnoxEntity.SLOT_FLUID_IN, ZirnoxEntity.SLOT_FLUID_IN + 1, false)) return ItemStack.EMPTY;
         } else if (stack.getItem() instanceof ZirnoxRodItem) {
             if (!this.moveItemStackTo(stack, 0, ZirnoxEntity.ROD_SLOTS, true)) return ItemStack.EMPTY;

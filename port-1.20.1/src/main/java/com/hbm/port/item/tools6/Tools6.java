@@ -192,10 +192,10 @@ public final class Tools6 {
     /**
      * {@code ItemPipette}: a small fluid container (1000 mB, the laboratory one 50 mB) that keeps its fluid and amount in
      * NBT. Right click while empty changes its capacity (sneak lowers it). The plain pipette fizzles when it takes a
-     * corrosive fluid other than peroxide. The machine slot hookup of the original ({@code IFillableItem}) is not
-     * ported, the siphon is what fills it.
+     * corrosive fluid other than peroxide. It is an {@link com.hbm.port.api.fluid.IFillableItem}, so a pipette in a machine's
+     * fluid slots is filled from or emptied into the tank in place ({@code FluidContainerSlots}); the siphon fills it too.
      */
-    public static final class PipetteItem extends Item {
+    public static final class PipetteItem extends Item implements com.hbm.port.api.fluid.IFillableItem {
         public final String id;
 
         public PipetteItem(String id) {
@@ -243,12 +243,19 @@ public final class Tools6 {
                     && type != com.hbm.port.api.fluid.HbmFluids.PEROXIDE;
         }
 
+        @Override
+        public boolean providesFluid(com.hbm.port.api.fluid.HbmFluid type, ItemStack stack) {
+            return this.getType(stack) == type;
+        }
+
+        @Override
         public boolean acceptsFluid(com.hbm.port.api.fluid.HbmFluid type, ItemStack stack) {
             return (type == this.getType(stack) || this.getFill(stack) == 0)
                     && !type.hasTrait(com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_Amat.class);
         }
 
         /** {@code tryFill}: returns what did not fit. A fizzling fluid destroys the pipette. */
+        @Override
         public int tryFill(com.hbm.port.api.fluid.HbmFluid type, int amount, ItemStack stack) {
             if (!this.acceptsFluid(type, stack)) return amount;
             int toFill = Math.min(this.getCapacity(stack) - this.getFill(stack), amount);
@@ -258,6 +265,7 @@ public final class Tools6 {
         }
 
         /** {@code tryEmpty}: returns what was taken out. */
+        @Override
         public int tryEmpty(com.hbm.port.api.fluid.HbmFluid type, int amount, ItemStack stack) {
             if (this.getType(stack) != type) return 0;
             int toUnload = Math.min(amount, this.getFill(stack));

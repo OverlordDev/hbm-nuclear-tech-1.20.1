@@ -1,6 +1,7 @@
 package com.hbm.port.fluid.container;
 
 import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.IFillableItem;
 import com.hbm.port.fluid.HbmFluidTank;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -24,10 +25,60 @@ import net.minecraft.world.item.ItemStack;
 public final class FluidContainerSlots {
     private FluidContainerSlots() { }
 
-    /** {@code FluidTank.loadTank(in, out, slots)}: drains a filled container into the tank. */
+    /**
+     * {@code FluidTank.loadTank(in, out, slots)}: drains a filled container into the tank. The handlers run in the
+     * original order: the standard containers first, then {@link IFillableItem}s (see {@link #emptyFillable}).
+     */
     public static boolean drainInto(HbmFluidTank tank, List<ItemStack> slots, int in, int out) {
         ItemStack input = slots.get(in);
         if (input.isEmpty()) return false;
+        if (standardDrain(tank, slots, in, out)) return true;
+        return emptyFillable(input, tank);
+    }
+
+    /**
+     * {@code FluidLoaderFillableItem.empty}: the item gives its fluid to the tank in place. Unlike the standard handler
+     * it ignores the tank pressure. Returns whether the tank gained fluid.
+     */
+    private static boolean emptyFillable(ItemStack stack, HbmFluidTank tank) {
+        if (!(stack.getItem() instanceof IFillableItem fillable)) return false;
+        HbmFluid type = tank.getTankType();
+        int before = tank.getFill();
+        if (fillable.providesFluid(type, stack)) {
+            tank.setFill(tank.getFill() + fillable.tryEmpty(type, tank.getMaxFill() - tank.getFill(), stack));
+        }
+        return tank.getFill() > before;
+    }
+
+    /**
+     * {@code FluidLoaderFillableItem.fill}: the tank pours into the item in place (a pressurised tank does not). An item
+     * that destroys itself while filling (a pipette taking acid) leaves its slot empty. Returns whether the tank lost fluid.
+     */
+    private static boolean fillFillable(List<ItemStack> slots, int in, HbmFluidTank tank) {
+        ItemStack stack = slots.get(in);
+        if (tank.getPressure() != 0 || !(stack.getItem() instanceof IFillableItem fillable)) return false;
+        HbmFluid type = tank.getTankType();
+        int before = tank.getFill();
+        if (fillable.acceptsFluid(type, stack)) tank.setFill(fillable.tryFill(type, tank.getFill(), stack));
+        if (stack.isEmpty()) slots.set(in, ItemStack.EMPTY);
+        return tank.getFill() < before;
+    }
+
+    /** Whether the stack can feed {@code type} into a tank: a full standard container or a fillable item holding it. */
+    public static boolean canDrain(ItemStack stack, HbmFluid type) {
+        if (FluidContainerRegistry.getFluidContent(stack, type) > 0) return true;
+        return stack.getItem() instanceof IFillableItem fillable && fillable.providesFluid(type, stack);
+    }
+
+    /** Whether the stack can take {@code type} out of a tank: an empty standard container or a fillable item that accepts it. */
+    public static boolean canFill(ItemStack stack, HbmFluid type) {
+        ItemStack full = FluidContainerRegistry.getFullContainer(stack, type);
+        if (full != null && !full.isEmpty()) return true;
+        return stack.getItem() instanceof IFillableItem fillable && fillable.acceptsFluid(type, stack);
+    }
+
+    private static boolean standardDrain(HbmFluidTank tank, List<ItemStack> slots, int in, int out) {
+        ItemStack input = slots.get(in);
         if (tank.getPressure() != 0) return false;
 
         HbmFluid type = tank.getTankType();
@@ -61,10 +112,16 @@ public final class FluidContainerSlots {
         return false;
     }
 
-    /** {@code FluidTank.unloadTank(in, out, slots)}: fills an empty container from the tank. */
+    /** {@code FluidTank.unloadTank(in, out, slots)}: fills an empty container from the tank, then tries fillable items. */
     public static boolean fillFrom(HbmFluidTank tank, List<ItemStack> slots, int in, int out) {
         ItemStack input = slots.get(in);
         if (input.isEmpty()) return false;
+        if (standardFill(tank, slots, in, out)) return true;
+        return fillFillable(slots, in, tank);
+    }
+
+    private static boolean standardFill(HbmFluidTank tank, List<ItemStack> slots, int in, int out) {
+        ItemStack input = slots.get(in);
         if (tank.getPressure() != 0) return false;
 
         HbmFluid type = tank.getTankType();

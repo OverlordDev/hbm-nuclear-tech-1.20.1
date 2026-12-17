@@ -119,7 +119,7 @@ public class SilexMenu extends AbstractContainerMenu {
             if (!this.moveItemStackTo(stack, 11, this.slots.size(), true)) return ItemStack.EMPTY;
         } else if (stack.getItem() instanceof ItemFluidIdentifier) {
             if (!this.moveItemStackTo(stack, SilexEntity.SLOT_FLUID, SilexEntity.SLOT_FLUID + 1, false)) return ItemStack.EMPTY;
-        } else if (FluidContainerRegistry.getFluidContent(stack, this.tankType()) > 0) {
+        } else if (com.hbm.port.fluid.container.FluidContainerSlots.canDrain(stack, this.tankType())) {
             if (!this.moveItemStackTo(stack, SilexEntity.SLOT_CONTAINER_IN, SilexEntity.SLOT_CONTAINER_IN + 1, false)) return ItemStack.EMPTY;
         } else if (!this.moveItemStackTo(stack, SilexEntity.SLOT_INPUT, SilexEntity.SLOT_INPUT + 1, false)) {
             return ItemStack.EMPTY;

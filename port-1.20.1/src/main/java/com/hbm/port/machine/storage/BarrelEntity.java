@@ -182,6 +182,10 @@ public class BarrelEntity extends BlockEntity implements WorldlyContainer, MenuP
     @Override public int[] getSlotsForFace(Direction side) { return new int[]{2, 3, 4, 5}; }
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
         HbmFluid type = tank.getTankType();
+        if (stack.getItem() instanceof com.hbm.port.api.fluid.IFillableItem fillable) {
+            if (slot == 4) return fillable.acceptsFluid(type, stack);
+            return slot == 2 && fillable.providesFluid(type, stack);
+        }
         if (slot == 4) {
             ItemStack full = FluidContainerRegistry.getFullContainer(stack, type);
             return full != null && FluidContainerRegistry.getFluidContent(full, type) <= tank.getMaxFill();
