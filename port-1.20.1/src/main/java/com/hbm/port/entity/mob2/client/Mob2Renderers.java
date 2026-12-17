@@ -479,8 +479,9 @@ final class RenderBomber extends EntityRenderer<EntityBomber> {
             poses.mulPose(Axis.YP.rotationDegrees(-90.0F));
             if (this.dornier == null) this.dornier = Mob2ObjMesh.load("models/dornier.obj");
         }
+        // The 1.7.10 renderer ignored the texture alpha; the atlas has transparent texels that hold real colour.
         Mob2ObjMesh mesh = big ? this.b29 : this.dornier;
-        mesh.drawAll(poses.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(this.getTextureLocation(entity))),
+        mesh.drawAll(poses.last(), buffers.getBuffer(RenderType.entitySolid(this.getTextureLocation(entity))),
                 light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
         poses.popPose();
         super.render(entity, yaw, partial, poses, buffers, light);
