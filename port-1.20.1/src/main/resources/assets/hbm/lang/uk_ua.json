@@ -5389,5 +5389,7 @@
   "item.hbm.meltdown_tool": "Аплікатор миттєвого розплавлення Дятлова",
   "item.hbm.reactor_sensor": "Дистанційний датчик реактора",
   "item.hbm.weaponized_starblaster_cell": "§cЕнергетичний елемент Зоряного бластера§r",
-  "item.hbm.reacher": "Вольфрамовий ухват"
+  "item.hbm.reacher": "Вольфрамовий ухват",
+  "trait.radioactive": "Радіоактивний",
+  "trait.hot": "Пірофорний / Гарячий"
 }

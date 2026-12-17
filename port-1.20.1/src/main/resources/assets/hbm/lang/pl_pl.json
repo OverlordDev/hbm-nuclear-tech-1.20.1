@@ -5369,5 +5369,7 @@
   "item.hbm.meltdown_tool": "Dyatlov Instant Meltdown Applicator",
   "item.hbm.reactor_sensor": "Reactor Remote Sensor",
   "item.hbm.weaponized_starblaster_cell": "§cRigged Star Blaster Energy Cell§r",
-  "item.hbm.reacher": "Tungsten Reacher"
+  "item.hbm.reacher": "Tungsten Reacher",
+  "trait.radioactive": "Radioactive",
+  "trait.hot": "Pyrophoric / Hot"
 }

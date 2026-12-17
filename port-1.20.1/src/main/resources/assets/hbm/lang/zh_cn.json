@@ -5389,5 +5389,7 @@
   "item.hbm.meltdown_tool": "达洛夫快速熔毁装置",
   "item.hbm.reactor_sensor": "反应堆遥感器",
   "item.hbm.weaponized_starblaster_cell": "§c星际爆能电池§r",
-  "item.hbm.reacher": "钨长臂夹"
+  "item.hbm.reacher": "钨长臂夹",
+  "trait.radioactive": "放射性",
+  "trait.hot": "自燃/高温"
 }

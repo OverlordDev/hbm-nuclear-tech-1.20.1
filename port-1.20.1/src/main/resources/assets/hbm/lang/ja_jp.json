@@ -5383,5 +5383,7 @@
   "item.hbm.meltdown_tool": "ディアトロフ作簡単お手軽炉心融解キット",
   "item.hbm.reactor_sensor": "原子炉遠隔センサー",
   "item.hbm.weaponized_starblaster_cell": "§cリグド・スターブラスター・エネルギーセル§r",
-  "item.hbm.reacher": "タングステンのリーチャー"
+  "item.hbm.reacher": "タングステンのリーチャー",
+  "trait.radioactive": "放射性",
+  "trait.hot": "自然発火性／高温"
 }

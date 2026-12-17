@@ -5282,5 +5282,7 @@
   "item.hbm.meltdown_tool": "Djatlow Sofortiger Kernschmelzeinduzierer",
   "item.hbm.reactor_sensor": "Reaktor-Fernsensor",
   "item.hbm.weaponized_starblaster_cell": "§cManipulierte Sternenblaster-Energiezelle§r",
-  "item.hbm.reacher": "Wolfram-Greifzange"
+  "item.hbm.reacher": "Wolfram-Greifzange",
+  "trait.radioactive": "Radioaktiv",
+  "trait.hot": "Pyrophorisch / Heiß"
 }

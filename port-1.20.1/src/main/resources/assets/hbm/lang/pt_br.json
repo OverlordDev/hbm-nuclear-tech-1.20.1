@@ -5390,5 +5390,7 @@
   "item.hbm.meltdown_tool": "Aplicador Instantâneo de Derretimento Dyatlov",
   "item.hbm.reactor_sensor": "Sensor Remoto de Reator",
   "item.hbm.weaponized_starblaster_cell": "§cCélula de Energia do Star Blaster Adulterada§r",
-  "item.hbm.reacher": "Alcançador de Tungstênio"
+  "item.hbm.reacher": "Alcançador de Tungstênio",
+  "trait.radioactive": "Radioativo",
+  "trait.hot": "Pirofórico / Quente"
 }
