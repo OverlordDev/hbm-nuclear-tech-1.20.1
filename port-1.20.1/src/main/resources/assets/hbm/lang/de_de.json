@@ -5242,5 +5242,14 @@
   "item.hbm.bomb_caller_boxcar": "Luftschlag Zielmarker",
   "item.hbm.bomb_caller_cloud": "Luftschlag Zielmarker",
   "item.hbm.rbmk_lid": "RBMK-Abdeckplatte",
-  "item.hbm.rbmk_lid_glass": "RBMK-Glasabdeckplatte"
+  "item.hbm.rbmk_lid_glass": "RBMK-Glasabdeckplatte",
+  "item.hbm.designator_arty_range": "Weitstrecken Artilleriefernbedienung",
+  "item.hbm.siphon": "Siphon",
+  "item.hbm.pipette": "Pipette",
+  "item.hbm.pipette_boron": "Boron Pipette",
+  "item.hbm.pipette_laboratory": "Laboratory Grade Pipette",
+  "desc.item.pipette.corrosive": "Can handle corrosive liquids.",
+  "desc.item.pipette.laboratory": "Now with 50x more precision!",
+  "desc.item.pipette.noCorrosive": "§eCannot handle corrosive liquids.",
+  "desc.item.pipette.noEmpty": "§ePipette not empty!"
 }

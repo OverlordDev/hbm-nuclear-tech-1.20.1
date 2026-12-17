@@ -5350,5 +5350,14 @@
   "item.hbm.bomb_caller_boxcar": "Designador de Ataque Aéreo",
   "item.hbm.bomb_caller_cloud": "Designador de Ataque Aéreo",
   "item.hbm.rbmk_lid": "Painel de Cobertura RBMK",
-  "item.hbm.rbmk_lid_glass": "Painel de Cobertura de Vidro RBMK"
+  "item.hbm.rbmk_lid_glass": "Painel de Cobertura de Vidro RBMK",
+  "item.hbm.designator_arty_range": "Controle Remoto de Artilharia de Longo Alcance",
+  "item.hbm.siphon": "Sifão",
+  "item.hbm.pipette": "Pipeta",
+  "item.hbm.pipette_boron": "Pipeta de Boro",
+  "item.hbm.pipette_laboratory": "Pipeta de Grau Laboratorial",
+  "desc.item.pipette.corrosive": "Pode manipular líquidos corrosivos.",
+  "desc.item.pipette.laboratory": "Agora com 50x mais precisão!",
+  "desc.item.pipette.noCorrosive": "§eNão pode manipular líquidos corrosivos.",
+  "desc.item.pipette.noEmpty": "§eA pipeta não está vazia!"
 }

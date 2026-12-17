@@ -1,0 +1,15 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "hbm:item/pipette_laboratory",
+    "layer1": "hbm:item/pipette_laboratory_overlay"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "hbm:filled": 0
+      },
+      "model": "hbm:item/pipette_laboratory_empty_state"
+    }
+  ]
+}

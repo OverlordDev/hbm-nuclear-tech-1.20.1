@@ -5350,5 +5350,14 @@
   "item.hbm.bomb_caller_boxcar": "Airstrike Designator",
   "item.hbm.bomb_caller_cloud": "Airstrike Designator",
   "item.hbm.rbmk_lid": "RBMK Cover Panel",
-  "item.hbm.rbmk_lid_glass": "RBMK Glass Cover Panel"
+  "item.hbm.rbmk_lid_glass": "RBMK Glass Cover Panel",
+  "item.hbm.designator_arty_range": "Long Range Artillery Remote",
+  "item.hbm.siphon": "Siphon",
+  "item.hbm.pipette": "Pipette",
+  "item.hbm.pipette_boron": "Boron Pipette",
+  "item.hbm.pipette_laboratory": "Laboratory Grade Pipette",
+  "desc.item.pipette.corrosive": "Can handle corrosive liquids.",
+  "desc.item.pipette.laboratory": "Now with 50x more precision!",
+  "desc.item.pipette.noCorrosive": "§eCannot handle corrosive liquids.",
+  "desc.item.pipette.noEmpty": "§ePipette not empty!"
 }

@@ -5349,5 +5349,14 @@
   "item.hbm.bomb_caller_boxcar": "Позначник авіаудару",
   "item.hbm.bomb_caller_cloud": "Позначник авіаудару",
   "item.hbm.rbmk_lid": "Покриваюча панель РБМК",
-  "item.hbm.rbmk_lid_glass": "Скляна покриваюча панель РБМК"
+  "item.hbm.rbmk_lid_glass": "Скляна покриваюча панель РБМК",
+  "item.hbm.designator_arty_range": "Дистанційний навідник артилерії великої дальності",
+  "item.hbm.siphon": "Сифон",
+  "item.hbm.pipette": "Піпетка",
+  "item.hbm.pipette_boron": "Борна піпетка",
+  "item.hbm.pipette_laboratory": "Піпетка лабораторного класу",
+  "desc.item.pipette.corrosive": "Може впоратися з корозійними рідинами.",
+  "desc.item.pipette.laboratory": "Тепер із 50-кратною точністю!",
+  "desc.item.pipette.noCorrosive": "§eНе може впоратися з корозійними рідинами.",
+  "desc.item.pipette.noEmpty": "§eПіпетка не порожня!"
 }

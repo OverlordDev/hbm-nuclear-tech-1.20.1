@@ -5349,5 +5349,14 @@
   "item.hbm.bomb_caller_boxcar": "空袭指示器",
   "item.hbm.bomb_caller_cloud": "空袭指示器",
   "item.hbm.rbmk_lid": "RBMK反应堆覆盖层",
-  "item.hbm.rbmk_lid_glass": "RBMK反应堆玻璃覆盖层"
+  "item.hbm.rbmk_lid_glass": "RBMK反应堆玻璃覆盖层",
+  "item.hbm.designator_arty_range": "远程火炮遥控器",
+  "item.hbm.siphon": "虹吸管",
+  "item.hbm.pipette": "移液管",
+  "item.hbm.pipette_boron": "硼玻璃移液管",
+  "item.hbm.pipette_laboratory": "移液器",
+  "desc.item.pipette.corrosive": "可处理腐蚀性液体。",
+  "desc.item.pipette.laboratory": "现在精度提高了50倍！",
+  "desc.item.pipette.noCorrosive": "§e无法处理腐蚀性液体。",
+  "desc.item.pipette.noEmpty": "§e移液管未排空"
 }

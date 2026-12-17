@@ -5349,5 +5349,14 @@
   "item.hbm.bomb_caller_boxcar": "Устройство для обозначения авиаудара",
   "item.hbm.bomb_caller_cloud": "Устройство для обозначения авиаудара",
   "item.hbm.rbmk_lid": "Покрывающая панель РБМК",
-  "item.hbm.rbmk_lid_glass": "Стеклянная покрывающая панель РБМК"
+  "item.hbm.rbmk_lid_glass": "Стеклянная покрывающая панель РБМК",
+  "item.hbm.designator_arty_range": "Артиллерийский целеуказатель",
+  "item.hbm.siphon": "Сифон",
+  "item.hbm.pipette": "Пипетка",
+  "item.hbm.pipette_boron": "Борная пипетка",
+  "item.hbm.pipette_laboratory": "Лабораторная пипетка",
+  "desc.item.pipette.corrosive": "Может работать с коррозийными жидкостями.",
+  "desc.item.pipette.laboratory": "Теперь с 50-кратной точностью!",
+  "desc.item.pipette.noCorrosive": "§eНе может работать с коррозийными жидкостями.",
+  "desc.item.pipette.noEmpty": "§eПипетка не пуста!"
 }
