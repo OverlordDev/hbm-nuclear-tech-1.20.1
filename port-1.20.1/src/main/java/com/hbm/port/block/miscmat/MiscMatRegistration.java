@@ -79,6 +79,10 @@ public final class MiscMatRegistration {
     public static final RegistryObject<Block> TAINT_BARREL = add("taint_barrel", () -> new MiscBarrel(MiscBarrel.Kind.TAINT));
     public static final RegistryObject<Block> VITRIFIED_BARREL = add("vitrified_barrel", () -> new MiscBarrel(MiscBarrel.Kind.VITRIFIED));
 
+    public static final RegistryObject<Block> RED_BARREL = add("red_barrel", () -> new MiscBarrel(MiscBarrel.Kind.RED));
+    public static final RegistryObject<Block> PINK_BARREL = add("pink_barrel", () -> new MiscBarrel(MiscBarrel.Kind.PINK));
+    public static final RegistryObject<Block> YELLOW_BARREL = add("yellow_barrel", () -> new MiscBarrel(MiscBarrel.Kind.YELLOW));
+
     private static boolean registered;
 
     private MiscMatRegistration() { }
@@ -94,7 +98,7 @@ public final class MiscMatRegistration {
             case "block_scrap" -> new BlockItem(block.get(), new Item.Properties()) {
                 @Override public int getBurnTime(ItemStack stack, @Nullable RecipeType<?> type) { return 400; }
             };
-            case "lox_barrel", "taint_barrel" -> new BlockItem(block.get(), new Item.Properties()) {
+            case "lox_barrel", "taint_barrel", "red_barrel", "pink_barrel" -> new BlockItem(block.get(), new Item.Properties()) {
                 @Override public void appendHoverText(ItemStack stack, @Nullable net.minecraft.world.level.Level level,
                         List<Component> tooltip, TooltipFlag flag) {
                     tooltip.add(Component.literal("Static fluid barrel"));
@@ -129,7 +133,13 @@ public final class MiscMatRegistration {
 
     /** {@code FluidContainerRegistry}: the LOX barrel is the full container for 10,000 mB OXYGEN, tank_steel the empty one. */
     private static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> FluidContainerRegistry.register(new FluidContainer(
-                new ItemStack(LOX_BARREL.get()), new ItemStack(Components.TANK_STEEL.get()), HbmFluids.OXYGEN, 10000)));
+        event.enqueueWork(() -> {
+            FluidContainerRegistry.register(new FluidContainer(
+                    new ItemStack(LOX_BARREL.get()), new ItemStack(Components.TANK_STEEL.get()), HbmFluids.OXYGEN, 10000));
+            FluidContainerRegistry.register(new FluidContainer(
+                    new ItemStack(RED_BARREL.get()), new ItemStack(Components.TANK_STEEL.get()), HbmFluids.DIESEL, 10000));
+            FluidContainerRegistry.register(new FluidContainer(
+                    new ItemStack(PINK_BARREL.get()), new ItemStack(Components.TANK_STEEL.get()), HbmFluids.KEROSENE, 10000));
+        });
     }
 }

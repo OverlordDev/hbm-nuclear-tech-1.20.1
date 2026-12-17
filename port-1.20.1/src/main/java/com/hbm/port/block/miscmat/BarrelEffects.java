@@ -62,7 +62,8 @@ final class BarrelEffects {
                     }
                 }
             }
-            case VITRIFIED -> {
+            case RED, PINK -> level.explode(source, x, y, z, 2.5F, true, Level.ExplosionInteraction.TNT);
+            case VITRIFIED, YELLOW -> {
                 if (random.nextInt(3) == 0) {
                     level.setBlockAndUpdate(new BlockPos(ix, iy, iz),
                             Fluids3Registration.Kind.TOXIC.block.get().defaultBlockState());

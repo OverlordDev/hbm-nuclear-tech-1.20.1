@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "hbm:models/blocks/fan.obj",
+  "flip_v": true,
+  "automatic_culling": false,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "hbm:block/fan"
+  },
+  "mtl_override": "hbm:models/blocks/fan.mtl"
+}

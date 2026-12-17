@@ -413,7 +413,7 @@ public final class Jungle2GameTests {
         Item aberratorGun = item("gun_aberrator");
         h.assertTrue(aberratorGun != null && aberratorGun != Items.AIR, "aberrator gun item is ported");
         Block spikesBlock = block("spikes");
-        h.assertTrue(spikesBlock == null || spikesBlock == Blocks.AIR, "spikes block still blocked");
+        h.assertTrue(spikesBlock != null && spikesBlock != Blocks.AIR, "spikes block is ported by the misc5 slice");
         h.succeed();
     }
 }

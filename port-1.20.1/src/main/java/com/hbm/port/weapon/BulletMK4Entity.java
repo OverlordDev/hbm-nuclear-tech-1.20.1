@@ -470,21 +470,22 @@ public class BulletMK4Entity extends Projectile {
             }
             case FIREEXT_WATER -> {
                 if (!this.level().isClientSide) {
-                    BlockPos origin = hit.getBlockPos();
-                    for (int dx = -1; dx <= 1; dx++) for (int dy = -1; dy <= 1; dy++) for (int dz = -1; dz <= 1; dz++) {
-                        BlockPos p = origin.offset(dx, dy, dz);
-                        BlockState s = this.level().getBlockState(p);
-                        if (s.is(net.minecraft.world.level.block.Blocks.FIRE)
-                                || s.is(net.minecraft.world.level.block.Blocks.SOUL_FIRE)) {
-                            this.level().removeBlock(p, false);
-                        }
-                    }
+                    com.hbm.port.block.stones.Extinguishers.water(this.level(), hit.getBlockPos(), this.getX(), this.getY(), this.getZ());
                 }
                 this.discard();
                 return;
             }
-            case FIREEXT_FOAM, FIREEXT_SAND -> {
-                /* Foam/sand layer placement and IRepairable block entities are unported. */
+            case FIREEXT_FOAM -> {
+                if (!this.level().isClientSide) {
+                    com.hbm.port.block.stones.Extinguishers.foam(this.level(), hit.getBlockPos(), hit.getDirection(), this.getX(), this.getY(), this.getZ());
+                }
+                this.discard();
+                return;
+            }
+            case FIREEXT_SAND -> {
+                if (!this.level().isClientSide) {
+                    com.hbm.port.block.stones.Extinguishers.sand(this.level(), hit.getBlockPos(), hit.getDirection(), this.getX(), this.getY(), this.getZ());
+                }
                 this.discard();
                 return;
             }

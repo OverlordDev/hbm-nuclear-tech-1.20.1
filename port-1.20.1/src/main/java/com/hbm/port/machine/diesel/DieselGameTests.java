@@ -84,8 +84,8 @@ public class DieselGameTests {
             helper.fail("DIESEL does not carry the P_FUEL pollution maps"); return;
         }
         List<FluidContainer> containers = FluidContainerRegistry.getContainers(HbmFluids.DIESEL);
-        if (containers.size() != 4) {
-            helper.fail("DIESEL should have tank, lead tank, barrel and canister containers, found " + containers.size()); return;
+        if (containers.size() != 5) {
+            helper.fail("DIESEL should have tank, lead tank, barrel, canister and red barrel containers, found " + containers.size()); return;
         }
         ItemStack canister = FluidContainerItem.create(ContainerRegistration.FLUID_CANISTER_FULL, HbmFluids.DIESEL);
         if (FluidContainerRegistry.getFluid(canister) != HbmFluids.DIESEL

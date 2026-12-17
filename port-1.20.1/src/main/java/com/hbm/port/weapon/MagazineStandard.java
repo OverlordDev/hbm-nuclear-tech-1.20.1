@@ -1,5 +1,8 @@
 package com.hbm.port.weapon;
 
+import com.hbm.port.item.ammobag.AmmoBags;
+import com.hbm.port.item.ammobag.BagInventory;
+
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.world.entity.player.Inventory;
@@ -15,8 +18,9 @@ import net.minecraft.world.item.ItemStack;
  * <p>The full variant loads as many rounds as one reload action can fit, the single variant loads
  * one item per reload cycle. Each ammo item contributes the bullet config's original
  * {@code ammoReloadCount} rounds (1 for every conventional round, 500 for the flamethrower fuels,
- * so one fuel item fills the whole tank). The ammo bag, infinite ammo bag, casing bag, Trenchmaster
- * no-consume chance and the casing eject of the original are not ported.</p>
+ * so one fuel item fills the whole tank). Ammo bags count as inventory (a reload takes rounds out of them, the
+ * infinite one never runs dry) and a casing bag in the inventory collects casings. The Trenchmaster no-consume chance
+ * and the casing eject particles of the original are not ported.</p>
  */
 public class MagazineStandard implements IMagazine {
     public static final String KEY_MAG_COUNT = "magcount";
@@ -80,7 +84,7 @@ public class MagazineStandard implements IMagazine {
     public boolean canReload(ItemStack stack, Inventory inventory) {
         if (getAmount(stack, inventory) >= capacity) return false;
         if (inventory == null) return true;
-        return findAmmoSlot(stack, inventory) >= 0;
+        return findAmmoSource(stack, inventory) != null;
     }
 
     @Override
@@ -100,21 +104,26 @@ public class MagazineStandard implements IMagazine {
         }
     }
 
-    /** Loads one ammo item, adding the config's original {@code ammoReloadCount} rounds. */
+    /** Loads one ammo item, adding the config's original {@code ammoReloadCount} rounds. Ammo bags count as inventory. */
     protected boolean loadOneItem(ItemStack stack, Inventory inventory) {
-        int slot = findAmmoSlot(stack, inventory);
-        if (slot < 0) return false;
+        AmmoSource source = findAmmoSource(stack, inventory);
+        if (source == null) return false;
+        ItemStack held = inventory.items.get(source.slot());
+        BagInventory bag = source.bagSlot() < 0 ? null : AmmoBags.ammo(held);
+        ItemStack ammo = bag == null ? held : bag.getItem(source.bagSlot());
         int amount = getAmount(stack, inventory);
-        BulletConfig config = amount == 0 ? findConfigInSlot(inventory.getItem(slot)) : getType(stack, inventory);
+        BulletConfig config = amount == 0 ? findConfigInSlot(ammo) : getType(stack, inventory);
         if (config == null) return false;
         if (amount == 0) setType(stack, config);
         setAmount(stack, Math.min(capacity, amount + Math.max(1, config.ammoReloadCount)));
-        inventory.removeItem(slot, 1);
+        if (bag == null) inventory.removeItem(source.slot(), 1);
+        else if (!AmmoBags.isInfinite(held)) bag.removeItem(source.bagSlot(), 1);
         return true;
     }
 
     @Override
     public void useUpAmmo(ItemStack stack, Inventory inventory, int amount) {
+        AmmoBags.handleCasings(inventory, getType(stack, inventory), amount);
         setAmount(stack, getAmount(stack, inventory) - amount);
     }
 
@@ -134,6 +143,30 @@ public class MagazineStandard implements IMagazine {
             if (config != null && (!empty ? config == current : acceptedBullets.contains(config))) return i;
         }
         return -1;
+    }
+
+    /** Where a loadable round sits: a main inventory slot, or a slot inside the ammo bag held in that main slot. */
+    protected record AmmoSource(int slot, int bagSlot) { }
+
+    /** The first loadable round, scanning the main inventory in order and looking into every ammo bag on the way. */
+    protected AmmoSource findAmmoSource(ItemStack stack, Inventory inventory) {
+        if (inventory == null) return null;
+        boolean empty = getAmount(stack, inventory) == 0;
+        BulletConfig current = empty ? null : getType(stack, inventory);
+        for (int i = 0; i < inventory.items.size(); i++) {
+            ItemStack slot = inventory.items.get(i);
+            if (slot.isEmpty()) continue;
+            BulletConfig config = findConfigInSlot(slot);
+            if (config != null && (!empty ? config == current : acceptedBullets.contains(config))) return new AmmoSource(i, -1);
+            if (AmmoBags.isAmmoBag(slot)) {
+                BagInventory bag = AmmoBags.ammo(slot);
+                for (int j = 0; j < bag.getContainerSize(); j++) {
+                    BulletConfig inBag = findConfigInSlot(bag.getItem(j));
+                    if (inBag != null && (!empty ? inBag == current : acceptedBullets.contains(inBag))) return new AmmoSource(i, j);
+                }
+            }
+        }
+        return null;
     }
 
     protected BulletConfig findConfigInSlot(ItemStack stack) {

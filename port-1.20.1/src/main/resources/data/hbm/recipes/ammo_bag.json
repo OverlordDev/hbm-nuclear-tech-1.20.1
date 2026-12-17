@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "LLL",
+    "MGM",
+    "LLL"
+  ],
+  "key": {
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "G": {
+      "item": "hbm:plate_weaponsteel"
+    },
+    "M": {
+      "item": "hbm:weaponsteel_mechanism"
+    }
+  },
+  "result": {
+    "item": "hbm:ammo_bag",
+    "count": 1
+  }
+}

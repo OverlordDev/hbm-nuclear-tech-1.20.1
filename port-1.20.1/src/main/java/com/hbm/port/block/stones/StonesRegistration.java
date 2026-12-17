@@ -41,6 +41,8 @@ public final class StonesRegistration {
         }
         for (String suffix : List.of("", "_lead", "_uranium", "_polonium", "_quartz")) add("sand_mix" + suffix, MixedSand::new);
         add("sand_boron_layer", BoronLayer::new);
+        add("foam_layer", FoamLayer::new);
+        add("block_foam", () -> new Block(net.minecraft.world.level.block.state.BlockBehaviour.Properties.of().strength(0.5F, 0F).sound(SoundType.SNOW)));
         for (String id : List.of("chunk_malachite", "item_secret_selenium_steel", "item_secret_controller", "item_secret_canister")) {
             ITEMS.register(id, () -> new Item(new Item.Properties()));
         }

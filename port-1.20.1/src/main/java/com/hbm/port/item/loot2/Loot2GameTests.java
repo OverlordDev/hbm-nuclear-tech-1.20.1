@@ -1122,7 +1122,7 @@ public class Loot2GameTests {
         for (String id : new String[]{
                 "loot_20", "chlorophyte_pickaxe", "plate_rubber",
                 "loot_20", "chlorophyte_pickaxe", "plate_rubber",
-                "cell_anti_schrabidium", "casing_bag", "stamp_book",
+                "cell_anti_schrabidium", "stamp_book",
                 "diamond_gavel",
                 "balefire_and_steel", "canned_conserve", "pipe_lead"}) {
             if (item(id) != Items.AIR) { helper.fail("Blocked item hbm:" + id + " unexpectedly registered"); return; }

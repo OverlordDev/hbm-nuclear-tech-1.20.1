@@ -52,6 +52,7 @@ public final class MatBlocks2Registration {
         add("tritium", () -> new RotatedPillarBlock(BlockBehaviour.Properties.of().strength(3, 2).sound(SoundType.GLASS)));
         add("white_phosphorus", () -> new HazardBlock(stone(5, 10)));
         add("yellowcake", FallingHazard::new);
+        add("fallout", FallingHazard::new);
     }
 
     private MatBlocks2Registration() { }

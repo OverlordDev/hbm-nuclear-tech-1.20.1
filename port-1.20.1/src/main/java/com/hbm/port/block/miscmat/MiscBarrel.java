@@ -27,7 +27,8 @@ import net.minecraft.world.level.Explosion;
  */
 final class MiscBarrel extends Block {
     enum Kind {
-        LOX("lox_barrel"), TAINT("taint_barrel"), VITRIFIED("vitrified_barrel");
+        LOX("lox_barrel"), TAINT("taint_barrel"), VITRIFIED("vitrified_barrel"),
+        RED("red_barrel"), PINK("pink_barrel"), YELLOW("yellow_barrel");
 
         final String id;
 
@@ -54,11 +55,44 @@ final class MiscBarrel extends Block {
         return SHAPE;
     }
 
+    private boolean radioactive() {
+        return kind == Kind.VITRIFIED || kind == Kind.YELLOW;
+    }
+
+    /** {@code RedBarrel(mat, true)}: red and pink barrels burn, flammability 15 and fire spread 2. */
+    private boolean flammable() {
+        return kind == Kind.RED || kind == Kind.PINK;
+    }
+
+    @Override
+    public int getFlammability(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.core.Direction face) {
+        return flammable() ? 15 : 0;
+    }
+
+    @Override
+    public int getFireSpreadSpeed(BlockState state, net.minecraft.world.level.BlockGetter level, BlockPos pos, net.minecraft.core.Direction face) {
+        return flammable() ? 2 : 0;
+    }
+
+    /** {@code BlockDetonatable.onNeighborBlockChange}: a flammable barrel next to fire goes off. */
+    @Override
+    public void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, BlockPos from, boolean moving) {
+        super.neighborChanged(state, level, pos, block, from, moving);
+        if (level.isClientSide || !flammable()) return;
+        for (net.minecraft.core.Direction dir : net.minecraft.core.Direction.values()) {
+            if (level.getBlockState(pos.relative(dir)).is(net.minecraft.world.level.block.Blocks.FIRE)) {
+                level.removeBlock(pos, false);
+                this.wasExploded(level, pos, null);
+                return;
+            }
+        }
+    }
+
     /** {@code YellowBarrel.onBlockAdded}: schedule the 20-tick radiation update. */
     @Override
     public void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
         super.onPlace(state, level, pos, old, moving);
-        if (!level.isClientSide && kind == Kind.VITRIFIED && !old.is(this)) {
+        if (!level.isClientSide && this.radioactive() && !old.is(this)) {
             level.scheduleTick(pos, this, 20);
         }
     }
@@ -66,15 +100,15 @@ final class MiscBarrel extends Block {
     /** {@code YellowBarrel.updateTick}: 0.5 radiation for vitrified_barrel, then reschedule in 20 ticks. */
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (kind != Kind.VITRIFIED) return;
-        RadiationData.increment(level, pos.getX(), pos.getY(), pos.getZ(), 0.5F);
+        if (!this.radioactive()) return;
+        RadiationData.increment(level, pos.getX(), pos.getY(), pos.getZ(), kind == Kind.YELLOW ? 5.0F : 0.5F);
         level.scheduleTick(pos, this, 20);
     }
 
     /** {@code YellowBarrel.randomDisplayTick}: one townaura particle (port: mycelium) above the drum. */
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (kind != Kind.VITRIFIED) return;
+        if (!this.radioactive()) return;
         level.addParticle(ParticleTypes.MYCELIUM, pos.getX() + random.nextFloat() * 0.5F + 0.25F,
                 pos.getY() + 1.1F, pos.getZ() + random.nextFloat() * 0.5F + 0.25F, 0D, 0D, 0D);
     }

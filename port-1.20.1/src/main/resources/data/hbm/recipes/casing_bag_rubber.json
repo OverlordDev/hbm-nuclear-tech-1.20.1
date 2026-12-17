@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " L ",
+    "LGL",
+    " L "
+  ],
+  "key": {
+    "L": {
+      "tag": "hbm:any_rubber_ingot"
+    },
+    "G": {
+      "item": "hbm:plate_gunmetal"
+    }
+  },
+  "result": {
+    "item": "hbm:casing_bag",
+    "count": 1
+  }
+}

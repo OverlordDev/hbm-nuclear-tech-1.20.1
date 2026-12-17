@@ -198,7 +198,7 @@ public final class MatBlocks2GameTests {
             if (recipe.getIngredients().size() != (pack ? 9 : 1)
                     || recipe.getResultItem(h.getLevel().registryAccess()).getCount() != (pack ? 1 : 9)) h.fail(recipe.getId().toString());
         }
-        if (count != 24) h.fail("Expected 24 material recipes, got " + count);
+        if (count != 26) h.fail("Expected 26 material recipes, got " + count);
         h.succeed();
     }
 }

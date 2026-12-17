@@ -732,7 +732,7 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilStillBlockedRowsStayAbsent(GameTestHelper helper) {
-        for (String absent : new String[]{"hbm:yellow_barrel", "hbm:fusion_core"}) {
+        for (String absent : new String[]{"hbm:fusion_core"}) {
             if (!missingItem(absent)) {
                 helper.fail("Still-blocked anvil item unexpectedly exists: " + absent);
                 return;

@@ -343,6 +343,8 @@
     "#hbm:legacy2_mineable",
     "#hbm:final1_mineable",
     "#hbm:deton1_mineable",
-    "#hbm:oreworld_pickaxe"
+    "#hbm:oreworld_pickaxe",
+    "hbm:fan",
+    "hbm:spikes"
   ]
 }

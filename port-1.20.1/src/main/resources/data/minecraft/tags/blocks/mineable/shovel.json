@@ -7,6 +7,8 @@
     "hbm:block_yellowcake",
     "hbm:sandbags",
     "#hbm:stones1_shovel",
-    "hbm:block_scrap"
+    "hbm:block_scrap",
+    "hbm:block_fallout",
+    "hbm:block_foam"
   ]
 }

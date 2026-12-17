@@ -356,8 +356,10 @@ public class NukeBomb2GameTests {
                 || entries.get(NukeBomb2Registration.EGG_BALEFIRE.get()).value() != 150F) {
             helper.fail("Custom/schrabidium/balefire entries are missing"); return;
         }
-        if (entries.containsKey(item("yellow_barrel"))) {
-            helper.fail("The table claims an item that is not ported"); return;
+        // The barrels came with the misc5 slice: red and pink are TNT-class entries, yellow is the dirty one.
+        if (!entries.containsKey(item("yellow_barrel")) || !entries.containsKey(item("red_barrel"))
+                || !entries.containsKey(item("pink_barrel"))) {
+            helper.fail("The barrels are in the custom nuke table"); return;
         }
         // The deton1 slice ports det_cord / det_charge / ingot_semtex with the original values.
         if (entries.get(item("det_cord")) == null || entries.get(item("det_cord")).value() != 1.5F
