@@ -115,6 +115,17 @@ public class ItemGunBase extends Item {
         if (FMLEnvironment.dist == Dist.CLIENT) ClientItems1.attach(this, consumer);
     }
 
+    /** The state machine writes to the stack every tick; that must not replay the equip animation. */
+    @Override
+    public boolean shouldCauseReequipAnimation(ItemStack oldStack, ItemStack newStack, boolean slotChanged) {
+        return slotChanged || oldStack.getItem() != newStack.getItem();
+    }
+
+    @Override
+    public boolean shouldCauseBlockBreakReset(ItemStack oldStack, ItemStack newStack) {
+        return oldStack.getItem() != newStack.getItem();
+    }
+
     public GunConfig getConfig(ItemStack stack, int index) { return configs[index]; }
     public int getConfigCount() { return configs.length; }
 

@@ -72,6 +72,9 @@ public final class Wiring2Client implements BlockEntityRenderer<Pylon.Entity> {
     private static void cable(DistributionEntity e, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         BlockState state = e.getBlockState();
         if (e instanceof DistributionEntity.Gauge) return;
+        if (state.is(Wiring2Registration.PAINT.get()) || state.is(Wiring2Registration.COATED.get())) {
+            light = com.hbm.port.client.tesr.OccludedLight.around(e, light);
+        }
         Surface surface = new Surface(pose.last(), buffers, light, overlay);
         if (state.is(Wiring2Registration.PAINT.get())) {
             draw(e.paint == null ? state : e.paint.defaultBlockState(), pose, buffers, light, overlay);

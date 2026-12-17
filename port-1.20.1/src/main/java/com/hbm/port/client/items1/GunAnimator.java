@@ -1,0 +1,135 @@
+package com.hbm.port.client.items1;
+
+import com.hbm.port.HbmPort;
+import com.hbm.port.weapon.ItemGunBase;
+import com.hbm.port.weapon.ItemGunBase.GunAnimation;
+import com.hbm.port.weapon.ItemGunBase.GunState;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
+import net.minecraft.Util;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+
+/**
+ * First-person recoil, muzzle flash and reload motion, driven by the synced gun state machine.
+ * One generic motion for every gun; the per-part Sedna animations of 1.7.10 are not ported.
+ */
+final class GunAnimator {
+    private static final ResourceLocation PLUME = ResourceLocation.fromNamespaceAndPath(
+            HbmPort.MOD_ID, "textures/models/weapons/lilmac_plume.png");
+    private static final long RECOIL_MS = 220, FLASH_MS = 90;
+    private static final float REACH = 7F;
+
+    private static final class Hand {
+        GunState state;
+        int timer;
+        long shotAt = Long.MIN_VALUE / 2, frameAt;
+        float reload;
+    }
+
+    private final Hand[] hands = {new Hand(), new Hand()};
+    private final Vector3f[] muzzles = new Vector3f[4];
+
+    void apply(ItemStack stack, PoseStack pose, boolean left) {
+        Hand hand = hands[left ? 1 : 0];
+        long now = Util.getMillis();
+        GunState state = ItemGunBase.getState(stack, 0);
+        int timer = ItemGunBase.getTimer(stack, 0);
+        boolean fresh = hand.state != null && now - hand.frameAt < 500;
+        if (fresh && state == GunState.COOLDOWN && (hand.state != GunState.COOLDOWN || timer > hand.timer)
+                && ItemGunBase.getLastAnim(stack, 0) != GunAnimation.CYCLE_DRY) {
+            hand.shotAt = now;
+        }
+        float target = state == GunState.RELOADING ? 1F : 0F;
+        float step = fresh ? 1F - (float) Math.exp(-(now - hand.frameAt) / 90D) : 1F;
+        hand.reload += (target - hand.reload) * step;
+        hand.state = state;
+        hand.timer = timer;
+        hand.frameAt = now;
+
+        float t = (now - hand.shotAt) / (float) RECOIL_MS;
+        if (t >= 0F && t < 1F) {
+            // Fast kick, slower return.
+            float kick = t < 0.2F ? t / 0.2F : (float) Math.pow(1F - (t - 0.2F) / 0.8F, 2);
+            float scale = ItemGunBase.getIsAiming(stack) ? 0.5F : 1F;
+            pose.translate(0F, 0.015F * kick * scale, 0.09F * kick * scale);
+            pose.mulPose(Axis.XP.rotationDegrees(5F * kick * scale));
+        }
+        if (hand.reload > 0.001F) {
+            float r = hand.reload;
+            pose.translate((left ? 0.05F : -0.05F) * r, -0.16F * r, 0F);
+            pose.mulPose(Axis.XP.rotationDegrees(-22F * r));
+            pose.mulPose(Axis.ZP.rotationDegrees((left ? -28F : 28F) * r));
+        }
+    }
+
+    void flash(GunSpec spec, ClientItemObjMesh mesh, Matrix4f viewSpace, PoseStack pose,
+            MultiBufferSource buffers, boolean aiming, boolean left) {
+        long age = Util.getMillis() - hands[left ? 1 : 0].shotAt;
+        if (age < 0 || age >= FLASH_MS || !hasFlash(spec.id)) return;
+        int slot = (aiming ? 2 : 0) + (left ? 1 : 0);
+        if (muzzles[slot] == null) {
+            muzzles[slot] = findMuzzle(spec, mesh, new Matrix4f(viewSpace).invert().mul(pose.last().pose()));
+        }
+        Vector3f m = muzzles[slot];
+        float grow = 0.55F + 0.45F * age / FLASH_MS;
+        float depth = Math.max(0.4F, -m.z);
+        float w = 0.11F * grow * depth, l = 0.38F * grow * depth;
+        VertexConsumer out = buffers.getBuffer(RenderType.eyes(PLUME));
+        Matrix4f at = viewSpace;
+        plane(out, at, pose, m, w, 0F, l);
+        plane(out, at, pose, m, 0F, w, l);
+        // Seen from behind the gun the two planes are nearly edge on, so add one facing the camera.
+        float[][] front = {{m.x - w, m.y - w, m.z, 1F, 1F}, {m.x + w, m.y - w, m.z, 0F, 1F},
+                {m.x + w, m.y + w, m.z, 0F, 0F}, {m.x - w, m.y + w, m.z, 1F, 0F}};
+        for (float[] corner : front) vertex(out, at, pose, corner);
+    }
+
+    private static boolean hasFlash(String id) {
+        return !id.contains("drill") && !id.contains("chemthrower") && !id.contains("flamer") && !id.contains("charge_thrower");
+    }
+
+    /**
+     * The barrel end is the point of the posed model that appears closest to the crosshair.
+     * Some models park spare parts far ahead of the gun, so only points within reach count.
+     */
+    private static Vector3f findMuzzle(GunSpec spec, ClientItemObjMesh mesh, Matrix4f toView) {
+        Vector3f best = new Vector3f(0.25F, -0.2F, -1F);
+        float[] offCentre = {Float.MAX_VALUE};
+        forEachPoint(spec, mesh, p -> {
+            Vector3f v = toView.transformPosition(p[0], p[1], p[2], new Vector3f());
+            if (v.z > -0.1F || v.z < -REACH) return;
+            float d = (v.x * v.x + v.y * v.y) / (v.z * v.z);
+            if (d < offCentre[0]) {
+                offCentre[0] = d;
+                best.set(v);
+            }
+        });
+        return best;
+    }
+
+    private static void forEachPoint(GunSpec spec, ClientItemObjMesh mesh, java.util.function.Consumer<float[]> action) {
+        if (spec.parts == null) mesh.forEachPoint(null, action);
+        else for (String part : spec.parts) mesh.forEachPoint(part, action);
+    }
+
+    private static void plane(VertexConsumer out, Matrix4f at, PoseStack pose, Vector3f m, float wx, float wy, float l) {
+        float back = l * 0.15F;
+        float[][] corners = {
+                {m.x - wx, m.y - wy, m.z + back, 1F, 1F}, {m.x + wx, m.y + wy, m.z + back, 0F, 1F},
+                {m.x + wx, m.y + wy, m.z - l, 0F, 0F}, {m.x - wx, m.y - wy, m.z - l, 1F, 0F}};
+        for (int i = 0; i < 4; i++) vertex(out, at, pose, corners[i]);
+        for (int i = 3; i >= 0; i--) vertex(out, at, pose, corners[i]);
+    }
+
+    private static void vertex(VertexConsumer out, Matrix4f at, PoseStack pose, float[] c) {
+        out.vertex(at, c[0], c[1], c[2]).color(-1).uv(c[3], c[4]).overlayCoords(OverlayTexture.NO_OVERLAY)
+                .uv2(0xF000F0).normal(pose.last().normal(), 0F, 1F, 0F).endVertex();
+    }
+}

@@ -97,6 +97,12 @@ public final class ClientItemObjMesh {
         return CACHE.computeIfAbsent(path, ClientItemObjMesh::new);
     }
 
+    /** Visits the model-space position of every vertex of the named part, or of the whole file for null. */
+    void forEachPoint(String name, java.util.function.Consumer<float[]> action) {
+        var vertices = name == null ? this.all : this.parts.get(name);
+        if (vertices != null) for (Vertex v : vertices) action.accept(v.point);
+    }
+
     public boolean isEmpty() {
         return this.empty || this.all.isEmpty();
     }

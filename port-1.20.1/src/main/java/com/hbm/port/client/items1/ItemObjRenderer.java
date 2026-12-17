@@ -117,6 +117,9 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
     public static final class Gun extends ItemObjRenderer {
         private final GunSpec spec;
         private boolean paInventory;
+        private final GunAnimator animator = new GunAnimator();
+        /** View-space matrix of the current first-person draw, for the muzzle flash. */
+        private final org.joml.Matrix4f viewSpace = new org.joml.Matrix4f();
 
         public Gun(GunSpec spec) {
             this.spec = spec;
@@ -234,6 +237,10 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 default -> { }
             }
             drawParts(pose, buffers, stack, light, overlay, left);
+            if ((context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND || context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
+                    && spec.kind != GunSpec.Kind.PA_MELEE && !mesh().isEmpty()) {
+                animator.flash(spec, mesh(), viewSpace, pose, buffers, ItemGunBase.getIsAiming(stack), left);
+            }
             pose.popPose();
         }
 
@@ -245,6 +252,8 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
             }
             // Original setupTransformsAndRender yaw (its projection/viewbob/sway are dropped).
             cameraSpace(pose, left);
+            animator.apply(stack, pose, left);
+            viewSpace.set(pose.last().pose());
             pose.mulPose(Axis.YP.rotationDegrees(180F));
             pose.translate(0D, 0D, spec.fpZ);
             boolean aiming = ItemGunBase.getIsAiming(stack);

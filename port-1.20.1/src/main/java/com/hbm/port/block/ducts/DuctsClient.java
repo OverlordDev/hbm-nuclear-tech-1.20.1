@@ -46,6 +46,7 @@ public final class DuctsClient {
 
     private static void render(DuctEntity duct, float partial, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         var state = duct.getBlockState();
+        if (state.getBlock() instanceof DuctBlock.Paint) light = com.hbm.port.client.tesr.OccludedLight.around(duct, light);
         Surface surface = new Surface(pose.last(), buffers, light, overlay);
         if (state.getBlock() instanceof DuctBlock.Paint) {
             var base = duct.paint == null ? state : duct.paint;

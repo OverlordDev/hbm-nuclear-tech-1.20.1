@@ -155,7 +155,7 @@ public final class RadioRenderer implements BlockEntityRenderer<BlockEntity> {
             pose.mulPose(Axis.YP.rotationDegrees(degrees));
             drawObj(pose, buffers, light, overlay, "models/machines/telex.obj", "textures/models/machines/telex.png", 0);
         } else if (tile instanceof OcCableEntity cable) {
-            drawCable(pose, buffers, light, overlay, cable.block, cable.getColor());
+            drawCable(pose, buffers, com.hbm.port.client.tesr.OccludedLight.around(cable, light), overlay, cable.block, cable.getColor());
         }
         pose.popPose();
     }

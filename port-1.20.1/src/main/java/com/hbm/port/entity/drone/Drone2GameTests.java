@@ -293,7 +293,14 @@ public final class Drone2GameTests {
         h.succeedWhen(() -> {
             h.assertTrue(provider.isEmpty(), "provider emptied by dispatch; dock slot 0 = " + dock.getItem(0)
                     + ", request drones nearby = " + h.getLevel().getEntitiesOfClass(EntityRequestDrone.class,
-                            new AABB(center).inflate(64)).size());
+                            new AABB(center).inflate(64)).size()
+                    + ", dock removed = " + dock.isRemoved() + " (" + h.getLevel().getBlockState(center) + ")"
+                    + ", provider removed = " + provider.isRemoved() + ", requester removed = " + requester.isRemoved()
+                    + ", waypoint = " + h.getLevel().getBlockState(waypointPos)
+                    + ", ticking = " + h.getLevel().shouldTickBlocksAt(center)
+                    + ", line = " + h.getLevel().clip(new net.minecraft.world.level.ClipContext(Vec3.atCenterOf(center.above()),
+                            Vec3.atCenterOf(requester.getBlockPos().above()), net.minecraft.world.level.ClipContext.Block.COLLIDER,
+                            net.minecraft.world.level.ClipContext.Fluid.NONE, null)).getType());
             h.assertTrue(requester.getItem(9).is(Items.POISONOUS_POTATO) && requester.getItem(9).getCount() == 5,
                     "requester stock delivered");
             boolean docked = false;

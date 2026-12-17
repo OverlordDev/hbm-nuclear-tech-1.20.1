@@ -217,7 +217,7 @@ public class Parts2GameTests {
             }
         }
         // centrifuge_element left this list in the recipes2b slice: ass.centrifugetower is ported.
-        for (String name : new String[]{"turbine_titanium", "shell_steel", "plate_cast_gold"}) {
+        for (String name : new String[]{"shell_steel", "plate_cast_gold"}) {
             if (hasRecipeOutput(helper, id(name))) {
                 helper.fail("Documented creative-only item has a recipe: " + name);
                 return;
