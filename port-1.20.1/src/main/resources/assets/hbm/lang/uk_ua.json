@@ -5395,5 +5395,14 @@
   "trait.blinding": "Засліплення",
   "trait.coal": "Вугільний пил",
   "trait.explosive": "Вогненебезпечно / Вибухонебезпечно",
-  "trait.hydro": "Гідрореактивний"
+  "trait.hydro": "Гідрореактивний",
+  "itemGroup.tabParts": "NTM Ресурси та запчастини",
+  "itemGroup.tabControl": "NTM Елементи машин та паливо",
+  "itemGroup.tabTemplate": "NTM Шаблони",
+  "itemGroup.tabBlocks": "NTM Руди та блоки",
+  "itemGroup.tabMachine": "NTM Машини",
+  "itemGroup.tabNuke": "NTM Бомби",
+  "itemGroup.tabMissile": "NTM Ракети та супутники",
+  "itemGroup.tabWeapon": "NTM Зброя та турелі",
+  "itemGroup.tabConsumable": "NTM Витратні матеріали та спорядження"
 }

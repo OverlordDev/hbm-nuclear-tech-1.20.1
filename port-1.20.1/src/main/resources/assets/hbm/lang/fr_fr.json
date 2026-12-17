@@ -5222,5 +5222,14 @@
   "trait.blinding": "Blinding",
   "trait.coal": "Coal Dust",
   "trait.explosive": "Flammable / Explosive",
-  "trait.hydro": "Hydroreactive"
+  "trait.hydro": "Hydroreactive",
+  "itemGroup.tabParts": "Ressources NTM et parties",
+  "itemGroup.tabControl": "NTM Machine Items and Fuel",
+  "itemGroup.tabTemplate": "NTM Templates",
+  "itemGroup.tabBlocks": "Blocs et machines NTM",
+  "itemGroup.tabMachine": "Patrons NTM",
+  "itemGroup.tabNuke": "Bombes et engins NTM",
+  "itemGroup.tabMissile": "NTM Missiles and Satellites",
+  "itemGroup.tabWeapon": "NTM Weapons and Turrets",
+  "itemGroup.tabConsumable": "NTM Consumables and Gear"
 }

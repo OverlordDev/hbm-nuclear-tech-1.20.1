@@ -5395,5 +5395,14 @@
   "trait.blinding": "致盲",
   "trait.coal": "煤尘",
   "trait.explosive": "高度易燃/易爆",
-  "trait.hydro": "与水反应"
+  "trait.hydro": "与水反应",
+  "itemGroup.tabParts": "HBM 资源和零件",
+  "itemGroup.tabControl": "HBM 机器项目和燃料",
+  "itemGroup.tabTemplate": "HBM 模板",
+  "itemGroup.tabBlocks": "HBM 矿石和方块",
+  "itemGroup.tabMachine": "HBM 机器",
+  "itemGroup.tabNuke": "HBM 炸弹",
+  "itemGroup.tabMissile": "HBM 导弹和卫星",
+  "itemGroup.tabWeapon": "HBM 武器和炮塔",
+  "itemGroup.tabConsumable": "HBM 食物和装备"
 }

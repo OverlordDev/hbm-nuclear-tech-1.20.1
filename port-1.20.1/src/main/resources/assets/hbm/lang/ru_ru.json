@@ -5395,5 +5395,14 @@
   "trait.blinding": "Ослепление",
   "trait.coal": "Угольная пыль",
   "trait.explosive": "Воспламеняющийся / Взрывоопасный",
-  "trait.hydro": "Гидрореактивный"
+  "trait.hydro": "Гидрореактивный",
+  "itemGroup.tabParts": "Ресурсы и детали NTM",
+  "itemGroup.tabControl": "Топливо и элементы механизмов NTM",
+  "itemGroup.tabTemplate": "Шаблоны NTM",
+  "itemGroup.tabBlocks": "Руды и блоки NTM",
+  "itemGroup.tabMachine": "Механизмы NTM",
+  "itemGroup.tabNuke": "Бомбы NTM",
+  "itemGroup.tabMissile": "Ракеты и спутники NTM",
+  "itemGroup.tabWeapon": "Оружие и турели NTM",
+  "itemGroup.tabConsumable": "Расходные материалы и снаряжение NTM"
 }

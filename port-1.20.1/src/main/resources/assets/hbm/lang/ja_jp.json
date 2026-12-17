@@ -5389,5 +5389,14 @@
   "trait.blinding": "盲目",
   "trait.coal": "炭塵",
   "trait.explosive": "可燃性／爆発性",
-  "trait.hydro": "水反応性"
+  "trait.hydro": "水反応性",
+  "itemGroup.tabParts": "NTM | 資源と部品",
+  "itemGroup.tabControl": "NTM | 機械アイテムと燃料",
+  "itemGroup.tabTemplate": "NTM | 設計図",
+  "itemGroup.tabBlocks": "NTM | 鉱石とブロック",
+  "itemGroup.tabMachine": "NTM | 機械",
+  "itemGroup.tabNuke": "NTM | 爆発物",
+  "itemGroup.tabMissile": "NTM | ミサイルと衛星",
+  "itemGroup.tabWeapon": "NTM | 武器とタレット",
+  "itemGroup.tabConsumable": "NTM | 消耗品と装備品"
 }

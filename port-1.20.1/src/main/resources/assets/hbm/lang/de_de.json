@@ -5288,5 +5288,14 @@
   "trait.blinding": "Blendend",
   "trait.coal": "Kohlestaub",
   "trait.explosive": "Entzündlich / Explosiv",
-  "trait.hydro": "Hydro-Reaktiv"
+  "trait.hydro": "Hydro-Reaktiv",
+  "itemGroup.tabParts": "NTM Ressourcen und Bauteile",
+  "itemGroup.tabControl": "NTM Maschinenitems",
+  "itemGroup.tabTemplate": "NTM Fertigungsvorlagen",
+  "itemGroup.tabBlocks": "NTM Erze und Blöcke",
+  "itemGroup.tabMachine": "NTM Maschinen",
+  "itemGroup.tabNuke": "NTM Bomben",
+  "itemGroup.tabMissile": "NTM Raketen und Satelliten",
+  "itemGroup.tabWeapon": "NTM Waffen und Geschütze",
+  "itemGroup.tabConsumable": "NTM Verbrauchsgüter"
 }

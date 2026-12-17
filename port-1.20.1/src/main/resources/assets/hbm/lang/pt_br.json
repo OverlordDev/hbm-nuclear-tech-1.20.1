@@ -5396,5 +5396,14 @@
   "trait.blinding": "Cegante",
   "trait.coal": "Poeira de Carvão",
   "trait.explosive": "Inflamável / Explosivo",
-  "trait.hydro": "Hidroreativo"
+  "trait.hydro": "Hidroreativo",
+  "itemGroup.tabParts": "Recursos e Peças do NTM",
+  "itemGroup.tabControl": "Componentes do NTM",
+  "itemGroup.tabTemplate": "Moldes do NTM",
+  "itemGroup.tabBlocks": "Minérios e Blocos do NTM",
+  "itemGroup.tabMachine": "Máquinas do NTM",
+  "itemGroup.tabNuke": "Bombas do NTM",
+  "itemGroup.tabMissile": "Mísseis e Satélites do NTM",
+  "itemGroup.tabWeapon": "Armas e Torretas do NTM",
+  "itemGroup.tabConsumable": "Consumíveis e Equipamentos do NTM"
 }
