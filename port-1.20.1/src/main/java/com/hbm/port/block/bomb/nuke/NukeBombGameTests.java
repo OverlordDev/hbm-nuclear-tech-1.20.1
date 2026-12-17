@@ -471,7 +471,7 @@ public class NukeBombGameTests {
         });
     }
 
-    @GameTest(template = "empty")
+    @GameTest(template = "empty", timeoutTicks = 400)
     public static void nukeEntitiesBecomeVisibleAfterTheChunkTicks(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         BlockPos pos = far(300, 0, 0, 0);
@@ -484,32 +484,32 @@ public class NukeBombGameTests {
         level.addFreshEntity(nuke);
         NukeTorex.statFacStandard(level, pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D,
                 NukeBombKind.MAN.radius());
-        // Freshly loaded chunks expose newly added entities only once they become entity-ticking;
-        // poll for a few ticks instead of assuming a fixed delay under server load.
-        helper.runAfterDelay(1, new Runnable() {
-            int attempts;
-
-            @Override
-            public void run() {
+        // Freshly loaded chunks expose newly added entities only once they become entity-ticking. A check that
+        // reschedules itself is dropped by the game test runner, so every tick has its own check instead.
+        java.util.concurrent.atomic.AtomicBoolean finished = new java.util.concurrent.atomic.AtomicBoolean();
+        final int lastTry = 60;
+        for (int delay = 1; delay <= lastTry; delay++) {
+            final boolean last = delay == lastTry;
+            helper.runAfterDelay(delay, () -> {
+                if (finished.get()) return;
                 AABB box = new AABB(pos).inflate(3D);
                 List<NukeExplosion> nukes = level.getEntitiesOfClass(NukeExplosion.class, box);
                 List<NukeTorex> clouds = level.getEntitiesOfClass(NukeTorex.class, box);
-                if ((nukes.size() != 1 || clouds.size() != 1) && ++attempts < 20) {
-                    helper.runAfterDelay(1, this);
-                    return;
-                }
+                boolean visible = nukes.size() == 1 && clouds.size() == 1;
+                if (!visible && !last) return;
+                finished.set(true);
                 level.setChunkForced(forceX, forceZ, false);
                 nukes.forEach(NukeExplosion::discard);
                 clouds.forEach(NukeTorex::discard);
                 nuke.discard();
-                if (nukes.size() != 1 || clouds.size() != 1) {
+                if (!visible) {
                     helper.fail("Directly spawned nuke entities are not visible: " + nukes.size()
                             + " explosions, " + clouds.size() + " clouds");
                     return;
                 }
                 helper.succeed();
-            }
-        });
+            });
+        }
     }
 
     /* ------------------------------------------------------------------ helpers */

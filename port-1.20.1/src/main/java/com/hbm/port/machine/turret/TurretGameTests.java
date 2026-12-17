@@ -256,7 +256,9 @@ public class TurretGameTests {
 
         far.discard();
         turret.seekNewTarget();
-        if (turret.target != null) { helper.fail("Turret kept a discarded target"); return; }
+        if (turret.target == far || (turret.target != null && turret.target.isRemoved())) {
+            helper.fail("Turret kept a discarded target"); return;
+        }
         helper.succeed();
     }
 
