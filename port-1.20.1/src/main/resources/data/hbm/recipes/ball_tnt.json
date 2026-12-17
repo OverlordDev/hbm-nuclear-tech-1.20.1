@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:partial_nbt",
+      "item": "hbm:fluid_tank_full",
+      "nbt": {
+        "Fluid": 20
+      }
+    },
+    {
+      "tag": "forge:dusts/saltpeter"
+    },
+    {
+      "tag": "hbm:chemistry_set"
+    }
+  ],
+  "result": {
+    "item": "hbm:ball_tnt",
+    "count": 4
+  }
+}

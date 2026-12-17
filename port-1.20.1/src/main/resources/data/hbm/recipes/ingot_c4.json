@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:partial_nbt",
+      "item": "hbm:fluid_tank_full",
+      "nbt": {
+        "Fluid": 21
+      }
+    },
+    {
+      "tag": "forge:dusts/saltpeter"
+    },
+    {
+      "tag": "hbm:chemistry_set"
+    }
+  ],
+  "result": {
+    "item": "hbm:ingot_c4",
+    "count": 4
+  }
+}

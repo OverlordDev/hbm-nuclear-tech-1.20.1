@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:partial_nbt",
+      "item": "hbm:fluid_tank_full",
+      "nbt": {
+        "Fluid": 20
+      }
+    },
+    {
+      "type": "forge:partial_nbt",
+      "item": "hbm:fluid_tank_full",
+      "nbt": {
+        "Fluid": 13
+      }
+    },
+    {
+      "tag": "hbm:chemistry_set"
+    }
+  ],
+  "result": {
+    "item": "hbm:powder_bakelite",
+    "count": 2
+  }
+}

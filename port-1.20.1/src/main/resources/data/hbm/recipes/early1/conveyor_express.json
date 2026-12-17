@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CLC",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "hbm:conveyor"
+    },
+    "L": {
+      "type": "forge:partial_nbt",
+      "item": "hbm:fluid_tank_full",
+      "nbt": {
+        "Fluid": 64
+      }
+    }
+  },
+  "result": {
+    "item": "hbm:conveyor_express",
+    "count": 8
+  }
+}

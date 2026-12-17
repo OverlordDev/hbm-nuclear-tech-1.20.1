@@ -165,4 +165,38 @@ public class SimpleItems4GameTests {
         }
         helper.succeed();
     }
+
+    private static ItemStack tank(int fluid) {
+        ItemStack stack = new ItemStack(ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, "fluid_tank_full")));
+        stack.getOrCreateTag().putInt("Fluid", fluid);
+        return stack;
+    }
+
+    private static boolean anyIngredient(net.minecraft.world.item.crafting.Recipe<?> recipe, ItemStack... accepted) {
+        return recipe.getIngredients().stream().anyMatch(ingredient -> {
+            for (ItemStack stack : accepted) if (!ingredient.test(stack)) return false;
+            return true;
+        });
+    }
+
+    @GameTest(template = "empty")
+    public static void chemistryRecipesAcceptEitherSetAndTheRightTank(GameTestHelper helper) {
+        var manager = helper.getLevel().getRecipeManager();
+        ItemStack glass = new ItemStack(item("chemistry_set"));
+        ItemStack boron = new ItemStack(item("chemistry_set_boron"));
+        for (String name : List.of("ball_dynamite", "ball_tnt", "ingot_c4", "powder_bakelite")) {
+            var recipe = manager.byKey(new ResourceLocation(HbmPort.MOD_ID, name));
+            if (recipe.isEmpty()) { helper.fail("Missing recipe " + name); return; }
+            if (!anyIngredient(recipe.get(), glass, boron)) { helper.fail(name + " must accept both chemistry sets"); return; }
+        }
+        var tnt = manager.byKey(new ResourceLocation(HbmPort.MOD_ID, "ball_tnt")).get();
+        if (!anyIngredient(tnt, tank(20)) || anyIngredient(tnt, tank(21))) { helper.fail("ball_tnt wants the aromatics tank only"); return; }
+        var c4 = manager.byKey(new ResourceLocation(HbmPort.MOD_ID, "ingot_c4")).get();
+        if (!anyIngredient(c4, tank(21)) || anyIngredient(c4, tank(20))) { helper.fail("ingot_c4 wants the unsaturateds tank only"); return; }
+        var express = manager.byKey(new ResourceLocation(HbmPort.MOD_ID, "early1/conveyor_express"));
+        if (express.isEmpty() || !anyIngredient(express.get(), tank(64)) || anyIngredient(express.get(), tank(3))) {
+            helper.fail("conveyor_express wants the lubricant tank"); return;
+        }
+        helper.succeed();
+    }
 }

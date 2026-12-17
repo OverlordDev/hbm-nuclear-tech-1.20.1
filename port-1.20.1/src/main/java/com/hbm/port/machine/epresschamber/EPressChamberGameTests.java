@@ -294,6 +294,11 @@ public class EPressChamberGameTests {
         BlockPos core = helper.absolutePos(CORE.offset(2, 0, 2));
         Direction facing = Direction.NORTH;
         Block chamber = EPressChamberRegistration.EXPOSURE_CHAMBER.get();
+        // The 172 block footprint reaches past the empty template, so what it overlaps depends on where the GameTest
+        // grid happens to put this structure; clear the whole area first.
+        for (BlockPos clear : BlockPos.betweenClosed(core.offset(-8, -2, -8), core.offset(8, 8, 8))) {
+            helper.getLevel().setBlock(clear, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+        }
         if (!EPressChamberLayout.CHAMBER.canPlace(helper.getLevel(), core, facing, core.relative(facing.getOpposite(), 2))) {
             helper.fail("A clear footprint was rejected");
             return;

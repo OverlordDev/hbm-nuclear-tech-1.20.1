@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "tag": "forge:dusts/saltpeter"
+    },
+    {
+      "item": "minecraft:sugar"
+    },
+    {
+      "item": "minecraft:sand"
+    },
+    {
+      "tag": "hbm:chemistry_set"
+    }
+  ],
+  "result": {
+    "item": "hbm:ball_dynamite",
+    "count": 2
+  }
+}
