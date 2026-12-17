@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ACA",
+    "CXC",
+    "ACA"
+  ],
+  "key": {
+    "A": {
+      "tag": "forge:ingots/copper"
+    },
+    "C": {
+      "item": "hbm:crystal_cinnebar"
+    },
+    "X": {
+      "item": "minecraft:compass"
+    }
+  },
+  "result": {
+    "item": "hbm:coltan_tool",
+    "count": 1
+  }
+}

@@ -276,6 +276,7 @@ public final class AnvilRecipes {
         registerRecipes2Construction();
         registerRecipeUnblockConstruction();
         registerMiscItemsConstruction();
+        registerToasterRecycling();
     }
 
     /**
@@ -928,6 +929,38 @@ public final class AnvilRecipes {
                     new ItemStack(MissingItems2Registration.item(plateId)), 4),
                     new AnvilOutput(new ItemStack(PartsAutoRegistration.item(material)))).setTier(1));
         }
+    }
+
+    /** AnvilRecipes lines 758-800: the three toasters come apart into their parts and, rarely, a fusion core. */
+    private static void registerToasterRecycling() {
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(new ItemStack(itemById("deco_toaster")), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(itemById("plate_iron"), 3)),
+                        new AnvilOutput(new ItemStack(itemById("scrap"), 1)),
+                        new AnvilOutput(new ItemStack(itemById("coil_tungsten"), 1)),
+                        new AnvilOutput(new ItemStack(Items.BREAD, 1), 0.5F),
+                        new AnvilOutput(new ItemStack(itemById("fusion_core"), 1), 0.01F)
+                }).setTier(2));
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(new ItemStack(itemById("deco_toaster_steel")), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(itemById("plate_steel"), 3)),
+                        new AnvilOutput(new ItemStack(itemById("scrap"), 1)),
+                        new AnvilOutput(new ItemStack(itemById("coil_tungsten"), 2)),
+                        new AnvilOutput(new ItemStack(Items.BREAD, 1), 0.5F),
+                        new AnvilOutput(new ItemStack(itemById("battery_sc_ra226"), 1), 0.1F),
+                        new AnvilOutput(new ItemStack(itemById("fusion_core"), 1), 0.05F)
+                }).setTier(2));
+        CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(new ItemStack(itemById("deco_toaster_wood")), 1),
+                new AnvilOutput[] {
+                        new AnvilOutput(new ItemStack(itemById("powder_sawdust"), 4)),
+                        new AnvilOutput(new ItemStack(itemById("scrap"), 1)),
+                        new AnvilOutput(new ItemStack(itemById("coil_tungsten"), 4)),
+                        new AnvilOutput(new ItemStack(Items.BREAD, 1), 0.5F),
+                        new AnvilOutput(new ItemStack(itemById("fusion_core"), 1), 0.5F),
+                        new AnvilOutput(new ItemStack(itemById("fusion_core"), 1), 0.5F),
+                        new AnvilOutput(new ItemStack(itemById("gem_alexandrite"), 1), 0.25F),
+                        new AnvilOutput(new ItemStack(itemById("flame_pony"), 1), 0.01F)
+                }).setTier(2));
     }
 
     private static Item itemById(String id) {

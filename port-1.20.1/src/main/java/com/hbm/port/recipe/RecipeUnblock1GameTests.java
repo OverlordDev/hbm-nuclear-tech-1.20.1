@@ -530,8 +530,8 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilAddedRecipesMatchOriginal(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 167) {
-            helper.fail("Expected 167 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 170) {
+            helper.fail("Expected 170 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!expectPlate(helper, "forge:ingots/durasteel", "hbm:ingot_dura_steel", "hbm:plate_dura_steel")
@@ -733,8 +733,8 @@ public final class RecipeUnblock1GameTests {
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilStillBlockedRowsStayAbsent(GameTestHelper helper) {
         for (String absent : new String[]{"hbm:fusion_core"}) {
-            if (!missingItem(absent)) {
-                helper.fail("Still-blocked anvil item unexpectedly exists: " + absent);
+            if (missingItem(absent)) {
+                helper.fail("Anvil item was expected to exist: " + absent);
                 return;
             }
         }
@@ -769,14 +769,15 @@ public final class RecipeUnblock1GameTests {
             }
         }
         if (!fauRecipe) { helper.fail("plate_armor_fau anvil recipe was not ported by miscitems1"); return; }
-        // Toaster recycling stays absent because fusion_core is missing.
-        Item toaster = hbm("deco_toaster");
-        if (toaster == null || toaster == Items.AIR) { helper.fail("deco_toaster block item missing"); return; }
-        for (AnvilConstructionRecipe recipe : AnvilRecipes.availableRecipes()) {
-            if (recipe.input.size() == 1 && recipe.input.get(0).matches(new ItemStack(toaster))) {
-                helper.fail("deco_toaster recycling must stay absent without fusion_core");
-                return;
+        // Toaster recycling came back with fusion_core: all three toasters have a recycling row.
+        for (String id : new String[]{"deco_toaster", "deco_toaster_steel", "deco_toaster_wood"}) {
+            Item toaster = hbm(id);
+            if (toaster == null || toaster == Items.AIR) { helper.fail(id + " block item missing"); return; }
+            boolean found = false;
+            for (AnvilConstructionRecipe recipe : AnvilRecipes.availableRecipes()) {
+                if (recipe.input.size() == 1 && recipe.input.get(0).matches(new ItemStack(toaster))) found = true;
             }
+            if (!found) { helper.fail(id + " recycling is missing"); return; }
         }
         helper.succeed();
     }

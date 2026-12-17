@@ -5374,7 +5374,10 @@
   "item.hbm.ammo_bag": "弹药袋",
   "item.hbm.ammo_bag_infinite": "无限弹药袋",
   "item.hbm.casing_bag": "弹壳包",
-  "container.hbm.ammo_bag": "弹药袋",
   "container.ammoBag": "弹药袋",
-  "container.casingBag": "弹壳包"
+  "container.casingBag": "弹壳包",
+  "item.hbm.fusion_core": "聚变能源核心",
+  "item.hbm.coltan_tool": "钶钽铁矿指针",
+  "item.hbm.rebar_placer": "钢筋铺设器",
+  "container.rebar": "钢筋铺设器"
 }

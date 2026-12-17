@@ -5368,7 +5368,10 @@
   "item.hbm.ammo_bag": "弾薬バッグ",
   "item.hbm.ammo_bag_infinite": "無限弾薬バッグ",
   "item.hbm.casing_bag": "弾丸薬莢バッグ",
-  "container.hbm.ammo_bag": "弾薬バッグ",
   "container.ammoBag": "弾薬バッグ",
-  "container.casingBag": "弾薬薬莢バッグ"
+  "container.casingBag": "弾薬薬莢バッグ",
+  "item.hbm.fusion_core": "核融合コア",
+  "item.hbm.coltan_tool": "コルタス",
+  "item.hbm.rebar_placer": "Rebar Placer",
+  "container.rebar": "鉄筋設置ツール"
 }

@@ -855,7 +855,7 @@ public class ArmorFoodGameTests {
         if (!check(helper, PressRecipes.recipeCount() == 40
                 && PressRecipes.recipeCount(ItemStamp.StampType.PRINTING1) == 0,
                 "press count changed on this base")) return;
-        if (!check(helper, AnvilRecipes.getConstruction().size() == 167
+        if (!check(helper, AnvilRecipes.getConstruction().size() == 170
                 && AnvilRecipes.getSmithing().size() == 51,
                 "anvil counts changed: " + AnvilRecipes.getConstruction().size()
                         + "/" + AnvilRecipes.getSmithing().size())) return;

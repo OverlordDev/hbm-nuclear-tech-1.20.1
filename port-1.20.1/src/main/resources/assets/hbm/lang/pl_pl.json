@@ -5354,7 +5354,10 @@
   "item.hbm.ammo_bag": "Ammo Bag",
   "item.hbm.ammo_bag_infinite": "Infinite Ammo Bag",
   "item.hbm.casing_bag": "Bullet Casing Bag",
-  "container.hbm.ammo_bag": "Ammo Bag",
   "container.ammoBag": "Ammo Bag",
-  "container.casingBag": "Bullet Casing Bag"
+  "container.casingBag": "Bullet Casing Bag",
+  "item.hbm.fusion_core": "Fusion Core",
+  "item.hbm.coltan_tool": "Coltass",
+  "item.hbm.rebar_placer": "Rebar Placer",
+  "container.rebar": "Rebar Placer"
 }

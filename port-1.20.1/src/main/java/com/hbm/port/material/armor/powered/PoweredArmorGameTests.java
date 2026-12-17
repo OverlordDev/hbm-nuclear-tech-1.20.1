@@ -76,8 +76,8 @@ public class PoweredArmorGameTests {
 
     @GameTest(template = "empty")
     public static void poweredArmorItemsRegistered(GameTestHelper helper) {
-        if (PoweredArmorRegistration.itemIds().size() != 46 || PoweredArmorRegistration.creativeItems().size() != 46) {
-            helper.fail("Expected 46 powered armor entries, got " + PoweredArmorRegistration.itemIds().size());
+        if (PoweredArmorRegistration.itemIds().size() != 47 || PoweredArmorRegistration.creativeItems().size() != 47) {
+            helper.fail("Expected 47 powered armor entries, got " + PoweredArmorRegistration.itemIds().size());
             return;
         }
         for (SetDef set : SETS) {
@@ -96,7 +96,7 @@ public class PoweredArmorGameTests {
             helper.fail("hev_battery is not the 150k HE four-stack charger");
             return;
         }
-        if (new HashSet<>(PoweredArmorRegistration.creativeItems()).size() != 46) {
+        if (new HashSet<>(PoweredArmorRegistration.creativeItems()).size() != 47) {
             helper.fail("Powered armor creative entries are not unique");
             return;
         }

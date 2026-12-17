@@ -5374,7 +5374,10 @@
   "item.hbm.ammo_bag": "Сумка для боєприпасів",
   "item.hbm.ammo_bag_infinite": "Нескінченна сумка для боєприпасів",
   "item.hbm.casing_bag": "Сумка для гільз",
-  "container.hbm.ammo_bag": "Сумка для боєприпасів",
   "container.ammoBag": "Сумка для боєприпасів",
-  "container.casingBag": "Сумка для гільз"
+  "container.casingBag": "Сумка для гільз",
+  "item.hbm.fusion_core": "Ядерний блок",
+  "item.hbm.coltan_tool": "Колтас",
+  "item.hbm.rebar_placer": "Встановлювач арматури",
+  "container.rebar": "Постановщик арматури"
 }

@@ -42,6 +42,11 @@ public final class ColtanRegistration {
     private static final Map<String, RegistryObject<Item>> ITEM_MAP = new LinkedHashMap<>();
     private static final Map<String, RegistryObject<Block>> BLOCK_MAP = new LinkedHashMap<>();
     private static final Map<String, RegistryObject<Item>> BLOCK_ITEM_MAP = new LinkedHashMap<>();
+    private static final DeferredRegister<net.minecraft.world.level.levelgen.feature.Feature<?>> FEATURES =
+            DeferredRegister.create(ForgeRegistries.FEATURES, HbmPort.MOD_ID);
+    public static final RegistryObject<net.minecraft.world.level.levelgen.feature.Feature<?>> DEPOSIT_FEATURE = FEATURES.register("coltan_deposit",
+            () -> new ColtanDeposit(net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration.CODEC));
+    public static final RegistryObject<Item> COLTAN_TOOL = ITEMS.register("coltan_tool", ColtanCompassItem::new);
     private static boolean registered;
 
     static {
@@ -68,6 +73,7 @@ public final class ColtanRegistration {
         registered = true;
         ITEMS.register(modBus);
         BLOCKS.register(modBus);
+        FEATURES.register(modBus);
         modBus.addListener(ColtanRegistration::addCreativeItems);
     }
 
@@ -84,6 +90,7 @@ public final class ColtanRegistration {
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) ITEM_MAP.values().forEach(event::accept);
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(COLTAN_TOOL.get());
         if (event.getTabKey() == CreativeModeTabs.NATURAL_BLOCKS) event.accept(BLOCK_ITEM_MAP.get("ore_coltan"));
         if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) event.accept(BLOCK_ITEM_MAP.get("block_coltan"));
     }

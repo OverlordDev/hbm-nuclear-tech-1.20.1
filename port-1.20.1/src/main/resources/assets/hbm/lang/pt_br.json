@@ -5375,7 +5375,10 @@
   "item.hbm.ammo_bag": "Bolsa de Munição",
   "item.hbm.ammo_bag_infinite": "Bolsa de Munição Infinita",
   "item.hbm.casing_bag": "Saco de Estojos de Munição",
-  "container.hbm.ammo_bag": "Bolsa de Munição",
   "container.ammoBag": "Bolsa de Munição",
-  "container.casingBag": "Bolsa de Invólucro"
+  "container.casingBag": "Bolsa de Invólucro",
+  "item.hbm.fusion_core": "Núcleo de Fusão",
+  "item.hbm.coltan_tool": "Coltass",
+  "item.hbm.rebar_placer": "Aplicador de Vergalhões",
+  "container.rebar": "Colocador de Vergalhões"
 }

@@ -29,9 +29,22 @@ import net.minecraft.world.level.Level;
 public class HevBatteryItem extends Item {
     /** {@code ModItems.hev_battery = new ItemFusionCore(150000)}. */
     public static final long CHARGE = 150_000L;
+    /** {@code ModItems.fusion_core = new ItemFusionCore(2500000)}, the same item with a bigger charge. */
+    public static final long FUSION_CORE_CHARGE = 2_500_000L;
+
+    private final long charge;
 
     public HevBatteryItem(Properties properties) {
+        this(CHARGE, properties);
+    }
+
+    public HevBatteryItem(long charge, Properties properties) {
         super(properties);
+        this.charge = charge;
+    }
+
+    public long charge() {
+        return charge;
     }
 
     @Override
@@ -49,7 +62,7 @@ public class HevBatteryItem extends Item {
             ItemStack armor = player.getItemBySlot(slot);
             if (!(armor.getItem() instanceof IBatteryItem battery)) continue;
             long max = battery.getMaxCharge(armor);
-            battery.setCharge(armor, Math.min(battery.getCharge(armor) + CHARGE, max));
+            battery.setCharge(armor, Math.min(battery.getCharge(armor) + this.charge, max));
             charged = true;
         }
         return charged;
@@ -57,7 +70,7 @@ public class HevBatteryItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.literal("Charges all worn armor pieces by " + BatteryFormat.shortNumber(CHARGE)
+        tooltip.add(Component.literal("Charges all worn armor pieces by " + BatteryFormat.shortNumber(this.charge)
                 + "HE").withStyle(ChatFormatting.YELLOW));
         tooltip.add(Component.literal("[Requires full electric set to be worn]").withStyle(ChatFormatting.GRAY));
     }

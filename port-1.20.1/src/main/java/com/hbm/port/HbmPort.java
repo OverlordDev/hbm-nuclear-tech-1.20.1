@@ -426,6 +426,7 @@ public class HbmPort {
         com.hbm.port.item.tools6.Tools6.register(modBus);
         com.hbm.port.block.misc5.Misc5Registration.register(modBus);
         com.hbm.port.item.ammobag.AmmoBagRegistration.register(modBus);
+        com.hbm.port.item.rebar.RebarPlacerRegistration.register(modBus);
         com.hbm.port.material.tool.elec.ElecTools.register(modBus);
         Mob2Registration.register(modBus);
         FxEntityRegistration.register(modBus);

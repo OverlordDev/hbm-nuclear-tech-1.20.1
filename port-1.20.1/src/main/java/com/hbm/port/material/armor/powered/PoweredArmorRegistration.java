@@ -176,6 +176,8 @@ public final class PoweredArmorRegistration {
         registerSteamsuit();
         ITEM_MAP.put("hev_battery", ITEMS.register("hev_battery",
                 () -> new HevBatteryItem(new Item.Properties().stacksTo(4))));
+        ITEM_MAP.put("fusion_core", ITEMS.register("fusion_core",
+                () -> new HevBatteryItem(HevBatteryItem.FUSION_CORE_CHARGE, new Item.Properties().stacksTo(1))));
     }
 
     private record Textures(String helmet, String plate, String legs, String boots) {

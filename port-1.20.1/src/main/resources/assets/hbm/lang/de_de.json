@@ -5267,7 +5267,10 @@
   "item.hbm.ammo_bag": "Munitionstasche",
   "item.hbm.ammo_bag_infinite": "Unendliche Munitionstasche",
   "item.hbm.casing_bag": "Hülsentasche",
-  "container.hbm.ammo_bag": "Mun-Tasche",
   "container.ammoBag": "Mun-Tasche",
-  "container.casingBag": "Hülsentasche"
+  "container.casingBag": "Hülsentasche",
+  "item.hbm.fusion_core": "Fusionskern",
+  "item.hbm.coltan_tool": "Koltass",
+  "item.hbm.rebar_placer": "Armiereisen-Platzierer",
+  "container.rebar": "Armiereisen-Platzierer"
 }

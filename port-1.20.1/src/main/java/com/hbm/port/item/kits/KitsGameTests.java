@@ -1192,7 +1192,7 @@ public class KitsGameTests {
             helper.fail("Assembly available/index wrong: " + available.size() + "/" + copper); return;
         }
         // Anvil: wings_limp construction (tier 2) and wings_murk smithing (tier 1916169).
-        if (AnvilRecipes.getConstruction().size() != 167 || AnvilRecipes.getSmithing().size() != 51) {
+        if (AnvilRecipes.getConstruction().size() != 170 || AnvilRecipes.getSmithing().size() != 51) {
             helper.fail("Anvil counts wrong: " + AnvilRecipes.getConstruction().size() + "/"
                     + AnvilRecipes.getSmithing().size()); return;
         }

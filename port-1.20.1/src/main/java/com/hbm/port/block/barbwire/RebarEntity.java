@@ -27,6 +27,12 @@ public final class RebarEntity extends BlockEntity implements IFluidReceiver {
     private int progress;
     private ResourceLocation concrete;
 
+    /** {@code TileEntityRebar.setup}: which concrete block this rebar hardens into. */
+    public void setConcrete(ResourceLocation block) {
+        this.concrete = block;
+        setChanged();
+    }
+
     RebarEntity(BlockPos pos, BlockState state) {
         super(BarbwireRegistration.REBAR_ENTITY.get(), pos, state);
     }
