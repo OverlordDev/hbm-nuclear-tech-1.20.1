@@ -5327,5 +5327,9 @@
   "item.hbm.mirror_tool.angle": "Mirror angle too shallow! (min 45°)",
   "item.hbm.rbmk_tool.desc": "Sneak and right-click RBMK to save the position,$sneak and right-click console to link!",
   "item.hbm.rbmk_tool.linked": "Position set!",
-  "item.hbm.rbmk_tool.set": "RBMK linked!"
+  "item.hbm.rbmk_tool.set": "RBMK linked!",
+  "item.hbm.elec_sword": "Stunstick",
+  "item.hbm.elec_pickaxe": "Impact Drill",
+  "item.hbm.elec_axe": "Electric Chainsaw",
+  "item.hbm.elec_shovel": "Spiral Drill"
 }

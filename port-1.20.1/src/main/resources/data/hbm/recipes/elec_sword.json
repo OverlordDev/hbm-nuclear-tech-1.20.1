@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RPR",
+    "RPR",
+    " B "
+  ],
+  "key": {
+    "R": {
+      "item": "hbm:bolt_dura_steel"
+    },
+    "P": {
+      "tag": "hbm:any_plastic_ingot"
+    },
+    "B": {
+      "item": "hbm:battery_pack_battery_lead"
+    }
+  },
+  "result": {
+    "item": "hbm:elec_sword",
+    "count": 1
+  }
+}

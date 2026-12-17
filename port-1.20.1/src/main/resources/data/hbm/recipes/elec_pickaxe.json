@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "RDM",
+    " PB",
+    " P "
+  ],
+  "key": {
+    "R": {
+      "item": "hbm:bolt_dura_steel"
+    },
+    "P": {
+      "tag": "hbm:any_plastic_ingot"
+    },
+    "B": {
+      "item": "hbm:battery_pack_battery_lead"
+    },
+    "D": {
+      "tag": "forge:ingots/durasteel"
+    },
+    "M": {
+      "item": "hbm:motor"
+    }
+  },
+  "result": {
+    "item": "hbm:elec_pickaxe",
+    "count": 1
+  }
+}

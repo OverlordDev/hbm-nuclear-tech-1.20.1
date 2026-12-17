@@ -5335,5 +5335,9 @@
   "item.hbm.mirror_tool.angle": "Mirror angle too shallow! (min 45°)",
   "item.hbm.rbmk_tool.desc": "Shift+ПКМ по РБМК чтобы запомнить его позицию,$Shift+ПКМ по консоли чтобы соединить!",
   "item.hbm.rbmk_tool.linked": "Позиция установлена!",
-  "item.hbm.rbmk_tool.set": "РБМК соединён!"
+  "item.hbm.rbmk_tool.set": "РБМК соединён!",
+  "item.hbm.elec_sword": "Электродубинка",
+  "item.hbm.elec_pickaxe": "Ударный бур",
+  "item.hbm.elec_axe": "Электропила",
+  "item.hbm.elec_shovel": "Спиральный бур"
 }

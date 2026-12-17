@@ -5335,5 +5335,9 @@
   "item.hbm.mirror_tool.angle": "镜面角度过小！(最小为45°)",
   "item.hbm.rbmk_tool.desc": "按住Shift右击RBMK石墨式反应堆保存其坐标,$按住Shift右击控制台以连接反应堆!",
   "item.hbm.rbmk_tool.linked": "反应堆坐标已记录!",
-  "item.hbm.rbmk_tool.set": "反应堆已连接!"
+  "item.hbm.rbmk_tool.set": "反应堆已连接!",
+  "item.hbm.elec_sword": "电棍",
+  "item.hbm.elec_pickaxe": "冲击钻",
+  "item.hbm.elec_axe": "电锯",
+  "item.hbm.elec_shovel": "螺旋钻"
 }

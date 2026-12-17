@@ -5335,5 +5335,9 @@
   "item.hbm.mirror_tool.angle": "Кут дзеркала занадто малий! (мінімум 45°)",
   "item.hbm.rbmk_tool.desc": "Клацніть правою кнопкою миші з шифтом на РБМК, щоб зберегти позицію,$клацніть правою кнопкою миші з шифтом на консоль для підключення!",
   "item.hbm.rbmk_tool.linked": "Позиція встановлена!",
-  "item.hbm.rbmk_tool.set": "РБМК підключено!"
+  "item.hbm.rbmk_tool.set": "РБМК підключено!",
+  "item.hbm.elec_sword": "Електрошокер",
+  "item.hbm.elec_pickaxe": "Ударний бур",
+  "item.hbm.elec_axe": "Електрична бензопила",
+  "item.hbm.elec_shovel": "Спіральний бур"
 }

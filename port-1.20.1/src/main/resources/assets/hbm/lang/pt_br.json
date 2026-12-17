@@ -5336,5 +5336,9 @@
   "item.hbm.mirror_tool.angle": "Ângulo do espelho muito baixo! (mín. 45°)",
   "item.hbm.rbmk_tool.desc": "Agache-se e clique com o botão direito no RBMK para salvar a posição,$depois agache-se e clique com o botão direito no console para vinculá-lo!",
   "item.hbm.rbmk_tool.linked": "Posição definida!",
-  "item.hbm.rbmk_tool.set": "RBMK vinculado!"
+  "item.hbm.rbmk_tool.set": "RBMK vinculado!",
+  "item.hbm.elec_sword": "Bastão de Choque",
+  "item.hbm.elec_pickaxe": "Broca de Impacto",
+  "item.hbm.elec_axe": "Motosserra Elétrica",
+  "item.hbm.elec_shovel": "Broca Espiral"
 }
