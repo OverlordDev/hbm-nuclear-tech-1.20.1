@@ -3,7 +3,10 @@ package com.hbm.port.material.tool.ability;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import com.hbm.port.radiation.RadiationContamination;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.MagmaCube;
 import net.minecraft.world.entity.monster.Skeleton;
@@ -15,6 +18,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Port of {@code com.hbm.handler.ability.IWeaponAbility}.
@@ -109,9 +113,47 @@ public interface IWeaponAbility extends IBaseAbility {
             }
         }
     };
+    /** Original {@code RADIATION}: contaminates the victim with the creative-type dose of the level. */
+    IWeaponAbility RADIATION = new IWeaponAbility() {
+        float[] radAtLevel = { 15F, 50F, 500F };
+
+        @Override public String getName() { return "weapon.ability.radiation"; }
+        @Override public int levels() { return radAtLevel.length; }
+        @Override public String getExtension(int level) { return " (" + radAtLevel[level] + ")"; }
+        @Override public int sortOrder() { return SORT_ORDER_BASE + 1; }
+
+        @Override
+        public void onHit(int level, Level world, Player player, Entity victim, Item tool) {
+            if (victim instanceof LivingEntity living) {
+                RadiationContamination.contaminate(living, RadiationContamination.ContaminationType.CREATIVE,
+                        radAtLevel[level]);
+            }
+        }
+    };
+
+    /** The 25 collectible heads the original {@code BobbleType} lists after the blank one. */
+    String[] BOBBLEHEADS = { "strength", "perception", "endurance", "charisma", "intelligence", "agility", "luck",
+            "bob", "frizzle", "pu238", "vt", "doc", "bluehat", "pheo", "adam29", "uffr", "vaer", "nos", "drillgon",
+            "cirno", "microwave", "peep", "mellow", "abel", "wolf" };
+
+    /** Original {@code BOBBLE}: a dead monster rarely drops a random collectible bobblehead. */
+    IWeaponAbility BOBBLE = new IWeaponAbility() {
+        @Override public String getName() { return "weapon.ability.bobble"; }
+        @Override public int sortOrder() { return SORT_ORDER_BASE + 9; }
+
+        @Override
+        public void onHit(int level, Level world, Player player, Entity victim, Item tool) {
+            if (!(victim instanceof Monster mob) || mob.getHealth() > 0.0F) return;
+            int chance = mob.getMaxHealth() > 20 ? 750 : 1000;
+            if (world.getRandom().nextInt(chance) != 0) return;
+            String head = BOBBLEHEADS[world.getRandom().nextInt(BOBBLEHEADS.length)];
+            Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation("hbm", "bobblehead_" + head));
+            if (item != null) mob.spawnAtLocation(new ItemStack(item), 0.0F);
+        }
+    };
     // endregion handlers
 
-    IWeaponAbility[] ABILITIES = { NONE, VAMPIRE, STUN, BEHEADER };
+    IWeaponAbility[] ABILITIES = { NONE, RADIATION, VAMPIRE, STUN, BEHEADER, BOBBLE };
 
     static IWeaponAbility getByName(String name) {
         for (IWeaponAbility ability : ABILITIES) {

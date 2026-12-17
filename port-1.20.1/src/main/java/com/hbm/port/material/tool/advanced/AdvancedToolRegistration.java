@@ -6,6 +6,8 @@ import com.hbm.port.material.tool.HbmAxeItem;
 import com.hbm.port.material.tool.HbmPickaxeItem;
 import com.hbm.port.material.tool.HbmShovelItem;
 import com.hbm.port.material.tool.HbmSwordItem;
+import com.hbm.port.material.tool.ability.AbilityItems;
+import com.hbm.port.material.tool.ability.IAbilityTool;
 import com.hbm.port.material.tool.ability.IToolAreaAbility;
 import com.hbm.port.material.tool.ability.IToolHarvestAbility;
 import com.hbm.port.material.tool.ability.IWeaponAbility;
@@ -22,6 +24,7 @@ import net.minecraft.world.item.HoeItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegisterEvent;
 
 /**
@@ -60,6 +63,22 @@ public final class AdvancedToolRegistration {
     /** Original {@code MainRegistry.tMatDesh} repair item: {@code ingot_desh}. */
     public static final AdvancedToolMaterial DESH = new AdvancedToolMaterial("desh", 0, 7.5F, 10, 2,
             () -> MissingItems2Registration.item("ingot_desh"));
+
+    /** Original {@code matDecCobalt} ({@code HBM_COBALT2}), repaired with {@code ingot_cobalt}. */
+    public static final AdvancedToolMaterial COBALT_DECORATED = new AdvancedToolMaterial("cobalt_decorated", 2500,
+            15.0F, 75, 3, ingot("ingot_cobalt"));
+    /** Original {@code matStarmetal} ({@code HBM_STARMETAL}), repaired with {@code ingot_starmetal}. */
+    public static final AdvancedToolMaterial STARMETAL = new AdvancedToolMaterial("starmetal", 3000, 20.0F, 100, 3,
+            ingot("ingot_starmetal"));
+    /** Original {@code tMatSchrab} ({@code SCHRABIDIUM}), repaired with {@code ingot_schrabidium}. */
+    public static final AdvancedToolMaterial SCHRABIDIUM = new AdvancedToolMaterial("schrabidium", 10000, 50.0F, 200,
+            3, ingot("ingot_schrabidium"));
+    /** Original {@code matDwarf} (level 2, efficiency 4); {@code setMaxDamage(250)} replaced its 0 uses. */
+    public static final AdvancedToolMaterial DWARVEN = new AdvancedToolMaterial("dwarven", 250, 4.0F, 10, 2,
+            ingot("ingot_copper"));
+    /** Steel material of the smashing hammer, whose {@code setMaxDamage(2500)} replaced the 750 uses. */
+    public static final AdvancedToolMaterial HAMMER_STEEL = new AdvancedToolMaterial("hammer_steel", 2500, 8.0F, 10,
+            3, ingot("ingot_steel"));
 
     private static final Map<String, Supplier<Item>> FACTORIES = new LinkedHashMap<>();
     private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
@@ -113,6 +132,48 @@ public final class AdvancedToolRegistration {
                 .addAbility(IToolHarvestAbility.SILK, 0)
                 .addAbility(IToolHarvestAbility.LUCK, 1));
         hoe("desh_hoe", DESH);
+
+        sword("cobalt_decorated_sword", COBALT_DECORATED, 15.0F, 0.0D, item -> item
+                .addAbility(IWeaponAbility.BOBBLE, 0));
+        pickaxe("cobalt_decorated_pickaxe", COBALT_DECORATED, 6.0F, 0.0D, item -> decorated(item));
+        axe("cobalt_decorated_axe", COBALT_DECORATED, 8.0F, 0.0D, item -> {
+            decorated(item);
+            item.addAbility(IWeaponAbility.BEHEADER, 0);
+        });
+        shovel("cobalt_decorated_shovel", COBALT_DECORATED, 5.0F, 0.0D, item -> decorated(item));
+        hoe("cobalt_decorated_hoe", COBALT_DECORATED);
+
+        sword("starmetal_sword", STARMETAL, 25.0F, 0.0D, item -> item
+                .addAbility(IWeaponAbility.BEHEADER, 0)
+                .addAbility(IWeaponAbility.STUN, 1)
+                .addAbility(IWeaponAbility.BOBBLE, 0));
+        pickaxe("starmetal_pickaxe", STARMETAL, 8.0F, 0.0D, item -> starmetal(item));
+        axe("starmetal_axe", STARMETAL, 12.0F, 0.0D, item -> {
+            starmetal(item);
+            item.addAbility(IWeaponAbility.BEHEADER, 0);
+        });
+        shovel("starmetal_shovel", STARMETAL, 7.0F, 0.0D, item -> starmetal(item));
+        hoe("starmetal_hoe", STARMETAL);
+
+        sword("schrabidium_sword", SCHRABIDIUM, 75.0F, 0.0D, item -> item
+                .addAbility(IWeaponAbility.RADIATION, 1)
+                .addAbility(IWeaponAbility.VAMPIRE, 0));
+        pickaxe("schrabidium_pickaxe", SCHRABIDIUM, 20.0F, 0.0D, item -> schrabidium(item));
+        axe("schrabidium_axe", SCHRABIDIUM, 25.0F, 0.0D, item -> {
+            schrabidium(item);
+            item.addAbility(IWeaponAbility.BEHEADER, 0);
+        });
+        shovel("schrabidium_shovel", SCHRABIDIUM, 15.0F, 0.0D, item -> schrabidium(item));
+        hoe("schrabidium_hoe", SCHRABIDIUM);
+
+        FACTORIES.put("blades_desh", () -> new Item(new Item.Properties()));
+        TOOLS.add("blades_desh");
+
+        miner("dwarven_pickaxe", DWARVEN, 5.0F, -0.1D, item -> item
+                .addAbility(IToolAreaAbility.HAMMER, 0)
+                .addAbility(IToolAreaAbility.HAMMER_FLAT, 0));
+        miner("smashing_hammer", HAMMER_STEEL, 12.0F, -0.1D, item -> item
+                .addAbility(IToolHarvestAbility.SHREDDER, 0));
     }
 
     private AdvancedToolRegistration() { }
@@ -143,6 +204,51 @@ public final class AdvancedToolRegistration {
             toolsAdded = true;
             items(TOOLS).forEach(event::accept);
         }
+    }
+
+    /** The shared ability list of the cobalt decorated pickaxe, axe and shovel. */
+    private static void decorated(IAbilityTool tool) {
+        AbilityItems.addAbility(tool, IToolAreaAbility.RECURSION, 1);
+        AbilityItems.addAbility(tool, IToolAreaAbility.HAMMER, 0);
+        AbilityItems.addAbility(tool, IToolAreaAbility.HAMMER_FLAT, 0);
+        AbilityItems.addAbility(tool, IToolHarvestAbility.SILK, 0);
+        AbilityItems.addAbility(tool, IToolHarvestAbility.LUCK, 2);
+    }
+
+    /** The shared ability list of the starmetal pickaxe, axe and shovel. */
+    private static void starmetal(IAbilityTool tool) {
+        AbilityItems.addAbility(tool, IToolAreaAbility.RECURSION, 3);
+        AbilityItems.addAbility(tool, IToolAreaAbility.HAMMER, 1);
+        AbilityItems.addAbility(tool, IToolAreaAbility.HAMMER_FLAT, 1);
+        AbilityItems.addAbility(tool, IToolHarvestAbility.SILK, 0);
+        AbilityItems.addAbility(tool, IToolHarvestAbility.LUCK, 4);
+        AbilityItems.addAbility(tool, IWeaponAbility.STUN, 1);
+    }
+
+    /** The shared ability list of the schrabidium pickaxe, axe and shovel. */
+    private static void schrabidium(IAbilityTool tool) {
+        AbilityItems.addAbility(tool, IWeaponAbility.RADIATION, 0);
+        AbilityItems.addAbility(tool, IToolAreaAbility.HAMMER, 1);
+        AbilityItems.addAbility(tool, IToolAreaAbility.HAMMER_FLAT, 1);
+        AbilityItems.addAbility(tool, IToolAreaAbility.RECURSION, 6);
+        AbilityItems.addAbility(tool, IToolHarvestAbility.SILK, 0);
+        AbilityItems.addAbility(tool, IToolHarvestAbility.LUCK, 4);
+        AbilityItems.addAbility(tool, IToolHarvestAbility.SMELTER, 0);
+        AbilityItems.addAbility(tool, IToolHarvestAbility.SHREDDER, 0);
+    }
+
+    private static Supplier<Item> ingot(String name) {
+        return () -> ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, name));
+    }
+
+    private static void miner(String name, AdvancedToolMaterial material, float totalDamage, double movement,
+            Consumer<HbmPickaxeItem> abilities) {
+        FACTORIES.put(name, () -> {
+            HbmPickaxeItem item = new MinerPickaxeItem(material, totalDamage - 1F, PICKAXE_SPEED, movement);
+            abilities.accept(item);
+            return item;
+        });
+        TOOLS.add(name);
     }
 
     private static void sword(String name, AdvancedToolMaterial material, float totalDamage, double movement,

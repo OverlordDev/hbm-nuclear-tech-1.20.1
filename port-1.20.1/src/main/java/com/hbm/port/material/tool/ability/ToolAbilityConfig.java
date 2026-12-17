@@ -18,6 +18,7 @@ public final class ToolAbilityConfig {
     public static boolean abilityLuck = true;
     public static boolean abilitySilk = true;
     public static boolean abilityFurnace = true;
+    public static boolean abilityShredder = true;
     public static boolean abilityExplosion = true;
 
     private ToolAbilityConfig() { }

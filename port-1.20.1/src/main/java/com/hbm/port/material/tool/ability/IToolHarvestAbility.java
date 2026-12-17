@@ -1,5 +1,6 @@
 package com.hbm.port.material.tool.ability;
 
+import com.hbm.port.machine.shredder.ShredderRecipes;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Port of {@code com.hbm.handler.ability.IToolHarvestAbility}.
@@ -119,9 +121,27 @@ public interface IToolHarvestAbility extends IBaseAbility {
             }
         }
     };
+    /** Original {@code IToolHarvestAbility.SHREDDER}: the block drops its shredder result instead, scrap excluded. */
+    IToolHarvestAbility SHREDDER = new IToolHarvestAbility() {
+        @Override public String getName() { return "tool.ability.shredder"; }
+        @Override public boolean isAllowed() { return ToolAbilityConfig.abilityShredder; }
+        @Override public int sortOrder() { return SORT_ORDER_BASE + 4; }
+
+        @Override
+        public void onHarvestBlock(int level, Level world, BlockPos pos, Player player, BlockState state,
+                BlockPos dropPos) {
+            ItemStack result = ShredderRecipes.getShredderResult(world, new ItemStack(state.getBlock()));
+            boolean doesShred = result != null && !result.isEmpty()
+                    && !"scrap".equals(ForgeRegistries.ITEMS.getKey(result.getItem()).getPath());
+
+            ToolAbilityBreaker.harvestBlock(doesShred, world, pos, player, player.getMainHandItem(), dropPos);
+
+            if (doesShred) Block.popResource(world, dropPos, result.copy());
+        }
+    };
     // endregion handlers
 
-    IToolHarvestAbility[] ABILITIES = { NONE, SILK, LUCK, SMELTER };
+    IToolHarvestAbility[] ABILITIES = { NONE, SILK, LUCK, SMELTER, SHREDDER };
 
     static IToolHarvestAbility getByName(String name) {
         for (IToolHarvestAbility ability : ABILITIES) {

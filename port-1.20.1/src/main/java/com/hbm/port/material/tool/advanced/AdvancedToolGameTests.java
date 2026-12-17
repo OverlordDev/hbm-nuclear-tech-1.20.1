@@ -419,8 +419,9 @@ public class AdvancedToolGameTests {
     @GameTest(template = "empty")
     public static void advancedToolCreativeEntries(GameTestHelper helper) {
         List<Item> creative = AdvancedToolRegistration.creativeItems();
-        if (creative.size() != 10 || new HashSet<>(creative).size() != 10) {
-            helper.fail("Expected 10 unique advanced creative tool entries, got " + creative.size());
+        // CMB and desh (10), the decorated cobalt, starmetal and schrabidium sets (15), the two miner pickaxes and the desh blades.
+        if (creative.size() != 28 || new HashSet<>(creative).size() != 28) {
+            helper.fail("Expected 28 unique advanced creative tool entries, got " + creative.size());
             return;
         }
         for (String set : SETS) {

@@ -1120,8 +1120,8 @@ public class Loot2GameTests {
     @GameTest(template = "empty", batch = "loot2")
     public static void stillBlockedItemsAndReasonsStayDocumented(GameTestHelper helper) {
         for (String id : new String[]{
-                "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
-                "loot_20", "ingot_steel_dusted", "blades_desh", "chlorophyte_pickaxe", "plate_rubber",
+                "loot_20", "ingot_steel_dusted", "chlorophyte_pickaxe", "plate_rubber",
+                "loot_20", "ingot_steel_dusted", "chlorophyte_pickaxe", "plate_rubber",
                 "cell_anti_schrabidium", "casing_bag", "stamp_book",
                 "diamond_gavel", "lead_gavel",
                 "balefire_and_steel", "canned_conserve", "pipe_lead"}) {

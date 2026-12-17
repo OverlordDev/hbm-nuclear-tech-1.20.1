@@ -168,6 +168,12 @@ public final class AnvilRecipes {
                 new AnvilIngredient(new ItemStack(forged)), new AnvilIngredient(new ItemStack(forged))));
         SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(reforged),
                 new AnvilIngredient(new ItemStack(seared)), new AnvilIngredient(new ItemStack(forged))));
+        // AnvilRecipes lines 89-93: every cobalt tool + a meteorite ingot -> its decorated version (hot, tier 3).
+        for (String kind : new String[] {"sword", "pickaxe", "axe", "shovel", "hoe"}) {
+            SMITHING.add(new AnvilSmithingHotRecipe(3, new ItemStack(itemById("cobalt_decorated_" + kind)),
+                    new AnvilIngredient(new ItemStack(itemById("cobalt_" + kind))),
+                    new AnvilIngredient(new ItemStack(meteorite))));
+        }
         // AnvilRecipes line 96: gem_alexandrite + bottle_nuka -> flask_infusion (SHIELD, tier 4).
         SMITHING.add(new AnvilSmithingRecipe(4, new ItemStack(itemById("flask_infusion_shield")),
                 new AnvilIngredient(new ItemStack(itemById("gem_alexandrite"))),

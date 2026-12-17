@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FPF",
+    "PIP",
+    "FPF"
+  ],
+  "key": {
+    "F": {
+      "tag": "minecraft:small_flowers"
+    },
+    "P": {
+      "item": "hbm:armor_polish"
+    },
+    "I": {
+      "tag": "forge:dyes/black"
+    }
+  },
+  "result": {
+    "item": "hbm:ink",
+    "count": 1
+  }
+}

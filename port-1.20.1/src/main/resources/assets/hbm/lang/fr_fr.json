@@ -5110,5 +5110,10 @@
   "cannery.willow.7": "Now the willow's leaves can be harvested. Breaking the top block will drop a small willow plant, 3-6 leaves and keep the bottom part of the plant intact.",
   "cannery.willow.8": "Soon the plant will start growing again, yielding more leaves if the dirt is replaced with oily dirt. The leaves can be processed into cadmium powder using an ore acidizer.",
   "cannery.willow.9": "Harvesting willow leaves can be automated using the automatic buzzsaw, it will only break plants that are ready for harvest.",
-  "config.hbm.jungle_dungeon_spawn": "Spawn jungle dungeon on every nTH chunk"
+  "config.hbm.jungle_dungeon_spawn": "Spawn jungle dungeon on every nTH chunk",
+  "item.hbm.schrabidium_sword": "Épée de Schrabidium",
+  "item.hbm.schrabidium_pickaxe": "Pioche de Schrabidium",
+  "item.hbm.schrabidium_axe": "Hache de Schrabidium",
+  "item.hbm.schrabidium_shovel": "Pelle de schrabidium",
+  "item.hbm.schrabidium_hoe": "Houe de Schrabidium"
 }

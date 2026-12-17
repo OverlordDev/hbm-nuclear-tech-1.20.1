@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CDC",
+    "ISI",
+    "CDC"
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:ingots/copper"
+    },
+    "D": {
+      "item": "hbm:ducttape"
+    },
+    "I": {
+      "tag": "hbm:any_rubber_ingot"
+    },
+    "S": {
+      "item": "hbm:pads_slime"
+    }
+  },
+  "result": {
+    "item": "hbm:pads_static",
+    "count": 1
+  }
+}
