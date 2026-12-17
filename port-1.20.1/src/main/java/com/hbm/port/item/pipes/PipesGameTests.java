@@ -152,8 +152,8 @@ public class PipesGameTests {
 
     @GameTest(template = "empty", batch = "pipes1")
     public static void anvilRecipesUnblocked(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 161) {
-            helper.fail("Expected 161 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 167) {
+            helper.fail("Expected 167 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!checkPipeLoop(helper, PipeMaterial.IRON, Components.PLATE_IRON.get())) return;

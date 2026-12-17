@@ -815,7 +815,7 @@ public final class WeaponMods1GameTests {
                 "scope recipe result changed");
 
         // Recipe-table counts (unchanged by this slice except the 38 crafting JSONs above).
-        helper.assertTrue(AnvilRecipes.getConstruction().size() == 161 && AnvilRecipes.getSmithing().size() == 23,
+        helper.assertTrue(AnvilRecipes.getConstruction().size() == 167 && AnvilRecipes.getSmithing().size() == 36,
                 "anvil counts changed: " + AnvilRecipes.getConstruction().size() + "/" + AnvilRecipes.getSmithing().size());
         helper.assertTrue(PressRecipes.recipeCount() == 40, "press count changed: " + PressRecipes.recipeCount());
         helper.assertTrue(helper.getLevel().getRecipeManager()

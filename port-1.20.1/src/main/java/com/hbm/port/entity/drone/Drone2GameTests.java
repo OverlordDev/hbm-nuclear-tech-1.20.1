@@ -300,7 +300,8 @@ public final class Drone2GameTests {
                     + ", ticking = " + h.getLevel().shouldTickBlocksAt(center)
                     + ", line = " + h.getLevel().clip(new net.minecraft.world.level.ClipContext(Vec3.atCenterOf(center.above()),
                             Vec3.atCenterOf(requester.getBlockPos().above()), net.minecraft.world.level.ClipContext.Block.COLLIDER,
-                            net.minecraft.world.level.ClipContext.Fluid.NONE, null)).getType());
+                            net.minecraft.world.level.ClipContext.Fluid.NONE, null)).getType()
+                    + ", " + com.hbm.port.block.drone.WaypointEntity.describeNetwork(h.getLevel()));
             h.assertTrue(requester.getItem(9).is(Items.POISONOUS_POTATO) && requester.getItem(9).getCount() == 5,
                     "requester stock delivered");
             boolean docked = false;

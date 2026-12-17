@@ -50,6 +50,14 @@ abstract class DroneNode extends BlockEntity {
     /** Twenty-tick hook after the network refresh; the dock overrides it to dispatch drones. */
     void onDispatchTick() { }
 
+    static String describe(Level level) {
+        var chunks = NETWORKS.get(level);
+        if (chunks == null) return "no network";
+        StringBuilder out = new StringBuilder("time=" + level.getGameTime());
+        chunks.values().forEach(nodes -> nodes.forEach((point, node) -> out.append(" [").append(point.toShortString()).append(' ').append(node).append(']')));
+        return out.toString();
+    }
+
     Map<BlockPos, Node> local(int radius) {
         Map<BlockPos, Node> result = new HashMap<>();
         var chunks = NETWORKS.get(level);

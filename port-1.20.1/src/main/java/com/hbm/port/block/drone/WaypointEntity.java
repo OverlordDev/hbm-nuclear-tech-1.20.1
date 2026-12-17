@@ -14,6 +14,9 @@ import net.minecraft.world.phys.Vec3;
 public class WaypointEntity extends DroneNode {
     int height = 5;
 
+    /** Snapshot of every drone network node in the level, for test failure messages. */
+    public static String describeNetwork(net.minecraft.world.level.Level level) { return DroneNode.describe(level); }
+
     /** Look-overlay access for {@code com.hbm.port.overlay} (original {@code tile.height}). */
     public int overlayHeight() { return height; }
 

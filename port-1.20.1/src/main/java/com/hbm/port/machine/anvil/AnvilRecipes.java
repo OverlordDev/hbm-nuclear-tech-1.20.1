@@ -172,6 +172,28 @@ public final class AnvilRecipes {
         SMITHING.add(new AnvilSmithingRecipe(4, new ItemStack(itemById("flask_infusion_shield")),
                 new AnvilIngredient(new ItemStack(itemById("gem_alexandrite"))),
                 new AnvilIngredient(new ItemStack(itemById("bottle_nuka")))));
+        // AnvilRecipes lines 100-128, for the molds the foundry port has (no pipe items yet).
+        mold(0, AnvilIngredient.tag("forge:nuggets", 1));
+        mold(1, sample("billet_uranium", 1));
+        mold(2, AnvilIngredient.tag("forge:ingots", 1));
+        mold(3, sample("plate_iron", 1));
+        mold(19, sample("plate_cast_iron", 1));
+        mold(13, sample("plate_cast_iron", 3));
+        mold(4, sample("wire_fine_copper", 1));
+        mold(8, sample("shell_steel", 1));
+        mold(10, AnvilIngredient.tag("forge:ingots", 9));
+        mold(11, sample("plate_iron", 9));
+        mold(12, new AnvilIngredient(new ItemStack(Items.IRON_BLOCK)));
+        mold(20, sample("wire_dense_red_copper", 1));
+        mold(21, sample("wire_dense_red_copper", 9));
+    }
+
+    private static AnvilIngredient sample(String id, int count) {
+        return new AnvilIngredient(new ItemStack(itemById(id)), count);
+    }
+
+    private static void mold(int id, AnvilIngredient sample) {
+        SMITHING.add(new AnvilSmithingMold(id, sample));
     }
 
     private static void registerConstruction() {
@@ -634,6 +656,11 @@ public final class AnvilRecipes {
      * tag or pipe stay absent (see {@code merge/anvil2/NOTES.md}).
      */
     private static void registerRemainingConstruction() {
+        // AnvilRecipes lines 191-193: four plates to one shell. The first steel shell comes from here.
+        for (String material : new String[] {"aluminium", "copper", "saturnite", "steel", "titanium", "weaponsteel"}) {
+            CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient(new ItemStack(itemById("plate_" + material)), 4),
+                    new AnvilOutput(new ItemStack(itemById("shell_" + material)))).setTier(1));
+        }
         // AnvilRecipes lines 174-176: 16 stone bricks, 16 firebricks, 8 iron ingots, 8 copper ingots.
         CONSTRUCTION.add(new AnvilConstructionRecipe(new AnvilIngredient[] {
                 new AnvilIngredient(new ItemStack(Items.STONE_BRICKS), 16),

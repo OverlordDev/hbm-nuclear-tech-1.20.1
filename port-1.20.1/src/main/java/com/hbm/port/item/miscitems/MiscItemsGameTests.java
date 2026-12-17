@@ -260,7 +260,7 @@ public class MiscItemsGameTests {
                 || level.getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 329
                 || level.getRecipeManager().getAllRecipesFor(ShredderRegistration.SHREDDER_TYPE.get()).size() != 165
                 || LegacyBlastRecipes.recipeCount() != 13
-                || AnvilRecipes.getConstruction().size() != 161 || AnvilRecipes.getSmithing().size() != 23
+                || AnvilRecipes.getConstruction().size() != 167 || AnvilRecipes.getSmithing().size() != 36
                 || AssemblyRecipes.all(level).size() != 563
                 || AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES).size() != 560
                 || com.hbm.port.machine.reactorlegacy.BreederRecipes.all().size() != 31) {

@@ -407,7 +407,7 @@ public class Recipes2bGameTests {
                 && deshPlate.input.size() == 3
                 && deshPlate.input.get(1).matches(stack("powder_polymer", 2))
                 && deshPlate.input.get(1).matches(stack("powder_bakelite", 2)), "desh plate recipe is wrong");
-        pass &= check(helper, com.hbm.port.machine.anvil.AnvilRecipes.getConstruction().size() == 161,
+        pass &= check(helper, com.hbm.port.machine.anvil.AnvilRecipes.getConstruction().size() == 167,
                 "anvil construction count is not 161");
         if (pass) helper.succeed();
     }

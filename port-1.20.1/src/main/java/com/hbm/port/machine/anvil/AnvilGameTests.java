@@ -113,10 +113,47 @@ public class AnvilGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void castingMoldsComeFromTheAnvil(GameTestHelper helper) {
+        var base = new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new net.minecraft.resources.ResourceLocation("hbm", "mold_base")));
+        var castPlate = new net.minecraft.world.item.ItemStack(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                new net.minecraft.resources.ResourceLocation("hbm", "plate_cast_iron")));
+        AnvilSmithingRecipe plate = null;
+        for (AnvilSmithingRecipe recipe : AnvilRecipes.getSmithing()) {
+            if (recipe.matches(castPlate, base)) { plate = recipe; break; }
+        }
+        if (plate == null || plate.getSimpleOutput().getDamageValue() != 19
+                || !plate.getSimpleOutput().is(com.hbm.port.machine.foundry.FoundryRegistration.MOLD)) {
+            helper.fail("A cast plate and a mold blank do not make the cast plate mold");
+            return;
+        }
+        if (plate.amountConsumed(0, false) != 0 || plate.amountConsumed(1, false) != 1) {
+            helper.fail("The sample must stay and the blank must be used up");
+            return;
+        }
+        var nine = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 9);
+        int found = -1;
+        for (AnvilSmithingRecipe recipe : AnvilRecipes.getSmithing()) {
+            if (recipe.matches(nine, base)) { found = recipe.getSimpleOutput().getDamageValue(); break; }
+        }
+        if (found != 10) {
+            helper.fail("Nine ingots should make the ingots basin mold (10), got " + found);
+            return;
+        }
+        var shell = AnvilRecipes.getConstruction().stream().filter(recipe -> recipe.getDisplay().is(net.minecraftforge.registries.ForgeRegistries.ITEMS.getValue(
+                        new net.minecraft.resources.ResourceLocation("hbm", "shell_steel")))).findFirst();
+        if (shell.isEmpty()) {
+            helper.fail("No anvil recipe makes a steel shell");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void anvilSmithingMatchesAndConsumes(GameTestHelper helper) {
         List<AnvilSmithingRecipe> smithing = AnvilRecipes.getSmithing();
-        if (smithing.size() != 23) {
-            helper.fail("Expected the 18 anvil upgrades plus wings_murk, 3 meteorite hot-smithing rows and flask_infusion");
+        if (smithing.size() != 36) {
+            helper.fail("Expected the 18 anvil upgrades plus wings_murk, 3 meteorite hot-smithing rows, flask_infusion and 13 casting molds");
             return;
         }
 

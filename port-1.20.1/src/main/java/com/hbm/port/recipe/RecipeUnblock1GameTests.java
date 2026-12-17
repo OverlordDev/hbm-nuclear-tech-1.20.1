@@ -530,8 +530,8 @@ public final class RecipeUnblock1GameTests {
 
     @GameTest(template = "empty", batch = "recipeunblock1")
     public static void anvilAddedRecipesMatchOriginal(GameTestHelper helper) {
-        if (AnvilRecipes.getConstruction().size() != 161) {
-            helper.fail("Expected 161 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
+        if (AnvilRecipes.getConstruction().size() != 167) {
+            helper.fail("Expected 167 anvil construction recipes, got " + AnvilRecipes.getConstruction().size());
             return;
         }
         if (!expectPlate(helper, "forge:ingots/durasteel", "hbm:ingot_dura_steel", "hbm:plate_dura_steel")
