@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " S ",
+    "STS",
+    " S "
+  ],
+  "key": {
+    "S": [
+      {
+        "type": "forge:partial_nbt",
+        "item": "hbm:fluid_tank_full",
+        "nbt": {
+          "Fluid": 22
+        }
+      },
+      {
+        "type": "forge:partial_nbt",
+        "item": "hbm:canister_full",
+        "nbt": {
+          "Fluid": 22
+        }
+      }
+    ],
+    "T": {
+      "tag": "forge:ingots/steel"
+    }
+  },
+  "result": {
+    "item": "hbm:flame_conspiracy",
+    "count": 1
+  }
+}

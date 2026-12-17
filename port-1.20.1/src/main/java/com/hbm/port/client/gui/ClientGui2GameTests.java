@@ -346,8 +346,8 @@ public class ClientGui2GameTests {
         if (ChemicalPlantRecipes.all(helper.getLevel()).size() != 82) {
             helper.fail("Chemical plant recipe count changed from 82"); return;
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 563) {
-            helper.fail("Assembly recipe count changed from 563"); return;
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 564) {
+            helper.fail("Assembly recipe count changed from 564"); return;
         }
         helper.succeed();
     }

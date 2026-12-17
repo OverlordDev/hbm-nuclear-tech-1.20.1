@@ -644,8 +644,8 @@ public class FxGameTests {
         }
         List<AssemblyRecipe> assembly = AssemblyRecipes.all(level);
         List<AssemblyRecipe> available = AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES);
-        if (assembly.size() != 563 || available.size() != 560) {
-            h.fail("Assembly counts are " + assembly.size() + "/" + available.size() + " instead of 563/560"); return;
+        if (assembly.size() != 564 || available.size() != 561) {
+            h.fail("Assembly counts are " + assembly.size() + "/" + available.size() + " instead of 564/561"); return;
         }
         int copper = -1;
         for (int i = 0; i < available.size(); i++) {

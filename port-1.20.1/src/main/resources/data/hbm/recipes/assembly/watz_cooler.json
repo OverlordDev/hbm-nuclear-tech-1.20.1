@@ -1,0 +1,41 @@
+{
+  "type": "hbm:assembly",
+  "inputs": [
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_steel"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "tag": "forge:plates/cast_copper"
+      },
+      "count": 4
+    },
+    {
+      "ingredient": {
+        "tag": "hbm:any_rubber_ingot"
+      },
+      "count": 2
+    },
+    {
+      "ingredient": {
+        "item": "hbm:item_expensive_ferro_plating"
+      },
+      "count": 3
+    },
+    {
+      "ingredient": {
+        "item": "hbm:item_expensive_plastic"
+      },
+      "count": 4
+    }
+  ],
+  "output": {
+    "item": "hbm:watz_cooler",
+    "count": 3
+  },
+  "duration": 200,
+  "power": 100
+}

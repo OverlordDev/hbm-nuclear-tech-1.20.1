@@ -893,8 +893,8 @@ public final class Weapons1GameTests {
                 || !container.getItem(7).isEmpty()) {
             close(helper, "Ammo press consume did not shrink the exact ingredients"); return;
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 563
-                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 560) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 564
+                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 561) {
             close(helper, "Assembly recipe counts changed unexpectedly"); return;
         }
         helper.succeed();

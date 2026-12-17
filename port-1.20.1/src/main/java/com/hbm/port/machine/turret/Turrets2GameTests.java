@@ -291,12 +291,12 @@ public class Turrets2GameTests {
     @GameTest(template = "blast_layout", batch = "turrets2")
     public static void assemblyTurretRecipesAndNewCounts(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
-        if (AssemblyRecipes.all(level).size() != 563) {
-            helper.fail("Assembly recipe count is " + AssemblyRecipes.all(level).size() + " instead of 563"); return;
+        if (AssemblyRecipes.all(level).size() != 564) {
+            helper.fail("Assembly recipe count is " + AssemblyRecipes.all(level).size() + " instead of 564"); return;
         }
         List<AssemblyRecipe> available = AssemblyRecipes.available(level, AssemblyRecipes.POOL_PLATES);
-        if (available.size() != 560) {
-            helper.fail("Plate-pool available assembly recipes are " + available.size() + " instead of 560"); return;
+        if (available.size() != 561) {
+            helper.fail("Plate-pool available assembly recipes are " + available.size() + " instead of 561"); return;
         }
         int copperIndex = -1;
         for (int i = 0; i < available.size(); i++) {

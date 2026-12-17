@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:potato"
+    },
+    {
+      "tag": "forge:wires/fine/aluminum"
+    },
+    {
+      "tag": "forge:wires/fine/copper"
+    }
+  ],
+  "result": {
+    "item": "hbm:battery_potato",
+    "count": 1,
+    "nbt": "{charge:1000L}"
+  }
+}

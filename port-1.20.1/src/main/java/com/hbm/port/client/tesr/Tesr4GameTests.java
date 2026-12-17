@@ -526,9 +526,9 @@ public class Tesr4GameTests {
             if (!text.startsWith("{") || !text.endsWith("}")) { helper.fail("Lang fragment " + file + " is not a JSON object"); return; }
             JsonParser.parseString(text);
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 563
-                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 560) {
-            helper.fail("Assembly counts changed from 563/560"); return;
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 564
+                || AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 561) {
+            helper.fail("Assembly counts changed from 564/561"); return;
         }
         if (helper.getLevel().getRecipeManager().getAllRecipesFor(OreProcRegistration.CRYSTALLIZER_TYPE.get()).size() != 329) {
             helper.fail("Crystallizer recipe count changed from 329"); return;

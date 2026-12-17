@@ -31,12 +31,12 @@ public class AssemblyDataGameTests {
     @GameTest(template = "empty")
     public static void portedRecipesLoadAndCarryOriginalValues(GameTestHelper helper) {
         // Combined assembly table: base + excavator + turrets + kits1 chopper + miscitems satellite + fx missiles.
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 563) {
-            helper.fail("Expected 563 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 564) {
+            helper.fail("Expected 564 assembly recipes, got " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
-        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 560) {
-            helper.fail("The plate blueprint pool does not expose all 560 available recipes");
+        if (AssemblyRecipes.available(helper.getLevel(), AssemblyRecipes.POOL_PLATES).size() != 561) {
+            helper.fail("The plate blueprint pool does not expose all 561 available recipes");
             return;
         }
 
@@ -198,7 +198,7 @@ public class AssemblyDataGameTests {
             helper.fail("machine_rtg does not carry the ass.rtg values");
             return;
         }
-        if (AssemblyRecipes.all(helper.getLevel()).size() != 563) {
+        if (AssemblyRecipes.all(helper.getLevel()).size() != 564) {
             helper.fail("Unexpected assembly recipe count: " + AssemblyRecipes.all(helper.getLevel()).size());
             return;
         }
