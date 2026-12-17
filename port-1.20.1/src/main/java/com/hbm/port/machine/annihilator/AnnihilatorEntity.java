@@ -48,6 +48,12 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  * successful burn are cosmetic and are not reproduced.</p>
  */
 public class AnnihilatorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public static final int INVENTORY_SIZE = 11;
     public static final int SLOT_TRASH = 0;
     public static final int SLOT_FLUID_ID = 1;

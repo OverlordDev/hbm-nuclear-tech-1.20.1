@@ -62,6 +62,12 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  */
 public class SolderingStationEntity extends BlockEntity implements WorldlyContainer, MenuProvider,
         IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code new FluidTank(Fluids.NONE, 8_000)}. */
     public static final int TANK_CAPACITY = 8_000;
     /** {@code maxPower = 2_000} before the first tick. */

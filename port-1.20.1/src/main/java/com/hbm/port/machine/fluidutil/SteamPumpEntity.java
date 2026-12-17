@@ -14,6 +14,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * 1,000 mB steam tank and a 10 mB spent-steam tank.
  */
 public class SteamPumpEntity extends PumpEntity {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code steam = new FluidTank(Fluids.STEAM, 1_000)}. */
     public static final int STEAM_CAPACITY = 1_000;
     /** {@code lps = new FluidTank(Fluids.SPENTSTEAM, 10)}. */

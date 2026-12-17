@@ -298,8 +298,11 @@ public class ArmorFoodGameTests {
                     && plain.getAbilities().hazardClasses().containsAll(Set.of(ArmorAbilities.HazardClass.LIGHT,
                     ArmorAbilities.HazardClass.SAND)), name + " iron/hazard stats changed")) return;
             ItemStack worn = new ItemStack(piece);
-            if (!check(helper, MaskProtection.getProtection(worn).equals(Set.of(
-                    ArmorAbilities.HazardClass.LIGHT, ArmorAbilities.HazardClass.SAND)),
+            Player wearer = helper.makeMockPlayer();
+            wearer.setItemSlot(EquipmentSlot.HEAD, worn);
+            if (!check(helper, com.hbm.port.armor.ArmorUtil.hasAllProtection(wearer,
+                    ArmorAbilities.HazardClass.LIGHT, ArmorAbilities.HazardClass.SAND)
+                    && !com.hbm.port.armor.ArmorUtil.hasAllProtection(wearer, ArmorAbilities.HazardClass.GAS_LUNG),
                     name + " protection changed")) return;
         }
         Item mask = item("mask_of_infamy");
@@ -867,7 +870,7 @@ public class ArmorFoodGameTests {
                 "canister_lightoil", "canister_heavyoil", "canister_bitumen", "canister_smear",
                 "canister_canola", "canister_reoil", "canister_petroil", "canister_fracksol",
                 "canister_naphtha", "canister_ethanol", "battery_steam", "battery_steam_large",
-                "t45_helmet", "t45_plate", "t45_legs", "t45_boots", "t45_kit", "syringe_mkunicorn",
+                "t45_helmet", "t45_plate", "t45_legs", "t45_boots", "t45_kit",
                 "cbt_device"}) {
             ResourceLocation legacyId = ResourceLocation.tryParse("hbm:" + legacy);
             boolean absent = legacyId == null || BuiltInRegistries.ITEM.get(legacyId) == Items.AIR;

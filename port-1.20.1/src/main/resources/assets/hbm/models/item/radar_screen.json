@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/radar_screen"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

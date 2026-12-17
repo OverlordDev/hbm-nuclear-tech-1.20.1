@@ -98,7 +98,7 @@ public class SatelliteMultiblockBlock extends BaseEntityBlock implements IMultib
     private final Shape shape;
 
     public SatelliteMultiblockBlock(Properties properties, Shape shape) {
-        super(properties);
+        super(properties.noOcclusion());
         this.shape = shape;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }

@@ -23,14 +23,14 @@ import net.minecraft.world.phys.BlockHitResult;
  * {@code PORT = true} and therefore a {@link AnnihilatorPartEntity}.
  */
 public class AnnihilatorPartBlock extends BaseEntityBlock {
-    public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 2);
+    public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 2 * AnnihilatorLayout.ALONG);
     public static final IntegerProperty DY = IntegerProperty.create("dy", 0, 10);
-    public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 2);
+    public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 2 * AnnihilatorLayout.ALONG);
     public static final BooleanProperty PORT = BooleanProperty.create("port");
 
     public AnnihilatorPartBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(DX, 1).setValue(DY, 2).setValue(DZ, 1).setValue(PORT, false));
+        registerDefaultState(stateDefinition.any().setValue(DX, AnnihilatorLayout.ALONG).setValue(DY, 2).setValue(DZ, AnnihilatorLayout.ALONG).setValue(PORT, false));
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -44,7 +44,7 @@ public class AnnihilatorPartBlock extends BaseEntityBlock {
     }
 
     public static BlockPos core(BlockPos pos, BlockState state) {
-        return pos.offset(1 - state.getValue(DX), AnnihilatorLayout.EXTRA_DOWN - state.getValue(DY), 1 - state.getValue(DZ));
+        return pos.offset(AnnihilatorLayout.ALONG - state.getValue(DX), AnnihilatorLayout.EXTRA_DOWN - state.getValue(DY), AnnihilatorLayout.ALONG - state.getValue(DZ));
     }
 
     @Override public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hit) {

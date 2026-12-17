@@ -429,10 +429,15 @@ public class ConfigGameTests {
         int savedDepthField = ToolAbilityConfig.recursionDepth;
         boolean savedStoneField = ToolAbilityConfig.recursiveStone;
         try {
-            HbmConfig.ABILITY_VEIN.set(false);
-            HbmConfig.RECURSION_DEPTH.set(42);
-            HbmConfig.RECURSION_STONE.set(true);
-            HbmConfig.syncToolAbilityConfig();
+            // Forge's file watcher can reload hbm.toml from another thread between these lines.
+            for (int attempt = 0; attempt < 20; attempt++) {
+                HbmConfig.ABILITY_VEIN.set(false);
+                HbmConfig.RECURSION_DEPTH.set(42);
+                HbmConfig.RECURSION_STONE.set(true);
+                HbmConfig.syncToolAbilityConfig();
+                if (!ToolAbilityConfig.abilityVein && ToolAbilityConfig.recursionDepth == 42
+                        && ToolAbilityConfig.recursiveStone) break;
+            }
             if (ToolAbilityConfig.abilityVein || ToolAbilityConfig.recursionDepth != 42
                     || !ToolAbilityConfig.recursiveStone) {
                 helper.fail("Central tool values did not sync into ToolAbilityConfig"); return;

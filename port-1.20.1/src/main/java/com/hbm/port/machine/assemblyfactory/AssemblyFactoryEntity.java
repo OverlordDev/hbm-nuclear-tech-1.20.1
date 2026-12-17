@@ -56,6 +56,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * and the upgrade slots are simply read.</p>
  */
 public class AssemblyFactoryEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code new FluidTank(Fluids.NONE, 4_000)}. */
     public static final int TANK_CAPACITY = 4_000;
     /** {@code maxPower} floor: {@code BobMathUtil.max(power, maxPower, 1_000_000)}. */

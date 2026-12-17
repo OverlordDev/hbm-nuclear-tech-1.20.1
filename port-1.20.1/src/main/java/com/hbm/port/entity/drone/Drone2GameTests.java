@@ -40,6 +40,22 @@ public final class Drone2GameTests {
     private static final BlockPos P = new BlockPos(1, 1, 1);
     private static final InteractionHand HAND = InteractionHand.MAIN_HAND;
 
+    /** Requesters left standing by earlier tests join the same network and win the dock's random pick. */
+    private static void removeOtherDroneNodes(GameTestHelper h) {
+        var level = h.getLevel();
+        var center = new net.minecraft.world.level.ChunkPos(h.absolutePos(BlockPos.ZERO));
+        for (int x = -6; x <= 6; x++) for (int z = -6; z <= 6; z++) {
+            var chunk = level.getChunkSource().getChunkNow(center.x + x, center.z + z);
+            if (chunk == null) continue;
+            for (var entity : List.copyOf(chunk.getBlockEntities().values())) {
+                if (entity.getClass().getPackageName().equals("com.hbm.port.block.drone")) {
+                    if (entity instanceof net.minecraft.world.Container container) container.clearContent();
+                    level.removeBlock(entity.getBlockPos(), false);
+                }
+            }
+        }
+    }
+
     private static DockEntity placeDock(GameTestHelper h, Role role, BlockPos relative) {
         BlockPos pos = h.absolutePos(relative);
         h.getLevel().setBlockAndUpdate(pos, role.block.get().defaultBlockState());
@@ -250,22 +266,35 @@ public final class Drone2GameTests {
         });
     }
 
-    @GameTest(template = "empty", batch = "drone2", timeoutTicks = 600)
+    @GameTest(template = "empty", batch = "drone2_dispatch", timeoutTicks = 600)
     public static void droneRequesterDispatchEndToEnd(GameTestHelper h) {
-        var dock = placeDock(h, Role.DOCK, new BlockPos(1, 1, 1));
-        var provider = placeDock(h, Role.PROVIDER, new BlockPos(3, 1, 1));
-        BlockPos waypointPos = h.absolutePos(new BlockPos(5, 1, 1));
+        // Everything stays in one chunk: the test ticket does not make a neighbouring chunk tick entities.
+        // High above the plots and with an item of its own: nodes left by other drone tests stay out of its network.
+        BlockPos plot = h.absolutePos(new BlockPos(1, 1, 1));
+        BlockPos origin = new BlockPos((plot.getX() & ~15) + 4, plot.getY() + 40, (plot.getZ() & ~15) + 8)
+                .subtract(h.absolutePos(BlockPos.ZERO));
+        removeOtherDroneNodes(h);
+        // Links need line of sight, and everything outside the template is terrain.
+        BlockPos corner = h.absolutePos(origin);
+        for (BlockPos cell : BlockPos.betweenClosed(corner.offset(-2, -1, -3), corner.offset(9, 9, 3))) {
+            h.getLevel().setBlockAndUpdate(cell, Blocks.AIR.defaultBlockState());
+        }
+        var dock = placeDock(h, Role.DOCK, origin);
+        var provider = placeDock(h, Role.PROVIDER, origin.offset(2, 0, 0));
+        BlockPos waypointPos = h.absolutePos(origin.offset(4, 0, 0));
         h.getLevel().setBlockAndUpdate(waypointPos.below(), Blocks.STONE.defaultBlockState());
         h.getLevel().setBlockAndUpdate(waypointPos, Role.WAYPOINT.block.get().defaultBlockState());
-        var requester = placeDock(h, Role.REQUESTER, new BlockPos(7, 1, 1));
-        provider.setItem(0, new ItemStack(Items.APPLE, 5));
-        requester.setItem(0, new ItemStack(Items.APPLE));
+        var requester = placeDock(h, Role.REQUESTER, origin.offset(6, 0, 0));
+        provider.setItem(0, new ItemStack(Items.POISONOUS_POTATO, 5));
+        requester.setItem(0, new ItemStack(Items.POISONOUS_POTATO));
         requester.matcher.nextMode(requester.getItem(0), 0);
         dock.setItem(0, DroneEntityRegistration.requestStack());
         BlockPos center = dock.getBlockPos();
         h.succeedWhen(() -> {
-            h.assertTrue(provider.isEmpty(), "provider emptied by dispatch");
-            h.assertTrue(requester.getItem(9).is(Items.APPLE) && requester.getItem(9).getCount() == 5,
+            h.assertTrue(provider.isEmpty(), "provider emptied by dispatch; dock slot 0 = " + dock.getItem(0)
+                    + ", request drones nearby = " + h.getLevel().getEntitiesOfClass(EntityRequestDrone.class,
+                            new AABB(center).inflate(64)).size());
+            h.assertTrue(requester.getItem(9).is(Items.POISONOUS_POTATO) && requester.getItem(9).getCount() == 5,
                     "requester stock delivered");
             boolean docked = false;
             for (int i = 0; i < dock.getContainerSize(); i++) {

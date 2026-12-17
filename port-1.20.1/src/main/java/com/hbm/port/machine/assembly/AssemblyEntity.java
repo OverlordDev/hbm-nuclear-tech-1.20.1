@@ -179,6 +179,8 @@ public class AssemblyEntity extends BlockEntity implements IEnergyReceiver, IFlu
             changedBattery = true;
         }
         if (oldPower != power || oldProgress != progress || oldDidProcess != didProcess || changedBattery) setChanged();
+        // The client animates the arms from this flag.
+        if (oldDidProcess != didProcess && level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 2);
         this.loopAudio.tick(this.level, this.worldPosition, this.didProcess, LoopAudio.MOTOR);
     }
 

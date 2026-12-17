@@ -44,7 +44,7 @@ public class ExcavatorBlock extends BaseEntityBlock {
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public ExcavatorBlock(Properties properties) {
-        super(properties);
+        super(properties.noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

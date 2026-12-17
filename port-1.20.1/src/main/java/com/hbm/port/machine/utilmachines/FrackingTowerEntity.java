@@ -64,6 +64,12 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class FrackingTowerEntity extends BlockEntity
         implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyReceiver, IFluidCopiable, IPortManaged, IPersistentNBT, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code maxPower}. */
     public static final long MAX_POWER = 5_000_000L;
     /** {@code consumption}. */

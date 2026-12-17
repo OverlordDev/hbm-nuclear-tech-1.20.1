@@ -65,6 +65,12 @@ import net.minecraftforge.items.wrapper.SidedInvWrapper;
  */
 public class LaunchPadLargeEntity extends BlockEntity implements IEnergyReceiver, IFluidStandardReceiver,
         WorldlyContainer, MenuProvider, PadTargetHolder, IFluidCopiable{
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public static final int SLOT_MISSILE = 0;
     public static final int SLOT_DESIGNATOR = 1;
     public static final int SLOT_BATTERY = 2;

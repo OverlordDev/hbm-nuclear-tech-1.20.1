@@ -42,7 +42,7 @@ public class AnnihilatorBlock extends BaseEntityBlock {
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public AnnihilatorBlock(Properties properties) {
-        super(properties);
+        super(properties.noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 
@@ -80,9 +80,9 @@ public class AnnihilatorBlock extends BaseEntityBlock {
         for (BlockPos pos : AnnihilatorLayout.occupiedPositions(core, facing)) {
             if (pos.equals(core)) continue;
             BlockState part = AnnihilatorRegistration.MACHINE_ANNIHILATOR_PART.get().defaultBlockState()
-                    .setValue(AnnihilatorPartBlock.DX, pos.getX() - core.getX() + 1)
+                    .setValue(AnnihilatorPartBlock.DX, pos.getX() - core.getX() + AnnihilatorLayout.ALONG)
                     .setValue(AnnihilatorPartBlock.DY, pos.getY() - core.getY() + AnnihilatorLayout.EXTRA_DOWN)
-                    .setValue(AnnihilatorPartBlock.DZ, pos.getZ() - core.getZ() + 1)
+                    .setValue(AnnihilatorPartBlock.DZ, pos.getZ() - core.getZ() + AnnihilatorLayout.ALONG)
                     .setValue(AnnihilatorPartBlock.PORT, ports.contains(pos));
             level.setBlock(pos, part, 3);
         }

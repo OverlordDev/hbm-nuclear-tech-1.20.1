@@ -384,6 +384,9 @@ public class ExplosivesGameTests {
         }
         zombie.moveTo(pos.getX() + 64D, pos.getY(), pos.getZ());
         zombie.discard();
+        // The plot is a fixed world position; mobs left there by other tests would keep the mine unarmed.
+        level.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                new net.minecraft.world.phys.AABB(pos).inflate(16)).forEach(net.minecraft.world.entity.Entity::discard);
         LandmineBlockEntity.serverTick(level, pos, state, mine);
         if (!mine.isPrimed) { helper.fail("The mine did not arm after the mob left"); return; }
         Zombie victim = new Zombie(EntityType.ZOMBIE, level);

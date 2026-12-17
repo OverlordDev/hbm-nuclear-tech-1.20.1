@@ -33,7 +33,7 @@ public class PumpBlock extends BaseEntityBlock {
     private final boolean steam;
 
     public PumpBlock(Properties properties, boolean steam) {
-        super(properties);
+        super(properties.noOcclusion());
         this.steam = steam;
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }

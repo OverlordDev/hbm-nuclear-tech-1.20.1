@@ -55,7 +55,7 @@ public class LaunchPadLargeBlock extends BaseEntityBlock implements MissilePad, 
     private static final ThreadLocal<Set<BlockPos>> PLACING = ThreadLocal.withInitial(HashSet::new);
 
     public LaunchPadLargeBlock(Properties properties) {
-        super(properties);
+        super(properties.noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

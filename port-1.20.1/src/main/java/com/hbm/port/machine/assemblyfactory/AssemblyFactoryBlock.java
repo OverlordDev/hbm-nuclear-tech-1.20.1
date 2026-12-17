@@ -50,7 +50,7 @@ public class AssemblyFactoryBlock extends BaseEntityBlock implements IMultiblock
     private static final ThreadLocal<Set<BlockPos>> DISMANTLING = ThreadLocal.withInitial(HashSet::new);
 
     public AssemblyFactoryBlock(Properties properties) {
-        super(properties);
+        super(properties.noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(FACING, Direction.NORTH));
     }
 

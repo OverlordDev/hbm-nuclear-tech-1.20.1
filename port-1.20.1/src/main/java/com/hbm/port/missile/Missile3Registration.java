@@ -82,7 +82,7 @@ public final class Missile3Registration {
             () -> new PadPartBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F).sound(SoundType.METAL)
                     .noOcclusion().noLootTable(), true));
     public static final RegistryObject<Item> LAUNCH_PAD_LARGE_ITEM = ITEMS.register("launch_pad_large",
-            () -> new BlockItem(LAUNCH_PAD_LARGE.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(LAUNCH_PAD_LARGE.get(), new Item.Properties()));
 
     /** {@code ModBlocks.launch_pad_rusted}: iron, hardness 5, resistance 10, {@code block_rust}. */
     public static final RegistryObject<Block> LAUNCH_PAD_RUSTED = BLOCKS.register("launch_pad_rusted",

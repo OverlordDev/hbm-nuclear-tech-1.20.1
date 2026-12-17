@@ -83,6 +83,12 @@ import net.minecraft.world.phys.Vec3;
  * the 1.20 equivalent of {@code createStackedBlock}.</p>
  */
 public class ExcavatorEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardReceiver, IEnergyReceiver, IFluidCopiable, IUpgradeInfoProvider {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code maxPower = 1_000_000}. */
     public static final long MAX_POWER = 1_000_000L;
     /** {@code baseConsumption = 10_000L}. */

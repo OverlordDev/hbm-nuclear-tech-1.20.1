@@ -32,7 +32,7 @@ import net.minecraft.world.level.block.state.BlockState;
  * with its four horizontals), so the shells have no block entity at all.</p>
  */
 public class FrackingTowerBlock extends UtilMachineBlock implements IPersistentInfoProvider {
-    public FrackingTowerBlock(Properties properties) { super(properties); }
+    public FrackingTowerBlock(Properties properties) { super(properties.noOcclusion()); }
 
     @Override public UtilMachineShape shape() { return FrackingTowerLayout.SHAPE; }
     @Override protected Block partBlock() { return UtilMachinesRegistration.MACHINE_FRACKING_TOWER_PART.get(); }

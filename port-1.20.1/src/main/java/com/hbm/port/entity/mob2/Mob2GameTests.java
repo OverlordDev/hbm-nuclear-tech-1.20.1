@@ -583,32 +583,34 @@ public class Mob2GameTests {
         }
         dropTest.discard();
 
+        // Spawned entities are only visible to queries inside the chunk the test keeps loaded.
+        BlockPos mid = new BlockPos((stone.getX() & ~15) + 6, stone.getY(), (stone.getZ() & ~15) + 6);
         // Chopper bullet and mine trigger via chopperAiTick.
         EntityHunterChopper gunner = new EntityHunterChopper(Mob2Registration.HUNTER_CHOPPER.get(), level);
-        gunner.setPos(stone.getX() + 0.5, stone.getY() + 20, stone.getZ() + 0.5);
+        gunner.setPos(mid.getX() + 0.5, mid.getY() + 20, mid.getZ() + 0.5);
         Cow target = new Cow(EntityType.COW, level);
-        target.setPos(stone.getX() + 6.5, stone.getY() + 20, stone.getZ() + 0.5);
+        target.setPos(mid.getX() + 6.5, mid.getY() + 20, mid.getZ() + 0.5);
         level.addFreshEntity(target);
         gunner.targetedEntity = target;
         gunner.attackCounter = 119;
         int bulletsBefore = level.getEntitiesOfClass(BulletMK4Entity.class,
-                new AABB(stone.getX(), stone.getY() + 20, stone.getZ(), stone.getX(), stone.getY() + 20,
-                        stone.getZ()).inflate(8)).size();
+                new AABB(mid.getX(), mid.getY() + 20, mid.getZ(), mid.getX(), mid.getY() + 20,
+                        mid.getZ()).inflate(8)).size();
         gunner.chopperAiTick();
         int bulletsAfter = level.getEntitiesOfClass(BulletMK4Entity.class,
-                new AABB(stone.getX(), stone.getY() + 20, stone.getZ(), stone.getX(), stone.getY() + 20,
-                        stone.getZ()).inflate(8)).size();
+                new AABB(mid.getX(), mid.getY() + 20, mid.getZ(), mid.getX(), mid.getY() + 20,
+                        mid.getZ()).inflate(8)).size();
         if (bulletsAfter <= bulletsBefore) { h.fail("Chopper attack counter did not fire a bullet"); return; }
         boolean mineSpawned = false;
         for (int i = 0; i < 200 && !mineSpawned; i++) {
-            gunner.setPos(stone.getX() + 0.5, stone.getY() + 20, stone.getZ() + 0.5);
+            gunner.setPos(mid.getX() + 0.5, mid.getY() + 20, mid.getZ() + 0.5);
             gunner.targetedEntity = target;
             gunner.attackCounter = 150;
             gunner.mineDropCounter = 101;
             gunner.chopperAiTick();
             mineSpawned = !level.getEntitiesOfClass(EntityChopperMine.class,
-                    new AABB(stone.getX(), stone.getY() + 20, stone.getZ(), stone.getX(), stone.getY() + 20,
-                            stone.getZ()).inflate(8)).isEmpty();
+                    new AABB(mid.getX(), mid.getY() + 20, mid.getZ(), mid.getX(), mid.getY() + 20,
+                            mid.getZ()).inflate(8)).isEmpty();
         }
         if (!mineSpawned) { h.fail("Chopper never dropped a mine"); return; }
         gunner.discard();
@@ -616,7 +618,7 @@ public class Mob2GameTests {
 
         // UFO attacks and death sequence.
         EntityUFO ufo = new EntityUFO(Mob2Registration.UFO.get(), level);
-        BlockPos sky = new BlockPos(stone.getX(), 285, stone.getZ());
+        BlockPos sky = new BlockPos(mid.getX(), 285, mid.getZ());
         ufo.setPos(sky.getX() + 0.5, sky.getY(), sky.getZ() + 0.5);
         level.addFreshEntity(ufo);
         Cow ufoTarget = new Cow(EntityType.COW, level);
@@ -804,7 +806,7 @@ public class Mob2GameTests {
         }
         if (BuiltInRegistries.ENTITY_TYPE.getOptional(id("entity_ntm_siege_laser")).isEmpty()
                 || BuiltInRegistries.ITEM.getOptional(id("spawn_worm")).isEmpty()
-                || BuiltInRegistries.ITEM.getOptional(id("bottled_cloud")).isPresent()
+                || BuiltInRegistries.ITEM.getOptional(id("bottled_cloud")).isEmpty()
                 || BuiltInRegistries.ITEM.getOptional(id("plastic_bag")).isPresent()) {
             h.fail("Scope boundary items/types changed unexpectedly"); return;
         }

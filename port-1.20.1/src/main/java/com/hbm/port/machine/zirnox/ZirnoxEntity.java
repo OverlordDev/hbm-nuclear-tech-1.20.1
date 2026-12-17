@@ -61,6 +61,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * removes the multiblock and creates the original power-12 explosion.</p>
  */
 public class ZirnoxEntity extends BlockEntity implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityReactorZirnox.maxHeat}. */
     public static final int MAX_HEAT = 100_000;
     /** {@code TileEntityReactorZirnox.maxPressure}. */

@@ -37,6 +37,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * add the usual {@code _max}, {@code _type} and {@code _p} sub-keys).</p>
  */
 public class HeatBoilerEntity extends BlockEntity implements IFluidStandardTransceiver, IFluidCopiable{
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityHeatBoiler.maxHeat}. */
     public static final int MAX_HEAT = 3_200_000;
     /** {@code TileEntityHeatBoiler.diffusion}. */

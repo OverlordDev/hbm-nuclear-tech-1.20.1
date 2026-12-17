@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
  * four blocks behind the clicked anchor and the main volume is 3 wide, 3 tall and 9 long along the
  * facing axis. {@code getAllDimensions()} adds the second original box {@code {8, -2, 1, 1, 1, 1}}
  * centred three blocks behind the core; that column is 3 x 11 x 3 and rises six blocks above the
- * main box (it is the annihilator's chimney). The union covers 153 cells.</p>
+ * main box (it is the annihilator's chimney). The union covers 135 cells.</p>
  *
  * <p>{@code getAllPorts} are three {@code makeExtra} cells, core relative: the two front corners at
  * {@code facing * 3 +/- lateral} and the clicked anchor itself at {@code facing * 4}. They are
@@ -35,10 +35,13 @@ final class AnnihilatorLayout {
     static final int ALONG = 4;
     static final int LATERAL = 1;
     static final int HEIGHT = 2;
+    /** Bias of the part blocks' DY property; kept so parts of existing worlds still find their core. */
     static final int EXTRA_DOWN = 2;
+    /** The negative "down" of the original box: the chimney starts two blocks above the core. */
+    static final int EXTRA_FROM = 2;
     static final int EXTRA_UP = 8;
-    /** {@code 3*3*9 + 3*11*3 - 3*3*3}. */
-    static final int VOLUME = 153;
+    /** {@code 3*3*9 + 3*7*3 - 3*1*3}. */
+    static final int VOLUME = 135;
 
     private AnnihilatorLayout() { }
 
@@ -66,7 +69,7 @@ final class AnnihilatorLayout {
         }
 
         BlockPos chimney = core.relative(facing, -EXTRA_BACK);
-        for (int y = -EXTRA_DOWN; y <= EXTRA_UP; y++) {
+        for (int y = EXTRA_FROM; y <= EXTRA_UP; y++) {
             for (int x = -1; x <= 1; x++) {
                 for (int z = -1; z <= 1; z++) {
                     BlockPos pos = chimney.offset(x, y, z);

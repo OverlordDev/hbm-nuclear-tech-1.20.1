@@ -1,5 +1,5 @@
 {
-    "parent": "minecraft:block/cube",
+    "parent": "minecraft:block/cube_all",
     "textures": {
         "all": "hbm:block/wand_structure_save",
         "particle": "hbm:block/wand_structure_save"

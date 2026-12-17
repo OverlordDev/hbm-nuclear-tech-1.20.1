@@ -35,7 +35,7 @@ public final class BoilerRegistration {
             () -> new HeatBoilerPartBlock(BlockBehaviour.Properties.of().strength(5.0F, 10.0F).sound(SoundType.METAL)
                     .noOcclusion().noLootTable().requiresCorrectToolForDrops()));
     public static final RegistryObject<Item> MACHINE_BOILER_ITEM = ITEMS.register("machine_boiler",
-            () -> new BlockItem(MACHINE_BOILER.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_BOILER.get(), new Item.Properties()));
     public static final RegistryObject<BlockEntityType<HeatBoilerEntity>> MACHINE_BOILER_ENTITY = BLOCK_ENTITIES.register("machine_boiler",
             () -> BlockEntityType.Builder.of(HeatBoilerEntity::new, MACHINE_BOILER.get()).build(null));
     public static final RegistryObject<BlockEntityType<HeatBoilerPortEntity>> MACHINE_BOILER_PORT_ENTITY = BLOCK_ENTITIES.register("machine_boiler_port",

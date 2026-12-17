@@ -21,15 +21,17 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
  * has no block entity and therefore cannot be used as a connection.
  */
 public class CondenserPoweredPartBlock extends BaseEntityBlock {
-    public static final IntegerProperty DX = IntegerProperty.create("dx", 0, CondenserPoweredLayout.LATERAL_RADIUS * 2);
+    /** The long axis follows the facing, so both horizontal offsets need the larger half-width. */
+    static final int BIAS = Math.max(CondenserPoweredLayout.LATERAL_RADIUS, CondenserPoweredLayout.DEPTH);
+    public static final IntegerProperty DX = IntegerProperty.create("dx", 0, BIAS * 2);
     public static final IntegerProperty DY = IntegerProperty.create("dy", 0, CondenserPoweredLayout.HEIGHT);
-    public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, CondenserPoweredLayout.DEPTH * 2);
+    public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, BIAS * 2);
     public static final BooleanProperty PORT = BooleanProperty.create("port");
 
     public CondenserPoweredPartBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(DX, CondenserPoweredLayout.LATERAL_RADIUS)
-                .setValue(DY, 0).setValue(DZ, CondenserPoweredLayout.DEPTH).setValue(PORT, false));
+        registerDefaultState(stateDefinition.any().setValue(DX, BIAS)
+                .setValue(DY, 0).setValue(DZ, BIAS).setValue(PORT, false));
     }
 
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
@@ -43,8 +45,8 @@ public class CondenserPoweredPartBlock extends BaseEntityBlock {
     }
 
     public static BlockPos core(BlockPos pos, BlockState state) {
-        return pos.offset(CondenserPoweredLayout.LATERAL_RADIUS - state.getValue(DX), -state.getValue(DY),
-                CondenserPoweredLayout.DEPTH - state.getValue(DZ));
+        return pos.offset(BIAS - state.getValue(DX), -state.getValue(DY),
+                BIAS - state.getValue(DZ));
     }
 
     @Override public void onRemove(BlockState state, Level level, BlockPos pos, BlockState next, boolean moving) {

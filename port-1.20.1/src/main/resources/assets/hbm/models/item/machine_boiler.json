@@ -1,36 +1,6 @@
 {
-  "parent": "hbm:block/machine_boiler",
-  "display": {
-    "gui": {
-      "rotation": [
-        20,
-        45,
-        0
-      ],
-      "translation": [
-        0,
-        -8,
-        0
-      ],
-      "scale": [
-        0.12,
-        0.12,
-        0.12
-      ]
-    },
-    "ground": {
-      "scale": [
-        0.1,
-        0.1,
-        0.1
-      ]
-    },
-    "fixed": {
-      "scale": [
-        0.1,
-        0.1,
-        0.1
-      ]
-    }
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
   }
 }

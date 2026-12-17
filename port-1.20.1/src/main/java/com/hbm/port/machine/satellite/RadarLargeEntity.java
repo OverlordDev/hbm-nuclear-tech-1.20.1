@@ -9,6 +9,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * this slice does not need. Everything else, including the power drain and the map, is inherited.
  */
 public class RadarLargeEntity extends RadarEntity {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityMachineRadarLarge.radarLargeRange}. */
     public static final int RADAR_LARGE_RANGE = 3_000;
 

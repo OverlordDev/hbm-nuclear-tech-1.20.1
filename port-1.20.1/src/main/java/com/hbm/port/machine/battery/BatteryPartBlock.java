@@ -30,14 +30,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class BatteryPartBlock extends BaseEntityBlock {
     /** Offsets are stored biased because vanilla integer properties cannot be negative. */
     public static final int DX_BIAS = 4;
-    public static final int DZ_BIAS = 2;
+    public static final int DZ_BIAS = 4;
     public static final IntegerProperty DX = IntegerProperty.create("dx", 0, 2 * DX_BIAS);
     public static final IntegerProperty DY = IntegerProperty.create("dy", 0, 9);
     public static final IntegerProperty DZ = IntegerProperty.create("dz", 0, 2 * DZ_BIAS);
     private static final VoxelShape SHAPE = Shapes.block();
 
     public BatteryPartBlock(Properties properties) {
-        super(properties);
+        super(properties.noOcclusion());
         registerDefaultState(stateDefinition.any().setValue(DX, DX_BIAS).setValue(DY, 0).setValue(DZ, DZ_BIAS));
     }
 

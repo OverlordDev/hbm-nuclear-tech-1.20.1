@@ -896,7 +896,9 @@ public class KitsGameTests {
                 helper.fail(spawn + " is not wired to a mob spawn item"); return;
             }
             Player p = helper.makeMockSurvivalPlayer();
-            p.setPos(8.5D, 64.0D, 8.5D);
+            BlockPos dry = helper.absolutePos(new BlockPos(1, 1, 1));
+            p.setPos(dry.getX() + 0.5D, helper.getLevel().getMaxBuildHeight() - 4.0D, dry.getZ() + 0.5D);
+            p.setXRot(-90.0F);
             p.setItemInHand(InteractionHand.MAIN_HAND, s);
             var result = s.getItem().use(helper.getLevel(), p, InteractionHand.MAIN_HAND);
             if (result.getResult().consumesAction() || s.getCount() != 1 || s.getMaxStackSize() != 1) {

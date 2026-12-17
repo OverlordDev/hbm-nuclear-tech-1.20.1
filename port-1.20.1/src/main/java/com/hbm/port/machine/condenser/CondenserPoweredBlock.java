@@ -73,9 +73,9 @@ public class CondenserPoweredBlock extends BaseEntityBlock {
         for (BlockPos pos : CondenserPoweredLayout.occupiedPositions(core, facing)) {
             if (pos.equals(core)) continue;
             BlockState part = CondenserPoweredRegistration.MACHINE_CONDENSER_POWERED_PART.get().defaultBlockState()
-                    .setValue(CondenserPoweredPartBlock.DX, pos.getX() - core.getX() + CondenserPoweredLayout.LATERAL_RADIUS)
+                    .setValue(CondenserPoweredPartBlock.DX, pos.getX() - core.getX() + CondenserPoweredPartBlock.BIAS)
                     .setValue(CondenserPoweredPartBlock.DY, pos.getY() - core.getY())
-                    .setValue(CondenserPoweredPartBlock.DZ, pos.getZ() - core.getZ() + CondenserPoweredLayout.DEPTH)
+                    .setValue(CondenserPoweredPartBlock.DZ, pos.getZ() - core.getZ() + CondenserPoweredPartBlock.BIAS)
                     .setValue(CondenserPoweredPartBlock.PORT, CondenserPoweredLayout.isPort(core, facing, pos));
             level.setBlock(pos, part, 3);
         }

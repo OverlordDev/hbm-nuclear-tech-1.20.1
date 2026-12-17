@@ -53,7 +53,7 @@ public final class ExcavatorRegistration {
                     .sound(SoundType.SAND).noLootTable()));
 
     public static final RegistryObject<Item> MACHINE_EXCAVATOR_ITEM = ITEMS.register("machine_excavator",
-            () -> new BlockItem(MACHINE_EXCAVATOR.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_EXCAVATOR.get(), new Item.Properties()));
     /** Creative tab {@code null} in the original: only the excavator places it. */
     public static final RegistryObject<Item> BARRICADE_ITEM = ITEMS.register("barricade",
             () -> new BlockItem(BARRICADE.get(), new Item.Properties()));

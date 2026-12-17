@@ -48,6 +48,12 @@ import net.minecraft.world.level.block.state.BlockState;
  */
 public class FusionPlasmaForgeEntity extends BlockEntity implements WorldlyContainer, IEnergyReceiver,
         IFluidStandardTransceiver, IFusionPowerReceiver, net.minecraft.world.MenuProvider {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public static final int INVENTORY_SIZE = 16;
     public static final int SLOT_BATTERY = 0;
     public static final int SLOT_BLUEPRINT = 1;

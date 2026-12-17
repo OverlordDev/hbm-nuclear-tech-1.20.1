@@ -35,7 +35,7 @@ import net.minecraftforge.items.IItemHandler;
  * request, the original NBT keys, the 47 slot menu and the proxy part.
  *
  * <p>The template is the 3 x 3 x 3 {@code empty}; the core is placed at relative (1, 1, 1). The full
- * 153 cell structure is not built in tests because the 3 x 3 x 9 body would cross the game test plot
+ * 135 cell structure is not built in tests because the 3 x 3 x 9 body would cross the game test plot
  * spacing; the layout itself is asserted cell by cell instead.</p>
  */
 @GameTestHolder(HbmPort.MOD_ID)
@@ -104,14 +104,14 @@ public class AnnihilatorGameTests {
         }
         for (Direction facing : new Direction[]{Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST}) {
             List<BlockPos> occupied = AnnihilatorLayout.occupiedPositions(CORE, facing);
-            if (occupied.size() != AnnihilatorLayout.VOLUME || occupied.size() != 153) {
-                helper.fail("The " + facing + " footprint has " + occupied.size() + " cells instead of 153"); return;
+            if (occupied.size() != AnnihilatorLayout.VOLUME || occupied.size() != 135) {
+                helper.fail("The " + facing + " footprint has " + occupied.size() + " cells instead of 135"); return;
             }
             if (!occupied.get(0).equals(CORE)) { helper.fail("The core is not the first layout cell"); return; }
             BlockPos chimney = CORE.relative(facing, -3);
             if (!occupied.contains(CORE.relative(facing, 4)) || !occupied.contains(CORE.relative(facing, -4))
                     || !occupied.contains(CORE.offset(0, 2, 0)) || !occupied.contains(chimney.offset(0, 8, 0))
-                    || !occupied.contains(chimney.offset(0, -2, 0))) {
+                    || occupied.contains(chimney.offset(0, -1, 0))) {
                 helper.fail("The " + facing + " footprint misses an original extreme cell"); return;
             }
             List<AnnihilatorLayout.Port> ports = AnnihilatorLayout.ports(CORE, facing);
@@ -321,9 +321,9 @@ public class AnnihilatorGameTests {
         if (core == null) { helper.fail("The annihilator core block entity was not created"); return; }
         BlockPos partPos = CORE.offset(0, 0, 1);
         BlockState partState = AnnihilatorRegistration.MACHINE_ANNIHILATOR_PART.get().defaultBlockState()
-                .setValue(AnnihilatorPartBlock.DX, 1)
+                .setValue(AnnihilatorPartBlock.DX, 4)
                 .setValue(AnnihilatorPartBlock.DY, 2)
-                .setValue(AnnihilatorPartBlock.DZ, 2)
+                .setValue(AnnihilatorPartBlock.DZ, 5)
                 .setValue(AnnihilatorPartBlock.PORT, true);
         helper.getLevel().setBlockAndUpdate(helper.absolutePos(partPos), partState);
         if (!AnnihilatorPartBlock.core(partPos, partState).equals(CORE)) {

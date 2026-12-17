@@ -815,7 +815,7 @@ public final class WeaponMods1GameTests {
                 "scope recipe result changed");
 
         // Recipe-table counts (unchanged by this slice except the 38 crafting JSONs above).
-        helper.assertTrue(AnvilRecipes.getConstruction().size() == 161 && AnvilRecipes.getSmithing().size() == 22,
+        helper.assertTrue(AnvilRecipes.getConstruction().size() == 161 && AnvilRecipes.getSmithing().size() == 23,
                 "anvil counts changed: " + AnvilRecipes.getConstruction().size() + "/" + AnvilRecipes.getSmithing().size());
         helper.assertTrue(PressRecipes.recipeCount() == 40, "press count changed: " + PressRecipes.recipeCount());
         helper.assertTrue(helper.getLevel().getRecipeManager()
@@ -868,9 +868,9 @@ public final class WeaponMods1GameTests {
         List<Component> lines = new ArrayList<>();
         uzi.getItem().appendHoverText(uzi, helper.getLevel(), lines, TooltipFlag.Default.NORMAL);
         List<String> text = lines.stream().map(Component::getString).toList();
-        helper.assertTrue(text.stream().anyMatch(line -> line.contains("weapon_mod_special_skin_saturnite")),
+        helper.assertTrue(text.stream().anyMatch(line -> line.contains(mod("weapon_mod_special_skin_saturnite", helper).getHoverName().getString())),
                 "tooltip must list the saturnite skin: " + text);
-        helper.assertTrue(text.stream().anyMatch(line -> line.contains("weapon_mod_special_silencer")),
+        helper.assertTrue(text.stream().anyMatch(line -> line.contains(mod("weapon_mod_special_silencer", helper).getHoverName().getString())),
                 "tooltip must list the silencer: " + text);
         helper.assertTrue(text.stream().anyMatch(line -> line.contains("6")), "tooltip must show modded damage 6: " + text);
 

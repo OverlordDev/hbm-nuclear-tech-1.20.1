@@ -55,7 +55,8 @@ abstract class DroneNode extends BlockEntity {
         var chunks = NETWORKS.get(level);
         if (chunks == null) return result;
         ChunkPos center = new ChunkPos(worldPosition);
-        long cutoff = System.currentTimeMillis() - 2000;
+        // Game time, not wall clock: below 10 TPS a two second lease would expire between refreshes.
+        long cutoff = level.getGameTime() - 40;
         for (int x = -radius; x <= radius; x++) for (int z = -radius; z <= radius; z++) {
             ChunkPos chunk = new ChunkPos(center.x + x, center.z + z);
             var nodes = chunks.get(chunk);
@@ -69,7 +70,7 @@ abstract class DroneNode extends BlockEntity {
 
     void refresh() {
         BlockPos point = getPoint();
-        Node self = new Node(role, !level.hasNeighborSignal(worldPosition), Set.copyOf(reachable), requests(), offers(), System.currentTimeMillis());
+        Node self = new Node(role, !level.hasNeighborSignal(worldPosition), Set.copyOf(reachable), requests(), offers(), level.getGameTime());
         NETWORKS.computeIfAbsent(level, k -> new HashMap<>()).computeIfAbsent(new ChunkPos(point), k -> new HashMap<>()).put(point, self);
         Map<BlockPos, Node> neighbors = local(2);
         neighbors.remove(point);

@@ -1,3 +1,6 @@
 {
-  "parent": "hbm:block/pump_electric"
+  "parent": "minecraft:builtin/entity",
+  "textures": {
+    "particle": "hbm:block/block_steel"
+  }
 }

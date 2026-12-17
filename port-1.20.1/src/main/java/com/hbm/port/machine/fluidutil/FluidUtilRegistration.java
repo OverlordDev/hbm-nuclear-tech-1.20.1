@@ -59,9 +59,9 @@ public final class FluidUtilRegistration {
                     .sound(SoundType.METAL).noOcclusion().noLootTable().requiresCorrectToolForDrops()));
 
     public static final RegistryObject<Item> PUMP_STEAM_ITEM = ITEMS.register("pump_steam",
-            () -> new BlockItem(PUMP_STEAM.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(PUMP_STEAM.get(), new Item.Properties()));
     public static final RegistryObject<Item> PUMP_ELECTRIC_ITEM = ITEMS.register("pump_electric",
-            () -> new BlockItem(PUMP_ELECTRIC.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(PUMP_ELECTRIC.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_COMPRESSOR_ITEM = ITEMS.register("machine_compressor",
             () -> new Render4BlockItem(MACHINE_COMPRESSOR.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_COMPRESSOR_COMPACT_ITEM = ITEMS.register("machine_compressor_compact",

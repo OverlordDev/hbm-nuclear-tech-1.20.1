@@ -14,6 +14,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * HE buffer, 1,000 HE per operation and a 1,000,000 mB water tank.
  */
 public class ElectricPumpEntity extends PumpEntity implements IEnergyReceiver {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityMachinePumpElectric.maxPower}. */
     public static final long MAX_POWER = 10_000L;
     /** {@code power -= 1_000} per operation. */

@@ -51,7 +51,7 @@ public class FusionMachineBlock extends BaseEntityBlock {
     @Override
     public net.minecraft.world.phys.shapes.VoxelShape getOcclusionShape(net.minecraft.world.level.block.state.BlockState state,
             net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
-        return this.machine == Machine.PLASMA_FORGE ? super.getOcclusionShape(state, level, pos) : net.minecraft.world.phys.shapes.Shapes.empty();
+        return net.minecraft.world.phys.shapes.Shapes.empty();
     }
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;

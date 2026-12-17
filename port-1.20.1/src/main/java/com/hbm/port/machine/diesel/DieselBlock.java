@@ -29,7 +29,7 @@ import net.minecraftforge.network.NetworkHooks;
  */
 public class DieselBlock extends BaseEntityBlock {
     public DieselBlock(Properties properties) {
-        super(properties);
+        super(properties.noOcclusion());
     }
 
     @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }

@@ -19,6 +19,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * touching the logic.</p>
  */
 public class RadarScreenEntity extends BlockEntity {
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     public final List<RadarEntry> entries = new ArrayList<>();
     public int refX;
     public int refY;

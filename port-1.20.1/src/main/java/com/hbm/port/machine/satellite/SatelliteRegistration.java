@@ -120,7 +120,7 @@ public final class SatelliteRegistration {
     public static final RegistryObject<Item> MACHINE_RADAR_LARGE_ITEM = ITEMS.register("machine_radar_large",
             () -> new com.hbm.port.client.tesr.Render3BlockItem(MACHINE_RADAR_LARGE.get(), new Item.Properties()));
     public static final RegistryObject<Item> RADAR_SCREEN_ITEM = ITEMS.register("radar_screen",
-            () -> new BlockItem(RADAR_SCREEN.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(RADAR_SCREEN.get(), new Item.Properties()));
     public static final RegistryObject<Item> SAT_DOCK_ITEM = ITEMS.register("sat_dock",
             () -> new BlockItem(SAT_DOCK.get(), new Item.Properties()));
     public static final RegistryObject<Item> MACHINE_SATLINKER_ITEM = ITEMS.register("machine_satlinker",

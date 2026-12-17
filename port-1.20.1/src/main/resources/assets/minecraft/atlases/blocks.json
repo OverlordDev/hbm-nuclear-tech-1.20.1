@@ -18,6 +18,10 @@
     },
     {
       "type": "single",
+      "resource": "hbm:models/machines/machine_deuterium_tower"
+    },
+    {
+      "type": "single",
       "resource": "hbm:models/machines/firebox"
     },
     {

@@ -61,6 +61,12 @@ import net.minecraft.world.level.block.state.BlockState;
  * accepts the current tank type on every side.</p>
  */
 public class DieselEntity extends TileEntityMachinePolluting implements WorldlyContainer, MenuProvider, IFluidStandardTransceiver, IEnergyProvider, IFluidCopiable{
+    /** The model reaches outside the core cell. */
+    @Override
+    public net.minecraft.world.phys.AABB getRenderBoundingBox() {
+        return INFINITE_EXTENT_AABB;
+    }
+
     /** {@code TileEntityMachineDiesel.maxPower}. */
     public static long maxPower = 50_000L;
     /** {@code TileEntityMachineDiesel.fuelCap}. */

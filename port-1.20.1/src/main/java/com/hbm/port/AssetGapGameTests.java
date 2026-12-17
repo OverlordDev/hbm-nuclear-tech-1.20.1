@@ -94,7 +94,7 @@ public class AssetGapGameTests {
                 }
             }
         }
-        helper.assertTrue(layers == 105 + 3, "Unexpected layer0 count " + layers);
+        helper.assertTrue(layers == 105 + 1, "Unexpected layer0 count " + layers);
         helper.succeed();
     }
 

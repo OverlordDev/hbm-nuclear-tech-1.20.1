@@ -67,7 +67,7 @@ public final class FusionStage2Registration {
     public static final RegistryObject<Item> FUSION_COUPLER_ITEM = ITEMS.register("fusion_coupler",
             () -> new Render4BlockItem(FUSION_COUPLER.get(), new Item.Properties()));
     public static final RegistryObject<Item> FUSION_PLASMA_FORGE_ITEM = ITEMS.register("fusion_plasma_forge",
-            () -> new BlockItem(FUSION_PLASMA_FORGE.get(), new Item.Properties()));
+            () -> new com.hbm.port.client.tesr.Render3BlockItem(FUSION_PLASMA_FORGE.get(), new Item.Properties()));
 
     public static final RegistryObject<BlockEntityType<FusionBreederEntity>> FUSION_BREEDER_ENTITY =
             BLOCK_ENTITIES.register("fusion_breeder", () -> BlockEntityType.Builder.of(FusionBreederEntity::new, FUSION_BREEDER.get()).build(null));
