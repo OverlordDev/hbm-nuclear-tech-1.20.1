@@ -5379,5 +5379,15 @@
   "item.hbm.fusion_core": "Ядерный блок",
   "item.hbm.coltan_tool": "Колтасс",
   "item.hbm.rebar_placer": "Установщик арматуры",
-  "container.rebar": "Установщик арматуры"
+  "container.rebar": "Установщик арматуры",
+  "item.hbm.fluid_barrel_infinite": "Бесконечная жидкостная бочка",
+  "item.hbm.bucket_mud": "Ведро токсичных отходов",
+  "item.hbm.bucket_acid": "Ведро кислоты",
+  "item.hbm.bucket_toxic": "Ведро стереотипной зелёной слизи",
+  "item.hbm.bucket_schrabidic_acid": "Ведро шрабидиевой кислоты",
+  "item.hbm.bucket_sulfuric_acid": "Ведро серной кислоты",
+  "item.hbm.meltdown_tool": "Аппликатор мгновенного расплавления Дятлова",
+  "item.hbm.reactor_sensor": "Дистанционный датчик реактора",
+  "item.hbm.weaponized_starblaster_cell": "§cСмонтированная энергетическая ячейка Звездного бластера§r",
+  "item.hbm.reacher": "Вольфрамовые хваталки"
 }

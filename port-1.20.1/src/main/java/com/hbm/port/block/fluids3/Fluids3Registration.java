@@ -61,6 +61,20 @@ public final class Fluids3Registration {
             fluid = FLUIDS.register(id + "_fluid", () -> new HazardFluid(this));
             block = BLOCKS.register(id + "_block", () -> new HazardBlock(this));
             ITEMS.register(id + "_block", () -> new BlockItem(block.get(), new Item.Properties()));
+            if (bucketId() != null) {
+                ITEMS.register(bucketId(), () -> new net.minecraft.world.item.BucketItem(fluid,
+                        new Item.Properties().stacksTo(1).craftRemainder(net.minecraft.world.item.Items.BUCKET)));
+            }
+        }
+
+        /** {@code ItemModBucket}: acid, toxic waste, sulfuric acid, schrabidic acid and mud have buckets. */
+        String bucketId() {
+            // Compared by name: this runs inside the constructor, when the constants are still unassigned.
+            return switch (name()) {
+                case "SCHRABIDIC" -> "bucket_schrabidic_acid";
+                case "ACID", "TOXIC", "SULFURIC_ACID", "MUD" -> "bucket_" + name().toLowerCase(java.util.Locale.ROOT);
+                default -> null;
+            };
         }
 
         boolean lava() { return this == RAD_LAVA || this == VOLCANIC_LAVA; }
@@ -102,6 +116,21 @@ public final class Fluids3Registration {
             });
             ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties()));
         }
+        bus.addListener((net.minecraftforge.event.BuildCreativeModeTabContentsEvent event) -> {
+            if (event.getTabKey() != net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES) return;
+            for (Kind kind : Kind.values()) {
+                if (kind.bucketId() != null) event.accept(ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, kind.bucketId())));
+            }
+        });
+        // The mod buckets of the original FluidContainerRegistry.register(): mud holds watz.
+        bus.addListener((net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent event) -> event.enqueueWork(() -> {
+            for (String[] entry : new String[][]{{"bucket_mud", "WATZ"}, {"bucket_schrabidic_acid", "SCHRABIDIC"}, {"bucket_sulfuric_acid", "SULFURIC_ACID"}}) {
+                Item bucket = ForgeRegistries.ITEMS.getValue(new ResourceLocation(HbmPort.MOD_ID, entry[0]));
+                com.hbm.port.api.fluid.HbmFluid fluid = com.hbm.port.api.fluid.HbmFluids.fromName(entry[1]);
+                com.hbm.port.fluid.container.FluidContainerRegistry.register(new com.hbm.port.fluid.container.FluidContainer(
+                        new net.minecraft.world.item.ItemStack(bucket), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BUCKET), fluid, 1_000));
+            }
+        }));
         TYPES.register(bus);
         FLUIDS.register(bus);
         BLOCKS.register(bus);

@@ -32,7 +32,7 @@ public final class NukeBomb2Effects {
         return fleija(level, pos, NukeBomb2Kind.PROTOTYPE.radius());
     }
 
-    private static List<Entity> fleija(Level level, BlockPos pos, int radius) {
+    public static List<Entity> fleija(Level level, BlockPos pos, int radius) {
         List<Entity> out = new ArrayList<>();
         playExplode(level, pos.getX(), pos.getY(), pos.getZ());
         out.add(add(level, NukeMK3Explosion.fleija(level, pos.getX() + 0.5D,

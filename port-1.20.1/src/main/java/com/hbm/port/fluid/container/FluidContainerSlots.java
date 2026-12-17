@@ -2,6 +2,7 @@ package com.hbm.port.fluid.container;
 
 import com.hbm.port.api.fluid.HbmFluid;
 import com.hbm.port.api.fluid.IFillableItem;
+import com.hbm.port.item.kits.InfiniteFluidItem;
 import com.hbm.port.fluid.HbmFluidTank;
 import java.util.List;
 import net.minecraft.network.chat.Component;
@@ -32,8 +33,35 @@ public final class FluidContainerSlots {
     public static boolean drainInto(HbmFluidTank tank, List<ItemStack> slots, int in, int out) {
         ItemStack input = slots.get(in);
         if (input.isEmpty()) return false;
+        boolean infiniteBarrel = input.getItem() instanceof InfiniteFluidItem infinite && infinite.ignoresPressure();
+        if (!infiniteBarrel && tank.getPressure() != 0) return false;
         if (standardDrain(tank, slots, in, out)) return true;
-        return emptyFillable(input, tank);
+        int before = tank.getFill();
+        if (emptyFillable(input, tank)) return true;
+        if (input.getItem() instanceof IFillableItem) return false;
+        emptyInfinite(input, tank);
+        return tank.getFill() > before;
+    }
+
+    private static final java.util.Random RANDOM = new java.util.Random();
+
+    /**
+     * {@code FluidLoaderInfinite.emptyItem}: an infinite item adds its amount to the tank every call (once in
+     * {@code chance} calls); an item with a fluid only feeds a tank of that fluid, the barrel feeds any set tank.
+     */
+    private static boolean emptyInfinite(ItemStack stack, HbmFluidTank tank) {
+        if (!(stack.getItem() instanceof InfiniteFluidItem item) || tank.getTankType().isNone()) return false;
+        if (item.type() != null && tank.getTankType() != item.type()) return false;
+        if (item.chance() <= 1 || RANDOM.nextInt(item.chance()) == 0) tank.setFill(Math.min(tank.getFill() + item.amount(), tank.getMaxFill()));
+        return true;
+    }
+
+    /** {@code FluidLoaderInfinite.fillItem}: an infinite item swallows its amount from the tank (a pressurised tank only for the barrel). */
+    private static boolean fillInfinite(ItemStack stack, HbmFluidTank tank) {
+        if (!(stack.getItem() instanceof InfiniteFluidItem item) || !item.allowPressure(tank.getPressure())) return false;
+        if (item.type() != null && tank.getTankType() != item.type()) return false;
+        if (item.chance() <= 1 || RANDOM.nextInt(item.chance()) == 0) tank.setFill(Math.max(tank.getFill() - item.amount(), 0));
+        return true;
     }
 
     /**
@@ -67,6 +95,7 @@ public final class FluidContainerSlots {
     /** Whether the stack can feed {@code type} into a tank: a full standard container or a fillable item holding it. */
     public static boolean canDrain(ItemStack stack, HbmFluid type) {
         if (FluidContainerRegistry.getFluidContent(stack, type) > 0) return true;
+        if (stack.getItem() instanceof InfiniteFluidItem infinite) return !type.isNone() && (infinite.type() == null || infinite.type() == type);
         return stack.getItem() instanceof IFillableItem fillable && fillable.providesFluid(type, stack);
     }
 
@@ -74,6 +103,7 @@ public final class FluidContainerSlots {
     public static boolean canFill(ItemStack stack, HbmFluid type) {
         ItemStack full = FluidContainerRegistry.getFullContainer(stack, type);
         if (full != null && !full.isEmpty()) return true;
+        if (stack.getItem() instanceof InfiniteFluidItem infinite) return infinite.type() == null || infinite.type() == type;
         return stack.getItem() instanceof IFillableItem fillable && fillable.acceptsFluid(type, stack);
     }
 
@@ -117,7 +147,11 @@ public final class FluidContainerSlots {
         ItemStack input = slots.get(in);
         if (input.isEmpty()) return false;
         if (standardFill(tank, slots, in, out)) return true;
-        return fillFillable(slots, in, tank);
+        int before = tank.getFill();
+        if (fillFillable(slots, in, tank)) return true;
+        if (input.getItem() instanceof IFillableItem) return false;
+        fillInfinite(input, tank);
+        return tank.getFill() < before;
     }
 
     private static boolean standardFill(HbmFluidTank tank, List<ItemStack> slots, int in, int out) {

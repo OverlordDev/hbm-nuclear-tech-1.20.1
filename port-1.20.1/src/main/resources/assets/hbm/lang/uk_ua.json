@@ -5379,5 +5379,15 @@
   "item.hbm.fusion_core": "Ядерний блок",
   "item.hbm.coltan_tool": "Колтас",
   "item.hbm.rebar_placer": "Встановлювач арматури",
-  "container.rebar": "Постановщик арматури"
+  "container.rebar": "Постановщик арматури",
+  "item.hbm.fluid_barrel_infinite": "Нескінченна бочка для рідини",
+  "item.hbm.bucket_mud": "Відро токсичних відходів",
+  "item.hbm.bucket_acid": "Відро кислоти",
+  "item.hbm.bucket_toxic": "Відро стереотипного зеленого слизу",
+  "item.hbm.bucket_schrabidic_acid": "Відро шрабідієвої кислоти",
+  "item.hbm.bucket_sulfuric_acid": "Відро сірчаної кислоти",
+  "item.hbm.meltdown_tool": "Аплікатор миттєвого розплавлення Дятлова",
+  "item.hbm.reactor_sensor": "Дистанційний датчик реактора",
+  "item.hbm.weaponized_starblaster_cell": "§cЕнергетичний елемент Зоряного бластера§r",
+  "item.hbm.reacher": "Вольфрамовий ухват"
 }

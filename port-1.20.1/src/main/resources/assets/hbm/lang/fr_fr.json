@@ -5206,5 +5206,15 @@
   "item.hbm.fusion_core": "Noyau de fusion",
   "item.hbm.coltan_tool": "Coltass",
   "item.hbm.rebar_placer": "Rebar Placer",
-  "container.rebar": "Rebar Placer"
+  "container.rebar": "Rebar Placer",
+  "item.hbm.fluid_barrel_infinite": "Baril de fluide infini",
+  "item.hbm.bucket_mud": "Seau de boue vénéneuse",
+  "item.hbm.bucket_acid": "Seau d'acide",
+  "item.hbm.bucket_toxic": "Seau de liquide vert stéréotype",
+  "item.hbm.bucket_schrabidic_acid": "Bucket of Schrabidic Acid",
+  "item.hbm.bucket_sulfuric_acid": "Bucket of Sulfuric Acid",
+  "item.hbm.meltdown_tool": "Dyatlov Instant Meltdown Applicator",
+  "item.hbm.reactor_sensor": "Reactor Remote Sensor",
+  "item.hbm.weaponized_starblaster_cell": "§cRigged Star Blaster Energy Cell§r",
+  "item.hbm.reacher": "Tungsten Reacher"
 }

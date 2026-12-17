@@ -5373,5 +5373,15 @@
   "item.hbm.fusion_core": "核融合コア",
   "item.hbm.coltan_tool": "コルタス",
   "item.hbm.rebar_placer": "Rebar Placer",
-  "container.rebar": "鉄筋設置ツール"
+  "container.rebar": "鉄筋設置ツール",
+  "item.hbm.fluid_barrel_infinite": "無限流体バレル",
+  "item.hbm.bucket_mud": "毒泥入りバケツ",
+  "item.hbm.bucket_acid": "酸入りバケツ",
+  "item.hbm.bucket_toxic": "いつもの緑色のドロドロ入りバケツ",
+  "item.hbm.bucket_schrabidic_acid": "シュラビジウム酸入りバケツ",
+  "item.hbm.bucket_sulfuric_acid": "硫酸入りバケツ",
+  "item.hbm.meltdown_tool": "ディアトロフ作簡単お手軽炉心融解キット",
+  "item.hbm.reactor_sensor": "原子炉遠隔センサー",
+  "item.hbm.weaponized_starblaster_cell": "§cリグド・スターブラスター・エネルギーセル§r",
+  "item.hbm.reacher": "タングステンのリーチャー"
 }

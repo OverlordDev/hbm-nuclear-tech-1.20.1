@@ -59,5 +59,6 @@
   "block.hbm.struct_launcher_core": "Kompaktrampe-Kernkomponente",
   "block.hbm.struct_launcher_core_large": "Startrampe-Kernkomponente",
   "block.hbm.ntm_dirt": "Dirt",
-  "block.hbm.statue_elb_f": "Undefined"
+  "block.hbm.statue_elb_f": "Undefined",
+  "item.hbm.fluid_barrel_infinite": "Unendliches Fass"
 }

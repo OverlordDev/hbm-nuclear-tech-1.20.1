@@ -59,5 +59,6 @@
   "block.hbm.struct_launcher_core": "Основний компонент компактного стартового майданчика",
   "block.hbm.struct_launcher_core_large": "Основний компонент великого стартового майданчика",
   "block.hbm.ntm_dirt": "Dirt",
-  "block.hbm.statue_elb_f": "Невизначено"
+  "block.hbm.statue_elb_f": "Невизначено",
+  "item.hbm.fluid_barrel_infinite": "Нескінченна бочка для рідини"
 }

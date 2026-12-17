@@ -604,8 +604,8 @@ public class FxGameTests {
                 || built.getProfile() != MissileSpecialType.STEALTH || built.accelXZ <= 0D || built.decelY <= 0D) {
             h.fail("Profile constructor did not use the dedicated type"); return;
         }
-        /* Kits items stay registered under the same ids and still total 57; now with real profiles. */
-        if (KitRegistration.ids().size() != 57) {
+        /* Kits items stay registered under the same ids and still total 58; now with real profiles. */
+        if (KitRegistration.ids().size() != 58) {
             h.fail("KitRegistration.ids() size changed: " + KitRegistration.ids().size()); return;
         }
         for (String kitMissile : new String[]{"missile_taint", "missile_micro", "missile_bhole",

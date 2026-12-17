@@ -204,9 +204,8 @@ Exact original ids not registered here: see **Skipped** below.
 - `EntityMeteor` (`entity_meteor`): depends on unported `com.hbm.world.feature.Meteorite` crater
   generator, `WorldConfig` meteor strike/tail flags, `ExplosionLarge.spawnRubble/Particles` and
   radar interface; not self-contained.
-- `EntityBomber` (`entity_bomber`): ported later together with the airstrike designator (`bomb_caller*`,
-  `item/tools6`). The original chunk loader ticket is a short region ticket, the poison clouds (agent orange and
-  cloud payloads) are coloured dust particles and the engine loop sound is not played.
+- `EntityBomber` (`entity_bomber`): depends on unported `EntityPlaneBase`, `EntityBombletZeta`,
+  `ExplosionChaos.spawnPoisonCloud`, `ItemBombCaller` tool and audio loop wrapper; skipped.
 - `EntityC130` (`entity_c130`): depends on unported `EntityPlaneBase`, `EntityParachuteCrate` +
   `ItemPoolsC130` loot pools, flare airdrop hooks; skipped.
 - `EntityDummy` (`entity_ntm_test_dummy`): dev/test dummy outside this task list; skipped.

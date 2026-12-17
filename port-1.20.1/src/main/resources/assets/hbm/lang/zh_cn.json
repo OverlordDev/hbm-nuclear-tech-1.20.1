@@ -5379,5 +5379,15 @@
   "item.hbm.fusion_core": "聚变能源核心",
   "item.hbm.coltan_tool": "钶钽铁矿指针",
   "item.hbm.rebar_placer": "钢筋铺设器",
-  "container.rebar": "钢筋铺设器"
+  "container.rebar": "钢筋铺设器",
+  "item.hbm.fluid_barrel_infinite": "无限流体桶",
+  "item.hbm.bucket_mud": "一桶毒泥",
+  "item.hbm.bucket_acid": "一桶酸",
+  "item.hbm.bucket_toxic": "一桶绿色软泥",
+  "item.hbm.bucket_schrabidic_acid": "一桶Sa酸",
+  "item.hbm.bucket_sulfuric_acid": "一桶硫酸",
+  "item.hbm.meltdown_tool": "达洛夫快速熔毁装置",
+  "item.hbm.reactor_sensor": "反应堆遥感器",
+  "item.hbm.weaponized_starblaster_cell": "§c星际爆能电池§r",
+  "item.hbm.reacher": "钨长臂夹"
 }

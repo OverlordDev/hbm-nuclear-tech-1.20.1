@@ -59,5 +59,6 @@
   "block.hbm.struct_launcher_core": "Compact Launcher Core Component",
   "block.hbm.struct_launcher_core_large": "Launch Table Core Component",
   "block.hbm.ntm_dirt": "Dirt",
-  "block.hbm.statue_elb_f": "Undefined"
+  "block.hbm.statue_elb_f": "Undefined",
+  "item.hbm.fluid_barrel_infinite": "Baril de fluide infini"
 }

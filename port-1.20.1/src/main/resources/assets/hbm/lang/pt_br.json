@@ -5380,5 +5380,15 @@
   "item.hbm.fusion_core": "Núcleo de Fusão",
   "item.hbm.coltan_tool": "Coltass",
   "item.hbm.rebar_placer": "Aplicador de Vergalhões",
-  "container.rebar": "Colocador de Vergalhões"
+  "container.rebar": "Colocador de Vergalhões",
+  "item.hbm.fluid_barrel_infinite": "Barril de Fluido Infinito",
+  "item.hbm.bucket_mud": "Balde de Lama Venenosa",
+  "item.hbm.bucket_acid": "Balde de Ácido",
+  "item.hbm.bucket_toxic": "Balde de Gosma Verde Estereotipada",
+  "item.hbm.bucket_schrabidic_acid": "Balde de Ácido Schrabídico",
+  "item.hbm.bucket_sulfuric_acid": "Balde de Ácido Sulfúrico",
+  "item.hbm.meltdown_tool": "Aplicador Instantâneo de Derretimento Dyatlov",
+  "item.hbm.reactor_sensor": "Sensor Remoto de Reator",
+  "item.hbm.weaponized_starblaster_cell": "§cCélula de Energia do Star Blaster Adulterada§r",
+  "item.hbm.reacher": "Alcançador de Tungstênio"
 }

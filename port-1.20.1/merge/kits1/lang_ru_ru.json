@@ -59,5 +59,6 @@
   "block.hbm.struct_launcher_core": "Ядро компактной пусковой площадки",
   "block.hbm.struct_launcher_core_large": "Ядро большой пусковой площадки",
   "block.hbm.ntm_dirt": "Dirt",
-  "block.hbm.statue_elb_f": "Undefined"
+  "block.hbm.statue_elb_f": "Undefined",
+  "item.hbm.fluid_barrel_infinite": "Бесконечная жидкостная бочка"
 }

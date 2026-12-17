@@ -103,6 +103,8 @@ public final class KitRegistration {
                 new Item.Properties().stacksTo(1))));
         CREATIVE_TOOLS.add(register("inf_water_mk2", () -> new InfiniteFluidItem(HbmFluids.WATER, 500, 1,
                 new Item.Properties().stacksTo(1))));
+        CREATIVE_TOOLS.add(register("fluid_barrel_infinite", () -> new InfiniteFluidItem(null, 1_000_000_000, 1, true,
+                new Item.Properties().stacksTo(1))));
         register("watch", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
         register("weapon_pipe_lead", PipeLeadItem::new);
         CREATIVE_COMBAT.add(register("crucible", CrucibleSwordItem::new));

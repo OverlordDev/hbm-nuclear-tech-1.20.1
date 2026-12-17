@@ -5272,5 +5272,15 @@
   "item.hbm.fusion_core": "Fusionskern",
   "item.hbm.coltan_tool": "Koltass",
   "item.hbm.rebar_placer": "Armiereisen-Platzierer",
-  "container.rebar": "Armiereisen-Platzierer"
+  "container.rebar": "Armiereisen-Platzierer",
+  "item.hbm.fluid_barrel_infinite": "Unendliches Fass",
+  "item.hbm.bucket_mud": "Eimer mit giftigem Schlamm",
+  "item.hbm.bucket_acid": "Säureeimer",
+  "item.hbm.bucket_toxic": "Eimer mit stereotypischem grünen Schleim",
+  "item.hbm.bucket_schrabidic_acid": "Eimer mit Schrabidischer Säure",
+  "item.hbm.bucket_sulfuric_acid": "Eimer mit Schwefelsäure",
+  "item.hbm.meltdown_tool": "Djatlow Sofortiger Kernschmelzeinduzierer",
+  "item.hbm.reactor_sensor": "Reaktor-Fernsensor",
+  "item.hbm.weaponized_starblaster_cell": "§cManipulierte Sternenblaster-Energiezelle§r",
+  "item.hbm.reacher": "Wolfram-Greifzange"
 }

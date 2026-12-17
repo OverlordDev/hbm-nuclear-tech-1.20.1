@@ -59,5 +59,6 @@
   "block.hbm.struct_launcher_core": "Componente Central do Lançador Compacto",
   "block.hbm.struct_launcher_core_large": "Componente Central da Mesa de Lançamento",
   "block.hbm.ntm_dirt": "Dirt",
-  "block.hbm.statue_elb_f": "Indefinido"
+  "block.hbm.statue_elb_f": "Indefinido",
+  "item.hbm.fluid_barrel_infinite": "Barril de Fluido Infinito"
 }

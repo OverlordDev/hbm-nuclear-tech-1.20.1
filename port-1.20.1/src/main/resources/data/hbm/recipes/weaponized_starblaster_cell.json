@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "type": "forge:partial_nbt",
+      "item": "hbm:fluid_tank_full",
+      "nbt": {
+        "Fluid": 24
+      }
+    },
+    {
+      "type": "forge:partial_nbt",
+      "item": "hbm:gun_b92_ammo",
+      "nbt": {
+        "energy": 25
+      }
+    },
+    {
+      "item": "hbm:wire_fine_copper"
+    }
+  ],
+  "result": {
+    "item": "hbm:weaponized_starblaster_cell",
+    "count": 1
+  }
+}

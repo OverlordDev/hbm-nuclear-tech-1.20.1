@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BIB",
+    "P P",
+    "B B"
+  ],
+  "key": {
+    "B": {
+      "item": "hbm:bolt_tungsten"
+    },
+    "I": {
+      "item": "hbm:ingot_tungsten"
+    },
+    "P": {
+      "tag": "hbm:any_rubber_ingot"
+    }
+  },
+  "result": {
+    "item": "hbm:reacher",
+    "count": 1
+  }
+}

@@ -269,8 +269,8 @@ public class KitsGameTests {
 
     @GameTest(template = TEMPLATE, batch = "kits1")
     public static void registrationAssetsAndCreativeTabs(GameTestHelper helper) {
-        if (KitRegistration.ids().size() != 57) {
-            helper.fail("Expected 57 item-map ids from kits1, got " + KitRegistration.ids().size()); return;
+        if (KitRegistration.ids().size() != 58) {
+            helper.fail("Expected 58 item-map ids from kits1, got " + KitRegistration.ids().size()); return;
         }
         for (String id : KitRegistration.ids()) {
             Item expected = KitRegistration.ITEM_MAP.get(id).get();
@@ -1226,7 +1226,7 @@ public class KitsGameTests {
         for (String b : new String[]{"struct_launcher_core", "struct_launcher_core_large", "ntm_dirt", "statue_elb_f"}) {
             expectedKeys.add("block.hbm." + b);
         }
-        if (expectedKeys.size() != 61) { helper.fail("Expected 61 new lang keys, got " + expectedKeys.size()); return; }
+        if (expectedKeys.size() != 62) { helper.fail("Expected 62 new lang keys, got " + expectedKeys.size()); return; }
         for (String code : LOCALES) {
             Path fragment = ROOT.resolve("merge/kits1/lang_" + code + ".json");
             if (!Files.isRegularFile(fragment)) { helper.fail("Missing merge/kits1/lang_" + code + ".json"); return; }

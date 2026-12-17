@@ -59,5 +59,6 @@
   "block.hbm.struct_launcher_core": "コンパクト発射台コア部品",
   "block.hbm.struct_launcher_core_large": "大型発射台コア部品",
   "block.hbm.ntm_dirt": "Dirt",
-  "block.hbm.statue_elb_f": "未定義"
+  "block.hbm.statue_elb_f": "未定義",
+  "item.hbm.fluid_barrel_infinite": "無限流体バレル"
 }

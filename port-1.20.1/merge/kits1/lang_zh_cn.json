@@ -59,5 +59,6 @@
   "block.hbm.struct_launcher_core": "紧凑型发射台核心组件",
   "block.hbm.struct_launcher_core_large": "发射台核心组件",
   "block.hbm.ntm_dirt": "Dirt",
-  "block.hbm.statue_elb_f": "形态未定义物质"
+  "block.hbm.statue_elb_f": "形态未定义物质",
+  "item.hbm.fluid_barrel_infinite": "无限流体桶"
 }
