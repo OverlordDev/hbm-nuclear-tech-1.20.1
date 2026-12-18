@@ -28,11 +28,13 @@ import net.minecraft.world.entity.MobType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
+import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
@@ -165,6 +167,70 @@ public class EntityGlyphid extends Monster implements IResistanceProvider {
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 8.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
+        this.targetSelector.addGoal(2, new HuntPlayerGoal(this));
+    }
+
+    /**
+     * Continuous player acquisition. The 1.7.10 code re-scanned only every 100 ticks and only on
+     * two thirds of the hive, which left fresh glyphids passive for seconds and let a stale target
+     * linger after the player left. A 1.20.1 target goal runs with the rest of the AI and keeps the
+     * original range, creative/spectator filter, blindness rule and high-priority waypoint
+     * override. Navigation toward the player belongs to {@link MeleeAttackGoal}, not here.
+     * The original only searched while it had no target, so once acquired the target is kept until
+     * it dies instead of being re-resolved or cleared every 20 ticks.
+     */
+    private static final class HuntPlayerGoal extends TargetGoal {
+        private final EntityGlyphid glyphid;
+        private LivingEntity target;
+
+        private HuntPlayerGoal(EntityGlyphid glyphid) {
+            super(glyphid, false);
+            this.glyphid = glyphid;
+            this.setFlags(java.util.EnumSet.of(Goal.Flag.TARGET));
+            this.unseenMemoryTicks = 0;
+        }
+
+        @Override
+        public boolean canUse() {
+            // The original only ran findPlayerToAttack while entityToAttack was null.
+            if (!canHunt() || this.glyphid.getTarget() != null) return false;
+            Player player = this.glyphid.findPlayerToAttack();
+            if (player == null) return false;
+            this.target = player;
+            return true;
+        }
+
+        @Override
+        public void start() {
+            this.glyphid.setTarget(this.target);
+            super.start();
+        }
+
+        @Override
+        public boolean canContinueToUse() {
+            return canHunt() && this.target != null && this.target.isAlive()
+                    && this.glyphid.getTarget() == this.target;
+        }
+
+        @Override
+        public void tick() {
+            // Never re-resolve an acquired target here: findPlayerToAttack returns null as soon
+            // as the player steps out of range and clearing the target stopped MeleeAttackGoal
+            // mid-chase, which made the glyphid stutter and stop attacking. The original kept
+            // entityToAttack until the target died.
+            if (this.target != null && !this.target.isAlive()) this.glyphid.setTarget(null);
+        }
+
+        @Override
+        public void stop() {
+            this.target = null;
+            super.stop();
+        }
+
+        private boolean canHunt() {
+            return !this.glyphid.hasEffect(MobEffects.BLINDNESS)
+                    && (this.glyphid.taskWaypoint == null || !this.glyphid.taskWaypoint.highPriority);
+        }
     }
 
     /** {@code updateWanderPath}: only wander while the task is idle. */
@@ -215,22 +281,15 @@ public class EntityGlyphid extends Monster implements IResistanceProvider {
     @Override
     public void customServerAiStep() {
         super.customServerAiStep();
-        // Re-scan for new targets every so often; every third glyphid skips this so hordes
-        // cannot be juggled on purpose.
-        if (getId() % 3 > 0 && (getId() + this.tickCount) % 100 == 0) {
-            Player player = findPlayerToAttack();
-            if (player != null) setTarget(player);
-        }
         if (hasEffect(MobEffects.BLINDNESS)) return;
+        // MeleeAttackGoal owns navigation to the target. Re-pathing here after goalSelector has
+        // stopped for an attack made every glyphid visibly stutter in place.
+        if (getTarget() != null) return;
 
         PathNavigation navigation = getNavigation();
         Path path = navigation.getPath();
         if (path != null && !path.isDone()) return;
 
-        if (useExtendedTargeting() && getTarget() != null) {
-            navigation.moveTo(getTarget(), 1.0D);
-            return;
-        }
         if (getCurrentTask() == TASK_IDLE || isAtDestination()) return;
         if (this.taskWaypoint != null) {
             this.taskX = Mth.floor(this.taskWaypoint.getX());

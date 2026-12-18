@@ -19,8 +19,9 @@ import net.minecraft.util.Mth;
  * original).
  *
  * <p>Substitutions: the swell math is verbatim ({@code deathTime} over 95 for scale, over 20
- * for the colour flash), but the flash only scales the vertex alpha, which the cutout render
- * type mostly ignores, and the smooth-shading toggle has no 1.20.1 equivalent.</p>
+ * for the colour flash). The flash only scales the vertex alpha, which the cutout render type
+ * mostly ignores, so the alpha is kept opaque while alive and the smooth-shading toggle has no
+ * 1.20.1 equivalent.</p>
  */
 public class RenderGlyphidNuclear extends RenderGlyphid {
     private static final ResourceLocation MINI_NUKE_TEX =
@@ -38,7 +39,7 @@ public class RenderGlyphidNuclear extends RenderGlyphid {
 
     @Override
     protected int vertexColor(EntityGlyphid glyphid, float partial) {
-        if (!(glyphid instanceof EntityGlyphidNuclear nuclear)) return -1;
+        if (!(glyphid instanceof EntityGlyphidNuclear nuclear) || nuclear.deathTime <= 0) return -1;
         float swell = (float) (nuclear.deathTime + partial) / 20F;
         int alpha = (int) (swell * 0.2F * 255.0F);
         if ((int) (swell * 10.0F) % 4 < 2) alpha = (int) (alpha * 0.75F);
@@ -61,13 +62,13 @@ public class RenderGlyphidNuclear extends RenderGlyphid {
 
     @Override
     protected void drawExtra(EntityGlyphid glyphid, PoseStack poses, MultiBufferSource buffers,
-                             int light, float partial) {
+                             int light, int overlay, float partial) {
         // Original: shade smooth, translate(0, 1, 0), rotateX(90), bind mini_nuke, renderPart.
         poses.pushPose();
         poses.translate(0, 1, 0);
         poses.mulPose(Axis.XP.rotationDegrees(90F));
         var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(MINI_NUKE_TEX));
-        projectiles().draw("MiniNuke", poses.last(), buffer, light, 0, -1);
+        projectiles().draw("MiniNuke", poses.last(), buffer, light, overlay, -1);
         poses.popPose();
     }
 }
