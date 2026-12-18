@@ -31,7 +31,12 @@ public final class LootPileRenderer implements BlockEntityRenderer<LootPile> {
             pose.scale(0.5F, 0.5F, 0.5F);
             pose.mulPose(Axis.XP.rotationDegrees(90));
             pose.translate(0.5, 0.5, -0.03125);
-            renderer.renderStatic(entry.stack(), ItemDisplayContext.NONE, light, overlay, pose, buffers, pile.getLevel(), 0);
+            // The original drew the pile as dropped items. Plain sprites keep the flat NONE pose, but
+            // items with a custom renderer (guns, missiles) only apply their size in the ground pose;
+            // with NONE they were drawn at raw model scale, several blocks long.
+            boolean custom = renderer.getModel(entry.stack(), pile.getLevel(), null, 0).isCustomRenderer();
+            renderer.renderStatic(entry.stack(), custom ? ItemDisplayContext.GROUND : ItemDisplayContext.NONE,
+                    light, overlay, pose, buffers, pile.getLevel(), 0);
             pose.popPose();
         }
     }

@@ -1,5 +1,7 @@
 package com.hbm.port.material;
 
+import com.hbm.port.material.outgas.OutgasBlock;
+
 import com.hbm.port.HbmPort;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -31,7 +33,7 @@ public final class MiscMaterials {
         for (String name : new String[]{"ingot_asbestos", "powder_asbestos", "cinnebar", "ingot_mercury", "nugget_mercury"}) {
             ITEM_MAP.put(name, ITEMS.register(name, () -> new Item(new Item.Properties())));
         }
-        RegistryObject<Block> oreAsbestos = BLOCKS.register("ore_asbestos", () -> new Block(BlockBehaviour.Properties.of()
+        RegistryObject<Block> oreAsbestos = BLOCKS.register("ore_asbestos", () -> OutgasBlock.asbestos(BlockBehaviour.Properties.of()
                 .strength(5.0F, 15.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
         BLOCK_MAP.put("ore_asbestos", oreAsbestos);
         BLOCK_ITEM_MAP.put("ore_asbestos", ITEMS.register("ore_asbestos", () -> new BlockItem(oreAsbestos.get(), new Item.Properties())));
@@ -39,7 +41,7 @@ public final class MiscMaterials {
                 .strength(5.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
         BLOCK_MAP.put("ore_cinnebar", oreCinnebar);
         BLOCK_ITEM_MAP.put("ore_cinnebar", ITEMS.register("ore_cinnebar", () -> new BlockItem(oreCinnebar.get(), new Item.Properties())));
-        RegistryObject<Block> blockAsbestos = BLOCKS.register("block_asbestos", () -> new Block(BlockBehaviour.Properties.of()
+        RegistryObject<Block> blockAsbestos = BLOCKS.register("block_asbestos", () -> OutgasBlock.asbestos(BlockBehaviour.Properties.of()
                 .strength(5.0F, 15.0F).sound(SoundType.WOOL).requiresCorrectToolForDrops()));
         BLOCK_MAP.put("block_asbestos", blockAsbestos);
         BLOCK_ITEM_MAP.put("block_asbestos", ITEMS.register("block_asbestos", () -> new BlockItem(blockAsbestos.get(), new Item.Properties())));

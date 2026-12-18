@@ -1,5 +1,7 @@
 package com.hbm.port.material;
 
+import com.hbm.port.material.outgas.OutgasBlock;
+
 import com.hbm.port.HbmPort;
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -26,8 +28,11 @@ public final class NetherOres {
     static {
         for (String ore : ORES) {
             String name = "ore_nether_" + ore;
-            RegistryObject<Block> block = BLOCKS.register(name, () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(0.4F, 10.0F).sound(SoundType.NETHER_ORE).requiresCorrectToolForDrops()));
+            BlockBehaviour.Properties oreProps = BlockBehaviour.Properties.of()
+                    .strength(0.4F, 10.0F).sound(SoundType.NETHER_ORE).requiresCorrectToolForDrops();
+            // ModBlocks.ore_nether_uranium is a BlockOutgas (radon).
+            RegistryObject<Block> block = BLOCKS.register(name, () -> ore.equals("uranium")
+                    ? OutgasBlock.radon(oreProps) : new Block(oreProps));
             BLOCK_MAP.put(name, block);
             ITEM_MAP.put(name, ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
         }

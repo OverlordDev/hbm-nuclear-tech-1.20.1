@@ -58,6 +58,10 @@ final class MobCrabRenderers {
         public void render(EntityTeslaCrab crab, float yaw, float partial, PoseStack poses,
                            MultiBufferSource buffers, int light) {
             poses.pushPose();
+            // RenderLiving wrapper of the original: body yaw, scale(-1, -1, 1) and the 1.5078125 drop.
+            poses.mulPose(Axis.YP.rotationDegrees(180F - net.minecraft.util.Mth.rotLerp(partial, crab.yBodyRotO, crab.yBodyRot)));
+            poses.scale(-1F, -1F, 1F);
+            poses.translate(0, -1.5078125F, 0);
             poses.mulPose(Axis.ZP.rotationDegrees(180F));
             poses.translate(0, -1.5F, 0);
             float rot = swingTurn(crab.walkAnimation.position(), crab.walkAnimation.speed());
@@ -102,6 +106,10 @@ final class MobCrabRenderers {
         public void render(EntityTaintCrab crab, float yaw, float partial, PoseStack poses,
                            MultiBufferSource buffers, int light) {
             poses.pushPose();
+            // RenderLiving wrapper of the original: body yaw, scale(-1, -1, 1) and the 1.5078125 drop.
+            poses.mulPose(Axis.YP.rotationDegrees(180F - net.minecraft.util.Mth.rotLerp(partial, crab.yBodyRotO, crab.yBodyRot)));
+            poses.scale(-1F, -1F, 1F);
+            poses.translate(0, -1.5078125F, 0);
             poses.mulPose(Axis.YN.rotationDegrees(90F));
             poses.mulPose(Axis.ZP.rotationDegrees(180F));
             poses.translate(0, -1.5F, 0);

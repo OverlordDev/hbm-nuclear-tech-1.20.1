@@ -1,5 +1,7 @@
 package com.hbm.port.material.ore;
 
+import com.hbm.port.material.outgas.OutgasBlock;
+
 import com.hbm.port.HbmPort;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -62,9 +64,15 @@ public final class OreRegistration {
 
     static {
         for (OreDefinition ore : ORES) {
-            RegistryObject<Block> block = BLOCKS.register(ore.id(), () -> new Block(BlockBehaviour.Properties.of()
+            BlockBehaviour.Properties oreProps = BlockBehaviour.Properties.of()
                     .strength(ore.hardness(), ore.resistance()).sound(SoundType.STONE)
-                    .requiresCorrectToolForDrops()));
+                    .requiresCorrectToolForDrops();
+            // The scorched and gneiss uranium ores and the gneiss asbestos ore are BlockOutgas.
+            RegistryObject<Block> block = BLOCKS.register(ore.id(), () -> {
+                if (ore.id().contains("uranium")) return OutgasBlock.radon(oreProps);
+                if (ore.id().equals("ore_gneiss_asbestos")) return OutgasBlock.asbestos(oreProps);
+                return new Block(oreProps);
+            });
             BLOCK_MAP.put(ore.id(), block);
             ITEM_MAP.put(ore.id(), ITEMS.register(ore.id(),
                     () -> new BlockItem(block.get(), new Item.Properties())));

@@ -1,5 +1,7 @@
 package com.hbm.port.material;
 
+import com.hbm.port.material.outgas.OutgasBlock;
+
 import com.hbm.port.HbmPort;
 import com.hbm.port.radiation.source.HazardBlock;
 import java.util.LinkedHashMap;
@@ -78,8 +80,11 @@ public final class NuclearMaterials {
         }
         for (String material : ORES) {
             String name = "ore_" + material;
-            RegistryObject<Block> block = BLOCKS_REG.register(name, () -> new Block(BlockBehaviour.Properties.of()
-                    .strength(5.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            BlockBehaviour.Properties oreProps = BlockBehaviour.Properties.of()
+                    .strength(5.0F, 10.0F).sound(SoundType.STONE).requiresCorrectToolForDrops();
+            // ModBlocks.ore_uranium is a BlockOutgas (radon); ore_thorium is a plain ore.
+            RegistryObject<Block> block = BLOCKS_REG.register(name, () -> material.equals("uranium")
+                    ? OutgasBlock.radon(oreProps) : new Block(oreProps));
             BLOCK_MAP.put(name, block);
             BLOCK_ITEM_MAP.put(name, ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties())));
         }

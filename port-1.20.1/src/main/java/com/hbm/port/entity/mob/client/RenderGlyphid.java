@@ -83,7 +83,13 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
     public void render(EntityGlyphid glyphid, float yaw, float partial, PoseStack poses,
                        MultiBufferSource buffers, int light) {
         poses.pushPose();
+        // The 1.7.10 RenderLiving wrapped ModelBase.render in body yaw, scale(-1, -1, 1) and the
+        // 1.5078125 drop; the model's own 180 degree flip below is only correct inside that frame.
+        float bodyYaw = Mth.rotLerp(partial, glyphid.yBodyRotO, glyphid.yBodyRot);
+        poses.mulPose(Axis.YP.rotationDegrees(180F - bodyYaw));
+        poses.scale(-1F, -1F, 1F);
         applyExtraScale(glyphid, poses, partial);
+        poses.translate(0, -1.5078125F, 0);
         poses.mulPose(Axis.XP.rotationDegrees(180F));
         poses.translate(0, -1.5F, 0);
         int color = vertexColor(glyphid, partial);
