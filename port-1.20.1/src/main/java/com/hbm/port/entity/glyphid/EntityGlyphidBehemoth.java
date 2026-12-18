@@ -42,7 +42,7 @@ public class EntityGlyphidBehemoth extends EntityGlyphid {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getBehemoth().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBehemoth().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBehemoth().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getBehemoth().damage);
     }
 

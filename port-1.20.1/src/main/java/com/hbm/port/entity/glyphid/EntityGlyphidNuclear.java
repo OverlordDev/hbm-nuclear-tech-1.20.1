@@ -70,7 +70,7 @@ public class EntityGlyphidNuclear extends EntityGlyphid {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getNuclear().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getNuclear().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getNuclear().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getNuclear().damage);
     }
 

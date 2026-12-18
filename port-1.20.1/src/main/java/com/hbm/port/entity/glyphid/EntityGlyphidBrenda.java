@@ -37,7 +37,7 @@ public class EntityGlyphidBrenda extends EntityGlyphid {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getBrenda().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBrenda().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBrenda().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getBrenda().damage);
     }
 

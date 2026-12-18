@@ -16,7 +16,16 @@ import net.minecraft.world.damagesource.DamageSource;
  * armour handler is not reproduced because no code path selects that table.</p>
  */
 public final class GlyphidStats {
-    /** One original stat line. Health, speed and attack damage are the attribute values. */
+    /**
+     * The original writes {@code speed} (1.0 for a grunt) straight into the movement attribute. In 1.7.10 that
+     * attribute fed the move helper twice (as speed and as forward input), in 1.20.1 only once, and the
+     * vanilla zombie sits at 0.23, so the raw numbers made a glyphid cross the room in a few ticks, overshoot
+     * the player and never land a hit. The attribute is the stat times this factor: a grunt is a little
+     * faster than a zombie, the scout (1.5) and Brenda (1.2) faster still, the behemoth (0.8) slower.
+     */
+    public static final double MOVEMENT_SCALE = 0.3D;
+
+    /** One original stat line. Health and attack damage are the attribute values; speed is scaled by {@link #MOVEMENT_SCALE}. */
     public static final class StatBundle {
         public final double health;
         public final double speed;
@@ -43,6 +52,9 @@ public final class GlyphidStats {
             this.thresholdMultForArmor = thresholdMultForArmor;
             this.resistanceMult = resistanceMult;
         }
+
+        /** The movement attribute value of this variant. */
+        public double movementSpeed() { return this.speed * MOVEMENT_SCALE; }
     }
 
     /* GlyphidStatsNT, the table getStats() returns. */

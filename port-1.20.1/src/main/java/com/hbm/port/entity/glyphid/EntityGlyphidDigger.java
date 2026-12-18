@@ -43,7 +43,7 @@ public class EntityGlyphidDigger extends EntityGlyphid {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getDigger().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getDigger().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getDigger().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getDigger().damage);
     }
 

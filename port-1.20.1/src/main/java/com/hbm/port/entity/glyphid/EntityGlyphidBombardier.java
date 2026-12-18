@@ -32,7 +32,7 @@ public class EntityGlyphidBombardier extends EntityGlyphid {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getBombardier().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBombardier().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBombardier().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getBombardier().damage);
     }
 

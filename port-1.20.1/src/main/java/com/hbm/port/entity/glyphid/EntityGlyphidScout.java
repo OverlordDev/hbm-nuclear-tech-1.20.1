@@ -66,7 +66,7 @@ public class EntityGlyphidScout extends EntityGlyphid {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getScout().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getScout().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getScout().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getScout().damage);
     }
 

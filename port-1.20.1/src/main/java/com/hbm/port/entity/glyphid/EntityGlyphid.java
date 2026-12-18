@@ -133,7 +133,7 @@ public class EntityGlyphid extends Monster implements IResistanceProvider {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getGrunt().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getGrunt().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getGrunt().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getGrunt().damage);
     }
 

@@ -89,7 +89,7 @@ public class Glyphid2GameTests {
             EntityGlyphid mob = spawn(helper, expect.type());
             if (mob == null) { helper.fail("Could not create " + expect.id()); return; }
             if (Math.abs(mob.getMaxHealth() - expect.health()) > EPSILON
-                    || Math.abs(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) - expect.speed()) > EPSILON
+                    || Math.abs(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) - expect.speed() * GlyphidStats.MOVEMENT_SCALE) > EPSILON
                     || Math.abs(mob.getAttributeValue(Attributes.ATTACK_DAMAGE) - expect.damage()) > EPSILON) {
                 helper.fail(expect.id() + " attributes changed: " + mob.getMaxHealth() + " / "
                         + mob.getAttributeValue(Attributes.MOVEMENT_SPEED) + " / "

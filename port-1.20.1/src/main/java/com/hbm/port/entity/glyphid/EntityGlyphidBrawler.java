@@ -39,7 +39,7 @@ public class EntityGlyphidBrawler extends EntityGlyphid {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getBrawler().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBrawler().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBrawler().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getBrawler().damage);
     }
 

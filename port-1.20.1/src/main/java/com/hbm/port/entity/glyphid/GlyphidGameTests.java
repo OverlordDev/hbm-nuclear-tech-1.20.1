@@ -120,7 +120,7 @@ public class GlyphidGameTests {
             if (Math.abs(mob.getMaxHealth() - expect.health()) > EPSILON) {
                 helper.fail(expect.id() + " health is " + mob.getMaxHealth()); return;
             }
-            if (Math.abs(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) - expect.speed()) > EPSILON) {
+            if (Math.abs(mob.getAttributeValue(Attributes.MOVEMENT_SPEED) - expect.speed() * GlyphidStats.MOVEMENT_SCALE) > EPSILON) {
                 helper.fail(expect.id() + " speed is " + mob.getAttributeValue(Attributes.MOVEMENT_SPEED)); return;
             }
             if (Math.abs(mob.getAttributeValue(Attributes.ATTACK_DAMAGE) - expect.damage()) > EPSILON) {

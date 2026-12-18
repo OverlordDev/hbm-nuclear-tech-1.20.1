@@ -21,7 +21,7 @@ public class EntityGlyphidBlaster extends EntityGlyphidBombardier {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, GlyphidStats.getBlaster().health)
-                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBlaster().speed)
+                .add(Attributes.MOVEMENT_SPEED, GlyphidStats.getBlaster().movementSpeed())
                 .add(Attributes.ATTACK_DAMAGE, GlyphidStats.getBlaster().damage);
     }
 
