@@ -29,14 +29,12 @@ public final class DescTooltips {
         if (!Language.getInstance().has(langKey)) return;
         MutableComponent text = Component.translatable(langKey);
         var tooltip = event.getToolTip();
+        java.util.HashSet<String> shown = new java.util.HashSet<>();
+        for (Component existing : tooltip) shown.add(existing.getString());
         int at = Math.min(1, tooltip.size());
         for (String line : text.getString().split("\\$")) {
-            if (line.isEmpty()) continue;
-            boolean present = false;
-            for (Component existing : tooltip) {
-                if (existing.getString().equals(line)) { present = true; break; }
-            }
-            if (!present) tooltip.add(at++, Component.literal(line));
+            if (!line.isEmpty() && shown.contains(line)) continue;
+            tooltip.add(at++, Component.literal(line));
         }
     }
 }

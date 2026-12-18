@@ -56,11 +56,13 @@ def main():
 
     # registry names per class
     uses = {}
+    fields = {}
     for fn, setter in (("items/ModItems.java", "setUnlocalizedName"), ("blocks/ModBlocks.java", "setBlockName")):
         src = open(os.path.join(java, fn), encoding="utf-8", errors="replace").read()
         kind = "item" if "Items" in fn else "block"
         for m in re.finditer(r"(\w+)\s*=\s*new\s+(\w+)\s*\([^;]*?\)\s*\.%s\(\"(\w+)\"\)" % setter, src):
             uses.setdefault(m.group(2), []).append((kind, m.group(3)))
+            fields[m.group(1)] = (kind, m.group(3))
     result, complex_, shared, absent = {}, [], [], []
     for root, _, fs in os.walk(java):
         for f in fs:
@@ -68,7 +70,11 @@ def main():
                 continue
             cls = f[:-5]
             s = open(os.path.join(root, f), encoding="utf-8", errors="replace").read()
-            m = re.search(r"public void addInformation\([^)]*\)\s*\{", s)
+            m = None
+            for cand in re.finditer(r"public void addInformation\(([^)]*)\)\s*\{", s):
+                if "NBTTagCompound" not in cand.group(1):
+                    m = cand
+                    break
             if not m:
                 continue
             i, depth = m.end(), 1
@@ -78,34 +84,74 @@ def main():
             body = re.sub(r"//[^\n]*", "", s[m.end():i - 1])
             if not re.search(r"list\.add\(", body):
                 continue
-            if re.search(r"\b(if|for|while|switch|try|else)\b|\?|stack|NBT|Tag", body) or "I18n" in body or "%s" in body:
-                complex_.append(cls)
-                continue
-            lines = []
-            ok = True
-            for stmt in re.findall(r"list\.add\((.*?)\);", body, re.S):
-                text = parse_line(stmt)
-                if text is None:
-                    ok = False
+            blocks = {}
+            rest = body
+            pat = re.compile(r"(?:else\s+)?if\s*\(\s*this\s*==\s*Mod(?:Items|Blocks)\.(\w+)\s*\)\s*\{")
+            while True:
+                bm = pat.search(rest)
+                if not bm:
                     break
-                lines.append(text)
-            if not ok or not lines:
+                k, depth = bm.end(), 1
+                while k < len(rest) and depth:
+                    depth += (rest[k] == "{") - (rest[k] == "}")
+                    k += 1
+                blocks.setdefault(bm.group(1), []).append(rest[bm.end():k - 1])
+                rest = rest[:bm.start()] + rest[k:]
+            if re.search(r"\b(if|for|while|switch|try|else)\b|\?|NBT|Tag|I18n|%s|\bstack\b", rest.replace("super.addInformation", "")):
                 complex_.append(cls)
                 continue
-            names = uses.get(cls, [])
-            if len(names) != 1:
-                (shared if names else absent).append((cls, len(names)))
+
+            def lines_of(text):
+                if re.search(r"\b(if|for|while|switch|try|else)\b|\?|NBT|Tag|I18n|%s|\bstack\b", text):
+                    return None
+                out = []
+                for stmt in re.findall(r"list\.add\((.*?)\);", text, re.S):
+                    t = parse_line(stmt)
+                    if t is None:
+                        return None
+                    out.append(t)
+                return out
+
+            base = lines_of(rest)
+            if base is None:
+                complex_.append(cls)
                 continue
-            kind, name = names[0]
-            key = ("item.hbm." if kind == "item" else "block.hbm.") + name
-            alt = ("block.hbm." if kind == "item" else "item.hbm.") + name
-            if key not in port_en:
-                key = alt
-                if key not in port_en:
+            targets = []  # (kind, name, lines)
+            if blocks:
+                for field, texts in blocks.items():
+                    if field not in fields:
+                        continue
+                    extra = []
+                    for t in texts:
+                        ls = lines_of(t)
+                        if ls is None:
+                            extra = None
+                            break
+                        extra += ls
+                    if extra is None:
+                        complex_.append(cls + "." + field)
+                        continue
+                    targets.append((fields[field][0], fields[field][1], base + extra))
+            elif base:
+                names = uses.get(cls, [])
+                if not names:
+                    absent.append((cls, 0))
+                for kind, name in names:
+                    targets.append((kind, name, base))
+            for kind, name, lines in targets:
+                if not lines:
                     continue
-            missing = [ln for ln in lines if norm(re.sub("\u00a7.", "", ln)) not in port_text]
-            if missing:
-                result[key + ".desc"] = ("$".join(missing), cls)
+                key = ("item.hbm." if kind == "item" else "block.hbm.") + name
+                alt = ("block.hbm." if kind == "item" else "item.hbm.") + name
+                if key not in port_en:
+                    key = alt
+                    if key not in port_en:
+                        continue
+                if (key + ".desc") in port_en:
+                    continue
+                missing = [ln for ln in lines if norm(re.sub("\u00a7.", "", ln)) not in port_text]
+                if missing:
+                    result[key + ".desc"] = ("$".join(lines), cls)
     print("convertible:", len(result), " complex:", len(complex_), " shared class:", len(shared), " no registry use:", len(absent))
     for k, (v, cls) in sorted(result.items())[:12]:
         print(" ", k, "<-", cls, "|", v[:70])
@@ -120,7 +166,9 @@ def main():
                    for k, (v, cls) in sorted(result.items()) if k not in have]
             if add:
                 open(p, "w", encoding="utf-8", newline="").write(body + "," + nl + ("," + nl).join(add) + nl + "}" + nl)
-    print("complex classes (need a manual port):", ", ".join(sorted(complex_)[:0]) or len(complex_))
+    print("complex classes (need a manual port):", len(complex_))
+    if "--list" in sys.argv:
+        print(", ".join(sorted(complex_)))
 
 
 if __name__ == "__main__":

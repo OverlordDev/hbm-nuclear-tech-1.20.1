@@ -1,18 +1,22 @@
 package com.hbm.port.machine.rbmk;
 
+import java.util.List;
+import java.util.Locale;
 import java.util.function.BiFunction;
 import java.util.function.Function;
+import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
 /**
  * Port of {@code com.hbm.items.machine.ItemRBMKRod} with the original burn, xenon, enrichment,
- * depletion, heat diffusion and heat provision arithmetic. Only the item-side display hooks
- * (the long tooltip, the pellet crafting item and the creative-tab metadata list) are omitted;
- * the simulation values are the original ones.
+ * depletion, heat diffusion and heat provision arithmetic. The long tooltip is the original one
+ * ({@code trait.rbmk.*} lines, {@code trait.rbmx.*} for the DRX rod).
  */
 public class RbmkFuelRodItem extends Item {
     public String fullName = "";
@@ -125,6 +129,79 @@ public class RbmkFuelRodItem extends Item {
         hullHeat -= ret;
         this.setHullHeat(stack, hullHeat);
         return ret;
+    }
+
+    private static String tr(String key, Object... args) {
+        return Component.translatable(key, args).getString();
+    }
+
+    /** {@code EnumBurnFunc.title}. */
+    static String funcTitle(EnumBurnFunc function) {
+        return switch (function) {
+            case PASSIVE -> ChatFormatting.DARK_GREEN + "SAFE / PASSIVE";
+            case LOG_TEN -> ChatFormatting.YELLOW + "MEDIUM / LOGARITHMIC";
+            case PLATEU -> ChatFormatting.GREEN + "SAFE / EULER";
+            case ARCH -> ChatFormatting.RED + "DANGEROUS / NEGATIVE-QUADRATIC";
+            case SIGMOID -> ChatFormatting.GREEN + "SAFE / SIGMOID";
+            case SQUARE_ROOT -> ChatFormatting.YELLOW + "MEDIUM / SQUARE ROOT";
+            case LINEAR -> ChatFormatting.RED + "DANGEROUS / LINEAR";
+            case QUADRATIC -> ChatFormatting.RED + "DANGEROUS / QUADRATIC";
+            case EXPERIMENTAL -> ChatFormatting.RED + "EXPERIMENTAL / SINE SLOPE";
+        };
+    }
+
+    /** {@code ItemRBMKRod.getFuncDescription}. */
+    public String getFuncDescription(ItemStack stack) {
+        String text = switch (this.function) {
+            case PASSIVE -> ChatFormatting.RED + "" + selfRate;
+            case LOG_TEN -> "log10(%1$s + 1) * 0.5 * %2$s";
+            case PLATEU -> "(1 - e^(-%1$s / 25)) * %2$s";
+            case ARCH -> "(%1$s - %1$s\u00b2 / 10000) / 100 * %2$s [0;\u221e]";
+            case SIGMOID -> "%2$s / (1 + e^(-(%1$s - 50) / 10))";
+            case SQUARE_ROOT -> "sqrt(%1$s) * %2$s / 10";
+            case LINEAR -> "%1$s / 100 * %2$s";
+            case QUADRATIC -> "%1$s\u00b2 / 10000 * %2$s";
+            case EXPERIMENTAL -> "%1$s * (sin(%1$s) + 1) * %2$s";
+        };
+        double enrichment = getEnrichment(stack);
+        String flux = selfRate > 0 ? "(x" + ChatFormatting.RED + " + " + selfRate + ChatFormatting.WHITE + ")" : "x";
+        if (enrichment < 1) {
+            enrichment = reactivityModByEnrichment(enrichment);
+            String enrichmentMod = ChatFormatting.YELLOW + "" + ((int) (enrichment * 1000D) / 1000D) + ChatFormatting.WHITE;
+            String enrichmentPer = ChatFormatting.GOLD + " (" + ((int) (enrichment * 1000D) / 10D) + "%)";
+            flux = "(" + flux + " * " + enrichmentMod + ")";
+            return String.format(Locale.US, text, flux, reactivity).concat(enrichmentPer);
+        }
+        return String.format(Locale.US, text, flux, reactivity);
+    }
+
+    /** {@code ItemRBMKRod.addInformation}: the fuel's whole stat sheet and the live depletion, xenon and temperatures. */
+    @Override
+    public void appendHoverText(ItemStack stack, Level level, List<Component> list, TooltipFlag flag) {
+        boolean drx = net.minecraftforge.registries.ForgeRegistries.ITEMS.getKey(this).getPath().equals("rbmk_fuel_drx");
+        String t = drx ? "trait.rbmx." : "trait.rbmk.";
+        String x = drx ? ".x" : "";
+        String deg = drx ? "m" : "\u00b0C";
+        list.add(Component.literal(ChatFormatting.ITALIC + this.fullName));
+        if (getHullHeat(stack) >= 50 || getCoreHeat(stack) >= 50) {
+            list.add(Component.literal(ChatFormatting.GOLD + tr("desc.item.wasteCooling")));
+        }
+        if (selfRate > 0 || this.function == EnumBurnFunc.SIGMOID) {
+            list.add(Component.literal(ChatFormatting.RED + tr(t + "source")));
+        }
+        list.add(Component.literal(ChatFormatting.GREEN + tr(t + "depletion", ((int) (((yield - getYield(stack)) / yield) * 100000D)) / 1000D + "%")));
+        list.add(Component.literal(ChatFormatting.DARK_PURPLE + tr(t + "xenon", ((int) (getPoison(stack) * 1000D) / 1000D) + "%")));
+        list.add(Component.literal(ChatFormatting.BLUE + tr(t + "splitsWith", tr(nType.unlocalized + x))));
+        list.add(Component.literal(ChatFormatting.BLUE + tr(t + "splitsInto", tr(rType.unlocalized + x))));
+        list.add(Component.literal(ChatFormatting.YELLOW + tr(t + "fluxFunc", ChatFormatting.WHITE + getFuncDescription(stack))));
+        list.add(Component.literal(ChatFormatting.YELLOW + tr(t + "funcType", funcTitle(this.function))));
+        list.add(Component.literal(ChatFormatting.YELLOW + tr(t + "xenonGen", ChatFormatting.WHITE + "x * " + xGen)));
+        list.add(Component.literal(ChatFormatting.YELLOW + tr(t + "xenonBurn", ChatFormatting.WHITE + "x\u00b2 / " + xBurn)));
+        list.add(Component.literal(ChatFormatting.GOLD + tr(t + "heat", heat + "\u00b0C")));
+        list.add(Component.literal(ChatFormatting.GOLD + tr(t + "diffusion", diffusion + "\u00b9/\u00b2")));
+        list.add(Component.literal(ChatFormatting.RED + tr(t + "skinTemp", ((int) (getHullHeat(stack) * 10D) / 10D) + deg)));
+        list.add(Component.literal(ChatFormatting.RED + tr(t + "coreTemp", ((int) (getCoreHeat(stack) * 10D) / 10D) + deg)));
+        list.add(Component.literal(ChatFormatting.DARK_RED + tr(t + "melt", meltingPoint + deg)));
     }
 
     public enum EnumBurnFunc {
