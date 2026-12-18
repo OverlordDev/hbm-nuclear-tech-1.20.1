@@ -64,8 +64,9 @@ public final class ArmorAbilityHandler {
             return;
         }
         for (ArmorAbilities.Effect effect : set.effects()) {
+            // The original PotionEffect(id, duration, amplifier): not ambient, with particles.
             player.addEffect(new MobEffectInstance(effect.effect(), effect.duration(), effect.amplifier(),
-                    true, true, true));
+                    false, true));
         }
         applyStepSize(player, set.stepSize());
     }
