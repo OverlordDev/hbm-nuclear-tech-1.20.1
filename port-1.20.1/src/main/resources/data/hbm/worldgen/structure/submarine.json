@@ -1,0 +1,12 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#minecraft:is_deep_ocean",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/submarine",
+  "y_offset": -10,
+  "min_y": -64,
+  "max_y": 320,
+  "max_slope": -1
+}

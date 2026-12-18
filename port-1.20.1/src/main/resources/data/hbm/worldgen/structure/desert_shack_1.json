@@ -1,0 +1,13 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#hbm:ntm/sandy",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/desert_shack_1",
+  "y_offset": -7,
+  "min_y": -64,
+  "max_y": 320,
+  "max_slope": -1,
+  "exclude_biomes": "#hbm:ntm/water"
+}

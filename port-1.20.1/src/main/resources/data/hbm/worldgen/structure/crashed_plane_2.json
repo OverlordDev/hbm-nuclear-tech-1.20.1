@@ -1,0 +1,13 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#hbm:ntm/land",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/crashed_plane_2",
+  "y_offset": -8,
+  "min_y": -64,
+  "max_y": 320,
+  "max_slope": 8,
+  "exclude_biomes": "#hbm:ntm/water"
+}

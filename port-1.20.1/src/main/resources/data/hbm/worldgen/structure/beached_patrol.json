@@ -1,0 +1,12 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#minecraft:is_beach",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/beached_patrol",
+  "y_offset": -5,
+  "min_y": 58,
+  "max_y": 67,
+  "max_slope": -1
+}

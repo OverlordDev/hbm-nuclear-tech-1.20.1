@@ -1,0 +1,12 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#minecraft:is_ocean",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/oil_rig",
+  "y_offset": -20,
+  "min_y": 11,
+  "max_y": 12,
+  "max_slope": -1
+}

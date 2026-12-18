@@ -429,6 +429,7 @@ public class HbmPort {
         com.hbm.port.item.rebar.RebarPlacerRegistration.register(modBus);
         com.hbm.port.item.leftovers.LeftoversRegistration.register(modBus);
         com.hbm.port.creative.NtmCreativeTabs.register(modBus);
+        com.hbm.port.worldgen.ntm.NtmStructures.register(modBus);
         com.hbm.port.material.tool.elec.ElecTools.register(modBus);
         Mob2Registration.register(modBus);
         FxEntityRegistration.register(modBus);

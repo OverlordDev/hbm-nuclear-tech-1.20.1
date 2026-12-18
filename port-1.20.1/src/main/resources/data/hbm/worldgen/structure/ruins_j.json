@@ -1,0 +1,13 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#hbm:ntm/rainy",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/ruins_j",
+  "y_offset": -1,
+  "min_y": -64,
+  "max_y": 320,
+  "max_slope": -1,
+  "exclude_biomes": "#hbm:ntm/water"
+}

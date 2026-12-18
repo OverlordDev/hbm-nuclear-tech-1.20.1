@@ -1,0 +1,12 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#hbm:ntm/ocean_or_beach",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/lighthouse",
+  "y_offset": -40,
+  "min_y": 28,
+  "max_y": 29,
+  "max_slope": -1
+}
