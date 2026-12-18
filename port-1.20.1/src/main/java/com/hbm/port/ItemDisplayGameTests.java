@@ -9,8 +9,12 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
 
 /**
  * Block items without display transforms are drawn with the identity transform, so they appear
@@ -31,6 +35,24 @@ public final class ItemDisplayGameTests {
         for (String id : ITEMS) {
             if (!hasDisplay(helper, "hbm:item/" + id)) {
                 helper.fail("hbm:item/" + id + " has no display transforms in its parent chain");
+                return;
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "itemdisplay")
+    public static void everyRegisteredItemResolvesAName(GameTestHelper helper) {
+        // Technical blocks that have no name in the original lang file either.
+        List<String> technical = List.of("custom_machine", "machine_lpw2", "structure_anchor",
+                "geysir_chlorine", "geysir_nether");
+        for (Item item : ForgeRegistries.ITEMS.getValues()) {
+            ResourceLocation key = ForgeRegistries.ITEMS.getKey(item);
+            if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace()) || technical.contains(key.getPath())) continue;
+            String descriptionId = item.getDescriptionId();
+            String shown = new ItemStack(item).getHoverName().getString();
+            if (shown.equals(descriptionId)) {
+                helper.fail(key + " shows its raw id: no translation for " + descriptionId);
                 return;
             }
         }
