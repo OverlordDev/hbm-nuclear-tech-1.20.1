@@ -7,5 +7,6 @@
   "template": "hbm:ntm/desert_atom",
   "y_offset": -5,
   "max_slope": -1,
-  "exclude_biomes": "#hbm:ntm/water"
+  "exclude_biomes": "#hbm:ntm/water",
+  "foundation": 12
 }

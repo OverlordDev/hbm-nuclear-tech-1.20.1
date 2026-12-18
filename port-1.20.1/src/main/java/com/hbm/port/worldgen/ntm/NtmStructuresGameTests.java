@@ -80,7 +80,7 @@ public final class NtmStructuresGameTests {
         StructureTemplate template = level.getStructureManager().get(new ResourceLocation("hbm", "ntm/" + id)).orElseThrow();
         var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings()
                 .setIgnoreEntities(true).addProcessor(NtmVariants.INSTANCE);
-        template.placeInWorld(level, at, at, settings, level.getRandom(), 2);
+        NtmTemplatePiece.placeTemplate(level, template, at, at, settings, level.getRandom());
     }
 
     @GameTest(template = "empty", batch = "ntmstruct")
@@ -112,5 +112,79 @@ public final class NtmStructuresGameTests {
             helper.assertTrue(spawners == 4, "library spawners " + spawners);
             helper.succeed();
         });
+    }
+
+    private static int count(GameTestHelper helper, String id, net.minecraft.core.BlockPos at, java.util.function.Predicate<net.minecraft.world.level.block.state.BlockState> match) {
+        var level = helper.getLevel();
+        StructureTemplate template = level.getStructureManager().get(new ResourceLocation("hbm", "ntm/" + id)).orElseThrow();
+        var size = template.getSize();
+        int n = 0;
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(at, at.offset(size.getX(), size.getY(), size.getZ()))) {
+            if (match.test(level.getBlockState(pos))) n++;
+        }
+        return n;
+    }
+
+    /** The vanilla shape update used to delete chains, spotlights and vines whose support came later in the pass. */
+    // Big structures overwrite the neighbouring test areas: each of these gets a batch of its own.
+    @GameTest(template = "empty", batch = "ntmhang", timeoutTicks = 400)
+    public static void hangingBlocksSurviveThePlacement(GameTestHelper helper) {
+        var origin = helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        var level = helper.getLevel();
+        StructureTemplate crane = level.getStructureManager().get(new ResourceLocation("hbm", "ntm/crane")).orElseThrow();
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings().setIgnoreEntities(true);
+        var chain = com.hbm.port.block.barbwire.BarbwireRegistration.DUNGEON_CHAIN.get();
+        int expected = crane.filterBlocks(origin, settings, chain).size();
+        helper.assertTrue(expected > 100, "the crane template holds " + expected + " chains");
+        place(helper, "crane", origin);
+        int placed = count(helper, "crane", origin, st -> st.is(chain));
+        helper.assertTrue(placed == expected, "chains " + placed + " of " + expected);
+        var dishOrigin = origin.offset(80, 0, 0);
+        StructureTemplate dish = level.getStructureManager().get(new ResourceLocation("hbm", "ntm/dish")).orElseThrow();
+        int vines = dish.filterBlocks(dishOrigin, settings, net.minecraft.world.level.block.Blocks.VINE).size();
+        place(helper, "dish", dishOrigin);
+        int placedVines = count(helper, "dish", dishOrigin, st -> st.is(net.minecraft.world.level.block.Blocks.VINE));
+        helper.assertTrue(vines > 20 && placedVines == vines, "vines " + placedVines + " of " + vines);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "ntmbobble")
+    public static void bobbleheadsAndMicrowavesAreNoLongerDropped(GameTestHelper helper) {
+        var origin = helper.absolutePos(new net.minecraft.core.BlockPos(1, 2, 1));
+        place(helper, "radio_house", origin);
+        int bobbles = count(helper, "radio_house", origin, st -> st.getBlock().getDescriptionId().contains("bobblehead"));
+        int microwaves = count(helper, "radio_house", origin, st -> st.is(
+                net.minecraftforge.registries.ForgeRegistries.BLOCKS.getValue(new ResourceLocation("hbm", "machine_microwave"))));
+        helper.assertTrue(bobbles == 1, "bobbleheads " + bobbles);
+        helper.assertTrue(microwaves == 1, "microwaves " + microwaves);
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty", batch = "ntmfound")
+    public static void aDipUnderTheFootprintIsFilledUpToTheFloor(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var origin = helper.absolutePos(new net.minecraft.core.BlockPos(1, 12, 1));
+        var piece = new NtmTemplatePiece(level.getStructureManager(), new ResourceLocation("hbm", "ntm/ruins_a"), origin,
+                net.minecraft.world.level.block.Rotation.NONE, origin.getY(), 20);
+        var box = piece.getBoundingBox();
+        var stone = net.minecraft.world.level.block.Blocks.STONE.defaultBlockState();
+        var air = net.minecraft.world.level.block.Blocks.AIR.defaultBlockState();
+        for (int x = box.minX(); x <= box.maxX(); x++) {
+            for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                for (int y = origin.getY() - 9; y < origin.getY() + 2; y++) level.setBlock(new net.minecraft.core.BlockPos(x, y, z), air, 2);
+                level.setBlock(new net.minecraft.core.BlockPos(x, origin.getY() - 8, z), stone, 2);
+            }
+        }
+        piece.fillFoundation(level, box);
+        for (int x = box.minX(); x <= box.maxX(); x++) {
+            for (int z = box.minZ(); z <= box.maxZ(); z++) {
+                for (int y = origin.getY() - 8; y < origin.getY(); y++) {
+                    helper.assertTrue(level.getBlockState(new net.minecraft.core.BlockPos(x, y, z)).is(net.minecraft.world.level.block.Blocks.STONE),
+                            "no foundation at " + x + " " + y + " " + z);
+                }
+                helper.assertTrue(level.getBlockState(new net.minecraft.core.BlockPos(x, origin.getY(), z)).isAir(), "filled above the floor");
+            }
+        }
+        helper.succeed();
     }
 }

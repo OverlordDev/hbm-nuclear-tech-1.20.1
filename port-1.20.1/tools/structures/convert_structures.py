@@ -250,7 +250,14 @@ def load_schema(path):
 AXIS = {0: "y", 4: "x", 8: "z"}
 # hbm blocks the port builds from several block entries (dummy parts) that are not placed yet
 DROP = {"silo_hatch", "cargo_door", "machine_fluidtank", "launch_pad_rusted", "vending_machine",
-        "turret_howard_damaged", "red_connector", "hev_battery", "machine_microwave", "bobblehead"}
+        "turret_howard_damaged", "red_connector", "hev_battery"}
+# BlockBobble.BobbleType in ordinal order: the tile entity's "type" byte picks which port block stands there
+BOBBLES = ["bobblehead", "bobblehead_strength", "bobblehead_perception", "bobblehead_endurance", "bobblehead_charisma",
+           "bobblehead_intelligence", "bobblehead_agility", "bobblehead_luck", "bobblehead_bob", "bobblehead_frizzle",
+           "bobblehead_pu238", "bobblehead_vt", "bobblehead_doc", "bobblehead_bluehat", "bobblehead_pheo",
+           "bobblehead_adam29", "bobblehead_uffr", "bobblehead_vaer", "bobblehead_nos", "bobblehead_drillgon",
+           "bobblehead_cirno", "bobblehead_microwave", "bobblehead_peep", "bobblehead_mellow", "bobblehead_abel",
+           "bobblehead_wolf"]
 RENAME = {"barrel_iron": "barrel_steel", "ore_coal_oil": None, "machine_electric_furnace_off": "machine_electric_furnace"}
 FACING_BLOCKS_IGNORE_META = {"spotlight_incandescent", "spotlight_incandescent_off", "spotlight_halogen", "floodlight"}
 
@@ -298,6 +305,10 @@ def hbm(name, meta, schema):
     if n == "lightstone":
         return S("hbm:" + ["lightstone", "lightstone_tile", "lightstone_bricks", "lightstone_bricks_chiseled",
                            "lightstone_chiseled"][meta])
+    if n == "dungeon_chain":
+        # BlockChain: meta 0 hangs straight down, 2..5 cling to a wall on the +z, -z, +x, -x side. The port names the
+        # direction the chain faces, away from its wall.
+        return base_state(n, {"facing": {0: "down", 2: "north", 3: "south", 4: "west", 5: "east"}.get(meta, "down")})
     if n == "fence_metal":
         return S("hbm:fence_metal_post" if meta == 1 else "hbm:fence_metal")
     if n not in schema:
@@ -477,6 +488,25 @@ def convert(path, out_path, schema, stats):
             else:
                 props.update(hinge=hinge or "left", powered="false", half="upper" if upper else "lower")
             validate(name, props, schema)
+        if old["Name"] == "hbm:tile.bobblehead":
+            # The original keeps the rotation in the metadata and the figure in the tile entity.
+            kind = int(b.get("nbt", {}).get("type", 0)) % len(BOBBLES)
+            name, props = "hbm:" + BOBBLES[kind], {"rotation": str(int(old["Properties"]["meta"]) & 15)}
+            if name[4:] in schema: validate(name, props, schema)
+            entry = {"pos": lst(3, [int_(v) for v in b["pos"]]), "state": int_(state_index(name, props))}
+            blocks.append(entry)
+            stats[name] += 1
+            continue
+        if name == "hbm:dungeon_chain":
+            # The end cap shows when nothing continues the chain below: another chain of the same kind, or a block.
+            x, y, z = b["pos"]
+            below = positions.get((x, y - 1, z))
+            continues = False
+            if below is not None:
+                bn, bm = palette_in[below["state"]]["Name"], int(palette_in[below["state"]]["Properties"]["meta"])
+                continues = bn == "hbm:tile.dungeon_chain" and bm == int(palette_in[b["state"]]["Properties"]["meta"]) \
+                    or (bn not in ("minecraft:air", "hbm:tile.dungeon_chain"))
+            props = dict(props, end=str(not continues).lower())
         entry = {"pos": lst(3, [int_(v) for v in b["pos"]]), "state": int_(state_index(name, props))}
         if "nbt" in b and name.startswith("hbm:"):
             be = convert_be(old["Name"], b["nbt"], schema)

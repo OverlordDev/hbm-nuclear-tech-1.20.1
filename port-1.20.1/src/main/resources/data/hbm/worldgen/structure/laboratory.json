@@ -9,5 +9,6 @@
   "min_y": 53,
   "max_y": 65,
   "max_slope": 5,
-  "exclude_biomes": "#hbm:ntm/water"
+  "exclude_biomes": "#hbm:ntm/water",
+  "foundation": 20
 }

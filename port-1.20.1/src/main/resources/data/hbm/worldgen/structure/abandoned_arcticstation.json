@@ -8,5 +8,6 @@
   "y_offset": 0,
   "min_y": -64,
   "max_y": 320,
-  "max_slope": -1
+  "max_slope": -1,
+  "foundation": 20
 }

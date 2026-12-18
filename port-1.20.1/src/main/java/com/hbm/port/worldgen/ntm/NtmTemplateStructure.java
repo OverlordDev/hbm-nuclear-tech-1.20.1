@@ -40,6 +40,7 @@ public final class NtmTemplateStructure extends Structure {
             Codec.INT.optionalFieldOf("max_slope", -1).forGetter(s -> s.maxSlope),
             Codec.INT.optionalFieldOf("random_y_min", 0).forGetter(s -> s.randomYMin),
             Codec.INT.optionalFieldOf("random_y_max", 0).forGetter(s -> s.randomYMax),
+            Codec.INT.optionalFieldOf("foundation", 0).forGetter(s -> s.foundation),
             RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("exclude_biomes")
                     .forGetter(s -> s.excludeBiomes)
     ).apply(instance, NtmTemplateStructure::new));
@@ -51,10 +52,11 @@ public final class NtmTemplateStructure extends Structure {
     private final int maxSlope;
     private final int randomYMin;
     private final int randomYMax;
+    private final int foundation;
     private final Optional<HolderSet<Biome>> excludeBiomes;
 
     public NtmTemplateStructure(StructureSettings settings, ResourceLocation template, int yOffset, int minY,
-                                int maxY, int maxSlope, int randomYMin, int randomYMax,
+                                int maxY, int maxSlope, int randomYMin, int randomYMax, int foundation,
                                 Optional<HolderSet<Biome>> excludeBiomes) {
         super(settings);
         this.template = template;
@@ -64,6 +66,7 @@ public final class NtmTemplateStructure extends Structure {
         this.maxSlope = maxSlope;
         this.randomYMin = randomYMin;
         this.randomYMax = randomYMax;
+        this.foundation = foundation;
         this.excludeBiomes = excludeBiomes;
     }
 
@@ -77,40 +80,70 @@ public final class NtmTemplateStructure extends Structure {
         int minX = chunk.getMiddleBlockX() - size.getX() / 2;
         int minZ = chunk.getMiddleBlockZ() - size.getZ() / 2;
 
-        int total = 0;
-        int count = 0;
-        int lowest = Integer.MAX_VALUE;
-        int highest = Integer.MIN_VALUE;
-        for (int ix = 0; ix <= 2; ix++) {
-            for (int iz = 0; iz <= 2; iz++) {
-                int x = minX + (size.getX() - 1) * ix / 2;
-                int z = minZ + (size.getZ() - 1) * iz / 2;
-                int h = context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
-                        context.heightAccessor(), context.randomState());
-                total += h;
-                count++;
-                lowest = Math.min(lowest, h);
-                highest = Math.max(highest, h);
-            }
-        }
-        if (maxSlope >= 0 && highest - lowest > maxSlope) return Optional.empty();
-        int y = Mth.clamp(total / count + yOffset, minY, maxY);
-        // Underground dungeons pick an absolute height instead of following the surface.
-        if (randomYMax > randomYMin) y = randomYMin + context.random().nextInt(randomYMax - randomYMin + 1) + yOffset;
-
         int centerX = minX + size.getX() / 2;
         int centerZ = minZ + size.getZ() / 2;
-        if (excludeBiomes.isPresent()) {
-            Holder<Biome> biome = context.biomeSource().getNoiseBiome(QuartPos.fromBlock(centerX),
-                    QuartPos.fromBlock(y), QuartPos.fromBlock(centerZ), context.randomState().sampler());
-            if (excludeBiomes.get().contains(biome)) return Optional.empty();
+        int y;
+        int ground;
+        if (randomYMax > randomYMin) {
+            // Underground dungeons pick an absolute height instead of following the surface.
+            y = randomYMin + context.random().nextInt(randomYMax - randomYMin + 1) + yOffset;
+            ground = y - yOffset;
+        } else {
+            // Cheap checks first: vanilla tries every structure of the set at every candidate chunk, and each
+            // height query runs the terrain noise. The slope limit keeps the original's three-by-three
+            // corner/edge sample (the stand-in for the biome heightVariation).
+            int lowest = Integer.MAX_VALUE;
+            int highest = Integer.MIN_VALUE;
+            int sum = 0;
+            for (int ix = 0; ix <= 2; ix++) {
+                for (int iz = 0; iz <= 2; iz++) {
+                    int x = minX + (size.getX() - 1) * ix / 2;
+                    int z = minZ + (size.getZ() - 1) * iz / 2;
+                    int h = context.chunkGenerator().getFirstOccupiedHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG,
+                            context.heightAccessor(), context.randomState());
+                    lowest = Math.min(lowest, h);
+                    highest = Math.max(highest, h);
+                    sum += h;
+                }
+            }
+            if (maxSlope >= 0 && highest - lowest > maxSlope) return Optional.empty();
+            if (excludeBiomes.isPresent()) {
+                Holder<Biome> biome = context.biomeSource().getNoiseBiome(QuartPos.fromBlock(centerX),
+                        QuartPos.fromBlock(Mth.clamp(sum / 9 + yOffset, minY, maxY)), QuartPos.fromBlock(centerZ),
+                        context.randomState().sampler());
+                if (excludeBiomes.get().contains(biome)) return Optional.empty();
+            }
+            // The original averages the surface height over the whole footprint; walk it on a coarse grid.
+            int step = Math.max(4, (Math.max(size.getX(), size.getZ()) + 6) / 7);
+            int total = 0;
+            int count = 0;
+            int wet = 0;
+            int seaLevel = context.chunkGenerator().getSeaLevel();
+            for (int x = 0; x < size.getX() + step - 1; x += step) {
+                for (int z = 0; z < size.getZ() + step - 1; z += step) {
+                    int sx = minX + Math.min(x, size.getX() - 1);
+                    int sz = minZ + Math.min(z, size.getZ() - 1);
+                    int surface = context.chunkGenerator().getFirstOccupiedHeight(sx, sz,
+                            Heightmap.Types.WORLD_SURFACE_WG, context.heightAccessor(), context.randomState());
+                    total += surface;
+                    count++;
+                    if (foundation > 0 && surface <= seaLevel && surface > context.chunkGenerator().getFirstOccupiedHeight(
+                            sx, sz, Heightmap.Types.OCEAN_FLOOR_WG, context.heightAccessor(), context.randomState())) wet++;
+                }
+            }
+            // A land structure is not built over open water: the foundation could not carry it.
+            if (foundation > 0 && wet * 8 > count) return Optional.empty();
+            ground = total / count;
+            y = Mth.clamp(ground + yOffset, minY, maxY);
         }
         // The rotated template does not start at its origin; shift it so the footprint is centred.
         BlockPos origin = new BlockPos(minX, y, minZ);
         BoundingBox box = template.getBoundingBox(settings, origin);
         BlockPos pos = origin.offset(minX - box.minX(), 0, minZ - box.minZ());
+        int plannedGround = ground;
         return Optional.of(new GenerationStub(new BlockPos(centerX, y, centerZ), builder ->
-                builder.addPiece(new NtmTemplatePiece(context.structureTemplateManager(), this.template, pos, rotation))));
+                builder.addPiece(new NtmTemplatePiece(context.structureTemplateManager(), this.template, pos, rotation,
+                        plannedGround, foundation))));
     }
 
     @Override

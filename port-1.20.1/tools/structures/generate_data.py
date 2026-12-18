@@ -53,6 +53,12 @@ STRUCTURES = {
     "submarine": (2, -10, -64, 320, "minecraft:is_deep_ocean", False, -1),
 }
 
+# Structures that stand in or beside the water, or that bring their own ground, get no foundation. Every other
+# structure is filled up to its planned ground level where the terrain dips (FOUNDATION_DEPTH blocks at most) and is
+# not placed over open water at all.
+NO_FOUNDATION = {"beached_patrol", "aircraft_carrier", "oil_rig", "lighthouse", "water_pump", "submarine"}
+FOUNDATION_DEPTH = 20
+
 # Dungeons placed by HbmWorldGen with a 1-in-N chance per chunk. A random_spread set with spacing S and
 # frequency S*S/N gives the same expected density. id: (N, S, biome tag, y_offset, step, random y range)
 DUNGEONS = {
@@ -105,6 +111,8 @@ def main():
         }
         if water:
             obj["exclude_biomes"] = "#hbm:ntm/water"
+        if sid not in NO_FOUNDATION:
+            obj["foundation"] = FOUNDATION_DEPTH
         write(os.path.join(root, "worldgen/structure", sid + ".json"), obj)
         entries.append({"structure": "hbm:" + sid, "weight": weight})
     write(os.path.join(root, "worldgen/structure_set/ntm.json"), {
@@ -126,6 +134,7 @@ def main():
             obj["random_y_min"], obj["random_y_max"] = ry
         else:
             obj["exclude_biomes"] = "#hbm:ntm/water"
+            obj["foundation"] = 12
         write(os.path.join(root, "worldgen/structure", did + ".json"), obj)
         write(os.path.join(root, "worldgen/structure_set", did + ".json"), {
             "structures": [{"structure": "hbm:" + did, "weight": 1}],

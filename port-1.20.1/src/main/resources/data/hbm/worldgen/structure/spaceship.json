@@ -7,5 +7,6 @@
   "template": "hbm:ntm/spaceship",
   "y_offset": -3,
   "max_slope": -1,
-  "exclude_biomes": "#hbm:ntm/water"
+  "exclude_biomes": "#hbm:ntm/water",
+  "foundation": 12
 }
