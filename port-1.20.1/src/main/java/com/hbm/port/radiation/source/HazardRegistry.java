@@ -3,6 +3,7 @@ package com.hbm.port.radiation.source;
 import com.hbm.port.HbmPort;
 import com.hbm.port.block.radiation.SellafiteBlock;
 import com.hbm.port.item.rbmkpellet.RbmkPelletItem;
+import com.hbm.port.radiation.ItemRadiation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
@@ -157,9 +158,21 @@ public final class HazardRegistry {
         return path;
     }
 
-    /** Radiation hazard of a stack: block items resolve through their block, other items by shape. */
+    /** Intrinsic hazard plus the original per-item NBT radiation, also supported on non-HBM items. */
     public static float getRadiation(ItemStack stack) {
         if (stack == null || stack.isEmpty()) return 0F;
+        // HazardSystem checked the raw-ore blacklist before running any transformer, including NBT.
+        if (stack.getItem() instanceof BlockItem blockItem) {
+            ResourceLocation key = BuiltInRegistries.BLOCK.getKey(blockItem.getBlock());
+            if (key != null && HbmPort.MOD_ID.equals(key.getNamespace()) && key.getPath().startsWith("ore_")) {
+                String material = oreMaterial(key.getPath().substring(4));
+                if (material.equals("uranium") || material.equals("thorium")) return 0F;
+            }
+        }
+        return getIntrinsicRadiation(stack) + ItemRadiation.get(stack);
+    }
+
+    private static float getIntrinsicRadiation(ItemStack stack) {
         if (stack.getItem() instanceof BlockItem blockItem) {
             if (blockItem.getBlock() instanceof SellafiteBlock) return SELLAFITE[SellafiteBlock.stage(stack)];
             return getBlockRadiation(blockItem.getBlock());
