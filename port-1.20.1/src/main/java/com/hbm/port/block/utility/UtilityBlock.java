@@ -117,6 +117,25 @@ final class UtilityBlock extends BaseEntityBlock implements ISpecialToolable, IP
 
     @Override public void appendHoverText(ItemStack stack, BlockGetter level, List<Component> tooltip, TooltipFlag flag) {
         if (id.equals("machine_well")) PersistentInfo.addInformation(stack, this, null, tooltip, flag.isAdvanced());
+        if (id.startsWith("mass_storage")) massStorageInfo(stack, tooltip);
+    }
+
+    /** {@code BlockMassStorage.addInformation}: the stored item in gold and "stock / capacity". */
+    private void massStorageInfo(ItemStack stack, List<Component> tooltip) {
+        var data = net.minecraft.world.item.BlockItem.getBlockEntityData(stack);
+        if (data == null) return;
+        net.minecraft.core.NonNullList<ItemStack> items = net.minecraft.core.NonNullList.withSize(3, ItemStack.EMPTY);
+        net.minecraft.world.ContainerHelper.loadAllItems(data, items);
+        ItemStack type = items.get(1);
+        if (type.isEmpty()) return;
+        long capacity = switch (id) {
+            case "mass_storage_wood" -> 100;
+            case "mass_storage" -> 10_000;
+            case "mass_storage_desh" -> 100_000;
+            default -> 1_000_000;
+        };
+        tooltip.add(type.getHoverName().copy().withStyle(ChatFormatting.GOLD));
+        tooltip.add(Component.literal(String.format(java.util.Locale.US, "%,d / %,d", data.getInt("stack"), capacity)));
     }
 
     /** {@code MachineOilWell.addInformation(persistent)}: stored power and the two tanks (dead gate, see {@link PersistentInfo}). */

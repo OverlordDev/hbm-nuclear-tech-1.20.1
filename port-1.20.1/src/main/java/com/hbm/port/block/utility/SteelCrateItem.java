@@ -2,6 +2,11 @@ package com.hbm.port.block.utility;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.List;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.chat.Component;
@@ -36,6 +41,27 @@ final class SteelCrateItem extends BlockItem {
             });
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+    }
+
+    /** The original crate tooltip: up to ten stacks of what is inside, then "...and N more." */
+    @Override public void appendHoverText(ItemStack stack, Level level, List<Component> lines, TooltipFlag flag) {
+        CompoundTag data = BlockItem.getBlockEntityData(stack);
+        if (data == null) return;
+        if (data.getBoolean("spiders")) {
+            lines.add(Component.literal("Skittering emanates from within...").withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            return;
+        }
+        NonNullList<ItemStack> items = NonNullList.withSize(54, ItemStack.EMPTY);
+        ContainerHelper.loadAllItems(data, items);
+        int count = 0;
+        for (ItemStack item : items) {
+            if (item.isEmpty()) continue;
+            if (++count > 10) continue;
+            if (count == 1) lines.add(Component.literal("Contains:").withStyle(ChatFormatting.AQUA));
+            lines.add(Component.literal(" - ").append(item.getHoverName())
+                    .append(item.getCount() > 1 ? " x" + item.getCount() : "").withStyle(ChatFormatting.AQUA));
+        }
+        if (count > 10) lines.add(Component.literal("...and " + (count - 10) + " more.").withStyle(ChatFormatting.AQUA));
     }
 
     static boolean oversized(CompoundTag tag) {
