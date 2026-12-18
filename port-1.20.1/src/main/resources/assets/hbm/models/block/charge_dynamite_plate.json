@@ -1,4 +1,5 @@
 {
+  "parent": "minecraft:block/block",
   "textures": {
     "particle": "hbm:block/charge_dynamite",
     "plate": "hbm:block/charge_dynamite"
