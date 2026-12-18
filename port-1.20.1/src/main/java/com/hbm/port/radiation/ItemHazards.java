@@ -91,6 +91,25 @@ public final class ItemHazards {
         put("stone_resource_asbestos", Kind.ASBESTOS, 1F);
         put("tile_lab_broken", Kind.ASBESTOS, 1F);
         put("powder_coltan_ore", Kind.ASBESTOS, 3F);
+        // OreDictManager: these four materials carry blinding(50), scaled by item shape.
+        // Refined crystals have their own radiation-only entries in HazardRegistry.
+        for (String material : List.of("schrabidium", "solinium")) {
+            put("nugget_" + material, Kind.BLINDING, 5F);
+            put("billet_" + material, Kind.BLINDING, 25F);
+            put("ingot_" + material, Kind.BLINDING, 50F);
+            put("block_" + material, Kind.BLINDING, 500F);
+        }
+        put("powder_schrabidium", Kind.BLINDING, 150F);
+        put("plate_schrabidium", Kind.BLINDING, 50F);
+        put("ingot_schrabidate", Kind.BLINDING, 50F);
+        put("powder_schrabidate", Kind.BLINDING, 150F);
+        put("block_schrabidate", Kind.BLINDING, 500F);
+        put("ingot_schraranium", Kind.BLINDING, 50F);
+        put("block_schraranium", Kind.BLINDING, 500F);
+        for (String ore : List.of("ore_schrabidium", "ore_nether_schrabidium", "ore_gneiss_schrabidium",
+                "ore_sellafield_schrabidium")) {
+            put(ore, Kind.BLINDING, 50F);
+        }
         put("cell_sas3", Kind.BLINDING, 60F);
         put("rod_zirnox_les_fuel_depleted", Kind.BLINDING, 20F);
         put("nugget_schrabidium_fuel", Kind.BLINDING, 0.5F);
@@ -114,17 +133,28 @@ public final class ItemHazards {
         return entry == null ? 0F : entry.getOrDefault(kind, 0F);
     }
 
+    /** Exposure from this stack before protection and recovery; integer rounding matches the original. */
+    public static int dustExposurePerTick(ItemStack stack, Kind kind) {
+        if (stack.isEmpty()) return 0;
+        float strength = level(stack, kind);
+        return switch (kind) {
+            case COAL -> (int) Math.min(strength * stack.getCount(), 10F);
+            case ASBESTOS -> (int) Math.min(strength, 10F);
+            default -> 0;
+        };
+    }
+
     /** {@code HazardTypeAsbestos/Coal/Blinding/Digamma/Explosive/Hydroactive.onUpdate} for one stack; may shrink it. */
     static void applyExtras(Player player, ItemStack stack) {
         float level = level(stack, Kind.ASBESTOS);
         if (level > 0F && !HbmConfig.disableAsbestos()) {
-            if (!GasProtection.hasProtection(player, HazardClass.PARTICLE_FINE)) GasExposure.incrementAsbestos(player, (int) Math.min(level, 10));
+            if (!GasProtection.hasProtection(player, HazardClass.PARTICLE_FINE)) GasExposure.incrementAsbestos(player, dustExposurePerTick(stack, Kind.ASBESTOS));
             else GasProtection.damageGasMaskFilter(player, (int) level);
         }
         level = level(stack, Kind.COAL);
         if (level > 0F && !HbmConfig.disableCoal()) {
             if (!GasProtection.hasProtection(player, HazardClass.PARTICLE_COARSE)) {
-                GasExposure.incrementBlackLung(player, (int) Math.min(level * stack.getCount(), 10));
+                GasExposure.incrementBlackLung(player, dustExposurePerTick(stack, Kind.COAL));
             } else if (player.getRandom().nextInt(Math.max(65 - stack.getCount(), 1)) == 0) {
                 GasProtection.damageGasMaskFilter(player, (int) level);
             }
@@ -203,10 +233,16 @@ public final class ItemHazards {
             if (stack.getCount() > 1) {
                 lines.add(Component.literal("Stack: " + (Math.floor(rad * 1000 * stack.getCount()) / 1000) + "RAD/s").withStyle(ChatFormatting.YELLOW));
             }
+            if (ItemRadiation.get(stack) > 0F) {
+                lines.add(Component.translatable("hazard.item.radiation_added", number(ItemRadiation.get(stack)))
+                        .withStyle(ChatFormatting.YELLOW));
+            }
         }
         addTag(lines, stack, Kind.ASBESTOS, "trait.asbestos", ChatFormatting.WHITE);
+        addDustInformation(lines, stack, Kind.ASBESTOS);
         addTag(lines, stack, Kind.BLINDING, "trait.blinding", ChatFormatting.DARK_AQUA);
         addTag(lines, stack, Kind.COAL, "trait.coal", ChatFormatting.DARK_GRAY);
+        addDustInformation(lines, stack, Kind.COAL);
         addTag(lines, stack, Kind.EXPLOSIVE, "trait.explosive", ChatFormatting.RED);
         addTag(lines, stack, Kind.HYDROACTIVE, "trait.hydro", ChatFormatting.RED);
         float digamma = level(stack, Kind.DIGAMMA);
@@ -224,5 +260,24 @@ public final class ItemHazards {
 
     private static void addTag(List<Component> lines, ItemStack stack, Kind kind, String key, ChatFormatting color) {
         if (level(stack, kind) > 0F) lines.add(Component.literal("[").append(Component.translatable(key)).append("]").withStyle(color));
+    }
+
+    private static void addDustInformation(List<Component> lines, ItemStack stack, Kind kind) {
+        if (level(stack, kind) <= 0F) return;
+        boolean coal = kind == Kind.COAL;
+        if (coal ? HbmConfig.disableCoal() : HbmConfig.disableAsbestos()) {
+            lines.add(Component.translatable("hazard.item.disabled").withStyle(ChatFormatting.GRAY));
+            return;
+        }
+        lines.add(Component.translatable(coal ? "hazard.item.coal_rate" : "hazard.item.asbestos_rate",
+                dustExposurePerTick(stack, kind) * 20).withStyle(ChatFormatting.YELLOW));
+        lines.add(Component.translatable("hazard.item.exposure_basis").withStyle(ChatFormatting.GRAY));
+        lines.add(Component.translatable(coal ? "hazard.item.coal_protection" : "hazard.item.asbestos_protection")
+                .withStyle(ChatFormatting.GRAY));
+    }
+
+    private static String number(float value) {
+        return java.math.BigDecimal.valueOf((double) value).setScale(3, java.math.RoundingMode.DOWN)
+                .stripTrailingZeros().toPlainString();
     }
 }

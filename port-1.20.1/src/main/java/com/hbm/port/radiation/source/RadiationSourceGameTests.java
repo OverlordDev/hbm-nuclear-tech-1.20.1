@@ -144,8 +144,8 @@ public class RadiationSourceGameTests {
             return;
         }
 
-        if (HazardRegistry.getRadiation(new ItemStack(ore)) <= 0F) {
-            helper.fail("The uranium ore item lost its original radiation value");
+        if (HazardRegistry.getRadiation(new ItemStack(ore)) != 0F) {
+            helper.fail("Uranium ore must retain the original carried-item hazard exemption");
             return;
         }
         RadiationData.get(level).clear();
