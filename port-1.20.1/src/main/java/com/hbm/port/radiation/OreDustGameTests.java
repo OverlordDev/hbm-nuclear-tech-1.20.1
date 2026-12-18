@@ -247,4 +247,34 @@ public final class OreDustGameTests {
         }
         h.succeed();
     }
+
+    /** ItemPill/ItemCigarette: the consumables that add or clear the lung counters. */
+    @GameTest(template = "empty", batch = "oredust")
+    public static void lungConsumablesMatchTheOriginal(GameTestHelper h) {
+        Player player = h.makeMockSurvivalPlayer();
+        EntityRadiation.setRadiation(player, 0F);
+        GasExposure.setBlackLung(player, 0);
+        GasExposure.setAsbestos(player, 0);
+        stack("cigarette", 2).finishUsingItem(h.getLevel(), player);
+        h.assertTrue(GasExposure.getBlackLung(player) == 2000 && GasExposure.getAsbestos(player) == 2000
+                && EntityRadiation.getRadiation(player) == 100F,
+                "a cigarette must add 2000 black lung, 2000 asbestos and 100 RAD");
+
+        GasExposure.setAsbestos(player, 5000);
+        GasExposure.setBlackLung(player, 100_000);
+        stack("siox", 1).finishUsingItem(h.getLevel(), player);
+        h.assertTrue(GasExposure.getAsbestos(player) == 0
+                && GasExposure.getBlackLung(player) == GasExposure.MAX_BLACKLUNG / 5,
+                "siox must clear asbestos and cap black lung at one fifth");
+
+        GasExposure.setAsbestos(player, 5000);
+        GasExposure.setBlackLung(player, 100_000);
+        EntityRadiation.setRadiation(player, 300F);
+        stack("pill_herbal", 1).finishUsingItem(h.getLevel(), player);
+        h.assertTrue(GasExposure.getAsbestos(player) == 0
+                && GasExposure.getBlackLung(player) == GasExposure.MAX_BLACKLUNG / 5
+                && EntityRadiation.getRadiation(player) == 200F,
+                "the herbal pill must keep the lung reset and remove 100 RAD");
+        h.succeed();
+    }
 }

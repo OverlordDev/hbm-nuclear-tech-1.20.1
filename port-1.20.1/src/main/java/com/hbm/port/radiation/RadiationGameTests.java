@@ -3,12 +3,14 @@ package com.hbm.port.radiation;
 import com.hbm.port.HbmPort;
 import com.hbm.port.material.hazmat.HazmatProtection;
 import com.hbm.port.material.hazmat.HazmatRegistration;
+import com.hbm.port.sound.HbmSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.EntityType;
@@ -54,6 +56,51 @@ public class RadiationGameTests {
         }
         if (effect.getCategory() != MobEffectCategory.HARMFUL || effect.getColor() != 0x84C128) {
             helper.fail("Radiation mob effect lost its original category or colour"); return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void geigerCounterClicksFollowTheRadiationBuffer(GameTestHelper helper) {
+        Player player = helper.makeMockSurvivalPlayer();
+        // Below 1 RAD the original list is [0, 0, 1], so only sample 1 may ever play.
+        EntityRadiation.setRadBuf(player, 0.5F);
+        HbmSounds.startRecording();
+        try {
+            for (int i = 0; i < 100; i++) GeigerCounterItem.playGeigerSound(helper.getLevel(), player);
+            if (HbmSounds.recorded().stream().anyMatch(p -> !p.key().equals("item.geiger1"))) {
+                helper.fail("A sub-1 RAD buffer must only use sample 1"); return;
+            }
+        } finally {
+            HbmSounds.stopRecording();
+        }
+        // At 20 RAD the original list is [4], so every click is sample 4.
+        EntityRadiation.setRadBuf(player, 20F);
+        HbmSounds.startRecording();
+        try {
+            for (int i = 0; i < 10; i++) GeigerCounterItem.playGeigerSound(helper.getLevel(), player);
+            if (HbmSounds.recorded().size() != 10
+                    || HbmSounds.recorded().stream().anyMatch(p -> !p.key().equals("item.geiger4"))) {
+                helper.fail("The 20 RAD buffer must always click sample 4: " + HbmSounds.recorded()); return;
+            }
+        } finally {
+            HbmSounds.stopRecording();
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void geigerCounterRightClickBoops(GameTestHelper helper) {
+        Player player = helper.makeMockSurvivalPlayer();
+        ItemStack counter = new ItemStack(RadiationRegistration.GEIGER_COUNTER.get());
+        HbmSounds.startRecording();
+        try {
+            counter.getItem().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
+            if (HbmSounds.recorded().stream().noneMatch(p -> p.key().equals("item.techBoop"))) {
+                helper.fail("The geiger counter must boop on right click"); return;
+            }
+        } finally {
+            HbmSounds.stopRecording();
         }
         helper.succeed();
     }

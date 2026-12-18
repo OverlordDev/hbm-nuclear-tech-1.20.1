@@ -1,4 +1,6 @@
 {
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "particle": "hbm:block/mine_ap",
     "all": "hbm:block/mine_ap"

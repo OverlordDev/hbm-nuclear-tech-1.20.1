@@ -8,11 +8,18 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.Property;
 import net.minecraftforge.gametest.GameTestHolder;
 import net.minecraftforge.gametest.PrefixGameTestTemplate;
+import net.minecraftforge.registries.ForgeRegistries;
 
 @GameTestHolder(HbmPort.MOD_ID)
 @PrefixGameTestTemplate(false)
@@ -117,6 +124,87 @@ public class AssetGapGameTests {
             }
         }
         return textures.has("layer0");
+    }
+
+    /**
+     * Every blockstate variant and multipart condition must name a property that the registered
+     * block actually has, with an allowed value. A stale key (for example the original direction
+     * names after a block switched to {@code facing}) silently disables that model.
+     */
+    @GameTest(template = "empty", batch = "assetGaps")
+    public static void blockstateVariantsMatchRegisteredBlockProperties(GameTestHelper helper) throws IOException {
+        int checked = 0;
+        for (Block block : ForgeRegistries.BLOCKS.getValues()) {
+            ResourceLocation key = ForgeRegistries.BLOCKS.getKey(block);
+            if (key == null || !key.getNamespace().equals(HbmPort.MOD_ID)) continue;
+            JsonObject data;
+            try (InputStream stream = AssetGapGameTests.class.getResourceAsStream(
+                    "/assets/hbm/blockstates/" + key.getPath() + ".json")) {
+                if (stream == null) continue;
+                data = JsonParser.parseReader(new InputStreamReader(stream, StandardCharsets.UTF_8)).getAsJsonObject();
+            }
+            StateDefinition<Block, BlockState> definition = block.getStateDefinition();
+            if (data.has("variants")) {
+                for (String variant : data.getAsJsonObject("variants").keySet()) {
+                    if (!checkVariant(helper, definition, key.getPath(), variant)) return;
+                }
+            }
+            if (data.has("multipart")) {
+                for (JsonElement part : data.getAsJsonArray("multipart")) {
+                    JsonObject when = part.getAsJsonObject().getAsJsonObject("when");
+                    if (when != null && !checkCondition(helper, definition, key.getPath(), when)) return;
+                }
+            }
+            checked++;
+        }
+        helper.assertTrue(checked > 100, "Only " + checked + " blockstates were checked");
+        helper.succeed();
+    }
+
+    /** One multipart condition; {@code OR} holds a list of alternative condition objects. */
+    private static boolean checkCondition(GameTestHelper helper,
+            StateDefinition<Block, BlockState> definition, String block, JsonObject condition) {
+        for (Map.Entry<String, JsonElement> entry : condition.entrySet()) {
+            if (entry.getKey().equals("OR")) {
+                for (JsonElement alternative : entry.getValue().getAsJsonArray()) {
+                    if (!checkCondition(helper, definition, block, alternative.getAsJsonObject())) return false;
+                }
+                continue;
+            }
+            Property<?> property = definition.getProperty(entry.getKey());
+            if (property == null) {
+                helper.fail(block + " uses unknown property " + entry.getKey());
+                return false;
+            }
+            Iterable<JsonElement> values;
+            if (entry.getValue().isJsonArray()) values = entry.getValue().getAsJsonArray();
+            else values = java.util.List.of(entry.getValue());
+            for (JsonElement value : values) {
+                if (property.getValue(value.getAsString()).isEmpty()) {
+                    helper.fail(block + " uses invalid value " + entry.getKey() + "=" + value.getAsString());
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    private static boolean checkVariant(GameTestHelper helper,
+            StateDefinition<Block, BlockState> definition, String block, String variant) {
+        if (variant.isEmpty()) return true;
+        for (String pair : variant.split(",")) {
+            String[] split = pair.split("=", 2);
+            Property<?> property = definition.getProperty(split[0]);
+            if (property == null) {
+                helper.fail(block + " uses unknown property " + split[0]);
+                return false;
+            }
+            if (split.length != 2 || property.getValue(split[1]).isEmpty()) {
+                helper.fail(block + " uses invalid value " + pair);
+                return false;
+            }
+        }
+        return true;
     }
 
     private static JsonObject json(String name) throws IOException {

@@ -1,5 +1,6 @@
 package com.hbm.port.item.loot2;
 
+import com.hbm.port.block.gases.GasExposure;
 import com.hbm.port.material.medical.PillItem;
 import java.util.List;
 import net.minecraft.locale.Language;
@@ -12,16 +13,20 @@ import net.minecraft.world.level.Level;
 
 /**
  * Port of {@code ModItems.siox = new ItemPill(0)}: always edible, 10 tick use. The original
- * {@code onFoodEaten} reset the unported asbestos/black-lung properties and applied the
- * default-off potion-sickness effect; the lung properties do not exist in the port (the med
- * slice's herbal paste does the same omission), so the pill consumes one item and keeps its
- * original tooltip line. Because ItemPill allows eating regardless of hunger, the port's
- * {@link PillItem} unconditionally starts the 10 tick use.
+ * {@code onFoodEaten} cleared the asbestos counter, capped black lung at one fifth of its maximum
+ * and applied the default-off potion-sickness effect; the pill keeps its original tooltip line.
+ * Because ItemPill allows eating regardless of hunger, the port's {@link PillItem}
+ * unconditionally starts the 10 tick use.
  */
 public class SioxItem extends PillItem {
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (entity instanceof Player) stack.shrink(1);
+        if (entity instanceof Player player) {
+            GasExposure.setAsbestos(player, 0);
+            GasExposure.setBlackLung(player, Math.min(GasExposure.getBlackLung(player),
+                    GasExposure.MAX_BLACKLUNG / 5));
+            stack.shrink(1);
+        }
         return stack;
     }
 

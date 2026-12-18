@@ -193,6 +193,22 @@ public class ArmorGameTests {
         helper.succeed();
     }
 
+    /** Armor-granted effects keep the original PotionEffect flags: not ambient, particles visible. */
+    @GameTest(template = "empty")
+    public static void armorEffectsUseTheOriginalPotionEffectFlags(GameTestHelper helper) {
+        Player player = helper.makeMockSurvivalPlayer();
+        ArmorAbilities set = ArmorAbilities.builder()
+                .addEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, 20, 1).build();
+        ArmorAbilityHandler.applyAbilities(player, set);
+        var effect = player.getEffect(net.minecraft.world.effect.MobEffects.DAMAGE_BOOST);
+        if (effect == null || effect.getDuration() != 20 || effect.getAmplifier() != 1
+                || effect.isAmbient() || !effect.isVisible()) {
+            helper.fail("Armor effect flags changed: " + effect);
+            return;
+        }
+        helper.succeed();
+    }
+
     /**
      * Checks the shaped pattern, the assembled result and the exact number of each counted
      * ingredient. The wrong-item placement then proves the recipe does not accept a substitute.
