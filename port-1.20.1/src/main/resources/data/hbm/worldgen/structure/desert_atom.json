@@ -1,0 +1,11 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#hbm:ntm/hot_dry",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/desert_atom",
+  "y_offset": -5,
+  "max_slope": -1,
+  "exclude_biomes": "#hbm:ntm/water"
+}

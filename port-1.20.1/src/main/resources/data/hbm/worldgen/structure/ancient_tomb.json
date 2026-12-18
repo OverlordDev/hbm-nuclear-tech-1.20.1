@@ -1,0 +1,7 @@
+{
+  "type": "hbm:ntm_tomb",
+  "biomes": "#hbm:ntm/hot_dry",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

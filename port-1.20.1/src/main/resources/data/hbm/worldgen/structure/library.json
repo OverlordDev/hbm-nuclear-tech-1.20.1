@@ -1,0 +1,12 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#hbm:ntm/land",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/library",
+  "y_offset": 0,
+  "max_slope": -1,
+  "random_y_min": 8,
+  "random_y_max": 48
+}

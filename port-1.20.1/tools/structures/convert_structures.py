@@ -218,6 +218,14 @@ def vanilla(name, meta):
     if n == "bed":
         return S("minecraft:red_bed", facing=["south", "west", "north", "east"][meta & 3],
                  part="head" if meta & 8 else "foot")
+    if n == "chest": return S("minecraft:chest", facing=FACE_2345.get(meta, "north"))
+    if n == "mob_spawner": return S("minecraft:spawner")
+    if n == "bedrock": return S("minecraft:bedrock")
+    if n == "redstone_wire": return S("minecraft:redstone_wire")
+    if n == "iron_door":
+        if meta & 8:
+            return S("minecraft:iron_door", half="upper", facing="east", hinge="right" if meta & 1 else "left", open="false", powered="false")
+        return S("minecraft:iron_door", half="lower", facing=DOOR_FACE[meta & 3], hinge="left", open=bool(meta & 4), powered="false")
     if n == "wooden_door":
         return S("minecraft:oak_door", half="upper" if meta & 8 else "lower")  # facing patched per position
     if n in ("unpowered_repeater", "unpowered_comparator"):

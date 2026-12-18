@@ -1,0 +1,12 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#forge:is_snowy",
+  "step": "underground_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/arctic_vault",
+  "y_offset": 0,
+  "max_slope": -1,
+  "random_y_min": 15,
+  "random_y_max": 46
+}

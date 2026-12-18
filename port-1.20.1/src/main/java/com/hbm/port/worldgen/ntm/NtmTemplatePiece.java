@@ -25,7 +25,7 @@ public final class NtmTemplatePiece extends TemplateStructurePiece {
     }
 
     private static StructurePlaceSettings settings(Rotation rotation) {
-        return new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true);
+        return new StructurePlaceSettings().setRotation(rotation).setIgnoreEntities(true).addProcessor(NtmVariants.INSTANCE);
     }
 
     @Override

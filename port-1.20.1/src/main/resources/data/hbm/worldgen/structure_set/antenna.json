@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "hbm:antenna",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 8,
+    "salt": 1349861235,
+    "frequency": 1.0
+  }
+}

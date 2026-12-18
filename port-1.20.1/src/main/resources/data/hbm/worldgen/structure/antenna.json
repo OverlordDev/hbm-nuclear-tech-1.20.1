@@ -1,0 +1,11 @@
+{
+  "type": "hbm:ntm_template",
+  "biomes": "#hbm:ntm/warm_dry",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none",
+  "template": "hbm:ntm/antenna",
+  "y_offset": 0,
+  "max_slope": -1,
+  "exclude_biomes": "#hbm:ntm/water"
+}

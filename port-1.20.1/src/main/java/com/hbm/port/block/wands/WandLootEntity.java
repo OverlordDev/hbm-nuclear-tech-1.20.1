@@ -101,6 +101,12 @@ public class WandLootEntity extends BlockEntity {
             fakePlayer.setXRot(0F);
             ItemStack fakeStack = new ItemStack(block, 1);
             block.setPlacedBy(level, worldPosition, level.getBlockState(worldPosition), fakePlayer, fakeStack);
+            if (block instanceof net.minecraft.world.level.block.ChestBlock) {
+                // The vanilla chest takes its facing in getStateForPlacement, which a fake placement skips.
+                level.setBlock(worldPosition, level.getBlockState(worldPosition).setValue(
+                        net.minecraft.world.level.block.ChestBlock.FACING,
+                        net.minecraft.core.Direction.fromYRot(placedRotation).getOpposite()), 2);
+            }
         } catch (Exception ex) {
             LOGGER.warn("Failed to correctly rotate loot block at: {}, {}, {}", worldPosition.getX(), worldPosition.getY(), worldPosition.getZ());
         }

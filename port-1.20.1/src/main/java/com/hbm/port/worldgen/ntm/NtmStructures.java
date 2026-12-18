@@ -21,6 +21,11 @@ public final class NtmStructures {
             PIECES.register("ntm_template_piece",
                     () -> (StructurePieceType.StructureTemplateType) NtmTemplatePiece::new);
 
+    public static final RegistryObject<StructureType<AncientTombStructure>> TOMB_TYPE =
+            TYPES.register("ntm_tomb", () -> () -> AncientTombStructure.CODEC);
+    public static final RegistryObject<StructurePieceType> TOMB_PIECE =
+            PIECES.register("ntm_tomb_piece", () -> (StructurePieceType) AncientTombPiece::new);
+
     private NtmStructures() { }
 
     public static void register(IEventBus modBus) {

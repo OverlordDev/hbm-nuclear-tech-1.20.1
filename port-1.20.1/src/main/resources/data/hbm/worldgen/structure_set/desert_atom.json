@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "hbm:desert_atom",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 16,
+    "separation": 8,
+    "salt": 1349861236,
+    "frequency": 0.512
+  }
+}

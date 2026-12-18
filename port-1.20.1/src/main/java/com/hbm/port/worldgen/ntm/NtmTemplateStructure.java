@@ -38,6 +38,8 @@ public final class NtmTemplateStructure extends Structure {
             Codec.INT.optionalFieldOf("min_y", -64).forGetter(s -> s.minY),
             Codec.INT.optionalFieldOf("max_y", 320).forGetter(s -> s.maxY),
             Codec.INT.optionalFieldOf("max_slope", -1).forGetter(s -> s.maxSlope),
+            Codec.INT.optionalFieldOf("random_y_min", 0).forGetter(s -> s.randomYMin),
+            Codec.INT.optionalFieldOf("random_y_max", 0).forGetter(s -> s.randomYMax),
             RegistryCodecs.homogeneousList(Registries.BIOME).optionalFieldOf("exclude_biomes")
                     .forGetter(s -> s.excludeBiomes)
     ).apply(instance, NtmTemplateStructure::new));
@@ -47,16 +49,21 @@ public final class NtmTemplateStructure extends Structure {
     private final int minY;
     private final int maxY;
     private final int maxSlope;
+    private final int randomYMin;
+    private final int randomYMax;
     private final Optional<HolderSet<Biome>> excludeBiomes;
 
     public NtmTemplateStructure(StructureSettings settings, ResourceLocation template, int yOffset, int minY,
-                                int maxY, int maxSlope, Optional<HolderSet<Biome>> excludeBiomes) {
+                                int maxY, int maxSlope, int randomYMin, int randomYMax,
+                                Optional<HolderSet<Biome>> excludeBiomes) {
         super(settings);
         this.template = template;
         this.yOffset = yOffset;
         this.minY = minY;
         this.maxY = maxY;
         this.maxSlope = maxSlope;
+        this.randomYMin = randomYMin;
+        this.randomYMax = randomYMax;
         this.excludeBiomes = excludeBiomes;
     }
 
@@ -88,6 +95,8 @@ public final class NtmTemplateStructure extends Structure {
         }
         if (maxSlope >= 0 && highest - lowest > maxSlope) return Optional.empty();
         int y = Mth.clamp(total / count + yOffset, minY, maxY);
+        // Underground dungeons pick an absolute height instead of following the surface.
+        if (randomYMax > randomYMin) y = randomYMin + context.random().nextInt(randomYMax - randomYMin + 1) + yOffset;
 
         int centerX = minX + size.getX() / 2;
         int centerZ = minZ + size.getZ() / 2;
