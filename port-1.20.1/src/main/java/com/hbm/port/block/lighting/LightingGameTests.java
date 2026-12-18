@@ -4,6 +4,10 @@ import com.hbm.port.HbmPort;
 import com.hbm.port.entity.glyphid.EntityGlyphid;
 import com.hbm.port.entity.glyphid.GlyphidRegistration;
 import com.hbm.port.radiation.source.HazardRegistry;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -61,6 +65,50 @@ public class LightingGameTests {
         values(h, "lamp_demon", 3, SoundType.METAL, 15);
         values(h, "lantern", 3, SoundType.METAL, 15);
         values(h, "lantern_behemoth", 3, SoundType.METAL, 0);
+        h.succeed();
+    }
+
+    /**
+     * The lantern OBJs used to reference `vt 189` while defining no `vt` at all, which made
+     * {@code TesrObjMesh} throw and left the lantern block and item models unbaked. Face indices
+     * are global in OBJ, so the counts are collected first and the faces validated afterwards.
+     */
+    @GameTest(template = "empty", batch = "lighting")
+    public static void lanternObjFacesOnlyReferenceExistingVertices(GameTestHelper h) {
+        for (String name : new String[]{"lantern", "lantern_broken", "lantern_item"}) {
+            String path = "/assets/hbm/models/lighting/" + name + ".obj";
+            List<String> lines;
+            try (InputStream in = LightingGameTests.class.getResourceAsStream(path)) {
+                if (in == null) { h.fail("Missing " + path); return; }
+                lines = new String(in.readAllBytes(), StandardCharsets.UTF_8).lines().toList();
+            } catch (IOException e) {
+                h.fail("Could not read " + path + ": " + e.getMessage()); return;
+            }
+            int v = 0, vt = 0, vn = 0;
+            for (String line : lines) {
+                String[] fields = line.trim().split("\\s+");
+                switch (fields[0]) {
+                    case "v" -> v++;
+                    case "vt" -> vt++;
+                    case "vn" -> vn++;
+                    default -> { }
+                }
+            }
+            int lineNo = 0;
+            for (String line : lines) {
+                lineNo++;
+                String[] fields = line.trim().split("\\s+");
+                if (!fields[0].equals("f")) continue;
+                for (int i = 1; i < fields.length; i++) {
+                    String[] index = fields[i].split("/");
+                    if (Integer.parseInt(index[0]) > v
+                            || (index.length > 1 && !index[1].isEmpty() && Integer.parseInt(index[1]) > vt)
+                            || (index.length > 2 && Integer.parseInt(index[2]) > vn)) {
+                        h.fail(path + ":" + lineNo + " references a missing vertex component"); return;
+                    }
+                }
+            }
+        }
         h.succeed();
     }
 
