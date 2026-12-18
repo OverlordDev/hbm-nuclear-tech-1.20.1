@@ -38,6 +38,8 @@ final class NtmHangers extends StructureProcessor {
     @Override
     public StructureBlockInfo processBlock(LevelReader level, BlockPos offset, BlockPos pos, StructureBlockInfo raw,
                                            StructureBlockInfo info, StructurePlaceSettings settings) {
+        // structure_void marks a cell that NtmMultiblocks fills with a machine part: keep whatever stands there.
+        if (info.state().is(net.minecraft.world.level.block.Blocks.STRUCTURE_VOID)) return null;
         return hanger(info.state()) == this.only ? info : null;
     }
 

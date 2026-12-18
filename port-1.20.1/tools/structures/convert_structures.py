@@ -249,8 +249,18 @@ def load_schema(path):
 
 AXIS = {0: "y", 4: "x", 8: "z"}
 # hbm blocks the port builds from several block entries (dummy parts) that are not placed yet
-DROP = {"silo_hatch", "cargo_door", "machine_fluidtank", "launch_pad_rusted", "vending_machine",
-        "turret_howard_damaged", "red_connector", "hev_battery"}
+DROP = {"red_connector", "hev_battery"}
+# Multiblock machines: the template keeps the dummyable core (metadata 12..15 = facing north/south/west/east); every
+# other cell becomes structure_void. NtmMultiblocks builds the parts after the template is placed, like setPlacedBy.
+CORE_FACING = {12: "north", 13: "south", 14: "west", 15: "east"}
+MULTIBLOCKS = {
+    "silo_hatch": lambda f: {"door_facing": f, "open": "false", "part": "0"},
+    "cargo_door": lambda f: {"door_facing": f, "open": "false", "part": "0"},
+    "machine_fluidtank": lambda f: {"facing": f},
+    "launch_pad_rusted": lambda f: {"facing": f},
+    "vending_machine": lambda f: {"facing": f, "part": "false", "snacks": "true"},
+    "turret_howard_damaged": lambda f: {"facing": f},
+}
 # BlockBobble.BobbleType in ordinal order: the tile entity's "type" byte picks which port block stands there
 BOBBLES = ["bobblehead", "bobblehead_strength", "bobblehead_perception", "bobblehead_endurance", "bobblehead_charisma",
            "bobblehead_intelligence", "bobblehead_agility", "bobblehead_luck", "bobblehead_bob", "bobblehead_frizzle",
@@ -277,6 +287,10 @@ def hbm(name, meta, schema):
     n = name.replace("hbm:tile.", "")
     if n in DROP:
         return None
+    if n in MULTIBLOCKS:
+        if meta not in CORE_FACING:
+            return S("minecraft:structure_void")
+        return base_state(n, MULTIBLOCKS[n](CORE_FACING[meta]))
     if n in RENAME:
         if RENAME[n] is None:
             return S("minecraft:coal_ore")

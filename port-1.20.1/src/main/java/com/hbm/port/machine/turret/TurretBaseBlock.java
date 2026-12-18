@@ -15,6 +15,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -116,7 +117,7 @@ public class TurretBaseBlock extends BaseEntityBlock implements IMultiblock {
     }
 
     /** Fills every non-core footprint cell with the shared turret shell. */
-    public void createParts(Level level, BlockPos core, Direction facing) {
+    public void createParts(LevelAccessor level, BlockPos core, Direction facing) {
         if (this.shape == null) return;
         for (MultiblockShape.Cell cell : this.shape.cells(facing)) {
             if (cell.core()) continue;

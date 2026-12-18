@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -93,7 +94,7 @@ public class LaunchPadRustedBlock extends BaseEntityBlock implements MissilePad,
     }
 
     /** The original had no proxy on the rusted cells, so the parts are pure decoration. */
-    public static void createParts(Level level, BlockPos core) {
+    public static void createParts(LevelAccessor level, BlockPos core) {
         for (int i = 0; i < PadPartBlock.count(false); i++) {
             BlockPos part = core.offset(PadPartBlock.offsetX(false, i), 0, PadPartBlock.offsetZ(false, i));
             level.setBlock(part, Missile3Registration.LAUNCH_PAD_RUSTED_PART.get().defaultBlockState()

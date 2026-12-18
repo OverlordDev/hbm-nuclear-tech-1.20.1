@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -78,6 +79,12 @@ public class GenericDoorBlock extends Block implements EntityBlock, ISpecialTool
             if (!p.equals(pos)) level.setBlock(p, state.setValue(part(), i), UPDATE_ALL);
         }
         if (level.getBlockEntity(core) instanceof GenericDoorEntity door) door.checkPower();
+    }
+
+    /** Builds every cell of a door around its core, for the structure templates that place only the core. */
+    public void buildAt(LevelAccessor level, BlockPos core, Direction facing) {
+        BlockState state = defaultBlockState().setValue(FACING, facing);
+        for (int i = 0; i < type.cells.size(); i++) level.setBlock(core.offset(type.delta(i, facing)), state.setValue(part(), i), UPDATE_ALL);
     }
 
     @Override public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {

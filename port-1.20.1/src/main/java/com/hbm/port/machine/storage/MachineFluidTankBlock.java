@@ -15,6 +15,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -82,7 +83,7 @@ public class MachineFluidTankBlock extends BaseEntityBlock implements IPersisten
         createParts(level, core, facing);
     }
 
-    public static void createParts(Level level, BlockPos core, Direction facing) {
+    public static void createParts(LevelAccessor level, BlockPos core, Direction facing) {
         for (BlockPos pos : MachineFluidTankLayout.occupiedPositions(core, facing)) {
             if (pos.equals(core)) continue;
             BlockState part = TankRegistration.MACHINE_FLUIDTANK_PART.get().defaultBlockState()

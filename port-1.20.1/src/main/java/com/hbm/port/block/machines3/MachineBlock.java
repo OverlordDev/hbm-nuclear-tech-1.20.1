@@ -23,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShovelItem;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -93,6 +94,20 @@ final class MachineBlock extends BaseEntityBlock implements ISpecialToolable {
             if (level.isOutsideBuildHeight(p) || !level.getWorldBorder().isWithinBounds(p) || !level.getBlockState(p).canBeReplaced()) return null;
         }
         return state.setValue(PART, this == Machines3Registration.MILL.get());
+    }
+
+    /** Builds the whole machine around its core, for the structure templates that place only the core. */
+    public void buildAt(LevelAccessor level, BlockPos core, Direction facing) {
+        BlockState at = level.getBlockState(core);
+        BlockState state = defaultBlockState().setValue(FACING, facing)
+                .setValue(SNACKS, at.is(this) && at.getValue(SNACKS));
+        for (BlockPos p : cells(state, core)) {
+            level.setBlock(p, state.setValue(PART, !core.equals(p)), Block.UPDATE_ALL);
+            if (level.getBlockEntity(p) instanceof MachineEntity entity) {
+                entity.core = core;
+                entity.setChanged();
+            }
+        }
     }
 
     @Override public void setPlacedBy(Level level, BlockPos origin, BlockState state, LivingEntity placer, ItemStack stack) {

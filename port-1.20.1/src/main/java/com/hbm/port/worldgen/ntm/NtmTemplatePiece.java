@@ -71,6 +71,7 @@ public final class NtmTemplatePiece extends TemplateStructurePiece {
                               BlockPos at, BlockPos pivot, StructurePlaceSettings settings, RandomSource random) {
         template.placeInWorld(level, at, pivot, settings.copy().setKnownShape(false).addProcessor(NtmHangers.SKIP), random, 2);
         template.placeInWorld(level, at, pivot, settings.copy().setKnownShape(true).addProcessor(NtmHangers.ONLY), random, 2 | 16);
+        NtmMultiblocks.build(level, template, at, settings);
     }
 
     private static boolean hollow(BlockState state) {

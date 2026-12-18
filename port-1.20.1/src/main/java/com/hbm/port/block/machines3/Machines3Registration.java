@@ -39,6 +39,12 @@ public final class Machines3Registration {
     public static final RegistryObject<Block> CASTER = machine("machine_strand_caster", 5, 10);
     public static final RegistryObject<Block> THRESHER = machine("machine_thresher", 5, 10);
     public static final RegistryObject<Block> INTAKE = machine("machine_intake", 10, 20);
+    /** Builds a whole machine of this package around its core; the structure templates carry only the core. */
+    public static void buildAround(net.minecraft.world.level.LevelAccessor level, Block block, net.minecraft.core.BlockPos core,
+                                   net.minecraft.core.Direction facing) {
+        if (block instanceof MachineBlock machine) machine.buildAt(level, core, facing);
+    }
+
     public static final RegistryObject<Block> VENDING = machine("vending_machine", 5, 10);
     public static final RegistryObject<Block> PREHEATER = BLOCKS.register("press_preheater", () -> new Block(properties(5, 10)));
     static { ITEMS.register("press_preheater", () -> new BlockItem(PREHEATER.get(), new Item.Properties())); }
