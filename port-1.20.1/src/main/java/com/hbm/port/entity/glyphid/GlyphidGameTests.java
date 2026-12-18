@@ -17,6 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -505,6 +506,39 @@ public class GlyphidGameTests {
         digger.groundSlam();
         if (!level.getBlockState(wall).isAir()) {
             helper.fail("The digger ground slam did not remove the stone block"); return;
+        }
+        helper.succeed();
+    }
+
+    /**
+     * The hunt goal must keep a living target after it leaves the search range. The original only
+     * ran findPlayerToAttack while entityToAttack was null; re-resolving every 20 ticks cleared
+     * the target and stopped the melee goal mid-chase. The search is stubbed so the test does not
+     * need a networked ServerPlayer in the level.
+     */
+    @GameTest(template = "empty")
+    public static void acquiredTargetSurvivesLeavingTheSearchRange(GameTestHelper helper) {
+        Player[] searched = new Player[1];
+        EntityGlyphid grunt = new EntityGlyphid(GlyphidRegistration.GLYPHID.get(), helper.getLevel()) {
+            @Override
+            protected Player findPlayerToAttack() {
+                return searched[0];
+            }
+        };
+        BlockPos abs = helper.absolutePos(POS);
+        grunt.moveTo(abs.getX() + 0.5D, abs.getY(), abs.getZ() + 0.5D, 0F, 0F);
+        helper.getLevel().addFreshEntity(grunt);
+        Player player = helper.makeMockSurvivalPlayer();
+        player.setInvulnerable(true);
+        searched[0] = player;
+        for (int i = 0; i < 5 && grunt.getTarget() != player; i++) grunt.tick();
+        if (grunt.getTarget() != player) {
+            helper.fail("The hunt goal did not acquire the searched player"); return;
+        }
+        searched[0] = null;
+        for (int i = 0; i < 40; i++) grunt.tick();
+        if (grunt.getTarget() != player) {
+            helper.fail("An acquired living target was dropped after leaving the search range"); return;
         }
         helper.succeed();
     }

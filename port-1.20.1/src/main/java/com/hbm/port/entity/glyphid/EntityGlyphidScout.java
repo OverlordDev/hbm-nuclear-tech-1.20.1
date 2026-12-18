@@ -98,8 +98,6 @@ public class EntityGlyphidScout extends EntityGlyphid {
     @Override
     public void tick() {
         super.tick();
-        // Keep the target up to date, otherwise the scout can stall on a player that is gone.
-        if (getTarget() != null && this.tickCount % 60 == 0) setTarget(findPlayerToAttack());
         // The original condition is a tautology ((task != A || task != B) is always true), so the
         // build task is re-asserted whenever the scout has no waypoint.
         if (this.taskWaypoint == null) setCurrentTask(TASK_BUILD_HIVE, null);

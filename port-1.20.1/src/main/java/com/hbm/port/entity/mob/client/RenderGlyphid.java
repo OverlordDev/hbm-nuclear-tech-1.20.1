@@ -17,6 +17,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
@@ -77,7 +78,7 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
 
     /** Extra parts drawn after the body (the nuclear mini-nuke); none here. */
     protected void drawExtra(EntityGlyphid glyphid, PoseStack poses, MultiBufferSource buffers,
-                             int light, float partial) { }
+                             int light, int overlay, float partial) { }
 
     @Override
     public void render(EntityGlyphid glyphid, float yaw, float partial, PoseStack poses,
@@ -93,15 +94,18 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
         poses.mulPose(Axis.XP.rotationDegrees(180F));
         poses.translate(0, -1.5F, 0);
         int color = vertexColor(glyphid, partial);
+        // Vanilla passes getWhiteOverlayProgress, which no glyphid overrides, so the progress is 0.
+        // This keeps the hurt flash (the v coordinate) without an unintended tint from partial.
+        int overlay = LivingEntityRenderer.getOverlayCoords(glyphid, 0F);
         var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(getTextureLocation(glyphid)));
-        drawBody(glyphid, poses, buffer, light, color);
-        drawExtra(glyphid, poses, buffers, light, partial);
+        drawBody(glyphid, poses, buffer, light, overlay, color);
+        drawExtra(glyphid, poses, buffers, light, overlay, partial);
         if (glyphid.getSubtype() == EntityGlyphid.TYPE_INFECTED) {
-            var overlay = buffers.getBuffer(RenderType.entityTranslucent(INFESTED_TEX));
+            var infestation = buffers.getBuffer(RenderType.entityTranslucent(INFESTED_TEX));
             // The infected pass re-renders the same model with blending, like the original pass.
             poses.pushPose();
             poses.scale(1.0F, 1.0F, 1.0F);
-            drawBody(glyphid, poses, overlay, light, color);
+            drawBody(glyphid, poses, infestation, light, overlay, color);
             poses.popPose();
         }
         poses.popPose();
@@ -110,7 +114,7 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
 
     /** {@code ModelGlyphid.renderModel} transform for transform. */
     protected void drawBody(EntityGlyphid glyphid, PoseStack poses, VertexConsumer buffer,
-                            int light, int color) {
+                            int light, int overlay, int color) {
         MobObjMesh mesh = mesh();
         poses.pushPose();
         double s = glyphid.getGlyphidScale();
@@ -124,10 +128,10 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
         double bite = Mth.clamp(Math.sin(glyphid.attackAnim * Math.PI * 2 - Math.PI * 0.5), 0, 1) * 20;
         double headTilt = Math.sin(glyphid.attackAnim * Math.PI) * 30;
         PoseStack.Pose pose = poses.last();
-        mesh.draw("Body", pose, buffer, light, 0, color);
-        if ((armor & (1 << 0)) > 0) mesh.draw("ArmorFront", pose, buffer, light, 0, color);
-        if ((armor & (1 << 1)) > 0) mesh.draw("ArmorLeft", pose, buffer, light, 0, color);
-        if ((armor & (1 << 2)) > 0) mesh.draw("ArmorRight", pose, buffer, light, 0, color);
+        mesh.draw("Body", pose, buffer, light, overlay, color);
+        if ((armor & (1 << 0)) > 0) mesh.draw("ArmorFront", pose, buffer, light, overlay, color);
+        if ((armor & (1 << 1)) > 0) mesh.draw("ArmorLeft", pose, buffer, light, overlay, color);
+        if ((armor & (1 << 2)) > 0) mesh.draw("ArmorRight", pose, buffer, light, overlay, color);
 
         // LEFT ARM
         poses.pushPose();
@@ -135,16 +139,16 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
         poses.mulPose(Axis.YP.rotationDegrees(10F));
         poses.mulPose(Axis.XP.rotationDegrees((float) (35 + cy1 * 20)));
         poses.translate(-0.25, -0.625, -0.0625);
-        mesh.draw("ArmLeftUpper", poses.last(), buffer, light, 0, color);
+        mesh.draw("ArmLeftUpper", poses.last(), buffer, light, overlay, color);
         poses.translate(0.25, 0.625, 0.4375);
         poses.mulPose(Axis.XP.rotationDegrees((float) (-75 - cy1 * 20 + cy0 * 20)));
         poses.translate(-0.25, -0.625, -0.4375);
-        mesh.draw("ArmLeftMid", poses.last(), buffer, light, 0, color);
+        mesh.draw("ArmLeftMid", poses.last(), buffer, light, overlay, color);
         poses.translate(0.25, 0.625, 0.9375);
         poses.mulPose(Axis.XP.rotationDegrees((float) (90 - cy0 * 45)));
         poses.translate(-0.25, -0.625, -0.9375);
-        mesh.draw("ArmLeftLower", poses.last(), buffer, light, 0, color);
-        if ((armor & (1 << 3)) > 0) mesh.draw("ArmLeftArmor", poses.last(), buffer, light, 0, color);
+        mesh.draw("ArmLeftLower", poses.last(), buffer, light, overlay, color);
+        if ((armor & (1 << 3)) > 0) mesh.draw("ArmLeftArmor", poses.last(), buffer, light, overlay, color);
         poses.popPose();
 
         // RIGHT ARM
@@ -153,16 +157,16 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
         poses.mulPose(Axis.YN.rotationDegrees(10F));
         poses.mulPose(Axis.XP.rotationDegrees((float) (35 + cy2 * 20)));
         poses.translate(0.25, -0.625, -0.0625);
-        mesh.draw("ArmRightUpper", poses.last(), buffer, light, 0, color);
+        mesh.draw("ArmRightUpper", poses.last(), buffer, light, overlay, color);
         poses.translate(-0.25, 0.625, 0.4375);
         poses.mulPose(Axis.XP.rotationDegrees((float) (-75 - cy2 * 20 + cy3 * 20)));
         poses.translate(0.25, -0.625, -0.4375);
-        mesh.draw("ArmRightMid", poses.last(), buffer, light, 0, color);
+        mesh.draw("ArmRightMid", poses.last(), buffer, light, overlay, color);
         poses.translate(-0.25, 0.625, 0.9375);
         poses.mulPose(Axis.XP.rotationDegrees((float) (90 - cy3 * 45)));
         poses.translate(0.25, -0.625, -0.9375);
-        mesh.draw("ArmRightLower", poses.last(), buffer, light, 0, color);
-        if ((armor & (1 << 4)) > 0) mesh.draw("ArmRightArmor", poses.last(), buffer, light, 0, color);
+        mesh.draw("ArmRightLower", poses.last(), buffer, light, overlay, color);
+        if ((armor & (1 << 4)) > 0) mesh.draw("ArmRightArmor", poses.last(), buffer, light, overlay, color);
         poses.popPose();
 
         // JAW
@@ -174,21 +178,21 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
         poses.translate(0, 0.5, 0.25);
         poses.mulPose(Axis.XN.rotationDegrees((float) bite));
         poses.translate(0, -0.5, -0.25);
-        mesh.draw("JawTop", poses.last(), buffer, light, 0, color);
+        mesh.draw("JawTop", poses.last(), buffer, light, overlay, color);
         poses.popPose();
         poses.pushPose();
         poses.translate(0, 0.5, 0.25);
         poses.mulPose(Axis.YP.rotationDegrees((float) bite));
         poses.mulPose(Axis.XP.rotationDegrees((float) bite));
         poses.translate(0, -0.5, -0.25);
-        mesh.draw("JawLeft", poses.last(), buffer, light, 0, color);
+        mesh.draw("JawLeft", poses.last(), buffer, light, overlay, color);
         poses.popPose();
         poses.pushPose();
         poses.translate(0, 0.5, 0.25);
         poses.mulPose(Axis.YN.rotationDegrees((float) bite));
         poses.mulPose(Axis.XP.rotationDegrees((float) bite));
         poses.translate(0, -0.5, -0.25);
-        mesh.draw("JawRight", poses.last(), buffer, light, 0, color);
+        mesh.draw("JawRight", poses.last(), buffer, light, overlay, color);
         poses.popPose();
         poses.popPose();
 
@@ -203,11 +207,11 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
             poses.mulPose(Axis.YP.rotationDegrees((float) (i * 30 - 15 + c0 * 7.5)));
             poses.mulPose(Axis.ZP.rotationDegrees((float) (steppy + c1 * steppy)));
             poses.translate(0, -0.25, 0);
-            mesh.draw("LegLeftUpper", poses.last(), buffer, light, 0, color);
+            mesh.draw("LegLeftUpper", poses.last(), buffer, light, overlay, color);
             poses.translate(0.5625, 0.25, 0);
             poses.mulPose(Axis.ZN.rotationDegrees((float) (bend + c1 * steppy)));
             poses.translate(-0.5625, -0.25, 0);
-            mesh.draw("LegLeftLower", poses.last(), buffer, light, 0, color);
+            mesh.draw("LegLeftLower", poses.last(), buffer, light, overlay, color);
             poses.popPose();
 
             poses.pushPose();
@@ -215,11 +219,11 @@ public class RenderGlyphid extends EntityRenderer<EntityGlyphid> {
             poses.mulPose(Axis.YP.rotationDegrees((float) (i * 30 - 45 + c0 * 7.5)));
             poses.mulPose(Axis.ZN.rotationDegrees((float) (steppy - c1 * steppy)));
             poses.translate(0, -0.25, 0);
-            mesh.draw("LegRightUpper", poses.last(), buffer, light, 0, color);
+            mesh.draw("LegRightUpper", poses.last(), buffer, light, overlay, color);
             poses.translate(-0.5625, 0.25, 0);
             poses.mulPose(Axis.ZP.rotationDegrees((float) (bend - c1 * steppy)));
             poses.translate(0.5625, -0.25, 0);
-            mesh.draw("LegRightLower", poses.last(), buffer, light, 0, color);
+            mesh.draw("LegRightLower", poses.last(), buffer, light, overlay, color);
             poses.popPose();
         }
         poses.popPose();
