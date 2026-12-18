@@ -1,5 +1,7 @@
 package com.hbm.port.block.bomb;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import com.hbm.port.HbmPort;
 import java.util.List;
 import net.minecraft.core.BlockPos;
@@ -546,6 +548,49 @@ public class ExplosivesGameTests {
             if (!level.getBlockState(pos).isAir()) level.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());
         }
         return count;
+    }
+
+    /**
+     * The mine textures are cut-outs and the models had neither a render type nor a parent. A
+     * solid-layer model showed the transparent texels and the item had no block display
+     * transforms, so it rendered crooked in the inventory and in hand.
+     */
+    @GameTest(template = "empty")
+    public static void landmineModelsMatchTheirShapesAndItemTransforms(GameTestHelper helper) {
+        for (LandmineKind kind : LandmineKind.values()) {
+            JsonObject model = json(helper, "/assets/hbm/models/block/" + kind.id() + ".json");
+            if (model == null) return;
+            if (!"minecraft:block/block".equals(model.get("parent").getAsString())
+                    || !"minecraft:cutout".equals(model.get("render_type").getAsString())) {
+                helper.fail(kind.id() + " must inherit block display transforms and use cutout"); return;
+            }
+            JsonObject element = model.getAsJsonArray("elements").get(0).getAsJsonObject();
+            JsonArray from = element.getAsJsonArray("from");
+            JsonArray to = element.getAsJsonArray("to");
+            int[][] expected = {{kind.minX(), kind.minY(), kind.minZ()},
+                    {kind.maxX(), kind.maxY(), kind.maxZ()}};
+            for (int axis = 0; axis < 3; axis++) {
+                if (from.get(axis).getAsInt() != expected[0][axis]
+                        || to.get(axis).getAsInt() != expected[1][axis]) {
+                    helper.fail(kind.id() + " model does not match its collision box"); return;
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    private static JsonObject json(GameTestHelper helper, String path) {
+        try (java.io.InputStream stream = ExplosivesGameTests.class.getResourceAsStream(path)) {
+            if (stream == null) {
+                helper.fail("Missing resource " + path);
+                return null;
+            }
+            return com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(stream,
+                    java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+        } catch (java.io.IOException e) {
+            helper.fail("Could not read " + path + ": " + e.getMessage());
+            return null;
+        }
     }
 
     private static BlockPos far(int index, int x, int y, int z) {

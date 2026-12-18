@@ -1,5 +1,6 @@
 package com.hbm.port.item.miscitems;
 
+import com.hbm.port.block.gases.GasExposure;
 import com.hbm.port.radiation.EntityRadiation;
 import com.hbm.port.sound.HbmSounds;
 import java.util.List;
@@ -39,8 +40,10 @@ public class CigaretteItem extends Item {
             // Original onEaten decremented unconditionally, even in creative mode.
             if (!stack.isEmpty()) stack.shrink(1);
             if (!level.isClientSide) {
-                // Black lung and asbestos (HbmLivingProps) are not ported; radiation is kept.
+                // Original onEaten: 2000 black lung, 2000 asbestos and 100 RAD.
                 EntityRadiation.incrementRadiation(player, 100F);
+                GasExposure.incrementBlackLung(player, 2000);
+                GasExposure.incrementAsbestos(player, 2000);
                 HbmSounds.play(level, player.getX(), player.getY(), player.getZ(), "player.cough", 1.0F, 1.0F);
             }
         }
