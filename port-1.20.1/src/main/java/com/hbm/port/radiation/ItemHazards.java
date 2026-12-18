@@ -81,6 +81,14 @@ public final class ItemHazards {
         put("powder_lignite", Kind.COAL, 3F);
         put("powder_coal_tiny", Kind.COAL, 0.3F);
         put("powder_lignite_tiny", Kind.COAL, 0.3F);
+        // OreDictManager.ASBESTOS: ingot/ore = 1, dust = 3, block = 10.
+        put("ingot_asbestos", Kind.ASBESTOS, 1F);
+        put("powder_asbestos", Kind.ASBESTOS, 3F);
+        put("block_asbestos", Kind.ASBESTOS, 10F);
+        put("ore_asbestos", Kind.ASBESTOS, 1F);
+        put("ore_gneiss_asbestos", Kind.ASBESTOS, 1F);
+        put("ore_basalt_asbestos", Kind.ASBESTOS, 1F);
+        put("stone_resource_asbestos", Kind.ASBESTOS, 1F);
         put("tile_lab_broken", Kind.ASBESTOS, 1F);
         put("powder_coltan_ore", Kind.ASBESTOS, 3F);
         put("cell_sas3", Kind.BLINDING, 60F);
@@ -162,7 +170,8 @@ public final class ItemHazards {
         boolean reacher = hasReacher(player);
         float rad = 0F;
         int fire = 0;
-        for (List<ItemStack> list : List.of(player.getInventory().items, player.getInventory().armor)) {
+        for (List<ItemStack> list : List.of(player.getInventory().items, player.getInventory().armor,
+                player.getInventory().offhand)) {
             for (ItemStack stack : list) {
                 if (stack.isEmpty()) continue;
                 applyExtras(player, stack);

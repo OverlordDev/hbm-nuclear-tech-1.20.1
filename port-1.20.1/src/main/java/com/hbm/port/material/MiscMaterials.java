@@ -20,7 +20,7 @@ import net.minecraftforge.registries.RegistryObject;
 /**
  * Asbestos and mercury materials from ModItems/ModBlocks: ore_asbestos, ore_cinnebar,
  * block_asbestos, ingot_asbestos, powder_asbestos, cinnebar, ingot_mercury, nugget_mercury.
- * Outgassing/hazard effects are not ported yet.
+ * Ore/block outgassing is handled by OutgasBlock; carried-item hazards by ItemHazards.
  */
 public final class MiscMaterials {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, HbmPort.MOD_ID);
