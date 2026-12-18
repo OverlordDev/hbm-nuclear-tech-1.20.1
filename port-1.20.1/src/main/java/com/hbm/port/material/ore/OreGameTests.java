@@ -37,7 +37,7 @@ import net.minecraftforge.gametest.PrefixGameTestTemplate;
 
 /**
  * Game tests for the ore pass: registration and assets, the original drops and fortune, hardness,
- * resistance and pickaxe tags, the radiation values of the uranium ores, the schist world
+ * resistance and pickaxe tags, the hazard exemption of the uranium ores, the schist world
  * generation, smelting and blasting, the ore tags, the count table and the ores that stay absent.
  */
 @GameTestHolder(HbmPort.MOD_ID)
@@ -180,17 +180,18 @@ public class OreGameTests {
     }
 
     @GameTest(template = "empty")
-    public static void radioactiveOresKeepTheOriginalHazardValue(GameTestHelper helper) {
+    public static void uraniumOresKeepTheOriginalHazardExemption(GameTestHelper helper) {
         for (OreDefinition ore : OreRegistration.ORES) {
             float actual = HazardRegistry.getRadiation(new ItemStack(OreRegistration.block(ore.id())));
-            float expected = ore.material().isEmpty() ? 0F : HazardRegistry.getMaterialRadiation(ore.material());
+            // All ore forms in this slice are either non-radioactive or blacklisted uranium.
+            float expected = 0F;
             if (Math.abs(actual - expected) > EPSILON) {
                 helper.fail(ore.id() + " reads " + actual + " instead of " + expected);
                 return;
             }
         }
-        if (HazardRegistry.getRadiation(new ItemStack(OreRegistration.block("ore_gneiss_uranium"))) != HazardRegistry.U) {
-            helper.fail("Schist uranium ore lost the original uranium hazard");
+        if (HazardRegistry.getRadiation(new ItemStack(OreRegistration.block("ore_gneiss_uranium"))) != 0F) {
+            helper.fail("Schist uranium ore lost the original carried-item hazard exemption");
             return;
         }
         if (HazardRegistry.getRadiation(new ItemStack(OreRegistration.block("ore_gneiss_iron"))) != 0F) {

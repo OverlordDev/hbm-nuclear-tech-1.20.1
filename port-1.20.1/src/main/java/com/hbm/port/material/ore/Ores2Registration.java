@@ -132,6 +132,7 @@ public final class Ores2Registration {
         if (ore.unbreakable()) return new Block(properties);
         properties.requiresCorrectToolForDrops();
         if (ore.id().equals("ore_schrabidium")) return new RadioactiveOreBlock(properties, 0.1F);
+        if (ore.id().equals("ore_basalt_asbestos")) return new BasaltAsbestosOreBlock(properties);
         return new Block(properties);
     }
 

@@ -91,6 +91,25 @@ public final class ItemHazards {
         put("stone_resource_asbestos", Kind.ASBESTOS, 1F);
         put("tile_lab_broken", Kind.ASBESTOS, 1F);
         put("powder_coltan_ore", Kind.ASBESTOS, 3F);
+        // OreDictManager: these four materials carry blinding(50), scaled by item shape.
+        // Refined crystals have their own radiation-only entries in HazardRegistry.
+        for (String material : List.of("schrabidium", "solinium")) {
+            put("nugget_" + material, Kind.BLINDING, 5F);
+            put("billet_" + material, Kind.BLINDING, 25F);
+            put("ingot_" + material, Kind.BLINDING, 50F);
+            put("block_" + material, Kind.BLINDING, 500F);
+        }
+        put("powder_schrabidium", Kind.BLINDING, 150F);
+        put("plate_schrabidium", Kind.BLINDING, 50F);
+        put("ingot_schrabidate", Kind.BLINDING, 50F);
+        put("powder_schrabidate", Kind.BLINDING, 150F);
+        put("block_schrabidate", Kind.BLINDING, 500F);
+        put("ingot_schraranium", Kind.BLINDING, 50F);
+        put("block_schraranium", Kind.BLINDING, 500F);
+        for (String ore : List.of("ore_schrabidium", "ore_nether_schrabidium", "ore_gneiss_schrabidium",
+                "ore_sellafield_schrabidium")) {
+            put(ore, Kind.BLINDING, 50F);
+        }
         put("cell_sas3", Kind.BLINDING, 60F);
         put("rod_zirnox_les_fuel_depleted", Kind.BLINDING, 20F);
         put("nugget_schrabidium_fuel", Kind.BLINDING, 0.5F);

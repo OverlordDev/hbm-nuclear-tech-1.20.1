@@ -40,6 +40,8 @@ public final class HazardRegistry {
     public static final float BILLET = 0.5F;
     /** {@code HazardRegistry.powder}. */
     public static final float POWDER = 3.0F;
+    /** {@code HazardRegistry.crystal = block}; the original refined-crystal hazard multiplier. */
+    public static final float CRYSTAL = 10.0F;
     /** {@code HazardRegistry.ore}. */
     public static final float ORE = 1.0F;
     /** {@code HazardRegistry.rod}, the 0.5 factor of the dual/quad multipliers. */
@@ -106,6 +108,8 @@ public final class HazardRegistry {
     /** {@code HazardRegistry.wstv}: vitrified waste, kept for reference; no vitrified item in this slice. */
     public static final float WASTE_VITRIFIED = 7.5F;
     public static final float TRINITITE = 0.1F;
+    public static final float TRIXITE = 25.0F;
+    public static final float RADGEM = 25.0F;
     private static final float[] SELLAFITE = {0.5F, 1F, 2.5F, 4F, 5F, 10F};
     /** Value of the original {@code HOT} entry on cooling fuel and fresh short-lived waste. */
     public static final float WASTE_HEAT = 5.0F;
@@ -118,7 +122,8 @@ public final class HazardRegistry {
      * Radiation hazard of the block item; the original {@code DictFrame.block} applies ×10 to the
      * storage blocks and {@code DictFrame.ore} applies ×1 to every ore form, including the nether,
      * schist, depth and sellafield variants whose ids carry a location prefix and the
-     * {@code _scorched} suffix.
+     * {@code _scorched} suffix. Uranium and thorium ores are explicitly exempt from carried-item
+     * hazards in the original. Uranium ore outgassing is independent of this lookup.
      */
     public static float getBlockRadiation(Block block) {
         if (block == null) return 0F;
@@ -135,7 +140,10 @@ public final class HazardRegistry {
         if (path.equals("lamp_demon")) return 100_000F;
         if (path.startsWith("block_")) return getMaterialRadiation(path.substring(6)) * BLOCK;
         if (!path.startsWith("ore_")) return 0F;
-        return getMaterialRadiation(oreMaterial(path.substring(4))) * ORE;
+        String material = oreMaterial(path.substring(4));
+        if (material.equals("uranium") || material.equals("thorium")) return 0F;
+        if (path.equals("ore_sellafield_radgem")) return RADGEM;
+        return getMaterialRadiation(material) * ORE;
     }
 
     /** {@code ore_gneiss_uranium_scorched} → {@code uranium}, the ore dict material of the original. */
@@ -201,6 +209,18 @@ public final class HazardRegistry {
     }
 
     private static float getItemRadiation(String path) {
+        if (path.equals("gem_rad")) return RADGEM;
+        if (path.startsWith("crystal_")) {
+            return switch (path) {
+                case "crystal_uranium" -> U * CRYSTAL;
+                case "crystal_thorium" -> TH232 * CRYSTAL;
+                case "crystal_plutonium" -> PU * CRYSTAL;
+                case "crystal_schraranium" -> SA326 * 0.1F * CRYSTAL;
+                case "crystal_schrabidium" -> SA326 * CRYSTAL;
+                case "crystal_trixite" -> TRIXITE * CRYSTAL;
+                default -> 0F;
+            };
+        }
         if (path.equals("trinitite")) return TRINITITE * INGOT;
         if (path.equals("insert_polonium")) return 100.0F;
         if (path.equals("demon_core_open")) return 5.0F;
