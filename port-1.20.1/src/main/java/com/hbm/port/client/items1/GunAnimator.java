@@ -44,6 +44,16 @@ final class GunAnimator {
         float reload;
     }
 
+    /** Buses the original renderers apply as a translation of one named model part. */
+    private static final java.util.Map<String, String> TRANSLATED_PARTS = java.util.Map.ofEntries(
+            java.util.Map.entry("MAG", "Magazine"),
+            java.util.Map.entry("SLIDE", "Slide"),
+            java.util.Map.entry("STOCKFRONT", "StockFront"),
+            java.util.Map.entry("STOCKBACK", "StockBack"),
+            java.util.Map.entry("CLIP", "Clip"),
+            java.util.Map.entry("BULLETS", "Bullets"),
+            java.util.Map.entry("BULLET", "Bullet"));
+
     private final Hand[] hands = {new Hand(), new Hand()};
     private final Vector3f[] muzzles = new Vector3f[4];
     private int barrelAngle;
@@ -82,6 +92,14 @@ final class GunAnimator {
             if (stock[0] == 0D && stock[1] == 0D && stock[2] == 0D) return false;
             pose.pushPose();
             pose.translate((float) stock[0], (float) stock[1], (float) stock[2]);
+            return true;
+        }
+        for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
+            if (!part.equals(entry.getValue())) continue;
+            double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
+            if (transform[0] == 0D && transform[1] == 0D && transform[2] == 0D) return false;
+            pose.pushPose();
+            pose.translate((float) transform[0], (float) transform[1], (float) transform[2]);
             return true;
         }
         if (part.equals("Bolt")) {
@@ -133,6 +151,10 @@ final class GunAnimator {
         if (equip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) equip[0]));
         double[] lift = GunAnimations.getTransformation("LIFT", slot, rail, key, now);
         if (lift[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) lift[0]));
+        double[] yeet = GunAnimations.getTransformation("YEET", slot, rail, key, now);
+        if (yeet[1] != 0D) pose.translate(0D, (float) yeet[1] * 0.02F, 0D);
+        double[] speen = GunAnimations.getTransformation("SPEEN", slot, rail, key, now);
+        if (speen[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) speen[0]));
         if (hand.reload > 0.001F) {
             float r = hand.reload;
             pose.translate((left ? 0.05F : -0.05F) * r, -0.16F * r, 0F);

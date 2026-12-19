@@ -107,7 +107,7 @@ public final class AnimationBusGameTests {
     public static void minigunAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
         BusAnimation cycle = GunAnimationData.forGun("gun_minigun", GunAnimationData.CYCLE, false, 30);
         if (cycle == null || cycle.getBus("ROTATE") == null || cycle.getBus("RECOIL") == null
-                || GunAnimationData.forGun("gun_uzi", GunAnimationData.CYCLE, false, 10) != null
+                || GunAnimationData.forGun("gun_debug", GunAnimationData.CYCLE, false, 10) != null
                 || GunAnimationData.forGun("gun_minigun", "UNKNOWN", false, 30) != null) {
             helper.fail("minigun animation data changed");
             return;
@@ -123,6 +123,26 @@ public final class AnimationBusGameTests {
         if (rotate == null || Math.abs(rotate[2] - 720D) > 1.0E-6D) {
             helper.fail("The minigun ROTATE bus does not reach 720 degrees: "
                     + (rotate == null ? "null" : rotate[2]));
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void uziAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_uzi", GunAnimationData.RELOAD, false, 0);
+        if (reload == null || reload.getBus("MAG") == null || reload.getBus("LIFT") == null
+                || reload.getBus("SLIDE") == null || reload.getBus("BULLET") == null
+                || GunAnimationData.forGun("gun_uzi", GunAnimationData.CYCLE, true, 10).getBus("RECOIL") == null
+                || GunAnimationData.forGun("gun_uzi_akimbo", GunAnimationData.EQUIP, false, 10)
+                        .getBus("STOCKFRONT") == null) {
+            helper.fail("uzi animation data changed");
+            return;
+        }
+        double[] mag = reload.getTimedTransformation("MAG", 600);
+        if (mag == null || Math.abs(mag[1] + 10D) > 1.0E-6D) {
+            helper.fail("The uzi magazine bus does not hold its lowered position: "
+                    + (mag == null ? "null" : mag[1]));
             return;
         }
         helper.succeed();
