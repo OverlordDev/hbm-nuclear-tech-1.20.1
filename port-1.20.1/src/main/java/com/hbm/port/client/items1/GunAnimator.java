@@ -800,11 +800,21 @@ final class GunAnimator {
         }
         if (key.endsWith(":gun_coilgun")) {
             double[] coil = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
-            if (coil[0] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) (coil[0] * -45D)));
+            if (coil[0] != 0D) {
+                // ItemRenderCoilgun pivots the reload rotation at x = -2.5.
+                pose.translate(-2.5D * modelScale, 0D, 0D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) (coil[0] * -45D)));
+                pose.translate(2.5D * modelScale, 0D, 0D);
+            }
         }
         if (key.endsWith(":gun_folly")) {
             double[] load = GunAnimations.getTransformation("LOAD", slot, rail, key, now);
-            if (load[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) load[0]));
+            if (load[0] != 0D) {
+                // ItemRenderFolly rotates LOAD around (0, -2, -2) in model space.
+                pose.translate(0D, -2D * modelScale, -2D * modelScale);
+                pose.mulPose(Axis.XP.rotationDegrees((float) load[0]));
+                pose.translate(0D, 2D * modelScale, 2D * modelScale);
+            }
         }
         double[] roll = GunAnimations.getTransformation("ROLL", slot, rail, key, now);
         if (hasRotation(roll)) applyRotation(pose, roll, 2, 1);
