@@ -1,6 +1,12 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "hbm:models/blocks/steel_beam.obj",
+  "mtl_override": "hbm:models/blocks/steel_beam.mtl",
+  "flip_v": true,
+  "automatic_culling": false,
+  "render_type": "minecraft:cutout",
   "textures": {
-    "all": "hbm:block/steel_beam"
+    "particle": "hbm:block/steel_beam"
   }
 }

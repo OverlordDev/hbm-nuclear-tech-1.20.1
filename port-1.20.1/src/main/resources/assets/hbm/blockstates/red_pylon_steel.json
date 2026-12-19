@@ -1,7 +1,12 @@
 {
-    "variants": {
-        "": {
-            "model": "hbm:block/red_pylon_steel"
-        }
+  "multipart": [
+    {
+      "when": {
+        "part": "0"
+      },
+      "apply": {
+        "model": "hbm:block/red_pylon_steel"
+      }
     }
+  ]
 }

@@ -37,8 +37,16 @@ public final class SteelFurnaceRegistration {
     public static final RegistryObject<MenuType<SteelFurnaceMenu>> STEEL_FURNACE_MENU = MENUS.register("furnace_steel",
             () -> new MenuType<>(SteelFurnaceMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    /** DecoBlock.setBlockBoundsBasedOnState: the beam is a two-pixel post, 7..9 on both axes. */
+    private static final net.minecraft.world.phys.shapes.VoxelShape BEAM_SHAPE = Block.box(7, 0, 7, 9, 16, 9);
     public static final RegistryObject<Block> STEEL_BEAM = BLOCKS.register("steel_beam",
-            () -> new Block(BlockBehaviour.Properties.of().strength(5.0F, 15.0F)));
+            () -> new Block(BlockBehaviour.Properties.of().strength(5.0F, 15.0F).noOcclusion()) {
+                @Override public net.minecraft.world.phys.shapes.VoxelShape getShape(net.minecraft.world.level.block.state.BlockState state,
+                        net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos,
+                        net.minecraft.world.phys.shapes.CollisionContext context) {
+                    return BEAM_SHAPE;
+                }
+            });
     public static final RegistryObject<Item> STEEL_BEAM_ITEM = ITEMS.register("steel_beam",
             () -> new BlockItem(STEEL_BEAM.get(), new Item.Properties()));
     public static final RegistryObject<Block> STEEL_GRATE = BLOCKS.register("steel_grate",

@@ -1,21 +1,12 @@
 {
   "parent": "minecraft:block/block",
+  "loader": "forge:obj",
+  "model": "hbm:models/blocks/barrel_steel.obj",
+  "mtl_override": "hbm:models/blocks/barrel_steel.mtl",
+  "flip_v": true,
+  "automatic_culling": false,
+  "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "hbm:block/barrel_steel",
-    "side": "hbm:block/barrel_steel"
-  },
-  "elements": [
-    {
-      "from": [2, 0, 2],
-      "to": [14, 16, 14],
-      "faces": {
-        "down": { "texture": "#side", "cullface": "down" },
-        "up": { "texture": "#side", "cullface": "up" },
-        "north": { "texture": "#side" },
-        "south": { "texture": "#side" },
-        "west": { "texture": "#side" },
-        "east": { "texture": "#side" }
-      }
-    }
-  ]
+    "particle": "hbm:block/barrel_steel"
+  }
 }

@@ -119,6 +119,14 @@ public final class Wiring2Client implements BlockEntityRenderer<Pylon.Entity> {
                 else name = "curve_" + (sides.contains(down(face)) ? "b" : "t") + (sides.contains(right(face)) ? "r" : "l");
             }
             Direction.Axis u = right(face).getAxis(), v = down(face).getAxis();
+            // The straight texture runs along its v axis. RenderBoxDuct turns it by 90 degrees (uvRotate*) on the faces of
+            // a cable along x, where the face's u axis is the cable axis; without that the arms sampled the dark edge
+            // columns of the texture and the cable looked broken at every joint.
+            if (name.equals("straight") && sides.iterator().next().getAxis() == u) {
+                quad(face, down(face), part, "boxduct_cable_" + name, start(part, down(face)), start(part, right(face)),
+                        (float) (part.max(v) - part.min(v)), (float) (part.max(u) - part.min(u)), true);
+                return;
+            }
             quad(face, part, "boxduct_cable_" + name, start(part, right(face)), start(part, down(face)),
                     (float) (part.max(u) - part.min(u)), (float) (part.max(v) - part.min(v)));
         }
@@ -152,6 +160,10 @@ public final class Wiring2Client implements BlockEntityRenderer<Pylon.Entity> {
         }
 
         void quad(Direction face, Direction bottom, AABB part, String texture, float u, float v, float w, float h) {
+            quad(face, bottom, part, texture, u, v, w, h, false);
+        }
+
+        void quad(Direction face, Direction bottom, AABB part, String texture, float u, float v, float w, float h, boolean swap) {
             var out = buffers.getBuffer(RenderType.entityCutoutNoCull(ResourceLocation.fromNamespaceAndPath("hbm", "textures/block/" + texture + ".png")));
             var normal = face.getNormal();
             for (int i = 0; i < 4; i++) {
@@ -159,7 +171,7 @@ public final class Wiring2Client implements BlockEntityRenderer<Pylon.Entity> {
                 var offset = normal.relative(right(face), r ? 1 : -1).relative(bottom, b ? 1 : -1);
                 out.vertex(pose.pose(), (float) (offset.getX() > 0 ? part.maxX : part.minX),
                         (float) (offset.getY() > 0 ? part.maxY : part.minY), (float) (offset.getZ() > 0 ? part.maxZ : part.minZ))
-                        .color(-1).uv(r ? u + w : u, b ? v + h : v).overlayCoords(overlay).uv2(light)
+                        .color(-1).uv(swap ? (b ? u + w : u) : (r ? u + w : u), swap ? (r ? v + h : v) : (b ? v + h : v)).overlayCoords(overlay).uv2(light)
                         .normal(pose.normal(), normal.getX(), normal.getY(), normal.getZ()).endVertex();
             }
         }

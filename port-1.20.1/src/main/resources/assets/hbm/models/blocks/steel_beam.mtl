@@ -1,0 +1,3 @@
+newmtl hbm_steel_beam
+Kd 1 1 1
+map_Kd hbm:block/steel_beam
