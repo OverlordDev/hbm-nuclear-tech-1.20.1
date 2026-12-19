@@ -57,7 +57,7 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_maresleg", w("maresleg"), t("maresleg"))
                 .aim(-1F, -0.8F, 1.6F, 0F, -0.484375F, 1F).fpScale(0.375F)
                 .tp(1.75F, 0F, 0.25F, 3F).inv(1.4375F, -0.5F, 0.5F, 0F)
-                .parts("Gun", "Lever", "Stock", "Barrel").build());
+                .parts("Gun", "Lever", "Stock", "Barrel", "Shell").build());
         put(GunSpec.builder("gun_maresleg_akimbo", w("maresleg"), t("maresleg"))
                 .fpScale(0.375F).akimbo()
                 .tp(1.75F, 0F, 0.25F, 3F).invCustom(2.5F, 8F)
@@ -65,7 +65,7 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_maresleg_broken", w("maresleg"), t("maresleg_broken"))
                 .aim(-1F, -0.8F, 1.6F, 0F, -0.484375F, 1F).fpScale(0.375F)
                 .tp(1.75F, 0F, 0.25F, 3F).inv(1.4375F, -0.5F, 0.5F, 0F)
-                .parts("Gun", "Lever", "Stock", "Barrel").build());
+                .parts("Gun", "Lever", "Stock", "Barrel", "Shell").build());
         put(GunSpec.builder("gun_greasegun", w("greasegun"), t("greasegun"))
                 .aim(-1.2F, -0.8F, 1.4F, 0F, -0.328125F, 1.125F).fpScale(0.375F)
                 .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 2F, 0F)

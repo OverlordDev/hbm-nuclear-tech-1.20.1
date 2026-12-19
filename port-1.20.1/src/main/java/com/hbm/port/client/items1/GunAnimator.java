@@ -187,6 +187,24 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_maresleg")) {
+            if (part.equals("Lever")) {
+                double[] lever = GunAnimations.getTransformation("LEVER", slot, 0, key, now);
+                if (lever[0] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0.125D, -2.875D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) lever[0]));
+                pose.translate(0D, -0.125D, 2.875D);
+                return true;
+            }
+            if (part.equals("Shell")) {
+                double[] shellValue = GunAnimations.getTransformation("SHELL", slot, 0, key, now);
+                if (shellValue[0] == 0D && shellValue[1] == 0D && shellValue[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate((float) shellValue[0], (float) shellValue[1] - 0.75F, (float) shellValue[2]);
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -288,6 +306,8 @@ final class GunAnimator {
         }
         double[] turn = GunAnimations.getTransformation("TURN", slot, rail, key, now);
         if (turn[2] != 0D && !ItemGunBase.getIsAiming(stack)) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
+        double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
+        if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
         if (hand.reload > 0.001F) {
             float r = hand.reload;
             pose.translate((left ? 0.05F : -0.05F) * r, -0.16F * r, 0F);

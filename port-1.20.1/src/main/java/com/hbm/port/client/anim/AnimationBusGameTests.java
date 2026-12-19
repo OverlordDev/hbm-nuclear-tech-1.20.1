@@ -246,5 +246,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void mareslegAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_maresleg", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("LIFT") == null || reload.getBus("LEVER") == null
+                || reload.getBus("SHELL") == null || reload.getBus("FLAG") == null) {
+            helper.fail("maresleg reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_maresleg", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("SIGHT") == null || cycle.getBus("HAMMER") == null) {
+            helper.fail("maresleg cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
