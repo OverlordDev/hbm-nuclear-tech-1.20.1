@@ -2,6 +2,7 @@ package com.hbm.port.overlay;
 
 import com.hbm.port.HbmPort;
 import com.hbm.port.client.overlay.LookOverlayClient;
+import com.hbm.port.client.placement.PlacementPreviewClient;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.loading.FMLEnvironment;
@@ -25,6 +26,7 @@ public final class OverlayRegistration {
         InformNetwork.register();
         if (FMLEnvironment.dist == Dist.CLIENT) {
             LookOverlayClient.register();
+            PlacementPreviewClient.register();
         }
     }
 
