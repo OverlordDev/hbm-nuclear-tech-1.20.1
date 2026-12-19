@@ -475,5 +475,19 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void coilgunAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation equip = GunAnimationData.forGun("gun_coilgun", GunAnimationData.EQUIP, false, 5);
+        BusAnimation cycle = GunAnimationData.forGun("gun_coilgun", GunAnimationData.CYCLE, true, 5);
+        BusAnimation reload = GunAnimationData.forGun("gun_coilgun", GunAnimationData.RELOAD, false, 5);
+        if (equip == null || equip.getBus("RELOAD") == null
+                || cycle == null || cycle.getBus("RECOIL") == null
+                || reload == null || reload.getBus("RELOAD") == null) {
+            helper.fail("coilgun animation data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

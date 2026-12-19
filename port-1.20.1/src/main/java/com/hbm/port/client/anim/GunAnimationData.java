@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_coilgun")) return coilgun(type, aiming);
         if (gunId.equals("gun_tesla_cannon")) return tesla(type, magCount, aiming);
         if (gunId.equals("gun_light_revolver_atlas")) return atlas(type);
         if (gunId.equals("gun_light_revolver_dani")) return dani(type);
@@ -1053,6 +1054,19 @@ public final class GunAnimationData {
             }
 
             return null;
+    }
+
+    /** {@code XFactoryAccelerator.LAMBDA_COILGUN_ANIMS}. */
+    private static BusAnimation coilgun(String type, boolean aiming) {
+        return switch (type) {
+            case EQUIP -> new BusAnimation().addBus("RELOAD", new BusAnimationSequence()
+                    .addPos(1, 0, 0, 0).addPos(0, 0, 0, 250));
+            case CYCLE -> new BusAnimation().addBus("RECOIL", new BusAnimationSequence()
+                    .addPos(aiming ? 0.5 : 1, 0, 0, 100).addPos(0, 0, 0, 200));
+            case RELOAD -> new BusAnimation().addBus("RELOAD", new BusAnimationSequence()
+                    .addPos(1, 0, 0, 250).addPos(1, 0, 0, 500).addPos(0, 0, 0, 250));
+            default -> null;
+        };
     }
 
     public static boolean isMinigun(String gunId) {

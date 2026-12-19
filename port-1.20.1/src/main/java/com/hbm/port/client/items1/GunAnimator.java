@@ -531,6 +531,10 @@ final class GunAnimator {
         }
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+        if (key.endsWith(":gun_coilgun")) {
+            double[] coil = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
+            if (coil[0] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) (coil[0] * -45D)));
+        }
         double[] roll = GunAnimations.getTransformation("ROLL", slot, rail, key, now);
         if (roll[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) roll[2]));
         double[] stab = GunAnimations.getTransformation("STAB", slot, rail, key, now);
