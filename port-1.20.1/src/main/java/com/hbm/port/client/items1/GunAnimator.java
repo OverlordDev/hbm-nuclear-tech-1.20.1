@@ -716,14 +716,15 @@ final class GunAnimator {
             // The original renderers rotate EQUIP around their own model-space pivot.
             double[] pivot = com.hbm.port.weapon.GunPartAnimation.equipPivot(path);
             pose.translate(pivot[0] * modelScale, pivot[1] * modelScale, pivot[2] * modelScale);
-            applyRotation(pose, equip);
+            applyRotation(pose, equip, com.hbm.port.weapon.GunPartAnimation.equipAxis(path),
+                    com.hbm.port.weapon.GunPartAnimation.equipSign(path));
             pose.translate(-pivot[0] * modelScale, -pivot[1] * modelScale, -pivot[2] * modelScale);
         }
         double[] lift = GunAnimations.getTransformation("LIFT", slot, rail, key, now);
         if (lift[0] != 0D) {
             double[] pivot = com.hbm.port.weapon.GunPartAnimation.liftPivot(path);
             pose.translate(pivot[0] * modelScale, pivot[1] * modelScale, pivot[2] * modelScale);
-            applyRotation(pose, lift);
+            applyRotation(pose, lift, 0, 1D);
             pose.translate(-pivot[0] * modelScale, -pivot[1] * modelScale, -pivot[2] * modelScale);
         }
         if (key.endsWith(":gun_bolter")) {
@@ -823,7 +824,7 @@ final class GunAnimator {
      * applied in the bus' rotMode order; otherwise the 1.7.10 habit of storing the angle in the
      * position channels and reading a fixed axis is kept (X for EQUIP/LIFT).
      */
-    private static void applyRotation(PoseStack pose, double[] transform) {
+    private static void applyRotation(PoseStack pose, double[] transform, int fallbackAxis, double sign) {
         if (transform[3] != 0D || transform[4] != 0D || transform[5] != 0D) {
             for (int axis : new int[]{(int) transform[12], (int) transform[13], (int) transform[14]}) {
                 float degrees = (float) transform[3 + axis];
@@ -831,7 +832,8 @@ final class GunAnimator {
                 pose.mulPose((axis == 0 ? Axis.XP : axis == 1 ? Axis.YP : Axis.ZP).rotationDegrees(degrees));
             }
         } else if (transform[0] != 0D) {
-            pose.mulPose(Axis.XP.rotationDegrees((float) transform[0]));
+            Axis axis = fallbackAxis == 0 ? Axis.XP : fallbackAxis == 1 ? Axis.YP : Axis.ZP;
+            pose.mulPose(axis.rotationDegrees((float) (transform[0] * sign)));
         }
     }
 

@@ -155,7 +155,11 @@ public class ClientItems1GameTests {
                 || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.equipPivot("gun_maresleg"), new double[]{0, 0, -4})
                 || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.liftPivot("gun_maresleg_akimbo"), new double[]{0, 0, -4})
                 || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.liftPivot("gun_carbine"), new double[]{0, 0, -2})
-                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.liftPivot("gun_uzi"), new double[]{0, 0, 0})) {
+                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.liftPivot("gun_uzi"), new double[]{0, 0, 0})
+                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.equipPivot("gun_am180"), new double[]{0, -2, -6})
+                || com.hbm.port.weapon.GunPartAnimation.equipAxis("gun_lag") != 2
+                || com.hbm.port.weapon.GunPartAnimation.equipSign("gun_lag") != -1D
+                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.liftPivot("gun_henry"), new double[]{0, -4, 4})) {
             helper.fail("equip pivots changed");
             return;
         }
