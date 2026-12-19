@@ -182,5 +182,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void jsonAnimationGunsResolveTheirBuses(GameTestHelper helper) {
+        String[][] cases = {
+                {"gun_am180", GunAnimationData.CYCLE}, {"gun_am180", GunAnimationData.RELOAD},
+                {"gun_stg77", GunAnimationData.RELOAD}, {"gun_congolake", GunAnimationData.CYCLE},
+                {"gun_congolake", GunAnimationData.RELOAD}, {"gun_flamer", GunAnimationData.RELOAD}};
+        for (String[] testCase : cases) {
+            BusAnimation animation = GunAnimationData.forGun(testCase[0], testCase[1], false, 5);
+            if (animation == null || animation.getDuration() <= 0) {
+                helper.fail(testCase[0] + " " + testCase[1] + " did not load from its JSON");
+                return;
+            }
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

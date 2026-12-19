@@ -22,6 +22,11 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_lag")) return lag(type);
+        if (gunId.equals("gun_am180")) return am180(type);
+        if (gunId.equals("gun_stg77")) return stg77(type, aiming);
+        if (gunId.equals("gun_congolake")) return congolake(type, magCount);
+        if (gunId.equals("gun_flamer") || gunId.equals("gun_flamer_daybreaker")
+                || gunId.equals("gun_flamer_topaz")) return flamer(type);
         if (!isMinigun(gunId)) return null;
         return switch (type) {
             case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
@@ -294,6 +299,77 @@ public final class GunAnimationData {
             case RELOAD -> LAG.get("Reload");
             case "JAMMED" -> LAG.get("Jam");
             case INSPECT -> LAG.get("Inspect");
+            default -> null;
+        };
+    }
+
+    private static final java.util.Map<String, BusAnimation> AM180 =
+            AnimationLoader.load("hbm", "models/weapons/animations/am180.json");
+    private static final java.util.Map<String, BusAnimation> STG77 =
+            AnimationLoader.load("hbm", "models/weapons/animations/stg77.json");
+    private static final java.util.Map<String, BusAnimation> CONGOLAKE =
+            AnimationLoader.load("hbm", "models/weapons/animations/congolake.json");
+    private static final java.util.Map<String, BusAnimation> FLAMETHROWER =
+            AnimationLoader.load("hbm", "models/weapons/animations/flamethrower.json");
+
+    /** {@code XFactory22lr.LAMBDA_AM180_ANIMS} (non-akimbo branch). */
+    private static BusAnimation am180(String type) {
+        return switch (type) {
+            case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
+                    .addPos(45, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL));
+            case CYCLE -> AM180.get("Fire");
+            case CYCLE_DRY -> AM180.get("FireDry");
+            case RELOAD -> AM180.get("Reload");
+            case "JAMMED" -> AM180.get("Jammed");
+            case INSPECT -> AM180.get("Inspect");
+            default -> null;
+        };
+    }
+
+    /** {@code XFactory556mm.LAMBDA_STG77_ANIMS} (non-akimbo branch). */
+    private static BusAnimation stg77(String type, boolean aiming) {
+        return switch (type) {
+            case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
+                    .addPos(45, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL));
+            case CYCLE -> new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence()
+                            .addPos(0, 0, aiming ? -0.125 : -0.375, 25, BusAnimationKeyframe.IType.SIN_DOWN)
+                            .addPos(0, 0, 0, 75, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("SAFETY", new BusAnimationSequence().addPos(0.25, 0, 0, 0)
+                            .addPos(0.25, 0, 0, 2000).addPos(0, 0, 0, 50));
+            case CYCLE_DRY -> STG77.get("FireDry");
+            case RELOAD -> STG77.get("Reload");
+            case INSPECT -> STG77.get("Inspect");
+            default -> null;
+        };
+    }
+
+    /** {@code XFactory40mm.LAMBDA_CONGOLAKE_ANIMS}. */
+    private static BusAnimation congolake(String type, int magCount) {
+        return switch (type) {
+            case EQUIP -> CONGOLAKE.get("Equip");
+            case CYCLE -> CONGOLAKE.get(magCount <= 1 ? "FireEmpty" : "Fire");
+            case RELOAD -> CONGOLAKE.get(magCount == 0 ? "ReloadEmpty" : "ReloadStart");
+            case "RELOAD_CYCLE" -> CONGOLAKE.get("Reload");
+            case "RELOAD_END" -> CONGOLAKE.get("ReloadEnd");
+            case "JAMMED" -> CONGOLAKE.get("Jammed");
+            case INSPECT -> CONGOLAKE.get("Inspect");
+            default -> null;
+        };
+    }
+
+    /** {@code XFactoryFlamer.LAMBDA_FLAMER_ANIMS}. */
+    private static BusAnimation flamer(String type) {
+        return switch (type) {
+            case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
+                    .addPos(-45, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            case RELOAD -> FLAMETHROWER.get("Reload");
+            case INSPECT, "JAMMED" -> new BusAnimation()
+                    .addBus("ROTATE", new BusAnimationSequence()
+                            .addPos(0, 0, 45, 250, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, 45, 350)
+                            .addPos(0, 0, -15, 150, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL));
             default -> null;
         };
     }

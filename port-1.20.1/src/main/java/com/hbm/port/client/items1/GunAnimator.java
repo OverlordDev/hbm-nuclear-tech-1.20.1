@@ -39,6 +39,7 @@ final class GunAnimator {
 
     private static final class Hand {
         GunState state;
+        GunAnimation anim;
         int timer;
         long shotAt = Long.MIN_VALUE / 2, frameAt;
         float reload;
@@ -144,12 +145,18 @@ final class GunAnimator {
         String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
         int rail = left ? 1 : 0;
+        GunAnimation lastAnim = ItemGunBase.getLastAnim(stack, 0);
         if (fresh && hand.state != state) {
             if (state == GunState.DRAWING) start(slot, rail, key, path, GunAnimationData.EQUIP, stack);
             if (state == GunState.RELOADING) start(slot, rail, key, path, GunAnimationData.RELOAD, stack);
+            if (state == GunState.JAMMED) start(slot, rail, key, path, "JAMMED", stack);
             if (state == GunState.COOLDOWN) start(slot, rail, key, path,
-                    ItemGunBase.getLastAnim(stack, 0) == GunAnimation.CYCLE_DRY
-                            ? GunAnimationData.CYCLE_DRY : GunAnimationData.CYCLE, stack);
+                    lastAnim == GunAnimation.CYCLE_DRY ? GunAnimationData.CYCLE_DRY : GunAnimationData.CYCLE, stack);
+        }
+        // The reload decider cycles through RELOAD_CYCLE and ends on RELOAD_END.
+        if (fresh && state == GunState.RELOADING && hand.anim != lastAnim) {
+            if (lastAnim == GunAnimation.RELOAD_CYCLE) start(slot, rail, key, path, "RELOAD_CYCLE", stack);
+            if (lastAnim == GunAnimation.RELOAD_END) start(slot, rail, key, path, "RELOAD_END", stack);
         }
         if (fresh && state == GunState.COOLDOWN && (hand.state != GunState.COOLDOWN || timer > hand.timer)
                 && ItemGunBase.getLastAnim(stack, 0) != GunAnimation.CYCLE_DRY) {
@@ -160,6 +167,7 @@ final class GunAnimator {
         hand.reload += (target - hand.reload) * step;
         hand.state = state;
         hand.timer = timer;
+        hand.anim = lastAnim;
         hand.frameAt = now;
 
         double[] recoil = GunAnimations.getTransformation("RECOIL", slot, rail, key, now);

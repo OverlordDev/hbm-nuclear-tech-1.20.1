@@ -18,7 +18,8 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactory9mm.LAMBDA_UZI_ANIMS` is ported for `gun_uzi`/`gun_uzi_akimbo` (EQUIP, CYCLE, CYCLE_DRY, RELOAD, JAMMED, INSPECT), with the generic bus-to-part map covering `MAG`, `SLIDE`, `STOCKFRONT`, `STOCKBACK`, `CLIP`, `BULLET` and `BULLETS`, plus `YEET`/`SPEEN` on the whole gun.
 - `XFactory9mm.LAMBDA_GREASEGUN_ANIMS` is ported too; the greasegun spec now lists its six OBJ parts, `STOCK` moves the stock on Z (negated, as the original), `HANDLE`/`FLAP` rotate around their original pivots, `TURN` rotates the gun while not aiming, and the chambered `Bullet` part is skipped when the BULLET bus moves it away.
 - `AnimationLoader` is ported from the original Blender-JSON loader (classpath resources instead of the Minecraft resource manager; the original's unpopulated `rotmode` map is kept verbatim). All six original animation files are copied into the port resources.
-- `gun_spas12` and `gun_lag` now read their buses from `spas12.json`/`lag.json` with the original per-animation mapping.
+- `gun_spas12`, `gun_lag`, `gun_am180`, `gun_stg77`, `gun_congolake` and the three flamethrower variants now read their buses from the original JSON files with the original per-animation mappings.
+- `GunAnimator` also starts `RELOAD_CYCLE`/`RELOAD_END` from the reload decider's last animation and `JAMMED` from the jammed state.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come
