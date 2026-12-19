@@ -118,6 +118,27 @@ final class GunAnimator {
             pose.translate(0D, -0.5125D, 0D);
             return true;
         }
+        boolean shredder = key.endsWith(":gun_autoshotgun") || key.endsWith(":gun_autoshotgun_shredder");
+        if (shredder && part.equals("Magazine")) {
+            double[] mag = GunAnimations.getTransformation("MAG", slot, 0, key, now);
+            double[] speen = GunAnimations.getTransformation("SPEEN", slot, 0, key, now);
+            pose.pushPose();
+            pose.translate((float) mag[0], (float) mag[1], (float) mag[2]);
+            pose.translate(0D, -1D, -0.5D);
+            pose.mulPose(Axis.XP.rotationDegrees((float) speen[0]));
+            pose.translate(0D, 1D, 0.5D);
+            return true;
+        }
+        if (shredder && part.equals("Shells")) {
+            double[] mag = GunAnimations.getTransformation("MAG", slot, 0, key, now);
+            double[] cycle = GunAnimations.getTransformation("CYCLE", slot, 0, key, now);
+            pose.pushPose();
+            pose.translate((float) mag[0], (float) mag[1], (float) mag[2]);
+            pose.translate(0D, -1D, -0.5D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) cycle[2]));
+            pose.translate(0D, 1D, 0.5D);
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -203,7 +224,10 @@ final class GunAnimator {
         double[] yeet = GunAnimations.getTransformation("YEET", slot, rail, key, now);
         if (yeet[1] != 0D) pose.translate(0D, (float) yeet[1] * 0.02F, 0D);
         double[] speen = GunAnimations.getTransformation("SPEEN", slot, rail, key, now);
-        if (speen[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) speen[0]));
+        // The shredder animates SPEEN on its magazine, handled in partPose.
+        if (speen[0] != 0D && !key.endsWith(":gun_autoshotgun") && !key.endsWith(":gun_autoshotgun_shredder")) {
+            pose.mulPose(Axis.XP.rotationDegrees((float) speen[0]));
+        }
         double[] turn = GunAnimations.getTransformation("TURN", slot, rail, key, now);
         if (turn[2] != 0D && !ItemGunBase.getIsAiming(stack)) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
         if (hand.reload > 0.001F) {

@@ -21,6 +21,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `gun_spas12`, `gun_lag`, `gun_am180`, `gun_stg77`, `gun_congolake` and the three flamethrower variants now read their buses from the original JSON files with the original per-animation mappings.
 - `GunAnimator` also starts `RELOAD_CYCLE`/`RELOAD_END` from the reload decider's last animation and `JAMMED` from the jammed state.
 - `XFactory12ga.LAMBDA_LIBERATOR_ANIMS` is ported (the original switch body copied verbatim into `liberator(type, ammo)`); `BREAK` rotates the barrel and `LATCH` the latch around their original pivots, and the four shell buses translate `Shell1..4`.
+- `XFactory12ga.LAMBDA_SHREDDER_ANIMS` is ported the same way for `gun_autoshotgun`/`gun_autoshotgun_shredder`; the magazine combines `MAG` with the `SPEEN` pivot rotation and the shell strip uses `MAG` plus the `CYCLE` pivot rotation.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come

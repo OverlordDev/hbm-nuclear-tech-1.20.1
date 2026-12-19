@@ -215,5 +215,20 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void shredderAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_autoshotgun", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("MAG") == null || reload.getBus("LIFT") == null) {
+            helper.fail("shredder reload data changed");
+            return;
+        }
+        BusAnimation inspect = GunAnimationData.forGun("gun_autoshotgun_shredder", GunAnimationData.INSPECT, false, 5);
+        if (inspect == null || inspect.getBus("SPEEN") == null || inspect.getBus("MAG") == null) {
+            helper.fail("shredder inspect data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

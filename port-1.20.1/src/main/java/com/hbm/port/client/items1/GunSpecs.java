@@ -252,10 +252,12 @@ public final class GunSpecs {
                 .fpRotY(180F).otherRotY(180F).tp(5F, 0.5F, -2F, 3F).inv(2.625F, 0.5F, -1.25F, 0F).build());
         put(GunSpec.builder("gun_autoshotgun", w("shredder"), t("shredder"))
                 .aim(-1.2F, -1F, 1.2F, 0F, -0.78125F, 0.5F).fpScale(0.25F)
-                .tp(1.5F, 0F, 0.5F, 4F).inv(1.25F, -1.5F, 0F, 0F).build());
+                .tp(1.5F, 0F, 0.5F, 4F).inv(1.25F, -1.5F, 0F, 0F)
+                .parts("Gun", "Magazine", "Shells").build());
         put(GunSpec.builder("gun_autoshotgun_shredder", w("shredder"), t("shredder_orig"))
                 .aim(-1.2F, -1F, 1.2F, 0F, -0.78125F, 0.5F).fpScale(0.25F)
-                .tp(1.5F, 0F, 0.5F, 4F).inv(1.25F, -1.5F, 0F, 0F).build());
+                .tp(1.5F, 0F, 0.5F, 4F).inv(1.25F, -1.5F, 0F, 0F)
+                .parts("Gun", "Magazine", "Shells").build());
         put(GunSpec.builder("gun_autoshotgun_sexy", w("sexy"), t("sexy_real_no_fake"))
                 .aim(-0.8F, -0.6F, 2.4F, -0.4F, -0.4F, 1.6F).fpScale(0.375F)
                 .tp(1.75F, 1F, 1F, 6F).inv(1.375F, 0F, 0.5F, 0.25F)
