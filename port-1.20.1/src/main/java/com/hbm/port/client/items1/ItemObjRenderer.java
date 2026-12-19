@@ -201,6 +201,7 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
             }
             if (loaded) {
                 String extra = this.spec.loadedPart;
+                boolean extraPosed = this.animator.partPose(extra, stack, pose);
                 if (this.spec.kind == GunSpec.Kind.FATMAN) {
                     var nukeOut = buffer(buffers, fatmanBalefire(stack)
                             ? tex("textures/models/weapons/fatman_balefire.png")
@@ -209,6 +210,7 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 } else {
                     mesh.draw(extra, pose.last(), out, light, overlay, -1);
                 }
+                if (extraPosed) pose.popPose();
             }
         }
 

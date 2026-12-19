@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_fatman")) return fatman(type);
         if (gunId.equals("gun_n_i_4_n_i")) return ni4ni(type, aiming);
         if (gunId.equals("gun_coilgun")) return coilgun(type, aiming);
         if (gunId.equals("gun_tesla_cannon")) return tesla(type, magCount, aiming);
@@ -1083,6 +1084,33 @@ public final class GunAnimationData {
                     .addBus("EQUIP", new BusAnimationSequence().addPos(-360 * 3, 0, 0, 750).hold(100).addPos(0, 0, 0, 750));
             }
 
+            return null;
+    }
+
+    /** {@code LAMBDA_FATMAN_ANIMS}. */
+    private static BusAnimation fatman(String type) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(60, 0, 0, 0).addPos(0, 0, 0, 1000, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE:
+                java.util.Random rand = new java.util.Random();
+                return new BusAnimation()
+                    .addBus("GAUGE", new BusAnimationSequence().addPos(0, 0, 135 + rand.nextInt(136), 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN))
+                    .addBus("PISTON", new BusAnimationSequence().addPos(0, 0, 3, 100, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("NUKE", new BusAnimationSequence().addPos(0, 0, 3, 100, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 0));
+            case RELOAD: return new BusAnimation()
+                    .addBus("LID", new BusAnimationSequence().addPos(0, 0, 0, 250).addPos(0, 0, -45, 250, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, -45, 1200).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("HANDLE", new BusAnimationSequence().addPos(0, 0, -2, 500, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, -2, 1700).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("NUKE", new BusAnimationSequence().addPos(5, -4, 3, 0).addPos(5, -4, 3, 750).addPos(2, 0.5, 3, 500, BusAnimationKeyframe.IType.SIN_UP).addPos(1, 0.5, 3, 100).addPos(0, 0, 3, 100).addPos(0, 0, 3, 750).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("PISTON", new BusAnimationSequence().addPos(0, 0, 3, 0).addPos(0, 0, 3, 2200).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(5, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 450).addPos(3, 0, 0, 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 500).addPos(-10, 0, 0, 375, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 375, BusAnimationKeyframe.IType.SIN_UP));
+            case JAMMED: return new BusAnimation()
+                    .addBus("HANDLE", new BusAnimationSequence().addPos(0, 0, 0, 750).addPos(0, 0, -2, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, -2, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(0, 0, 0, 500).addPos(-15, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(-15, 0, 0, 1000).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL));
+            case INSPECT: return new BusAnimation()
+                    .addBus("HANDLE", new BusAnimationSequence().addPos(0, 0, 0, 250).addPos(0, 0, -2, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, -2, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(-15, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(-15, 0, 0, 1000).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL));
+            }
             return null;
     }
 

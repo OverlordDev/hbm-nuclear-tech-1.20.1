@@ -424,6 +424,39 @@ final class GunAnimator {
             pose.translate(0D, -1.1875D, 0D);
             return true;
         }
+        if (key.endsWith(":gun_fatman")) {
+            if (part.equals("Handle")) {
+                double[] handle = GunAnimations.getTransformation("HANDLE", slot, 0, key, now);
+                if (handle[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0D, (float) handle[2]);
+                return true;
+            }
+            if (part.equals("Gauge")) {
+                double[] gauge = GunAnimations.getTransformation("GAUGE", slot, 0, key, now);
+                return pivotRotate(pose, Axis.ZP, (float) gauge[2], 0.4375D, -0.875D, 0D);
+            }
+            if (part.equals("Lid")) {
+                double[] lid = GunAnimations.getTransformation("LID", slot, 0, key, now);
+                return pivotRotate(pose, Axis.ZP, (float) lid[2], 0.25D, 0.125D, 0D);
+            }
+            if (part.equals("Piston")) {
+                double[] piston = GunAnimations.getTransformation("PISTON", slot, 0, key, now);
+                float z = (float) piston[2];
+                if (magazineCount(stack) <= 0 && z == 0F) z = 3F;
+                if (z == 0F) return false;
+                pose.pushPose();
+                pose.translate(0D, 0D, z);
+                return true;
+            }
+            if (part.equals("MiniNuke")) {
+                double[] nuke = GunAnimations.getTransformation("NUKE", slot, 0, key, now);
+                if (nuke[0] == 0D && nuke[1] == 0D && nuke[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate((float) nuke[0], (float) nuke[1], (float) nuke[2]);
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);

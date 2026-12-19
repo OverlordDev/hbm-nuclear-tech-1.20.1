@@ -501,5 +501,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void fatmanAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_fatman", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("LID") == null || reload.getBus("HANDLE") == null
+                || reload.getBus("NUKE") == null || reload.getBus("PISTON") == null) {
+            helper.fail("fatman reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_fatman", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("GAUGE") == null || cycle.getBus("NUKE") == null) {
+            helper.fail("fatman cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
