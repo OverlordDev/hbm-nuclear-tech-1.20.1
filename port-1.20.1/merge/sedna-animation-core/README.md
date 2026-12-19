@@ -16,7 +16,8 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `GunAnimationData` carries the ported `XFactory762mm.LAMBDA_MINIGUN_ANIMS` buses for the minigun family (EQUIP, CYCLE, CYCLE_DRY, RELOAD, INSPECT), and `GunAnimator` starts them on the matching state transitions, applies EQUIP/RECOIL to the gun and ROTATE to the `Barrels` part.
 - The same layer now carries `XFactory762mm.LAMBDA_MAS36_ANIMS` (EQUIP, CYCLE, CYCLE_DRY, RELOAD, JAMMED, INSPECT, including the magazine-aware BULLET bus) and applies `STOCK`, `BOLT_TURN`, `BOLT_PULL` and `LIFT` to the MAS36 model parts.
 - `XFactory9mm.LAMBDA_UZI_ANIMS` is ported for `gun_uzi`/`gun_uzi_akimbo` (EQUIP, CYCLE, CYCLE_DRY, RELOAD, JAMMED, INSPECT), with the generic bus-to-part map covering `MAG`, `SLIDE`, `STOCKFRONT`, `STOCKBACK`, `CLIP`, `BULLET` and `BULLETS`, plus `YEET`/`SPEEN` on the whole gun.
-- `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence and the UZI magazine bus.
+- `XFactory9mm.LAMBDA_GREASEGUN_ANIMS` is ported too; the greasegun spec now lists its six OBJ parts, `STOCK` moves the stock on Z (negated, as the original), `HANDLE`/`FLAP` rotate around their original pivots, `TURN` rotates the gun while not aiming, and the chambered `Bullet` part is skipped when the BULLET bus moves it away.
+- `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus and the greasegun flap bus.
 
 ## Still to come
 

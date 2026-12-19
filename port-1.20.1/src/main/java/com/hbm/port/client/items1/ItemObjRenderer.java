@@ -182,6 +182,7 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 if (left && this.spec.mirrorBase != null && part.equals(this.spec.mirrorBase)) {
                     name = this.spec.mirrorPart;
                 }
+                if (this.animator.hidesPart(name, stack)) continue;
                 if (this.spec.kind == GunSpec.Kind.FATMAN && part.equals("Piston") && !loaded) {
                     pose.pushPose();
                     pose.translate(0D, 0D, 3D);

@@ -91,7 +91,26 @@ final class GunAnimator {
             double[] stock = GunAnimations.getTransformation("STOCK", slot, 0, key, now);
             if (stock[0] == 0D && stock[1] == 0D && stock[2] == 0D) return false;
             pose.pushPose();
-            pose.translate((float) stock[0], (float) stock[1], (float) stock[2]);
+            if (key.endsWith(":gun_greasegun")) pose.translate(0D, 0D, (float) -stock[2]);
+            else pose.translate((float) stock[0], (float) stock[1], (float) stock[2]);
+            return true;
+        }
+        if (part.equals("Handle")) {
+            double[] handle = GunAnimations.getTransformation("HANDLE", slot, 0, key, now);
+            if (handle[0] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0D, -1.4375D, -0.125D);
+            pose.mulPose(Axis.XP.rotationDegrees((float) handle[0]));
+            pose.translate(0D, 1.4375D, 0.125D);
+            return true;
+        }
+        if (part.equals("Flap")) {
+            double[] flap = GunAnimations.getTransformation("FLAP", slot, 0, key, now);
+            if (flap[2] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0D, 0.53125D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) flap[2]));
+            pose.translate(0D, -0.5125D, 0D);
             return true;
         }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
@@ -155,12 +174,24 @@ final class GunAnimator {
         if (yeet[1] != 0D) pose.translate(0D, (float) yeet[1] * 0.02F, 0D);
         double[] speen = GunAnimations.getTransformation("SPEEN", slot, rail, key, now);
         if (speen[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) speen[0]));
+        double[] turn = GunAnimations.getTransformation("TURN", slot, rail, key, now);
+        if (turn[2] != 0D && !ItemGunBase.getIsAiming(stack)) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
         if (hand.reload > 0.001F) {
             float r = hand.reload;
             pose.translate((left ? 0.05F : -0.05F) * r, -0.16F * r, 0F);
             pose.mulPose(Axis.XP.rotationDegrees(-22F * r));
             pose.mulPose(Axis.ZP.rotationDegrees((left ? -28F : 28F) * r));
         }
+    }
+
+    /** Parts the original conditionally skips, e.g. the chambered bullet when the bus moves it away. */
+    boolean hidesPart(String part, ItemStack stack) {
+        if (!part.equals("Bullet")) return false;
+        long now = Util.getMillis();
+        int slot = net.minecraft.client.Minecraft.getInstance().player == null ? 0
+                : net.minecraft.client.Minecraft.getInstance().player.getInventory().selected;
+        String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+        return GunAnimations.getTransformation("BULLET", slot, 0, key, now)[0] == 1D;
     }
 
     /** Rounds left in the first receiver, used by the magazine-aware bullet buses. */

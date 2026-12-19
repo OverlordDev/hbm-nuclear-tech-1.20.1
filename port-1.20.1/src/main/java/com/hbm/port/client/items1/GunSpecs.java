@@ -68,7 +68,8 @@ public final class GunSpecs {
                 .parts("Gun", "Lever", "Stock", "Barrel").build());
         put(GunSpec.builder("gun_greasegun", w("greasegun"), t("greasegun"))
                 .aim(-1.2F, -0.8F, 1.4F, 0F, -0.328125F, 1.125F).fpScale(0.375F)
-                .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 2F, 0F).build());
+                .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 2F, 0F)
+                .parts("Gun", "Stock", "Magazine", "Handle", "Flap", "Bullet").build());
         put(GunSpec.builder("gun_lag", w("mike_hawk"), t("lag"))
                 .aim(-1.2F, -0.8F, 1.2F, 0F, -0.421875F, 0.5F).fpScale(0.25F).fpRotY(90F)
                 .tp(1F, 0F, 1F, 1F).inv(1.5F, 2.5F, 1F, 0F)

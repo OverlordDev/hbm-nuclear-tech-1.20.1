@@ -148,5 +148,26 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void greasegunAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_greasegun", GunAnimationData.RELOAD, false, 0);
+        if (reload == null || reload.getBus("MAG") == null || reload.getBus("HANDLE") == null
+                || reload.getBus("TURN") == null || reload.getBus("BULLET") == null) {
+            helper.fail("greasegun reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_greasegun", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("FLAP") == null || cycle.getBus("RECOIL") == null) {
+            helper.fail("greasegun cycle data changed");
+            return;
+        }
+        double[] flap = cycle.getTimedTransformation("FLAP", 150);
+        if (flap == null || Math.abs(flap[2] - 5D) > 1.0E-6D) {
+            helper.fail("The greasegun flap bus changed: " + (flap == null ? "null" : flap[2]));
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
