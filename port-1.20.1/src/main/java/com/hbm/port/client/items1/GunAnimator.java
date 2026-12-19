@@ -663,7 +663,9 @@ final class GunAnimator {
             pose.translate(0D, 0D, (float) pull[2]);
             return true;
         }
-        return false;
+        // Last resort: a bus with exactly the part's name, applied like the original
+        // HbmAnimations.applyRelevantTransformation (rotMode included).
+        return applyBus(pose, part, slot, 0, key, now);
     }
 
     /**
@@ -835,6 +837,29 @@ final class GunAnimator {
             Axis axis = fallbackAxis == 0 ? Axis.XP : fallbackAxis == 1 ? Axis.YP : Axis.ZP;
             pose.mulPose(axis.rotationDegrees((float) (transform[0] * sign)));
         }
+    }
+
+    /**
+     * The port of {@code HbmAnimations.applyRelevantTransformation}: translation, rotation in
+     * the bus' rotMode order, pivot offset and scale. Returns true when it pushed a pose.
+     */
+    private static boolean applyBus(PoseStack pose, String bus, int slot, int rail, String key, long now) {
+        double[] t = GunAnimations.getTransformation(bus, slot, rail, key, now);
+        boolean moved = false;
+        for (int i = 0; i < 9; i++) {
+            if (t[i] != (i >= 6 ? 1D : 0D)) { moved = true; break; }
+        }
+        if (!moved) return false;
+        pose.pushPose();
+        pose.translate(t[0], t[1], t[2]);
+        for (int axis : new int[]{(int) t[12], (int) t[13], (int) t[14]}) {
+            float degrees = (float) t[3 + axis];
+            if (degrees == 0F) continue;
+            pose.mulPose((axis == 0 ? Axis.XP : axis == 1 ? Axis.YP : Axis.ZP).rotationDegrees(degrees));
+        }
+        pose.translate(-t[9], -t[10], -t[11]);
+        pose.scale((float) t[6], (float) t[7], (float) t[8]);
+        return true;
     }
 
     /** Pushes a translation taken from one bus; returns true when it pushed. */
