@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_pa_melee")) return paMelee(type);
         if (gunId.equals("gun_bolter")) return bolter(type);
         if (gunId.equals("gun_amat")) return amat(type);
         if (gunId.equals("gun_mk108")) return mk108(type, magCount);
@@ -1395,6 +1396,29 @@ public final class GunAnimationData {
             }
 
             return null;
+    }
+
+    /** {@code ArmorNCRPAMelee.playAnim}: the power-armor melee controller. */
+    private static BusAnimation paMelee(String type) {
+        return switch (type) {
+            case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
+                    .setPos(-1, 0, 0).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE -> new BusAnimation()
+                    .addBus("SWINGRIGHT", new BusAnimationSequence()
+                            .addPos(1, 0, 0, 250, BusAnimationKeyframe.IType.SIN_DOWN)
+                            .addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("SWINGLEFT", new BusAnimationSequence().addPos(0, 0, 0, 500)
+                            .addPos(1, 0, 0, 250, BusAnimationKeyframe.IType.SIN_DOWN)
+                            .addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL));
+            case ALT_CYCLE -> new BusAnimation()
+                    .addBus("SWEEPTURN", new BusAnimationSequence()
+                            .addPos(1, 0, 0, 100, BusAnimationKeyframe.IType.LINEAR).hold(350)
+                            .addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.LINEAR))
+                    .addBus("SWEEPCUT", new BusAnimationSequence().hold(100)
+                            .addPos(1, 0, 0, 250, BusAnimationKeyframe.IType.SIN_DOWN).hold(100)
+                            .addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL));
+            default -> null;
+        };
     }
 
     public static boolean isMinigun(String gunId) {

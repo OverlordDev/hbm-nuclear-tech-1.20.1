@@ -699,5 +699,19 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void paMeleeAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation equip = GunAnimationData.forGun("gun_pa_melee", GunAnimationData.EQUIP, false, 5);
+        BusAnimation cycle = GunAnimationData.forGun("gun_pa_melee", GunAnimationData.CYCLE, false, 5);
+        BusAnimation alt = GunAnimationData.forGun("gun_pa_melee", GunAnimationData.ALT_CYCLE, false, 5);
+        if (equip == null || equip.getBus("EQUIP") == null
+                || cycle == null || cycle.getBus("SWINGRIGHT") == null || cycle.getBus("SWINGLEFT") == null
+                || alt == null || alt.getBus("SWEEPTURN") == null || alt.getBus("SWEEPCUT") == null) {
+            helper.fail("PA melee animation data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

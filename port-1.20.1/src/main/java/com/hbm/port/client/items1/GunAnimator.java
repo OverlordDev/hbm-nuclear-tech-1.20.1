@@ -586,6 +586,28 @@ final class GunAnimator {
         if (key.endsWith(":gun_bolter") && part.equals("Mag")) {
             return translatedPose(pose, "MAG", slot, key, now);
         }
+        if (key.endsWith(":gun_pa_melee") && (part.equals("Leftarm") || part.equals("RightArm"))) {
+            double equip = GunAnimations.getTransformation("EQUIP", slot, 0, key, now)[0];
+            double swingRight = GunAnimations.getTransformation("SWINGRIGHT", slot, 0, key, now)[0];
+            double swingLeft = GunAnimations.getTransformation("SWINGLEFT", slot, 0, key, now)[0];
+            double sweepTurn = GunAnimations.getTransformation("SWEEPTURN", slot, 0, key, now)[0];
+            double sweepCut = GunAnimations.getTransformation("SWEEPCUT", slot, 0, key, now)[0];
+            double forwardTilt = 60D - 60D * equip;
+            boolean left = part.equals("Leftarm");
+            double swing = left ? swingLeft : swingRight;
+            double other = left ? swingRight : swingLeft;
+            double side = left ? 1D : -1D;
+            pose.pushPose();
+            pose.translate(side * 14D * swing + 4D * sweepTurn * (left ? -1D : 1D),
+                    6D * sweepCut, 2D * swing + 8D * sweepCut);
+            pose.mulPose(Axis.XP.rotationDegrees((float) (forwardTilt + other * 40D - 60D * sweepCut)));
+            pose.translate(side * 3D, 0D, 0D);
+            pose.translate(side * 6D, 8D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) (side * 90D * swing)));
+            pose.mulPose(Axis.YP.rotationDegrees((float) (side * 60D + side * 30D * swing - side * 90D * sweepTurn)));
+            pose.translate(side * -6D, -8D, 0D);
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);

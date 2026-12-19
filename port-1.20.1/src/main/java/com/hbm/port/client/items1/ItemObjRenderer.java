@@ -166,14 +166,18 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 return;
             }
             if (this.spec.kind == GunSpec.Kind.PA_MELEE && this.spec.parts.length == 2) {
+                boolean posed = this.animator.partPose(this.spec.parts[0], stack, pose);
                 mesh.draw(this.spec.parts[0], pose.last(), out, light, overlay, -1);
+                if (posed) pose.popPose();
                 pose.pushPose();
                 if (this.paInventory) {
                     pose.translate(7D, 1D, -1D);
                 } else {
                     pose.translate(4D, 0D, 0D);
                 }
+                posed = this.animator.partPose(this.spec.parts[1], stack, pose);
                 mesh.draw(this.spec.parts[1], pose.last(), out, light, overlay, -1);
+                if (posed) pose.popPose();
                 pose.popPose();
                 return;
             }
