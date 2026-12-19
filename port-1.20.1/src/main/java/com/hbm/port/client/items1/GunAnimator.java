@@ -8,6 +8,7 @@ import com.hbm.port.client.anim.GunAnimationData;
 import com.hbm.port.client.anim.GunAnimations;
 import com.hbm.port.weapon.GunPartAnimation;
 import com.hbm.port.weapon.ItemGunBase;
+import com.hbm.port.weapon.Receiver;
 import com.hbm.port.weapon.ItemGunBase.GunAnimation;
 import com.hbm.port.weapon.ItemGunBase.GunState;
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -54,26 +55,45 @@ final class GunAnimator {
      * this returns true the caller must pop the pose after drawing the part.
      */
     boolean partPose(String part, ItemStack stack, PoseStack pose) {
-        if (!part.equals("Barrels")) return false;
         long now = Util.getMillis();
         int slot = net.minecraft.client.Minecraft.getInstance().player == null ? 0
                 : net.minecraft.client.Minecraft.getInstance().player.getInventory().selected;
         String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-        double[] rotate = GunAnimations.getTransformation("ROTATE", slot, 0, key, now);
-        float angle;
-        if (rotate[2] != 0D) {
-            angle = (float) rotate[2];
-        } else {
-            // Guns without a ported ROTATE bus keep the simple continuous spin while firing.
-            float delta = Math.min((now - spinAt) / 1000F, 0.1F);
-            spinAt = now;
-            boolean firing = ItemGunBase.getState(stack, 0) == GunState.COOLDOWN;
-            barrelAngle = GunPartAnimation.advanceSpin(barrelAngle, firing, delta);
-            angle = barrelAngle;
+
+        if (part.equals("Barrels")) {
+            double[] rotate = GunAnimations.getTransformation("ROTATE", slot, 0, key, now);
+            float angle;
+            if (rotate[2] != 0D) {
+                angle = (float) rotate[2];
+            } else {
+                // Guns without a ported ROTATE bus keep the simple continuous spin while firing.
+                float delta = Math.min((now - spinAt) / 1000F, 0.1F);
+                spinAt = now;
+                boolean firing = ItemGunBase.getState(stack, 0) == GunState.COOLDOWN;
+                barrelAngle = GunPartAnimation.advanceSpin(barrelAngle, firing, delta);
+                angle = barrelAngle;
+            }
+            pose.pushPose();
+            pose.mulPose(Axis.ZP.rotationDegrees(angle));
+            return true;
         }
-        pose.pushPose();
-        pose.mulPose(Axis.ZP.rotationDegrees(angle));
-        return true;
+        if (part.equals("Stock")) {
+            double[] stock = GunAnimations.getTransformation("STOCK", slot, 0, key, now);
+            if (stock[0] == 0D && stock[1] == 0D && stock[2] == 0D) return false;
+            pose.pushPose();
+            pose.translate((float) stock[0], (float) stock[1], (float) stock[2]);
+            return true;
+        }
+        if (part.equals("Bolt")) {
+            double[] turn = GunAnimations.getTransformation("BOLT_TURN", slot, 0, key, now);
+            double[] pull = GunAnimations.getTransformation("BOLT_PULL", slot, 0, key, now);
+            if (turn[2] == 0D && pull[2] == 0D) return false;
+            pose.pushPose();
+            pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
+            pose.translate(0D, 0D, (float) pull[2]);
+            return true;
+        }
+        return false;
     }
 
     void apply(ItemStack stack, PoseStack pose, boolean left) {
@@ -111,6 +131,8 @@ final class GunAnimator {
                 (float) recoil[2] * 0.09F * scale);
         double[] equip = GunAnimations.getTransformation("EQUIP", slot, rail, key, now);
         if (equip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) equip[0]));
+        double[] lift = GunAnimations.getTransformation("LIFT", slot, rail, key, now);
+        if (lift[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) lift[0]));
         if (hand.reload > 0.001F) {
             float r = hand.reload;
             pose.translate((left ? 0.05F : -0.05F) * r, -0.16F * r, 0F);
@@ -119,10 +141,20 @@ final class GunAnimator {
         }
     }
 
+    /** Rounds left in the first receiver, used by the magazine-aware bullet buses. */
+    private static int magazineCount(ItemStack stack) {
+        if (!(stack.getItem() instanceof ItemGunBase gun)) return 0;
+        net.minecraft.world.entity.player.Player player = net.minecraft.client.Minecraft.getInstance().player;
+        Receiver[] receivers = gun.getConfig(stack, 0).getReceivers(stack);
+        if (player == null || receivers.length == 0) return 0;
+        return receivers[0].getMagazine(stack).getAmount(stack, player.getInventory());
+    }
+
     /** Starts the original animation for this gun, or the generic recoil for a plain cycle. */
     private static void start(int slot, int rail, String key, String path, String type, ItemStack stack) {
         long now = Util.getMillis();
-        BusAnimation animation = GunAnimationData.forGun(path, type, ItemGunBase.getIsAiming(stack));
+        BusAnimation animation = GunAnimationData.forGun(path, type, ItemGunBase.getIsAiming(stack),
+                magazineCount(stack));
         if (animation != null) GunAnimations.start(slot, rail, key, animation, false, now);
         else if (type.equals(GunAnimationData.CYCLE)) GunAnimations.start(slot, rail, key, RECOIL, false, now);
     }

@@ -105,11 +105,17 @@ public final class AnimationBusGameTests {
 
     @GameTest(template = "empty")
     public static void minigunAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
-        BusAnimation cycle = GunAnimationData.forGun("gun_minigun", GunAnimationData.CYCLE, false);
+        BusAnimation cycle = GunAnimationData.forGun("gun_minigun", GunAnimationData.CYCLE, false, 30);
         if (cycle == null || cycle.getBus("ROTATE") == null || cycle.getBus("RECOIL") == null
-                || GunAnimationData.forGun("gun_uzi", GunAnimationData.CYCLE, false) != null
-                || GunAnimationData.forGun("gun_minigun", "UNKNOWN", false) != null) {
+                || GunAnimationData.forGun("gun_uzi", GunAnimationData.CYCLE, false, 10) != null
+                || GunAnimationData.forGun("gun_minigun", "UNKNOWN", false, 30) != null) {
             helper.fail("minigun animation data changed");
+            return;
+        }
+        BusAnimation mas36 = GunAnimationData.forGun("gun_mas36", GunAnimationData.CYCLE, false, 5);
+        if (mas36 == null || mas36.getBus("BOLT_TURN") == null || mas36.getBus("BOLT_PULL") == null
+                || mas36.getBus("LIFT") == null || mas36.getBus("BULLET") == null) {
+            helper.fail("mas36 animation data changed");
             return;
         }
         // The original defines ROTATE with addPos and the renderer uses the Z position as an angle.
