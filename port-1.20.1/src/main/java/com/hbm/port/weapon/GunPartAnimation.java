@@ -9,6 +9,41 @@ public final class GunPartAnimation {
     /** The minigun barrels spin two full turns per second while the gun is cycling. */
     public static final float BARREL_DEGREES_PER_SECOND = 720F;
 
+    /** Joint angles of the sexy belt, unloaded and loaded, from {@code ItemRenderSexy}. */
+    public static final double[] ANGLES_LOADED = {0, 0, 20, 20, 50, 60, 70};
+    public static final double[] ANGLES_UNLOADED = {0, -10, -50, -60, -60, 0, 0};
+    /** Distance between two shells of the belt in model units. */
+    public static final double SHELL_DISTANCE = 0.4375D;
+
+    /**
+     * The belt chain of {@code ItemRenderSexy}: starting at the original (17/16, -26/16) and
+     * angle 0, each of the seven shells is placed and the joint angle is interpolated between
+     * the unloaded and loaded arrays by {@code reloadProgress}. Returns {x, y, zAngle} per shell.
+     */
+    public static double[][] shellChain(double reloadProgress) {
+        double[][] shells = new double[ANGLES_LOADED.length][3];
+        double x = 0.0625D * 17D;
+        double y = 0.0625D * -26D;
+        double angle = 0D;
+        double vx = 0D;
+        double vy = SHELL_DISTANCE;
+        for (int i = 0; i < shells.length; i++) {
+            shells[i][0] = x;
+            shells[i][1] = y;
+            shells[i][2] = angle - 90D;
+            double delta = ANGLES_UNLOADED[i] + (ANGLES_LOADED[i] - ANGLES_UNLOADED[i]) * reloadProgress;
+            angle += delta;
+            double theta = Math.toRadians(-delta);
+            double nx = vx * Math.cos(theta) - vy * Math.sin(theta);
+            double ny = vx * Math.sin(theta) + vy * Math.cos(theta);
+            vx = nx;
+            vy = ny;
+            x += vx;
+            y += vy;
+        }
+        return shells;
+    }
+
     /** Advances the barrel angle while firing and otherwise keeps it, wrapped to 0..359. */
     public static int advanceSpin(int angle, boolean firing, float deltaSeconds) {
         if (!firing || deltaSeconds <= 0F) return Math.floorMod(angle, 360);

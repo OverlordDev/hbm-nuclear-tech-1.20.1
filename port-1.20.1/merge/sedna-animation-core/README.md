@@ -54,6 +54,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactory75Bolt.LAMBDA_BOLTER_ANIMS` is ported; the magazine translates, the chambered bullet hides when it is seated and the gun tilts during reload and jams.
 - `ArmorNCRPAMelee.playAnim` is ported for `gun_pa_melee` (equip, both arm swings and the sweep), and the two power-armor arm parts are posed with the original transform sequence from the renderer.
 - `Lego.LAMBDA_DEBUG_ANIMS` is ported for `gun_debug`, reusing the heavy-revolver part poses for its cylinder, pivot, hammer and bullet strip.
+- The sexy belt is now procedural like the original: `GunPartAnimation.shellChain` strings seven shells together from the loaded/unloaded angle tables, and `ItemObjRenderer` draws a Belt slot plus a Shell for each segment, interpolated by the reload and cycle buses.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come

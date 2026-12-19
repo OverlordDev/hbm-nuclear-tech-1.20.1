@@ -268,11 +268,11 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_autoshotgun_sexy", w("sexy"), t("sexy_real_no_fake"))
                 .aim(-0.8F, -0.6F, 2.4F, -0.4F, -0.4F, 1.6F).fpScale(0.375F)
                 .tp(1.75F, 1F, 1F, 6F).inv(1.375F, 0F, 0.5F, 0.25F)
-                .parts("Gun", "Barrel", "RecoilSpring", "Hood", "Lever", "LockSpring", "Magazine").build());
+                .parts("Gun", "Barrel", "RecoilSpring", "Hood", "Lever", "LockSpring", "Magazine", "Belt").build());
         put(GunSpec.builder("gun_autoshotgun_heretic", w("sexy"), t("sexy_heretic"))
                 .aim(-0.8F, -0.6F, 2.4F, -0.4F, -0.4F, 1.6F).fpScale(0.375F)
                 .tp(1.75F, 1F, 1F, 6F).inv(1.375F, 0F, 0.5F, 0.25F)
-                .parts("Gun", "Barrel", "RecoilSpring", "Hood", "Lever", "LockSpring", "Magazine").build());
+                .parts("Gun", "Barrel", "RecoilSpring", "Hood", "Lever", "LockSpring", "Magazine", "Belt").build());
         put(GunSpec.builder("gun_minigun_lacunae", w("minigun"), t("minigun_lacunae"))
                 .aim(-1.4F, -1.4F, 2.8F, 0F, -0.78125F, 1F).fpScale(0.375F)
                 .tp(1.75F, 1F, -3.5F, 8F).inv(0.875F, -0.25F, 0.5F, 0F)

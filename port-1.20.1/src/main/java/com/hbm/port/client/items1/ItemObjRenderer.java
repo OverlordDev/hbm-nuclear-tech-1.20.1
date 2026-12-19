@@ -192,6 +192,11 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                     drawTeslaCapacitors(pose, mesh, out, light, overlay, stack);
                     continue;
                 }
+                if (name.equals("Belt") && net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .getKey(stack.getItem()).getPath().equals("gun_autoshotgun_sexy")) {
+                    drawSexyBelt(pose, mesh, out, light, overlay, stack);
+                    continue;
+                }
                 if (this.spec.kind == GunSpec.Kind.FATMAN && part.equals("Piston") && !loaded) {
                     pose.pushPose();
                     pose.translate(0D, 0D, 3D);
@@ -248,6 +253,44 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 }
             }
             pose.popPose();
+        }
+
+        /**
+         * {@code ItemRenderSexy}'s procedural belt: the seven-shell chain, interpolated by the
+         * reload and cycle buses, with one shell slot drawn per segment.
+         */
+        private void drawSexyBelt(PoseStack pose, ClientItemObjMesh mesh, VertexConsumer out,
+                int light, int overlay, ItemStack stack) {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            int slot = mc.player == null ? 0 : mc.player.getInventory().selected;
+            String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            long now = net.minecraft.Util.getMillis();
+            boolean reloading = ItemGunBase.getState(stack, 0) == ItemGunBase.GunState.RELOADING;
+            boolean animating = com.hbm.port.client.anim.GunAnimations.get(slot, 0, key, now) != null;
+            double beltValue = com.hbm.port.client.anim.GunAnimations
+                    .getTransformation("BELT", slot, 0, key, now)[0];
+            double cycleValue = com.hbm.port.client.anim.GunAnimations
+                    .getTransformation("CYCLE", slot, 0, key, now)[0];
+            double reloadProgress = reloading ? beltValue : 1D;
+            double cycleProgress = (!animating || cycleValue == 0D) ? 1D : cycleValue;
+            double[][] shells = com.hbm.port.weapon.GunPartAnimation.shellChain(reloadProgress);
+            int shellAmount = GunAnimator.magazineCount(stack);
+            for (int i = 0; i < shells.length - 1; i++) {
+                double[] previous = shells[i];
+                double[] next = shells[i + 1];
+                double x = net.minecraft.util.Mth.lerp((float) cycleProgress, (float) previous[0], (float) next[0]);
+                double y = net.minecraft.util.Mth.lerp((float) cycleProgress, (float) previous[1], (float) next[1]);
+                double rot = net.minecraft.util.Mth.lerp((float) cycleProgress, (float) previous[2], (float) next[2]);
+                pose.pushPose();
+                pose.translate(x, 0.375D + y, 0D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) rot));
+                pose.translate(0D, -0.375D, 0D);
+                mesh.draw("Belt", pose.last(), out, light, overlay, -1);
+                if (shells.length - i < shellAmount + 2) {
+                    mesh.draw("Shell", pose.last(), out, light, overlay, -1);
+                }
+                pose.popPose();
+            }
         }
 
         private static boolean fatmanBalefire(ItemStack stack) {

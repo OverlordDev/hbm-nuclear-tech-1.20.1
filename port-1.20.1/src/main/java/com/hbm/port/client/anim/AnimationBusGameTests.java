@@ -733,5 +733,32 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void sexyBeltChainMatchesTheOriginalGeometry(GameTestHelper helper) {
+        double[][] loaded = com.hbm.port.weapon.GunPartAnimation.shellChain(1D);
+        double[][] unloaded = com.hbm.port.weapon.GunPartAnimation.shellChain(0D);
+        if (loaded.length != 7
+                || Math.abs(loaded[0][0] - 17D / 16D) > 1.0E-9D
+                || Math.abs(loaded[0][1] + 26D / 16D) > 1.0E-9D
+                || Math.abs(loaded[0][2] + 90D) > 1.0E-9D) {
+            helper.fail("The belt must start at the original position and angle");
+            return;
+        }
+        for (int i = 1; i < loaded.length; i++) {
+            double dx = loaded[i][0] - loaded[i - 1][0];
+            double dy = loaded[i][1] - loaded[i - 1][1];
+            if (Math.abs(Math.sqrt(dx * dx + dy * dy)
+                    - com.hbm.port.weapon.GunPartAnimation.SHELL_DISTANCE) > 1.0E-9D) {
+                helper.fail("Shell " + i + " is not at the original distance");
+                return;
+            }
+        }
+        if (java.util.Arrays.equals(loaded[6], unloaded[6])) {
+            helper.fail("Unloaded and loaded belts must differ");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
