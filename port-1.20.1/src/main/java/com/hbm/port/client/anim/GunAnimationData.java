@@ -18,6 +18,7 @@ public final class GunAnimationData {
     public static final String RELOAD_END = "RELOAD_END";
     public static final String JAMMED = "JAMMED";
     public static final String ALT_CYCLE = "ALT_CYCLE";
+    public static final String SPINUP = "SPINUP";
 
     /** The animation for one gun and animation type, or null when the gun has none. */
     public static BusAnimation forGun(String gunId, String type, boolean aiming, int magCount) {
@@ -25,6 +26,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_uzi") || gunId.equals("gun_uzi_akimbo")) return uzi(type, aiming, magCount);
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
+        if (gunId.equals("gun_tau")) return tau(type);
         if (gunId.equals("gun_tesla_cannon")) return tesla(type, magCount, aiming);
         if (gunId.equals("gun_light_revolver_atlas")) return atlas(type);
         if (gunId.equals("gun_light_revolver_dani")) return dani(type);
@@ -1026,6 +1028,28 @@ public final class GunAnimationData {
             case INSPECT: return new BusAnimation()
                     .addBus("YOMI", new BusAnimationSequence().addPos(8, -4, 0, 0).addPos(4, -1, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN).addPos(4, -1, 0, 1000).addPos(6, -6, 0, 500, BusAnimationKeyframe.IType.SIN_UP))
                     .addBus("SQUEEZE", new BusAnimationSequence().addPos(1, 1, 1, 0).addPos(1, 1, 1, 750).addPos(1, 1, 0.5, 125).addPos(1, 1, 1, 125));
+            }
+
+            return null;
+    }
+
+    /** {@code LAMBDA_TAU_ANIMS}. */
+    private static BusAnimation tau(String type) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(45, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL));
+            case CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(0, 0, -0.5, 50).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("ROTATE", new BusAnimationSequence().addPos(0, 0, -5, 50, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 5, 100, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP));
+            case ALT_CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(0, 0, -3, 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("ROTATE", new BusAnimationSequence().addPos(0, 0, -5, 50, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 5, 100, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP));
+            case CYCLE_DRY: return new BusAnimation();
+            case INSPECT: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(2, 0, 0, 150, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("ROTATE", new BusAnimationSequence().addPos(0, 0, -360 * 3, 500 * 3, BusAnimationKeyframe.IType.SIN_DOWN));
+            case SPINUP: return new BusAnimation()
+                    .addBus("ROTATE", new BusAnimationSequence().addPos(0, 0, 360 * 6, 3000, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 0).addPos(0, 0, 360 * 40, 500 * 20));
             }
 
             return null;

@@ -406,6 +406,15 @@ final class GunAnimator {
             pose.translate(0D, 1.625D, 0D);
             return true;
         }
+        if (key.endsWith(":gun_tau") && part.equals("Rotor")) {
+            double[] rotate = GunAnimations.getTransformation("ROTATE", slot, 0, key, now);
+            if (rotate[2] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0D, -0.25D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) rotate[2]));
+            pose.translate(0D, 0.25D, 0D);
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);

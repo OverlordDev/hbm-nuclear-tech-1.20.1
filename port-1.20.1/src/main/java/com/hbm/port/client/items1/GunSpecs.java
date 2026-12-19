@@ -138,7 +138,8 @@ public final class GunSpecs {
                 .tp(2.5F, 0F, -0.75F, 1.25F).inv(2.75F, -0.25F, -0.5F, 0F).build());
         put(GunSpec.builder("gun_tau", w("tau"), t("tau"))
                 .aim(-1.4F, -1.4F, 2.8F, -1.4F, -1.4F, 2.8F).fpScale(0.75F)
-                .tp(2.5F, 0F, 1F, 2F).inv(2F, -0.25F, 0.5F, 0F).build());
+                .tp(2.5F, 0F, 1F, 2F).inv(2F, -0.25F, 0.5F, 0F)
+                .parts("Body", "Rotor").build());
         put(GunSpec.builder("gun_coilgun", w("coilgun"), t("coilgun"))
                 .aim(-1F, -1.2F, 2F, 0F, -0.9375F, 1F).fpScale(0.75F).fpRotY(-90F)
                 .tp(3F, 0F, 0.25F, 1.25F).inv(4F, -0.25F, -0.25F, 0F).build());

@@ -460,5 +460,20 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void tauAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation cycle = GunAnimationData.forGun("gun_tau", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("ROTATE") == null || cycle.getBus("RECOIL") == null) {
+            helper.fail("tau cycle data changed");
+            return;
+        }
+        BusAnimation spinup = GunAnimationData.forGun("gun_tau", GunAnimationData.SPINUP, false, 5);
+        if (spinup == null || spinup.getBus("ROTATE") == null) {
+            helper.fail("tau spin-up data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
