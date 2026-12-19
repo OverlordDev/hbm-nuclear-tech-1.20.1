@@ -1,0 +1,14 @@
+# Sedna animation bus core
+
+First part of the full Sedna animation port: the keyframe bus itself, copied from `com.hbm.render.anim` into `com.hbm.port.client.anim` with the package adapted and the `ClientConfig.GUN_ANIMATION_SPEED` factor fixed at 1.0 (the port has no equivalent config yet).
+
+## Ported
+
+- `BusAnimationKeyframe`: every interpolation type and easing curve from the original (constant, linear, the sine variants, Blender bezier solving, and the back/bounce/circ/cubic/elastic/expo/quad/quart/quint/sine easing functions).
+- `BusAnimationSequence`: per-dimension keyframe lists, `addPos`/`addRot`/`hold`/`holdUntil`, time multiplication and `getTransformation(millis)`, which evaluates the 9 transform dimensions plus offset and rotation order.
+- `BusAnimation`: named buses, total duration and `getTimedTransformation`.
+- `AnimationBusGameTests`: linear interpolation and last-frame hold, default scale, the original CONSTANT semantics (a constant keyframe holds during the following segment), SIN_FULL quarter-time easing, and named bus lookup/duration.
+
+## Still to come
+
+The original animation data lives across the `XFactory*` weapon classes and is consumed by about forty `ItemRender*` renderer classes with bespoke part transforms. Hooking the ported bus into `ItemGunBase` state changes and porting those per-gun definitions and transforms is the next stage; the ported core is what they will run on.
