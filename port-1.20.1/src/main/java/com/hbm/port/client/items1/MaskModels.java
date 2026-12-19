@@ -105,10 +105,10 @@ public final class MaskModels {
         PartDefinition root = mesh.getRoot();
         root.addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.offset(0F, 0F, 0F));
         root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.offset(0F, 0F, 0F));
-        root.addOrReplaceChild("rightArm", CubeListBuilder.create(), PartPose.offset(-5F, 2F, 0F));
-        root.addOrReplaceChild("leftArm", CubeListBuilder.create(), PartPose.offset(5F, 2F, 0F));
-        root.addOrReplaceChild("rightLeg", CubeListBuilder.create(), PartPose.offset(-1.9F, 12F, 0F));
-        root.addOrReplaceChild("leftLeg", CubeListBuilder.create(), PartPose.offset(1.9F, 12F, 0F));
+        root.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5F, 2F, 0F));
+        root.addOrReplaceChild("left_arm", CubeListBuilder.create(), PartPose.offset(5F, 2F, 0F));
+        root.addOrReplaceChild("right_leg", CubeListBuilder.create(), PartPose.offset(-1.9F, 12F, 0F));
+        root.addOrReplaceChild("left_leg", CubeListBuilder.create(), PartPose.offset(1.9F, 12F, 0F));
         return LayerDefinition.create(mesh, width, height);
     }
 }
