@@ -712,9 +712,20 @@ final class GunAnimator {
         pose.translate((float) recoil[0] * modelScale * scale, (float) recoil[1] * modelScale * scale,
                 (float) recoil[2] * modelScale * scale);
         double[] equip = GunAnimations.getTransformation("EQUIP", slot, rail, key, now);
-        if (equip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) equip[0]));
+        if (equip[0] != 0D) {
+            // The original renderers rotate EQUIP around their own model-space pivot.
+            double[] pivot = com.hbm.port.weapon.GunPartAnimation.equipPivot(path);
+            pose.translate(pivot[0] * modelScale, pivot[1] * modelScale, pivot[2] * modelScale);
+            applyRotation(pose, equip);
+            pose.translate(-pivot[0] * modelScale, -pivot[1] * modelScale, -pivot[2] * modelScale);
+        }
         double[] lift = GunAnimations.getTransformation("LIFT", slot, rail, key, now);
-        if (lift[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) lift[0]));
+        if (lift[0] != 0D) {
+            double[] pivot = com.hbm.port.weapon.GunPartAnimation.liftPivot(path);
+            pose.translate(pivot[0] * modelScale, pivot[1] * modelScale, pivot[2] * modelScale);
+            applyRotation(pose, lift);
+            pose.translate(-pivot[0] * modelScale, -pivot[1] * modelScale, -pivot[2] * modelScale);
+        }
         if (key.endsWith(":gun_bolter")) {
             double[] tilt = GunAnimations.getTransformation("TILT", slot, rail, key, now);
             if (tilt[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) tilt[0]));
@@ -805,6 +816,23 @@ final class GunAnimator {
             return loader[0] == 0D && loader[1] == 0D && loader[2] == 0D;
         }
         return false;
+    }
+
+    /**
+     * Applies the rotation of one bus. When the bus carries real rotation channels they are
+     * applied in the bus' rotMode order; otherwise the 1.7.10 habit of storing the angle in the
+     * position channels and reading a fixed axis is kept (X for EQUIP/LIFT).
+     */
+    private static void applyRotation(PoseStack pose, double[] transform) {
+        if (transform[3] != 0D || transform[4] != 0D || transform[5] != 0D) {
+            for (int axis : new int[]{(int) transform[12], (int) transform[13], (int) transform[14]}) {
+                float degrees = (float) transform[3 + axis];
+                if (degrees == 0F) continue;
+                pose.mulPose((axis == 0 ? Axis.XP : axis == 1 ? Axis.YP : Axis.ZP).rotationDegrees(degrees));
+            }
+        } else if (transform[0] != 0D) {
+            pose.mulPose(Axis.XP.rotationDegrees((float) transform[0]));
+        }
     }
 
     /** Pushes a translation taken from one bus; returns true when it pushed. */

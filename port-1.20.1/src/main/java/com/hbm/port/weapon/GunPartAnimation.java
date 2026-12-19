@@ -44,6 +44,22 @@ public final class GunPartAnimation {
         return shells;
     }
 
+    /**
+     * Model-space pivot of the EQUIP rotation, copied from the original first-person renderers:
+     * the minigun uses (0, 3, -6) and the carbine (0, -1, -2). Guns not reviewed yet use the origin.
+     */
+    public static double[] equipPivot(String gunPath) {
+        if (gunPath.startsWith("gun_minigun")) return new double[]{0, 3, -6};
+        if (gunPath.equals("gun_carbine")) return new double[]{0, -1, -2};
+        return new double[]{0, 0, 0};
+    }
+
+    /** Model-space pivot of the LIFT rotation; the carbine renderer uses (0, 0, -2). */
+    public static double[] liftPivot(String gunPath) {
+        if (gunPath.equals("gun_carbine")) return new double[]{0, 0, -2};
+        return new double[]{0, 0, 0};
+    }
+
     /** Advances the barrel angle while firing and otherwise keeps it, wrapped to 0..359. */
     public static int advanceSpin(int angle, boolean firing, float deltaSeconds) {
         if (!firing || deltaSeconds <= 0F) return Math.floorMod(angle, 360);

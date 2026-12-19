@@ -146,6 +146,20 @@ public class ClientItems1GameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty", batch = "clientitems1")
+    public static void equipPivotsMatchTheOriginalRenderers(GameTestHelper helper) {
+        if (!java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.equipPivot("gun_minigun"), new double[]{0, 3, -6})
+                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.equipPivot("gun_minigun_hell"), new double[]{0, 3, -6})
+                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.equipPivot("gun_carbine"), new double[]{0, -1, -2})
+                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.equipPivot("gun_uzi"), new double[]{0, 0, 0})
+                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.liftPivot("gun_carbine"), new double[]{0, 0, -2})
+                || !java.util.Arrays.equals(com.hbm.port.weapon.GunPartAnimation.liftPivot("gun_uzi"), new double[]{0, 0, 0})) {
+            helper.fail("equip pivots changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private static String hex(byte[] bytes) {
         StringBuilder out = new StringBuilder();
         for (byte b : bytes) out.append(String.format("%02x", b));
