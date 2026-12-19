@@ -224,6 +224,10 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_hangman") && part.equals("Lid")) {
+            double[] lid = GunAnimations.getTransformation("LID", slot, 0, key, now);
+            return pivotRotate(pose, Axis.ZP, (float) lid[2], -2.1875D, -1.75D, 0D);
+        }
         boolean doubleBarrel = key.endsWith(":gun_double_barrel") || key.endsWith(":gun_double_barrel_sacred_dragon");
         if (doubleBarrel && part.equals("Buckle")) {
             double[] buckle = GunAnimations.getTransformation("BUCKLE", slot, 0, key, now);
@@ -423,7 +427,11 @@ final class GunAnimator {
             pose.mulPose(Axis.XP.rotationDegrees((float) speen[0]));
         }
         double[] turn = GunAnimations.getTransformation("TURN", slot, rail, key, now);
-        if (turn[2] != 0D && !ItemGunBase.getIsAiming(stack)) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
+        if (!ItemGunBase.getIsAiming(stack)) {
+            // Different renderers rotate around Z (Henry, greasegun) or Y (double barrel, hangman).
+            if (turn[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
+            if (turn[1] != 0D) pose.mulPose(Axis.YP.rotationDegrees((float) turn[1]));
+        }
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
         double[] roll = GunAnimations.getTransformation("ROLL", slot, rail, key, now);
@@ -442,12 +450,13 @@ final class GunAnimator {
 
     /** Parts the original conditionally skips, e.g. the chambered bullet when the bus moves it away. */
     boolean hidesPart(String part, ItemStack stack) {
-        if (!part.equals("Bullet")) return false;
+        String bus = part.equals("Bullet") ? "BULLET" : part.equals("Bullets") ? "BULLETS" : null;
+        if (bus == null) return false;
         long now = Util.getMillis();
         int slot = net.minecraft.client.Minecraft.getInstance().player == null ? 0
                 : net.minecraft.client.Minecraft.getInstance().player.getInventory().selected;
         String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-        return GunAnimations.getTransformation("BULLET", slot, 0, key, now)[0] == 1D;
+        return GunAnimations.getTransformation(bus, slot, 0, key, now)[0] == 1D;
     }
 
     /** Pushes a pose rotated around a model-space pivot; returns true when it pushed. */

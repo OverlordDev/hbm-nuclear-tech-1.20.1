@@ -277,7 +277,8 @@ public final class GunSpecs {
                 .parts("Gun", "Grip", "Barrels").build());
         put(GunSpec.builder("gun_hangman", w("hangman"), t("hangman"))
                 .aim(-1.2F, -0.7F, 1.4F, 0F, -0.1875F, 1.25F).fpScale(0.125F)
-                .tp(0.5F, 0F, 4.25F, 11F).inv(0.375F, -0.5F, 2.5F, 0F).build());
+                .tp(0.5F, 0F, 4.25F, 11F).inv(0.375F, -0.5F, 2.5F, 0F)
+                .parts("Rifle", "Internals", "Lid", "Magazine", "Bullets").build());
         put(GunSpec.builder("gun_aberrator", w("aberrator"), t("aberrator"))
                 .fpZ(1F).aim(-0.8F, -1F, 1F, 0F, -0.65625F, 0.125F).fpScale(0.25F)
                 .tp(1.5F, 0F, -1F, 4F).tpTranslateFirst().inv(2.5F, -0.5F, -1F, 0F)

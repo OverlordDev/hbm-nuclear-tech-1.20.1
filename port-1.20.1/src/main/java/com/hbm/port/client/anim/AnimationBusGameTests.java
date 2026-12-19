@@ -360,5 +360,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void hangmanAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_hangman", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("LID") == null || reload.getBus("MAG") == null
+                || reload.getBus("BULLETS") == null || reload.getBus("ROLL") == null) {
+            helper.fail("hangman reload data changed");
+            return;
+        }
+        BusAnimation inspect = GunAnimationData.forGun("gun_hangman", GunAnimationData.INSPECT, false, 5);
+        if (inspect == null || inspect.getBus("SMACK") == null || inspect.getBus("TURN") == null) {
+            helper.fail("hangman inspect data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
