@@ -53,7 +53,11 @@ final class GunAnimator {
             java.util.Map.entry("STOCKBACK", "StockBack"),
             java.util.Map.entry("CLIP", "Clip"),
             java.util.Map.entry("BULLETS", "Bullets"),
-            java.util.Map.entry("BULLET", "Bullet"));
+            java.util.Map.entry("BULLET", "Bullet"),
+            java.util.Map.entry("SHELL1", "Shell1"),
+            java.util.Map.entry("SHELL2", "Shell2"),
+            java.util.Map.entry("SHELL3", "Shell3"),
+            java.util.Map.entry("SHELL4", "Shell4"));
 
     private final Hand[] hands = {new Hand(), new Hand()};
     private final Vector3f[] muzzles = new Vector3f[4];
@@ -120,6 +124,24 @@ final class GunAnimator {
             if (transform[0] == 0D && transform[1] == 0D && transform[2] == 0D) return false;
             pose.pushPose();
             pose.translate((float) transform[0], (float) transform[1], (float) transform[2]);
+            return true;
+        }
+        if (part.equals("Barrel")) {
+            double[] brk = GunAnimations.getTransformation("BREAK", slot, 0, key, now);
+            if (brk[0] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0D, -0.5D, 0.75D);
+            pose.mulPose(Axis.XP.rotationDegrees((float) brk[0]));
+            pose.translate(0D, 0.5D, -0.75D);
+            return true;
+        }
+        if (part.equals("Latch")) {
+            double[] latch = GunAnimations.getTransformation("LATCH", slot, 0, key, now);
+            if (latch[0] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0D, 1.15625D, 0.75D);
+            pose.mulPose(Axis.XP.rotationDegrees((float) latch[0]));
+            pose.translate(0D, -1.15625D, -0.75D);
             return true;
         }
         if (part.equals("Bolt")) {

@@ -207,7 +207,8 @@ public final class GunSpecs {
                 .parts("Gun", "Trigger", "Bolt", "Mag", "MagPlate").build());
         put(GunSpec.builder("gun_liberator", w("liberator"), t("liberator"))
                 .aim(-1.2F, -1F, 1F, 0F, -0.578125F, 0.25F).fpScale(0.375F)
-                .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 0.5F, 0F).build());
+                .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 0.5F, 0F)
+                .parts("Gun", "Barrel", "Latch", "Shell1", "Shell2", "Shell3", "Shell4").build());
         put(GunSpec.builder("gun_congolake", w("congolake"), t("congolake"))
                 .aim(-1.2F, -1.6F, 1F, 0F, -1.25F, 0.25F).fpScale(0.5F)
                 .tp(2.5F, 0F, -2.5F, 4F).tpTranslateFirst().inv(2.5F, 0F, -1.25F, 0F).build());

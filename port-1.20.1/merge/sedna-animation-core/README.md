@@ -20,6 +20,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `AnimationLoader` is ported from the original Blender-JSON loader (classpath resources instead of the Minecraft resource manager; the original's unpopulated `rotmode` map is kept verbatim). All six original animation files are copied into the port resources.
 - `gun_spas12`, `gun_lag`, `gun_am180`, `gun_stg77`, `gun_congolake` and the three flamethrower variants now read their buses from the original JSON files with the original per-animation mappings.
 - `GunAnimator` also starts `RELOAD_CYCLE`/`RELOAD_END` from the reload decider's last animation and `JAMMED` from the jammed state.
+- `XFactory12ga.LAMBDA_LIBERATOR_ANIMS` is ported (the original switch body copied verbatim into `liberator(type, ammo)`); `BREAK` rotates the barrel and `LATCH` the latch around their original pivots, and the four shell buses translate `Shell1..4`.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come

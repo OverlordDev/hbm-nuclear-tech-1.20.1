@@ -198,5 +198,22 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void liberatorAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_liberator", GunAnimationData.RELOAD, false, 0);
+        if (reload == null || reload.getBus("LATCH") == null || reload.getBus("BREAK") == null
+                || reload.getBus("SHELL1") == null || reload.getBus("SHELL4") == null) {
+            helper.fail("liberator reload data changed");
+            return;
+        }
+        BusAnimation one = GunAnimationData.forGun("gun_liberator", GunAnimationData.RELOAD, false, 1);
+        double[] shell = one.getTimedTransformation("SHELL2", 100);
+        if (shell == null || Math.abs(shell[1] + 4D) > 1.0E-6D) {
+            helper.fail("liberator shell bus changed: " + (shell == null ? "null" : shell[1]));
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
