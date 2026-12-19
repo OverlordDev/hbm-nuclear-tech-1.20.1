@@ -414,5 +414,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void atlasAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_light_revolver_atlas", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("RELOAD_ROT") == null || reload.getBus("RELOAD_MOVE") == null
+                || reload.getBus("DRUM_PUSH") == null || reload.getBus("LATCH") == null) {
+            helper.fail("atlas reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_light_revolver_atlas", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("DRUM") == null || cycle.getBus("HAMMER") == null) {
+            helper.fail("atlas cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

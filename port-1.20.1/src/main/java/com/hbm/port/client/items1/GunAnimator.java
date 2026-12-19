@@ -375,6 +375,28 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_light_revolver_atlas")) {
+            if (part.equals("Barrel")) {
+                double[] front = GunAnimations.getTransformation("FRONT", slot, 0, key, now);
+                return pivotRotate(pose, Axis.XP, (float) front[2], 0D, 0D, 0D);
+            }
+            if (part.equals("Latch")) {
+                double[] latch = GunAnimations.getTransformation("LATCH", slot, 0, key, now);
+                return pivotRotate(pose, Axis.XP, (float) latch[2], 0D, 0D, 0D);
+            }
+            if (part.equals("Drum")) {
+                double[] drum = GunAnimations.getTransformation("DRUM", slot, 0, key, now);
+                double[] push = GunAnimations.getTransformation("DRUM_PUSH", slot, 0, key, now);
+                pose.pushPose();
+                pose.mulPose(Axis.ZP.rotationDegrees((float) (drum[2] * 60D)));
+                pose.translate(0D, 0D, (float) push[2]);
+                return true;
+            }
+            if (part.equals("Hammer")) {
+                double[] hammer = GunAnimations.getTransformation("HAMMER", slot, 0, key, now);
+                return pivotRotate(pose, Axis.XP, (float) (-45D + 45D * hammer[2]), 0D, 0D, 0D);
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);

@@ -32,7 +32,8 @@ public final class GunSpecs {
                 .tp(0.75F, 0F, 1F, 3F).inv(1.125F, -0.5F, 1.5F, 0F).build());
         put(GunSpec.builder("gun_light_revolver_atlas", w("bio_revolver"), t("bio_revolver_atlas"))
                 .aim(-0.8F, -0.6F, 0.8F, 0F, -0.390625F, 0.25F).fpScale(0.125F)
-                .tp(0.75F, 0F, 1F, 3F).inv(1.125F, -0.5F, 1.5F, 0F).build());
+                .tp(0.75F, 0F, 1F, 3F).inv(1.125F, -0.5F, 1.5F, 0F)
+                .parts("Grip", "Barrel", "Latch", "Drum", "Hammer").build());
         put(GunSpec.builder("gun_light_revolver_dani", w("bio_revolver"), t("dani_celestial"))
                 .texLeft(t("dani_lunar")).fpScale(0.125F).akimbo()
                 .tp(1F, 0F, 1F, 3F).invCustom(1.125F, 6F).build());

@@ -33,6 +33,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactory44.LAMBDA_HANGMAN_ANIMS` is ported; the lid rotates around its pivot, the magazine and bullet strip move together, and the `TURN` Y rotation now also applies (fixing the double barrel's turn).
 - `XFactoryBlackPowder.LAMBDA_PEPPERBOX_ANIMS` is ported; the cylinder, hammer and trigger move on their buses and the speedloader/shot parts are shown only while their buses are active.
 - `XFactory44.LAMBDA_LILMAC_ANIMS` is ported together with its `LAMBDA_NOPIP_ANIMS` fallback; the heavy revolver's pivot, cylinder, hammer and bullet/casing parts follow the original buses and the bullet strip is hidden on `RELOAD_BULLETS_CON`.
+- `XFactory357.LAMBDA_ATLAS_ANIMS` is ported; the barrel, latch, drum (with its push) and hammer of the light revolver follow the original buses.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come
