@@ -621,6 +621,18 @@ final class GunAnimator {
             }
             return true;
         }
+        if (key.endsWith(":gun_lasrifle")) {
+            if (part.equals("Lever")) {
+                double[] lever = GunAnimations.getTransformation("LEVER", slot, 0, key, now);
+                if (lever[0] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, -0.375D, 2.375D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) lever[0]));
+                pose.translate(0D, 0.375D, -2.375D);
+                return true;
+            }
+            if (part.equals("Battery")) return translatedPose(pose, "MAG", slot, key, now);
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
