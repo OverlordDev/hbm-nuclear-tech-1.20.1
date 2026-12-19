@@ -35,7 +35,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_flaregun")) return flaregun(type);
         if (gunId.equals("gun_m2")) return m2(type);
         if (gunId.equals("gun_chemthrower")) return chemthrower(type);
-        if (gunId.equals("gun_drill")) return drill(type);
+        if (gunId.equals("gun_drill")) return drill(type, 0D, 0D, 0D);
         if (gunId.equals("gun_missile_launcher") || gunId.equals("gun_missile_launcher_laser")) {
             return missileLauncher(type);
         }
@@ -1230,16 +1230,11 @@ public final class GunAnimationData {
     }
 
     /** {@code LAMBDA_DRILL_ANIMS}. */
-    private static BusAnimation drill(String type) {
+    private static BusAnimation drill(String type, double deploy, double speed, double spin) {
             switch(type) {
             case EQUIP: return new BusAnimation()
                     .addBus("EQUIP", new BusAnimationSequence().setPos(-1, 0, 0).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_DOWN));
             case CYCLE:
-                // The original reads the previous animation state here to blend seamlessly; the
-                // port starts each drill animation from rest.
-                double deploy = 0;
-                double speed = 0;
-                double spin = 0;
                 return new BusAnimation()
                         .addBus("DEPLOY", new BusAnimationSequence().setPos(deploy, 0, 0).addPos(1, 0, 0, (int) (500 * (1 - deploy)), BusAnimationKeyframe.IType.SIN_FULL).hold(1000).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL))
                         .addBus("SPIN", new BusAnimationSequence().setPos(spin, 0, 0).addPos(spin + 360 * 1.5, 0, 0, 1500).addPos(360 * 3, 0, 0, 750 + (int) (1000 * (1D - spin / 360D)), BusAnimationKeyframe.IType.SIN_DOWN))
@@ -1447,6 +1442,11 @@ public final class GunAnimationData {
             }
 
             return null;
+    }
+
+    /** Seamless drill continuation: the current bus values seed the next animation. */
+    public static BusAnimation drillAnimation(String type, double deploy, double speed, double spin) {
+        return drill(type, deploy, speed, spin);
     }
 
     public static boolean isMinigun(String gunId) {

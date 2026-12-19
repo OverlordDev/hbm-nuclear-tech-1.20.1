@@ -836,7 +836,16 @@ final class GunAnimator {
         long now = Util.getMillis();
         int ammo = type.equals(GunAnimationData.RELOAD_END)
                 ? ItemGunBase.getAmountBeforeReload(stack, 0) : magazineCount(stack);
-        BusAnimation animation = GunAnimationData.forGun(path, type, ItemGunBase.getIsAiming(stack), ammo);
+        BusAnimation animation;
+        if (path.equals("gun_drill")) {
+            // The original continues from the current DEPLOY/SPEED/SPIN state instead of rest.
+            animation = GunAnimationData.drillAnimation(type,
+                    GunAnimations.getTransformation("DEPLOY", slot, rail, key, now)[0],
+                    GunAnimations.getTransformation("SPEED", slot, rail, key, now)[0],
+                    GunAnimations.getTransformation("SPIN", slot, rail, key, now)[0]);
+        } else {
+            animation = GunAnimationData.forGun(path, type, ItemGunBase.getIsAiming(stack), ammo);
+        }
         if (animation != null) GunAnimations.start(slot, rail, key, animation, false, now);
         else if (type.equals(GunAnimationData.CYCLE)) GunAnimations.start(slot, rail, key, RECOIL, false, now);
     }

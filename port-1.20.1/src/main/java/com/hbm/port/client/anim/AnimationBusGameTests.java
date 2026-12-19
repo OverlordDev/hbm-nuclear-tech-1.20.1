@@ -760,5 +760,23 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void drillAnimationContinuesFromThePreviousState(GameTestHelper helper) {
+        BusAnimation drill = GunAnimationData.drillAnimation(GunAnimationData.CYCLE, 0.5D, 0.5D, 180D);
+        if (drill == null) {
+            helper.fail("The drill animation is missing");
+            return;
+        }
+        double[] spin = drill.getTimedTransformation("SPIN", 0);
+        double[] deploy = drill.getTimedTransformation("DEPLOY", 0);
+        if (spin == null || Math.abs(spin[0] - 180D) > 1.0E-6D
+                || deploy == null || Math.abs(deploy[0] - 0.5D) > 1.0E-6D) {
+            helper.fail("The drill must continue from the previous state: spin="
+                    + (spin == null ? "null" : spin[0]) + " deploy=" + (deploy == null ? "null" : deploy[0]));
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

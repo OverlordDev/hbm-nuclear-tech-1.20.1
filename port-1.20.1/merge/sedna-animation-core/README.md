@@ -45,7 +45,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactoryRocket.LAMBDA_QUADRO_ANIMS` is ported; the rocket rack follows `RELOAD_PUSH` and the launcher tilts with `RELOAD_ROTATE`.
 - `XFactoryRocket.LAMBDA_FLIEGERFAUST_ANIMS` is ported; the drum and its nine rocket tubes share the drum transform, the rocket count follows the magazine while unloading, and the reload tilts the launcher.
 - `XFactoryRocket.LAMBDA_MISSILE_LAUNCHER_ANIMS` is ported; the front hatch, barrel and loaded missile share the original opening pivot and their own offsets.
-- `XFactoryDrill.LAMBDA_DRILL_ANIMS` is ported; the three pistons oscillate out of phase, the back and front drill heads counter-rotate, and the deploy offset moves the gun. The original seamless blend from the previous animation state starts from rest in the port.
+- `XFactoryDrill.LAMBDA_DRILL_ANIMS` is ported; the three pistons oscillate out of phase, the back and front drill heads counter-rotate, and the deploy offset moves the gun. The seamless continuation now reads the previous DEPLOY/SPEED/SPIN values exactly like the original.
 - `XFactoryFlamer.LAMBDA_CHEMTHROWER_ANIMS` is ported (the equip motion; the chemthrower has no other animation).
 - `XFactory50.LAMBDA_M2_ANIMS` is ported (equip and recoil on the whole gun; the M2 has no other animation).
 - `XFactory40mm.LAMBDA_FLAREGUN_ANIMS` is ported; the hammer and break-open barrel pivot around their original points, with the flare riding the barrel and the `SHELL` offset.
