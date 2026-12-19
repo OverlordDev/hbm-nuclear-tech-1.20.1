@@ -415,6 +415,15 @@ final class GunAnimator {
             pose.translate(0D, 0.25D, 0D);
             return true;
         }
+        if (key.endsWith(":gun_n_i_4_n_i") && (part.equals("Cylinder") || part.equals("CylinderHighlights"))) {
+            double[] drum = GunAnimations.getTransformation("DRUM", slot, 0, key, now);
+            if (drum[2] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0D, 1.1875D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) drum[2]));
+            pose.translate(0D, -1.1875D, 0D);
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);

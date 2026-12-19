@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_n_i_4_n_i")) return ni4ni(type, aiming);
         if (gunId.equals("gun_coilgun")) return coilgun(type, aiming);
         if (gunId.equals("gun_tesla_cannon")) return tesla(type, magCount, aiming);
         if (gunId.equals("gun_light_revolver_atlas")) return atlas(type);
@@ -1067,6 +1068,22 @@ public final class GunAnimationData {
                     .addPos(1, 0, 0, 250).addPos(1, 0, 0, 500).addPos(0, 0, 0, 250));
             default -> null;
         };
+    }
+
+    /** {@code LAMBDA_NI4NI_ANIMS}. */
+    private static BusAnimation ni4ni(String type, boolean aiming) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(-360 * 2, 0, 0, 500));
+            case CYCLE:
+                return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(aiming ? -5 : -30, 0, 0, 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("DRUM", new BusAnimationSequence().hold(50).addPos(0, 0, 120, 300, BusAnimationKeyframe.IType.SIN_FULL));
+            case INSPECT: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(-360 * 3, 0, 0, 750).hold(100).addPos(0, 0, 0, 750));
+            }
+
+            return null;
     }
 
     public static boolean isMinigun(String gunId) {

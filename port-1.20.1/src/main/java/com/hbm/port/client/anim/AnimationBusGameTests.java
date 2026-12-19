@@ -489,5 +489,17 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void ni4niAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation equip = GunAnimationData.forGun("gun_n_i_4_n_i", GunAnimationData.EQUIP, false, 5);
+        BusAnimation cycle = GunAnimationData.forGun("gun_n_i_4_n_i", GunAnimationData.CYCLE, true, 5);
+        if (equip == null || equip.getBus("EQUIP") == null
+                || cycle == null || cycle.getBus("DRUM") == null || cycle.getBus("RECOIL") == null) {
+            helper.fail("ni4ni animation data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

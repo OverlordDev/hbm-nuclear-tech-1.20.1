@@ -38,6 +38,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactoryEnergy.LAMBDA_TESLA_ANIMS` is ported; the cog spins on its pivot and the capacitor ring is drawn up to eight times from the magazine amount, exactly like the original renderer.
 - `XFactoryAccelerator.LAMBDA_TAU_ANIMS` is ported; the rotor spins around its pivot from the `ROTATE` bus, with the original cycle, alt-cycle, inspect and spin-up sequences.
 - `XFactoryAccelerator.LAMBDA_COILGUN_ANIMS` is ported; its `RELOAD` bus rotates the whole gun, as the original renderer does.
+- `XFactoryAccelerator.LAMBDA_NI4NI_ANIMS` is ported; the cylinder and its highlights rotate around their pivot on the `DRUM` bus.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come
