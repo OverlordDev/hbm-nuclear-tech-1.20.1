@@ -12,6 +12,14 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class AnnihilatorClientSetup {
     private AnnihilatorClientSetup() { }
 
+    /** The force field emitter is a TESR machine, like the original. */
+    @SubscribeEvent
+    public static void registerRenderers(
+            net.minecraftforge.client.event.EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(AnnihilatorRegistration.MACHINE_FORCEFIELD_ENTITY.get(),
+                com.hbm.port.client.tesr.ForceFieldRenderer::new);
+    }
+
     @SubscribeEvent
     public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {

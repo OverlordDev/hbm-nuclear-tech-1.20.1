@@ -29,7 +29,7 @@ public class ForceFieldBlock extends BaseEntityBlock {
         super(properties);
     }
 
-    @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.MODEL; }
+    @Override public RenderShape getRenderShape(BlockState state) { return RenderShape.ENTITYBLOCK_ANIMATED; }
 
     @Override @Nullable public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new ForceFieldEntity(pos, state);
