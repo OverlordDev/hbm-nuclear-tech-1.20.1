@@ -148,7 +148,7 @@ public final class SoyuzRenderer implements BlockEntityRenderer<SoyuzInventory> 
             for (int i = 0; i < 4; i++) for (int j = 0; j < 4; j++) {
                 pose.pushPose();
                 pose.translate(side[j], 0, -forward[i]);
-                pose.mulPose(Axis.YP.rotationDegrees(carriage * 360 / Mth.PI * (j%2 == 0 ? 1 : -1)));
+                pose.mulPose(Axis.YP.rotationDegrees(carriage * 360 / Mth.PI * (j%2 == 0 ? -1 : 1)));
                 pose.translate(-side[j], 0, forward[i]);
                 part(SOYUZ, "Wheel_" + (i+1) + "_" + (j+1), SOYUZ);
                 pose.popPose();
