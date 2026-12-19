@@ -1,6 +1,6 @@
 {
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "hbm:block/deco_steel"
-  }
+  "loader": "hbm:ct",
+  "base": "hbm:block/deco_steel",
+  "ct": "hbm:block/deco_steel_ct",
+  "particle": "hbm:block/deco_steel"
 }

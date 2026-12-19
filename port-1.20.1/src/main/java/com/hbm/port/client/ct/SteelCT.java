@@ -50,5 +50,25 @@ public final class SteelCT {
     public static boolean right(int fragment) { return (fragment & 1) != 0; }
     public static boolean bottom(int fragment) { return (fragment & 2) != 0; }
 
+    /** Fragments per axis of the source texture: the base tile is 2x2, the connected one 4x4. */
+    public static int gridSize(int fragment) {
+        return family(fragment) == 0 ? 2 : 4;
+    }
+
+    /**
+     * Cell of the fragment in its source texture grid, as {@code {u, v}}. The base tile is a
+     * 2x2 split of a 16 px texture, the connected one a 4x4 split of the 32 px {@code _ct}
+     * texture, offset by two cells for the vertical, horizontal and junction families.
+     */
+    public static int[] cell(int fragment) {
+        int u = right(fragment) ? 1 : 0;
+        int v = bottom(fragment) ? 1 : 0;
+        int family = family(fragment);
+        if (family == 0) return new int[]{u, v};
+        if (family == 2 || family == 4) u += 2;
+        if (family == 2 || family == 3) v += 2;
+        return new int[]{u, v};
+    }
+
     private SteelCT() { }
 }

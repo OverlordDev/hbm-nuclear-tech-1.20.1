@@ -48,6 +48,15 @@ public final class SteelCTGameTests {
             helper.fail("a single vertical connection must use the V family: " + java.util.Arrays.toString(up));
             return;
         }
+        if (SteelCT.gridSize(SteelCT.F) != 2 || SteelCT.gridSize(SteelCT.C) != 4
+                || !java.util.Arrays.equals(SteelCT.cell(SteelCT.F), new int[]{0, 0})
+                || !java.util.Arrays.equals(SteelCT.cell(SteelCT.F | 3), new int[]{1, 1})
+                || !java.util.Arrays.equals(SteelCT.cell(SteelCT.V), new int[]{2, 0})
+                || !java.util.Arrays.equals(SteelCT.cell(SteelCT.H), new int[]{0, 2})
+                || !java.util.Arrays.equals(SteelCT.cell(SteelCT.J | 3), new int[]{3, 3})) {
+            helper.fail("fragment cell mapping changed");
+            return;
+        }
         helper.succeed();
     }
 
