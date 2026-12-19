@@ -376,5 +376,22 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void pepperboxAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation cycle = GunAnimationData.forGun("gun_pepperbox", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("ROTATE") == null || cycle.getBus("HAMMER") == null
+                || cycle.getBus("TRIGGER") == null) {
+            helper.fail("pepperbox cycle data changed");
+            return;
+        }
+        BusAnimation reload = GunAnimationData.forGun("gun_pepperbox", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("LOADER") == null || reload.getBus("TRANSLATE") == null
+                || reload.getBus("SHOT") == null) {
+            helper.fail("pepperbox reload data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

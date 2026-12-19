@@ -318,6 +318,34 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_pepperbox")) {
+            if (part.equals("Cylinder")) {
+                double[] cylinder = GunAnimations.getTransformation("ROTATE", slot, 0, key, now);
+                // The original rotates by the bus' X position value.
+                if (cylinder[0] == 0D) return false;
+                pose.pushPose();
+                pose.mulPose(Axis.ZP.rotationDegrees((float) cylinder[0]));
+                return true;
+            }
+            if (part.equals("Hammer")) {
+                double[] hammer = GunAnimations.getTransformation("HAMMER", slot, 0, key, now);
+                return pivotRotate(pose, Axis.XP, (float) hammer[0], 0D, 0.375D, -1.875D);
+            }
+            if (part.equals("Trigger")) {
+                double[] trigger = GunAnimations.getTransformation("TRIGGER", slot, 0, key, now);
+                if (trigger[0] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0D, (float) (-trigger[0] * 0.5D));
+                return true;
+            }
+            if (part.equals("Speedloader") || part.equals("Shot")) {
+                double[] loader = GunAnimations.getTransformation("LOADER", slot, 0, key, now);
+                if (loader[0] == 0D && loader[1] == 0D && loader[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate((float) loader[0], (float) loader[1], (float) loader[2]);
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -450,13 +478,18 @@ final class GunAnimator {
 
     /** Parts the original conditionally skips, e.g. the chambered bullet when the bus moves it away. */
     boolean hidesPart(String part, ItemStack stack) {
-        String bus = part.equals("Bullet") ? "BULLET" : part.equals("Bullets") ? "BULLETS" : null;
-        if (bus == null) return false;
         long now = Util.getMillis();
         int slot = net.minecraft.client.Minecraft.getInstance().player == null ? 0
                 : net.minecraft.client.Minecraft.getInstance().player.getInventory().selected;
         String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
-        return GunAnimations.getTransformation(bus, slot, 0, key, now)[0] == 1D;
+        String bus = part.equals("Bullet") ? "BULLET" : part.equals("Bullets") ? "BULLETS" : null;
+        if (bus != null) return GunAnimations.getTransformation(bus, slot, 0, key, now)[0] == 1D;
+        if (part.equals("Shot")) return GunAnimations.getTransformation("SHOT", slot, 0, key, now)[0] == 0D;
+        if (part.equals("Speedloader")) {
+            double[] loader = GunAnimations.getTransformation("LOADER", slot, 0, key, now);
+            return loader[0] == 0D && loader[1] == 0D && loader[2] == 0D;
+        }
+        return false;
     }
 
     /** Pushes a pose rotated around a model-space pivot; returns true when it pushed. */

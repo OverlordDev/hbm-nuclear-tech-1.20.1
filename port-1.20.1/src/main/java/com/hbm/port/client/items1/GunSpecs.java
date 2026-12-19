@@ -26,7 +26,7 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_pepperbox", w("pepperbox"), t("pepperbox"))
                 .fpZ(1.5F).aim(-1F, -0.6F, 0.8F, 0F, -0.3125F, 0.5F).fpScale(0.25F)
                 .tp(1F, 0F, 1F, 3F).inv(1.5F, 0.5F, 0.5F, 0F)
-                .parts("Grip", "Cylinder", "Hammer", "Trigger").build());
+                .parts("Grip", "Cylinder", "Hammer", "Trigger", "Speedloader", "Shot").build());
         put(GunSpec.builder("gun_light_revolver", w("bio_revolver"), t("bio_revolver"))
                 .aim(-0.8F, -0.6F, 0.8F, 0F, -0.390625F, 0.25F).fpScale(0.125F)
                 .tp(0.75F, 0F, 1F, 3F).inv(1.125F, -0.5F, 1.5F, 0F).build());
