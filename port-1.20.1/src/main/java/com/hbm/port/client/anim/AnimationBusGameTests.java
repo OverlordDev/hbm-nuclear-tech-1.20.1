@@ -635,5 +635,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void flaregunAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_flaregun", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("OPEN") == null || reload.getBus("SHELL") == null
+                || reload.getBus("FLIP") == null) {
+            helper.fail("flaregun reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_flaregun", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("HAMMER") == null || cycle.getBus("RECOIL") == null) {
+            helper.fail("flaregun cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

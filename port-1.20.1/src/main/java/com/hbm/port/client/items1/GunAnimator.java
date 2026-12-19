@@ -526,6 +526,22 @@ final class GunAnimator {
             }
             return true;
         }
+        if (key.endsWith(":gun_flaregun")) {
+            if (part.equals("Hammer")) {
+                double[] hammer = GunAnimations.getTransformation("HAMMER", slot, 0, key, now);
+                return pivotRotate(pose, Axis.XP, (float) (hammer[0] - 15D), 0D, 1.8125D, -4D);
+            }
+            if (part.equals("Barrel") || part.equals("Flare")) {
+                double[] open = GunAnimations.getTransformation("OPEN", slot, 0, key, now);
+                double[] shell = GunAnimations.getTransformation("SHELL", slot, 0, key, now);
+                pose.pushPose();
+                pose.translate(0D, 2.156D, 1.78D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) open[0]));
+                pose.translate(0D, -2.156D, -1.78D);
+                if (part.equals("Flare")) pose.translate((float) shell[0], (float) shell[1], (float) shell[2]);
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);

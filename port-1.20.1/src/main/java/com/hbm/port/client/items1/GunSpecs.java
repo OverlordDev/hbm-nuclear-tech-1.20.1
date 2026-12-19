@@ -205,7 +205,8 @@ public final class GunSpecs {
                 .tp(1.75F, 0F, 0.25F, 3F).inv(1.5F, -0.5F, 0.5F, 0F).build());
         put(GunSpec.builder("gun_flaregun", w("flaregun"), t("flaregun"))
                 .aim(-1F, -1.2F, 1.6F, 0F, -0.6875F, 0.5F).fpScale(0.125F)
-                .tp(0.5F, 0F, 0.25F, 3F).inv(1F, -0.5F, 0F, 0F).build());
+                .tp(0.5F, 0F, 0.25F, 3F).inv(1F, -0.5F, 0F, 0F)
+                .parts("Gun", "Hammer", "Barrel", "Flare").build());
         put(GunSpec.builder("gun_am180", w("am180"), t("am180"))
                 .aim(-0.8F, -0.8F, 0.8F, 0F, -0.5234375F, 0.25F).fpScale(0.1875F)
                 .tp(1F, 0F, -0.5F, 3F).inv(0.75F, 1.5F, 0F, 0F)
