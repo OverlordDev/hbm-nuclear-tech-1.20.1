@@ -296,8 +296,16 @@ public class MissileGameTests {
         pad.tick();
         helper.getLevel().setBlockAndUpdate(core.east(2), Blocks.REDSTONE_BLOCK.defaultBlockState());
         pad.tick();
-        if (helper.getLevel().getEntitiesOfClass(MissileEntity.class, new AABB(core.getX() - 8D, core.getY() - 8D, core.getZ() - 8D, core.getX() + 8D, core.getY() + 8D, core.getZ() + 8D)).size() != 1) {
-            helper.fail("The pad launched without a loaded missile"); return;
+        MissileEntity launched = missiles.get(0);
+        /* The shared test grid puts other pads' missiles nearby, so only this pad's column counts. */
+        List<MissileEntity> after = helper.getLevel().getEntitiesOfClass(MissileEntity.class, new AABB(core.getX() - 8D, core.getY() - 8D, core.getZ() - 8D, core.getX() + 8D, core.getY() + 8D, core.getZ() + 8D))
+                .stream().filter(e -> e.distanceToSqr(core.getX() + 0.5D, core.getY() + 1D, core.getZ() + 0.5D) < 9D).toList();
+        if (after.stream().anyMatch(e -> e != launched)) {
+            helper.fail("The pad launched without a loaded missile: core=" + core + " first="
+                    + launched.position() + " "
+                    + after.stream().map(e -> e.getType() + "@" + e.position() + " slot="
+                            + pad.getItem(LaunchPadEntity.SLOT_MISSILE)).toList());
+            return;
         }
         helper.succeed();
     }
