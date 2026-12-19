@@ -29,9 +29,6 @@
         },
         "west": {
           "texture": "#cable"
-        },
-        "down": {
-          "texture": "#cable"
         }
       }
     }
