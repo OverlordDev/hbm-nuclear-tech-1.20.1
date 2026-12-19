@@ -13,7 +13,8 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 
 - `GunAnimations` is the port of `HbmAnimations`: nine hotbar slots with eight rails, keyed by item id, with expiry and item-change cancellation. The 1.7.10 start packet is unnecessary because the gun state machine is already synced in item NBT.
 - `GunAnimator` starts the original `XFactoryEnergy` RECOIL bus on every shot and applies its translation through the ported bus instead of the previous ad-hoc curve.
-- `AnimationBusGameTests` additionally pins the rail expiry and item-key rules.
+- `GunAnimationData` carries the ported `XFactory762mm.LAMBDA_MINIGUN_ANIMS` buses for the minigun family (EQUIP, CYCLE, CYCLE_DRY, RELOAD, INSPECT), and `GunAnimator` starts them on the matching state transitions, applies EQUIP/RECOIL to the gun and ROTATE to the `Barrels` part.
+- `AnimationBusGameTests` additionally pins the rail expiry and item-key rules and the minigun bus values.
 
 ## Still to come
 

@@ -103,5 +103,24 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void minigunAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation cycle = GunAnimationData.forGun("gun_minigun", GunAnimationData.CYCLE, false);
+        if (cycle == null || cycle.getBus("ROTATE") == null || cycle.getBus("RECOIL") == null
+                || GunAnimationData.forGun("gun_uzi", GunAnimationData.CYCLE, false) != null
+                || GunAnimationData.forGun("gun_minigun", "UNKNOWN", false) != null) {
+            helper.fail("minigun animation data changed");
+            return;
+        }
+        // The original defines ROTATE with addPos and the renderer uses the Z position as an angle.
+        double[] rotate = cycle.getTimedTransformation("ROTATE", 1050);
+        if (rotate == null || Math.abs(rotate[2] - 720D) > 1.0E-6D) {
+            helper.fail("The minigun ROTATE bus does not reach 720 degrees: "
+                    + (rotate == null ? "null" : rotate[2]));
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
