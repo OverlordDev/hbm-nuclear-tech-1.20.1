@@ -1,6 +1,7 @@
 package com.hbm.port.client.items1;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.weapon.GunPartAnimation;
 import com.hbm.port.weapon.ItemGunBase;
 import com.hbm.port.weapon.ItemGunBase.GunAnimation;
 import com.hbm.port.weapon.ItemGunBase.GunState;
@@ -35,6 +36,25 @@ final class GunAnimator {
 
     private final Hand[] hands = {new Hand(), new Hand()};
     private final Vector3f[] muzzles = new Vector3f[4];
+    private int barrelAngle;
+    private long spinAt;
+
+    /**
+     * Per-part motion, the port's first slice of the original {@code HbmAnimations} transforms.
+     * The minigun's {@code Barrels} part spins around its local Z axis while the gun cycles. When
+     * this returns true the caller must pop the pose after drawing the part.
+     */
+    boolean partPose(String part, ItemStack stack, PoseStack pose) {
+        if (!part.equals("Barrels")) return false;
+        long now = Util.getMillis();
+        float delta = Math.min((now - spinAt) / 1000F, 0.1F);
+        spinAt = now;
+        boolean firing = ItemGunBase.getState(stack, 0) == GunState.COOLDOWN;
+        barrelAngle = GunPartAnimation.advanceSpin(barrelAngle, firing, delta);
+        pose.pushPose();
+        pose.mulPose(Axis.ZP.rotationDegrees(barrelAngle));
+        return true;
+    }
 
     void apply(ItemStack stack, PoseStack pose, boolean left) {
         Hand hand = hands[left ? 1 : 0];

@@ -188,7 +188,9 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                     mesh.draw(name, pose.last(), out, light, overlay, -1);
                     pose.popPose();
                 } else {
+                    boolean posed = this.animator.partPose(name, stack, pose);
                     mesh.draw(name, pose.last(), out, light, overlay, -1);
+                    if (posed) pose.popPose();
                 }
             }
             if (loaded) {

@@ -135,6 +135,25 @@ public final class Weapons1GameTests {
         helper.fail(message);
     }
 
+    /** The per-part animation slice: barrels spin only while firing and the minigun keeps them. */
+    @GameTest(template = "empty", batch = "weapons1")
+    public static void barrelSpinAdvancesOnlyWhileFiring(GameTestHelper helper) {
+        if (com.hbm.port.weapon.GunPartAnimation.advanceSpin(0, false, 1F) != 0
+                || com.hbm.port.weapon.GunPartAnimation.advanceSpin(0, true, 0.25F) != 180
+                || com.hbm.port.weapon.GunPartAnimation.advanceSpin(350, true, 0.1F) != 62
+                || com.hbm.port.weapon.GunPartAnimation.advanceSpin(-10, false, 1F) != 350) {
+            close(helper, "barrel spin math changed");
+            return;
+        }
+        GunSpec minigun = GunSpecs.forId("gun_minigun");
+        if (minigun == null || minigun.parts == null
+                || !java.util.Arrays.asList(minigun.parts).contains("Barrels")) {
+            close(helper, "the minigun must keep its animated Barrels part");
+            return;
+        }
+        helper.succeed();
+    }
+
     /** A held gun denies left-click mining; any other item keeps the vanilla behaviour. */
     @GameTest(template = "empty", batch = "weapons1")
     public static void heldGunsBlockLeftClickMining(GameTestHelper helper) {
