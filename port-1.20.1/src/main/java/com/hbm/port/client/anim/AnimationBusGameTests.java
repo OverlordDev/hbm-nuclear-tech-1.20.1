@@ -430,5 +430,20 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void daniAnimationDataFallsBackToAtlas(GameTestHelper helper) {
+        BusAnimation equip = GunAnimationData.forGun("gun_light_revolver_dani", GunAnimationData.EQUIP, false, 5);
+        if (equip == null || equip.getBus("EQUIP") == null) {
+            helper.fail("dani equip data changed");
+            return;
+        }
+        BusAnimation reload = GunAnimationData.forGun("gun_light_revolver_dani", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("RELOAD_ROT") == null || reload.getBus("DRUM_PUSH") == null) {
+            helper.fail("dani reload must fall back to the atlas data");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

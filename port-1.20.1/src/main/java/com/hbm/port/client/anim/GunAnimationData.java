@@ -26,6 +26,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_light_revolver_atlas")) return atlas(type);
+        if (gunId.equals("gun_light_revolver_dani")) return dani(type);
         if (gunId.equals("gun_heavy_revolver") || gunId.equals("gun_heavy_revolver_lilmac")) return lilmac(type);
         if (gunId.equals("gun_pepperbox")) return pepperbox(type);
         if (gunId.equals("gun_hangman")) return hangman(type);
@@ -998,6 +999,15 @@ public final class GunAnimationData {
             }
 
             return null;
+    }
+
+    /** {@code XFactory357.LAMBDA_DANI_ANIMS}: a three-turn equip spin, otherwise ATLAS. */
+    private static BusAnimation dani(String type) {
+        return switch (type) {
+            case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
+                    .addPos(360 * 3, 0, 0, 1000, BusAnimationKeyframe.IType.SIN_DOWN));
+            default -> atlas(type);
+        };
     }
 
     public static boolean isMinigun(String gunId) {
