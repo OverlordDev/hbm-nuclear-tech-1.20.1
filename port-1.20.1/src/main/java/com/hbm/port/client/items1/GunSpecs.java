@@ -26,13 +26,14 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_pepperbox", w("pepperbox"), t("pepperbox"))
                 .fpZ(1.5F).aim(-1F, -0.6F, 0.8F, 0F, -0.3125F, 0.5F).fpScale(0.25F)
                 .tp(1F, 0F, 1F, 3F).inv(1.5F, 0.5F, 0.5F, 0F)
-                .parts("Grip", "Cylinder", "Hammer", "Trigger").build());
+                .parts("Grip", "Cylinder", "Hammer", "Trigger", "Speedloader", "Shot").build());
         put(GunSpec.builder("gun_light_revolver", w("bio_revolver"), t("bio_revolver"))
                 .aim(-0.8F, -0.6F, 0.8F, 0F, -0.390625F, 0.25F).fpScale(0.125F)
                 .tp(0.75F, 0F, 1F, 3F).inv(1.125F, -0.5F, 1.5F, 0F).build());
         put(GunSpec.builder("gun_light_revolver_atlas", w("bio_revolver"), t("bio_revolver_atlas"))
                 .aim(-0.8F, -0.6F, 0.8F, 0F, -0.390625F, 0.25F).fpScale(0.125F)
-                .tp(0.75F, 0F, 1F, 3F).inv(1.125F, -0.5F, 1.5F, 0F).build());
+                .tp(0.75F, 0F, 1F, 3F).inv(1.125F, -0.5F, 1.5F, 0F)
+                .parts("Grip", "Barrel", "Latch", "Drum", "Hammer").build());
         put(GunSpec.builder("gun_light_revolver_dani", w("bio_revolver"), t("dani_celestial"))
                 .texLeft(t("dani_lunar")).fpScale(0.125F).akimbo()
                 .tp(1F, 0F, 1F, 3F).invCustom(1.125F, 6F).build());
@@ -50,14 +51,15 @@ public final class GunSpecs {
                 .parts("Gun", "Cylinder", "Bullets", "Casings", "Pivot", "Hammer").build());
         put(GunSpec.builder("gun_henry", w("henry"), t("henry"))
                 .aim(-1F, -0.8F, 1.4F, 0F, -0.625F, 1F).aimRotX(-2.5F).fpScale(0.375F)
-                .tp(1.75F, 0F, 0.25F, 3F).inv(1.5F, -0.5F, 0.5F, 0F).build());
+                .tp(1.75F, 0F, 0.25F, 3F).inv(1.5F, -0.5F, 0.5F, 0F)
+                .parts("Gun", "Sight", "Hammer", "Lever", "Front", "Bullet").build());
         put(GunSpec.builder("gun_henry_lincoln", w("henry"), t("henry_lincoln"))
                 .aim(-1F, -0.8F, 1.4F, 0F, -0.625F, 1F).aimRotX(-2.5F).fpScale(0.375F)
                 .tp(1.75F, 0F, 0.25F, 3F).inv(1.5F, -0.5F, 0.5F, 0F).build());
         put(GunSpec.builder("gun_maresleg", w("maresleg"), t("maresleg"))
                 .aim(-1F, -0.8F, 1.6F, 0F, -0.484375F, 1F).fpScale(0.375F)
                 .tp(1.75F, 0F, 0.25F, 3F).inv(1.4375F, -0.5F, 0.5F, 0F)
-                .parts("Gun", "Lever", "Stock", "Barrel").build());
+                .parts("Gun", "Lever", "Stock", "Barrel", "Shell").build());
         put(GunSpec.builder("gun_maresleg_akimbo", w("maresleg"), t("maresleg"))
                 .fpScale(0.375F).akimbo()
                 .tp(1.75F, 0F, 0.25F, 3F).invCustom(2.5F, 8F)
@@ -65,10 +67,11 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_maresleg_broken", w("maresleg"), t("maresleg_broken"))
                 .aim(-1F, -0.8F, 1.6F, 0F, -0.484375F, 1F).fpScale(0.375F)
                 .tp(1.75F, 0F, 0.25F, 3F).inv(1.4375F, -0.5F, 0.5F, 0F)
-                .parts("Gun", "Lever", "Stock", "Barrel").build());
+                .parts("Gun", "Lever", "Stock", "Barrel", "Shell").build());
         put(GunSpec.builder("gun_greasegun", w("greasegun"), t("greasegun"))
                 .aim(-1.2F, -0.8F, 1.4F, 0F, -0.328125F, 1.125F).fpScale(0.375F)
-                .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 2F, 0F).build());
+                .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 2F, 0F)
+                .parts("Gun", "Stock", "Magazine", "Handle", "Flap", "Bullet").build());
         put(GunSpec.builder("gun_lag", w("mike_hawk"), t("lag"))
                 .aim(-1.2F, -0.8F, 1.2F, 0F, -0.421875F, 0.5F).fpScale(0.25F).fpRotY(90F)
                 .tp(1F, 0F, 1F, 1F).inv(1.5F, 2.5F, 1F, 0F)
@@ -96,7 +99,7 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_carbine", w("carbine"), t("huntsman"))
                 .aim(-1.2F, -1.2F, 0.7F, 0F, -0.78125F, 0.25F).fpScale(0.5F)
                 .tp(1.375F, 0F, 0F, 2F).inv(1.375F, -0.5F, 0F, 0F)
-                .parts("Gun", "Slide", "Magazine", "IronSight").build());
+                .parts("Gun", "Slide", "Magazine", "IronSight", "Bullet").build());
         put(GunSpec.builder("gun_minigun", w("minigun"), t("minigun"))
                 .aim(-1.4F, -1.4F, 2.8F, 0F, -0.78125F, 1F).fpScale(0.375F)
                 .tp(1.75F, 1F, -3.5F, 8F).inv(0.875F, -0.25F, 0.5F, 0F)
@@ -117,25 +120,27 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_laser_pistol", w("laser_pistol"), t("laser_pistol"))
                 .aim(-1.4F, -1.6F, 2.2F, 0F, -1.25F, 1.25F).fpScale(0.375F)
                 .tp(1.25F, 0F, -0.5F, 1F).inv(1.75F, 0F, -0.5F, 0F)
-                .parts("Gun", "Latch", "Capacitors", "Tape").build());
+                .parts("Gun", "Latch", "Capacitors", "Tape", "Battery").build());
         put(GunSpec.builder("gun_laser_pistol_pew_pew", w("laser_pistol"), t("laser_pistol_pew_pew"))
                 .aim(-1.4F, -1.6F, 2.2F, 0F, -1.25F, 1.25F).fpScale(0.375F)
                 .tp(1.25F, 0F, -0.5F, 1F).inv(1.75F, 0F, -0.5F, 0F)
-                .parts("Gun", "Latch", "Capacitors", "Tape").build());
+                .parts("Gun", "Latch", "Capacitors", "Tape", "Battery").build());
         put(GunSpec.builder("gun_laser_pistol_morning_glory", w("laser_pistol"), t("laser_pistol_morning_glory"))
                 .aim(-1.4F, -1.6F, 2.2F, 0F, -1.25F, 1.25F).fpScale(0.375F)
                 .tp(1.25F, 0F, -0.5F, 1F).inv(1.75F, 0F, -0.5F, 0F)
-                .parts("Gun", "Latch", "Capacitors", "Tape").build());
+                .parts("Gun", "Latch", "Capacitors", "Tape", "Battery").build());
         put(GunSpec.builder("gun_lasrifle", w("lasrifle"), t("lasrifle"))
                 .aim(-1.2F, -1.2F, 2F, 0F, -0.65625F, 1F).fpScale(0.3125F)
                 .tp(1.25F, 0F, 0F, 4F).inv(1.03125F, 0.75F, 0F, 0F)
                 .parts("Gun", "Stock", "Lever", "Battery", "Barrel").build());
         put(GunSpec.builder("gun_bolter", w("bolter"), t("bolter"))
                 .aim(-1.2F, -1.6F, 2F, 0F, -1.3125F, 1.25F).fpScale(0.5F).fpRotY(180F).otherRotY(180F)
-                .tp(2.5F, 0F, -0.75F, 1.25F).inv(2.75F, -0.25F, -0.5F, 0F).build());
+                .tp(2.5F, 0F, -0.75F, 1.25F).inv(2.75F, -0.25F, -0.5F, 0F)
+                .parts("Body", "Mag", "Bullet", "Casing").build());
         put(GunSpec.builder("gun_tau", w("tau"), t("tau"))
                 .aim(-1.4F, -1.4F, 2.8F, -1.4F, -1.4F, 2.8F).fpScale(0.75F)
-                .tp(2.5F, 0F, 1F, 2F).inv(2F, -0.25F, 0.5F, 0F).build());
+                .tp(2.5F, 0F, 1F, 2F).inv(2F, -0.25F, 0.5F, 0F)
+                .parts("Body", "Rotor").build());
         put(GunSpec.builder("gun_coilgun", w("coilgun"), t("coilgun"))
                 .aim(-1F, -1.2F, 2F, 0F, -0.9375F, 1F).fpScale(0.75F).fpRotY(-90F)
                 .tp(3F, 0F, 0.25F, 1.25F).inv(4F, -0.25F, -0.25F, 0F).build());
@@ -162,22 +167,24 @@ public final class GunSpecs {
                 .parts("Launcher", "Handle", "Gauge", "Lid", "Piston").loadedPart("MiniNuke").build());
         put(GunSpec.builder("gun_folly", w("folly"), t("moonlight"))
                 .aim(-2F, -1.2F, 2.2F, -1.5F, -0.75F, 1.8F).fpScale(0.75F)
-                .tp(3F, -0.25F, 0.5F, 3F).inv(1.25F, 0F, -0.5F, 0F).build());
+                .tp(3F, -0.25F, 0.5F, 3F).inv(1.25F, 0F, -0.5F, 0F)
+                .parts("Cannon", "Barrel", "Shell", "Breech", "Cog").build());
         put(GunSpec.builder("gun_panzerschreck", w("panzerschreck"), t("panzerschreck"))
                 .aim(-2.2F, -1.6F, 2F, -0.9375F, -1.15625F, 0.25F).fpScale(1.25F)
                 .tp(3F, 0F, 0.5F, 1F).inv(1.5F, -0.5F, 0.5F, 0F)
-                .parts("Tube").build());
+                .parts("Tube", "Rocket").build());
         put(GunSpec.builder("gun_stinger", w("stinger"), t("stinger"))
                 .aim(-3F, -7.2F, -2.8F, -2.1F, -6.5F, -8.5F).fpScale(1.5F)
                 .tp(1.5F, 0F, -2.5F, -3.5F).tpRotY180().inv(1.0625F, 0.25F, -2.5F, 0F).invRotY(225F).build());
         put(GunSpec.builder("gun_quadro", w("quadro"), t("quadro"))
                 .aim(-2F, -2.8F, 2F, -1.2F, -2.4F, 2F).fpScale(1.75F)
                 .tp(7.5F, 0F, -0.5F, -0.25F).inv(4.75F, 0F, -1F, 0F)
-                .parts("Launcher").build());
+                .parts("Launcher", "Rockets").build());
         put(GunSpec.builder("gun_fliegerfaust", w("fliegerfaust"), t("fliegerfaust"))
                 .aim(-2.2F, -1.6F, -1.2F, -0.9375F, -0.96875F, -2.5F).aimRotZ(-45F).fpScale(1.25F)
                 .tp(2F, 0F, 1F, -2F).inv(1.375F, 0F, 0.5F, 0F)
-                .parts("Launcher", "Drum").build());
+                .parts("Launcher", "Drum", "Rocket1", "Rocket2", "Rocket3", "Rocket4", "Rocket5",
+                        "Rocket6", "Rocket7", "Rocket8", "Rocket9").build());
         put(GunSpec.builder("gun_missile_launcher", w("missile_launcher"), t("missile_launcher"))
                 .aim(-1.2F, -1F, 0.4F, -0.8F, -1F, 0F).fpScale(0.5F)
                 .tp(2.5F, 0F, -0.5F, -2F).inv(1.5F, 0F, -0.5F, 0F)
@@ -199,14 +206,16 @@ public final class GunSpecs {
                 .tp(1.75F, 0F, 0.25F, 3F).inv(1.5F, -0.5F, 0.5F, 0F).build());
         put(GunSpec.builder("gun_flaregun", w("flaregun"), t("flaregun"))
                 .aim(-1F, -1.2F, 1.6F, 0F, -0.6875F, 0.5F).fpScale(0.125F)
-                .tp(0.5F, 0F, 0.25F, 3F).inv(1F, -0.5F, 0F, 0F).build());
+                .tp(0.5F, 0F, 0.25F, 3F).inv(1F, -0.5F, 0F, 0F)
+                .parts("Gun", "Hammer", "Barrel", "Flare").build());
         put(GunSpec.builder("gun_am180", w("am180"), t("am180"))
                 .aim(-0.8F, -0.8F, 0.8F, 0F, -0.5234375F, 0.25F).fpScale(0.1875F)
                 .tp(1F, 0F, -0.5F, 3F).inv(0.75F, 1.5F, 0F, 0F)
                 .parts("Gun", "Trigger", "Bolt", "Mag", "MagPlate").build());
         put(GunSpec.builder("gun_liberator", w("liberator"), t("liberator"))
                 .aim(-1.2F, -1F, 1F, 0F, -0.578125F, 0.25F).fpScale(0.375F)
-                .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 0.5F, 0F).build());
+                .tp(1F, 0F, 1F, 3F).inv(1.5F, -0.5F, 0.5F, 0F)
+                .parts("Gun", "Barrel", "Latch", "Shell1", "Shell2", "Shell3", "Shell4").build());
         put(GunSpec.builder("gun_congolake", w("congolake"), t("congolake"))
                 .aim(-1.2F, -1.6F, 1F, 0F, -1.25F, 0.25F).fpScale(0.5F)
                 .tp(2.5F, 0F, -2.5F, 4F).tpTranslateFirst().inv(2.5F, 0F, -1.25F, 0F).build());
@@ -217,7 +226,7 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_star_f", w("star_f"), t("star_f"))
                 .aim(-1.4F, -1.4F, 2F, 0F, -0.953125F, 1F).fpScale(0.25F)
                 .tp(0.75F, 0F, -0.25F, 1.75F).tpTranslateFirst().inv(1.5F, -1F, -0.5F, 0F)
-                .parts("Gun", "Slide", "Mag", "Hammer").build());
+                .parts("Gun", "Slide", "Mag", "Hammer", "Bullet").build());
         put(GunSpec.builder("gun_star_f_akimbo", w("star_f"), t("star_f_elite"))
                 .fpScale(0.25F).akimbo().tp(0.75F, 0F, -0.25F, 1.75F).tpTranslateFirst()
                 .tpAkimboTrans(0F, -0.25F, 1.75F).invCustom(1.5F, 8F)
@@ -250,18 +259,20 @@ public final class GunSpecs {
                 .fpRotY(180F).otherRotY(180F).tp(5F, 0.5F, -2F, 3F).inv(2.625F, 0.5F, -1.25F, 0F).build());
         put(GunSpec.builder("gun_autoshotgun", w("shredder"), t("shredder"))
                 .aim(-1.2F, -1F, 1.2F, 0F, -0.78125F, 0.5F).fpScale(0.25F)
-                .tp(1.5F, 0F, 0.5F, 4F).inv(1.25F, -1.5F, 0F, 0F).build());
+                .tp(1.5F, 0F, 0.5F, 4F).inv(1.25F, -1.5F, 0F, 0F)
+                .parts("Gun", "Magazine", "Shells").build());
         put(GunSpec.builder("gun_autoshotgun_shredder", w("shredder"), t("shredder_orig"))
                 .aim(-1.2F, -1F, 1.2F, 0F, -0.78125F, 0.5F).fpScale(0.25F)
-                .tp(1.5F, 0F, 0.5F, 4F).inv(1.25F, -1.5F, 0F, 0F).build());
+                .tp(1.5F, 0F, 0.5F, 4F).inv(1.25F, -1.5F, 0F, 0F)
+                .parts("Gun", "Magazine", "Shells").build());
         put(GunSpec.builder("gun_autoshotgun_sexy", w("sexy"), t("sexy_real_no_fake"))
                 .aim(-0.8F, -0.6F, 2.4F, -0.4F, -0.4F, 1.6F).fpScale(0.375F)
                 .tp(1.75F, 1F, 1F, 6F).inv(1.375F, 0F, 0.5F, 0.25F)
-                .parts("Gun", "Barrel", "RecoilSpring", "Hood", "Lever", "LockSpring", "Magazine").build());
+                .parts("Gun", "Barrel", "RecoilSpring", "Hood", "Lever", "LockSpring", "Magazine", "Belt").build());
         put(GunSpec.builder("gun_autoshotgun_heretic", w("sexy"), t("sexy_heretic"))
                 .aim(-0.8F, -0.6F, 2.4F, -0.4F, -0.4F, 1.6F).fpScale(0.375F)
                 .tp(1.75F, 1F, 1F, 6F).inv(1.375F, 0F, 0.5F, 0.25F)
-                .parts("Gun", "Barrel", "RecoilSpring", "Hood", "Lever", "LockSpring", "Magazine").build());
+                .parts("Gun", "Barrel", "RecoilSpring", "Hood", "Lever", "LockSpring", "Magazine", "Belt").build());
         put(GunSpec.builder("gun_minigun_lacunae", w("minigun"), t("minigun_lacunae"))
                 .aim(-1.4F, -1.4F, 2.8F, 0F, -0.78125F, 1F).fpScale(0.375F)
                 .tp(1.75F, 1F, -3.5F, 8F).inv(0.875F, -0.25F, 0.5F, 0F)
@@ -272,7 +283,8 @@ public final class GunSpecs {
                 .parts("Gun", "Grip", "Barrels").build());
         put(GunSpec.builder("gun_hangman", w("hangman"), t("hangman"))
                 .aim(-1.2F, -0.7F, 1.4F, 0F, -0.1875F, 1.25F).fpScale(0.125F)
-                .tp(0.5F, 0F, 4.25F, 11F).inv(0.375F, -0.5F, 2.5F, 0F).build());
+                .tp(0.5F, 0F, 4.25F, 11F).inv(0.375F, -0.5F, 2.5F, 0F)
+                .parts("Rifle", "Internals", "Lid", "Magazine", "Bullets").build());
         put(GunSpec.builder("gun_aberrator", w("aberrator"), t("aberrator"))
                 .fpZ(1F).aim(-0.8F, -1F, 1F, 0F, -0.65625F, 0.125F).fpScale(0.25F)
                 .tp(1.5F, 0F, -1F, 4F).tpTranslateFirst().inv(2.5F, -0.5F, -1F, 0F)
@@ -297,7 +309,8 @@ public final class GunSpecs {
                 .parts("Gun").build());
         put(GunSpec.builder("gun_drill", w("drill"), t("drill"))
                 .aim(-1F, -1.4F, 1.4F, -0.8F, -1.4F, 1F).fpScale(0.375F)
-                .tp(2.25F, 1F, -2F, 6F).inv(1.25F, -0.5F, 0F, 0F).build());
+                .tp(2.25F, 1F, -2F, 6F).inv(1.25F, -0.5F, 0F, 0F)
+                .parts("Base", "Gauge", "Piston1", "Piston2", "Piston3", "DrillBack", "DrillFront").build());
     }
 
     private GunSpecs() { }

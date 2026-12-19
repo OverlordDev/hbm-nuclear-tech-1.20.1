@@ -166,14 +166,18 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 return;
             }
             if (this.spec.kind == GunSpec.Kind.PA_MELEE && this.spec.parts.length == 2) {
+                boolean posed = this.animator.partPose(this.spec.parts[0], stack, pose);
                 mesh.draw(this.spec.parts[0], pose.last(), out, light, overlay, -1);
+                if (posed) pose.popPose();
                 pose.pushPose();
                 if (this.paInventory) {
                     pose.translate(7D, 1D, -1D);
                 } else {
                     pose.translate(4D, 0D, 0D);
                 }
+                posed = this.animator.partPose(this.spec.parts[1], stack, pose);
                 mesh.draw(this.spec.parts[1], pose.last(), out, light, overlay, -1);
+                if (posed) pose.popPose();
                 pose.popPose();
                 return;
             }
@@ -182,17 +186,31 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 if (left && this.spec.mirrorBase != null && part.equals(this.spec.mirrorBase)) {
                     name = this.spec.mirrorPart;
                 }
+                if (this.animator.hidesPart(name, stack)) continue;
+                if (name.equals("Capacitor") && net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .getKey(stack.getItem()).getPath().equals("gun_tesla_cannon")) {
+                    drawTeslaCapacitors(pose, mesh, out, light, overlay, stack);
+                    continue;
+                }
+                if (name.equals("Belt") && net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .getKey(stack.getItem()).getPath().equals("gun_autoshotgun_sexy")) {
+                    drawSexyBelt(pose, mesh, out, light, overlay, stack);
+                    continue;
+                }
                 if (this.spec.kind == GunSpec.Kind.FATMAN && part.equals("Piston") && !loaded) {
                     pose.pushPose();
                     pose.translate(0D, 0D, 3D);
                     mesh.draw(name, pose.last(), out, light, overlay, -1);
                     pose.popPose();
                 } else {
+                    boolean posed = this.animator.partPose(name, stack, pose);
                     mesh.draw(name, pose.last(), out, light, overlay, -1);
+                    if (posed) pose.popPose();
                 }
             }
             if (loaded) {
                 String extra = this.spec.loadedPart;
+                boolean extraPosed = this.animator.partPose(extra, stack, pose);
                 if (this.spec.kind == GunSpec.Kind.FATMAN) {
                     var nukeOut = buffer(buffers, fatmanBalefire(stack)
                             ? tex("textures/models/weapons/fatman_balefire.png")
@@ -201,6 +219,77 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                 } else {
                     mesh.draw(extra, pose.last(), out, light, overlay, -1);
                 }
+                if (extraPosed) pose.popPose();
+            }
+        }
+
+        /** The original tesla renderer draws up to eight capacitor segments around the spinning cog. */
+        private void drawTeslaCapacitors(PoseStack pose, ClientItemObjMesh mesh, VertexConsumer out,
+                int light, int overlay, ItemStack stack) {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            int slot = mc.player == null ? 0 : mc.player.getInventory().selected;
+            String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            double cogAngle = com.hbm.port.client.anim.GunAnimations
+                    .getTransformation("CYCLE", slot, 0, key, net.minecraft.Util.getMillis())[2];
+            int amount = GunAnimator.magazineCount(stack);
+            pose.pushPose();
+            pose.translate(0D, -1.625D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) cogAngle));
+            pose.translate(0D, 1.625D, 0D);
+            for (int i = 0; i < Math.min(amount, 8); i++) {
+                mesh.draw("Capacitor", pose.last(), out, light, overlay, -1);
+                if (i < 4) {
+                    pose.translate(0D, -1.625D, 0D);
+                    pose.mulPose(Axis.ZP.rotationDegrees(-22.5F));
+                    pose.translate(0D, 1.625D, 0D);
+                } else {
+                    if (i == 4) {
+                        pose.translate(0D, -1.625D, 0D);
+                        pose.mulPose(Axis.ZP.rotationDegrees((float) -cogAngle));
+                        pose.translate(0D, 1.625D, 0D);
+                        pose.translate(-cogAngle * 0.5D / 22.5D, 0D, 0D);
+                    }
+                    pose.translate(0.5D, 0D, 0D);
+                }
+            }
+            pose.popPose();
+        }
+
+        /**
+         * {@code ItemRenderSexy}'s procedural belt: the seven-shell chain, interpolated by the
+         * reload and cycle buses, with one shell slot drawn per segment.
+         */
+        private void drawSexyBelt(PoseStack pose, ClientItemObjMesh mesh, VertexConsumer out,
+                int light, int overlay, ItemStack stack) {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            int slot = mc.player == null ? 0 : mc.player.getInventory().selected;
+            String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            long now = net.minecraft.Util.getMillis();
+            boolean reloading = ItemGunBase.getState(stack, 0) == ItemGunBase.GunState.RELOADING;
+            boolean animating = com.hbm.port.client.anim.GunAnimations.get(slot, 0, key, now) != null;
+            double beltValue = com.hbm.port.client.anim.GunAnimations
+                    .getTransformation("BELT", slot, 0, key, now)[0];
+            double cycleValue = com.hbm.port.client.anim.GunAnimations
+                    .getTransformation("CYCLE", slot, 0, key, now)[0];
+            double reloadProgress = reloading ? beltValue : 1D;
+            double cycleProgress = (!animating || cycleValue == 0D) ? 1D : cycleValue;
+            double[][] shells = com.hbm.port.weapon.GunPartAnimation.shellChain(reloadProgress);
+            int shellAmount = GunAnimator.magazineCount(stack);
+            for (int i = 0; i < shells.length - 1; i++) {
+                double[] previous = shells[i];
+                double[] next = shells[i + 1];
+                double x = net.minecraft.util.Mth.lerp((float) cycleProgress, (float) previous[0], (float) next[0]);
+                double y = net.minecraft.util.Mth.lerp((float) cycleProgress, (float) previous[1], (float) next[1]);
+                double rot = net.minecraft.util.Mth.lerp((float) cycleProgress, (float) previous[2], (float) next[2]);
+                pose.pushPose();
+                pose.translate(x, 0.375D + y, 0D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) rot));
+                pose.translate(0D, -0.375D, 0D);
+                mesh.draw("Belt", pose.last(), out, light, overlay, -1);
+                if (shells.length - i < shellAmount + 2) {
+                    mesh.draw("Shell", pose.last(), out, light, overlay, -1);
+                }
+                pose.popPose();
             }
         }
 
@@ -252,7 +341,7 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
             }
             // Original setupTransformsAndRender yaw (its projection/viewbob/sway are dropped).
             cameraSpace(pose, left);
-            animator.apply(stack, pose, left);
+            animator.apply(stack, pose, left, spec.fpScale);
             viewSpace.set(pose.last().pose());
             pose.mulPose(Axis.YP.rotationDegrees(180F));
             pose.translate(0D, 0D, spec.fpZ);
