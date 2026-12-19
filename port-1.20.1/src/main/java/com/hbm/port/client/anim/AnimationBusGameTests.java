@@ -445,5 +445,20 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void teslaAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation cycle = GunAnimationData.forGun("gun_tesla_cannon", GunAnimationData.CYCLE, true, 5);
+        if (cycle == null || cycle.getBus("CYCLE") == null || cycle.getBus("COUNT") == null) {
+            helper.fail("tesla cycle data changed");
+            return;
+        }
+        BusAnimation inspect = GunAnimationData.forGun("gun_tesla_cannon", GunAnimationData.INSPECT, false, 5);
+        if (inspect == null || inspect.getBus("YOMI") == null || inspect.getBus("SQUEEZE") == null) {
+            helper.fail("tesla inspect data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

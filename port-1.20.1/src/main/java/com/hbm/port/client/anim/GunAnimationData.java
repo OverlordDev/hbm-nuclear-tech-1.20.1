@@ -25,6 +25,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_uzi") || gunId.equals("gun_uzi_akimbo")) return uzi(type, aiming, magCount);
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
+        if (gunId.equals("gun_tesla_cannon")) return tesla(type, magCount, aiming);
         if (gunId.equals("gun_light_revolver_atlas")) return atlas(type);
         if (gunId.equals("gun_light_revolver_dani")) return dani(type);
         if (gunId.equals("gun_heavy_revolver") || gunId.equals("gun_heavy_revolver_lilmac")) return lilmac(type);
@@ -1008,6 +1009,26 @@ public final class GunAnimationData {
                     .addPos(360 * 3, 0, 0, 1000, BusAnimationKeyframe.IType.SIN_DOWN));
             default -> atlas(type);
         };
+    }
+
+    /** {@code LAMBDA_TESLA_ANIMS}. */
+    private static BusAnimation tesla(String type, int ammo, boolean aiming) {
+            int amount = ammo;
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(60, 0, 0, 0).addPos(0, 0, 0, 1000, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(0, 0, aiming ? -0.5 : -1, 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("CYCLE", new BusAnimationSequence().addPos(0, 0, 0, 150).addPos(0, 0, 22.5, 350))
+                    .addBus("COUNT", new BusAnimationSequence().addPos(amount, 0, 0, 0));
+            case CYCLE_DRY: return new BusAnimation()
+                    .addBus("CYCLE", new BusAnimationSequence().addPos(0, 0, 0, 150).addPos(0, 0, 22.5, 350));
+            case INSPECT: return new BusAnimation()
+                    .addBus("YOMI", new BusAnimationSequence().addPos(8, -4, 0, 0).addPos(4, -1, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN).addPos(4, -1, 0, 1000).addPos(6, -6, 0, 500, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("SQUEEZE", new BusAnimationSequence().addPos(1, 1, 1, 0).addPos(1, 1, 1, 750).addPos(1, 1, 0.5, 125).addPos(1, 1, 1, 125));
+            }
+
+            return null;
     }
 
     public static boolean isMinigun(String gunId) {

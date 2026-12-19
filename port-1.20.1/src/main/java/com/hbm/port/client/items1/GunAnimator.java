@@ -397,6 +397,15 @@ final class GunAnimator {
                 return pivotRotate(pose, Axis.XP, (float) (-45D + 45D * hammer[2]), 0D, 0D, 0D);
             }
         }
+        if (key.endsWith(":gun_tesla_cannon") && part.equals("Cog")) {
+            double[] cycle = GunAnimations.getTransformation("CYCLE", slot, 0, key, now);
+            if (cycle[2] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0D, -1.625D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) cycle[2]));
+            pose.translate(0D, 1.625D, 0D);
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -558,7 +567,7 @@ final class GunAnimator {
     }
 
     /** Rounds left in the first receiver, used by the magazine-aware bullet buses. */
-    private static int magazineCount(ItemStack stack) {
+    static int magazineCount(ItemStack stack) {
         if (!(stack.getItem() instanceof ItemGunBase gun)) return 0;
         net.minecraft.world.entity.player.Player player = net.minecraft.client.Minecraft.getInstance().player;
         Receiver[] receivers = gun.getConfig(stack, 0).getReceivers(stack);

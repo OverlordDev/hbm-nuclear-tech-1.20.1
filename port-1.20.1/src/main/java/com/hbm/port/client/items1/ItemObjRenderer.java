@@ -183,6 +183,11 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                     name = this.spec.mirrorPart;
                 }
                 if (this.animator.hidesPart(name, stack)) continue;
+                if (name.equals("Capacitor") && net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .getKey(stack.getItem()).getPath().equals("gun_tesla_cannon")) {
+                    drawTeslaCapacitors(pose, mesh, out, light, overlay, stack);
+                    continue;
+                }
                 if (this.spec.kind == GunSpec.Kind.FATMAN && part.equals("Piston") && !loaded) {
                     pose.pushPose();
                     pose.translate(0D, 0D, 3D);
@@ -205,6 +210,38 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
                     mesh.draw(extra, pose.last(), out, light, overlay, -1);
                 }
             }
+        }
+
+        /** The original tesla renderer draws up to eight capacitor segments around the spinning cog. */
+        private void drawTeslaCapacitors(PoseStack pose, ClientItemObjMesh mesh, VertexConsumer out,
+                int light, int overlay, ItemStack stack) {
+            net.minecraft.client.Minecraft mc = net.minecraft.client.Minecraft.getInstance();
+            int slot = mc.player == null ? 0 : mc.player.getInventory().selected;
+            String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
+            double cogAngle = com.hbm.port.client.anim.GunAnimations
+                    .getTransformation("CYCLE", slot, 0, key, net.minecraft.Util.getMillis())[2];
+            int amount = GunAnimator.magazineCount(stack);
+            pose.pushPose();
+            pose.translate(0D, -1.625D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) cogAngle));
+            pose.translate(0D, 1.625D, 0D);
+            for (int i = 0; i < Math.min(amount, 8); i++) {
+                mesh.draw("Capacitor", pose.last(), out, light, overlay, -1);
+                if (i < 4) {
+                    pose.translate(0D, -1.625D, 0D);
+                    pose.mulPose(Axis.ZP.rotationDegrees(-22.5F));
+                    pose.translate(0D, 1.625D, 0D);
+                } else {
+                    if (i == 4) {
+                        pose.translate(0D, -1.625D, 0D);
+                        pose.mulPose(Axis.ZP.rotationDegrees((float) -cogAngle));
+                        pose.translate(0D, 1.625D, 0D);
+                        pose.translate(-cogAngle * 0.5D / 22.5D, 0D, 0D);
+                    }
+                    pose.translate(0.5D, 0D, 0D);
+                }
+            }
+            pose.popPose();
         }
 
         private static boolean fatmanBalefire(ItemStack stack) {
