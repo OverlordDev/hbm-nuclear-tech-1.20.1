@@ -31,6 +31,8 @@ public final class GunAnimationData {
         if (gunId.equals("gun_autoshotgun") || gunId.equals("gun_autoshotgun_shredder")) return shredder(type);
         if (gunId.equals("gun_autoshotgun_sexy")) return sexy(type, magCount);
         if (gunId.equals("gun_maresleg")) return maresleg(type, magCount);
+        if (gunId.equals("gun_maresleg_akimbo") || gunId.equals("gun_maresleg_short")
+                || gunId.equals("gun_maresleg_broken")) return mareslegShort(type, magCount);
         if (gunId.equals("gun_stg77")) return stg77(type, aiming);
         if (gunId.equals("gun_congolake")) return congolake(type, magCount);
         if (gunId.equals("gun_flamer") || gunId.equals("gun_flamer_daybreaker")
@@ -578,6 +580,32 @@ public final class GunAnimationData {
             }
 
             return null;
+    }
+
+    /** {@code LAMBDA_MARESLEG_SHORT_ANIMS}. */
+    private static BusAnimation mareslegShort(String type, int ammo) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(-60, 0, 0, 0).addPos(0, 0, -3, 250, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(0, 0, 0, 50).addPos(0, 0, -1, 50).addPos(0, 0, 0, 250))
+                    .addBus("SIGHT", new BusAnimationSequence().addPos(35, 0, 0, 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("LEVER", new BusAnimationSequence().addPos(0, 0, 0, 600).addPos(-85, 0, 0, 200).addPos(0, 0, 0, 200))
+                    .addBus("HAMMER", new BusAnimationSequence().addPos(30, 0, 0, 50).addPos(30, 0, 0, 550).addPos(0, 0, 0, 200))
+                    .addBus("FLIP", new BusAnimationSequence().addPos(0, 0, 0, 600).addPos(360, 0, 0, 400))
+                    .addBus("SHELL", new BusAnimationSequence().addPos(-20, 0, 0, 0)); //gets rid of the shell in the barrel during cycling
+            case CYCLE_DRY: return new BusAnimation()
+                    .addBus("LEVER", new BusAnimationSequence().addPos(0, 0, 0, 600).addPos(-90, 0, 0, 200).addPos(0, 0, 0, 200))
+                    .addBus("HAMMER", new BusAnimationSequence().addPos(30, 0, 0, 50).addPos(30, 0, 0, 550).addPos(0, 0, 0, 200))
+                    .addBus("FLIP", new BusAnimationSequence().addPos(0, 0, 0, 600).addPos(360, 0, 0, 400))
+                    .addBus("SHELL", new BusAnimationSequence().addPos(-20, 0, 0, 0));
+            case JAMMED: return new BusAnimation()
+                    .addBus("LIFT", new BusAnimationSequence().addPos(30, 0, 0, 0).addPos(30, 0, 0, 250).addPos(0, 0, 0, 400, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("LEVER", new BusAnimationSequence().addPos(-85, 0, 0, 0).addPos(-15, 0, 0, 200).addPos(-15, 0, 0, 650).addPos(-85, 0, 0, 200).addPos(-15, 0, 0, 200).addPos(-15, 0, 0, 200).addPos(-85, 0, 0, 200).addPos(0, 0, 0, 200))
+                    .addBus("FLAG", new BusAnimationSequence().addPos(1, 1, 1, 0));
+            }
+
+            return maresleg(type, ammo);
     }
 
     public static boolean isMinigun(String gunId) {

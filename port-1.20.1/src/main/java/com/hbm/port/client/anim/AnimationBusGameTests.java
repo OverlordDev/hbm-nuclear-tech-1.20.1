@@ -262,5 +262,20 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void mareslegShortAnimationDataFallsBackLikeTheOriginal(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_maresleg_akimbo", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("LIFT") == null) {
+            helper.fail("maresleg short reload must fall back to the long maresleg data");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_maresleg_short", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("SHELL") == null || cycle.getBus("FLIP") == null) {
+            helper.fail("maresleg short cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
