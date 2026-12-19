@@ -135,6 +135,34 @@ public final class Weapons1GameTests {
         helper.fail(message);
     }
 
+    /** The sprite rectangles of {@code Crosshair}, copied from the original enum. */
+    @GameTest(template = "empty", batch = "weapons1")
+    public static void crosshairTableMatchesOriginal(GameTestHelper helper) {
+        String[] table = {
+                "NONE|0|0|0", "CROSS|1|55|16", "CIRCLE|19|55|16", "SEMI|37|55|16", "KRUCK|55|55|16",
+                "DUAL|1|73|16", "SPLIT|19|73|16", "CLASSIC|37|73|16", "BOX|55|73|16",
+                "L_CROSS|0|90|32", "L_KRUCK|32|90|32", "L_CLASSIC|64|90|32", "L_CIRCLE|96|90|32",
+                "L_SPLIT|0|122|32", "L_ARROWS|32|122|32", "L_BOX|64|122|32", "L_CIRCUMFLEX|96|122|32",
+                "L_RAD|0|154|32", "L_MODERN|32|154|32", "L_BOX_OUTLINE|64|154|32"};
+        for (String row : table) {
+            String[] f = row.split("\\|");
+            var crosshair = com.hbm.port.weapon.Crosshair.valueOf(f[0]);
+            if (crosshair.x != Integer.parseInt(f[1]) || crosshair.y != Integer.parseInt(f[2])
+                    || crosshair.size != Integer.parseInt(f[3])) {
+                close(helper, "crosshair sprite changed: " + row);
+                return;
+            }
+        }
+        if (com.hbm.port.weapon.Crosshair.values().length != table.length
+                || com.hbm.port.weapon.Crosshair.byName("L_CLASSIC") != com.hbm.port.weapon.Crosshair.L_CLASSIC
+                || com.hbm.port.weapon.Crosshair.byName(null) != com.hbm.port.weapon.Crosshair.NONE
+                || com.hbm.port.weapon.Crosshair.byName("bogus") != com.hbm.port.weapon.Crosshair.NONE) {
+            close(helper, "crosshair lookup changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty", batch = "weapons1")
     public static void weapons1RegistrationIdsAndCreativeItems(GameTestHelper helper) {
         Set<String> expected = new HashSet<>();
@@ -299,6 +327,9 @@ public final class Weapons1GameTests {
                         || config.getThermalSights(stack) != Boolean.parseBoolean(f[14])
                         || !java.util.Objects.equals(config.getScopeTexture(stack), expectedScope)) {
                     close(helper, id + " gun config " + c + " core fields changed"); return;
+                }
+                if (!com.hbm.port.weapon.Crosshair.byName(f[9]).name().equals(f[9])) {
+                    close(helper, id + " crosshair is not in the port table: " + f[9]); return;
                 }
             }
         }

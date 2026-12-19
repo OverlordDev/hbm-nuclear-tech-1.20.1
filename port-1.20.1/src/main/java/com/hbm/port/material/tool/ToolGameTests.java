@@ -201,6 +201,45 @@ public class ToolGameTests {
         helper.succeed();
     }
 
+    /** Every tool item declared in the original {@code ModItems} (pickaxe/axe/shovel/hoe/sword). */
+    private static final String[] ORIGINAL_TOOLS = {
+            "alloy_axe", "alloy_hoe", "alloy_pickaxe", "alloy_shovel", "alloy_sword", "big_sword",
+            "bismuth_axe", "bismuth_pickaxe", "chlorophyte_axe", "chlorophyte_pickaxe", "cmb_axe",
+            "cmb_hoe", "cmb_pickaxe", "cmb_shovel", "cmb_sword", "cobalt_axe", "cobalt_decorated_axe",
+            "cobalt_decorated_hoe", "cobalt_decorated_pickaxe", "cobalt_decorated_shovel",
+            "cobalt_decorated_sword", "cobalt_hoe", "cobalt_pickaxe", "cobalt_shovel", "cobalt_sword",
+            "desh_axe", "desh_hoe", "desh_pickaxe", "desh_shovel", "desh_sword", "dnt_sword",
+            "dwarven_pickaxe", "elec_axe", "elec_pickaxe", "elec_shovel", "elec_sword", "mese_axe",
+            "mese_pickaxe", "meteorite_sword", "redstone_sword", "schrabidium_axe", "schrabidium_hoe",
+            "schrabidium_pickaxe", "schrabidium_shovel", "schrabidium_sword", "shimmer_axe",
+            "starmetal_axe", "starmetal_hoe", "starmetal_pickaxe", "starmetal_shovel", "starmetal_sword",
+            "steel_axe", "steel_hoe", "steel_pickaxe", "steel_shovel", "steel_sword", "titanium_axe",
+            "titanium_hoe", "titanium_pickaxe", "titanium_shovel", "titanium_sword", "volcanic_axe",
+            "volcanic_pickaxe"};
+
+    /**
+     * Snapshot of the original tools the port does not register. The deprecated alloy set is
+     * deliberately dropped; the rest are known gaps (their renderers exist, the items do not).
+     * Registering one of them, or losing any other tool, must update this set.
+     */
+    private static final java.util.Set<String> KNOWN_ABSENT_TOOLS = java.util.Set.of(
+            "alloy_axe", "alloy_hoe", "alloy_pickaxe", "alloy_shovel", "alloy_sword",
+            "bismuth_axe", "bismuth_pickaxe", "chlorophyte_axe", "chlorophyte_pickaxe", "dnt_sword",
+            "mese_axe", "shimmer_axe", "volcanic_axe", "volcanic_pickaxe");
+
+    @GameTest(template = "empty")
+    public static void originalToolsAreRegisteredOrDocumented(GameTestHelper helper) {
+        java.util.Set<String> missing = new java.util.TreeSet<>();
+        for (String id : ORIGINAL_TOOLS) {
+            if (!BuiltInRegistries.ITEM.containsKey(new ResourceLocation(HbmPort.MOD_ID, id))) missing.add(id);
+        }
+        if (!missing.equals(new java.util.TreeSet<>(KNOWN_ABSENT_TOOLS))) {
+            helper.fail("Absent original tools changed: " + missing);
+            return;
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void toolCreativeEntries(GameTestHelper helper) {
         List<Item> creative = ToolRegistration.creativeItems();

@@ -1,0 +1,14 @@
+# Weapon HUD: crosshair and ammo counter
+
+The Sedna HUD layer was missing: the port stored each gun's crosshair settings but never drew them, and had no ammo counter.
+
+## Changes
+
+- `com.hbm.port.weapon.Crosshair` is the original enum with all 20 sprite rectangles in `textures/misc/overlay_misc.png`, plus a null-safe name lookup.
+- `GunHudOverlay` now handles the CROSSHAIR overlay like `ItemGunBaseNT.renderHUD`: for a held `ItemGunBase` the vanilla crosshair is cancelled, the configured crosshair is drawn centred (32 px for the large variants), and it stays hidden while aiming when `hideCrosshair` is set.
+- The ammo counter from `HUDComponentAmmoCounter` is drawn above the hotbar on the right: the current magazine's ammo icon (from its `BulletConfig`) and `amount / capacity`, with the infinite marker for magazines that never run out. The existing B92 charge bar is kept.
+- Reload motion already exists in `GunAnimator`; the per-part Sedna animation buses are a separate, much larger system and remain unported.
+
+## Validation
+
+`Weapons1GameTests.crosshairTableMatchesOriginal` pins every sprite rectangle and the lookup rules, and the existing gun-config table now also asserts that every configured crosshair name exists in the port table.
