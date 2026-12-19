@@ -76,5 +76,32 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void gunAnimationRailsExpireAndMatchTheItem(GameTestHelper helper) {
+        GunAnimations.clear();
+        long now = 1000L;
+        BusAnimationSequence sequence = new BusAnimationSequence();
+        sequence.addPos(0, 0, -1, 100);
+        sequence.addPos(0, 0, 0, 100);
+        BusAnimation animation = new BusAnimation().addBus("RECOIL", sequence);
+        GunAnimations.start(3, 1, "hbm:gun_debug", animation, false, now);
+        double[] at = GunAnimations.getTransformation("RECOIL", 3, 1, "hbm:gun_debug", now + 50);
+        if (GunAnimations.get(3, 1, "hbm:gun_debug", now + 50) == null || at[2] >= 0D || at[2] < -1D) {
+            helper.fail("The recoil rail did not interpolate: " + at[2]);
+            return;
+        }
+        if (GunAnimations.get(3, 1, "hbm:other", now + 50) != null) {
+            helper.fail("Switching items must cancel the rail");
+            return;
+        }
+        GunAnimations.start(3, 1, "hbm:gun_debug", animation, false, now);
+        if (GunAnimations.get(3, 1, "hbm:gun_debug", now + 1000) != null) {
+            helper.fail("A finished animation must be dropped");
+            return;
+        }
+        GunAnimations.clear();
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

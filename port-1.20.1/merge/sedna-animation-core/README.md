@@ -9,6 +9,12 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `BusAnimation`: named buses, total duration and `getTimedTransformation`.
 - `AnimationBusGameTests`: linear interpolation and last-frame hold, default scale, the original CONSTANT semantics (a constant keyframe holds during the following segment), SIN_FULL quarter-time easing, and named bus lookup/duration.
 
+## Rails and first consumer
+
+- `GunAnimations` is the port of `HbmAnimations`: nine hotbar slots with eight rails, keyed by item id, with expiry and item-change cancellation. The 1.7.10 start packet is unnecessary because the gun state machine is already synced in item NBT.
+- `GunAnimator` starts the original `XFactoryEnergy` RECOIL bus on every shot and applies its translation through the ported bus instead of the previous ad-hoc curve.
+- `AnimationBusGameTests` additionally pins the rail expiry and item-key rules.
+
 ## Still to come
 
 The original animation data lives across the `XFactory*` weapon classes and is consumed by about forty `ItemRender*` renderer classes with bespoke part transforms. Hooking the ported bus into `ItemGunBase` state changes and porting those per-gun definitions and transforms is the next stage; the ported core is what they will run on.

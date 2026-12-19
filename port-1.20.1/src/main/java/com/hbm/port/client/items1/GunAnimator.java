@@ -1,6 +1,10 @@
 package com.hbm.port.client.items1;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.client.anim.BusAnimation;
+import com.hbm.port.client.anim.BusAnimationKeyframe;
+import com.hbm.port.client.anim.BusAnimationSequence;
+import com.hbm.port.client.anim.GunAnimations;
 import com.hbm.port.weapon.GunPartAnimation;
 import com.hbm.port.weapon.ItemGunBase;
 import com.hbm.port.weapon.ItemGunBase.GunAnimation;
@@ -24,8 +28,12 @@ import org.joml.Vector3f;
 final class GunAnimator {
     private static final ResourceLocation PLUME = ResourceLocation.fromNamespaceAndPath(
             HbmPort.MOD_ID, "textures/models/weapons/lilmac_plume.png");
-    private static final long RECOIL_MS = 220, FLASH_MS = 90;
+    private static final long FLASH_MS = 90;
     private static final float REACH = 7F;
+    /** {@code XFactoryEnergy}'s standard RECOIL bus, now evaluated by the ported animation core. */
+    private static final BusAnimation RECOIL = new BusAnimation().addBus("RECOIL",
+            new BusAnimationSequence().addPos(0, 0, -1, 100, BusAnimationKeyframe.IType.SIN_DOWN)
+                    .addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL));
 
     private static final class Hand {
         GunState state;
@@ -62,9 +70,13 @@ final class GunAnimator {
         GunState state = ItemGunBase.getState(stack, 0);
         int timer = ItemGunBase.getTimer(stack, 0);
         boolean fresh = hand.state != null && now - hand.frameAt < 500;
+        int slot = net.minecraft.client.Minecraft.getInstance().player == null ? 0
+                : net.minecraft.client.Minecraft.getInstance().player.getInventory().selected;
+        String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         if (fresh && state == GunState.COOLDOWN && (hand.state != GunState.COOLDOWN || timer > hand.timer)
                 && ItemGunBase.getLastAnim(stack, 0) != GunAnimation.CYCLE_DRY) {
             hand.shotAt = now;
+            GunAnimations.start(slot, left ? 1 : 0, key, RECOIL, false, now);
         }
         float target = state == GunState.RELOADING ? 1F : 0F;
         float step = fresh ? 1F - (float) Math.exp(-(now - hand.frameAt) / 90D) : 1F;
@@ -73,14 +85,11 @@ final class GunAnimator {
         hand.timer = timer;
         hand.frameAt = now;
 
-        float t = (now - hand.shotAt) / (float) RECOIL_MS;
-        if (t >= 0F && t < 1F) {
-            // Fast kick, slower return.
-            float kick = t < 0.2F ? t / 0.2F : (float) Math.pow(1F - (t - 0.2F) / 0.8F, 2);
-            float scale = ItemGunBase.getIsAiming(stack) ? 0.5F : 1F;
-            pose.translate(0F, 0.015F * kick * scale, 0.09F * kick * scale);
-            pose.mulPose(Axis.XP.rotationDegrees(5F * kick * scale));
-        }
+        double[] recoil = GunAnimations.getTransformation("RECOIL", slot, left ? 1 : 0, key, now);
+        float scale = ItemGunBase.getIsAiming(stack) ? 0.5F : 1F;
+        pose.translate((float) recoil[0] * 0.09F * scale, (float) recoil[1] * 0.015F * scale,
+                (float) recoil[2] * 0.09F * scale);
+        pose.mulPose(Axis.XP.rotationDegrees(5F * (float) -recoil[2] * scale));
         if (hand.reload > 0.001F) {
             float r = hand.reload;
             pose.translate((left ? 0.05F : -0.05F) * r, -0.16F * r, 0F);
