@@ -346,6 +346,35 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_heavy_revolver") || key.endsWith(":gun_heavy_revolver_lilmac")) {
+            if (part.equals("Pivot")) {
+                double[] flip = GunAnimations.getTransformation("RELOAD_CYLINDER", slot, 0, key, now);
+                if (flip[0] == 0D) return false;
+                pose.pushPose();
+                pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+                return true;
+            }
+            if (part.equals("Cylinder")) {
+                double[] drum = GunAnimations.getTransformation("DRUM", slot, 0, key, now);
+                if (drum[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 1.75D, 0D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) (drum[2] * -60D)));
+                pose.translate(0D, -1.75D, 0D);
+                return true;
+            }
+            if (part.equals("Hammer")) {
+                double[] hammer = GunAnimations.getTransformation("HAMMER", slot, 0, key, now);
+                return pivotRotate(pose, Axis.ZP, (float) (-30D + 30D * hammer[2]), 4D, 1.25D, 0D);
+            }
+            if (part.equals("Bullets") || part.equals("Casings")) {
+                double[] bullets = GunAnimations.getTransformation("RELOAD_BULLETS", slot, 0, key, now);
+                if (bullets[0] == 0D && bullets[1] == 0D && bullets[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate((float) bullets[0], (float) bullets[1], (float) bullets[2]);
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -485,6 +514,9 @@ final class GunAnimator {
         String bus = part.equals("Bullet") ? "BULLET" : part.equals("Bullets") ? "BULLETS" : null;
         if (bus != null) return GunAnimations.getTransformation(bus, slot, 0, key, now)[0] == 1D;
         if (part.equals("Shot")) return GunAnimations.getTransformation("SHOT", slot, 0, key, now)[0] == 0D;
+        if (part.equals("Bullets")) {
+            return GunAnimations.getTransformation("RELOAD_BULLETS_CON", slot, 0, key, now)[0] == 1D;
+        }
         if (part.equals("Speedloader")) {
             double[] loader = GunAnimations.getTransformation("LOADER", slot, 0, key, now);
             return loader[0] == 0D && loader[1] == 0D && loader[2] == 0D;

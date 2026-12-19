@@ -393,5 +393,26 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void lilmacAnimationDataUsesTheNopipFallback(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_heavy_revolver", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("RELOAD_CYLINDER") == null
+                || reload.getBus("RELOAD_BULLETS") == null || reload.getBus("RELAOD_TILT") == null) {
+            helper.fail("lilmac reload data changed");
+            return;
+        }
+        BusAnimation equip = GunAnimationData.forGun("gun_heavy_revolver_lilmac", GunAnimationData.EQUIP, false, 5);
+        if (equip == null || equip.getBus("SPIN") == null) {
+            helper.fail("lilmac equip data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_heavy_revolver", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("DRUM") == null || cycle.getBus("HAMMER") == null) {
+            helper.fail("lilmac cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
