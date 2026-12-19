@@ -36,6 +36,9 @@ public final class StaticMachineRenderers {
 
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
+        // The large launch pad has an animated erector, so it needs a dynamic renderer.
+        event.registerBlockEntityRenderer(
+                com.hbm.port.missile.Missile3Registration.LAUNCH_PAD_LARGE_ENTITY.get(), LaunchPadLargeRenderer::new);
         add(event, "machine_excavator", facing(180, 0, 270, 90).then(p -> p.translate(0, -3, 0)),
                 parts("machines/mining_drill", "textures/models/machines/mining_drill.png",
                         "Main", "Crusher1", "Crusher2", "Drillbit", "Shaft"));
@@ -77,8 +80,6 @@ public final class StaticMachineRenderers {
                 parts("machines/radar_large", "textures/models/machines/radar_large.png", "Radar", "Dish"));
         add(event, "radar_screen", facing(90, 270, 180, 0),
                 List.of(whole("models/machines/radar_screen.obj", "textures/models/machines/radar_screen.png")));
-        add(event, "launch_pad_large", facing(90, 270, 180, 0),
-                parts("weapons/launch_pad_erector", "textures/models/launchpad/pad.png", "Pad"));
 
         add(event, "machine_boiler", facing(180, 0, 270, 90),
                 List.of(whole("models/machines/boiler.obj", "textures/models/machines/boiler.png")));
