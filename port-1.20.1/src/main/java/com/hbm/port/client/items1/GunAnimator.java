@@ -309,11 +309,17 @@ final class GunAnimator {
             }
             if (part.equals("Handle")) {
                 double[] handle = GunAnimations.getTransformation("HANDLE", slot, 0, key, now);
-                if (handle[1] == 0D && handle[2] == 0D) return false;
+                double[] plug = GunAnimations.getTransformation("PLUG", slot, 0, key, now);
+                if (handle[1] == 0D && handle[2] == 0D && plug[2] == 0D) return false;
+                // Exact sequence of ItemRenderG3's handle block.
                 pose.pushPose();
-                pose.translate(0D, 0.625D, 5.25D);
+                pose.translate(0D, 0.625D, (float) plug[2]);
                 pose.mulPose(Axis.ZP.rotationDegrees((float) handle[2]));
+                pose.translate(0D, -0.625D, 0D);
+                pose.translate(0D, 0.625D, 5.25D);
+                pose.mulPose(Axis.ZP.rotationDegrees(22.5F));
                 pose.mulPose(Axis.YP.rotationDegrees((float) handle[1]));
+                pose.mulPose(Axis.ZP.rotationDegrees(-22.5F));
                 pose.translate(0D, -0.625D, -5.25D);
                 return true;
             }
