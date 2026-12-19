@@ -563,5 +563,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void fliegerfaustAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_fliegerfaust", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("RELOAD") == null || reload.getBus("DRUM") == null
+                || reload.getBus("DRUMROT") == null || reload.getBus("UNLOADING") == null) {
+            helper.fail("fliegerfaust reload data changed");
+            return;
+        }
+        BusAnimation inspect = GunAnimationData.forGun("gun_fliegerfaust", GunAnimationData.INSPECT, false, 0);
+        if (inspect == null || inspect.getBus("ROCKET") == null) {
+            helper.fail("fliegerfaust inspect data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

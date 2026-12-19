@@ -182,7 +182,8 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_fliegerfaust", w("fliegerfaust"), t("fliegerfaust"))
                 .aim(-2.2F, -1.6F, -1.2F, -0.9375F, -0.96875F, -2.5F).aimRotZ(-45F).fpScale(1.25F)
                 .tp(2F, 0F, 1F, -2F).inv(1.375F, 0F, 0.5F, 0F)
-                .parts("Launcher", "Drum").build());
+                .parts("Launcher", "Drum", "Rocket1", "Rocket2", "Rocket3", "Rocket4", "Rocket5",
+                        "Rocket6", "Rocket7", "Rocket8", "Rocket9").build());
         put(GunSpec.builder("gun_missile_launcher", w("missile_launcher"), t("missile_launcher"))
                 .aim(-1.2F, -1F, 0.4F, -0.8F, -1F, 0F).fpScale(0.5F)
                 .tp(2.5F, 0F, -0.5F, -2F).inv(1.5F, 0F, -0.5F, 0F)

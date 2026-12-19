@@ -486,6 +486,17 @@ final class GunAnimator {
             pose.translate(0D, 0D, (float) (push[0] * 3D));
             return true;
         }
+        if (key.endsWith(":gun_fliegerfaust") && (part.equals("Drum") || part.startsWith("Rocket"))) {
+            double[] drum = GunAnimations.getTransformation("DRUM", slot, 0, key, now);
+            double[] drumrot = GunAnimations.getTransformation("DRUMROT", slot, 0, key, now);
+            pose.pushPose();
+            pose.translate(0D, 0D, 2D);
+            pose.translate((float) drum[0], (float) drum[1], (float) drum[2]);
+            pose.translate(0D, 0D, -8.5D);
+            pose.mulPose(Axis.XP.rotationDegrees((float) drumrot[0]));
+            pose.translate(0D, 0D, 8.5D);
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -602,6 +613,10 @@ final class GunAnimator {
         }
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+        if (key.endsWith(":gun_fliegerfaust")) {
+            double[] reload = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
+            if (reload[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) reload[0]));
+        }
         if (key.endsWith(":gun_quadro")) {
             double[] reload = GunAnimations.getTransformation("RELOAD_ROTATE", slot, rail, key, now);
             if (reload[2] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) reload[2]));
@@ -641,6 +656,17 @@ final class GunAnimator {
         String bus = part.equals("Bullet") ? "BULLET" : part.equals("Bullets") ? "BULLETS" : null;
         if (bus != null) return GunAnimations.getTransformation(bus, slot, 0, key, now)[0] == 1D;
         if (part.equals("Shot")) return GunAnimations.getTransformation("SHOT", slot, 0, key, now)[0] == 0D;
+        if (part.startsWith("Rocket") && part.length() > "Rocket".length()) {
+            int number;
+            try {
+                number = Integer.parseInt(part.substring("Rocket".length()));
+            } catch (NumberFormatException e) {
+                return false;
+            }
+            double unloading = GunAnimations.getTransformation("UNLOADING", slot, 0, key, now)[0];
+            int visible = unloading > 0D ? magazineCount(stack) : 9;
+            return number > visible;
+        }
         if (part.equals("Bullets")) {
             return GunAnimations.getTransformation("RELOAD_BULLETS_CON", slot, 0, key, now)[0] == 1D;
         }
