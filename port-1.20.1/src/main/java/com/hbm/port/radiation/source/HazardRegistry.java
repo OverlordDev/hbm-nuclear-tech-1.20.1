@@ -41,6 +41,8 @@ public final class HazardRegistry {
     public static final float BILLET = 0.5F;
     /** {@code HazardRegistry.powder}. */
     public static final float POWDER = 3.0F;
+    /** {@code HazardRegistry.powder_tiny}: the dustSmall shape factor. */
+    public static final float POWDER_TINY = 0.3F;
     /** {@code HazardRegistry.crystal = block}; the original refined-crystal hazard multiplier. */
     public static final float CRYSTAL = 10.0F;
     /** {@code HazardRegistry.ore}. */
@@ -84,6 +86,9 @@ public final class HazardRegistry {
     public static final float CO60 = 30.0F;
     public static final float SR90 = 15.0F;
     public static final float AC227 = 30.0F;
+    public static final float I131 = 150.0F;
+    public static final float CS137 = 20.0F;
+    public static final float AT209 = 7_500.0F;
     /** {@code HazardRegistry.uzh}: uranium zirconium hydride fuel material. */
     public static final float UZH = 0.125F;
     /** {@code HazardRegistry.amf}: americium fuel material. */
@@ -215,6 +220,11 @@ public final class HazardRegistry {
             case "technetium" -> TC99;
             case "co60" -> CO60;
             case "sr90" -> SR90;
+            case "au198" -> AU198;
+            case "i131" -> I131;
+            case "xe135" -> XE135;
+            case "cs137" -> CS137;
+            case "at209" -> AT209;
             case "actinium" -> AC227;
             case "nuclear_waste" -> WASTE;
             default -> 0F;
@@ -244,7 +254,13 @@ public final class HazardRegistry {
         if (path.startsWith("ingot_")) return getMaterialRadiation(path.substring(6)) * INGOT;
         if (path.startsWith("nugget_")) return getMaterialRadiation(path.substring(7)) * NUGGET;
         if (path.startsWith("billet_")) return getMaterialRadiation(path.substring(7)) * BILLET;
-        if (path.startsWith("powder_")) return getMaterialRadiation(path.substring(7)) * POWDER;
+        // Explicit original registration: balefire powder is 500 RAD/s regardless of any material.
+        if (path.equals("powder_balefire")) return 500.0F;
+        if (path.startsWith("powder_")) {
+            boolean tiny = path.endsWith("_tiny");
+            String material = path.substring(7, tiny ? path.length() - 5 : path.length());
+            return getMaterialRadiation(material) * (tiny ? POWDER_TINY : POWDER);
+        }
         if (path.startsWith("rod_quad_")) return getBreedingRodRadiation(path.substring(9)) * ROD_QUAD;
         if (path.startsWith("rod_dual_")) return getBreedingRodRadiation(path.substring(9)) * ROD_DUAL;
         if (path.startsWith("rod_")) return getBreedingRodRadiation(path.substring(4));

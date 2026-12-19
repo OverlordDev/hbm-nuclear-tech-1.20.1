@@ -46,8 +46,23 @@ public final class ItemHazards {
         return switch (path) {
             case "debris_graphite", "debris_fuel" -> 5F;
             case "billet_flashlead" -> 7F;
-            case "powder_caesium" -> 3F;
             case "crystal_phosphorus" -> 20F;
+            // Powder hazards from OreDictManager: the HOT level is multiplied by the dust
+            // shape factor (3 for dust, 0.3 for dustSmall), like every other hazard entry.
+            case "powder_caesium" -> 3F;
+            case "powder_at209" -> 60F;
+            case "powder_au198" -> 15F;
+            case "powder_co60" -> 3F;
+            case "powder_cs137" -> 9F;
+            case "powder_cs137_tiny" -> 0.9F;
+            case "powder_i131" -> 3F;
+            case "powder_i131_tiny" -> 0.3F;
+            case "powder_polonium" -> 9F;
+            case "powder_sr90" -> 3F;
+            case "powder_sr90_tiny" -> 0.3F;
+            case "powder_strontium" -> 3F;
+            case "powder_xe135" -> 30F;
+            case "powder_xe135_tiny" -> 3F;
             default -> 0F;
         };
     }
@@ -119,6 +134,16 @@ public final class ItemHazards {
         put("fleija_propellant", Kind.BLINDING, 50F);
         put("solinium_core", Kind.BLINDING, 45F);
         put("powder_caesium", Kind.HYDROACTIVE, 1F);
+        // OreDictManager hydro(1) on LI, NA, SR and SR90, hydro(3) on CS137, scaled by the
+        // dust shape factor (3 for dust, 0.3 for dustSmall).
+        put("powder_lithium", Kind.HYDROACTIVE, 3F);
+        put("powder_lithium_tiny", Kind.HYDROACTIVE, 0.3F);
+        put("powder_sodium", Kind.HYDROACTIVE, 3F);
+        put("powder_strontium", Kind.HYDROACTIVE, 3F);
+        put("powder_sr90", Kind.HYDROACTIVE, 3F);
+        put("powder_sr90_tiny", Kind.HYDROACTIVE, 0.3F);
+        put("powder_cs137", Kind.HYDROACTIVE, 9F);
+        put("powder_cs137_tiny", Kind.HYDROACTIVE, 0.9F);
         put("crystal_lithium", Kind.HYDROACTIVE, 10F);
         put("nuke_fstbmb", Kind.DIGAMMA, 0.01F);
         put("holotape_damaged", Kind.DIGAMMA, 1_000F);
