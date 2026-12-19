@@ -475,6 +475,17 @@ final class GunAnimator {
         if (key.endsWith(":gun_panzerschreck") && part.equals("Rocket")) {
             return translatedPose(pose, "ROCKET", slot, key, now);
         }
+        if (key.endsWith(":gun_quadro") && part.equals("Rockets")) {
+            double[] push = GunAnimations.getTransformation("RELOAD_PUSH", slot, 0, key, now);
+            if (push[0] == 0D && push[1] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0D, -1D, 0D);
+            pose.translate(0D, 3D, 0D);
+            pose.mulPose(Axis.XP.rotationDegrees((float) (push[1] * 30D)));
+            pose.translate(0D, -3D, 0D);
+            pose.translate(0D, 0D, (float) (push[0] * 3D));
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -591,6 +602,10 @@ final class GunAnimator {
         }
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+        if (key.endsWith(":gun_quadro")) {
+            double[] reload = GunAnimations.getTransformation("RELOAD_ROTATE", slot, rail, key, now);
+            if (reload[2] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) reload[2]));
+        }
         if (key.endsWith(":gun_panzerschreck")) {
             double[] reload = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
             if (reload[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) reload[0]));

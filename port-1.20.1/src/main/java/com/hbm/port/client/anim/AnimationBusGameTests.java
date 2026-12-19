@@ -548,5 +548,20 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void quadroAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_quadro", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("RELOAD_ROTATE") == null || reload.getBus("RELOAD_PUSH") == null) {
+            helper.fail("quadro reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_quadro", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("RECOIL") == null) {
+            helper.fail("quadro cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
