@@ -107,7 +107,7 @@ public final class AnimationBusGameTests {
     public static void minigunAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
         BusAnimation cycle = GunAnimationData.forGun("gun_minigun", GunAnimationData.CYCLE, false, 30);
         if (cycle == null || cycle.getBus("ROTATE") == null || cycle.getBus("RECOIL") == null
-                || GunAnimationData.forGun("gun_debug", GunAnimationData.CYCLE, false, 10) != null
+                || GunAnimationData.forGun("not_a_gun", GunAnimationData.CYCLE, false, 10) != null
                 || GunAnimationData.forGun("gun_minigun", "UNKNOWN", false, 30) != null) {
             helper.fail("minigun animation data changed");
             return;
@@ -708,6 +708,26 @@ public final class AnimationBusGameTests {
                 || cycle == null || cycle.getBus("SWINGRIGHT") == null || cycle.getBus("SWINGLEFT") == null
                 || alt == null || alt.getBus("SWEEPTURN") == null || alt.getBus("SWEEPCUT") == null) {
             helper.fail("PA melee animation data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void debugGunAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_debug", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("RELOAD_CYLINDER") == null || reload.getBus("RELOAD_BULLETS") == null) {
+            helper.fail("debug gun reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_debug", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("DRUM") == null || cycle.getBus("HAMMER") == null) {
+            helper.fail("debug gun cycle data changed");
+            return;
+        }
+        BusAnimation equip = GunAnimationData.forGun("gun_debug", GunAnimationData.EQUIP, false, 5);
+        if (equip == null || equip.getBus("ROTATE") == null) {
+            helper.fail("debug gun equip data changed");
             return;
         }
         helper.succeed();

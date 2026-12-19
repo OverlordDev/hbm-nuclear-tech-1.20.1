@@ -346,7 +346,8 @@ final class GunAnimator {
                 return true;
             }
         }
-        if (key.endsWith(":gun_heavy_revolver") || key.endsWith(":gun_heavy_revolver_lilmac")) {
+        if (key.endsWith(":gun_heavy_revolver") || key.endsWith(":gun_heavy_revolver_lilmac")
+                || key.endsWith(":gun_debug")) {
             if (part.equals("Pivot")) {
                 double[] flip = GunAnimations.getTransformation("RELOAD_CYLINDER", slot, 0, key, now);
                 if (flip[0] == 0D) return false;
