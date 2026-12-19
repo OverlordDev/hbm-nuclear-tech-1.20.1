@@ -51,12 +51,14 @@ public final class GunPartAnimation {
     public static double[] equipPivot(String gunPath) {
         if (gunPath.startsWith("gun_minigun")) return new double[]{0, 3, -6};
         if (gunPath.equals("gun_carbine")) return new double[]{0, -1, -2};
+        if (gunPath.startsWith("gun_maresleg")) return new double[]{0, 0, -4};
         return new double[]{0, 0, 0};
     }
 
     /** Model-space pivot of the LIFT rotation; the carbine renderer uses (0, 0, -2). */
     public static double[] liftPivot(String gunPath) {
         if (gunPath.equals("gun_carbine")) return new double[]{0, 0, -2};
+        if (gunPath.startsWith("gun_maresleg")) return new double[]{0, 0, -4};
         return new double[]{0, 0, 0};
     }
 
