@@ -39,6 +39,7 @@ public final class ItemHazards {
     /** {@code HazardRegistry} HOT entries that map onto port ids. */
     public static float hot(ItemStack stack) {
         if (HbmConfig.disableHot()) return 0F;
+        if (stack.getItem() instanceof com.hbm.port.machine.rbmk.RbmkFuelRodItem rod) return rod.hot(stack);
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         String path = key.getPath();
@@ -46,8 +47,35 @@ public final class ItemHazards {
         return switch (path) {
             case "debris_graphite", "debris_fuel" -> 5F;
             case "billet_flashlead" -> 7F;
-            case "powder_caesium" -> 3F;
+            case "billet_au198" -> 2.5F;
+            case "billet_co60" -> 0.5F;
+            case "billet_pb209" -> 3.5F;
+            case "billet_polonium" -> 1.5F;
+            case "billet_pu238" -> 1.5F;
+            case "billet_sr90" -> 0.5F;
+            case "nugget_au198" -> 0.5F;
+            case "nugget_co60" -> 0.1F;
+            case "nugget_pb209" -> 0.7F;
+            case "nugget_polonium" -> 0.3F;
+            case "nugget_pu238" -> 0.3F;
+            case "nugget_sr90" -> 0.1F;
             case "crystal_phosphorus" -> 20F;
+            // Powder hazards from OreDictManager: the HOT level is multiplied by the dust
+            // shape factor (3 for dust, 0.3 for dustSmall), like every other hazard entry.
+            case "powder_caesium" -> 3F;
+            case "powder_at209" -> 60F;
+            case "powder_au198" -> 15F;
+            case "powder_co60" -> 3F;
+            case "powder_cs137" -> 9F;
+            case "powder_cs137_tiny" -> 0.9F;
+            case "powder_i131" -> 3F;
+            case "powder_i131_tiny" -> 0.3F;
+            case "powder_polonium" -> 9F;
+            case "powder_sr90" -> 3F;
+            case "powder_sr90_tiny" -> 0.3F;
+            case "powder_strontium" -> 3F;
+            case "powder_xe135" -> 30F;
+            case "powder_xe135_tiny" -> 3F;
             default -> 0F;
         };
     }
@@ -119,13 +147,44 @@ public final class ItemHazards {
         put("fleija_propellant", Kind.BLINDING, 50F);
         put("solinium_core", Kind.BLINDING, 45F);
         put("powder_caesium", Kind.HYDROACTIVE, 1F);
+        // OreDictManager hydro(1) on LI, NA, SR and SR90, hydro(3) on CS137, scaled by the
+        // dust shape factor (3 for dust, 0.3 for dustSmall).
+        put("powder_lithium", Kind.HYDROACTIVE, 3F);
+        put("powder_lithium_tiny", Kind.HYDROACTIVE, 0.3F);
+        put("powder_sodium", Kind.HYDROACTIVE, 3F);
+        put("powder_strontium", Kind.HYDROACTIVE, 3F);
+        put("powder_sr90", Kind.HYDROACTIVE, 3F);
+        put("powder_sr90_tiny", Kind.HYDROACTIVE, 0.3F);
+        put("powder_cs137", Kind.HYDROACTIVE, 9F);
+        put("powder_cs137_tiny", Kind.HYDROACTIVE, 0.9F);
+        // LI/NA hydro(1) on the other item shapes: ingot = 1, block = 10, ore = 1.
+        put("lithium", Kind.HYDROACTIVE, 1F);
+        put("block_lithium", Kind.HYDROACTIVE, 10F);
+        put("ore_gneiss_lithium", Kind.HYDROACTIVE, 1F);
         put("crystal_lithium", Kind.HYDROACTIVE, 10F);
+        // Billet hazards from the material entries (shape factor 0.5).
+        put("billet_pb209", Kind.BLINDING, 25F);
+        put("billet_schrabidium", Kind.BLINDING, 25F);
+        put("billet_schrabidium_fuel", Kind.BLINDING, 2.5F);
+        put("billet_solinium", Kind.BLINDING, 25F);
+        put("billet_sr90", Kind.HYDROACTIVE, 0.5F);
+        // Nugget hazards from the material entries (shape factor 0.1).
+        put("nugget_pb209", Kind.BLINDING, 5F);
+        put("nugget_schrabidium", Kind.BLINDING, 5F);
+        put("nugget_schrabidium_fuel", Kind.BLINDING, 0.5F);
+        put("nugget_solinium", Kind.BLINDING, 5F);
+        put("nugget_sr90", Kind.HYDROACTIVE, 0.1F);
         put("nuke_fstbmb", Kind.DIGAMMA, 0.01F);
         put("holotape_damaged", Kind.DIGAMMA, 1_000F);
+        put("rbmk_fuel_drx", Kind.DIGAMMA, 1F / 3F);
     }
 
     /** Level of one of the extra hazards on a stack (0 when it has none). */
     public static float level(ItemStack stack, Kind kind) {
+        // RBMK pellets keep their digamma in the pellet type, like their radiation.
+        if (kind == Kind.DIGAMMA && stack.getItem() instanceof com.hbm.port.item.rbmkpellet.RbmkPelletItem pellet) {
+            return pellet.type().digamma;
+        }
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (key == null) return 0F;
         String id = HbmPort.MOD_ID.equals(key.getNamespace()) ? key.getPath() : key.toString();

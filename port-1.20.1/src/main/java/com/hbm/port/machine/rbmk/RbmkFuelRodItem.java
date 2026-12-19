@@ -1,12 +1,17 @@
 package com.hbm.port.machine.rbmk;
 
+import com.hbm.port.radiation.source.HazardRegistry;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -56,6 +61,72 @@ public class RbmkFuelRodItem extends Item {
         this.nType = nType;
         this.rType = rType;
         return this;
+    }
+
+    /**
+     * Fresh and depleted RADIATION values of the original {@code HazardRegistry.registerRBMKRod}
+     * table (base, target, linear). The third value is 1 for the rods registered with the
+     * {@code linear} flag, which use {@code 1 - enrichment} instead of {@code 1 - enrichment^2}.
+     */
+    private static final Map<String, float[]> RADIATION = new HashMap<>();
+
+    private static void radiation(String id, float base, float target) { radiation(id, base, target, false); }
+
+    private static void radiation(String id, float base, float target, boolean linear) {
+        RADIATION.put(id, new float[]{base, target, linear ? 1F : 0F});
+    }
+
+    static {
+        // rod_rbmk = 4; target = wst * rod_rbmk * factor, copied from HazardRegistry lines 363-394.
+        radiation("rbmk_fuel_ueu", 1.4F, 1200F);
+        radiation("rbmk_fuel_meu", 2F, 1290F);
+        radiation("rbmk_fuel_heu233", 20F, 1860F);
+        radiation("rbmk_fuel_heu235", 4F, 1800F);
+        radiation("rbmk_fuel_uzh", 0.5F, 1200F);
+        radiation("rbmk_fuel_thmeu", 7F, 1050F);
+        radiation("rbmk_fuel_lep", 17F, 1500F);
+        radiation("rbmk_fuel_mep", 25F, 1800F);
+        radiation("rbmk_fuel_hep", 20F, 1950F);
+        radiation("rbmk_fuel_hep241", 100F, 2100F);
+        radiation("rbmk_fuel_lea", 19F, 1560F);
+        radiation("rbmk_fuel_mea", 36F, 1830F);
+        radiation("rbmk_fuel_hea241", 34F, 2010F);
+        radiation("rbmk_fuel_hea242", 38F, 2040F);
+        radiation("rbmk_fuel_men", 6F, 1350F);
+        radiation("rbmk_fuel_hen", 10F, 1800F);
+        radiation("rbmk_fuel_mox", 10F, 1530F);
+        radiation("rbmk_fuel_les", 23.4F, 1470F);
+        radiation("rbmk_fuel_mes", 23.4F, 1800F);
+        radiation("rbmk_fuel_hes", 23.4F, 3000F);
+        radiation("rbmk_fuel_leaus", 0F, 2250F);
+        radiation("rbmk_fuel_heaus", 0F, 1950F);
+        radiation("rbmk_fuel_po210be", 900F, 90F, true);
+        radiation("rbmk_fuel_ra226be", 90F, 36F, true);
+        radiation("rbmk_fuel_pu238be", 120F, 150F);
+        radiation("rbmk_fuel_balefire_gold", 2000F, 600000F, true);
+        radiation("rbmk_fuel_flashlead", 50000F, 200F, true);
+        radiation("rbmk_fuel_balefire", 1_200_000F, 120_000_000F, true);
+        radiation("rbmk_fuel_zfb_bismuth", 10F, 300F);
+        radiation("rbmk_fuel_zfb_pu241", 2F, 450F);
+        radiation("rbmk_fuel_zfb_am_mix", 10F, 600F);
+        radiation("rbmk_fuel_drx", 1_200_000F, 120_000_000F, true);
+    }
+
+    /** {@code HazardModifierRBMKRadiation}: base-to-target depletion curve plus xenon poison. */
+    public float radiation(ItemStack stack) {
+        ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        float[] entry = key == null ? null : RADIATION.get(key.getPath());
+        if (entry == null) return 0F;
+        double enrichment = getEnrichment(stack);
+        double depletion = entry[2] > 0F ? 1D - enrichment : 1D - enrichment * enrichment;
+        double radical = entry[0] + (entry[1] - entry[0]) * depletion;
+        return (float) (radical + HazardRegistry.XE135 * getPoisonLevel(stack));
+    }
+
+    /** {@code HazardModifierRBMKHot}: fire seconds from the hull heat, capped at 60. */
+    public float hot(ItemStack stack) {
+        double heat = getHullHeat(stack);
+        return (float) Math.max(0D, Math.min(Math.ceil((heat - 100D) / 10D), 60D));
     }
 
     /** {@code ItemRBMKRod.burn}: poison generation/burnup, reactivity, depletion, core heat. */

@@ -40,3 +40,28 @@ Coal and asbestos tooltips now also show the exposure per second from the curren
 `ItemContaminationGameTests` additionally checks assigned vanilla-item radiation in both hands, combined intrinsic/assigned doses, independent clearing, save/split/network round trips, malformed tags, creative/reacher protection, the raw-ore exemption, and dust tooltip rates against actual exposure.
 
 The combined ore/dust/contamination suite passes all 79 GameTests, including the six new item-contamination tests. Tooltip layout has not been manually inspected in a graphical client.
+
+## Powder, billet and shape hazards (follow-up)
+
+- Powders: `powder_au198`, `powder_i131`, `powder_xe135`, `powder_cs137`, `powder_at209` and `powder_balefire` now carry their original RADIATION, the `_tiny` (dustSmall) powders use the 0.3 shape factor instead of being unmapped, and every original HOT/HYDROACTIVE/BLINDING/ASBESTOS/COAL entry is restored (polonium, Co-60, Au-198, I-131, Xe-135, Cs-137, Sr-90, strontium, lithium, sodium).
+- Billets: all 42 hazardous billets match the original RADIATION values (material entries plus the explicit neutron-source, balefire and flashlead lines) and the original HOT/BLINDING/HYDROACTIVE extras. Billets that the original left unregistered stay inert.
+- Plates: `plate_schrabidium` 15 RAD/s and `plate_cast_schrabidium` 45 RAD/s through the plate/plateCast shape factors.
+- Lithium: HYDROACTIVE on the `lithium` ingot (1), `block_lithium` (10) and `ore_gneiss_lithium` (1), in addition to the powders.
+- RBMK fuel rods: `RbmkFuelRodItem` now carries the original fresh/depleted RADIATION table with the xenon term, the hull-heat HOT modifier, and the Digamma rod's DIGAMMA hazard.
+- The dropped Digamma Particle now spawns the 5F quasar black hole (`QuasarEntity`) and is consumed, matching `ItemDigamma.onEntityItemUpdate`.
+
+## Validation (follow-up)
+
+- 28 selected GameTests passed: `PowderHazardsGameTests`, `MaterialShapeHazardsGameTests`, `DigammaParticleGameTests`, `ItemHazardsGameTests`, `RemainingOreHazardsGameTests` and `RbmkGameTests`.
+- `gradlew.bat build` succeeded.
+
+## Nuggets and RBMK digamma rods (second follow-up)
+
+- Nuggets: HOT on Au-198 (0.5), Co-60 (0.1), Pb-209 (0.7), polonium (0.3), Pu-238 (0.3) and Sr-90 (0.1); BLINDING on Pb-209 (5), schrabidium (5), schrabidium fuel (0.5) and solinium (5); HYDROACTIVE on Sr-90 (0.1). Radiation already follows the material table at the nugget shape factor.
+- The Digamma RBMK rod's DIGAMMA hazard is applied to its holder (1/3 level, 1/60 dose per tick) and shown in the tooltip; the Digamma pellet's stored 1/24 digamma is now consumed by the same path.
+- `MaterialShapeHazardsGameTests` covers every billet and nugget (including rejects for hazards not in the original table), the plates, the lithium forms, the RBMK rod fresh/depleted radiation, the hull-heat HOT modifier and the digamma rod's tooltip and applied dose.
+
+## Validation (second follow-up)
+
+- 49 selected GameTests passed, including `MaterialShapeHazardsGameTests`, `PowderHazardsGameTests`, `DigammaParticleGameTests`, `ItemHazardsGameTests`, `RemainingOreHazardsGameTests`, `RbmkGameTests`, `RbmkPelletGameTests` and `SilexGameTests`.
+- `gradlew.bat build` succeeded.

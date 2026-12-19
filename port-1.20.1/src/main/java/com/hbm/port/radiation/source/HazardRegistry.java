@@ -3,6 +3,7 @@ package com.hbm.port.radiation.source;
 import com.hbm.port.HbmPort;
 import com.hbm.port.block.radiation.SellafiteBlock;
 import com.hbm.port.item.rbmkpellet.RbmkPelletItem;
+import com.hbm.port.machine.rbmk.RbmkFuelRodItem;
 import com.hbm.port.radiation.ItemRadiation;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
@@ -41,10 +42,16 @@ public final class HazardRegistry {
     public static final float BILLET = 0.5F;
     /** {@code HazardRegistry.powder}. */
     public static final float POWDER = 3.0F;
+    /** {@code HazardRegistry.powder_tiny}: the dustSmall shape factor. */
+    public static final float POWDER_TINY = 0.3F;
     /** {@code HazardRegistry.crystal = block}; the original refined-crystal hazard multiplier. */
     public static final float CRYSTAL = 10.0F;
     /** {@code HazardRegistry.ore}. */
     public static final float ORE = 1.0F;
+    /** {@code HazardRegistry.plate}. */
+    public static final float PLATE = 1.0F;
+    /** {@code HazardRegistry.plateCast = plate * 3}. */
+    public static final float PLATE_CAST = PLATE * 3.0F;
     /** {@code HazardRegistry.rod}, the 0.5 factor of the dual/quad multipliers. */
     public static final float ROD = 0.5F;
     /** {@code HazardRegistry.rod_dual = rod * 2}. */
@@ -84,6 +91,10 @@ public final class HazardRegistry {
     public static final float CO60 = 30.0F;
     public static final float SR90 = 15.0F;
     public static final float AC227 = 30.0F;
+    public static final float I131 = 150.0F;
+    public static final float CS137 = 20.0F;
+    public static final float AT209 = 7_500.0F;
+    public static final float GH336 = 5.0F;
     /** {@code HazardRegistry.uzh}: uranium zirconium hydride fuel material. */
     public static final float UZH = 0.125F;
     /** {@code HazardRegistry.amf}: americium fuel material. */
@@ -178,6 +189,7 @@ public final class HazardRegistry {
             return getBlockRadiation(blockItem.getBlock());
         }
         if (stack.getItem() instanceof RbmkPelletItem pellet) return pellet.radiation(stack);
+        if (stack.getItem() instanceof RbmkFuelRodItem rod) return rod.radiation(stack);
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (key == null || !HbmPort.MOD_ID.equals(key.getNamespace())) return 0F;
         return getItemRadiation(key.getPath());
@@ -215,6 +227,22 @@ public final class HazardRegistry {
             case "technetium" -> TC99;
             case "co60" -> CO60;
             case "sr90" -> SR90;
+            case "au198" -> AU198;
+            case "i131" -> I131;
+            case "xe135" -> XE135;
+            case "cs137" -> CS137;
+            case "at209" -> AT209;
+            case "pb209" -> PB209;
+            case "gh336" -> GH336;
+            case "uzh" -> UZH;
+            case "balefire_gold" -> AU198;
+            case "po210be" -> PO210BE;
+            case "pu238be" -> PU238BE;
+            case "ra226be" -> RA226BE;
+            case "hes", "les" -> SAF;
+            case "americium_fuel" -> AMF;
+            case "neptunium_fuel" -> NPF;
+            case "flashlead" -> PB209 * 1.25F;
             case "actinium" -> AC227;
             case "nuclear_waste" -> WASTE;
             default -> 0F;
@@ -244,7 +272,15 @@ public final class HazardRegistry {
         if (path.startsWith("ingot_")) return getMaterialRadiation(path.substring(6)) * INGOT;
         if (path.startsWith("nugget_")) return getMaterialRadiation(path.substring(7)) * NUGGET;
         if (path.startsWith("billet_")) return getMaterialRadiation(path.substring(7)) * BILLET;
-        if (path.startsWith("powder_")) return getMaterialRadiation(path.substring(7)) * POWDER;
+        if (path.startsWith("plate_cast_")) return getMaterialRadiation(path.substring(11)) * PLATE_CAST;
+        if (path.startsWith("plate_")) return getMaterialRadiation(path.substring(6)) * PLATE;
+        // Explicit original registration: balefire powder is 500 RAD/s regardless of any material.
+        if (path.equals("powder_balefire")) return 500.0F;
+        if (path.startsWith("powder_")) {
+            boolean tiny = path.endsWith("_tiny");
+            String material = path.substring(7, tiny ? path.length() - 5 : path.length());
+            return getMaterialRadiation(material) * (tiny ? POWDER_TINY : POWDER);
+        }
         if (path.startsWith("rod_quad_")) return getBreedingRodRadiation(path.substring(9)) * ROD_QUAD;
         if (path.startsWith("rod_dual_")) return getBreedingRodRadiation(path.substring(9)) * ROD_DUAL;
         if (path.startsWith("rod_")) return getBreedingRodRadiation(path.substring(4));
