@@ -41,6 +41,8 @@ public final class StaticMachineRenderers {
                 com.hbm.port.missile.Missile3Registration.LAUNCH_PAD_LARGE_ENTITY.get(), LaunchPadLargeRenderer::new);
         event.registerBlockEntityRenderer(
                 com.hbm.port.missile.MissileRegistration.LAUNCH_PAD_ENTITY.get(), LaunchPadRenderer::new);
+        event.registerBlockEntityRenderer(
+                com.hbm.port.machine.satellite.SatelliteRegistration.RADAR_ENTITY.get(), RadarRenderer::new);
         add(event, "machine_excavator", facing(180, 0, 270, 90).then(p -> p.translate(0, -3, 0)),
                 parts("machines/mining_drill", "textures/models/machines/mining_drill.png",
                         "Main", "Crusher1", "Crusher2", "Drillbit", "Shaft"));
