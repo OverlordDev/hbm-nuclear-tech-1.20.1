@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_chemthrower")) return chemthrower(type);
         if (gunId.equals("gun_drill")) return drill(type);
         if (gunId.equals("gun_missile_launcher") || gunId.equals("gun_missile_launcher_laser")) {
             return missileLauncher(type);
@@ -1244,6 +1245,16 @@ public final class GunAnimationData {
                     .addBus("LIFT", new BusAnimationSequence().addPos(-45, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).hold(1000).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN));
             }
         
+            return null;
+    }
+
+    /** {@code LAMBDA_CHEMTHROWER_ANIMS}. */
+    private static BusAnimation chemthrower(String type) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(-45, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            }
+
             return null;
     }
 

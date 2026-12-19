@@ -611,5 +611,16 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void chemthrowerAnimationDataUsesTheOriginalBus(GameTestHelper helper) {
+        BusAnimation equip = GunAnimationData.forGun("gun_chemthrower", GunAnimationData.EQUIP, false, 5);
+        if (equip == null || equip.getBus("EQUIP") == null
+                || GunAnimationData.forGun("gun_chemthrower", GunAnimationData.CYCLE, false, 5) != null) {
+            helper.fail("chemthrower animation data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
