@@ -344,5 +344,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void g3AnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_g3", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("MAG") == null || reload.getBus("BOLT") == null
+                || reload.getBus("HANDLE") == null || reload.getBus("LIFT") == null) {
+            helper.fail("g3 reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_g3", GunAnimationData.CYCLE, true, 5);
+        if (cycle == null || cycle.getBus("RECOIL") == null || cycle.getBus("BOLT") == null) {
+            helper.fail("g3 cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

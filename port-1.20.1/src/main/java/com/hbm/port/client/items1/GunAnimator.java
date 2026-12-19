@@ -284,6 +284,36 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_g3")) {
+            if (part.equals("Guide_And_Bolt")) {
+                double[] bolt = GunAnimations.getTransformation("BOLT", slot, 0, key, now);
+                if (bolt[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0D, (float) bolt[2]);
+                return true;
+            }
+            if (part.equals("Magazine")) {
+                double[] mag = GunAnimations.getTransformation("MAG", slot, 0, key, now);
+                double[] speen = GunAnimations.getTransformation("SPEEN", slot, 0, key, now);
+                pose.pushPose();
+                pose.translate((float) mag[0], (float) mag[1], (float) mag[2]);
+                pose.translate(0D, -1.75D, -0.5D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) speen[2]));
+                pose.mulPose(Axis.YP.rotationDegrees((float) speen[1]));
+                pose.translate(0D, 1.75D, 0.5D);
+                return true;
+            }
+            if (part.equals("Handle")) {
+                double[] handle = GunAnimations.getTransformation("HANDLE", slot, 0, key, now);
+                if (handle[1] == 0D && handle[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0.625D, 5.25D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) handle[2]));
+                pose.mulPose(Axis.YP.rotationDegrees((float) handle[1]));
+                pose.translate(0D, -0.625D, -5.25D);
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
