@@ -21,9 +21,6 @@
         "north": {
           "texture": "#cable"
         },
-        "east": {
-          "texture": "#cable"
-        },
         "south": {
           "texture": "#cable"
         },

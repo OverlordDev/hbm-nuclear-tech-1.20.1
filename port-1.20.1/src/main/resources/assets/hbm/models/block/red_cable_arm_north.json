@@ -18,9 +18,6 @@
         10.5
       ],
       "faces": {
-        "north": {
-          "texture": "#cable"
-        },
         "east": {
           "texture": "#cable"
         },
