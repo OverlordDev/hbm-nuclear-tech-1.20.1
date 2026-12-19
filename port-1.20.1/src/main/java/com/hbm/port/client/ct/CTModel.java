@@ -95,7 +95,9 @@ public final class CTModel implements BakedModel {
             ModelData data, RenderType renderType) {
         int[] fragments = data.get(FRAGMENTS);
         List<BakedQuad> quads = new ArrayList<>();
-        Direction[] faces = side == null ? Direction.values() : new Direction[]{side};
+        // Every quad lies on a cube face and is culled by that face, so the unculled list stays empty.
+        if (side == null) return quads;
+        Direction[] faces = {side};
         for (Direction face : faces) {
             if (fragments == null) {
                 quads.add(quad(face, 0, 0, 0, true));
@@ -165,9 +167,22 @@ public final class CTModel implements BakedModel {
                 corner(face, right, down, u1, v0)};
         float[][] uvs = {{minU, minV}, {minU, maxV}, {maxU, maxV}, {maxU, minV}};
 
-        int[] vertexData = new int[4 * 7];
+        // Quads must wind counter-clockwise seen from outside, otherwise back-face culling hides them.
+        float ax = corners[1][0] - corners[0][0], ay = corners[1][1] - corners[0][1], az = corners[1][2] - corners[0][2];
+        float bx = corners[2][0] - corners[1][0], by = corners[2][1] - corners[1][1], bz = corners[2][2] - corners[1][2];
+        float dot = (ay * bz - az * by) * face.getStepX() + (az * bx - ax * bz) * face.getStepY()
+                + (ax * by - ay * bx) * face.getStepZ();
+        if (dot < 0F) {
+            float[] c = corners[1]; corners[1] = corners[3]; corners[3] = c;
+            float[] t = uvs[1]; uvs[1] = uvs[3]; uvs[3] = t;
+        }
+
+        int normal = ((int) (face.getStepX() * 127) & 0xFF) | (((int) (face.getStepY() * 127) & 0xFF) << 8)
+                | (((int) (face.getStepZ() * 127) & 0xFF) << 16);
+        // BLOCK vertex format: position(3) colour(1) uv(2) light(1) normal(1) = 8 ints per vertex.
+        int[] vertexData = new int[4 * 8];
         for (int i = 0; i < 4; i++) {
-            int o = i * 7;
+            int o = i * 8;
             vertexData[o] = Float.floatToRawIntBits(corners[i][0]);
             vertexData[o + 1] = Float.floatToRawIntBits(corners[i][1]);
             vertexData[o + 2] = Float.floatToRawIntBits(corners[i][2]);
@@ -175,6 +190,7 @@ public final class CTModel implements BakedModel {
             vertexData[o + 4] = Float.floatToRawIntBits(uvs[i][0]);
             vertexData[o + 5] = Float.floatToRawIntBits(uvs[i][1]);
             vertexData[o + 6] = 0;
+            vertexData[o + 7] = normal;
         }
         return new BakedQuad(vertexData, -1, face, sprite, true, true);
     }
