@@ -120,15 +120,15 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_laser_pistol", w("laser_pistol"), t("laser_pistol"))
                 .aim(-1.4F, -1.6F, 2.2F, 0F, -1.25F, 1.25F).fpScale(0.375F)
                 .tp(1.25F, 0F, -0.5F, 1F).inv(1.75F, 0F, -0.5F, 0F)
-                .parts("Gun", "Latch", "Capacitors", "Tape").build());
+                .parts("Gun", "Latch", "Capacitors", "Tape", "Battery").build());
         put(GunSpec.builder("gun_laser_pistol_pew_pew", w("laser_pistol"), t("laser_pistol_pew_pew"))
                 .aim(-1.4F, -1.6F, 2.2F, 0F, -1.25F, 1.25F).fpScale(0.375F)
                 .tp(1.25F, 0F, -0.5F, 1F).inv(1.75F, 0F, -0.5F, 0F)
-                .parts("Gun", "Latch", "Capacitors", "Tape").build());
+                .parts("Gun", "Latch", "Capacitors", "Tape", "Battery").build());
         put(GunSpec.builder("gun_laser_pistol_morning_glory", w("laser_pistol"), t("laser_pistol_morning_glory"))
                 .aim(-1.4F, -1.6F, 2.2F, 0F, -1.25F, 1.25F).fpScale(0.375F)
                 .tp(1.25F, 0F, -0.5F, 1F).inv(1.75F, 0F, -0.5F, 0F)
-                .parts("Gun", "Latch", "Capacitors", "Tape").build());
+                .parts("Gun", "Latch", "Capacitors", "Tape", "Battery").build());
         put(GunSpec.builder("gun_lasrifle", w("lasrifle"), t("lasrifle"))
                 .aim(-1.2F, -1.2F, 2F, 0F, -0.65625F, 1F).fpScale(0.3125F)
                 .tp(1.25F, 0F, 0F, 4F).inv(1.03125F, 0.75F, 0F, 0F)

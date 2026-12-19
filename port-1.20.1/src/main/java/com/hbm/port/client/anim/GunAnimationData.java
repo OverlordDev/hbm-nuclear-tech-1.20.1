@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.startsWith("gun_laser_pistol")) return laserPistol(type);
         if (gunId.equals("gun_debug")) return debugGun(type);
         if (gunId.equals("gun_pa_melee")) return paMelee(type);
         if (gunId.equals("gun_bolter")) return bolter(type);
@@ -1447,6 +1448,28 @@ public final class GunAnimationData {
     /** Seamless drill continuation: the current bus values seed the next animation. */
     public static BusAnimation drillAnimation(String type, double deploy, double speed, double spin) {
         return drill(type, deploy, speed, spin);
+    }
+
+    /** {@code LAMBDA_LASER_PISTOL}. */
+    private static BusAnimation laserPistol(String type) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(60, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(0, 0, -0.5, 50, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL));
+            case RELOAD: return new BusAnimation()
+                    .addBus("LATCH", new BusAnimationSequence().addPos(0, -20, 0, 100).hold(1900).addPos(0, 0, 0, 100))
+                    .addBus("LIFT", new BusAnimationSequence().hold(100).addPos(-45, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL).hold(500).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("JOLT", new BusAnimationSequence().hold(350).addPos(0, 0, 0.5, 100, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, -1.5, 100, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL).holdUntil(2100).addPos(-0.0625, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("BATTERY", new BusAnimationSequence().hold(550).addPos(0, 0, 5, 250).hold(550).setPos(0, -2, -2).addPos(0, 0, -2, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_UP));
+            case JAMMED: return new BusAnimation()
+                    .addBus("LATCH", new BusAnimationSequence().hold(500).addPos(0, -20, 0, 100).hold(250).addPos(0, 0, 0, 100))
+                    .addBus("JOLT", new BusAnimationSequence().hold(950).addPos(-0.0625, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("EQUIP", new BusAnimationSequence().hold(1500).addPos(7.5, 0, 0, 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL));
+            case INSPECT: return new BusAnimation()
+                    .addBus("SWIRL", new BusAnimationSequence().addPos(-720, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL).hold(500).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL));
+            }
+            return null;
     }
 
     public static boolean isMinigun(String gunId) {

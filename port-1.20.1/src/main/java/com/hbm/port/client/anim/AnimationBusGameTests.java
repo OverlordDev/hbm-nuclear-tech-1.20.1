@@ -778,5 +778,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void laserPistolAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_laser_pistol", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("LATCH") == null || reload.getBus("BATTERY") == null
+                || reload.getBus("JOLT") == null || reload.getBus("LIFT") == null) {
+            helper.fail("laser pistol reload data changed");
+            return;
+        }
+        BusAnimation inspect = GunAnimationData.forGun("gun_laser_pistol_pew_pew", GunAnimationData.INSPECT, false, 5);
+        if (inspect == null || inspect.getBus("SWIRL") == null) {
+            helper.fail("laser pistol inspect data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

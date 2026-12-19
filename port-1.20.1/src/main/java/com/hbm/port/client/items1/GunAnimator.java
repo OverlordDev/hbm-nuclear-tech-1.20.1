@@ -609,6 +609,18 @@ final class GunAnimator {
             pose.translate(side * -6D, -8D, 0D);
             return true;
         }
+        if (key.startsWith("hbm:gun_laser_pistol") && (part.equals("Latch") || part.equals("Battery"))) {
+            double[] latch = GunAnimations.getTransformation("LATCH", slot, 0, key, now);
+            double[] battery = GunAnimations.getTransformation("BATTERY", slot, 0, key, now);
+            pose.pushPose();
+            pose.translate(1.125D, 0D, -1.9125D);
+            pose.mulPose(Axis.YP.rotationDegrees((float) latch[1]));
+            pose.translate(-1.125D, 0D, 1.9125D);
+            if (part.equals("Battery")) {
+                pose.translate((float) battery[0], (float) battery[1], (float) battery[2]);
+            }
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
