@@ -497,6 +497,21 @@ final class GunAnimator {
             pose.translate(0D, 0D, 8.5D);
             return true;
         }
+        if (key.endsWith(":gun_missile_launcher") || key.endsWith(":gun_missile_launcher_laser")) {
+            if (part.equals("Front") || part.equals("Barrel") || part.equals("Missile")) {
+                double[] open = GunAnimations.getTransformation("OPEN", slot, 0, key, now);
+                double[] extra = GunAnimations.getTransformation(part.equals("Barrel") ? "BARREL"
+                        : part.equals("Missile") ? "MISSILE" : "OPEN", slot, 0, key, now);
+                pose.pushPose();
+                pose.translate(0D, 0.25D, 1.6875D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) open[0]));
+                pose.translate(0D, -0.25D, -1.6875D);
+                if (!part.equals("Front")) {
+                    pose.translate((float) extra[0], (float) extra[1], (float) extra[2]);
+                }
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);

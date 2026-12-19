@@ -579,5 +579,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void missileLauncherAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_missile_launcher", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("BARREL") == null || reload.getBus("OPEN") == null
+                || reload.getBus("MISSILE") == null) {
+            helper.fail("missile launcher reload data changed");
+            return;
+        }
+        BusAnimation inspect = GunAnimationData.forGun("gun_missile_launcher_laser", GunAnimationData.INSPECT, false, 5);
+        if (inspect == null || inspect.getBus("BARREL") == null || inspect.getBus("OPEN") == null) {
+            helper.fail("missile launcher inspect data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

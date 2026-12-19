@@ -44,6 +44,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactoryRocket.LAMBDA_PANZERSCHRECK_ANIMS` is ported; the rocket translates on its bus and the reload tilts the whole launcher.
 - `XFactoryRocket.LAMBDA_QUADRO_ANIMS` is ported; the rocket rack follows `RELOAD_PUSH` and the launcher tilts with `RELOAD_ROTATE`.
 - `XFactoryRocket.LAMBDA_FLIEGERFAUST_ANIMS` is ported; the drum and its nine rocket tubes share the drum transform, the rocket count follows the magazine while unloading, and the reload tilts the launcher.
+- `XFactoryRocket.LAMBDA_MISSILE_LAUNCHER_ANIMS` is ported; the front hatch, barrel and loaded missile share the original opening pivot and their own offsets.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come
