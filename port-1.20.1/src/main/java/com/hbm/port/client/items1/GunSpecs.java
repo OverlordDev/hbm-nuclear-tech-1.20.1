@@ -171,7 +171,7 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_panzerschreck", w("panzerschreck"), t("panzerschreck"))
                 .aim(-2.2F, -1.6F, 2F, -0.9375F, -1.15625F, 0.25F).fpScale(1.25F)
                 .tp(3F, 0F, 0.5F, 1F).inv(1.5F, -0.5F, 0.5F, 0F)
-                .parts("Tube").build());
+                .parts("Tube", "Rocket").build());
         put(GunSpec.builder("gun_stinger", w("stinger"), t("stinger"))
                 .aim(-3F, -7.2F, -2.8F, -2.1F, -6.5F, -8.5F).fpScale(1.5F)
                 .tp(1.5F, 0F, -2.5F, -3.5F).tpRotY180().inv(1.0625F, 0.25F, -2.5F, 0F).invRotY(225F).build());

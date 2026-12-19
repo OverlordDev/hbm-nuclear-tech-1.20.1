@@ -533,5 +533,20 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void panzerschreckAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_panzerschreck", GunAnimationData.RELOAD, false, 0);
+        if (reload == null || reload.getBus("RELOAD") == null || reload.getBus("ROCKET") == null) {
+            helper.fail("panzerschreck reload data changed");
+            return;
+        }
+        BusAnimation inspect = GunAnimationData.forGun("gun_panzerschreck", GunAnimationData.INSPECT, false, 0);
+        if (inspect == null || inspect.getBus("ROCKET") == null) {
+            helper.fail("panzerschreck inspect data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

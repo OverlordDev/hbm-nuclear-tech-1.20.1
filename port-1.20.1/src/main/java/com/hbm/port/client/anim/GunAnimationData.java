@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_panzerschreck")) return panzerschreck(type, magCount);
         if (gunId.equals("gun_folly")) return folly(type);
         if (gunId.equals("gun_fatman")) return fatman(type);
         if (gunId.equals("gun_n_i_4_n_i")) return ni4ni(type, aiming);
@@ -1130,6 +1131,24 @@ public final class GunAnimationData {
                     .addBus("SHELL", new BusAnimationSequence().addPos(0, -4, -4.5, 0).addPos(0, -4, -4.5, 3000).addPos(0, 0, -4.5, 1000, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_UP));
             }
 
+            return null;
+    }
+
+    /** {@code LAMBDA_PANZERSCHRECK_ANIMS}. */
+    private static BusAnimation panzerschreck(String type, int ammo) {
+            boolean empty = ammo <= 0;
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(60, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            case RELOAD: return new BusAnimation()
+                    .addBus("RELOAD", new BusAnimationSequence().addPos(90, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL).addPos(90, 0, 0, 1000).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("ROCKET", new BusAnimationSequence().addPos(0, -3, -6, 0).addPos(0, -3, -6, 750).addPos(0, 0, -6.5, 500, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 350, BusAnimationKeyframe.IType.SIN_UP));
+            case JAMMED: empty = false;
+            case INSPECT:
+                return new BusAnimation()
+                    .addBus("RELOAD", new BusAnimationSequence().addPos(90, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL).addPos(90, 0, 0, 500).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("ROCKET", new BusAnimationSequence().addPos(0, empty ? -3 : 0, 0, 0));
+            }
             return null;
     }
 

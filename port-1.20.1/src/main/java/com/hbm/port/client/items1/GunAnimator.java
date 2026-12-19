@@ -472,6 +472,9 @@ final class GunAnimator {
             }
             if (part.equals("Breech")) return translatedPose(pose, "BREECH", slot, key, now);
         }
+        if (key.endsWith(":gun_panzerschreck") && part.equals("Rocket")) {
+            return translatedPose(pose, "ROCKET", slot, key, now);
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -588,6 +591,10 @@ final class GunAnimator {
         }
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+        if (key.endsWith(":gun_panzerschreck")) {
+            double[] reload = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
+            if (reload[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) reload[0]));
+        }
         if (key.endsWith(":gun_coilgun")) {
             double[] coil = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
             if (coil[0] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) (coil[0] * -45D)));
