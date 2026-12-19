@@ -9,6 +9,10 @@ The Sedna HUD layer was missing: the port stored each gun's crosshair settings b
 - The ammo counter from `HUDComponentAmmoCounter` is drawn above the hotbar on the right: the current magazine's ammo icon (from its `BulletConfig`) and `amount / capacity`, with the infinite marker for magazines that never run out. The existing B92 charge bar is kept.
 - Reload motion already exists in `GunAnimator`; the per-part Sedna animation buses are a separate, much larger system and remain unported.
 
+## Left-click mining
+
+In the original, a gun fires on left click, so holding one never mines. This port fires on right click, so `GunBlockEvents` now cancels `PlayerInteractEvent.LeftClickBlock` (block and item use) while an `ItemGunBase` is in the main hand. The drill gun mines through its own fire path, not through left click, so it is unaffected.
+
 ## Validation
 
 `Weapons1GameTests.crosshairTableMatchesOriginal` pins every sprite rectangle and the lookup rules, and the existing gun-config table now also asserts that every configured crosshair name exists in the port table.

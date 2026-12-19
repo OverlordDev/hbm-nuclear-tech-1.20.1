@@ -135,6 +135,29 @@ public final class Weapons1GameTests {
         helper.fail(message);
     }
 
+    /** A held gun denies left-click mining; any other item keeps the vanilla behaviour. */
+    @GameTest(template = "empty", batch = "weapons1")
+    public static void heldGunsBlockLeftClickMining(GameTestHelper helper) {
+        Player player = skyPlayer(helper);
+        held(player, item("gun_debug"));
+        var gunClick = new net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock(
+                player, helper.absolutePos(BlockPos.ZERO), net.minecraft.core.Direction.UP);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(gunClick);
+        if (!gunClick.isCanceled()) {
+            close(helper, "a held gun must cancel left-click block breaking");
+            return;
+        }
+        held(player, Items.DIAMOND_PICKAXE);
+        var toolClick = new net.minecraftforge.event.entity.player.PlayerInteractEvent.LeftClickBlock(
+                player, helper.absolutePos(BlockPos.ZERO), net.minecraft.core.Direction.UP);
+        net.minecraftforge.common.MinecraftForge.EVENT_BUS.post(toolClick);
+        if (toolClick.isCanceled()) {
+            close(helper, "a pickaxe must still be able to break blocks");
+            return;
+        }
+        helper.succeed();
+    }
+
     /** The sprite rectangles of {@code Crosshair}, copied from the original enum. */
     @GameTest(template = "empty", batch = "weapons1")
     public static void crosshairTableMatchesOriginal(GameTestHelper helper) {
