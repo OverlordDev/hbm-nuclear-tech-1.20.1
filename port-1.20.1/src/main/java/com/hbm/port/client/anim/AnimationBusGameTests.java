@@ -294,5 +294,22 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void doubleBarrelAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_double_barrel", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("TURN") == null || reload.getBus("BARREL") == null
+                || reload.getBus("LEVER") == null || reload.getBus("SHELLS") == null
+                || reload.getBus("SHELL_FLIP") == null) {
+            helper.fail("double barrel reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_double_barrel_sacred_dragon", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("BUCKLE") == null || cycle.getBus("RECOIL") == null) {
+            helper.fail("double barrel cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

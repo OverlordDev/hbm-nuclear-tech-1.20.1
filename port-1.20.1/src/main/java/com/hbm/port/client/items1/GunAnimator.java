@@ -224,6 +224,35 @@ final class GunAnimator {
                 return true;
             }
         }
+        boolean doubleBarrel = key.endsWith(":gun_double_barrel") || key.endsWith(":gun_double_barrel_sacred_dragon");
+        if (doubleBarrel && part.equals("Buckle")) {
+            double[] buckle = GunAnimations.getTransformation("BUCKLE", slot, 0, key, now);
+            if (buckle[1] == 0D) return false;
+            pose.pushPose();
+            pose.translate(0.75D, 0D, -0.6875D);
+            pose.mulPose(Axis.YP.rotationDegrees((float) buckle[1]));
+            pose.translate(-0.75D, 0D, 0.6875D);
+            return true;
+        }
+        if (doubleBarrel && part.equals("Lever")) {
+            double[] lever = GunAnimations.getTransformation("LEVER", slot, 0, key, now);
+            if (lever[2] == 0D) return false;
+            pose.pushPose();
+            pose.translate(-0.3125D, 0.3125D, 0D);
+            pose.mulPose(Axis.ZP.rotationDegrees((float) lever[2]));
+            pose.translate(0.3125D, -0.3125D, 0D);
+            return true;
+        }
+        if (doubleBarrel && part.equals("Shells")) {
+            double[] shells = GunAnimations.getTransformation("SHELLS", slot, 0, key, now);
+            double[] flip = GunAnimations.getTransformation("SHELL_FLIP", slot, 0, key, now);
+            pose.pushPose();
+            pose.translate((float) shells[0], (float) shells[1], (float) shells[2]);
+            pose.translate(0D, 0D, -1D);
+            pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+            pose.translate(0D, 0D, 1D);
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -240,6 +269,15 @@ final class GunAnimator {
                 pose.translate(0D, -0.5D, 0.75D);
                 pose.mulPose(Axis.XP.rotationDegrees((float) brk[0]));
                 pose.translate(0D, 0.5D, -0.75D);
+                return true;
+            }
+            if (key.endsWith(":gun_double_barrel") || key.endsWith(":gun_double_barrel_sacred_dragon")) {
+                double[] barrel = GunAnimations.getTransformation("BARREL", slot, 0, key, now);
+                if (barrel[0] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, -0.4375D, -0.875D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) barrel[0]));
+                pose.translate(0D, 0.4375D, 0.875D);
                 return true;
             }
             if (key.endsWith(":gun_autoshotgun_sexy")) {

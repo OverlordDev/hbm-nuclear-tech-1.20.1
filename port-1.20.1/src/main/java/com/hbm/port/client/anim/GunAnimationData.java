@@ -32,6 +32,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_autoshotgun_sexy")) return sexy(type, magCount);
         if (gunId.equals("gun_maresleg")) return maresleg(type, magCount);
         if (gunId.equals("gun_star_f") || gunId.equals("gun_star_f_akimbo")) return starF(type, magCount, aiming);
+        if (gunId.equals("gun_double_barrel") || gunId.equals("gun_double_barrel_sacred_dragon")) return doubleBarrel(type);
         if (gunId.equals("gun_maresleg_akimbo") || gunId.equals("gun_maresleg_short")
                 || gunId.equals("gun_maresleg_broken")) return mareslegShort(type, magCount);
         if (gunId.equals("gun_stg77")) return stg77(type, aiming);
@@ -642,6 +643,75 @@ public final class GunAnimationData {
                     .addBus("TURN", new BusAnimationSequence().addPos(0, 0, 25, 250, BusAnimationKeyframe.IType.SIN_FULL).hold(1500).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
                     .addBus("SLIDE", new BusAnimationSequence().addPos(0, 0, 0, 350).addPos(0, 0, -0.5, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(1125).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP))
                     .addBus("BULLET", ammo <= 1 ? new BusAnimationSequence().setPos(100, 0, 0) : new BusAnimationSequence().setPos(0, 0.5, 2.25).hold(350).addPos(0, 0.5, 1.25, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(1125).addPos(0, 0.5, 2.25, 100, BusAnimationKeyframe.IType.SIN_UP));
+            }
+
+            return null;
+    }
+
+    /** {@code LAMBDA_DOUBLE_BARREL_ANIMS}. */
+    private static BusAnimation doubleBarrel(String type) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(-60, 0, 0, 0).addPos(0, 0, -3, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(0, 0, -1, 50).addPos(0, 0, 0, 250))
+                    .addBus("BUCKLE", new BusAnimationSequence().addPos(0, -60, 0, 50).addPos(0, 0, 0, 250));
+            case RELOAD: return new BusAnimation()
+                    .addBus("TURN", new BusAnimationSequence()
+                            .addPos(0, 30, 0, 350, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 30, 0, 1150)
+                            .addPos(0, 0, 0, 350, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("LEVER", new BusAnimationSequence()
+                            .addPos(0, 0, 0, 250)
+                            .addPos(0, 0, -90, 100, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, -90, 1300)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("BARREL", new BusAnimationSequence()
+                            .addPos(0, 0, 0, 300)
+                            .addPos(60, 0, 0, 150, BusAnimationKeyframe.IType.SIN_UP)
+                            .addPos(60, 0, 0, 1150)
+                            .addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("LIFT", new BusAnimationSequence()
+                            .addPos(0, 0, 0, 350)
+                            .addPos(-5, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, 0, 700)
+                            .addPos(-5, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP) //1500
+                            .addPos(45, 0, 0, 150)
+                            .addPos(45, 0, 0, 150)
+                            .addPos(-5, 0, 0, 150, BusAnimationKeyframe.IType.SIN_DOWN)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL)) //2050
+                    .addBus("SHELLS", new BusAnimationSequence()
+                            .addPos(0, 0, 0, 450)
+                            .addPos(0, 0, -2.5, 100)
+                            .addPos(0, -5, -5, 350, BusAnimationKeyframe.IType.SIN_DOWN)
+                            .addPos(0, -3, -2, 0)
+                            .addPos(0, 0, -2, 250)
+                            .addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_UP)) //1300
+                    .addBus("SHELL_FLIP", new BusAnimationSequence().addPos(0, 0, 0, 450).addPos(-360, 0, 0, 450).addPos(0, 0, 0, 0));
+            case INSPECT: return new BusAnimation()
+                    .addBus("LEVER", new BusAnimationSequence()
+                            .addPos(0, 0, 0, 250)
+                            .addPos(0, 0, -90, 100, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, -90, 800)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("BARREL", new BusAnimationSequence()
+                            .addPos(0, 0, 0, 300)
+                            .addPos(60, 0, 0, 150, BusAnimationKeyframe.IType.SIN_UP)
+                            .addPos(60, 0, 0, 650)
+                            .addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("LIFT", new BusAnimationSequence()
+                            .addPos(0, 0, 0, 350)
+                            .addPos(-5, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, 0, 200)
+                            .addPos(-5, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP) //1500
+                            .addPos(45, 0, 0, 150)
+                            .addPos(45, 0, 0, 150)
+                            .addPos(-5, 0, 0, 150, BusAnimationKeyframe.IType.SIN_DOWN)
+                            .addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL));
             }
 
             return null;
