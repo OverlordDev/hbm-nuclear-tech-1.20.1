@@ -1,30 +1,26 @@
 package com.hbm.port.missile;
 
-import net.minecraft.client.gui.GuiGraphics;
-import com.hbm.port.client.gui.FluidGuiRenderer;
 import com.hbm.port.api.fluid.HbmFluids;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.EditBox;
+import com.hbm.port.client.gui.FluidGuiRenderer;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 
 /**
- * Port of {@code GUILaunchPadLarge} without a GUI texture: the panel, slots, power bar and two
- * tank gauges are drawn directly, keeping the original 176 x 236 layout and slot coordinates.
+ * Port of {@code GUILaunchPadLarge}: the original 176 x 236 panel texture with the fuel,
+ * oxidizer and missile indicators, the power bar, the two tank gauges and the state text
+ * drawn centred at (34, 107) with the original per-state scale and colour.
  *
- * <p>The original read its target from the designator item in slot 1 and had no editable fields;
- * this port adds the two target coordinate boxes and a "set" button that sends
- * {@link PadTargetMessage}. The status text ("Not ready" / "Loading..." / "Ready") keeps the
- * original strings through new lang keys because the original hardcoded them in English.</p>
+ * <p>The coordinate edit boxes the port used to add are removed; targeting uses the
+ * designator slot or the target stored on the pad, like the original. The 3D missile preview
+ * of the original is replaced by the missile item rendered through its own item model.</p>
  */
 public class LaunchPadScreen extends AbstractContainerScreen<LaunchPadMenu> {
-    private static final int PANEL = 0xFFC6C6C6;
-    private static final int PANEL_DARK = 0xFF8B8B8B;
-    private static final int SLOT = 0xFF373737;
-
-    private EditBox targetX;
-    private EditBox targetZ;
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(
+            "hbm", "textures/gui/weapon/gui_launch_pad_large.png");
 
     public LaunchPadScreen(LaunchPadMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -34,114 +30,61 @@ public class LaunchPadScreen extends AbstractContainerScreen<LaunchPadMenu> {
     }
 
     @Override
-    protected void init() {
-        super.init();
-        this.targetX = new EditBox(this.font, this.leftPos + 46, this.topPos + 18, 44, 12,
-                Component.translatable("gui.hbm.missile.target_x"));
-        this.targetX.setMaxLength(9);
-        this.targetX.setFilter(text -> text.isEmpty() || text.matches("-?\\d{0,8}"));
-        this.targetX.setValue(Integer.toString(this.menu.targetX()));
-        this.addRenderableWidget(this.targetX);
-
-        this.targetZ = new EditBox(this.font, this.leftPos + 46, this.topPos + 32, 44, 12,
-                Component.translatable("gui.hbm.missile.target_z"));
-        this.targetZ.setMaxLength(9);
-        this.targetZ.setFilter(text -> text.isEmpty() || text.matches("-?\\d{0,8}"));
-        this.targetZ.setValue(Integer.toString(this.menu.targetZ()));
-        this.addRenderableWidget(this.targetZ);
-
-        this.addRenderableWidget(Button.builder(Component.translatable("gui.hbm.missile.set_target"), button -> this.sendTarget())
-                .bounds(this.leftPos + 96, this.topPos + 18, 38, 14).build());
-        this.addRenderableWidget(Button.builder(Component.translatable("gui.hbm.missile.set_target"), button -> this.sendTarget())
-                .bounds(this.leftPos + 96, this.topPos + 32, 38, 14).build());
-    }
-
-    private void sendTarget() {
-        int x = parseInt(this.targetX.getValue(), this.menu.targetX());
-        int z = parseInt(this.targetZ.getValue(), this.menu.targetZ());
-        MissileNetwork.sendToServer(new PadTargetMessage(x, z));
-        this.targetX.setValue(Integer.toString(x));
-        this.targetZ.setValue(Integer.toString(z));
-    }
-
-    private static int parseInt(String value, int fallback) {
-        try {
-            return Integer.parseInt(value);
-        } catch (NumberFormatException exception) {
-            return fallback;
-        }
-    }
-
-    @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.fill(this.leftPos, this.topPos, this.leftPos + this.imageWidth, this.topPos + this.imageHeight, PANEL);
-        graphics.fill(this.leftPos + 4, this.topPos + 4, this.leftPos + this.imageWidth - 4, this.topPos + 136, PANEL_DARK);
-        for (int[] slot : SLOT_POSITIONS) {
-            graphics.fill(this.leftPos + slot[0] - 1, this.topPos + slot[1] - 1,
-                    this.leftPos + slot[0] + 17, this.topPos + slot[1] + 17, SLOT);
-        }
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) {
-                int x = 8 + col * 18, y = 154 + row * 18;
-                graphics.fill(this.leftPos + x - 1, this.topPos + y - 1,
-                        this.leftPos + x + 17, this.topPos + y + 17, SLOT);
-            }
-        }
-        for (int col = 0; col < 9; col++) {
-            int x = 8 + col * 18, y = 212;
-            graphics.fill(this.leftPos + x - 1, this.topPos + y - 1,
-                    this.leftPos + x + 17, this.topPos + y + 17, SLOT);
-        }
-
-        this.drawBar(graphics, 107, 36, 16, 52, this.menu.power(), this.menu.maxPower(), 0xFFB0B0B0);
-        this.drawTankBar(graphics, 125, 36, this.menu.fuelFill(), this.menu.fuelCapacity(), this.menu.fuelTypeId());
-        this.drawTankBar(graphics, 143, 36, this.menu.oxidizerFill(), this.menu.oxidizerCapacity(), this.menu.oxidizerTypeId());
+        graphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight);
 
         int fuel = this.menu.fuelState();
         int oxidizer = this.menu.oxidizerState();
-        if (fuel != 0) graphics.fill(this.leftPos + 130, this.topPos + 23, this.leftPos + 136, this.topPos + 31,
-                fuel > 0 ? 0xFF00C000 : 0xFFFF4040);
-        if (oxidizer != 0) graphics.fill(this.leftPos + 148, this.topPos + 23, this.leftPos + 154, this.topPos + 31,
-                oxidizer > 0 ? 0xFF00C000 : 0xFFFF4040);
-    }
-
-    private void drawTankBar(GuiGraphics graphics, int x, int y, int fill, int capacity, int typeId) {
-        graphics.fill(this.leftPos + x, this.topPos + y, this.leftPos + x + 16, this.topPos + y + 52, 0xFF202020);
-        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity, this.leftPos + x, this.topPos + y, 16, 52);
-    }
-
-    private void drawBar(GuiGraphics graphics, int x, int y, int width, int height, long fill, long capacity, int color) {
-        graphics.fill(this.leftPos + x, this.topPos + y, this.leftPos + x + width, this.topPos + y + height, 0xFF202020);
-        int amount = capacity <= 0L ? 0 : (int) Math.min(height, Math.max(0L, fill * height / capacity));
-        if (amount > 0) {
-            graphics.fill(this.leftPos + x, this.topPos + y + height - amount,
-                    this.leftPos + x + width, this.topPos + y + height, 0xFF000000 | color);
+        if (fuel != 0) graphics.blit(TEXTURE, this.leftPos + 130, this.topPos + 23, fuel > 0 ? 192 : 198, 0, 6, 8);
+        if (oxidizer != 0) graphics.blit(TEXTURE, this.leftPos + 148, this.topPos + 23, oxidizer > 0 ? 192 : 198, 0, 6, 8);
+        if (!this.menu.getSlot(0).getItem().isEmpty()) {
+            graphics.blit(TEXTURE, this.leftPos + 112, this.topPos + 23,
+                    this.menu.power() >= 75_000L ? 192 : 198, 0, 6, 8);
         }
+
+        long capacity = this.menu.maxPower();
+        int power = capacity <= 0L ? 0 : (int) (this.menu.power() * 52L / capacity);
+        if (power > 0) {
+            graphics.blit(TEXTURE, this.leftPos + 107, this.topPos + 88 - power, 176, 52 - power, 16, power);
+        }
+
+        drawTank(graphics, 125, this.menu.fuelFill(), this.menu.fuelCapacity(), this.menu.fuelTypeId());
+        drawTank(graphics, 143, this.menu.oxidizerFill(), this.menu.oxidizerCapacity(), this.menu.oxidizerTypeId());
+
+        ItemStack missile = this.menu.getSlot(0).getItem();
+        if (!missile.isEmpty()) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(this.leftPos + 62, this.topPos + 128, 100);
+            graphics.pose().scale(4F, 4F, 1F);
+            graphics.renderItem(missile, 0, 0);
+            graphics.pose().popPose();
+        }
+    }
+
+    private void drawTank(GuiGraphics graphics, int x, int fill, int capacity, int typeId) {
+        FluidGuiRenderer.drawVerticalTank(graphics, HbmFluids.fromId(typeId), fill, capacity,
+                this.leftPos + x, this.topPos + 36, 16, 52);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         Component title = this.title;
-        graphics.drawString(this.font, title, this.imageWidth / 2 - this.font.width(title) / 2, 5, 4210752, false);
-        graphics.drawString(this.font, this.playerInventoryTitle, 8, this.inventoryLabelY, 4210752, false);
-        graphics.drawString(this.font, Component.translatable("gui.hbm.missile.target_x"), 28, 20, 4210752, false);
-        graphics.drawString(this.font, Component.translatable("gui.hbm.missile.target_z"), 28, 34, 4210752, false);
+        graphics.drawString(this.font, title, this.imageWidth / 2 - this.font.width(title) / 2, 4, 4210752, false);
+        graphics.drawString(this.font, this.playerInventoryTitle, 8, this.imageHeight - 96 + 2, 4210752, false);
 
-        Component status = Component.translatable(switch (this.menu.state()) {
-            case LaunchPadEntity.STATE_READY -> "gui.hbm.missile.state.ready";
-            case LaunchPadEntity.STATE_LOADING -> "gui.hbm.missile.state.loading";
-            default -> "gui.hbm.missile.state.missing";
-        });
-        int color = switch (this.menu.state()) {
-            case LaunchPadEntity.STATE_READY -> 0x00C000;
-            case LaunchPadEntity.STATE_LOADING -> 0xFF8000;
-            default -> 0xFF0000;
-        };
-        graphics.drawString(this.font, status, 34, 118, color, false);
-        graphics.drawString(this.font, Component.literal(this.menu.power() + " / " + this.menu.maxPower() + " HE"),
-                26, 130, 4210752, false);
+        String key;
+        int color;
+        float scale;
+        switch (this.menu.state()) {
+            case LaunchPadEntity.STATE_READY -> { key = "gui.hbm.missile.state.ready"; color = 0x00FF00; scale = 0.8F; }
+            case LaunchPadEntity.STATE_LOADING -> { key = "gui.hbm.missile.state.loading"; color = 0xFF8000; scale = 0.6F; }
+            default -> { key = "gui.hbm.missile.state.missing"; color = 0xFF0000; scale = 0.5F; }
+        }
+        String text = Component.translatable(key).getString();
+        graphics.pose().pushPose();
+        graphics.pose().translate(34F, 107F, 0F);
+        graphics.pose().scale(scale, scale, 1F);
+        graphics.drawString(this.font, text, -this.font.width(text) / 2, -this.font.lineHeight / 2, color, false);
+        graphics.pose().popPose();
     }
-
-    private static final int[][] SLOT_POSITIONS = {
-            {26, 36}, {26, 72}, {107, 90}, {125, 90}, {125, 108}, {143, 90}, {143, 108}};
 }
