@@ -28,6 +28,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactory22lr.LAMBDA_STAR_F_ANIMS` is ported for `gun_star_f`/`gun_star_f_akimbo`; the hammer rotates around its pivot, the slide uses its scaled translation and the magazine carries the bullet.
 - `XFactory10ga.LAMBDA_DOUBLE_BARREL_ANIMS` is ported for the double barrel and its sacred dragon variant; barrel, buckle, lever and shell pivots match the original.
 - `XFactory762mm.LAMBDA_CARBINE_ANIMS` is ported; the slide, magazine, carried bullet (`MAG` + `REL`) and bayonet stab are applied to their parts.
+- `XFactory44.LAMBDA_HENRY_ANIMS` is ported for the three Henry variants; sight, hammer, lever and front pivots plus the carried bullet are applied to their parts, and the inspect roll rotates the gun.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come

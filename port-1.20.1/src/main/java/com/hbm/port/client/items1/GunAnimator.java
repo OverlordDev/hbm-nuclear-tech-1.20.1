@@ -260,6 +260,30 @@ final class GunAnimator {
             pose.translate((float) (mag[0] + rel[0]), (float) (mag[1] + rel[1]), (float) (mag[2] + rel[2]));
             return true;
         }
+        if (key.endsWith(":gun_henry") || key.endsWith(":gun_henry_lincoln") || key.endsWith(":gun_henry_counter")) {
+            if (part.equals("Sight")) {
+                double[] sight = GunAnimations.getTransformation("SIGHT", slot, 0, key, now);
+                return pivotRotate(pose, Axis.XP, (float) sight[0], 0D, 1.25D, -0.1875D);
+            }
+            if (part.equals("Hammer")) {
+                double[] hammer = GunAnimations.getTransformation("HAMMER", slot, 0, key, now);
+                return pivotRotate(pose, Axis.XP, (float) (-30D + hammer[0]), 0D, 0.625D, -3D);
+            }
+            if (part.equals("Lever")) {
+                double[] lever = GunAnimations.getTransformation("LEVER", slot, 0, key, now);
+                return pivotRotate(pose, Axis.XP, (float) lever[0], 0D, 0.25D, -2.3125D);
+            }
+            if (part.equals("Front")) {
+                double[] twist = GunAnimations.getTransformation("TWIST", slot, 0, key, now);
+                return pivotRotate(pose, Axis.ZP, (float) twist[2], 0D, 1D, 0D);
+            }
+            if (part.equals("Bullet")) {
+                double[] bullet = GunAnimations.getTransformation("BULLET", slot, 0, key, now);
+                pose.pushPose();
+                pose.translate((float) bullet[0], (float) bullet[1], (float) (bullet[2] - 1D));
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -372,6 +396,8 @@ final class GunAnimator {
         if (turn[2] != 0D && !ItemGunBase.getIsAiming(stack)) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+        double[] roll = GunAnimations.getTransformation("ROLL", slot, rail, key, now);
+        if (roll[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) roll[2]));
         double[] stab = GunAnimations.getTransformation("STAB", slot, rail, key, now);
         if (stab[0] != 0D || stab[1] != 0D || stab[2] != 0D) {
             pose.translate((float) stab[0] * 0.09F, (float) stab[1] * 0.015F, (float) stab[2] * 0.09F);
@@ -394,6 +420,17 @@ final class GunAnimator {
         return GunAnimations.getTransformation("BULLET", slot, 0, key, now)[0] == 1D;
     }
 
+    /** Pushes a pose rotated around a model-space pivot; returns true when it pushed. */
+    private static boolean pivotRotate(PoseStack pose, Axis axis, float degrees,
+            double pivotX, double pivotY, double pivotZ) {
+        if (degrees == 0F) return false;
+        pose.pushPose();
+        pose.translate(pivotX, pivotY, pivotZ);
+        pose.mulPose(axis.rotationDegrees(degrees));
+        pose.translate(-pivotX, -pivotY, -pivotZ);
+        return true;
+    }
+
     /** Rounds left in the first receiver, used by the magazine-aware bullet buses. */
     private static int magazineCount(ItemStack stack) {
         if (!(stack.getItem() instanceof ItemGunBase gun)) return 0;
@@ -406,8 +443,9 @@ final class GunAnimator {
     /** Starts the original animation for this gun, or the generic recoil for a plain cycle. */
     private static void start(int slot, int rail, String key, String path, String type, ItemStack stack) {
         long now = Util.getMillis();
-        BusAnimation animation = GunAnimationData.forGun(path, type, ItemGunBase.getIsAiming(stack),
-                magazineCount(stack));
+        int ammo = type.equals(GunAnimationData.RELOAD_END)
+                ? ItemGunBase.getAmountBeforeReload(stack, 0) : magazineCount(stack);
+        BusAnimation animation = GunAnimationData.forGun(path, type, ItemGunBase.getIsAiming(stack), ammo);
         if (animation != null) GunAnimations.start(slot, rail, key, animation, false, now);
         else if (type.equals(GunAnimationData.CYCLE)) GunAnimations.start(slot, rail, key, RECOIL, false, now);
     }

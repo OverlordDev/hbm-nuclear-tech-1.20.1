@@ -50,7 +50,8 @@ public final class GunSpecs {
                 .parts("Gun", "Cylinder", "Bullets", "Casings", "Pivot", "Hammer").build());
         put(GunSpec.builder("gun_henry", w("henry"), t("henry"))
                 .aim(-1F, -0.8F, 1.4F, 0F, -0.625F, 1F).aimRotX(-2.5F).fpScale(0.375F)
-                .tp(1.75F, 0F, 0.25F, 3F).inv(1.5F, -0.5F, 0.5F, 0F).build());
+                .tp(1.75F, 0F, 0.25F, 3F).inv(1.5F, -0.5F, 0.5F, 0F)
+                .parts("Gun", "Sight", "Hammer", "Lever", "Front", "Bullet").build());
         put(GunSpec.builder("gun_henry_lincoln", w("henry"), t("henry_lincoln"))
                 .aim(-1F, -0.8F, 1.4F, 0F, -0.625F, 1F).aimRotX(-2.5F).fpScale(0.375F)
                 .tp(1.75F, 0F, 0.25F, 3F).inv(1.5F, -0.5F, 0.5F, 0F).build());

@@ -327,5 +327,22 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void henryAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_henry", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("LIFT") == null || reload.getBus("TWIST") == null
+                || reload.getBus("BULLET") == null) {
+            helper.fail("henry reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_henry_lincoln", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("LEVER") == null || cycle.getBus("SIGHT") == null
+                || cycle.getBus("HAMMER") == null) {
+            helper.fail("henry cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
