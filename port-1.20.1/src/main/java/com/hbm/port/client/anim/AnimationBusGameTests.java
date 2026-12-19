@@ -169,5 +169,18 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void jsonAnimationFilesLoadIntoGunBuses(GameTestHelper helper) {
+        BusAnimation spas = GunAnimationData.forGun("gun_spas12", GunAnimationData.CYCLE, false, 5);
+        BusAnimation lag = GunAnimationData.forGun("gun_lag", GunAnimationData.CYCLE, false, 5);
+        if (spas == null || spas.getDuration() <= 0 || lag == null || lag.getDuration() <= 0) {
+            helper.fail("The JSON animations did not load: spas="
+                    + (spas == null ? "null" : spas.getDuration()) + " lag="
+                    + (lag == null ? "null" : lag.getDuration()));
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

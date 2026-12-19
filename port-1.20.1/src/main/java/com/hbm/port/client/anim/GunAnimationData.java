@@ -20,6 +20,8 @@ public final class GunAnimationData {
         if (gunId.equals("gun_mas36")) return mas36(type, aiming, magCount);
         if (gunId.equals("gun_uzi") || gunId.equals("gun_uzi_akimbo")) return uzi(type, aiming, magCount);
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
+        if (gunId.equals("gun_spas12")) return spas(type, magCount);
+        if (gunId.equals("gun_lag")) return lag(type);
         if (!isMinigun(gunId)) return null;
         return switch (type) {
             case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
@@ -256,6 +258,42 @@ public final class GunAnimationData {
                             .addPos(0, 0, 0, 150))
                     .addBus("FLAP", new BusAnimationSequence().addPos(0, 0, 0, 300)
                             .addPos(0, 0, 180, 150).addPos(0, 0, 180, 850).addPos(0, 0, 0, 150));
+            default -> null;
+        };
+    }
+
+    private static final java.util.Map<String, BusAnimation> SPAS =
+            AnimationLoader.load("hbm", "models/weapons/animations/spas12.json");
+    private static final java.util.Map<String, BusAnimation> LAG =
+            AnimationLoader.load("hbm", "models/weapons/animations/lag.json");
+
+    /** {@code XFactory12ga.LAMBDA_SPAS_ANIMS}: most buses come from {@code spas12.json}. */
+    private static BusAnimation spas(String type, int magCount) {
+        return switch (type) {
+            case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
+                    .addPos(-60, 0, 0, 0).addPos(0, 0, -3, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE -> SPAS.get("Fire");
+            case CYCLE_DRY -> SPAS.get("FireDry");
+            case "ALT_CYCLE" -> SPAS.get("FireAlt");
+            case RELOAD -> SPAS.get(magCount <= 0 ? "ReloadEmptyStart" : "ReloadStart");
+            case "RELOAD_CYCLE" -> SPAS.get("Reload");
+            case "RELOAD_END" -> SPAS.get("ReloadEnd");
+            case "JAMMED" -> SPAS.get("Jammed");
+            case INSPECT -> SPAS.get("Inspect");
+            default -> null;
+        };
+    }
+
+    /** {@code XFactory9mm.LAMBDA_LAG_ANIMS}: buses come from {@code lag.json} (except EQUIP). */
+    private static BusAnimation lag(String type) {
+        return switch (type) {
+            case EQUIP -> new BusAnimation().addBus("EQUIP", new BusAnimationSequence()
+                    .addPos(-90, 0, 0, 0).addPos(0, 0, 0, 350, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE -> LAG.get("Firing");
+            case CYCLE_DRY -> LAG.get("Dryfire");
+            case RELOAD -> LAG.get("Reload");
+            case "JAMMED" -> LAG.get("Jam");
+            case INSPECT -> LAG.get("Inspect");
             default -> null;
         };
     }
