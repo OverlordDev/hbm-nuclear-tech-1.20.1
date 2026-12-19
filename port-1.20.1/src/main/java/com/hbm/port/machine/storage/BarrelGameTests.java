@@ -158,6 +158,26 @@ public class BarrelGameTests {
     }
 
     @GameTest(template = "empty")
+    public static void identifierHasOneCreativeVariantPerFluid(GameTestHelper helper) {
+        java.util.List<ItemStack> variants = BarrelRegistration.identifierVariants();
+        int expected = 0;
+        for (com.hbm.port.api.fluid.HbmFluid fluid : HbmFluids.all()) {
+            if (!fluid.isNone() && !fluid.hasTrait(com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_NoID.class)) expected++;
+        }
+        if (variants.size() != expected || expected < 140) {
+            helper.fail("Identifier variants: " + variants.size() + " instead of " + expected); return;
+        }
+        java.util.Set<Integer> seen = new java.util.HashSet<>();
+        for (ItemStack stack : variants) {
+            com.hbm.port.api.fluid.HbmFluid primary = ItemFluidIdentifier.getPrimary(stack);
+            if (primary.isNone() || !seen.add(primary.getId()) || ItemFluidIdentifier.getSecondary(stack) != HbmFluids.NONE) {
+                helper.fail("Bad identifier variant for " + primary.getName()); return;
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty")
     public static void barrelReceivesAndModeGatesTheNetwork(GameTestHelper helper) {
         FluidNodespace.clearAll();
         helper.setBlock(WEST, FluidRegistration.FLUID_TEST_PROVIDER.get());

@@ -1,11 +1,15 @@
 package com.hbm.port.machine.storage;
 
 import com.hbm.port.HbmPort;
+import com.hbm.port.api.fluid.HbmFluid;
+import com.hbm.port.api.fluid.HbmFluids;
+import com.hbm.port.api.fluid.trait.FluidTraitSimple.FT_NoID;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -57,7 +61,19 @@ public final class BarrelRegistration {
 
     private static void addCreativeItems(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) event.accept(BARREL_STEEL_ITEM);
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) event.accept(FLUID_IDENTIFIER);
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            for (ItemStack stack : identifierVariants()) event.accept(stack);
+        }
+    }
+
+    /** {@code ItemFluidIDMulti.getSubItems}: one identifier per fluid with an id, in catalog order. */
+    public static java.util.List<ItemStack> identifierVariants() {
+        java.util.List<ItemStack> stacks = new java.util.ArrayList<>();
+        for (HbmFluid fluid : HbmFluids.all()) {
+            if (fluid.isNone() || fluid.hasTrait(FT_NoID.class)) continue;
+            stacks.add(ItemFluidIdentifier.create(fluid, HbmFluids.NONE));
+        }
+        return stacks;
     }
 
     private static void clientSetup(FMLClientSetupEvent event) {
