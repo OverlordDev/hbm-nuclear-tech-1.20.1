@@ -139,6 +139,54 @@ final class GunAnimator {
             pose.translate(0D, 1D, 0.5D);
             return true;
         }
+        if (key.endsWith(":gun_autoshotgun_sexy")) {
+            if (part.equals("RecoilSpring")) {
+                double[] barrel = GunAnimations.getTransformation("BARREL", slot, 0, key, now);
+                if (barrel[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0D, -0.375D);
+                pose.scale(1F, 1F, (float) (1D + 0.457247371D * barrel[2]));
+                pose.translate(0D, 0D, 0.375D);
+                return true;
+            }
+            if (part.equals("Hood")) {
+                double[] hood = GunAnimations.getTransformation("HOOD", slot, 0, key, now);
+                if (hood[0] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0.4375D, -2.875D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) hood[0]));
+                pose.translate(0D, -0.4375D, 2.875D);
+                return true;
+            }
+            if (part.equals("Lever")) {
+                double[] lever = GunAnimations.getTransformation("LEVER", slot, 0, key, now);
+                if (lever[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0.46875D, -6.875D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) (lever[2] * 60D)));
+                pose.translate(0D, -0.46875D, 6.875D);
+                return true;
+            }
+            if (part.equals("LockSpring")) {
+                double[] lever = GunAnimations.getTransformation("LEVER", slot, 0, key, now);
+                if (lever[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0D, -6.75D);
+                pose.scale(1F, 1F, (float) (1D - lever[2] * 0.25D));
+                pose.translate(0D, 0D, 6.75D);
+                return true;
+            }
+            if (part.equals("Magazine")) {
+                double[] mag = GunAnimations.getTransformation("MAG", slot, 0, key, now);
+                double[] magRot = GunAnimations.getTransformation("MAGROT", slot, 0, key, now);
+                pose.pushPose();
+                pose.translate((float) mag[0], (float) mag[1], (float) mag[2]);
+                pose.translate(0D, -1D, 0D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) magRot[2]));
+                pose.translate(0D, 1D, 0D);
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -148,13 +196,23 @@ final class GunAnimator {
             return true;
         }
         if (part.equals("Barrel")) {
-            double[] brk = GunAnimations.getTransformation("BREAK", slot, 0, key, now);
-            if (brk[0] == 0D) return false;
-            pose.pushPose();
-            pose.translate(0D, -0.5D, 0.75D);
-            pose.mulPose(Axis.XP.rotationDegrees((float) brk[0]));
-            pose.translate(0D, 0.5D, -0.75D);
-            return true;
+            if (key.endsWith(":gun_liberator")) {
+                double[] brk = GunAnimations.getTransformation("BREAK", slot, 0, key, now);
+                if (brk[0] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, -0.5D, 0.75D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) brk[0]));
+                pose.translate(0D, 0.5D, -0.75D);
+                return true;
+            }
+            if (key.endsWith(":gun_autoshotgun_sexy")) {
+                double[] barrel = GunAnimations.getTransformation("BARREL", slot, 0, key, now);
+                if (barrel[2] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 0D, (float) barrel[2]);
+                return true;
+            }
+            return false;
         }
         if (part.equals("Latch")) {
             double[] latch = GunAnimations.getTransformation("LATCH", slot, 0, key, now);

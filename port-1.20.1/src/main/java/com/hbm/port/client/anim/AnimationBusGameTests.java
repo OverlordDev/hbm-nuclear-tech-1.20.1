@@ -230,5 +230,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void sexyAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_autoshotgun_sexy", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("MAG") == null || reload.getBus("HOOD") == null
+                || reload.getBus("BELT") == null) {
+            helper.fail("sexy reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_autoshotgun_sexy", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("SHELLS") == null || cycle.getBus("BARREL") == null) {
+            helper.fail("sexy cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
