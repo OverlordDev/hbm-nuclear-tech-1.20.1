@@ -8,9 +8,11 @@ The missile assembly station had no block entity renderer, so the machine model 
 - New `com.hbm.port.client.tesr.MissileAssemblyRenderer` (BER for `MissileAssemblyEntity`) drawing the machine model with the original orientation (north 180, west 270, south 0, east 90).
 - Registered in `StaticMachineRenderers`.
 
-## Not ported yet
+## Assembled missile preview
 
-The assembled-missile preview and the strut rack of the original depend on the missile pronting system; the machine model is the visible part that was missing entirely.
+The four part slots now build a `MissileStruct` that is drawn with the port's existing `MissilePronter` stacking logic (`CustomMissileRenderers.Assembled.renderStruct`), using the original transforms: `translate(0, 1.5, 0)`, `rotateZ(180)`, `translate(-height/2, 0, 0)`, `rotateX(-90)`, `rotateZ(-90)`.
+
+The strut rack of the original is still not drawn.
 
 ## Validation
 

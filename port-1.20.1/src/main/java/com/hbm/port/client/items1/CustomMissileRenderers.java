@@ -103,6 +103,21 @@ public final class CustomMissileRenderers {
             pose.popPose();
         }
 
+        /** Total stacked height of the assembled missile, for preview transforms. */
+        public static double heightOfStack(com.hbm.port.missile.assembly.MissileStruct struct) {
+            double height = 0D;
+            height += heightOf(struct.warhead);
+            height += heightOf(struct.fuselage);
+            height += heightOf(struct.thruster);
+            return height;
+        }
+
+        /** Draws an assembled missile in model space; used by block entity previews. */
+        public static void renderStruct(com.hbm.port.missile.assembly.MissileStruct struct, PoseStack pose,
+                MultiBufferSource buffers, int light, int overlay) {
+            drawStack(struct, pose, buffers, light, overlay);
+        }
+
         private static float heightOf(com.hbm.port.missile.assembly.ItemCustomMissilePart part) {
             if (part == null) return 0F;
             var spec = MissilePartSpecs.forId(idOf(part));

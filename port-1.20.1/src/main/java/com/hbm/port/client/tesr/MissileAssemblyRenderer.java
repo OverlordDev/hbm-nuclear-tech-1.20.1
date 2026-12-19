@@ -45,6 +45,26 @@ public final class MissileAssemblyRenderer implements BlockEntityRenderer<Missil
         }
         mesh.drawAll(pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)),
                 light, overlay, -1);
+
+        // The assembled missile preview of the original, in its original transforms.
+        com.hbm.port.missile.assembly.MissileStruct missile =
+                new com.hbm.port.missile.assembly.MissileStruct(
+                        assembly.getItem(com.hbm.port.missile.assembly.MissileAssemblyEntity.SLOT_WARHEAD),
+                        assembly.getItem(com.hbm.port.missile.assembly.MissileAssemblyEntity.SLOT_FUSELAGE),
+                        assembly.getItem(com.hbm.port.missile.assembly.MissileAssemblyEntity.SLOT_FINS),
+                        assembly.getItem(com.hbm.port.missile.assembly.MissileAssemblyEntity.SLOT_THRUSTER));
+        if (missile.warhead != null || missile.fuselage != null || missile.thruster != null) {
+            pose.pushPose();
+            pose.translate(0F, 1.5F, 0F);
+            pose.mulPose(Axis.ZP.rotationDegrees(180F));
+            pose.translate((float) (-com.hbm.port.client.items1.CustomMissileRenderers.Assembled
+                    .heightOfStack(missile) / 2D), 0F, 0F);
+            pose.mulPose(Axis.XP.rotationDegrees(-90F));
+            pose.mulPose(Axis.ZP.rotationDegrees(-90F));
+            com.hbm.port.client.items1.CustomMissileRenderers.Assembled.renderStruct(
+                    missile, pose, buffers, light, overlay);
+            pose.popPose();
+        }
         pose.popPose();
     }
 }
