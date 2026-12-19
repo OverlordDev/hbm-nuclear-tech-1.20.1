@@ -666,7 +666,12 @@ final class GunAnimator {
         return false;
     }
 
-    void apply(ItemStack stack, PoseStack pose, boolean left) {
+    /**
+     * Whole-gun motion in item space. The bus values are model units, so translations are
+     * multiplied by the gun's model scale exactly like the original renderers, which apply them
+     * after {@code glScaled(scale)}.
+     */
+    void apply(ItemStack stack, PoseStack pose, boolean left, float modelScale) {
         Hand hand = hands[left ? 1 : 0];
         long now = Util.getMillis();
         GunState state = ItemGunBase.getState(stack, 0);
@@ -704,8 +709,8 @@ final class GunAnimator {
 
         double[] recoil = GunAnimations.getTransformation("RECOIL", slot, rail, key, now);
         float scale = ItemGunBase.getIsAiming(stack) ? 0.5F : 1F;
-        pose.translate((float) recoil[0] * 0.09F * scale, (float) recoil[1] * 0.015F * scale,
-                (float) recoil[2] * 0.09F * scale);
+        pose.translate((float) recoil[0] * modelScale * scale, (float) recoil[1] * modelScale * scale,
+                (float) recoil[2] * modelScale * scale);
         double[] equip = GunAnimations.getTransformation("EQUIP", slot, rail, key, now);
         if (equip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) equip[0]));
         double[] lift = GunAnimations.getTransformation("LIFT", slot, rail, key, now);
@@ -715,7 +720,7 @@ final class GunAnimator {
             if (tilt[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) tilt[0]));
         }
         double[] yeet = GunAnimations.getTransformation("YEET", slot, rail, key, now);
-        if (yeet[1] != 0D) pose.translate(0D, (float) yeet[1] * 0.02F, 0D);
+        if (yeet[1] != 0D) pose.translate(0D, (float) yeet[1] * modelScale, 0D);
         double[] speen = GunAnimations.getTransformation("SPEEN", slot, rail, key, now);
         // The shredder animates SPEEN on its magazine, handled in partPose.
         if (speen[0] != 0D && !key.endsWith(":gun_autoshotgun") && !key.endsWith(":gun_autoshotgun_shredder")) {
@@ -731,7 +736,7 @@ final class GunAnimator {
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
         if (key.endsWith(":gun_drill")) {
             double[] deploy = GunAnimations.getTransformation("DEPLOY", slot, rail, key, now);
-            if (deploy[0] != 0D) pose.translate(0D, 0D, (float) deploy[0] * 0.09F);
+            if (deploy[0] != 0D) pose.translate(0D, 0D, (float) deploy[0] * modelScale);
         }
         if (key.endsWith(":gun_fliegerfaust")) {
             double[] reload = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
@@ -757,7 +762,7 @@ final class GunAnimator {
         if (roll[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) roll[2]));
         double[] stab = GunAnimations.getTransformation("STAB", slot, rail, key, now);
         if (stab[0] != 0D || stab[1] != 0D || stab[2] != 0D) {
-            pose.translate((float) stab[0] * 0.09F, (float) stab[1] * 0.015F, (float) stab[2] * 0.09F);
+            pose.translate((float) stab[0] * modelScale, (float) stab[1] * modelScale, (float) stab[2] * modelScale);
         }
         if (hand.reload > 0.001F) {
             float r = hand.reload;

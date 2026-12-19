@@ -341,7 +341,7 @@ public abstract class ItemObjRenderer extends BlockEntityWithoutLevelRenderer {
             }
             // Original setupTransformsAndRender yaw (its projection/viewbob/sway are dropped).
             cameraSpace(pose, left);
-            animator.apply(stack, pose, left);
+            animator.apply(stack, pose, left, spec.fpScale);
             viewSpace.set(pose.last().pose());
             pose.mulPose(Axis.YP.rotationDegrees(180F));
             pose.translate(0D, 0D, spec.fpZ);
