@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_bolter")) return bolter(type);
         if (gunId.equals("gun_amat")) return amat(type);
         if (gunId.equals("gun_mk108")) return mk108(type, magCount);
         if (gunId.equals("gun_flaregun")) return flaregun(type);
@@ -1375,6 +1376,22 @@ public final class GunAnimationData {
             case INSPECT: return new BusAnimation()
                     .addBus("SCOPE_THROW", new BusAnimationSequence().addPos(0, detach, 0, 100, BusAnimationKeyframe.IType.SIN_FULL).addPos(side, down, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).addPos(side, down - 0.5, 0, 100).addPos(side, apex, 0, 350, BusAnimationKeyframe.IType.SIN_FULL).addPos(side, down - 0.5, 0, 350, BusAnimationKeyframe.IType.SIN_DOWN).addPos(side, down, 0, 100).hold(250).addPos(0, detach, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
                     .addBus("SCOPE_SPIN", new BusAnimationSequence().hold(700).addPos(-360, 0, 0, 700));
+            }
+
+            return null;
+    }
+
+    /** {@code LAMBDA_BOLTER_ANIMS}. */
+    private static BusAnimation bolter(String type) {
+            switch(type) {
+            case CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(1, 0, 0, 25).addPos(0, 0, 0, 75));
+            case RELOAD: return new BusAnimation()
+                    .addBus("TILT", new BusAnimationSequence().addPos(1, 0, 0, 250).addPos(1, 0, 0, 1500).addPos(0, 0, 0, 250))
+                    .addBus("MAG", new BusAnimationSequence().addPos(0, 0, 1, 500).addPos(1, 0, 1, 500).addPos(0, 0, 0, 500));
+            case JAMMED: return new BusAnimation()
+                    .addBus("TILT", new BusAnimationSequence().addPos(0, 0, 0, 500).addPos(1, 0, 0, 250).addPos(1, 0, 0, 700).addPos(0, 0, 0, 250))
+                    .addBus("MAG", new BusAnimationSequence().addPos(0, 0, 0, 750).addPos(0.6, 0, 0, 250).addPos(0, 0, 0, 250));
             }
 
             return null;

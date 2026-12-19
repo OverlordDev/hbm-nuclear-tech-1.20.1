@@ -684,5 +684,20 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void bolterAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_bolter", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("TILT") == null || reload.getBus("MAG") == null) {
+            helper.fail("bolter reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_bolter", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("RECOIL") == null) {
+            helper.fail("bolter cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

@@ -583,6 +583,9 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_bolter") && part.equals("Mag")) {
+            return translatedPose(pose, "MAG", slot, key, now);
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -684,6 +687,10 @@ final class GunAnimator {
         if (equip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) equip[0]));
         double[] lift = GunAnimations.getTransformation("LIFT", slot, rail, key, now);
         if (lift[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) lift[0]));
+        if (key.endsWith(":gun_bolter")) {
+            double[] tilt = GunAnimations.getTransformation("TILT", slot, rail, key, now);
+            if (tilt[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) tilt[0]));
+        }
         double[] yeet = GunAnimations.getTransformation("YEET", slot, rail, key, now);
         if (yeet[1] != 0D) pose.translate(0D, (float) yeet[1] * 0.02F, 0D);
         double[] speen = GunAnimations.getTransformation("SPEEN", slot, rail, key, now);
@@ -744,7 +751,12 @@ final class GunAnimator {
                 : net.minecraft.client.Minecraft.getInstance().player.getInventory().selected;
         String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         String bus = part.equals("Bullet") ? "BULLET" : part.equals("Bullets") ? "BULLETS" : null;
-        if (bus != null) return GunAnimations.getTransformation(bus, slot, 0, key, now)[0] == 1D;
+        if (bus != null) {
+            if (GunAnimations.getTransformation(bus, slot, 0, key, now)[0] == 1D) return true;
+            // The bolter hides its chambered bullet when the magazine bus marks it seated.
+            return part.equals("Bullet") && key.endsWith(":gun_bolter")
+                    && GunAnimations.getTransformation("MAG", slot, 0, key, now)[2] == 1D;
+        }
         if (part.equals("Shot")) return GunAnimations.getTransformation("SHOT", slot, 0, key, now)[0] == 0D;
         if (part.startsWith("Rocket") && part.length() > "Rocket".length()) {
             int number;
