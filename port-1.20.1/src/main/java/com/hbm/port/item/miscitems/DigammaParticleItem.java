@@ -1,6 +1,8 @@
 package com.hbm.port.item.miscitems;
 
 import com.hbm.port.block.rad2.Digamma;
+import com.hbm.port.entity.fx.FxEntityRegistration;
+import com.hbm.port.entity.fx.QuasarEntity;
 import java.util.List;
 import javax.annotation.Nullable;
 import net.minecraft.ChatFormatting;
@@ -15,8 +17,9 @@ import net.minecraft.world.level.Level;
 
 /**
  * Port of {@code ItemDigamma(60)}: 64 per stack, returns {@code particle_empty} when crafted,
- * accumulates 1/60 digamma per inventory tick and vanishes when dropped on the ground. The
- * dropped quasar (EntityQuasar) is not ported, so only the item removal remains on that branch.
+ * accumulates 1/60 digamma per inventory tick and, once dropped and grounded, spawns the 5F
+ * {@code EntityQuasar} black hole and vanishes. The original {@code WeaponConfig.dropSing}
+ * switch defaults to on; the port has no such config and keeps the default.
  */
 public class DigammaParticleItem extends Item {
     public static final int HALFLIFE_TICKS = 60;
@@ -45,6 +48,10 @@ public class DigammaParticleItem extends Item {
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
         if (entity == null || entity.level().isClientSide) return false;
         if (!entity.onGround()) return false;
+        // Original ItemDigamma: a grounded particle spawns EntityQuasar(world, 5F) and is consumed.
+        QuasarEntity quasar = new QuasarEntity(FxEntityRegistration.QUASAR.get(), entity.level(), 5F);
+        quasar.setPos(entity.getX(), entity.getY(), entity.getZ());
+        entity.level().addFreshEntity(quasar);
         entity.discard();
         return true;
     }
