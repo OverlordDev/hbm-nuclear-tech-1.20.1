@@ -760,15 +760,19 @@ final class GunAnimator {
         double[] yeet = GunAnimations.getTransformation("YEET", slot, rail, key, now);
         if (yeet[1] != 0D) pose.translate(0D, (float) yeet[1] * modelScale, 0D);
         double[] speen = GunAnimations.getTransformation("SPEEN", slot, rail, key, now);
+        boolean speenOnPart = key.endsWith(":gun_autoshotgun") || key.endsWith(":gun_autoshotgun_shredder");
+        if (hasRotation(speen)) applyRotation(pose, speen, 0, 1); // real rotation channels use rotMode
         // The shredder animates SPEEN on its magazine, handled in partPose.
-        if (speen[0] != 0D && !key.endsWith(":gun_autoshotgun") && !key.endsWith(":gun_autoshotgun_shredder")) {
-            pose.mulPose(Axis.XP.rotationDegrees((float) speen[0]));
-        }
+        else if (speen[0] != 0D && !speenOnPart) pose.mulPose(Axis.XP.rotationDegrees((float) speen[0]));
         double[] turn = GunAnimations.getTransformation("TURN", slot, rail, key, now);
         if (!ItemGunBase.getIsAiming(stack)) {
-            // Different renderers rotate around Z (Henry, greasegun) or Y (double barrel, hangman).
-            if (turn[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
-            if (turn[1] != 0D) pose.mulPose(Axis.YP.rotationDegrees((float) turn[1]));
+            if (hasRotation(turn)) {
+                applyRotation(pose, turn, 2, 1);
+            } else {
+                // Different renderers rotate around Z (Henry, greasegun) or Y (double barrel, hangman).
+                if (turn[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
+                if (turn[1] != 0D) pose.mulPose(Axis.YP.rotationDegrees((float) turn[1]));
+            }
         }
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
@@ -797,7 +801,8 @@ final class GunAnimator {
             if (load[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) load[0]));
         }
         double[] roll = GunAnimations.getTransformation("ROLL", slot, rail, key, now);
-        if (roll[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) roll[2]));
+        if (hasRotation(roll)) applyRotation(pose, roll, 2, 1);
+        else if (roll[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) roll[2]));
         double[] stab = GunAnimations.getTransformation("STAB", slot, rail, key, now);
         if (stab[0] != 0D || stab[1] != 0D || stab[2] != 0D) {
             pose.translate((float) stab[0] * modelScale, (float) stab[1] * modelScale, (float) stab[2] * modelScale);
@@ -850,6 +855,11 @@ final class GunAnimator {
      * applied in the bus' rotMode order; otherwise the 1.7.10 habit of storing the angle in the
      * position channels and reading a fixed axis is kept (X for EQUIP/LIFT).
      */
+    /** True when the bus carries real rotation channels (as opposed to the position quirk). */
+    private static boolean hasRotation(double[] transform) {
+        return transform[3] != 0D || transform[4] != 0D || transform[5] != 0D;
+    }
+
     private static void applyRotation(PoseStack pose, double[] transform, int fallbackAxis, double sign) {
         if (transform[3] != 0D || transform[4] != 0D || transform[5] != 0D) {
             for (int axis : new int[]{(int) transform[12], (int) transform[13], (int) transform[14]}) {
