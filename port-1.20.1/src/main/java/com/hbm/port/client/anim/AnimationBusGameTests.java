@@ -517,5 +517,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void follyAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_folly", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("LOAD") == null || reload.getBus("SCREW") == null
+                || reload.getBus("BREECH") == null || reload.getBus("SHELL") == null) {
+            helper.fail("folly reload data changed");
+            return;
+        }
+        BusAnimation cycle = GunAnimationData.forGun("gun_folly", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("RECOIL") == null || cycle.getBus("LOAD") == null) {
+            helper.fail("folly cycle data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

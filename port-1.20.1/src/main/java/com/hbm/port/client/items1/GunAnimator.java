@@ -457,6 +457,21 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_folly")) {
+            if (part.equals("Barrel")) return translatedPose(pose, "RECOIL", slot, key, now);
+            if (part.equals("Shell")) return translatedPose(pose, "SHELL", slot, key, now);
+            if (part.equals("Cog")) {
+                double[] breech = GunAnimations.getTransformation("BREECH", slot, 0, key, now);
+                double[] screw = GunAnimations.getTransformation("SCREW", slot, 0, key, now);
+                pose.pushPose();
+                pose.translate((float) breech[0], (float) breech[1], (float) breech[2]);
+                pose.translate(0D, 1D, 0D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) screw[2]));
+                pose.translate(0D, -1D, 0D);
+                return true;
+            }
+            if (part.equals("Breech")) return translatedPose(pose, "BREECH", slot, key, now);
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -577,6 +592,10 @@ final class GunAnimator {
             double[] coil = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
             if (coil[0] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) (coil[0] * -45D)));
         }
+        if (key.endsWith(":gun_folly")) {
+            double[] load = GunAnimations.getTransformation("LOAD", slot, rail, key, now);
+            if (load[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) load[0]));
+        }
         double[] roll = GunAnimations.getTransformation("ROLL", slot, rail, key, now);
         if (roll[2] != 0D) pose.mulPose(Axis.ZP.rotationDegrees((float) roll[2]));
         double[] stab = GunAnimations.getTransformation("STAB", slot, rail, key, now);
@@ -608,6 +627,15 @@ final class GunAnimator {
             return loader[0] == 0D && loader[1] == 0D && loader[2] == 0D;
         }
         return false;
+    }
+
+    /** Pushes a translation taken from one bus; returns true when it pushed. */
+    private static boolean translatedPose(PoseStack pose, String bus, int slot, String key, long now) {
+        double[] transform = GunAnimations.getTransformation(bus, slot, 0, key, now);
+        if (transform[0] == 0D && transform[1] == 0D && transform[2] == 0D) return false;
+        pose.pushPose();
+        pose.translate((float) transform[0], (float) transform[1], (float) transform[2]);
+        return true;
     }
 
     /** Pushes a pose rotated around a model-space pivot; returns true when it pushed. */

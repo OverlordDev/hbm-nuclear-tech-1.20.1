@@ -166,7 +166,8 @@ public final class GunSpecs {
                 .parts("Launcher", "Handle", "Gauge", "Lid", "Piston").loadedPart("MiniNuke").build());
         put(GunSpec.builder("gun_folly", w("folly"), t("moonlight"))
                 .aim(-2F, -1.2F, 2.2F, -1.5F, -0.75F, 1.8F).fpScale(0.75F)
-                .tp(3F, -0.25F, 0.5F, 3F).inv(1.25F, 0F, -0.5F, 0F).build());
+                .tp(3F, -0.25F, 0.5F, 3F).inv(1.25F, 0F, -0.5F, 0F)
+                .parts("Cannon", "Barrel", "Shell", "Breech", "Cog").build());
         put(GunSpec.builder("gun_panzerschreck", w("panzerschreck"), t("panzerschreck"))
                 .aim(-2.2F, -1.6F, 2F, -0.9375F, -1.15625F, 0.25F).fpScale(1.25F)
                 .tp(3F, 0F, 0.5F, 1F).inv(1.5F, -0.5F, 0.5F, 0F)
