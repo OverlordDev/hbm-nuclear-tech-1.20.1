@@ -30,7 +30,9 @@ public final class MaskModels {
 
         public MaskModel(ModelPart root) {
             super(root);
+            // The gas mask and the M65 each define only their own subset of the shared name list.
             for (String name : MASK_NAMES) {
+                if (!this.head.hasChild(name)) continue;
                 ModelPart part = this.head.getChild(name);
                 if (name.startsWith("filter")) {
                     this.filterParts.add(part);
