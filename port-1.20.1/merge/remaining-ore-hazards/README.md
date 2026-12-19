@@ -54,3 +54,14 @@ The combined ore/dust/contamination suite passes all 79 GameTests, including the
 
 - 28 selected GameTests passed: `PowderHazardsGameTests`, `MaterialShapeHazardsGameTests`, `DigammaParticleGameTests`, `ItemHazardsGameTests`, `RemainingOreHazardsGameTests` and `RbmkGameTests`.
 - `gradlew.bat build` succeeded.
+
+## Nuggets and RBMK digamma rods (second follow-up)
+
+- Nuggets: HOT on Au-198 (0.5), Co-60 (0.1), Pb-209 (0.7), polonium (0.3), Pu-238 (0.3) and Sr-90 (0.1); BLINDING on Pb-209 (5), schrabidium (5), schrabidium fuel (0.5) and solinium (5); HYDROACTIVE on Sr-90 (0.1). Radiation already follows the material table at the nugget shape factor.
+- The Digamma RBMK rod's DIGAMMA hazard is applied to its holder (1/3 level, 1/60 dose per tick) and shown in the tooltip; the Digamma pellet's stored 1/24 digamma is now consumed by the same path.
+- `MaterialShapeHazardsGameTests` covers every billet and nugget (including rejects for hazards not in the original table), the plates, the lithium forms, the RBMK rod fresh/depleted radiation, the hull-heat HOT modifier and the digamma rod's tooltip and applied dose.
+
+## Validation (second follow-up)
+
+- 49 selected GameTests passed, including `MaterialShapeHazardsGameTests`, `PowderHazardsGameTests`, `DigammaParticleGameTests`, `ItemHazardsGameTests`, `RemainingOreHazardsGameTests`, `RbmkGameTests`, `RbmkPelletGameTests` and `SilexGameTests`.
+- `gradlew.bat build` succeeded.

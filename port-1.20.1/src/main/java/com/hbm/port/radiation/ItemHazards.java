@@ -53,6 +53,12 @@ public final class ItemHazards {
             case "billet_polonium" -> 1.5F;
             case "billet_pu238" -> 1.5F;
             case "billet_sr90" -> 0.5F;
+            case "nugget_au198" -> 0.5F;
+            case "nugget_co60" -> 0.1F;
+            case "nugget_pb209" -> 0.7F;
+            case "nugget_polonium" -> 0.3F;
+            case "nugget_pu238" -> 0.3F;
+            case "nugget_sr90" -> 0.1F;
             case "crystal_phosphorus" -> 20F;
             // Powder hazards from OreDictManager: the HOT level is multiplied by the dust
             // shape factor (3 for dust, 0.3 for dustSmall), like every other hazard entry.
@@ -162,6 +168,12 @@ public final class ItemHazards {
         put("billet_schrabidium_fuel", Kind.BLINDING, 2.5F);
         put("billet_solinium", Kind.BLINDING, 25F);
         put("billet_sr90", Kind.HYDROACTIVE, 0.5F);
+        // Nugget hazards from the material entries (shape factor 0.1).
+        put("nugget_pb209", Kind.BLINDING, 5F);
+        put("nugget_schrabidium", Kind.BLINDING, 5F);
+        put("nugget_schrabidium_fuel", Kind.BLINDING, 0.5F);
+        put("nugget_solinium", Kind.BLINDING, 5F);
+        put("nugget_sr90", Kind.HYDROACTIVE, 0.1F);
         put("nuke_fstbmb", Kind.DIGAMMA, 0.01F);
         put("holotape_damaged", Kind.DIGAMMA, 1_000F);
         put("rbmk_fuel_drx", Kind.DIGAMMA, 1F / 3F);
@@ -169,6 +181,10 @@ public final class ItemHazards {
 
     /** Level of one of the extra hazards on a stack (0 when it has none). */
     public static float level(ItemStack stack, Kind kind) {
+        // RBMK pellets keep their digamma in the pellet type, like their radiation.
+        if (kind == Kind.DIGAMMA && stack.getItem() instanceof com.hbm.port.item.rbmkpellet.RbmkPelletItem pellet) {
+            return pellet.type().digamma;
+        }
         ResourceLocation key = BuiltInRegistries.ITEM.getKey(stack.getItem());
         if (key == null) return 0F;
         String id = HbmPort.MOD_ID.equals(key.getNamespace()) ? key.getPath() : key.toString();
