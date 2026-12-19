@@ -622,5 +622,18 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void m2AnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation equip = GunAnimationData.forGun("gun_m2", GunAnimationData.EQUIP, false, 5);
+        BusAnimation cycle = GunAnimationData.forGun("gun_m2", GunAnimationData.CYCLE, false, 5);
+        if (equip == null || equip.getBus("EQUIP") == null
+                || cycle == null || cycle.getBus("RECOIL") == null
+                || GunAnimationData.forGun("gun_m2", GunAnimationData.RELOAD, false, 5) != null) {
+            helper.fail("m2 animation data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

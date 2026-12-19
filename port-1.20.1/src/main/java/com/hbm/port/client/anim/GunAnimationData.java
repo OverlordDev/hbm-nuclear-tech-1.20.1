@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_m2")) return m2(type);
         if (gunId.equals("gun_chemthrower")) return chemthrower(type);
         if (gunId.equals("gun_drill")) return drill(type);
         if (gunId.equals("gun_missile_launcher") || gunId.equals("gun_missile_launcher_laser")) {
@@ -1253,6 +1254,18 @@ public final class GunAnimationData {
             switch(type) {
             case EQUIP: return new BusAnimation()
                     .addBus("EQUIP", new BusAnimationSequence().addPos(-45, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            }
+
+            return null;
+    }
+
+    /** {@code LAMBDA_M2_ANIMS}. */
+    private static BusAnimation m2(String type) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(80, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL));
+            case CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(0, 0, -0.25, 25).addPos(0, 0, 0, 75));
             }
 
             return null;
