@@ -49,6 +49,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactoryFlamer.LAMBDA_CHEMTHROWER_ANIMS` is ported (the equip motion; the chemthrower has no other animation).
 - `XFactory50.LAMBDA_M2_ANIMS` is ported (equip and recoil on the whole gun; the M2 has no other animation).
 - `XFactory40mm.LAMBDA_FLAREGUN_ANIMS` is ported; the hammer and break-open barrel pivot around their original points, with the flare riding the barrel and the `SHELL` offset.
+- `XFactory40mm.LAMBDA_MK108_ANIMS` is ported; the barrel, lid pivot and drum follow their buses, with the shell count bus from the magazine.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come

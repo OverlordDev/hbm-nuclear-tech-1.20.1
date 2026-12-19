@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_mk108")) return mk108(type, magCount);
         if (gunId.equals("gun_flaregun")) return flaregun(type);
         if (gunId.equals("gun_m2")) return m2(type);
         if (gunId.equals("gun_chemthrower")) return chemthrower(type);
@@ -1293,6 +1294,50 @@ public final class GunAnimationData {
                     .addBus("FLIP", new BusAnimationSequence().addPos(-360 * 3, 0, 0, 1500, BusAnimationKeyframe.IType.SIN_FULL));
             }
 
+            return null;
+    }
+
+    /** {@code LAMBDA_MK108_ANIMS}. */
+    private static BusAnimation mk108(String type, int ammo) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().setPos(45, 0, 0).addPos(0, 0, 0, 1000, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE:
+                int amount = ammo;
+                return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().hold(50).addPos(0, 0, -0.25, 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("BARREL", new BusAnimationSequence().addPos(0, 0, -1, 100, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("CYCLE", new BusAnimationSequence().addPos(0, 0, 0, 100).addPos(1, 0, 0, 150))
+                    .addBus("SHELLS", new BusAnimationSequence().setPos(amount - 1, 0, 0));
+            case CYCLE_DRY: return new BusAnimation()
+                    .addBus("HAMMER", new BusAnimationSequence().addPos(15, 0, 0, 50).addPos(15, 0, 0, 550).addPos(0, 0, 0, 100));
+            case RELOAD: return new BusAnimation()
+                    .addBus("LIFT", new BusAnimationSequence().addPos(10, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).holdUntil(1250).addPos(-50, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL).holdUntil(5500).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).hold(500).addPos(1, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("LID", new BusAnimationSequence().addPos(60, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).holdUntil(6000).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("BELT", new BusAnimationSequence().setPos(1, 0, 0).hold(500).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_UP).holdUntil(4500).addPos(1, 0, 0, 750, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("DRUM", new BusAnimationSequence().hold(2000).addPos(2.5, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN).addPos(2.5, -2, -8, 500, BusAnimationKeyframe.IType.SIN_UP).setPos(4, -3, -8).addPos(2.5, 0, 0, 1000, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_UP));
+            case JAMMED: return new BusAnimation()
+                    .addBus("LID", new BusAnimationSequence().hold(250).addPos(45, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("LIFT", new BusAnimationSequence().hold(1000).addPos(1, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL));
+            case INSPECT:
+                int yeetHorizontal = 750;
+                int untilImpact = yeetHorizontal * 9 / 15;
+                int delay = 250;
+                int height = 6;
+                int arcUp = untilImpact * 5 / 8;
+                int arcDown = untilImpact * 3 / 8;
+                return new BusAnimation()
+                        .addBus("LIFT", new BusAnimationSequence().hold(untilImpact).addPos(1, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(delay - 150).addPos(1, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(delay - 150).addPos(1, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                        .addBus("GRENH1", new BusAnimationSequence().setPos(9, 0, 0).addPos(-6, 0, 0, yeetHorizontal))
+                        .addBus("GRENV1", new BusAnimationSequence().setPos(0, -2, 0).addPos(0, height, 0, arcUp, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 2, 0, arcDown, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 3, 0, yeetHorizontal - untilImpact, BusAnimationKeyframe.IType.SIN_DOWN))
+                        .addBus("GRENS1", new BusAnimationSequence().addPos(360 * 2, 0, 0, untilImpact).setPos(0, 0, 0).addPos(360 * 1, 0, 0, yeetHorizontal - untilImpact))
+                        .addBus("GRENH2", new BusAnimationSequence().setPos(9, 0, 0).hold(delay).addPos(-6, 0, 0, yeetHorizontal))
+                        .addBus("GRENV2", new BusAnimationSequence().setPos(0, -2, 0).hold(delay).addPos(0, height, 0, arcUp, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 2, 0, arcDown, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 3, 0, yeetHorizontal - untilImpact, BusAnimationKeyframe.IType.SIN_DOWN))
+                        .addBus("GRENS2", new BusAnimationSequence().hold(delay).addPos(360 * 2, 0, 0, untilImpact).setPos(0, 0, 0).addPos(360 * 1, 0, 0, yeetHorizontal - untilImpact))
+                        .addBus("GRENH3", new BusAnimationSequence().setPos(9, 0, 0).hold(delay * 2).addPos(-6, 0, 0, yeetHorizontal))
+                        .addBus("GRENV3", new BusAnimationSequence().setPos(0, -2, 0).hold(delay * 2).addPos(0, height, 0, arcUp, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 2, 0, arcDown, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 3, 0, yeetHorizontal - untilImpact, BusAnimationKeyframe.IType.SIN_DOWN))
+                        .addBus("GRENS3", new BusAnimationSequence().hold(delay * 2).addPos(360 * 2, 0, 0, untilImpact).setPos(0, 0, 0).addPos(360 * 1, 0, 0, yeetHorizontal - untilImpact));
+            }
             return null;
     }
 
