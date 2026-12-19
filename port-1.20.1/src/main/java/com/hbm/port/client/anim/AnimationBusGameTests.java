@@ -277,5 +277,22 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void starFAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation cycle = GunAnimationData.forGun("gun_star_f", GunAnimationData.CYCLE, true, 1);
+        if (cycle == null || cycle.getBus("SLIDE") == null || cycle.getBus("HAMMER") == null
+                || cycle.getBus("BULLET") == null) {
+            helper.fail("star_f cycle data changed");
+            return;
+        }
+        BusAnimation reload = GunAnimationData.forGun("gun_star_f_akimbo", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("TILT") == null || reload.getBus("MAG") == null
+                || reload.getBus("TURN") == null) {
+            helper.fail("star_f reload data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

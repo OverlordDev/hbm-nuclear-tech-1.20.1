@@ -219,7 +219,7 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_star_f", w("star_f"), t("star_f"))
                 .aim(-1.4F, -1.4F, 2F, 0F, -0.953125F, 1F).fpScale(0.25F)
                 .tp(0.75F, 0F, -0.25F, 1.75F).tpTranslateFirst().inv(1.5F, -1F, -0.5F, 0F)
-                .parts("Gun", "Slide", "Mag", "Hammer").build());
+                .parts("Gun", "Slide", "Mag", "Hammer", "Bullet").build());
         put(GunSpec.builder("gun_star_f_akimbo", w("star_f"), t("star_f_elite"))
                 .fpScale(0.25F).akimbo().tp(0.75F, 0F, -0.25F, 1.75F).tpTranslateFirst()
                 .tpAkimboTrans(0F, -0.25F, 1.75F).invCustom(1.5F, 8F)

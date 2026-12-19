@@ -31,6 +31,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_autoshotgun") || gunId.equals("gun_autoshotgun_shredder")) return shredder(type);
         if (gunId.equals("gun_autoshotgun_sexy")) return sexy(type, magCount);
         if (gunId.equals("gun_maresleg")) return maresleg(type, magCount);
+        if (gunId.equals("gun_star_f") || gunId.equals("gun_star_f_akimbo")) return starF(type, magCount, aiming);
         if (gunId.equals("gun_maresleg_akimbo") || gunId.equals("gun_maresleg_short")
                 || gunId.equals("gun_maresleg_broken")) return mareslegShort(type, magCount);
         if (gunId.equals("gun_stg77")) return stg77(type, aiming);
@@ -606,6 +607,44 @@ public final class GunAnimationData {
             }
 
             return maresleg(type, ammo);
+    }
+
+    /** {@code LAMBDA_STAR_F_ANIMS}. */
+    private static BusAnimation starF(String type, int ammo, boolean aiming) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(45, 0, 0, 0).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE: return new BusAnimation()
+                    .addBus("RECOIL", new BusAnimationSequence().addPos(0, 0, 0, 50).addPos(0, 0, aiming ? -0.125 : -0.5, 15, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 35, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("SLIDE", new BusAnimationSequence().addPos(0, 0, 0, 50).addPos(0, 0, aiming ? -0.5 : -1, 25, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 75, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("HAMMER", new BusAnimationSequence().addPos(1, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP).addPos(0, 0, 0, 50, BusAnimationKeyframe.IType.SIN_DOWN))
+                    .addBus("BULLET", ammo <= 1 ? new BusAnimationSequence().setPos(100, 0, 0) : new BusAnimationSequence().addPos(0, 0, 0, 90).addPos(0, 0.5, 2.25, 50));
+            case CYCLE_DRY: return new BusAnimation()
+                    .addBus("HAMMER", new BusAnimationSequence().addPos(1, 0, 0, 50, BusAnimationKeyframe.IType.SIN_UP).hold(450).addPos(0, 0, 0, 50, BusAnimationKeyframe.IType.SIN_DOWN))
+                    .addBus("SLIDE", new BusAnimationSequence().addPos(0, 0, 0, 500).addPos(0, 0, aiming ? -0.5 : -1, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(100).addPos(0, 0, 0, 75, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("EQUIP", new BusAnimationSequence().addPos(0, 0, 0, 600).addPos(-3, 0, 0, 175, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("BULLET", new BusAnimationSequence().setPos(100, 0, 0));
+            case RELOAD:
+                return new BusAnimation()
+                        .addBus("TILT", new BusAnimationSequence().addPos(-30, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL).hold(1500).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                        .addBus("SLIDE", new BusAnimationSequence().addPos(0, 0, 0, 250).addPos(0, 0, -1, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(1125).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP))
+                        .addBus("MAG", new BusAnimationSequence().addPos(0, 0, 0, 250).addPos(0, -7, -1.5, 300, BusAnimationKeyframe.IType.SIN_UP).hold(400).addPos(0, 0, 0, 300, BusAnimationKeyframe.IType.SIN_UP))
+                        .addBus("EQUIP", new BusAnimationSequence().addPos(0, 0, 0, 500).addPos(3, 0, 0, 750, BusAnimationKeyframe.IType.SIN_FULL).addPos(-3, 0, 0, 50, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_FULL))
+                        .addBus("TURN", new BusAnimationSequence().addPos(0, 0, 0, 200).addPos(0, 0, 15, 300, BusAnimationKeyframe.IType.SIN_FULL).hold(900).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL))
+                        .addBus("BULLET", new BusAnimationSequence().setPos(ammo <= 1 ? 100 : 0, 0, 0).hold(750).setPos(0, 0, 0).hold(750).addPos(0, 0.5, 2.25, 50));
+            case JAMMED: return new BusAnimation()
+                    .addBus("TILT", new BusAnimationSequence().addPos(0, 0, 0, 500).addPos(-30, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL).hold(800).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("TURN", new BusAnimationSequence().addPos(0, 0, 0, 500).addPos(0, 0, 25, 150, BusAnimationKeyframe.IType.SIN_FULL).hold(800).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("SLIDE", new BusAnimationSequence().addPos(0, 0, 0, 750).addPos(0, 0, -0.5, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(100).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP).hold(100).addPos(0, 0, -0.5, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(100).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("BULLET", new BusAnimationSequence().setPos(0, 0.5, 2.25).hold(750).addPos(0, 0.5, 1.25, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(100).addPos(0, 0.5, 2.25, 100, BusAnimationKeyframe.IType.SIN_UP).hold(100).addPos(0, 0.5, 1.25, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(100).addPos(0, 0.5, 2.25, 100, BusAnimationKeyframe.IType.SIN_UP));
+            case INSPECT: return new BusAnimation()
+                    .addBus("TILT", new BusAnimationSequence().addPos(-30, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL).hold(1500).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("TURN", new BusAnimationSequence().addPos(0, 0, 25, 250, BusAnimationKeyframe.IType.SIN_FULL).hold(1500).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("SLIDE", new BusAnimationSequence().addPos(0, 0, 0, 350).addPos(0, 0, -0.5, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(1125).addPos(0, 0, 0, 100, BusAnimationKeyframe.IType.SIN_UP))
+                    .addBus("BULLET", ammo <= 1 ? new BusAnimationSequence().setPos(100, 0, 0) : new BusAnimationSequence().setPos(0, 0.5, 2.25).hold(350).addPos(0, 0.5, 1.25, 100, BusAnimationKeyframe.IType.SIN_FULL).hold(1125).addPos(0, 0.5, 2.25, 100, BusAnimationKeyframe.IType.SIN_UP));
+            }
+
+            return null;
     }
 
     public static boolean isMinigun(String gunId) {

@@ -25,6 +25,7 @@ First part of the full Sedna animation port: the keyframe bus itself, copied fro
 - `XFactory12ga.LAMBDA_SEXY_ANIMS` is ported for `gun_autoshotgun_sexy`; the barrel translation, recoil-spring stretch, hood and lever pivots, lock-spring compression and magazine rotation all use the original pivots. The procedural belt/shell rendering of the original is still not ported.
 - `XFactory12ga.LAMBDA_MARESLEG_ANIMS` is ported; the lever rotates around its pivot, the shell translates with the `SHELL` bus, and `TURN`/`FLIP` act on the whole gun.
 - `XFactory12ga.LAMBDA_MARESLEG_SHORT_ANIMS` is ported for the akimbo/short/broken mareslegs, including its original fallback to the long maresleg data.
+- `XFactory22lr.LAMBDA_STAR_F_ANIMS` is ported for `gun_star_f`/`gun_star_f_akimbo`; the hammer rotates around its pivot, the slide uses its scaled translation and the magazine carries the bullet.
 - `AnimationBusGameTests` additionally pins the rail expiry and item-key rules, the minigun bus values, the MAS36 bus presence, the UZI magazine bus, the greasegun flap bus and that the JSON animations load with a positive duration.
 
 ## Still to come

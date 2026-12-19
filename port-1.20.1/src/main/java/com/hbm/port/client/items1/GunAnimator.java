@@ -205,6 +205,25 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_star_f") || key.endsWith(":gun_star_f_akimbo")) {
+            if (part.equals("Hammer")) {
+                double[] hammer = GunAnimations.getTransformation("HAMMER", slot, 0, key, now);
+                if (hammer[0] == 0D) return false;
+                pose.pushPose();
+                pose.translate(0D, 1.75D, -4.25D);
+                pose.mulPose(Axis.XP.rotationDegrees((float) (60D * (hammer[0] - 1D))));
+                pose.translate(0D, -1.75D, 4.25D);
+                return true;
+            }
+            if (part.equals("Mag") || part.equals("Bullet")) {
+                double[] mag = GunAnimations.getTransformation("MAG", slot, 0, key, now);
+                double[] bullet = GunAnimations.getTransformation("BULLET", slot, 0, key, now);
+                pose.pushPose();
+                pose.translate((float) mag[0], (float) mag[1], (float) mag[2]);
+                if (part.equals("Bullet")) pose.translate((float) bullet[0], (float) bullet[1], (float) bullet[2]);
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
