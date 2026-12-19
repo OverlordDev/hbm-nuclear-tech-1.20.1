@@ -512,6 +512,20 @@ final class GunAnimator {
                 return true;
             }
         }
+        if (key.endsWith(":gun_drill") && (part.startsWith("Piston") || part.equals("DrillBack")
+                || part.equals("DrillFront"))) {
+            double[] spin = GunAnimations.getTransformation("SPIN", slot, 0, key, now);
+            double rot = spin[0];
+            pose.pushPose();
+            if (part.startsWith("Piston")) {
+                int index = part.charAt(part.length() - 1) - '1';
+                double phase = Math.PI * 2D * index / 3D;
+                pose.translate(0D, Math.sin(rot * 5D * Math.PI / 180D + phase) * 0.125D - 0.125D, 0D);
+            } else {
+                pose.mulPose(Axis.ZP.rotationDegrees((float) (part.equals("DrillBack") ? -rot : rot)));
+            }
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -628,6 +642,10 @@ final class GunAnimator {
         }
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+        if (key.endsWith(":gun_drill")) {
+            double[] deploy = GunAnimations.getTransformation("DEPLOY", slot, rail, key, now);
+            if (deploy[0] != 0D) pose.translate(0D, 0D, (float) deploy[0] * 0.09F);
+        }
         if (key.endsWith(":gun_fliegerfaust")) {
             double[] reload = GunAnimations.getTransformation("RELOAD", slot, rail, key, now);
             if (reload[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) reload[0]));

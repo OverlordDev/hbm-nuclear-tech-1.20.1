@@ -27,6 +27,7 @@ public final class GunAnimationData {
         if (gunId.equals("gun_greasegun")) return greasegun(type, aiming, magCount);
         if (gunId.equals("gun_spas12")) return spas(type, magCount);
         if (gunId.equals("gun_tau")) return tau(type);
+        if (gunId.equals("gun_drill")) return drill(type);
         if (gunId.equals("gun_missile_launcher") || gunId.equals("gun_missile_launcher_laser")) {
             return missileLauncher(type);
         }
@@ -1217,6 +1218,32 @@ public final class GunAnimationData {
                     .addBus("OPEN", new BusAnimationSequence().addPos(0, 0, 0, 250).addPos(90, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).addPos(90, 0, 0, 250).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL))
                     .addBus("EQUIP", new BusAnimationSequence().addPos(0, 0, 0, 1500).addPos(-1, 0, 0, 150, BusAnimationKeyframe.IType.SIN_DOWN).addPos(0, 0, 0, 150, BusAnimationKeyframe.IType.SIN_UP));
             }
+            return null;
+    }
+
+    /** {@code LAMBDA_DRILL_ANIMS}. */
+    private static BusAnimation drill(String type) {
+            switch(type) {
+            case EQUIP: return new BusAnimation()
+                    .addBus("EQUIP", new BusAnimationSequence().setPos(-1, 0, 0).addPos(0, 0, 0, 750, BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE:
+                // The original reads the previous animation state here to blend seamlessly; the
+                // port starts each drill animation from rest.
+                double deploy = 0;
+                double speed = 0;
+                double spin = 0;
+                return new BusAnimation()
+                        .addBus("DEPLOY", new BusAnimationSequence().setPos(deploy, 0, 0).addPos(1, 0, 0, (int) (500 * (1 - deploy)), BusAnimationKeyframe.IType.SIN_FULL).hold(1000).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL))
+                        .addBus("SPIN", new BusAnimationSequence().setPos(spin, 0, 0).addPos(spin + 360 * 1.5, 0, 0, 1500).addPos(360 * 3, 0, 0, 750 + (int) (1000 * (1D - spin / 360D)), BusAnimationKeyframe.IType.SIN_DOWN))
+                        .addBus("SPEED", new BusAnimationSequence().setPos(speed, 0, 0).addPos(1, 0, 0, 500).hold(1000).addPos(0, 0, 0, 750 + (int) (1000 * (1D - spin / 360D)), BusAnimationKeyframe.IType.SIN_DOWN));
+            case CYCLE_DRY: return new BusAnimation()
+                    .addBus("DEPLOY", new BusAnimationSequence().addPos(0.25, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL).addPos(0, 0, 0, 250, BusAnimationKeyframe.IType.SIN_FULL))
+                    .addBus("SPIN", new BusAnimationSequence().addPos(360 * 1, 0, 0, 1500, BusAnimationKeyframe.IType.SIN_DOWN))
+                    .addBus("SPEED", new BusAnimationSequence().addPos(0.75, 0, 0, 250).addPos(0, 0, 0, 1000, BusAnimationKeyframe.IType.SIN_DOWN));
+            case INSPECT: return new BusAnimation()
+                    .addBus("LIFT", new BusAnimationSequence().addPos(-45, 0, 0, 500, BusAnimationKeyframe.IType.SIN_FULL).hold(1000).addPos(0, 0, 0, 500, BusAnimationKeyframe.IType.SIN_DOWN));
+            }
+        
             return null;
     }
 

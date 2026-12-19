@@ -307,7 +307,8 @@ public final class GunSpecs {
                 .parts("Gun").build());
         put(GunSpec.builder("gun_drill", w("drill"), t("drill"))
                 .aim(-1F, -1.4F, 1.4F, -0.8F, -1.4F, 1F).fpScale(0.375F)
-                .tp(2.25F, 1F, -2F, 6F).inv(1.25F, -0.5F, 0F, 0F).build());
+                .tp(2.25F, 1F, -2F, 6F).inv(1.25F, -0.5F, 0F, 0F)
+                .parts("Base", "Gauge", "Piston1", "Piston2", "Piston3", "DrillBack", "DrillFront").build());
     }
 
     private GunSpecs() { }

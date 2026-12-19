@@ -595,5 +595,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void drillAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation cycle = GunAnimationData.forGun("gun_drill", GunAnimationData.CYCLE, false, 5);
+        if (cycle == null || cycle.getBus("DEPLOY") == null || cycle.getBus("SPIN") == null
+                || cycle.getBus("SPEED") == null) {
+            helper.fail("drill cycle data changed");
+            return;
+        }
+        BusAnimation equip = GunAnimationData.forGun("gun_drill", GunAnimationData.EQUIP, false, 5);
+        if (equip == null || equip.getBus("EQUIP") == null) {
+            helper.fail("drill equip data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }
