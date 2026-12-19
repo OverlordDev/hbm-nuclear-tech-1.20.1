@@ -668,5 +668,21 @@ public final class AnimationBusGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty")
+    public static void amatAnimationDataUsesTheOriginalBuses(GameTestHelper helper) {
+        BusAnimation reload = GunAnimationData.forGun("gun_amat", GunAnimationData.RELOAD, false, 5);
+        if (reload == null || reload.getBus("MAG") == null || reload.getBus("LIFT") == null
+                || reload.getBus("BOLT_TURN") == null || reload.getBus("BOLT_PULL") == null) {
+            helper.fail("amat reload data changed");
+            return;
+        }
+        BusAnimation inspect = GunAnimationData.forGun("gun_amat", GunAnimationData.INSPECT, false, 5);
+        if (inspect == null || inspect.getBus("SCOPE_THROW") == null || inspect.getBus("SCOPE_SPIN") == null) {
+            helper.fail("amat inspect data changed");
+            return;
+        }
+        helper.succeed();
+    }
+
     private AnimationBusGameTests() { }
 }

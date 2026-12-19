@@ -556,6 +556,33 @@ final class GunAnimator {
             }
             if (part.equals("Drum")) return translatedPose(pose, "DRUM", slot, key, now);
         }
+        if (key.endsWith(":gun_amat")) {
+            if (part.equals("Bolt")) {
+                double[] turn = GunAnimations.getTransformation("BOLT_TURN", slot, 0, key, now);
+                double[] pull = GunAnimations.getTransformation("BOLT_PULL", slot, 0, key, now);
+                pose.pushPose();
+                pose.translate(0D, 0.625D, 0D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
+                pose.translate(0D, -0.625D, 0D);
+                pose.translate(0D, 0D, (float) pull[2]);
+                return true;
+            }
+            if (part.equals("BipodHingeLeft") || part.equals("BipodLeft")
+                    || part.equals("BipodHingeRight") || part.equals("BipodRight")) {
+                double[] bipod = GunAnimations.getTransformation("BIPOD", slot, 0, key, now);
+                boolean right = part.endsWith("Right");
+                pose.pushPose();
+                pose.translate(right ? -0.3125D : 0.3125D, -0.625D, -1D);
+                pose.mulPose(Axis.ZP.rotationDegrees((float) (right ? -bipod[1] : bipod[1])));
+                pose.translate(right ? 0.3125D : -0.3125D, 0.625D, 1D);
+                if (!part.startsWith("BipodHinge")) {
+                    pose.translate(right ? -0.3125D : 0.3125D, -0.625D, -1D);
+                    pose.mulPose(Axis.XP.rotationDegrees((float) bipod[0]));
+                    pose.translate(right ? 0.3125D : -0.3125D, 0.625D, 1D);
+                }
+                return true;
+            }
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
