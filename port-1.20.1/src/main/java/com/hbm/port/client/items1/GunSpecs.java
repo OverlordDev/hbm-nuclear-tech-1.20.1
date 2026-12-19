@@ -97,7 +97,7 @@ public final class GunSpecs {
         put(GunSpec.builder("gun_carbine", w("carbine"), t("huntsman"))
                 .aim(-1.2F, -1.2F, 0.7F, 0F, -0.78125F, 0.25F).fpScale(0.5F)
                 .tp(1.375F, 0F, 0F, 2F).inv(1.375F, -0.5F, 0F, 0F)
-                .parts("Gun", "Slide", "Magazine", "IronSight").build());
+                .parts("Gun", "Slide", "Magazine", "IronSight", "Bullet").build());
         put(GunSpec.builder("gun_minigun", w("minigun"), t("minigun"))
                 .aim(-1.4F, -1.4F, 2.8F, 0F, -0.78125F, 1F).fpScale(0.375F)
                 .tp(1.75F, 1F, -3.5F, 8F).inv(0.875F, -0.25F, 0.5F, 0F)

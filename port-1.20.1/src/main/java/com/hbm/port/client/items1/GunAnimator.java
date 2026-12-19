@@ -253,6 +253,13 @@ final class GunAnimator {
             pose.translate(0D, 0D, 1D);
             return true;
         }
+        if (key.endsWith(":gun_carbine") && part.equals("Bullet")) {
+            double[] mag = GunAnimations.getTransformation("MAG", slot, 0, key, now);
+            double[] rel = GunAnimations.getTransformation("REL", slot, 0, key, now);
+            pose.pushPose();
+            pose.translate((float) (mag[0] + rel[0]), (float) (mag[1] + rel[1]), (float) (mag[2] + rel[2]));
+            return true;
+        }
         for (java.util.Map.Entry<String, String> entry : TRANSLATED_PARTS.entrySet()) {
             if (!part.equals(entry.getValue())) continue;
             double[] transform = GunAnimations.getTransformation(entry.getKey(), slot, 0, key, now);
@@ -365,6 +372,10 @@ final class GunAnimator {
         if (turn[2] != 0D && !ItemGunBase.getIsAiming(stack)) pose.mulPose(Axis.ZP.rotationDegrees((float) turn[2]));
         double[] flip = GunAnimations.getTransformation("FLIP", slot, rail, key, now);
         if (flip[0] != 0D) pose.mulPose(Axis.XP.rotationDegrees((float) flip[0]));
+        double[] stab = GunAnimations.getTransformation("STAB", slot, rail, key, now);
+        if (stab[0] != 0D || stab[1] != 0D || stab[2] != 0D) {
+            pose.translate((float) stab[0] * 0.09F, (float) stab[1] * 0.015F, (float) stab[2] * 0.09F);
+        }
         if (hand.reload > 0.001F) {
             float r = hand.reload;
             pose.translate((left ? 0.05F : -0.05F) * r, -0.16F * r, 0F);
